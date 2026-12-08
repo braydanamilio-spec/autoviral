@@ -17,33 +17,46 @@
  },
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Three seconds or one word",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Your child's voice begs for money. Send it in 1 minute? By the end, you'll have 3 steps that stop a cloned-voice call.",
+     "say": "A lab cloned a voice from three seconds of audio. Could one secret word still stop the call?",
      "lines": [
-      "YOUR CHILD'S VOICE",
-      "SEND MONEY?"
+      "3 SECONDS OF AUDIO",
+      "1 SECRET WORD?"
      ],
      "tag": "AI VOICE-CLONE SCAMS",
-     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+     "hook": {
+      "from": 3,
+      "from_label": "SECONDS OF AUDIO (LAB)",
+      "to": 1,
+      "to_label": "SECRET WORD"
+     },
+     "beats": [
+      "three seconds",
+      "audio",
+      "one secret word"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
     },
     {
+     "id": "s02",
      "v": "terminal",
-     "say": "An illustrative call: an unknown number, a panicked voice says there was a crash, money is needed now, please tell no one.",
+     "say": "Picture this made-up call: an unknown number, a panicked voice, a crash, and a plea for money now.",
      "title": "THE MIDNIGHT CALL",
      "nodes": [
+      "Unknown number",
       "Panic",
-      "Money",
-      "Secrecy"
+      "Money now"
      ],
      "caption": "Not a real recording",
      "beats": [
-      "panicked",
-      "money",
-      "tell"
+      "made-up call",
+      "panicked voice",
+      "money now"
      ],
      "term": {
       "title": "illustration",
@@ -57,33 +70,93 @@
        },
        {
         "out": "\"Send money right now!\""
-       },
-       {
-        "out": "\"Don't tell anyone.\""
        }
       ]
      },
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
-    }
-   ]
-  },
-  {
-   "title": "How it works",
-   "scenes": [
+    },
     {
-     "v": "quote",
-     "say": "The US Federal Trade Commission warns that a scammer needs a short audio clip of a relative's voice and a voice-cloning program.",
-     "tag": "FTC ALERT, 2023",
-     "text": "A short clip plus voice-cloning software.",
+     "id": "s03",
+     "v": "points",
+     "say": "Then the twist: please, tell no one. Panic, money and secrecy arrive together, in one breath.",
+     "title": "THE SAME SCRIPT",
+     "items": [
+      "Panic",
+      "Money",
+      "Secrecy"
+     ],
      "beats": [
-      "clip",
-      "program"
+      "tell no one",
+      "money and secrecy",
+      "one breath"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s04",
+     "v": "compare",
+     "say": "The myth: only gullible people fall for this. The fact: the call is built to rush anyone.",
+     "title": "MYTH OR FACT?",
+     "left": {
+      "title": "Myth",
+      "items": [
+       "Only the gullible fall"
+      ]
+     },
+     "right": {
+      "title": "Fact",
+      "items": [
+       "Built to rush anyone"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "the myth",
+      "gullible",
+      "rush anyone"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s05",
      "v": "flow",
-     "say": "That clip can come from content posted online. Software then produces a look-alike voice, and the emergency call begins.",
+     "say": "By the end, you'll have three steps: hang up, call the saved number, and ask the secret word.",
+     "title": "3 STEPS",
+     "nodes": [
+      "Hang up",
+      "Call saved number",
+      "Ask secret word"
+     ],
+     "caption": "Three steps that stop the call",
+     "beats": [
+      "three steps",
+      "saved number",
+      "secret word"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    }
+   ]
+  },
+  {
+   "title": "How a cloned call works",
+   "scenes": [
+    {
+     "id": "s06",
+     "v": "quote",
+     "say": "America's Federal Trade Commission warns a scammer needs just a short voice clip and cloning software.",
+     "tag": "FTC ALERT, 2023",
+     "text": "A short clip plus voice-cloning software.",
+     "beats": [
+      "Federal Trade Commission",
+      "short voice clip",
+      "cloning software"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s07",
+     "v": "flow",
+     "say": "That clip can come from videos posted online. Software builds a look-alike voice. Then the call begins.",
      "title": "FROM CLIP TO CALL",
      "nodes": [
       "Voice posted online",
@@ -92,26 +165,42 @@
      ],
      "caption": "Per the FTC alert",
      "beats": [
-      "online",
-      "Software",
-      "call"
+      "posted online",
+      "look-alike voice",
+      "call begins"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s08",
      "v": "stat",
-     "say": "A 2023 research paper synthesized an unseen speaker's voice from a 3 second sample. That is a lab result, not a scam tool.",
+     "say": "One research paper from two thousand twenty-three synthesized an unseen speaker's voice from a three second sample.",
      "value": "3 SECONDS",
      "label": "voice sample used in a 2023 study",
      "beats": [
-      "3",
-      "lab"
+      "research paper",
+      "unseen speaker",
+      "three second sample"
      ],
      "src": "https://arxiv.org/abs/2301.02111"
     },
     {
+     "id": "s09",
+     "v": "quote",
+     "say": "Keep that in proportion: it is a lab result, not proof of what every scam tool can do.",
+     "tag": "AN HONEST LIMIT",
+     "text": "A lab result, not a scam tool.",
+     "beats": [
+      "proportion",
+      "lab result",
+      "scam tool"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
+    },
+    {
+     "id": "s10",
      "v": "points",
-     "say": "The FBI lists three uses: posing as a relative in crisis, posing as a public figure, and using cloned audio to get into bank accounts.",
+     "say": "The FBI names three uses: posing as a relative in crisis, posing as a public figure, and bank access.",
      "title": "3 USES THE FBI NAMES",
      "items": [
       "Relative in crisis",
@@ -119,26 +208,29 @@
       "Bank account access"
      ],
      "beats": [
-      "relative",
-      "public",
-      "bank"
+      "relative in crisis",
+      "public figure",
+      "bank access"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s11",
      "v": "quote",
-     "say": "The FBI also writes that criminals use short clips of a loved one's voice to ask for immediate money or demand a ransom.",
+     "say": "The FBI adds that criminals use short clips of a loved one's voice to demand money or ransom.",
      "tag": "DECEMBER 2024 WARNING",
      "text": "A loved one's voice, money now, or ransom.",
      "beats": [
-      "money",
+      "short clips",
+      "loved one's voice",
       "ransom"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "Why do smart people fall for it? An emergency call pushes you to decide at once, before you can check with anyone.",
+     "say": "Why do smart people fall for it? Inside the call you decide alone and afraid. Afterwards, you can think.",
      "title": "NOT ABOUT BEING GULLIBLE",
      "left": {
       "title": "Inside the call",
@@ -158,63 +250,77 @@
      },
      "bad_left": true,
      "beats": [
-      "emergency",
-      "check"
+      "smart people",
+      "alone and afraid",
+      "you can think"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     }
    ]
   },
   {
-   "title": "Warning signs",
+   "title": "Myth versus fact: the warning signs",
    "scenes": [
     {
+     "id": "s13",
      "v": "compare",
-     "say": "The voice is not proof. A familiar voice and crying do not show who is calling. Calling a number you already know tells you more.",
+     "say": "Myth: a familiar voice and crying prove who is calling. Fact: calling a number you know proves more.",
      "title": "WHAT COUNTS AS PROOF?",
      "left": {
-      "title": "Not enough",
+      "title": "Myth",
       "items": [
        "Familiar voice",
-       "Crying",
-       "A new number's claim"
+       "Crying"
       ]
      },
      "right": {
-      "title": "Better",
+      "title": "Fact",
       "items": [
-       "Call the saved number",
-       "Ask the family word"
+       "Call a known number"
       ]
      },
      "bad_left": true,
      "beats": [
-      "voice",
-      "Calling"
+      "familiar voice",
+      "crying",
+      "number you know"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s14",
      "v": "points",
-     "say": "The FTC flags how they want payment: a wire transfer, cryptocurrency, or gift cards with the numbers read out. These are hard to reverse.",
+     "say": "The FTC flags how they want paying: a wire transfer, cryptocurrency, or gift card numbers read aloud.",
      "title": "RED-FLAG PAYMENTS",
      "items": [
       "Wire transfer",
       "Cryptocurrency",
-      "Gift card numbers",
-      "Hard to reverse"
+      "Gift card numbers"
      ],
      "beats": [
-      "wire",
+      "wire transfer",
       "cryptocurrency",
-      "gift",
-      "reverse"
+      "gift card"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s15",
+     "v": "stat",
+     "say": "All three share one trait: once the money leaves, it is hard to reverse. That is the attraction.",
+     "value": "3 RED FLAGS",
+     "label": "payment methods that are hard to reverse",
+     "beats": [
+      "all three",
+      "money leaves",
+      "hard to reverse"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s16",
      "v": "flow",
-     "say": "Three pressures tend to arrive together: urgency, fear and secrecy. When you notice them, stop before you do anything.",
+     "say": "Three pressures tend to arrive together: urgency, fear and secrecy. Notice them, and stop before acting.",
      "title": "THREE PRESSURES",
      "nodes": [
       "Urgency",
@@ -230,23 +336,52 @@
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s17",
+     "v": "compare",
+     "say": "Myth: keeping the secret protects your relative. Fact: telling someone is the fastest way to check.",
+     "title": "SECRECY IS THE TELL",
+     "left": {
+      "title": "Myth",
+      "items": [
+       "Keep it secret",
+       "Act alone"
+      ]
+     },
+     "right": {
+      "title": "Fact",
+      "items": [
+       "Tell someone",
+       "Check together"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "keeping the secret",
+      "telling someone",
+      "fastest way"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s18",
      "v": "terminal",
-     "say": "Video calls can be faked too. A Vietnamese newspaper lists signs: very short calls, a stiff face, sound out of step, then a weak signal cut-off.",
+     "say": "Video can be faked too. One newspaper lists four signs: a short call, a stiff face, mismatched sound, a sudden cut-off.",
      "title": "SUSPECT VIDEO CALL",
      "nodes": [
       "Short",
       "Stiff",
-      "Out of step"
+      "Out of step",
+      "Cut off"
      ],
      "caption": "From Nhan Dan newspaper",
      "beats": [
-      "short",
-      "face",
-      "sound",
-      "signal"
+      "short call",
+      "stiff face",
+      "mismatched sound",
+      "cut-off"
      ],
      "term": {
-      "title": "signs to watch",
+      "title": "illustration",
       "cwd": "~",
       "lines": [
        {
@@ -266,34 +401,36 @@
      "src": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "But don't rely on your ears and eyes. In 2026 the FBI warned that AI-cloned voices can sound nearly identical to the real one.",
+     "say": "Myth: you can spot a fake by ear. Fact: in two thousand twenty-six, the FBI warned clones sound nearly identical.",
      "title": "DON'T TRUST YOUR EAR",
      "left": {
-      "title": "Senses only",
+      "title": "Myth",
       "items": [
        "Listen for tone",
        "Hunt visual flaws"
       ]
      },
      "right": {
-      "title": "Verify",
+      "title": "Fact",
       "items": [
-       "Call back yourself",
-       "Ask another relative"
+       "Nearly identical",
+       "Verify instead"
       ]
      },
      "bad_left": true,
      "beats": [
-      "ears",
-      "identical"
+      "by ear",
+      "two thousand twenty-six",
+      "nearly identical"
      ],
-     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
-     "layer": "expert"
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Don't argue with a suspect caller or try to trap them. Hanging up is enough. The longer you talk, the longer they can push.",
+     "say": "So don't argue with a suspect caller or try to trap them. Doubt it, hang up, call back yourself.",
      "title": "DON'T DEBATE",
      "nodes": [
       "Doubt it",
@@ -303,37 +440,93 @@
      "caption": "Our own advice",
      "beats": [
       "argue",
-      "Hanging",
-      "push"
+      "hang up",
+      "call back yourself"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s21",
+     "v": "quote",
+     "say": "The longer you stay on the line, the longer they can push. Hanging up is never rude here.",
+     "tag": "OUR ADVICE",
+     "text": "Hanging up is enough.",
+     "beats": [
+      "on the line",
+      "push",
+      "never rude"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Go deeper: why callbacks work",
+   "title": "Steps one and two: hang up, call back",
    "scenes": [
     {
+     "id": "s22",
+     "v": "quote",
+     "say": "Step one: hang up. Step two: call back on a number you already saved, never one they give.",
+     "tag": "STEPS 1 AND 2",
+     "text": "Hang up. Call the saved number.",
+     "beats": [
+      "step one",
+      "step two",
+      "already saved"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s23",
      "v": "flow",
-     "say": "The principle is a second channel. The scammer controls the incoming call, but a call you place to a saved number takes another path.",
+     "say": "The principle is a second channel. The scammer controls their incoming call, not a call you place yourself.",
      "title": "SWITCH CHANNELS",
      "nodes": [
       "Hang up",
-      "Dial the saved number",
+      "Dial saved number",
       "Hear the real person"
      ],
      "caption": "Never use a number they give you",
      "beats": [
-      "channel",
-      "call",
-      "saved"
+      "second channel",
+      "incoming call",
+      "you place yourself"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
      "layer": "expert"
     },
     {
+     "id": "s24",
+     "v": "compare",
+     "say": "Compare the two paths. Redialing their number reaches them again. Your saved number reaches the real person.",
+     "title": "TWO PATHS",
+     "left": {
+      "title": "Their number",
+      "items": [
+       "Reaches the scammer",
+       "Same script"
+      ]
+     },
+     "right": {
+      "title": "Saved number",
+      "items": [
+       "Reaches the real person",
+       "Your own channel"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "two paths",
+      "redialing",
+      "real person"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+     "layer": "expert"
+    },
+    {
+     "id": "s25",
      "v": "points",
-     "say": "Can't reach them? The FTC advises going through another family member or their friends. Silence on the line is no reason to pay.",
+     "say": "Can't reach them? The FTC suggests another family member or their friends. Silence is no reason to pay.",
      "title": "IF THEY DON'T ANSWER",
      "items": [
       "Try another relative",
@@ -341,28 +534,119 @@
       "Don't pay yet"
      ],
      "beats": [
-      "family",
+      "family member",
       "friends",
-      "pay"
+      "no reason to pay"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
      "layer": "expert"
     },
     {
-     "v": "stat",
-     "say": "The FBI advises agreeing on 1 secret word or phrase with your family to verify identity. Set it on a calm day, not during a crisis.",
-     "value": "1 SECRET WORD",
-     "label": "agreed by the family to verify identity",
+     "id": "s26",
+     "v": "terminal",
+     "say": "Voice messages too. The FBI advises finding the number yourself and not switching apps before you verify.",
+     "title": "A VOICE MESSAGE",
+     "nodes": [
+      "Voice note",
+      "Look it up",
+      "Stay put"
+     ],
+     "caption": "A made-up example",
      "beats": [
-      "1",
-      "calm"
+      "voice messages",
+      "number yourself",
+      "switching apps"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Voice note: \"New number, text me here\""
+       },
+       {
+        "out": "→ look up the saved number"
+       },
+       {
+        "out": "→ call it, don't switch apps"
+       }
+      ]
+     },
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
+     "layer": "expert"
+    },
+    {
+     "id": "s27",
+     "v": "flow",
+     "say": "A caller claiming to be your bank gets the same treatment: hang up, look up the number, call directly.",
+     "title": "SAME FOR FAKE BANKS",
+     "nodes": [
+      "Hang up",
+      "Look up the number",
+      "Call directly"
+     ],
+     "caption": "Ignore the number they give",
+     "beats": [
+      "your bank",
+      "look up the number",
+      "call directly"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
+     "id": "s28",
+     "v": "points",
+     "say": "And from the FBI: never share two-factor codes, and never send money or gift cards before verifying.",
+     "title": "NEVER HAND OVER",
+     "items": [
+      "Two-factor codes",
+      "Money or gift cards",
+      "Anything, unverified"
+     ],
+     "beats": [
+      "two-factor codes",
+      "gift cards",
+      "before verifying"
+     ],
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
+    }
+   ]
+  },
+  {
+   "title": "Step three: the secret word",
+   "scenes": [
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Step three: the FBI advises agreeing on one secret word or phrase to verify your family's identity.",
+     "value": "1 SECRET WORD",
+     "label": "agreed by the family to verify identity",
+     "beats": [
+      "step three",
+      "one secret word",
+      "identity"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "Set it on a calm day, face to face, not in the middle of a crisis.",
+     "tag": "WHEN TO SET IT",
+     "text": "On a calm day, not in a crisis.",
+     "beats": [
+      "calm day",
+      "face to face",
+      "crisis"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s31",
      "v": "compare",
-     "say": "Our suggestion: pick a phrase nobody can guess from your profile. Skip birthdays and pet names you've posted publicly.",
+     "say": "Our suggestion: pick a phrase nobody can guess from your profile. Skip birthdays, pet names and plates.",
      "title": "CHOOSING THE WORD",
      "left": {
       "title": "Guessable",
@@ -382,61 +666,86 @@
      },
      "bad_left": true,
      "beats": [
-      "guess",
-      "birthdays"
+      "nobody can guess",
+      "birthdays",
+      "pet names"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "What about voice messages? The FBI advises looking up the number yourself, and not moving to another app until you've verified the sender.",
-     "tag": "VOICE MESSAGES",
-     "text": "Find the number yourself. Don't switch apps yet.",
-     "beats": [
-      "number",
-      "app"
-     ],
-     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Also from the FBI: never share two-factor codes, and don't send money or gift cards to anyone you haven't verified.",
-     "title": "NEVER HAND OVER",
-     "items": [
-      "Two-factor codes",
-      "Money or gift cards",
-      "Before verifying"
-     ],
-     "beats": [
-      "codes",
-      "money",
-      "verified"
-     ],
-     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
-    },
-    {
+     "id": "s32",
      "v": "flow",
-     "title": "SAME FOR FAKE BANKS",
+     "say": "Setting it takes three moves: choose a phrase together, say it aloud once, and never type it anywhere.",
+     "title": "SET IT TONIGHT",
      "nodes": [
-      "Hang up",
-      "Look up the number",
-      "Call directly",
-      "Ignore their number"
+      "Choose together",
+      "Say it aloud",
+      "Never type it"
      ],
-     "say": "A caller claiming to be your bank gets the same treatment. The FBI advises hanging up, looking up the contact and calling directly.",
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "caption": "Our own suggestion",
      "beats": [
-      "hanging",
-      "looking",
-      "directly"
+      "three moves",
+      "say it aloud",
+      "never type it"
      ],
-     "layer": "expert"
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s33",
+     "v": "terminal",
+     "say": "Here is a made-up call: you ask for the word, and the caller dodges with another excuse.",
+     "title": "THE WORD AT WORK",
+     "nodes": [
+      "Ask",
+      "Dodge",
+      "Hang up"
+     ],
+     "caption": "A made-up example",
+     "beats": [
+      "made-up call",
+      "ask for the word",
+      "dodges"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "You: \"What's our word?\""
+       },
+       {
+        "out": "Caller: \"There's no time!\""
+       },
+       {
+        "out": "→ hang up, call the saved number"
+       }
+      ]
+     },
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "A dodge, an excuse or a wrong answer all lead to the same move: hang up and call back.",
+     "title": "NO WORD, NO MONEY",
+     "nodes": [
+      "Wrong answer",
+      "Hang up",
+      "Call back"
+     ],
+     "caption": "Same move every time",
+     "beats": [
+      "wrong answer",
+      "same move",
+      "call back"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s35",
      "v": "compare",
-     "say": "A secret word has limits too. Sent in a chat, it can be read by whoever takes over the account. Share it aloud and change it if exposed.",
+     "say": "The word has limits too. Sent in a chat, it can be read by whoever takes over that account.",
      "title": "KEEP THE WORD SAFE",
      "left": {
       "title": "Leaks easily",
@@ -456,90 +765,126 @@
      },
      "bad_left": true,
      "beats": [
-      "chat",
-      "aloud",
-      "change"
+      "limits",
+      "sent in a chat",
+      "takes over"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
+    },
+    {
+     "id": "s36",
+     "v": "points",
+     "say": "Who needs the word? Everyone who might get the call: parents, grandparents and older children.",
+     "title": "WHO KNOWS THE WORD",
+     "items": [
+      "Parents",
+      "Grandparents",
+      "Older children"
+     ],
+     "beats": [
+      "who needs",
+      "parents",
+      "older children"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "A 10 minute setup",
+   "title": "A ten minute setup",
    "scenes": [
     {
+     "id": "s37",
      "v": "flow",
-     "say": "An assumed 10 minute plan: 3 minutes to set the word, 3 to save family numbers, and 4 to rehearse one fake call.",
+     "say": "An assumed ten minute plan: three minutes for the word, three to save numbers, four to rehearse.",
      "title": "3 + 3 + 4 = 10",
      "nodes": [
       "3 min: the word",
-      "3 min: save numbers",
+      "3 min: numbers",
       "4 min: rehearse"
      ],
      "caption": "Assumed, adjust to your family",
      "beats": [
-      "3",
-      "save",
-      "4"
+      "ten minute plan",
+      "save numbers",
+      "four to rehearse"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s38",
      "v": "points",
-     "say": "The FBI also advises limiting your image and voice online, making social accounts private, and keeping followers to people you know.",
-     "title": "LESS RAW MATERIAL",
+     "say": "Save numbers you can verify: each close relative, a friend of each, and your bank's official line.",
+     "title": "NUMBERS TO SAVE",
      "items": [
-      "Post less voice, video",
-      "Private accounts",
-      "Known followers only"
+      "Each close relative",
+      "A friend of each",
+      "Your bank's official line"
      ],
      "beats": [
-      "voice",
-      "private",
-      "know"
+      "close relative",
+      "a friend of each",
+      "official line"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s39",
      "v": "compare",
-     "say": "Be honest about limits: privacy settings reduce the material, but promise nothing. Your voice may already be somewhere else.",
-     "title": "THE LIMITS",
+     "say": "The FBI also advises posting less voice and video, private accounts, and only followers you know.",
+     "title": "LESS RAW MATERIAL",
      "left": {
-      "title": "Privacy settings",
+      "title": "Public by default",
       "items": [
-       "Lower the risk",
-       "No guarantee"
+       "Open accounts",
+       "Lots of voice clips"
       ]
      },
      "right": {
-      "title": "Add verification",
+      "title": "Locked down",
       "items": [
-       "Call back",
-       "Secret word"
+       "Private accounts",
+       "Known followers only"
       ]
      },
      "bad_left": true,
      "beats": [
-      "privacy",
-      "nothing"
+      "less voice",
+      "private accounts",
+      "followers you know"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s40",
+     "v": "stat",
+     "say": "Be honest about limits: privacy settings shrink the raw material, but they guarantee nothing at all.",
+     "value": "NO GUARANTEE",
+     "label": "privacy lowers risk; verification still needed",
+     "beats": [
+      "limits",
+      "raw material",
+      "guarantee nothing"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "terminal",
-     "say": "Rehearse with older relatives. You play the caller asking for money, and they practise one sentence and then hang up.",
+     "say": "Rehearse with older relatives. You play the caller asking for money; they say one line and hang up.",
      "title": "A REHEARSED LINE",
      "nodes": [
       "Listen",
-      "One sentence",
+      "One line",
       "Hang up"
      ],
      "caption": "Practise while calm",
      "beats": [
-      "practise",
-      "hang"
+      "rehearse",
+      "one line",
+      "hang up"
      ],
      "term": {
       "title": "illustration",
@@ -559,8 +904,26 @@
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s42",
+     "v": "points",
+     "say": "Keep that line short enough to say while scared: I'll call you back. Then switch roles and repeat.",
+     "title": "PRACTISE IT",
+     "items": [
+      "\"I'll call you back\"",
+      "Switch roles",
+      "Repeat once more"
+     ],
+     "beats": [
+      "short enough",
+      "call you back",
+      "switch roles"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s43",
      "v": "flow",
-     "say": "Put 1 note by the home phone or on a lock screen: hang up, call the saved number, ask the word. Never write the word itself.",
+     "say": "Then put one card by the home phone: hang up, call the saved number, ask the word.",
      "title": "A CARD BY THE PHONE",
      "nodes": [
       "Hang up",
@@ -569,20 +932,21 @@
      ],
      "caption": "The word is not on the card",
      "beats": [
-      "note",
-      "call",
-      "ask"
+      "one card",
+      "saved number",
+      "ask the word"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "If money went out",
+   "title": "If money already went out",
    "scenes": [
     {
+     "id": "s44",
      "v": "flow",
-     "say": "If money already left: contact your bank or payment service at once, keep the evidence, then report it to the authorities.",
+     "say": "If money already left, contact your bank or payment service at once, keep the evidence, then report it.",
      "title": "ACT FAST",
      "nodes": [
       "Call the bank",
@@ -593,13 +957,14 @@
      "beats": [
       "bank",
       "evidence",
-      "report"
+      "report it"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s45",
      "v": "points",
-     "say": "In the US, the FTC takes reports at ReportFraud.ftc.gov and the FBI at ic3.gov. Elsewhere, go to your local police.",
+     "say": "In the US, report at ReportFraud.ftc.gov or the FBI's ic3.gov. Elsewhere, go to your local police.",
      "title": "WHERE TO REPORT",
      "items": [
       "US: ReportFraud.ftc.gov",
@@ -609,25 +974,56 @@
      "beats": [
       "ReportFraud",
       "ic3",
-      "police"
+      "local police"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s46",
      "v": "quote",
-     "say": "Watch for the second scam. In 2026 the FBI warned of impostors posing as them and promising victims their money back.",
+     "say": "Then watch for a second scam. In two thousand twenty-six the FBI warned of impostors promising money back.",
      "tag": "THE SECOND SCAM",
      "text": "Never pay to recover lost money.",
      "beats": [
-      "scam",
-      "money"
+      "second scam",
+      "impostors",
+      "money back"
      ],
      "src": "https://www.ic3.gov/PSA/2026/PSA260720",
      "layer": "expert"
     },
     {
+     "id": "s47",
+     "v": "compare",
+     "say": "Their pitch: pay a fee and we recover your money. Your answer: never pay to recover lost money.",
+     "title": "THE RECOVERY PITCH",
+     "left": {
+      "title": "Their pitch",
+      "items": [
+       "Pay a fee",
+       "We get it back"
+      ]
+     },
+     "right": {
+      "title": "Your answer",
+      "items": [
+       "Never pay to recover",
+       "Report the contact"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "their pitch",
+      "pay a fee",
+      "never pay"
+     ],
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+     "layer": "expert"
+    },
+    {
+     "id": "s48",
      "v": "points",
-     "say": "Send your parents three short lines: a familiar voice can be faked, hang up and call back, and never pay before you verify.",
+     "say": "Then send your parents three short lines: voices can be faked, hang up and call back, verify before paying.",
      "title": "A MESSAGE FOR PARENTS",
      "items": [
       "Voices can be faked",
@@ -635,47 +1031,75 @@
       "Verify before paying"
      ],
      "beats": [
+      "three short lines",
       "faked",
-      "call back",
-      "verify"
+      "verify before paying"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Recap",
+   "title": "From tonight, a cloned voice can't rush your family",
    "scenes": [
     {
+     "id": "s49",
+     "v": "quote",
+     "say": "Next episode: emails that secretly command AI. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: emails that command AI",
+     "beats": [
+      "next episode",
+      "command AI",
+      "subscribe"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s50",
      "v": "flow",
-     "say": "To recap: a familiar voice is not proof. Hang up, call the saved number yourself, and ask for the family's secret word.",
+     "say": "To recap: a familiar voice is not proof. Hang up, call the saved number, and ask the secret word.",
      "title": "RECAP",
      "nodes": [
       "Hang up",
       "Call saved number",
-      "Ask the secret word"
+      "Ask secret word"
      ],
      "caption": "Three steps, in order",
      "beats": [
-      "hang",
-      "call",
-      "secret"
+      "to recap",
+      "saved number",
+      "secret word"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "So your child's voice asks for money now: do you send it? Not yet. Try this tonight: set a secret word with your family.",
+     "say": "Try this tonight: set a secret word, save family numbers, and share these three steps with your parents.",
      "title": "TRY THIS TONIGHT",
      "items": [
-      "Don't send yet",
       "Set a secret word",
       "Save family numbers",
-      "Share with parents"
+      "Share the 3 steps"
      ],
      "beats": [
-      "money",
-      "secret"
+      "try this tonight",
+      "save family numbers",
+      "your parents"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Three seconds of audio can copy a voice, but next time, one secret word still stops the call.",
+     "tag": "TAKEAWAY",
+     "text": "3 seconds to copy. 1 word to stop.",
+     "beats": [
+      "three seconds",
+      "next time",
+      "stops the call"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }

@@ -17,131 +17,223 @@
  },
  "chapters": [
   {
-   "title": "Pengantar",
+   "title": "Tiga detik atau satu kata",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Suara anak Anda memohon uang. Kirim dalam 1 menit? Di akhir video, Anda punya 3 langkah untuk menghentikan telepon bersuara tiruan.",
+     "say": "Sebuah lab meniru suara dari 3 detik audio. Bisakah satu kata sandi tetap menghentikan teleponnya?",
      "lines": [
-      "SUARA ANAK ANDA",
-      "KIRIM UANG?"
+      "3 DETIK AUDIO",
+      "1 KATA SANDI?"
      ],
      "tag": "PENIPUAN SUARA TIRUAN AI",
-     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+     "hook": {
+      "from": 3,
+      "from_label": "DETIK AUDIO (LAB)",
+      "to": 1,
+      "to_label": "KATA SANDI"
+     },
+     "beats": [
+      "3 detik",
+      "audio",
+      "satu kata sandi"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
     },
     {
+     "id": "s02",
      "v": "terminal",
-     "say": "Ilustrasi sebuah panggilan: nomor tak dikenal, suara panik bilang ada kecelakaan, uang dibutuhkan sekarang, tolong jangan beri tahu siapa pun.",
+     "say": "Bayangkan telepon rekaan ini: nomor asing, suara panik, kecelakaan, dan permintaan uang sekarang juga.",
      "title": "TELEPON TENGAH MALAM",
      "nodes": [
+      "Nomor asing",
       "Panik",
-      "Uang",
-      "Rahasia"
+      "Uang sekarang"
      ],
      "caption": "Bukan rekaman asli",
      "beats": [
-      "panik",
-      "uang",
-      "beri tahu"
+      "telepon rekaan",
+      "suara panik",
+      "uang sekarang"
      ],
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Nomor tak dikenal memanggil…"
+        "out": "Nomor asing menelepon…"
        },
        {
         "out": "\"Aku kecelakaan!\""
        },
        {
         "out": "\"Kirim uang sekarang!\""
-       },
-       {
-        "out": "\"Jangan bilang siapa-siapa.\""
        }
       ]
      },
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
-    }
-   ]
-  },
-  {
-   "title": "Cara kerjanya",
-   "scenes": [
+    },
     {
-     "v": "quote",
-     "say": "Komisi Perdagangan Federal AS, FTC, memperingatkan bahwa penipu hanya perlu klip audio pendek suara kerabat dan program peniru suara.",
-     "tag": "PERINGATAN FTC, 2023",
-     "text": "Klip pendek ditambah perangkat peniru suara.",
+     "id": "s03",
+     "v": "points",
+     "say": "Lalu ada kelanjutannya: tolong, jangan bilang siapa-siapa. Panik, uang, dan diam datang bersamaan, dalam satu tarikan napas.",
+     "title": "NASKAH YANG SAMA",
+     "items": [
+      "Panik",
+      "Uang",
+      "Diam-diam"
+     ],
      "beats": [
-      "klip",
-      "program"
+      "jangan bilang siapa-siapa",
+      "uang, dan diam",
+      "satu tarikan napas"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s04",
+     "v": "compare",
+     "say": "Mitosnya: hanya orang lugu yang tertipu. Faktanya: telepon ini dirancang untuk mendesak siapa saja.",
+     "title": "MITOS ATAU FAKTA?",
+     "left": {
+      "title": "Mitos",
+      "items": [
+       "Hanya orang lugu tertipu"
+      ]
+     },
+     "right": {
+      "title": "Fakta",
+      "items": [
+       "Dirancang mendesak siapa saja"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Mitosnya",
+      "orang lugu",
+      "mendesak siapa saja"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s05",
      "v": "flow",
-     "say": "Klip itu bisa berasal dari konten yang diunggah secara daring. Perangkat lunak lalu membuat suara tiruan, dan telepon darurat pun dimulai.",
+     "say": "Di akhir, Anda punya tiga langkah: tutup telepon, hubungi nomor tersimpan, dan tanyakan kata sandi.",
+     "title": "3 LANGKAH",
+     "nodes": [
+      "Tutup telepon",
+      "Nomor tersimpan",
+      "Tanya kata sandi"
+     ],
+     "caption": "Tiga langkah menghentikan telepon",
+     "beats": [
+      "tiga langkah",
+      "nomor tersimpan",
+      "kata sandi"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    }
+   ]
+  },
+  {
+   "title": "Cara kerja telepon tiruan",
+   "scenes": [
+    {
+     "id": "s06",
+     "v": "quote",
+     "say": "Komisi Perdagangan Federal Amerika, FTC, memperingatkan: penipu hanya butuh klip suara singkat dan perangkat lunak peniru.",
+     "tag": "PERINGATAN FTC, 2023",
+     "text": "Klip singkat plus perangkat peniru suara.",
+     "beats": [
+      "Komisi Perdagangan Federal",
+      "klip suara singkat",
+      "perangkat lunak peniru"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s07",
+     "v": "flow",
+     "say": "Klip itu bisa berasal dari video yang diunggah daring. Perangkat lunak membuat suara mirip. Lalu telepon dimulai.",
      "title": "DARI KLIP KE TELEPON",
      "nodes": [
-      "Suara diunggah daring",
+      "Suara diunggah",
       "Perangkat peniru",
       "Telepon darurat"
      ],
      "caption": "Menurut peringatan FTC",
      "beats": [
-      "daring",
-      "Perangkat lunak",
-      "telepon"
+      "diunggah daring",
+      "suara mirip",
+      "telepon dimulai"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s08",
      "v": "stat",
-     "say": "Sebuah makalah penelitian 2023 mensintesis suara penutur yang belum dikenal model dari sampel 3 detik. Itu hasil lab, bukan alat penipuan.",
+     "say": "Satu makalah riset tahun dua ribu dua puluh tiga menyintesis suara pembicara yang belum dikenal dari sampel tiga detik.",
      "value": "3 DETIK",
      "label": "sampel suara dalam studi 2023",
      "beats": [
-      "3",
-      "lab"
+      "makalah riset",
+      "pembicara yang belum dikenal",
+      "sampel tiga detik"
      ],
      "src": "https://arxiv.org/abs/2301.02111"
     },
     {
+     "id": "s09",
+     "v": "quote",
+     "say": "Tetap proporsional: itu hasil laboratorium, bukan bukti kemampuan setiap alat penipuan.",
+     "tag": "BATAS YANG JUJUR",
+     "text": "Hasil lab, bukan alat penipu.",
+     "beats": [
+      "proporsional",
+      "hasil laboratorium",
+      "alat penipuan"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
+    },
+    {
+     "id": "s10",
      "v": "points",
-     "say": "FBI menyebut tiga penggunaan: menyamar sebagai kerabat yang sedang krisis, menyamar sebagai tokoh publik, dan memakai audio tiruan untuk masuk ke rekening bank.",
-     "title": "3 MODUS MENURUT FBI",
+     "say": "FBI menyebut tiga penggunaan: menyamar sebagai kerabat dalam krisis, tokoh publik, dan akses ke bank.",
+     "title": "3 PENGGUNAAN MENURUT FBI",
      "items": [
       "Kerabat dalam krisis",
       "Tokoh publik",
       "Akses rekening bank"
      ],
      "beats": [
-      "kerabat",
-      "publik",
-      "bank"
+      "kerabat dalam krisis",
+      "tokoh publik",
+      "akses ke bank"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s11",
      "v": "quote",
-     "say": "FBI juga menulis bahwa penjahat memakai klip pendek suara orang tercinta untuk meminta uang segera atau menuntut tebusan.",
+     "say": "FBI menambahkan: pelaku memakai klip singkat suara orang tersayang untuk menuntut uang atau tebusan.",
      "tag": "PERINGATAN DESEMBER 2024",
-     "text": "Suara orang tercinta: uang segera, atau tebusan.",
+     "text": "Suara orang tersayang, uang sekarang, atau tebusan.",
      "beats": [
-      "uang",
+      "klip singkat",
+      "suara orang tersayang",
       "tebusan"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "Mengapa orang pintar pun terkecoh? Telepon darurat mendesak Anda memutuskan saat itu juga, sebelum sempat mengecek ke siapa pun.",
-     "title": "BUKAN SOAL MUDAH PERCAYA",
+     "say": "Mengapa orang cerdas tertipu? Di dalam telepon Anda memutuskan sendirian dan ketakutan. Sesudahnya, Anda bisa berpikir.",
+     "title": "BUKAN SOAL LUGU",
      "left": {
-      "title": "Selama telepon",
+      "title": "Di dalam telepon",
       "items": [
        "Putuskan sekarang",
        "Sendirian",
@@ -149,227 +241,419 @@
       ]
      },
      "right": {
-      "title": "Setelah ditutup",
+      "title": "Setelah menutup",
       "items": [
        "Ada waktu berpikir",
-       "Bisa bertanya",
+       "Tanya orang lain",
        "Lebih tenang"
       ]
      },
      "bad_left": true,
      "beats": [
-      "darurat",
-      "mengecek"
+      "orang cerdas",
+      "sendirian dan ketakutan",
+      "bisa berpikir"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     }
    ]
   },
   {
-   "title": "Tanda bahaya",
+   "title": "Mitos lawan fakta: tanda bahaya",
    "scenes": [
     {
+     "id": "s13",
      "v": "compare",
-     "say": "Suara bukanlah bukti. Suara yang akrab dan tangisan tidak menunjukkan siapa peneleponnya. Menelepon nomor yang sudah Anda kenal memberi tahu lebih banyak.",
-     "title": "APA YANG JADI BUKTI?",
+     "say": "Mitos: suara akrab dan tangisan membuktikan siapa penelepon. Fakta: menelepon nomor yang Anda kenal lebih membuktikan.",
+     "title": "APA YANG DIANGGAP BUKTI?",
      "left": {
-      "title": "Belum cukup",
+      "title": "Mitos",
       "items": [
        "Suara akrab",
-       "Tangisan",
-       "Klaim dari nomor baru"
+       "Tangisan"
       ]
      },
      "right": {
-      "title": "Lebih baik",
+      "title": "Fakta",
       "items": [
-       "Hubungi nomor tersimpan",
-       "Tanyakan sandi keluarga"
+       "Telepon nomor dikenal"
       ]
      },
      "bad_left": true,
      "beats": [
-      "Suara",
-      "Menelepon"
+      "suara akrab",
+      "tangisan",
+      "nomor yang Anda kenal"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s14",
      "v": "points",
-     "say": "FTC menandai cara pembayaran yang diminta: transfer kawat, kripto, atau kartu hadiah yang nomornya dibacakan. Uangnya sulit ditarik kembali.",
-     "title": "PEMBAYARAN MENCURIGAKAN",
+     "say": "FTC menandai cara bayar yang diminta: transfer kawat, mata uang kripto, atau nomor kartu hadiah yang dibacakan.",
+     "title": "PEMBAYARAN BERBAHAYA",
      "items": [
       "Transfer kawat",
       "Mata uang kripto",
-      "Nomor kartu hadiah",
-      "Sulit dibatalkan"
+      "Nomor kartu hadiah"
      ],
      "beats": [
-      "kawat",
-      "kripto",
-      "hadiah",
-      "kembali"
+      "transfer kawat",
+      "mata uang kripto",
+      "kartu hadiah"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s15",
+     "v": "stat",
+     "say": "Ketiganya punya satu sifat: setelah uang keluar, sulit dibatalkan. Itulah daya tariknya bagi penipu.",
+     "value": "3 TANDA BAHAYA",
+     "label": "cara bayar yang sulit dibatalkan",
+     "beats": [
+      "Ketiganya",
+      "uang keluar",
+      "sulit dibatalkan"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s16",
      "v": "flow",
-     "say": "Tiga tekanan cenderung datang bersamaan: desakan, ketakutan, dan kerahasiaan. Saat Anda menyadarinya, berhenti sebelum melakukan apa pun.",
+     "say": "Tiga tekanan biasanya datang bersamaan: desakan waktu, rasa takut, dan diam-diam. Kenali, lalu berhenti sebelum bertindak.",
      "title": "TIGA TEKANAN",
      "nodes": [
       "Desakan",
-      "Ketakutan",
-      "Kerahasiaan"
+      "Takut",
+      "Diam-diam"
      ],
      "caption": "Alat bantu ingat kami, bukan aturan resmi",
      "beats": [
-      "desakan",
-      "ketakutan",
-      "kerahasiaan"
+      "desakan waktu",
+      "rasa takut",
+      "diam-diam"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s17",
+     "v": "compare",
+     "say": "Mitos: menutup mulut melindungi kerabat. Fakta: memberi tahu orang lain adalah cara tercepat untuk memeriksa.",
+     "title": "DIAM-DIAM ADALAH CIRINYA",
+     "left": {
+      "title": "Mitos",
+      "items": [
+       "Tutup mulut",
+       "Bertindak sendiri"
+      ]
+     },
+     "right": {
+      "title": "Fakta",
+      "items": [
+       "Beri tahu orang",
+       "Periksa bersama"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "menutup mulut",
+      "memberi tahu orang lain",
+      "cara tercepat"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s18",
      "v": "terminal",
-     "say": "Panggilan video juga bisa dipalsukan. Sebuah koran Vietnam mendaftar tandanya: durasi sangat pendek, wajah kaku, suara tidak selaras, lalu putus dengan alasan sinyal lemah.",
-     "title": "VIDEO MENCURIGAKAN",
+     "say": "Video juga bisa dipalsukan. Satu surat kabar menyebut empat tanda: durasi pendek, wajah kaku, suara tak sinkron, tiba-tiba terputus.",
+     "title": "VIDEO CALL MENCURIGAKAN",
      "nodes": [
       "Pendek",
       "Kaku",
-      "Tak selaras"
+      "Tak sinkron",
+      "Terputus"
      ],
-     "caption": "Dari koran Nhan Dan",
+     "caption": "Dari surat kabar Nhan Dan",
      "beats": [
-      "pendek",
-      "wajah",
-      "suara",
-      "sinyal"
+      "durasi pendek",
+      "wajah kaku",
+      "suara tak sinkron",
+      "terputus"
      ],
      "term": {
-      "title": "tanda yang perlu diamati",
+      "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
         "out": "• hanya beberapa detik"
        },
        {
-        "out": "• wajah kaku dan datar"
+        "out": "• wajah kaku, datar"
        },
        {
-        "out": "• suara tidak selaras"
+        "out": "• suara tak sinkron"
        },
        {
-        "out": "• \"sinyal jelek\", lalu putus"
+        "out": "• \"sinyal buruk\", ditutup"
        }
       ]
      },
      "src": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Namun jangan mengandalkan telinga dan mata. Pada 2026, FBI memperingatkan bahwa suara tiruan AI bisa terdengar hampir identik dengan aslinya.",
+     "say": "Mitos: tiruan bisa dikenali lewat telinga. Fakta: tahun dua ribu dua puluh enam, FBI memperingatkan suara tiruan hampir identik.",
      "title": "JANGAN PERCAYA TELINGA",
      "left": {
-      "title": "Hanya pancaindra",
+      "title": "Mitos",
       "items": [
-       "Simak nada suara",
+       "Dengar nada bicara",
        "Cari cacat visual"
       ]
      },
      "right": {
-      "title": "Verifikasi",
+      "title": "Fakta",
       "items": [
-       "Telepon balik sendiri",
-       "Tanya kerabat lain"
+       "Hampir identik",
+       "Verifikasi saja"
       ]
      },
      "bad_left": true,
      "beats": [
-      "telinga",
-      "identik"
+      "lewat telinga",
+      "dua ribu dua puluh enam",
+      "hampir identik"
      ],
-     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
-     "layer": "expert"
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Jangan berdebat dengan penelepon mencurigakan atau mencoba menjebaknya. Menutup telepon sudah cukup. Makin lama bicara, makin lama ia bisa mendesak.",
+     "say": "Jadi jangan berdebat dengan penelepon mencurigakan atau menjebaknya. Ragukan, tutup telepon, telepon balik sendiri.",
      "title": "JANGAN BERDEBAT",
      "nodes": [
-      "Merasa ragu",
+      "Ragukan",
       "Tutup telepon",
       "Hubungi balik sendiri"
      ],
-     "caption": "Saran dari kami",
+     "caption": "Saran kami sendiri",
      "beats": [
       "berdebat",
-      "Menutup",
-      "mendesak"
+      "tutup telepon",
+      "telepon balik sendiri"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s21",
+     "v": "quote",
+     "say": "Makin lama Anda tetap di telepon, makin lama mereka bisa menekan. Menutup telepon di sini tidak pernah kasar.",
+     "tag": "SARAN KAMI",
+     "text": "Menutup telepon sudah cukup.",
+     "beats": [
+      "di telepon",
+      "menekan",
+      "tidak pernah kasar"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Lebih dalam: mengapa telepon balik ampuh",
+   "title": "Langkah satu dan dua: tutup, telepon balik",
    "scenes": [
     {
+     "id": "s22",
+     "v": "quote",
+     "say": "Langkah satu: tutup telepon. Langkah dua: telepon balik ke nomor yang sudah Anda simpan, bukan nomor dari mereka.",
+     "tag": "LANGKAH 1 DAN 2",
+     "text": "Tutup. Telepon nomor tersimpan.",
+     "beats": [
+      "Langkah satu",
+      "Langkah dua",
+      "sudah Anda simpan"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s23",
      "v": "flow",
-     "say": "Prinsipnya adalah jalur kedua. Penipu menguasai panggilan yang masuk, tetapi panggilan yang Anda buat ke nomor tersimpan lewat jalur lain.",
-     "title": "GANTI JALUR",
+     "say": "Prinsipnya adalah saluran kedua. Penipu mengendalikan panggilan masuknya, bukan panggilan yang Anda lakukan sendiri.",
+     "title": "GANTI SALURAN",
      "nodes": [
       "Tutup telepon",
       "Hubungi nomor tersimpan",
       "Dengar orang aslinya"
      ],
-     "caption": "Jangan pakai nomor pemberian mereka",
+     "caption": "Jangan pakai nomor dari mereka",
      "beats": [
-      "jalur",
-      "panggilan",
-      "tersimpan"
+      "saluran kedua",
+      "panggilan masuknya",
+      "Anda lakukan sendiri"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
      "layer": "expert"
     },
     {
+     "id": "s24",
+     "v": "compare",
+     "say": "Bandingkan dua jalur. Menelepon ulang nomor mereka menyambung ke mereka lagi. Nomor tersimpan menyambung ke orang aslinya.",
+     "title": "DUA JALUR",
+     "left": {
+      "title": "Nomor mereka",
+      "items": [
+       "Tersambung ke penipu",
+       "Naskah sama"
+      ]
+     },
+     "right": {
+      "title": "Nomor tersimpan",
+      "items": [
+       "Tersambung ke orang asli",
+       "Saluran Anda sendiri"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "dua jalur",
+      "Menelepon ulang",
+      "orang aslinya"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+     "layer": "expert"
+    },
+    {
+     "id": "s25",
      "v": "points",
-     "say": "Tidak tersambung? FTC menyarankan menghubungi lewat anggota keluarga lain atau teman-temannya. Telepon yang tak diangkat bukan alasan untuk membayar.",
-     "title": "KALAU TAK DIANGKAT",
+     "say": "Tak bisa menghubungi? FTC menyarankan anggota keluarga lain atau teman-temannya. Tak ada kabar bukan alasan membayar.",
+     "title": "JIKA TAK DIANGKAT",
      "items": [
       "Coba kerabat lain",
-      "Tanya teman-temannya",
+      "Tanya temannya",
       "Jangan bayar dulu"
      ],
      "beats": [
-      "keluarga",
-      "teman",
-      "membayar"
+      "anggota keluarga",
+      "teman-temannya",
+      "bukan alasan membayar"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
      "layer": "expert"
     },
     {
-     "v": "stat",
-     "say": "FBI menyarankan menyepakati 1 kata atau frasa rahasia bersama keluarga untuk memverifikasi identitas. Tetapkan saat tenang, bukan saat krisis.",
-     "value": "1 SANDI RAHASIA",
-     "label": "disepakati keluarga untuk cek identitas",
+     "id": "s26",
+     "v": "terminal",
+     "say": "Pesan suara juga. FBI menyarankan mencari nomornya sendiri dan tidak pindah aplikasi sebelum memverifikasi.",
+     "title": "PESAN SUARA",
+     "nodes": [
+      "Pesan suara",
+      "Cari sendiri",
+      "Tetap di tempat"
+     ],
+     "caption": "Contoh rekaan",
      "beats": [
-      "1",
-      "tenang"
+      "Pesan suara",
+      "nomornya sendiri",
+      "pindah aplikasi"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Pesan suara: \"Nomor baru, chat di sini\""
+       },
+       {
+        "out": "→ cari nomor yang tersimpan"
+       },
+       {
+        "out": "→ telepon, jangan pindah aplikasi"
+       }
+      ]
+     },
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
+     "layer": "expert"
+    },
+    {
+     "id": "s27",
+     "v": "flow",
+     "say": "Penelepon yang mengaku bank Anda mendapat perlakuan sama: tutup telepon, cari nomornya, hubungi langsung.",
+     "title": "SAMA UNTUK BANK PALSU",
+     "nodes": [
+      "Tutup telepon",
+      "Cari nomornya",
+      "Hubungi langsung"
+     ],
+     "caption": "Abaikan nomor dari mereka",
+     "beats": [
+      "bank Anda",
+      "cari nomornya",
+      "hubungi langsung"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
+     "id": "s28",
+     "v": "points",
+     "say": "Dan dari FBI: jangan bagikan kode dua faktor, dan jangan kirim uang atau kartu hadiah sebelum verifikasi.",
+     "title": "JANGAN SERAHKAN",
+     "items": [
+      "Kode dua faktor",
+      "Uang atau kartu hadiah",
+      "Apa pun tanpa verifikasi"
+     ],
+     "beats": [
+      "kode dua faktor",
+      "kartu hadiah",
+      "sebelum verifikasi"
+     ],
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
+    }
+   ]
+  },
+  {
+   "title": "Langkah tiga: kata sandi",
+   "scenes": [
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Langkah tiga: FBI menyarankan menyepakati satu kata atau frasa sandi untuk memverifikasi identitas keluarga Anda.",
+     "value": "1 KATA SANDI",
+     "label": "disepakati keluarga untuk verifikasi identitas",
+     "beats": [
+      "Langkah tiga",
+      "satu kata",
+      "identitas"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "Tetapkan di hari yang tenang, bertatap muka, bukan di tengah krisis.",
+     "tag": "KAPAN MENETAPKAN",
+     "text": "Di hari tenang, bukan saat krisis.",
+     "beats": [
+      "hari yang tenang",
+      "bertatap muka",
+      "krisis"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s31",
      "v": "compare",
-     "say": "Saran kami: pilih frasa yang tak bisa ditebak dari profil Anda. Hindari tanggal lahir dan nama hewan peliharaan yang pernah Anda unggah.",
-     "title": "MEMILIH SANDI",
+     "say": "Saran kami: pilih frasa yang tak bisa ditebak dari profil Anda. Hindari ulang tahun, nama hewan, dan plat nomor.",
+     "title": "MEMILIH KATANYA",
      "left": {
       "title": "Mudah ditebak",
       "items": [
-       "Tanggal lahir",
+       "Ulang tahun",
        "Nama hewan",
-       "Nomor pelat"
+       "Plat nomor"
       ]
      },
      "right": {
@@ -377,67 +661,92 @@
       "items": [
        "Frasa pribadi",
        "Tak pernah diunggah",
-       "Dibagikan langsung"
+       "Dibagi langsung"
       ]
      },
      "bad_left": true,
      "beats": [
-      "ditebak",
-      "tanggal lahir"
+      "tak bisa ditebak",
+      "ulang tahun",
+      "nama hewan"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "Bagaimana dengan pesan suara? FBI menyarankan mencari sendiri nomornya, dan tidak pindah ke aplikasi lain sebelum pengirimnya terverifikasi.",
-     "tag": "PESAN SUARA",
-     "text": "Cari nomornya sendiri. Jangan pindah aplikasi dulu.",
-     "beats": [
-      "nomornya",
-      "aplikasi"
-     ],
-     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Masih dari FBI: jangan pernah membagikan kode dua faktor, dan jangan kirim uang atau kartu hadiah kepada siapa pun yang belum terverifikasi.",
-     "title": "JANGAN PERNAH SERAHKAN",
-     "items": [
-      "Kode dua faktor",
-      "Uang atau kartu hadiah",
-      "Sebelum verifikasi"
-     ],
-     "beats": [
-      "kode",
-      "uang",
-      "terverifikasi"
-     ],
-     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
-    },
-    {
+     "id": "s32",
      "v": "flow",
-     "title": "SAMA UNTUK BANK PALSU",
+     "say": "Menetapkannya butuh tiga gerakan: pilih frasa bersama, ucapkan sekali dengan lantang, dan jangan pernah mengetiknya.",
+     "title": "TETAPKAN MALAM INI",
      "nodes": [
-      "Tutup telepon",
-      "Cari nomornya",
-      "Telepon langsung",
-      "Abaikan nomor mereka"
+      "Pilih bersama",
+      "Ucapkan lantang",
+      "Jangan diketik"
      ],
-     "say": "Penelepon yang mengaku dari bank Anda diperlakukan sama. FBI menyarankan menutup telepon, mencari kontak resminya, lalu menelepon langsung.",
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "caption": "Saran kami sendiri",
      "beats": [
-      "menutup",
-      "mencari",
-      "langsung"
+      "tiga gerakan",
+      "dengan lantang",
+      "jangan pernah mengetiknya"
      ],
-     "layer": "expert"
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s33",
+     "v": "terminal",
+     "say": "Ini telepon rekaan: Anda menanyakan kata sandi, dan penelepon berkelit dengan alasan lain.",
+     "title": "KATA SANDI BEKERJA",
+     "nodes": [
+      "Tanya",
+      "Berkelit",
+      "Tutup"
+     ],
+     "caption": "Contoh rekaan",
+     "beats": [
+      "telepon rekaan",
+      "menanyakan kata sandi",
+      "berkelit"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Anda: \"Apa kata sandi kita?\""
+       },
+       {
+        "out": "Penelepon: \"Tak ada waktu!\""
+       },
+       {
+        "out": "→ tutup, telepon nomor tersimpan"
+       }
+      ]
+     },
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "Berkelit, beralasan, atau salah jawab, semuanya menuju langkah sama: tutup telepon dan telepon balik.",
+     "title": "TANPA KATA, TANPA UANG",
+     "nodes": [
+      "Jawaban salah",
+      "Tutup telepon",
+      "Hubungi balik"
+     ],
+     "caption": "Langkah yang sama setiap kali",
+     "beats": [
+      "salah jawab",
+      "langkah sama",
+      "telepon balik"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s35",
      "v": "compare",
-     "say": "Kata sandi keluarga juga punya batas. Jika dikirim lewat chat, ia bisa dibaca pembajak akun. Sampaikan secara lisan dan ganti bila bocor.",
-     "title": "JAGA SANDINYA",
+     "say": "Kata sandi juga punya batas. Jika dikirim lewat chat, bisa dibaca siapa pun yang mengambil alih akun itu.",
+     "title": "JAGA KATA SANDI",
      "left": {
       "title": "Mudah bocor",
       "items": [
@@ -451,94 +760,130 @@
       "items": [
        "Diucapkan langsung",
        "Hanya keluarga",
-       "Diganti bila bocor"
+       "Diganti jika bocor"
       ]
      },
      "bad_left": true,
      "beats": [
-      "chat",
-      "lisan",
-      "ganti"
+      "batas",
+      "dikirim lewat chat",
+      "mengambil alih"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
+    },
+    {
+     "id": "s36",
+     "v": "points",
+     "say": "Siapa yang perlu tahu? Semua orang yang mungkin menerima telepon: orang tua, kakek nenek, dan anak yang lebih besar.",
+     "title": "SIAPA YANG TAHU",
+     "items": [
+      "Orang tua",
+      "Kakek nenek",
+      "Anak yang lebih besar"
+     ],
+     "beats": [
+      "Siapa yang perlu tahu",
+      "orang tua",
+      "anak yang lebih besar"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Persiapan 10 menit",
+   "title": "Persiapan sepuluh menit",
    "scenes": [
     {
+     "id": "s37",
      "v": "flow",
-     "say": "Rencana asumsi 10 menit: 3 menit menetapkan sandi, 3 menit menyimpan nomor keluarga, dan 4 menit berlatih satu telepon palsu.",
+     "say": "Rencana sepuluh menit yang diasumsikan: tiga menit untuk kata sandi, tiga menyimpan nomor, empat untuk latihan.",
      "title": "3 + 3 + 4 = 10",
      "nodes": [
-      "3 mnt: sandi",
-      "3 mnt: simpan nomor",
+      "3 mnt: kata sandi",
+      "3 mnt: nomor",
       "4 mnt: latihan"
      ],
-     "caption": "Asumsi, sesuaikan dengan keluarga",
+     "caption": "Asumsi, sesuaikan dengan keluarga Anda",
      "beats": [
-      "3",
-      "menyimpan",
-      "4"
+      "sepuluh menit",
+      "menyimpan nomor",
+      "empat untuk latihan"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s38",
      "v": "points",
-     "say": "FBI juga menyarankan membatasi foto dan suara Anda di internet, membuat akun media sosial jadi privat, dan hanya menerima pengikut yang Anda kenal.",
-     "title": "KURANGI BAHAN MENTAH",
+     "say": "Simpan nomor yang bisa diverifikasi: tiap kerabat dekat, satu teman masing-masing, dan layanan resmi bank Anda.",
+     "title": "NOMOR YANG DISIMPAN",
      "items": [
-      "Kurangi unggah suara, video",
-      "Akun privat",
-      "Pengikut yang dikenal saja"
+      "Tiap kerabat dekat",
+      "Teman masing-masing",
+      "Layanan resmi bank"
      ],
      "beats": [
-      "suara",
-      "privat",
-      "kenal"
+      "kerabat dekat",
+      "satu teman masing-masing",
+      "layanan resmi"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s39",
      "v": "compare",
-     "say": "Jujur soal batasnya: setelan privasi mengurangi bahan, tetapi tidak menjamin apa-apa. Suara Anda mungkin sudah ada di tempat lain.",
-     "title": "BATASNYA",
+     "say": "FBI juga menyarankan mengurangi unggahan suara dan video, akun privat, dan hanya pengikut yang Anda kenal.",
+     "title": "KURANGI BAHAN BAKU",
      "left": {
-      "title": "Setelan privasi",
+      "title": "Terbuka secara bawaan",
       "items": [
-       "Menurunkan risiko",
-       "Tanpa jaminan"
+       "Akun terbuka",
+       "Banyak klip suara"
       ]
      },
      "right": {
-      "title": "Tambah verifikasi",
+      "title": "Dikunci",
       "items": [
-       "Telepon balik",
-       "Kata sandi"
+       "Akun privat",
+       "Hanya pengikut dikenal"
       ]
      },
      "bad_left": true,
      "beats": [
-      "privasi",
-      "menjamin"
+      "suara dan video",
+      "akun privat",
+      "pengikut yang Anda kenal"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s40",
+     "v": "stat",
+     "say": "Jujurlah soal batasnya: pengaturan privasi mengecilkan bahan baku, tetapi tidak menjamin apa pun.",
+     "value": "TANPA JAMINAN",
+     "label": "privasi menurunkan risiko; verifikasi tetap perlu",
+     "beats": [
+      "batasnya",
+      "bahan baku",
+      "tidak menjamin apa pun"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "terminal",
-     "say": "Berlatihlah dengan kerabat lansia. Anda berperan sebagai penelepon yang meminta uang, dan mereka berlatih satu kalimat lalu menutup telepon.",
+     "say": "Berlatihlah dengan kerabat lansia. Anda berperan sebagai penelepon yang minta uang; mereka mengucap satu kalimat lalu menutup.",
      "title": "KALIMAT LATIHAN",
      "nodes": [
-      "Dengar",
+      "Dengarkan",
       "Satu kalimat",
       "Tutup"
      ],
-     "caption": "Latih selagi tenang",
+     "caption": "Berlatih saat tenang",
      "beats": [
-      "berlatih",
+      "Berlatihlah",
+      "satu kalimat",
       "menutup"
      ],
      "term": {
@@ -549,7 +894,7 @@
         "out": "Penelepon: \"Kirim sekarang!\""
        },
        {
-        "out": "Anda: \"Nanti saya telepon balik.\""
+        "out": "Anda: \"Nanti kutelepon balik.\""
        },
        {
         "out": "→ tutup, hubungi nomor tersimpan"
@@ -559,19 +904,37 @@
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s42",
+     "v": "points",
+     "say": "Buat kalimat itu cukup singkat untuk diucapkan saat takut: nanti kutelepon balik. Lalu tukar peran dan ulangi.",
+     "title": "LATIHAN",
+     "items": [
+      "\"Nanti kutelepon balik\"",
+      "Tukar peran",
+      "Ulangi sekali lagi"
+     ],
+     "beats": [
+      "cukup singkat",
+      "kutelepon balik",
+      "tukar peran"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s43",
      "v": "flow",
-     "say": "Taruh 1 catatan di dekat telepon rumah atau di layar kunci: tutup, telepon nomor tersimpan, tanyakan sandinya. Jangan tulis sandinya.",
+     "say": "Lalu taruh satu kartu di dekat telepon rumah: tutup, hubungi nomor tersimpan, tanyakan kata sandi.",
      "title": "KARTU DI DEKAT TELEPON",
      "nodes": [
       "Tutup telepon",
-      "Hubungi nomor tersimpan",
-      "Tanyakan sandi"
+      "Nomor tersimpan",
+      "Tanya kata sandi"
      ],
-     "caption": "Sandinya tidak ditulis di kartu",
+     "caption": "Kata sandi tidak ditulis di kartu",
      "beats": [
-      "catatan",
-      "telepon",
-      "tanyakan"
+      "satu kartu",
+      "nomor tersimpan",
+      "tanyakan kata sandi"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
@@ -581,25 +944,27 @@
    "title": "Jika uang sudah terkirim",
    "scenes": [
     {
+     "id": "s44",
      "v": "flow",
-     "say": "Jika uang sudah terkirim: segera hubungi bank atau layanan pembayaran, simpan buktinya, lalu laporkan kepada pihak berwenang.",
+     "say": "Jika uang sudah keluar, segera hubungi bank atau layanan pembayaran Anda, simpan bukti, lalu laporkan.",
      "title": "BERTINDAK CEPAT",
      "nodes": [
       "Hubungi bank",
       "Simpan bukti",
       "Laporkan"
      ],
-     "caption": "Secepat yang Anda bisa",
+     "caption": "Secepat mungkin",
      "beats": [
       "bank",
-      "buktinya",
+      "bukti",
       "laporkan"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s45",
      "v": "points",
-     "say": "Di AS, FTC menerima laporan di ReportFraud.ftc.gov dan FBI di ic3.gov. Di negara lain, datangi polisi setempat.",
+     "say": "Di AS, lapor ke ReportFraud.ftc.gov atau ic3.gov milik FBI. Di tempat lain, datangi polisi setempat.",
      "title": "TEMPAT MELAPOR",
      "items": [
       "AS: ReportFraud.ftc.gov",
@@ -609,25 +974,56 @@
      "beats": [
       "ReportFraud",
       "ic3",
-      "polisi"
+      "polisi setempat"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s46",
      "v": "quote",
-     "say": "Waspadai penipuan kedua. Pada 2026, FBI memperingatkan adanya orang yang menyamar sebagai mereka dan menjanjikan uang korban kembali.",
+     "say": "Lalu waspadai penipuan kedua. Tahun dua ribu dua puluh enam FBI memperingatkan penyamar yang menjanjikan uang kembali.",
      "tag": "PENIPUAN KEDUA",
-     "text": "Jangan membayar untuk memulihkan uang hilang.",
+     "text": "Jangan bayar untuk memulihkan uang.",
      "beats": [
-      "penipuan",
-      "uang"
+      "penipuan kedua",
+      "penyamar",
+      "uang kembali"
      ],
      "src": "https://www.ic3.gov/PSA/2026/PSA260720",
      "layer": "expert"
     },
     {
+     "id": "s47",
+     "v": "compare",
+     "say": "Tawaran mereka: bayar biaya dan kami pulihkan uang Anda. Jawaban Anda: jangan pernah bayar untuk memulihkan uang hilang.",
+     "title": "TAWARAN PEMULIHAN",
+     "left": {
+      "title": "Tawaran mereka",
+      "items": [
+       "Bayar biaya",
+       "Kami kembalikan"
+      ]
+     },
+     "right": {
+      "title": "Jawaban Anda",
+      "items": [
+       "Jangan bayar",
+       "Laporkan kontaknya"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Tawaran mereka",
+      "bayar biaya",
+      "jangan pernah bayar"
+     ],
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+     "layer": "expert"
+    },
+    {
+     "id": "s48",
      "v": "points",
-     "say": "Kirimkan tiga baris pendek ini ke orang tua: suara akrab bisa dipalsukan, tutup lalu telepon balik, dan jangan membayar sebelum verifikasi.",
+     "say": "Lalu kirim tiga baris singkat ke orang tua: suara bisa dipalsukan, tutup dan telepon balik, verifikasi sebelum membayar.",
      "title": "PESAN UNTUK ORANG TUA",
      "items": [
       "Suara bisa dipalsukan",
@@ -635,47 +1031,75 @@
       "Verifikasi sebelum bayar"
      ],
      "beats": [
+      "tiga baris singkat",
       "dipalsukan",
-      "telepon balik",
-      "verifikasi"
+      "verifikasi sebelum membayar"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "Mulai malam ini, suara tiruan tak bisa mendesak keluarga",
    "scenes": [
     {
+     "id": "s49",
+     "v": "quote",
+     "say": "Episode berikutnya: email yang diam-diam memerintah AI. Berlangganan agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Selanjutnya: email yang memerintah AI",
+     "beats": [
+      "Episode berikutnya",
+      "memerintah AI",
+      "Berlangganan"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s50",
      "v": "flow",
-     "say": "Ringkasnya: suara yang akrab bukan bukti. Tutup telepon, hubungi sendiri nomor tersimpan, lalu tanyakan kata sandi rahasia keluarga.",
+     "say": "Singkatnya: suara akrab bukan bukti. Tutup telepon, hubungi nomor tersimpan, dan tanyakan kata sandi.",
      "title": "RINGKASAN",
      "nodes": [
       "Tutup telepon",
-      "Hubungi nomor tersimpan",
-      "Tanyakan sandi"
+      "Nomor tersimpan",
+      "Tanya kata sandi"
      ],
      "caption": "Tiga langkah, berurutan",
      "beats": [
-      "Tutup",
-      "hubungi",
-      "rahasia"
+      "Singkatnya",
+      "nomor tersimpan",
+      "kata sandi"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "Jadi, suara anak Anda minta uang sekarang: Anda kirim? Jangan dulu. Coba malam ini: tetapkan kata sandi rahasia bersama keluarga.",
+     "say": "Coba malam ini: tetapkan kata sandi, simpan nomor keluarga, dan bagikan tiga langkah ini ke orang tua Anda.",
      "title": "COBA MALAM INI",
      "items": [
-      "Jangan kirim dulu",
-      "Buat sandi rahasia",
+      "Tetapkan kata sandi",
       "Simpan nomor keluarga",
-      "Bagikan ke orang tua"
+      "Bagikan 3 langkah"
      ],
      "beats": [
-      "uang",
-      "rahasia"
+      "malam ini",
+      "simpan nomor keluarga",
+      "orang tua Anda"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Tiga detik audio bisa menyalin suara, tetapi satu kata sandi menghentikan teleponnya. Coba tetapkan malam ini.",
+     "tag": "INTI PESAN",
+     "text": "3 detik untuk menyalin. 1 kata untuk berhenti.",
+     "beats": [
+      "Tiga detik",
+      "menghentikan teleponnya",
+      "tetapkan malam ini"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }

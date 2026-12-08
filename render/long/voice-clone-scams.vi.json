@@ -17,357 +17,641 @@
  },
  "chapters": [
   {
-   "title": "Mở đầu",
+   "title": "Ba giây hay một từ",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Giọng con bạn xin tiền gấp. Chuyển ngay trong 1 phút? Cuối video, bạn có 3 bước chặn cuộc gọi giả giọng.",
+     "say": "Phòng thí nghiệm nhân bản giọng từ 3 giây âm thanh. Một từ bí mật có chặn được cuộc gọi không?",
      "lines": [
-      "GIỌNG CON XIN TIỀN",
-      "CHUYỂN TRONG 1 PHÚT?"
+      "3 GIÂY ÂM THANH",
+      "1 TỪ BÍ MẬT?"
      ],
-     "tag": "LỪA ĐẢO GIẢ GIỌNG BẰNG AI",
-     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+     "tag": "LỪA ĐẢO GIẢ GIỌNG AI",
+     "hook": {
+      "from": 3,
+      "from_label": "GIÂY ÂM THANH (THÍ NGHIỆM)",
+      "to": 1,
+      "to_label": "TỪ BÍ MẬT"
+     },
+     "beats": [
+      "3 giây",
+      "âm thanh",
+      "một từ bí mật"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
     },
     {
+     "id": "s02",
      "v": "terminal",
-     "say": "Kịch bản minh họa: số lạ gọi, giọng hoảng loạn nói vừa bị tai nạn, cần tiền ngay và xin đừng kể với ai.",
-     "title": "CUỘC GỌI LÚC NỬA ĐÊM",
+     "say": "Hãy hình dung cuộc gọi tưởng tượng: số lạ, giọng hoảng loạn, nói vừa tai nạn, và xin tiền ngay.",
+     "title": "CUỘC GỌI NỬA ĐÊM",
      "nodes": [
+      "Số lạ",
       "Hoảng loạn",
-      "Đòi tiền",
-      "Giữ bí mật"
+      "Đòi tiền"
      ],
-     "caption": "Không phải cuộc gọi thật",
+     "caption": "Không phải ghi âm thật",
      "beats": [
-      "hoảng",
-      "tiền",
-      "đừng"
+      "cuộc gọi tưởng tượng",
+      "giọng hoảng loạn",
+      "tiền ngay"
      ],
      "term": {
-      "title": "kịch bản minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
         "out": "Số lạ đang gọi…"
        },
        {
-        "out": "\"Con bị tai nạn rồi!\""
+        "out": "\"Con bị tai nạn!\""
        },
        {
-        "out": "\"Chuyển tiền ngay đi!\""
-       },
-       {
-        "out": "\"Đừng nói với ai.\""
+        "out": "\"Chuyển tiền ngay!\""
        }
       ]
      },
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s03",
+     "v": "points",
+     "say": "Rồi đến chiêu cuối: xin đừng kể ai. Hoảng loạn, tiền và giấu giếm ập đến cùng một hơi.",
+     "title": "CÙNG MỘT KỊCH BẢN",
+     "items": [
+      "Hoảng loạn",
+      "Tiền",
+      "Giấu giếm"
+     ],
+     "beats": [
+      "đừng kể ai",
+      "tiền và giấu giếm",
+      "một hơi"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s04",
+     "v": "compare",
+     "say": "Quan niệm sai: chỉ người cả tin mới mắc bẫy. Sự thật: cuộc gọi được dựng để làm ai cũng cuống.",
+     "title": "SAI HAY ĐÚNG?",
+     "left": {
+      "title": "Quan niệm sai",
+      "items": [
+       "Chỉ người cả tin"
+      ]
+     },
+     "right": {
+      "title": "Sự thật",
+      "items": [
+       "Ép ai cũng cuống"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Quan niệm sai",
+      "cả tin",
+      "ai cũng cuống"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Cuối video bạn có ba bước: cúp máy, gọi số đã lưu, và hỏi từ bí mật.",
+     "title": "3 BƯỚC",
+     "nodes": [
+      "Cúp máy",
+      "Gọi số đã lưu",
+      "Hỏi từ bí mật"
+     ],
+     "caption": "Ba bước chặn cuộc gọi",
+     "beats": [
+      "ba bước",
+      "số đã lưu",
+      "từ bí mật"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Cách họ làm",
+   "title": "Cuộc gọi nhân bản hoạt động ra sao",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Cơ quan bảo vệ người tiêu dùng Mỹ, FTC, cảnh báo: kẻ lừa đảo chỉ cần một đoạn âm thanh ngắn và phần mềm nhân bản giọng.",
-     "tag": "CẢNH BÁO CỦA FTC, 2023",
-     "text": "Một đoạn giọng ngắn cộng phần mềm nhân bản.",
+     "say": "Ủy ban Thương mại Liên bang Mỹ cảnh báo: kẻ lừa chỉ cần một đoạn giọng ngắn và phần mềm nhân bản.",
+     "tag": "CẢNH BÁO FTC 2023",
+     "text": "Đoạn giọng ngắn cộng phần mềm nhân bản.",
      "beats": [
-      "đoạn",
-      "phần mềm"
+      "Ủy ban Thương mại Liên bang",
+      "đoạn giọng ngắn",
+      "phần mềm nhân bản"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s07",
      "v": "flow",
-     "say": "Đoạn giọng đó có thể lấy từ nội dung đăng công khai. Rồi phần mềm tạo giọng giống, và cuộc gọi khẩn cấp bắt đầu.",
-     "title": "TỪ VIDEO ĐẾN CUỘC GỌI",
+     "say": "Đoạn giọng ấy có thể lấy từ video đăng online. Phần mềm tạo giọng giống hệt. Rồi cuộc gọi bắt đầu.",
+     "title": "TỪ ĐOẠN GIỌNG ĐẾN CUỘC GỌI",
      "nodes": [
-      "Giọng đăng công khai",
+      "Giọng đăng online",
       "Phần mềm nhân bản",
-      "Gọi báo khẩn cấp"
+      "Cuộc gọi khẩn cấp"
      ],
-     "caption": "Theo cảnh báo của FTC",
+     "caption": "Theo cảnh báo FTC",
      "beats": [
-      "công khai",
-      "phần mềm",
-      "gọi"
+      "đăng online",
+      "giọng giống hệt",
+      "cuộc gọi bắt đầu"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s08",
      "v": "stat",
-     "say": "Một nghiên cứu năm 2023 mô phỏng được giọng người lạ chỉ từ mẫu 3 giây. Đó là kết quả phòng thí nghiệm, không phải công cụ lừa đảo.",
+     "say": "Một nghiên cứu năm hai nghìn không trăm hai mươi ba đã tổng hợp giọng người lạ từ mẫu dài ba giây.",
      "value": "3 GIÂY",
-     "label": "mẫu giọng trong một nghiên cứu năm 2023",
+     "label": "mẫu giọng trong nghiên cứu 2023",
      "beats": [
-      "3",
-      "phòng thí nghiệm"
+      "nghiên cứu",
+      "người lạ",
+      "mẫu dài ba giây"
      ],
      "src": "https://arxiv.org/abs/2301.02111"
     },
     {
+     "id": "s09",
+     "v": "quote",
+     "say": "Hãy nhìn đúng tỷ lệ: đây là kết quả phòng thí nghiệm, không chứng minh mọi công cụ lừa đảo làm được.",
+     "tag": "GIỚI HẠN TRUNG THỰC",
+     "text": "Kết quả thí nghiệm, chưa phải công cụ lừa đảo.",
+     "beats": [
+      "đúng tỷ lệ",
+      "phòng thí nghiệm",
+      "công cụ lừa đảo"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
+    },
+    {
+     "id": "s10",
      "v": "points",
-     "say": "Cục điều tra liên bang Mỹ, FBI, nêu ba kiểu: giả người thân gặp nạn, giả người nổi tiếng, và dùng giọng giả để vào tài khoản ngân hàng.",
+     "say": "FBI nêu ba kiểu dùng: giả người thân gặp nạn, giả nhân vật công chúng, và truy cập ngân hàng.",
      "title": "3 KIỂU FBI NÊU",
      "items": [
-      "Giả người thân gặp nạn",
-      "Giả người nổi tiếng",
+      "Người thân gặp nạn",
+      "Nhân vật công chúng",
       "Vào tài khoản ngân hàng"
      ],
      "beats": [
-      "người thân",
-      "nổi tiếng",
-      "ngân hàng"
+      "người thân gặp nạn",
+      "nhân vật công chúng",
+      "truy cập ngân hàng"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s11",
      "v": "quote",
-     "say": "FBI cũng viết: có kẻ đòi giúp tiền ngay hoặc đòi tiền chuộc, sau khi phát đoạn giọng ngắn giống người thân đang gặp chuyện.",
+     "say": "FBI nói thêm: tội phạm dùng đoạn giọng ngắn của người thân để đòi tiền hoặc tiền chuộc.",
      "tag": "CẢNH BÁO THÁNG 12/2024",
-     "text": "Giọng người thân, đòi tiền ngay hoặc tiền chuộc.",
+     "text": "Giọng người thân, đòi tiền hoặc tiền chuộc.",
      "beats": [
-      "tiền",
-      "chuộc"
+      "đoạn giọng ngắn",
+      "người thân",
+      "tiền chuộc"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "Vì sao dễ mắc? Đó không phải do bạn khờ. Một cuộc gọi khẩn cấp ép bạn quyết định ngay, trước khi kịp hỏi lại ai.",
-     "title": "KHÔNG PHẢI DO KHỜ",
+     "say": "Sao người tỉnh táo vẫn sập bẫy? Trong cuộc gọi bạn quyết một mình và sợ hãi. Sau đó, bạn mới nghĩ được.",
+     "title": "KHÔNG PHẢI VÌ CẢ TIN",
      "left": {
       "title": "Trong cuộc gọi",
       "items": [
        "Quyết ngay",
        "Một mình",
-       "Đang sợ"
+       "Sợ hãi"
       ]
      },
      "right": {
-      "title": "Sau khi cúp",
+      "title": "Sau khi cúp máy",
       "items": [
-       "Có thời gian",
+       "Có thời gian nghĩ",
        "Hỏi người khác",
        "Bình tĩnh hơn"
       ]
      },
      "bad_left": true,
      "beats": [
-      "khẩn cấp",
-      "hỏi"
+      "người tỉnh táo",
+      "một mình và sợ hãi",
+      "nghĩ được"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     }
    ]
   },
   {
-   "title": "Dấu hiệu",
+   "title": "Sai và đúng: dấu hiệu cảnh báo",
    "scenes": [
     {
+     "id": "s13",
      "v": "compare",
-     "say": "Đừng lấy giọng làm bằng chứng. Giọng quen và tiếng khóc không chứng minh ai đang gọi. Một số gọi lại đã biết thì đáng tin hơn.",
-     "title": "CÁI GÌ LÀ BẰNG CHỨNG?",
+     "say": "Sai: giọng quen và tiếng khóc chứng minh người gọi. Đúng: gọi số bạn đã biết mới chứng minh được hơn.",
+     "title": "ĐÂU LÀ BẰNG CHỨNG?",
      "left": {
-      "title": "Không đủ",
+      "title": "Quan niệm sai",
       "items": [
-       "Giọng nghe quen",
-       "Tiếng khóc",
-       "Số lạ tự xưng"
+       "Giọng quen",
+       "Tiếng khóc"
       ]
      },
      "right": {
-      "title": "Đáng tin hơn",
+      "title": "Sự thật",
       "items": [
-       "Gọi số đã lưu",
-       "Hỏi mật khẩu gia đình"
+       "Gọi số đã biết"
       ]
      },
      "bad_left": true,
      "beats": [
-      "giọng",
-      "gọi"
+      "giọng quen",
+      "tiếng khóc",
+      "số bạn đã biết"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s14",
      "v": "points",
-     "say": "FTC nêu cách trả tiền đáng ngờ: chuyển khoản gấp, tiền mã hóa, hoặc mua thẻ quà tặng rồi đọc mã. Những cách này khó đòi lại.",
-     "title": "CÁCH TRẢ TIỀN ĐÁNG NGỜ",
+     "say": "FTC chỉ ra cách chúng đòi tiền: chuyển khoản, tiền mã hóa, hoặc đọc mã thẻ quà tặng qua điện thoại.",
+     "title": "THANH TOÁN ĐÁNG NGỜ",
      "items": [
-      "Chuyển tiền gấp",
+      "Chuyển khoản",
       "Tiền mã hóa",
-      "Thẻ quà tặng",
-      "Khó đòi lại"
+      "Mã thẻ quà tặng"
      ],
      "beats": [
       "chuyển khoản",
-      "mã hóa",
-      "thẻ",
-      "khó"
+      "tiền mã hóa",
+      "thẻ quà tặng"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s15",
+     "v": "stat",
+     "say": "Cả ba có chung một điểm: tiền đã đi là khó đòi lại. Đó chính là sức hút của chúng.",
+     "value": "3 DẤU HIỆU",
+     "label": "cách trả tiền khó đòi lại",
+     "beats": [
+      "Cả ba",
+      "tiền đã đi",
+      "khó đòi lại"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s16",
      "v": "flow",
-     "say": "Ba áp lực thường đi cùng nhau: gấp gáp, sợ hãi và bí mật. Thấy đủ cả ba thì hãy dừng lại trước đã.",
+     "say": "Ba áp lực thường đến cùng lúc: gấp gáp, sợ hãi và giấu giếm. Nhận ra chúng, rồi dừng trước khi làm.",
      "title": "BA ÁP LỰC",
      "nodes": [
       "Gấp gáp",
       "Sợ hãi",
-      "Bí mật"
+      "Giấu giếm"
      ],
-     "caption": "Gợi ý của chúng tôi để dễ nhớ",
+     "caption": "Mẹo nhớ của chúng tôi, không phải quy định",
      "beats": [
-      "gấp",
-      "sợ",
-      "bí mật"
+      "gấp gáp",
+      "sợ hãi",
+      "giấu giếm"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s17",
+     "v": "compare",
+     "say": "Sai: giữ kín bảo vệ người thân. Đúng: nói với ai đó là cách kiểm tra nhanh nhất.",
+     "title": "GIẤU GIẾM LÀ DẤU HIỆU",
+     "left": {
+      "title": "Quan niệm sai",
+      "items": [
+       "Giữ kín",
+       "Tự xử lý"
+      ]
+     },
+     "right": {
+      "title": "Sự thật",
+      "items": [
+       "Nói với ai đó",
+       "Cùng kiểm tra"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "giữ kín",
+      "nói với ai đó",
+      "nhanh nhất"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s18",
      "v": "terminal",
-     "say": "Cuộc gọi hình cũng có thể giả. Báo Nhân Dân nêu dấu hiệu: gọi rất ngắn, mặt đơ, tiếng lệch hình, rồi ngắt vì mất sóng.",
-     "title": "CUỘC GỌI HÌNH ĐÁNG NGỜ",
+     "say": "Video cũng giả được. Một tờ báo nêu bốn dấu hiệu: cuộc gọi ngắn, mặt cứng, tiếng lệch hình, đột ngột ngắt.",
+     "title": "GỌI VIDEO ĐÁNG NGỜ",
      "nodes": [
       "Ngắn",
-      "Mặt đơ",
-      "Lệch tiếng"
+      "Cứng",
+      "Lệch",
+      "Ngắt"
      ],
-     "caption": "Theo Báo Nhân Dân",
+     "caption": "Theo báo Nhân Dân",
      "beats": [
-      "ngắn",
-      "mặt",
-      "lệch",
-      "sóng"
+      "cuộc gọi ngắn",
+      "mặt cứng",
+      "tiếng lệch hình",
+      "đột ngột ngắt"
      ],
      "term": {
-      "title": "dấu hiệu nên chú ý",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
         "out": "• chỉ vài giây"
        },
        {
-        "out": "• mặt đơ, ít cảm xúc"
+        "out": "• mặt cứng, đơ"
        },
        {
-        "out": "• tiếng không khớp hình"
+        "out": "• tiếng lệch hình"
        },
        {
-        "out": "• \"mất sóng\" rồi ngắt"
+        "out": "• \"sóng yếu\", cúp máy"
        }
       ]
      },
      "src": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html"
     },
     {
+     "id": "s19",
      "v": "compare",
-     "say": "Nhưng đừng dựa vào tai và mắt. FBI cảnh báo năm 2026 rằng giọng nhân bản bằng AI có thể nghe gần như y hệt thật.",
+     "say": "Sai: nghe tai là biết giả. Đúng: năm hai nghìn không trăm hai mươi sáu, FBI cảnh báo giọng nhân bản gần như y hệt.",
      "title": "ĐỪNG TIN TAI MÌNH",
      "left": {
-      "title": "Chỉ nghe, nhìn",
+      "title": "Quan niệm sai",
       "items": [
        "Nghe giọng điệu",
        "Soi lỗi hình"
       ]
      },
      "right": {
-      "title": "Xác minh",
+      "title": "Sự thật",
       "items": [
-       "Tự gọi lại",
-       "Hỏi người thân khác"
+       "Gần như y hệt",
+       "Hãy xác minh"
       ]
      },
      "bad_left": true,
      "beats": [
-      "tai",
-      "giống"
+      "nghe tai",
+      "hai nghìn không trăm hai mươi sáu",
+      "gần như y hệt"
      ],
-     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
-     "layer": "expert"
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720"
     },
     {
+     "id": "s20",
      "v": "flow",
-     "say": "Gặp cuộc gọi đáng ngờ, đừng tranh luận hay thử giăng bẫy. Cúp máy là đủ. Nói càng lâu, bạn càng bị ép thêm.",
-     "title": "KHÔNG TRANH LUẬN",
+     "say": "Vậy đừng cãi với kẻ đáng ngờ hay tìm cách bẫy họ. Nghi ngờ, cúp máy, tự gọi lại.",
+     "title": "ĐỪNG TRANH CÃI",
      "nodes": [
       "Nghi ngờ",
       "Cúp máy",
       "Tự gọi lại"
      ],
-     "caption": "Gợi ý của chúng tôi",
+     "caption": "Lời khuyên của chúng tôi",
      "beats": [
-      "tranh luận",
-      "cúp",
-      "ép"
+      "cãi",
+      "cúp máy",
+      "tự gọi lại"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s21",
+     "v": "quote",
+     "say": "Ở trên máy càng lâu, chúng càng có thời gian ép bạn. Cúp máy ở đây không bao giờ là bất lịch sự.",
+     "tag": "LỜI KHUYÊN CỦA CHÚNG TÔI",
+     "text": "Cúp máy là đủ.",
+     "beats": [
+      "trên máy",
+      "ép bạn",
+      "bất lịch sự"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Đi sâu: vì sao gọi lại hiệu quả",
+   "title": "Bước một và hai: cúp máy, gọi lại",
    "scenes": [
     {
-     "v": "flow",
-     "say": "Nguyên tắc là đổi kênh. Kẻ lừa đảo điều khiển cuộc gọi đến, nhưng cuộc gọi bạn tự bấm số đã lưu đi đường khác.",
-     "title": "ĐỔI KÊNH XÁC MINH",
-     "nodes": [
-      "Cúp máy",
-      "Tự bấm số đã lưu",
-      "Nghe người thật"
-     ],
-     "caption": "Đừng gọi số người lạ vừa đưa",
+     "id": "s22",
+     "v": "quote",
+     "say": "Bước một: cúp máy. Bước hai: gọi lại số bạn đã lưu, không bao giờ gọi số chúng đưa.",
+     "tag": "BƯỚC 1 VÀ 2",
+     "text": "Cúp máy. Gọi số đã lưu.",
      "beats": [
-      "đổi kênh",
-      "gọi",
+      "Bước một",
+      "Bước hai",
       "đã lưu"
      ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s23",
+     "v": "flow",
+     "say": "Nguyên tắc là kênh thứ hai. Kẻ lừa kiểm soát cuộc gọi đến, không kiểm soát cuộc gọi bạn tự gọi.",
+     "title": "ĐỔI KÊNH LIÊN LẠC",
+     "nodes": [
+      "Cúp máy",
+      "Quay số đã lưu",
+      "Nghe người thật"
+     ],
+     "caption": "Không dùng số chúng đưa",
+     "beats": [
+      "kênh thứ hai",
+      "cuộc gọi đến",
+      "bạn tự gọi"
+     ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
      "layer": "expert"
     },
     {
+     "id": "s24",
+     "v": "compare",
+     "say": "So sánh hai đường. Gọi lại số của chúng lại gặp chúng. Số bạn đã lưu gặp đúng người thật.",
+     "title": "HAI ĐƯỜNG",
+     "left": {
+      "title": "Số của chúng",
+      "items": [
+       "Gặp kẻ lừa",
+       "Cùng kịch bản"
+      ]
+     },
+     "right": {
+      "title": "Số đã lưu",
+      "items": [
+       "Gặp người thật",
+       "Kênh của bạn"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "hai đường",
+      "gọi lại",
+      "người thật"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+     "layer": "expert"
+    },
+    {
+     "id": "s25",
      "v": "points",
-     "say": "Không gọi được? FTC khuyên liên lạc qua người thân khác hoặc bạn bè của họ. Đừng vì không ai nghe máy mà chuyển tiền.",
-     "title": "KHÔNG GỌI ĐƯỢC THÌ SAO",
+     "say": "Không liên lạc được? FTC gợi ý gọi người nhà khác hoặc bạn của họ. Im lặng không phải lý do để trả tiền.",
+     "title": "NẾU HỌ KHÔNG NGHE",
      "items": [
       "Gọi người nhà khác",
-      "Hỏi bạn bè của họ",
-      "Chưa chuyển tiền"
+      "Hỏi bạn của họ",
+      "Chưa vội trả tiền"
      ],
      "beats": [
-      "người thân",
-      "bạn bè",
-      "chuyển"
+      "người nhà khác",
+      "bạn của họ",
+      "lý do để trả tiền"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
      "layer": "expert"
     },
     {
-     "v": "stat",
-     "say": "FBI khuyên cả nhà thống nhất 1 từ hoặc cụm từ bí mật để xác minh. Đặt khi đang bình tĩnh, không phải lúc có chuyện.",
-     "value": "1 TỪ BÍ MẬT",
-     "label": "cả nhà thống nhất để xác minh",
+     "id": "s26",
+     "v": "terminal",
+     "say": "Tin nhắn thoại cũng vậy. FBI khuyên tự tìm số và đừng chuyển ứng dụng trước khi xác minh.",
+     "title": "TIN NHẮN THOẠI",
+     "nodes": [
+      "Tin thoại",
+      "Tự tra số",
+      "Ở yên"
+     ],
+     "caption": "Ví dụ tưởng tượng",
      "beats": [
-      "1",
-      "bình tĩnh"
+      "Tin nhắn thoại",
+      "tự tìm số",
+      "chuyển ứng dụng"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tin thoại: \"Số mới, nhắn vào đây\""
+       },
+       {
+        "out": "→ tra số đã lưu"
+       },
+       {
+        "out": "→ gọi số đó, đừng đổi ứng dụng"
+       }
+      ]
+     },
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
+     "layer": "expert"
+    },
+    {
+     "id": "s27",
+     "v": "flow",
+     "say": "Người xưng là ngân hàng cũng xử lý vậy: cúp máy, tự tra số, gọi trực tiếp.",
+     "title": "NGÂN HÀNG GIẢ CŨNG VẬY",
+     "nodes": [
+      "Cúp máy",
+      "Tra số",
+      "Gọi trực tiếp"
+     ],
+     "caption": "Bỏ qua số chúng đưa",
+     "beats": [
+      "ngân hàng",
+      "tự tra số",
+      "gọi trực tiếp"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
+     "id": "s28",
+     "v": "points",
+     "say": "Và từ FBI: không bao giờ chia sẻ mã hai lớp, không gửi tiền hay thẻ quà tặng khi chưa xác minh.",
+     "title": "TUYỆT ĐỐI KHÔNG ĐƯA",
+     "items": [
+      "Mã xác thực hai lớp",
+      "Tiền hoặc thẻ quà",
+      "Bất cứ gì chưa xác minh"
+     ],
+     "beats": [
+      "mã hai lớp",
+      "thẻ quà tặng",
+      "chưa xác minh"
+     ],
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
+    }
+   ]
+  },
+  {
+   "title": "Bước ba: từ bí mật",
+   "scenes": [
+    {
+     "id": "s29",
+     "v": "stat",
+     "say": "Bước ba: FBI khuyên cả nhà thống nhất một từ hoặc cụm từ bí mật để xác minh danh tính.",
+     "value": "1 TỪ BÍ MẬT",
+     "label": "cả nhà thống nhất để xác minh",
+     "beats": [
+      "Bước ba",
+      "từ hoặc cụm từ bí mật",
+      "danh tính"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "Hãy đặt nó vào ngày bình yên, gặp mặt trực tiếp, chứ không phải giữa lúc khủng hoảng.",
+     "tag": "KHI NÀO NÊN ĐẶT",
+     "text": "Ngày bình yên, không phải lúc khủng hoảng.",
+     "beats": [
+      "ngày bình yên",
+      "gặp mặt",
+      "khủng hoảng"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s31",
      "v": "compare",
-     "say": "Gợi ý của chúng tôi: chọn cụm khó đoán từ trang cá nhân. Đừng dùng ngày sinh hay tên thú cưng đã đăng công khai.",
-     "title": "CHỌN TỪ BÍ MẬT",
+     "say": "Gợi ý của chúng tôi: chọn cụm từ không ai đoán được từ trang cá nhân. Tránh sinh nhật, tên thú cưng, biển số.",
+     "title": "CHỌN TỪ NHƯ THẾ NÀO",
      "left": {
       "title": "Dễ đoán",
       "items": [
-       "Ngày sinh",
+       "Sinh nhật",
        "Tên thú cưng",
        "Biển số xe"
       ]
@@ -375,281 +659,407 @@
      "right": {
       "title": "Khó đoán",
       "items": [
-       "Cụm riêng của nhà",
-       "Không đăng đâu cả",
-       "Nói miệng với nhau"
+       "Cụm từ riêng",
+       "Chưa từng đăng",
+       "Nói trực tiếp"
       ]
      },
      "bad_left": true,
      "beats": [
-      "khó đoán",
-      "ngày sinh"
+      "không ai đoán được",
+      "sinh nhật",
+      "tên thú cưng"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "Còn tin nhắn thoại? FBI khuyên tự tra số rồi gọi, và đừng chuyển sang ứng dụng khác trước khi xác minh được người gửi.",
-     "tag": "TIN NHẮN THOẠI",
-     "text": "Tự tra số. Chưa xác minh thì không đổi ứng dụng.",
-     "beats": [
-      "số",
-      "ứng dụng"
-     ],
-     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Cũng theo FBI: không đọc mã xác thực hai lớp cho ai, và không gửi tiền cho người bạn chưa xác minh được.",
-     "title": "HAI THỨ KHÔNG ĐƯA",
-     "items": [
-      "Mã xác thực hai lớp",
-      "Tiền hay thẻ quà",
-      "Khi chưa xác minh"
-     ],
-     "beats": [
-      "mã",
-      "tiền",
-      "xác minh"
-     ],
-     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
-    },
-    {
+     "id": "s32",
      "v": "flow",
-     "title": "GIẢ NGÂN HÀNG CŨNG VẬY",
+     "say": "Đặt từ chỉ cần ba việc: cùng chọn một cụm từ, nói to một lần, và không bao giờ gõ ra ở đâu.",
+     "title": "ĐẶT NGAY TỐI NAY",
      "nodes": [
-      "Cúp máy",
-      "Tự tra số",
-      "Gọi trực tiếp",
-      "Không dùng số họ đưa"
+      "Cùng chọn",
+      "Nói to",
+      "Đừng gõ ra"
      ],
-     "say": "Nếu cuộc gọi tự xưng ngân hàng, cũng làm y vậy. FBI khuyên cúp máy, tự tra số liên hệ rồi gọi trực tiếp.",
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "caption": "Gợi ý của chúng tôi",
      "beats": [
-      "cúp",
-      "tra số",
-      "trực tiếp"
+      "ba việc",
+      "nói to",
+      "không bao giờ gõ"
      ],
-     "layer": "expert"
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s33",
+     "v": "terminal",
+     "say": "Đây là cuộc gọi tưởng tượng: bạn hỏi từ bí mật, kẻ gọi né bằng một lý do khác.",
+     "title": "TỪ ĐƯỢC DÙNG",
+     "nodes": [
+      "Hỏi",
+      "Né",
+      "Cúp máy"
+     ],
+     "caption": "Ví dụ tưởng tượng",
+     "beats": [
+      "cuộc gọi tưởng tượng",
+      "hỏi từ bí mật",
+      "né"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Bạn: \"Từ của nhà mình là gì?\""
+       },
+       {
+        "out": "Kẻ gọi: \"Không có thời gian!\""
+       },
+       {
+        "out": "→ cúp máy, gọi số đã lưu"
+       }
+      ]
+     },
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "Né tránh, viện cớ hay trả lời sai đều dẫn đến một việc: cúp máy và gọi lại.",
+     "title": "KHÔNG TỪ, KHÔNG TIỀN",
+     "nodes": [
+      "Trả lời sai",
+      "Cúp máy",
+      "Gọi lại"
+     ],
+     "caption": "Lần nào cũng vậy",
+     "beats": [
+      "trả lời sai",
+      "một việc",
+      "gọi lại"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s35",
      "v": "compare",
-     "say": "Từ bí mật cũng có giới hạn. Nếu bạn nhắn nó qua mạng, người chiếm tài khoản có thể đọc được. Hãy nói miệng, và đổi khi lộ.",
-     "title": "GIỮ TỪ BÍ MẬT",
+     "say": "Từ này cũng có giới hạn. Nếu gửi trong tin nhắn, ai chiếm tài khoản đó cũng đọc được.",
+     "title": "GIỮ TỪ AN TOÀN",
      "left": {
       "title": "Dễ lộ",
       "items": [
-       "Nhắn trong chat",
-       "Ghi lên mạng",
-       "Dùng mãi một từ"
+       "Gửi qua chat",
+       "Đăng online",
+       "Không bao giờ đổi"
       ]
      },
      "right": {
       "title": "An toàn hơn",
       "items": [
        "Nói trực tiếp",
-       "Chỉ người nhà biết",
-       "Đổi khi lộ"
+       "Chỉ trong nhà",
+       "Đổi nếu lộ"
       ]
      },
      "bad_left": true,
      "beats": [
-      "nhắn",
-      "miệng",
-      "đổi"
+      "giới hạn",
+      "gửi trong tin nhắn",
+      "chiếm tài khoản"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
+    },
+    {
+     "id": "s36",
+     "v": "points",
+     "say": "Ai là người cần biết từ này? Mọi người có thể nhận cuộc gọi: bố mẹ, ông bà và các con lớn.",
+     "title": "AI BIẾT TỪ NÀY",
+     "items": [
+      "Bố mẹ",
+      "Ông bà",
+      "Các con lớn"
+     ],
+     "beats": [
+      "cần biết",
+      "bố mẹ",
+      "các con lớn"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Chuẩn bị trong 10 phút",
+   "title": "Thiết lập trong mười phút",
    "scenes": [
     {
+     "id": "s37",
      "v": "flow",
-     "say": "Phép chia giả định cho 10 phút: 3 phút đặt từ bí mật, 3 phút lưu số người nhà, 4 phút tập thử một cuộc gọi.",
+     "say": "Kế hoạch giả định mười phút: ba phút chọn từ, ba phút lưu số, bốn phút tập dượt.",
      "title": "3 + 3 + 4 = 10",
      "nodes": [
-      "3 phút: từ bí mật",
+      "3 phút: chọn từ",
       "3 phút: lưu số",
-      "4 phút: tập thử"
+      "4 phút: tập"
      ],
-     "caption": "Giả định, chỉnh theo nhà bạn",
+     "caption": "Giả định, tùy nhà bạn",
      "beats": [
-      "3",
-      "lưu",
-      "4"
+      "mười phút",
+      "lưu số",
+      "bốn phút tập dượt"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     },
     {
+     "id": "s38",
      "v": "points",
-     "say": "FBI còn khuyên hạn chế đăng hình và giọng của mình, để tài khoản mạng xã hội riêng tư, và chỉ nhận người quen theo dõi.",
-     "title": "BỚT NGUYÊN LIỆU",
+     "say": "Lưu số xác minh được: mỗi người thân gần, một bạn của họ, và đường dây chính thức của ngân hàng.",
+     "title": "SỐ CẦN LƯU",
      "items": [
-      "Bớt đăng giọng, hình",
-      "Tài khoản riêng tư",
-      "Chỉ nhận người quen"
+      "Mỗi người thân gần",
+      "Một bạn của họ",
+      "Đường dây ngân hàng"
      ],
      "beats": [
-      "giọng",
-      "riêng tư",
-      "quen"
+      "người thân gần",
+      "một bạn của họ",
+      "chính thức"
      ],
-     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s39",
      "v": "compare",
-     "say": "Hiểu đúng giới hạn: khóa trang giúp giảm nguyên liệu, nhưng không bảo đảm. Giọng của bạn có thể đã nằm ở nơi khác.",
-     "title": "GIỚI HẠN",
+     "say": "FBI cũng khuyên đăng ít giọng nói và video hơn, dùng tài khoản riêng tư, chỉ nhận người theo dõi quen biết.",
+     "title": "ÍT NGUYÊN LIỆU HƠN",
      "left": {
-      "title": "Chỉ khóa trang",
+      "title": "Công khai mặc định",
       "items": [
-       "Giảm rủi ro",
-       "Không bảo đảm"
+       "Tài khoản mở",
+       "Nhiều đoạn giọng"
       ]
      },
      "right": {
-      "title": "Thêm xác minh",
+      "title": "Khóa chặt",
       "items": [
-       "Gọi lại",
-       "Từ bí mật"
+       "Tài khoản riêng tư",
+       "Chỉ người quen"
       ]
      },
      "bad_left": true,
      "beats": [
-      "khóa",
-      "bảo đảm"
+      "ít giọng nói",
+      "tài khoản riêng tư",
+      "người theo dõi quen biết"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s40",
+     "v": "stat",
+     "say": "Hãy thành thật về giới hạn: cài đặt riêng tư giảm nguyên liệu, nhưng không bảo đảm gì cả.",
+     "value": "KHÔNG BẢO ĐẢM",
+     "label": "riêng tư giảm rủi ro; vẫn cần xác minh",
+     "beats": [
+      "giới hạn",
+      "nguyên liệu",
+      "không bảo đảm"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "terminal",
-     "say": "Tập thử với người lớn tuổi trong nhà. Bạn đóng vai kẻ gọi xin tiền, họ tập nói một câu rồi cúp máy.",
-     "title": "CÂU NÓI TẬP SẴN",
+     "say": "Hãy tập cùng người lớn tuổi. Bạn đóng vai kẻ gọi xin tiền; họ nói một câu rồi cúp máy.",
+     "title": "MỘT CÂU ĐÃ TẬP",
      "nodes": [
       "Nghe",
-      "Nói một câu",
+      "Một câu",
       "Cúp máy"
      ],
-     "caption": "Nói được khi đang bình tĩnh trước",
+     "caption": "Tập khi còn bình tĩnh",
      "beats": [
-      "tập",
-      "cúp"
+      "tập cùng",
+      "một câu",
+      "cúp máy"
      ],
      "term": {
-      "title": "kịch bản minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Gọi: \"Chuyển gấp đi!\""
+        "out": "Kẻ gọi: \"Chuyển ngay!\""
        },
        {
-        "out": "Bạn: \"Để tôi gọi lại.\""
+        "out": "Bạn: \"Tôi sẽ gọi lại.\""
        },
        {
-        "out": "→ cúp máy, bấm số đã lưu"
+        "out": "→ cúp máy, quay số đã lưu"
        }
       ]
      },
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s42",
+     "v": "points",
+     "say": "Giữ câu đó đủ ngắn để nói khi đang sợ: tôi sẽ gọi lại. Rồi đổi vai và lặp lại.",
+     "title": "LUYỆN TẬP",
+     "items": [
+      "\"Tôi sẽ gọi lại\"",
+      "Đổi vai",
+      "Lặp lại một lần"
+     ],
+     "beats": [
+      "đủ ngắn",
+      "tôi sẽ gọi lại",
+      "đổi vai"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "id": "s43",
      "v": "flow",
-     "say": "Dán 1 mẩu giấy cạnh điện thoại bàn hoặc đặt làm hình nền: cúp máy, gọi số đã lưu, hỏi từ bí mật. Đừng ghi từ đó ra.",
-     "title": "THẺ NHẮC CẠNH ĐIỆN THOẠI",
+     "say": "Rồi dán một tấm thẻ cạnh điện thoại nhà: cúp máy, gọi số đã lưu, hỏi từ bí mật.",
+     "title": "THẺ CẠNH ĐIỆN THOẠI",
      "nodes": [
       "Cúp máy",
       "Gọi số đã lưu",
-      "Hỏi từ bí mật"
+      "Hỏi từ"
      ],
-     "caption": "Không ghi từ bí mật lên thẻ",
+     "caption": "Đừng ghi từ lên thẻ",
      "beats": [
-      "giấy",
-      "gọi",
-      "hỏi"
+      "một tấm thẻ",
+      "số đã lưu",
+      "hỏi từ"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Lỡ chuyển rồi",
+   "title": "Nếu tiền đã chuyển đi",
    "scenes": [
     {
+     "id": "s44",
      "v": "flow",
-     "say": "Nếu đã chuyển tiền: gọi ngay ngân hàng hoặc nơi chuyển để hỏi cách chặn, giữ bằng chứng, rồi báo cơ quan chức năng.",
-     "title": "LÀM NGAY KHI LỠ CHUYỂN",
+     "say": "Nếu tiền đã chuyển đi, hãy liên hệ ngân hàng hoặc dịch vụ thanh toán ngay, giữ bằng chứng, rồi báo cáo.",
+     "title": "HÀNH ĐỘNG NHANH",
      "nodes": [
       "Gọi ngân hàng",
       "Giữ bằng chứng",
-      "Trình báo"
+      "Báo cáo"
      ],
      "caption": "Càng sớm càng tốt",
      "beats": [
       "ngân hàng",
       "bằng chứng",
-      "báo"
+      "báo cáo"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s45",
      "v": "points",
-     "say": "Ở Việt Nam, hãy trình báo công an. Ở Mỹ, FTC nhận báo cáo tại trang báo cáo của FTC, còn FBI nhận tại trang của trung tâm IC3.",
-     "title": "BÁO Ở ĐÂU",
+     "say": "Ở Mỹ, báo tại ReportFraud.ftc.gov hoặc ic3.gov của FBI. Ở nơi khác, hãy đến công an địa phương.",
+     "title": "BÁO CÁO Ở ĐÂU",
      "items": [
-      "Việt Nam: công an",
-      "Mỹ: FTC",
-      "Mỹ: FBI (IC3)"
+      "Mỹ: ReportFraud.ftc.gov",
+      "Mỹ: ic3.gov",
+      "Nơi khác: công an"
      ],
      "beats": [
-      "công an",
-      "FTC",
-      "IC3"
+      "ReportFraud",
+      "ic3",
+      "công an địa phương"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s46",
      "v": "quote",
-     "say": "Coi chừng cú lừa thứ hai. Năm 2026, FBI cảnh báo kẻ giả danh họ hứa lấy lại tiền cho người đã bị lừa.",
-     "tag": "LỪA LẦN HAI",
-     "text": "Đừng trả phí cho ai hứa lấy lại tiền.",
+     "say": "Rồi coi chừng vụ lừa thứ hai. Năm hai nghìn không trăm hai mươi sáu FBI cảnh báo kẻ giả danh hứa lấy lại tiền.",
+     "tag": "VỤ LỪA THỨ HAI",
+     "text": "Đừng trả tiền để đòi lại tiền.",
      "beats": [
-      "lừa",
-      "tiền"
+      "vụ lừa thứ hai",
+      "giả danh",
+      "lấy lại tiền"
      ],
      "src": "https://www.ic3.gov/PSA/2026/PSA260720",
      "layer": "expert"
     },
     {
+     "id": "s47",
+     "v": "compare",
+     "say": "Chúng nói: trả phí, chúng tôi lấy lại tiền cho bạn. Bạn đáp: không bao giờ trả tiền để đòi lại tiền.",
+     "title": "CHIÊU LẤY LẠI TIỀN",
+     "left": {
+      "title": "Lời chúng",
+      "items": [
+       "Trả phí",
+       "Sẽ lấy lại"
+      ]
+     },
+     "right": {
+      "title": "Câu trả lời",
+      "items": [
+       "Không trả để đòi",
+       "Báo cáo liên lạc"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "trả phí",
+      "lấy lại tiền",
+      "không bao giờ trả tiền"
+     ],
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+     "layer": "expert"
+    },
+    {
+     "id": "s48",
      "v": "points",
-     "say": "Gửi cho bố mẹ ba câu ngắn: giọng quen vẫn có thể giả, cúp máy rồi gọi lại, và không chuyển tiền khi chưa xác minh.",
+     "say": "Rồi gửi bố mẹ ba dòng ngắn: giọng có thể bị giả, cúp máy gọi lại, xác minh trước khi trả tiền.",
      "title": "TIN NHẮN CHO BỐ MẸ",
      "items": [
-      "Giọng quen có thể giả",
+      "Giọng có thể giả",
       "Cúp máy, gọi lại",
-      "Chưa xác minh, không chuyển"
+      "Xác minh rồi mới trả"
      ],
      "beats": [
-      "giả",
-      "gọi lại",
-      "xác minh"
+      "ba dòng ngắn",
+      "bị giả",
+      "xác minh trước khi trả tiền"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ tối nay, giọng nhân bản không thể ép cả nhà",
    "scenes": [
     {
+     "id": "s49",
+     "v": "quote",
+     "say": "Tập tới: những email ra lệnh cho AI một cách kín đáo. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP TIẾP THEO",
+     "text": "Tới: email ra lệnh cho AI",
+     "beats": [
+      "Tập tới",
+      "ra lệnh cho AI",
+      "đăng ký"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s50",
      "v": "flow",
-     "say": "Tóm lại: giọng quen không phải bằng chứng. Cúp máy, tự gọi số đã lưu, và hỏi từ bí mật của gia đình.",
-     "title": "TÓM TẮT",
+     "say": "Tóm lại: giọng quen không phải bằng chứng. Cúp máy, gọi số đã lưu, và hỏi từ bí mật.",
+     "title": "TÓM LẠI",
      "nodes": [
       "Cúp máy",
       "Gọi số đã lưu",
@@ -657,25 +1067,39 @@
      ],
      "caption": "Ba bước, theo thứ tự",
      "beats": [
-      "cúp",
-      "gọi",
-      "bí mật"
+      "Tóm lại",
+      "số đã lưu",
+      "từ bí mật"
      ],
      "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "Vậy giọng con bạn xin tiền gấp, bạn có chuyển không? Chưa. Làm ngay tối nay: đặt từ bí mật với cả nhà.",
-     "title": "LÀM NGAY TỐI NAY",
+     "say": "Tối nay hãy thử: đặt từ bí mật, lưu số người nhà, và chia sẻ ba bước này với bố mẹ.",
+     "title": "THỬ NGAY TỐI NAY",
      "items": [
-      "Chưa chuyển tiền",
       "Đặt từ bí mật",
       "Lưu số người nhà",
-      "Gửi video cho bố mẹ"
+      "Chia sẻ 3 bước"
      ],
      "beats": [
-      "tiền",
-      "từ bí mật"
+      "Tối nay",
+      "lưu số người nhà",
+      "bố mẹ"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Ba giây âm thanh có thể sao chép giọng, nhưng lần sau, một từ bí mật vẫn chặn được cuộc gọi.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "3 giây để sao chép. 1 từ để chặn.",
+     "beats": [
+      "Ba giây",
+      "lần sau",
+      "chặn được cuộc gọi"
      ],
      "src": "https://www.ic3.gov/PSA/2024/PSA241203"
     }
