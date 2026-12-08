@@ -13,6 +13,39 @@
   },
   {
    "fixes": [
+    "description: 156 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/ai-music-copyright-jaanch",
+   "publish_at": "2027-03-15T04:00",
+   "score": 87,
+   "title": "AI संगीत और कॉपीराइट: प्रकाशित करने से पहले क्या जाँचें",
+   "url": "/hi/guides/ai-music-copyright-jaanch/"
+  },
+  {
+   "fixes": [
+    "description: 158 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/chatgpt-vs-claude-vs-gemini-kaun-sa-chune",
+   "publish_at": "",
+   "score": 87,
+   "title": "ChatGPT vs Claude vs Gemini: अपनी ज़रूरत से चुनें",
+   "url": "/hi/guides/chatgpt-vs-claude-vs-gemini-kaun-sa-chune/"
+  },
+  {
+   "fixes": [
+    "description: 157 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/n8n-tutorial-hindi",
+   "publish_at": "2026-12-04T04:00",
+   "score": 87,
+   "title": "n8n ट्यूटोरियल हिंदी में: साप्ताहिक रिपोर्ट बनाकर सीखें",
+   "url": "/hi/guides/n8n-tutorial-hindi/"
+  },
+  {
+   "fixes": [
     "description: 86 chars, want 90-155",
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
@@ -21,6 +54,17 @@
    "score": 87,
    "title": "AI ช่วยเขียนอีเมลภาษาไทย ให้สุภาพและยังเป็นเสียงของคุณ",
    "url": "/th/guides/ai-email-writer/"
+  },
+  {
+   "fixes": [
+    "readability: 3 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/ai-hallucination-explained",
+   "publish_at": "",
+   "score": 87,
+   "title": "AI Hallucination: 7 ข้อพลาดที่เรามักทำ และวิธีแก้",
+   "url": "/th/guides/ai-hallucination-explained/"
   },
   {
    "fixes": [
@@ -35,7 +79,7 @@
   },
   {
    "fixes": [
-    "readability: 4 very long paragraphs; split them",
+    "readability: 5 very long paragraphs; split them",
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
    "key": "th/chatgpt-vs-claude-vs-gemini-guide",
@@ -68,7 +112,7 @@
   },
   {
    "fixes": [
-    "readability: 5 very long paragraphs; split them",
+    "readability: 3 very long paragraphs; split them",
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
    "key": "th/prompt-caching-khue-arai",
@@ -79,7 +123,7 @@
   },
   {
    "fixes": [
-    "readability: 5 very long paragraphs; split them",
+    "readability: 4 very long paragraphs; split them",
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
    "key": "th/prompt-khian-yang-rai",
@@ -101,7 +145,7 @@
   },
   {
    "fixes": [
-    "readability: 4 very long paragraphs; split them",
+    "readability: 3 very long paragraphs; split them",
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
    "key": "th/token-ai-khue-arai",
@@ -174,6 +218,16 @@
   },
   {
    "fixes": [
+    "description: 156 chars, want 90-155"
+   ],
+   "key": "es/prompt-caching-que-es",
+   "publish_at": "",
+   "score": 90,
+   "title": "Prompt caching en 45 minutos: pruébalo con un script",
+   "url": "/es/guides/prompt-caching-que-es/"
+  },
+  {
+   "fixes": [
     "title: 62 chars, want 25-60 (set seo_title)"
    ],
    "key": "fr/outils-ia-gratuits-workflow",
@@ -204,6 +258,36 @@
   },
   {
    "fixes": [
+    "title: 61 chars, want 25-60 (set seo_title)"
+   ],
+   "key": "id/membuat-cv-dengan-ai",
+   "publish_at": "2026-12-17T03:00",
+   "score": 90,
+   "title": "Membuat CV dengan AI: 7 Kesalahan yang Membuat CV Tidak Jujur",
+   "url": "/id/guides/membuat-cv-dengan-ai/"
+  },
+  {
+   "fixes": [
+    "description: 156 chars, want 90-155"
+   ],
+   "key": "it/app-ia-sul-telefono-in-sicurezza",
+   "publish_at": "2027-03-09T08:00",
+   "score": 90,
+   "title": "App di IA sul telefono: controllo di sicurezza prima e dopo",
+   "url": "/it/guides/app-ia-sul-telefono-in-sicurezza/"
+  },
+  {
+   "fixes": [
+    "description: 162 chars, want 90-155"
+   ],
+   "key": "pt/custo-de-um-agente-de-ia",
+   "publish_at": "2026-12-07T12:00",
+   "score": 90,
+   "title": "Custo de um agente de IA: por que cresce e como estimar",
+   "url": "/pt/guides/custo-de-um-agente-de-ia/"
+  },
+  {
+   "fixes": [
     "description: 157 chars, want 90-155"
    ],
    "key": "ru/rag-chto-eto",
@@ -211,6 +295,56 @@
    "score": 90,
    "title": "RAG простыми словами: вопросы скептика с ответами",
    "url": "/ru/guides/rag-chto-eto/"
+  },
+  {
+   "fixes": [
+    "description: 166 chars, want 90-155"
+   ],
+   "key": "tr/n8n-ile-e-posta-otomasyonu",
+   "publish_at": "2026-12-11T06:00",
+   "score": 90,
+   "title": "n8n ile Yapay Zeka E-posta Otomasyonu: Güvenli Bir Kurulum",
+   "url": "/tr/guides/n8n-ile-e-posta-otomasyonu/"
+  },
+  {
+   "fixes": [
+    "title: 75 chars, want 25-60 (set seo_title)"
+   ],
+   "key": "tr/yapay-zeka-botlarini-engelleme-robots-txt",
+   "publish_at": "2026-12-07T06:00",
+   "score": 90,
+   "title": "robots.txt ile yapay zeka botlarını engelleyin, yapay zeka aramasında kalın",
+   "url": "/tr/guides/yapay-zeka-botlarini-engelleme-robots-txt/"
+  },
+  {
+   "fixes": [
+    "description: 156 chars, want 90-155"
+   ],
+   "key": "tr/yapay-zeka-function-calling-nedir",
+   "publish_at": "2027-01-26T06:00",
+   "score": 90,
+   "title": "Function calling (araç çağırma): Python ile anlatım",
+   "url": "/tr/guides/yapay-zeka-function-calling-nedir/"
+  },
+  {
+   "fixes": [
+    "title: 69 chars, want 25-60 (set seo_title)"
+   ],
+   "key": "tr/yapay-zeka-ile-cv-hazirlama",
+   "publish_at": "2026-12-17T06:00",
+   "score": 90,
+   "title": "Yapay Zeka ile CV Hazırlama: CV'nizi Gerçeklikten Uzaklaştıran 7 Hata",
+   "url": "/tr/guides/yapay-zeka-ile-cv-hazirlama/"
+  },
+  {
+   "fixes": [
+    "description: 179 chars, want 90-155"
+   ],
+   "key": "tr/yapay-zeka-ile-regex-yazma-ve-test",
+   "publish_at": "2027-02-17T06:00",
+   "score": 90,
+   "title": "Yapay Zeka ile Regex Yazın, Kullanmadan Önce Test Edin",
+   "url": "/tr/guides/yapay-zeka-ile-regex-yazma-ve-test/"
   },
   {
    "fixes": [
@@ -231,6 +365,16 @@
    "score": 95,
    "title": "AI in Canva: How to Make Slides and Fix the Draft",
    "url": "/guides/ai-slides-in-canva/"
+  },
+  {
+   "fixes": [
+    "links: add internal links up to 5"
+   ],
+   "key": "id/otomatisasi-email-dengan-ai-dan-n8n",
+   "publish_at": "2027-01-14T03:00",
+   "score": 95,
+   "title": "Otomatisasi Email dengan AI dan n8n: Penyiapan yang Aman",
+   "url": "/id/guides/otomatisasi-email-dengan-ai-dan-n8n/"
   },
   {
    "fixes": [
@@ -1379,7 +1523,7 @@
    "key": "hi/ai-agent-ka-kharch",
    "publish_at": "2026-12-07T04:00",
    "score": 97,
-   "title": "AI Agent का खर्च: क्यों बढ़ता है और अनुमान कैसे लगाएँ",
+   "title": "AI एजेंट का खर्च: क्यों बढ़ता है और अनुमान कैसे लगाएँ",
    "url": "/hi/guides/ai-agent-ka-kharch/"
   },
   {
@@ -1476,20 +1620,10 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "hi/ai-music-copyright-jaanch",
-   "publish_at": "2027-03-15T04:00",
-   "score": 97,
-   "title": "AI Music Copyright: प्रकाशित करने से पहले क्या जाँचें",
-   "url": "/hi/guides/ai-music-copyright-jaanch/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "hi/ai-privacy-settings-checklist-hindi",
    "publish_at": "2027-01-15T04:00",
    "score": 97,
-   "title": "AI privacy settings चेकलिस्ट: 10 मिनट की जाँच",
+   "title": "AI privacy settings की चेकलिस्ट: 10 मिनट की जाँच",
    "url": "/hi/guides/ai-privacy-settings-checklist-hindi/"
   },
   {
@@ -1559,7 +1693,7 @@
    "key": "hi/ai-se-interview-practice-kaise-karen",
    "publish_at": "2027-03-03T04:00",
    "score": 97,
-   "title": "AI के साथ जॉब इंटरव्यू का अभ्यास: एक Mini-Project",
+   "title": "AI के साथ जॉब इंटरव्यू का अभ्यास: एक मिनी-प्रोजेक्ट",
    "url": "/hi/guides/ai-se-interview-practice-kaise-karen/"
   },
   {
@@ -1569,7 +1703,7 @@
    "key": "hi/ai-se-pdf-document-summary",
    "publish_at": "2026-12-29T04:00",
    "score": 97,
-   "title": "AI से PDF और दस्तावेज़ का सारांश कैसे बनाएँ",
+   "title": "AI से PDF का सारांश बनाएँ, जिस पर भरोसा कर सकें",
    "url": "/hi/guides/ai-se-pdf-document-summary/"
   },
   {
@@ -1629,7 +1763,7 @@
    "key": "hi/ai-writing-detector-kitna-bharosemand",
    "publish_at": "2027-03-04T04:00",
    "score": 97,
-   "title": "AI Writing Detector कितना भरोसेमंद है: स्कोर क्या साबित कर सकता है",
+   "title": "AI लेखन डिटेक्टर कितना भरोसेमंद है: स्कोर क्या साबित कर सकता है",
    "url": "/hi/guides/ai-writing-detector-kitna-bharosemand/"
   },
   {
@@ -1691,16 +1825,6 @@
    "score": 97,
    "title": "अच्छा प्रॉम्प्ट कैसे लिखें: एक कमज़ोर प्रॉम्प्ट की चीर-फाड़",
    "url": "/hi/guides/behtar-prompt-kaise-likhein/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "hi/chatgpt-vs-claude-vs-gemini-kaun-sa-chune",
-   "publish_at": "",
-   "score": 97,
-   "title": "ChatGPT vs Claude vs Gemini: अपनी ज़रूरत से चुनें",
-   "url": "/hi/guides/chatgpt-vs-claude-vs-gemini-kaun-sa-chune/"
   },
   {
    "fixes": [
@@ -1769,7 +1893,7 @@
    "key": "hi/dukaan-ke-liye-faq-chatbot",
    "publish_at": "2027-03-16T04:00",
    "score": 97,
-   "title": "दुकान के लिए सरल FAQ chatbot बनाएँ, इंसान को सौंपने के साथ",
+   "title": "दुकान के लिए सरल FAQ चैटबॉट बनाएँ, इंसान को सौंपने के साथ",
    "url": "/hi/guides/dukaan-ke-liye-faq-chatbot/"
   },
   {
@@ -1779,7 +1903,7 @@
    "key": "hi/embedding-kya-hai-similarity-search",
    "publish_at": "2027-02-03T04:00",
    "score": 97,
-   "title": "Embedding क्या है? चलाने लायक एक छोटी similarity search",
+   "title": "Embedding क्या है? चलाने लायक एक छोटी समानता खोज",
    "url": "/hi/guides/embedding-kya-hai-similarity-search/"
   },
   {
@@ -1809,7 +1933,7 @@
    "key": "hi/free-ai-image-generator-mithak",
    "publish_at": "2027-01-20T04:00",
    "score": 97,
-   "title": "Free AI Image Generator: 6 भ्रम, जाँचे हुए",
+   "title": "मुफ़्त AI इमेज जनरेटर: 6 भ्रम, जाँचे हुए",
    "url": "/hi/guides/free-ai-image-generator-mithak/"
   },
   {
@@ -1819,7 +1943,7 @@
    "key": "hi/free-text-to-speech-aur-licence-jaanch",
    "publish_at": "2027-03-08T04:00",
    "score": 97,
-   "title": "Free Text to Speech: आपके विकल्प और लाइसेंस की जाँच",
+   "title": "मुफ़्त टेक्स्ट-टू-स्पीच: आपके विकल्प और लाइसेंस की जाँच",
    "url": "/hi/guides/free-text-to-speech-aur-licence-jaanch/"
   },
   {
@@ -1859,7 +1983,7 @@
    "key": "hi/horizontal-video-ko-vertical-kaise-banayein",
    "publish_at": "2027-02-04T04:00",
    "score": 97,
-   "title": "Horizontal वीडियो को मुफ़्त में Vertical 9:16 बनाएँ",
+   "title": "क्षैतिज वीडियो को मुफ़्त में वर्टिकल 9:16 बनाएँ",
    "url": "/hi/guides/horizontal-video-ko-vertical-kaise-banayein/"
   },
   {
@@ -1879,7 +2003,7 @@
    "key": "hi/kaun-sa-ai-model-chunen",
    "publish_at": "2027-01-21T04:00",
    "score": 97,
-   "title": "कौन सा AI Model चुनें? काम के हिसाब से Decision Tree",
+   "title": "कौन-सा AI मॉडल चुनें? काम के हिसाब से निर्णय पेड़",
    "url": "/hi/guides/kaun-sa-ai-model-chunen/"
   },
   {
@@ -1949,7 +2073,7 @@
    "key": "hi/mcp-server-connect-nahi-ho-raha",
    "publish_at": "2027-01-22T04:00",
    "score": 97,
-   "title": "MCP Server Connect नहीं हो रहा: config JSON ठीक करें",
+   "title": "MCP सर्वर कनेक्ट नहीं हो रहा: कॉन्फ़िग JSON ठीक करें",
    "url": "/hi/guides/mcp-server-connect-nahi-ho-raha/"
   },
   {
@@ -1959,7 +2083,7 @@
    "key": "hi/mcp-server-tutorial-hindi",
    "publish_at": "2026-12-14T04:00",
    "score": 97,
-   "title": "MCP सर्वर ट्यूटोरियल: शुरुआती के लिए पहला सर्वर",
+   "title": "MCP सर्वर ट्यूटोरियल: शुरुआती के लिए पहला टूल",
    "url": "/hi/guides/mcp-server-tutorial-hindi/"
   },
   {
@@ -1979,7 +2103,7 @@
    "key": "hi/muft-ai-video-tools",
    "publish_at": "2027-01-14T04:00",
    "score": 97,
-   "title": "मुफ़्त AI वीडियो टूल्स: कम बजट में explainer बनाएँ",
+   "title": "मुफ़्त AI वीडियो टूल्स: कम बजट में एक्सप्लेनर वीडियो बनाएँ",
    "url": "/hi/guides/muft-ai-video-tools/"
   },
   {
@@ -2001,16 +2125,6 @@
    "score": 97,
    "title": "AI और n8n से ईमेल ऑटोमेशन: एक सुरक्षित सेटअप",
    "url": "/hi/guides/n8n-se-email-automation-ai/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "hi/n8n-tutorial-hindi",
-   "publish_at": "2026-12-04T04:00",
-   "score": 97,
-   "title": "n8n ट्यूटोरियल हिंदी में: शुरुआती के लिए पूरी गाइड",
-   "url": "/hi/guides/n8n-tutorial-hindi/"
   },
   {
    "fixes": [
@@ -2079,7 +2193,7 @@
    "key": "hi/python-virtual-environment-ai-script",
    "publish_at": "2027-02-24T04:00",
    "score": 97,
-   "title": "AI स्क्रिप्ट चलाने के लिए Python Virtual Environment",
+   "title": "AI स्क्रिप्ट चलाने के लिए Python वर्चुअल एनवायरनमेंट",
    "url": "/hi/guides/python-virtual-environment-ai-script/"
   },
   {
@@ -2119,7 +2233,7 @@
    "key": "hi/research-papers-ke-liye-ai",
    "publish_at": "2026-12-19T04:00",
    "score": 97,
-   "title": "रिसर्च पेपर पढ़ने के लिए AI: परतों में पढ़ने का तरीक़ा",
+   "title": "रिसर्च पेपर के लिए AI: परतों में पढ़ें, हर स्रोत जाँचें",
    "url": "/hi/guides/research-papers-ke-liye-ai/"
   },
   {
@@ -2129,7 +2243,7 @@
    "key": "hi/script-ko-schedule-par-free-chalayen",
    "publish_at": "2027-02-26T04:00",
    "score": 97,
-   "title": "Script को तय समय पर मुफ़्त चलाएँ: एक Runbook",
+   "title": "स्क्रिप्ट को तय समय पर मुफ़्त चलाएँ: एक रनबुक",
    "url": "/hi/guides/script-ko-schedule-par-free-chalayen/"
   },
   {
@@ -2149,7 +2263,7 @@
    "key": "hi/students-ke-liye-ai-tools",
    "publish_at": "2026-12-09T04:00",
    "score": 97,
-   "title": "स्टूडेंट्स के लिए AI टूल्स: परीक्षा के हफ़्ते की गाइड",
+   "title": "छात्रों के लिए AI टूल: 6 मिथक बनाम तथ्य",
    "url": "/hi/guides/students-ke-liye-ai-tools/"
   },
   {
@@ -2169,7 +2283,7 @@
    "key": "hi/video-audio-loudness-lufs-normalize-karen",
    "publish_at": "2027-02-01T04:00",
    "score": 97,
-   "title": "वीडियो ऑडियो loudness (LUFS) और उसे मुफ़्त normalize करना",
+   "title": "वीडियो ऑडियो की लाउडनेस (LUFS) और उसे मुफ़्त नॉर्मलाइज़ करना",
    "url": "/hi/guides/video-audio-loudness-lufs-normalize-karen/"
   },
   {
@@ -2189,7 +2303,7 @@
    "key": "hi/webhook-kya-hai-signature-verify-kaise-karen",
    "publish_at": "2027-03-02T04:00",
    "score": 97,
-   "title": "Webhook क्या है? उसका Signature सुरक्षित ढंग से जाँचें",
+   "title": "Webhook क्या है? उसका सिग्नेचर सुरक्षित ढंग से जाँचें",
    "url": "/hi/guides/webhook-kya-hai-signature-verify-kaise-karen/"
   },
   {
@@ -2251,16 +2365,6 @@
    "score": 97,
    "title": "Automatizzare le email con IA e n8n: configurazione sicura",
    "url": "/it/guides/automatizzare-email-con-ia-n8n/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "it/claude-code-claude-md-guida",
-   "publish_at": "2027-01-07T08:00",
-   "score": 97,
-   "title": "CLAUDE.md in Claude Code: guida pratica alla configurazione",
-   "url": "/it/guides/claude-code-claude-md-guida/"
   },
   {
    "fixes": [
@@ -2556,16 +2660,6 @@
    "fixes": [
     "value: add a 'Go deeper' / 'Đi sâu hơn' section"
    ],
-   "key": "th/ai-hallucination-explained",
-   "publish_at": "",
-   "score": 97,
-   "title": "AI Hallucination: 7 ข้อพลาดที่เรามักทำ และวิธีแก้",
-   "url": "/th/guides/ai-hallucination-explained/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
    "key": "th/ai-khian-blog-khanton",
    "publish_at": "2027-01-20T02:00",
    "score": 97,
@@ -2779,7 +2873,7 @@
    "key": "th/faq-chatbot-samrap-ran",
    "publish_at": "2027-03-17T02:00",
    "score": 97,
-   "title": "สร้าง FAQ chatbot ง่ายๆ ให้ร้านค้า พร้อมส่งต่อให้คน",
+   "title": "สร้าง FAQ chatbot ง่าย ๆ ให้ร้านค้า พร้อมส่งต่อให้คน",
    "url": "/th/guides/faq-chatbot-samrap-ran/"
   },
   {
@@ -3221,16 +3315,6 @@
    "score": 97,
    "title": "ซับไม่ขึ้นใน YouTube: วิธีแก้ที่ตรงจุด",
    "url": "/th/guides/youtube-sub-mai-khuen/"
-  },
-  {
-   "fixes": [
-    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
-   ],
-   "key": "tr/claude-md-ayarlama",
-   "publish_at": "2027-01-12T06:00",
-   "score": 97,
-   "title": "Claude Code CLAUDE.md Ayarlama: Uygulamalı Rehber",
-   "url": "/tr/guides/claude-md-ayarlama/"
   },
   {
    "fixes": [
@@ -5088,14 +5172,6 @@
   },
   {
    "fixes": [],
-   "key": "es/prompt-caching-que-es",
-   "publish_at": "",
-   "score": 100,
-   "title": "Prompt caching en 45 minutos: pruébalo con un script",
-   "url": "/es/guides/prompt-caching-que-es/"
-  },
-  {
-   "fixes": [],
    "key": "es/que-es-un-webhook-verificar-firma",
    "publish_at": "2027-03-02T11:00",
    "score": 100,
@@ -5915,7 +5991,7 @@
    "key": "id/ai-untuk-pelajar-dan-mahasiswa",
    "publish_at": "2026-12-11T03:00",
    "score": 100,
-   "title": "Tools AI untuk Pelajar: 6 Mitos vs Fakta",
+   "title": "Alat AI untuk Pelajar: 6 Mitos vs Fakta",
    "url": "/id/guides/ai-untuk-pelajar-dan-mahasiswa/"
   },
   {
@@ -5939,7 +6015,7 @@
    "key": "id/alur-kerja-tools-ai-gratis",
    "publish_at": "",
    "score": 100,
-   "title": "Tools AI Gratis: Daftar Periksa Alur Kerja",
+   "title": "Alat AI Gratis: Daftar Periksa Alur Kerja",
    "url": "/id/guides/alur-kerja-tools-ai-gratis/"
   },
   {
@@ -5955,7 +6031,7 @@
    "key": "id/apa-itu-api",
    "publish_at": "2027-02-22T03:00",
    "score": 100,
-   "title": "Apa Itu API? Panduan Sederhana untuk Pengguna Tools AI",
+   "title": "Apa Itu API? Panduan Sederhana untuk Pengguna Alat AI",
    "url": "/id/guides/apa-itu-api/"
   },
   {
@@ -5971,7 +6047,7 @@
    "key": "id/apa-itu-token-ai",
    "publish_at": "",
    "score": 100,
-   "title": "Token AI: 6 Mitos yang Bikin Tagihanmu Membengkak",
+   "title": "Token AI: 6 Mitos yang Bikin Tagihan Anda Membengkak",
    "url": "/id/guides/apa-itu-token-ai/"
   },
   {
@@ -5979,7 +6055,7 @@
    "key": "id/apakah-chatgpt-aman",
    "publish_at": "2026-12-24T03:00",
    "score": 100,
-   "title": "Apakah ChatGPT Aman? Penjelasan Data dan Risikonya",
+   "title": "Apakah ChatGPT Aman? Apa yang Terjadi Setelah Enter",
    "url": "/id/guides/apakah-chatgpt-aman/"
   },
   {
@@ -5995,7 +6071,7 @@
    "key": "id/biaya-agen-ai",
    "publish_at": "2026-12-07T03:00",
    "score": 100,
-   "title": "Biaya AI Agent: Mengapa Membengkak dan Cara Hitungnya",
+   "title": "Biaya Agen AI: Mengapa Membengkak dan Cara Memperkirakannya",
    "url": "/id/guides/biaya-agen-ai/"
   },
   {
@@ -6299,7 +6375,7 @@
    "key": "id/jalankan-script-terjadwal-gratis",
    "publish_at": "2027-02-26T03:00",
    "score": 100,
-   "title": "Menjalankan Script Terjadwal Gratis: Sebuah Runbook",
+   "title": "Menjalankan Skrip Terjadwal Gratis: Sebuah Runbook",
    "url": "/id/guides/jalankan-script-terjadwal-gratis/"
   },
   {
@@ -6309,14 +6385,6 @@
    "score": 100,
    "title": "Latihan Wawancara Kerja dengan AI: Proyek Mini",
    "url": "/id/guides/latihan-wawancara-kerja-dengan-ai/"
-  },
-  {
-   "fixes": [],
-   "key": "id/membuat-cv-dengan-ai",
-   "publish_at": "2026-12-17T03:00",
-   "score": 100,
-   "title": "Membuat CV dengan AI: 7 Kesalahan yang Bikin CV Tidak Jujur",
-   "url": "/id/guides/membuat-cv-dengan-ai/"
   },
   {
    "fixes": [],
@@ -6360,14 +6428,6 @@
   },
   {
    "fixes": [],
-   "key": "id/otomatisasi-email-dengan-ai-dan-n8n",
-   "publish_at": "2027-01-14T03:00",
-   "score": 100,
-   "title": "Otomatisasi Email dengan AI dan n8n: Setup yang Aman",
-   "url": "/id/guides/otomatisasi-email-dengan-ai-dan-n8n/"
-  },
-  {
-   "fixes": [],
    "key": "id/panduan-gemini-ai-untuk-pemula",
    "publish_at": "2027-01-05T03:00",
    "score": 100,
@@ -6379,7 +6439,7 @@
    "key": "id/pengaturan-privasi-ai-checklist",
    "publish_at": "2026-12-09T03:00",
    "score": 100,
-   "title": "Pengaturan Privasi AI: Checklist 10 Menit",
+   "title": "Daftar Periksa Pengaturan Privasi AI: Penyetelan 10 Menit",
    "url": "/id/guides/pengaturan-privasi-ai-checklist/"
   },
   {
@@ -6395,7 +6455,7 @@
    "key": "id/prompt-caching-adalah",
    "publish_at": "",
    "score": 100,
-   "title": "Mini-Proyek Prompt Caching: Buktikan Cache Hit",
+   "title": "Mini-Proyek Prompt Caching: Lihat Cache Hit dalam 45 Menit",
    "url": "/id/guides/prompt-caching-adalah/"
   },
   {
@@ -6403,7 +6463,7 @@
    "key": "id/prompt-chatgpt-untuk-kerja",
    "publish_at": "2027-01-15T03:00",
    "score": 100,
-   "title": "Prompt ChatGPT untuk Kerja: 8 Template Siap Pakai Ulang",
+   "title": "Prompt ChatGPT untuk Kerja: 8 Templat Siap Pakai Ulang",
    "url": "/id/guides/prompt-chatgpt-untuk-kerja/"
   },
   {
@@ -6411,7 +6471,7 @@
    "key": "id/prompt-engineering-untuk-pemula",
    "publish_at": "2026-12-04T03:00",
    "score": 100,
-   "title": "Prompt Engineering untuk Pemula: Panduan Praktis",
+   "title": "Prompt Engineering untuk Pemula: Uji 5 Prompt",
    "url": "/id/guides/prompt-engineering-untuk-pemula/"
   },
   {
@@ -6435,7 +6495,7 @@
    "key": "id/roadmap-belajar-ai-untuk-pemula",
    "publish_at": "2026-12-14T03:00",
    "score": 100,
-   "title": "Roadmap Belajar AI untuk Pemula dalam 30 Hari",
+   "title": "Roadmap Belajar AI untuk Pemula: Rencana 30 Hari",
    "url": "/id/guides/roadmap-belajar-ai-untuk-pemula/"
   },
   {
@@ -6483,7 +6543,7 @@
    "key": "id/tools-ai-video-gratis",
    "publish_at": "2027-01-18T03:00",
    "score": 100,
-   "title": "Tools AI Video Gratis: Bikin Video Penjelasan Hemat",
+   "title": "Alat AI Video Gratis: Bikin Video Penjelasan Hemat",
    "url": "/id/guides/tools-ai-video-gratis/"
   },
   {
@@ -6552,14 +6612,6 @@
   },
   {
    "fixes": [],
-   "key": "it/app-ia-sul-telefono-in-sicurezza",
-   "publish_at": "2027-03-09T08:00",
-   "score": 100,
-   "title": "App di IA sul telefono: controllo di sicurezza prima e dopo",
-   "url": "/it/guides/app-ia-sul-telefono-in-sicurezza/"
-  },
-  {
-   "fixes": [],
    "key": "it/bloccare-crawler-ia-robots-txt",
    "publish_at": "2026-12-07T08:00",
    "score": 100,
@@ -6605,6 +6657,14 @@
    "score": 100,
    "title": "Checklist di riservatezza per l'IA: controllo in 10 minuti",
    "url": "/it/guides/checklist-impostazioni-privacy-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "it/claude-code-claude-md-guida",
+   "publish_at": "2027-01-07T08:00",
+   "score": 100,
+   "title": "CLAUDE.md in Claude Code: guida pratica alla configurazione",
+   "url": "/it/guides/claude-code-claude-md-guida/"
   },
   {
    "fixes": [],
@@ -8648,14 +8708,6 @@
   },
   {
    "fixes": [],
-   "key": "pt/custo-de-um-agente-de-ia",
-   "publish_at": "2026-12-07T12:00",
-   "score": 100,
-   "title": "Custo de um agente de IA: por que cresce e como estimar",
-   "url": "/pt/guides/custo-de-um-agente-de-ia/"
-  },
-  {
-   "fixes": [],
    "key": "pt/detector-de-texto-de-ia-e-confiavel",
    "publish_at": "2027-03-04T12:00",
    "score": 100,
@@ -8923,7 +8975,7 @@
    "key": "pt/prompt-caching-explicado",
    "publish_at": "",
    "score": 100,
-   "title": "Mini-projeto de prompt caching: veja o cache em 45 min",
+   "title": "Mini-projeto de prompt caching: acertos de cache em 45 min",
    "url": "/pt/guides/prompt-caching-explicado/"
   },
   {
@@ -9603,7 +9655,7 @@
    "key": "ru/prompt-caching-chto-eto",
    "publish_at": "",
    "score": 100,
-   "title": "Prompt caching на практике: проект на 45 минут",
+   "title": "Prompt caching на практике: кеш-попадания за 45 минут",
    "url": "/ru/guides/prompt-caching-chto-eto/"
   },
   {
@@ -9808,6 +9860,14 @@
   },
   {
    "fixes": [],
+   "key": "tr/claude-md-ayarlama",
+   "publish_at": "2027-01-12T06:00",
+   "score": 100,
+   "title": "Claude Code CLAUDE.md Ayarlama: Uygulamalı Rehber",
+   "url": "/tr/guides/claude-md-ayarlama/"
+  },
+  {
+   "fixes": [],
    "key": "tr/dagink-csv-temizleme-yapay-zeka-python",
    "publish_at": "2027-02-16T06:00",
    "score": 100,
@@ -9912,14 +9972,6 @@
   },
   {
    "fixes": [],
-   "key": "tr/n8n-ile-e-posta-otomasyonu",
-   "publish_at": "2026-12-11T06:00",
-   "score": 100,
-   "title": "n8n ile Yapay Zeka E-posta Otomasyonu Sorun Giderme",
-   "url": "/tr/guides/n8n-ile-e-posta-otomasyonu/"
-  },
-  {
-   "fixes": [],
    "key": "tr/n8n-zapier-make-karsilastirma",
    "publish_at": "2026-12-22T06:00",
    "score": 100,
@@ -9931,7 +9983,7 @@
    "key": "tr/notebooklm-kullanimi",
    "publish_at": "2026-12-14T06:00",
    "score": 100,
-   "title": "NotebookLM Kullanımı: PDF'leri Çalışma Arkadaşına Çevirin",
+   "title": "NotebookLM Kullanımı: PDF'leri Çalışma Ortağınıza Çevirin",
    "url": "/tr/guides/notebooklm-kullanimi/"
   },
   {
@@ -9963,7 +10015,7 @@
    "key": "tr/prompt-caching-nedir",
    "publish_at": "",
    "score": 100,
-   "title": "Prompt Caching Mini Proje: 45 Dakikada Önbellek İsabeti",
+   "title": "Prompt Caching Mini Projesi: 45 Dakikada Önbellek İsabeti",
    "url": "/tr/guides/prompt-caching-nedir/"
   },
   {
@@ -10131,7 +10183,7 @@
    "key": "tr/yapay-zeka-ajan-maliyeti",
    "publish_at": "2026-12-08T06:00",
    "score": 100,
-   "title": "AI ajan maliyeti: neden büyür, nasıl tahmin edilir",
+   "title": "Yapay zeka ajanı maliyeti: neden büyür, nasıl tahmin edilir",
    "url": "/tr/guides/yapay-zeka-ajan-maliyeti/"
   },
   {
@@ -10149,22 +10201,6 @@
    "score": 100,
    "title": "Yapay Zeka Ajanı Gerekli mi? Karar Ağacı",
    "url": "/tr/guides/yapay-zeka-ajanlari/"
-  },
-  {
-   "fixes": [],
-   "key": "tr/yapay-zeka-botlarini-engelleme-robots-txt",
-   "publish_at": "2026-12-07T06:00",
-   "score": 100,
-   "title": "robots.txt ile AI botlarını engelle, AI araması kalsın",
-   "url": "/tr/guides/yapay-zeka-botlarini-engelleme-robots-txt/"
-  },
-  {
-   "fixes": [],
-   "key": "tr/yapay-zeka-function-calling-nedir",
-   "publish_at": "2027-01-26T06:00",
-   "score": 100,
-   "title": "Function calling (araç kullanımı): Python ile anlatım",
-   "url": "/tr/guides/yapay-zeka-function-calling-nedir/"
   },
   {
    "fixes": [],
@@ -10216,14 +10252,6 @@
   },
   {
    "fixes": [],
-   "key": "tr/yapay-zeka-ile-cv-hazirlama",
-   "publish_at": "2026-12-17T06:00",
-   "score": 100,
-   "title": "AI ile CV Hazırlama: CV'yi Gerçek Dışı Kılan 7 Hata",
-   "url": "/tr/guides/yapay-zeka-ile-cv-hazirlama/"
-  },
-  {
-   "fixes": [],
    "key": "tr/yapay-zeka-ile-e-posta-yazma",
    "publish_at": "2026-12-24T06:00",
    "score": 100,
@@ -10261,14 +10289,6 @@
    "score": 100,
    "title": "Yapay Zeka ile PDF Özetleme: Güvenebileceğiniz Yöntem",
    "url": "/tr/guides/yapay-zeka-ile-pdf-ozetleme/"
-  },
-  {
-   "fixes": [],
-   "key": "tr/yapay-zeka-ile-regex-yazma-ve-test",
-   "publish_at": "2027-02-17T06:00",
-   "score": 100,
-   "title": "Yapay Zeka ile Regex Yazın, Kullanmadan Önce Test Edin",
-   "url": "/tr/guides/yapay-zeka-ile-regex-yazma-ve-test/"
   },
   {
    "fixes": [],
@@ -11135,7 +11155,7 @@
    "url": "/vi/guides/webhook-la-gi-xac-minh-chu-ky/"
   }
  ],
- "generated_at": "2026-12-07T17:37:38Z",
+ "generated_at": "2026-12-08T17:14:10Z",
  "keywords": {
   "en": [
    {
@@ -11149,21 +11169,21 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 2,
-    "query": "n8n node",
-    "seed": "n8n",
-    "weight": 12
-   },
-   {
-    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
     "query": "llm api cost comparison",
     "seed": "llm api cost",
-    "weight": 10
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n workflows",
+    "seed": "n8n",
+    "weight": 9
    },
    {
     "action": "new_article",
@@ -11194,38 +11214,11 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server vs skills",
-    "seed": "mcp server",
-    "weight": 8
-   },
-   {
-    "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n workflows",
-    "seed": "n8n",
-    "weight": 8
-   },
-   {
-    "action": "new_article",
     "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
     "query": "ai agents full course",
     "seed": "ai agent",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-vs-gemini",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "chatgpt vs google chess",
-    "seed": "chatgpt vs",
     "weight": 7
    },
    {
@@ -11257,11 +11250,38 @@
    },
    {
     "action": "new_article",
+    "closest": "en/system-prompt-vs-user-prompt-api",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server vs api",
+    "seed": "mcp server",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n login",
+    "seed": "n8n",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
     "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
     "query": "ai agents go rogue",
     "seed": "ai agent",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code full course",
+    "seed": "claude code",
     "weight": 6
    },
    {
@@ -11276,18 +11296,9 @@
    {
     "action": "new_article",
     "closest": "en/self-host-n8n-docker",
-    "coverage": 0.33,
-    "hits": 1,
-    "query": "n8n full course",
-    "seed": "n8n",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n login",
+    "query": "n8n nod",
     "seed": "n8n",
     "weight": 6
    },
@@ -11298,15 +11309,6 @@
     "hits": 1,
     "query": "context window for chatgpt",
     "seed": "context window",
-    "weight": 5
-   },
-   {
-    "action": "new_article",
-    "closest": "en/free-ai-video-tools",
-    "coverage": 0.57,
-    "hits": 1,
-    "query": "free ai tools for faceless youtube channel",
-    "seed": "free ai tools",
     "weight": 5
    },
    {
@@ -11329,11 +11331,20 @@
    },
    {
     "action": "new_article",
-    "closest": "en/claude-code-vs-codex-vs-copilot",
-    "coverage": 0.5,
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.33,
     "hits": 1,
-    "query": "claude code full course",
-    "seed": "claude code",
+    "query": "n8n full course",
+    "seed": "n8n",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/free-ai-video-tools",
+    "coverage": 0.57,
+    "hits": 1,
+    "query": "free ai tools for faceless youtube channel",
+    "seed": "free ai tools",
     "weight": 4
    },
    {
@@ -11356,12 +11367,12 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
+    "closest": "en/chatgpt-vs-claude-vs-gemini",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n careers",
-    "seed": "n8n",
-    "weight": 4
+    "query": "chatgpt vs google chess",
+    "seed": "chatgpt vs",
+    "weight": 3
    },
    {
     "action": "new_article",
@@ -11404,8 +11415,17 @@
     "closest": "en/claude-code-vs-codex-vs-copilot",
     "coverage": 0.5,
     "hits": 1,
-    "query": "claude code free unlimited",
-    "seed": "claude code",
+    "query": "chatgpt vs copilot chess",
+    "seed": "chatgpt vs",
+    "weight": 1
+   },
+   {
+    "action": "new_article",
+    "closest": "en/run-ai-model-offline-ollama",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "llm api cost meme",
+    "seed": "llm api cost",
     "weight": 1
    }
   ],
@@ -11520,6 +11540,15 @@
    },
    {
     "action": "new_article",
+    "closest": "vi/quy-trinh-cong-cu-ai-mien-phi",
+    "coverage": 0.57,
+    "hits": 1,
+    "query": "ai miễn phí mạnh nhất hiện nay",
+    "seed": "ai miễn phí",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
     "closest": "vi/token-moi-giay-cua-llm",
     "coverage": 0.5,
     "hits": 1,
@@ -11544,15 +11573,6 @@
     "query": "token airdrop 2026",
     "seed": "token ai",
     "weight": 6
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/quy-trinh-cong-cu-ai-mien-phi",
-    "coverage": 0.57,
-    "hits": 1,
-    "query": "ai miễn phí mạnh nhất hiện nay",
-    "seed": "ai miễn phí",
-    "weight": 5
    },
    {
     "action": "new_article",
@@ -11592,19 +11612,19 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
+    "closest": "vi/thay-doi-cong-cu-ai-thang-12-2026",
     "coverage": 0.5,
     "hits": 1,
-    "query": "prompt chatgpt edit video",
+    "query": "prompt chatgpt chỉnh ảnh",
     "seed": "prompt chatgpt",
     "weight": 5
    },
    {
     "action": "new_article",
     "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
-    "coverage": 0.4,
+    "coverage": 0.5,
     "hits": 1,
-    "query": "prompt chatgpt for ielts writing",
+    "query": "prompt chatgpt edit video",
     "seed": "prompt chatgpt",
     "weight": 5
    },
@@ -11673,88 +11693,88 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/thay-doi-cong-cu-ai-thang-12-2026",
-    "coverage": 0.5,
+    "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
+    "coverage": 0.4,
     "hits": 1,
-    "query": "prompt chatgpt chỉnh ảnh",
+    "query": "prompt chatgpt for ielts writing",
     "seed": "prompt chatgpt",
     "weight": 4
    }
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-07T17:37:38Z",
+ "last_ok_at": "2026-12-08T17:14:10Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
  "summary": {
   "articles": 1308,
-  "avg_score": 99.1,
+  "avg_score": 99.0,
   "below_pass": 0,
   "by_lang": {
    "ar": {
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "de": {
     "articles": 85,
     "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "en": {
     "articles": 101,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 81
+    "scheduled": 80
    },
    "es": {
     "articles": 85,
-    "avg_score": 99.4,
+    "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "fr": {
     "articles": 85,
     "avg_score": 99.5,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "hi": {
     "articles": 85,
-    "avg_score": 97.0,
+    "avg_score": 96.6,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "id": {
     "articles": 85,
-    "avg_score": 99.8,
+    "avg_score": 99.6,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "it": {
     "articles": 85,
-    "avg_score": 99.8,
+    "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "ja": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "ko": {
     "articles": 85,
     "avg_score": 99.9,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "pt": {
     "articles": 85,
-    "avg_score": 99.8,
+    "avg_score": 99.7,
     "below_pass": 0,
     "scheduled": 71
    },
@@ -11762,25 +11782,25 @@
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "th": {
     "articles": 85,
-    "avg_score": 95.7,
+    "avg_score": 95.6,
     "below_pass": 0,
-    "scheduled": 72
+    "scheduled": 71
    },
    "tr": {
     "articles": 85,
-    "avg_score": 99.8,
+    "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "vi": {
     "articles": 102,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 81
+    "scheduled": 80
    }
   }
  },
