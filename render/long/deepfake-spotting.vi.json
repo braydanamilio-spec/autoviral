@@ -1,6 +1,6 @@
 {
  "outro": {
-  "takeaway": "Lần ra nguồn, tìm bằng ảnh, kiểm tra nhãn.",
+  "takeaway": "Bốn câu hỏi trước, điểm ảnh sau: nguồn, tìm bằng ảnh, nhãn, tạm dừng.",
   "action": "Chờ mười phút trước khi chia sẻ một video.",
   "next": "Cách viết lời nhắc"
  },
@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Mở đầu",
+   "title": "Tám dấu hiệu hay bốn câu hỏi",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Video này trông thật, nhưng ai đăng nó đầu tiên? Trước khi chia sẻ, bạn có bốn câu hỏi bình tĩnh để tự hỏi. Hết video này, bạn sẽ có một quy trình chỉ mất khoảng hai phút.",
+     "say": "MIT liệt kê 8 dấu hiệu trên khuôn mặt. Để nhận ra video giả, sao ta lại bắt đầu bằng bốn câu hỏi bình tĩnh?",
      "lines": [
-      "AI ĐĂNG",
-      "NÓ ĐẦU TIÊN?"
+      "8 DẤU HIỆU?",
+      "HAY 4 CÂU HỎI"
      ],
      "tag": "CÓ THẬT KHÔNG?",
-     "src": "https://support.google.com/websearch/answer/14177408"
+     "beats": [
+      "8 dấu hiệu trên khuôn mặt",
+      "nhận ra video giả",
+      "bốn câu hỏi bình tĩnh"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "hook": {
+      "from": 8,
+      "from_label": "DẤU HIỆU ĐỂ SOI",
+      "to": 4,
+      "to_label": "CÂU CẦN HỎI TRƯỚC"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Đây là lỗi hay gặp. Người ta nhìn kỹ từng điểm ảnh, tìm ngón tay lạ rồi vẫn chia sẻ. Thói quen an toàn hơn bắt đầu từ chỗ khác: tìm nguồn, tìm kiếm bằng ảnh, rồi mới quyết định.",
+     "say": "Lỗi hay gặp: nhìn kỹ từng điểm ảnh, tìm ngón tay lạ, rồi vẫn chia sẻ.",
      "title": "HAI THÓI QUEN",
      "left": {
       "title": "Thói quen rủi ro",
@@ -46,20 +59,35 @@
       "title": "Thói quen an toàn",
       "items": [
        "Tìm nguồn gốc",
-       "Tìm kiếm bằng ảnh",
-       "Dừng lại rồi chia sẻ"
+       "Tìm bằng ảnh",
+       "Dừng rồi chia sẻ"
       ]
      },
      "bad_left": true,
      "beats": [
-      "điểm ảnh",
-      "nguồn"
+      "nhìn kỹ từng điểm ảnh",
+      "ngón tay lạ",
+      "vẫn chia sẻ"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Thói quen an toàn bắt đầu từ chỗ khác: bốn câu hỏi, khoảng hai phút, rồi mới quyết định.",
+     "value": "4 CÂU ≈ 2 PHÚT",
+     "label": "hỏi trước, rồi mới quyết định",
+     "beats": [
+      "chỗ khác",
+      "bốn câu hỏi",
+      "hai phút"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Chúng ta dùng bốn câu hỏi. Nó đến từ đâu? Có bản cũ hơn không? Nó có nhãn xuất xứ không? Và có thể chờ một chút trước khi chia sẻ không? Mỗi câu có một ví dụ nhỏ để bạn thử ngay hôm nay.",
+     "say": "Bốn câu hỏi: nó đến từ đâu, có bản cũ hơn không, có nhãn không, và có thể chờ không?",
      "title": "4 CÂU HỎI",
      "items": [
       "Nó đến từ đâu?",
@@ -69,73 +97,155 @@
      ],
      "beats": [
       "đến từ đâu",
-      "cũ hơn",
-      "nhãn"
+      "bản cũ hơn",
+      "có thể chờ"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Thứ tự rất quan trọng: nguồn trước, rồi tìm bằng ảnh, rồi nhãn, và điểm ảnh sau cùng.",
+     "title": "THỨ TỰ",
+     "nodes": [
+      "Nguồn",
+      "Tìm bằng ảnh",
+      "Nhãn",
+      "Điểm ảnh sau"
+     ],
+     "caption": "Manh mối yếu nhất đi sau",
+     "beats": [
+      "nguồn trước",
+      "tìm bằng ảnh",
+      "điểm ảnh sau cùng"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     }
    ]
   },
   {
-   "title": "Nguồn và bối cảnh",
+   "title": "Câu hỏi 1: truy tìm nguồn",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Câu hỏi một: ai đăng đầu tiên, và ở đâu? Trước khi soi một điểm ảnh nào, hãy lần ngược đoạn video về tài khoản sớm nhất và trang sớm nhất mà bạn tìm được.",
-     "tag": "CÂU 1: NGUỒN",
+     "say": "Câu hỏi một: ai đăng nó đầu tiên, và ở đâu? Hãy trả lời trước khi soi một điểm ảnh nào.",
+     "tag": "CÂU HỎI 1: NGUỒN",
      "text": "Ai đăng đầu tiên, và ở đâu?",
      "beats": [
-      "đầu tiên",
-      "sớm nhất"
+      "Câu hỏi một",
+      "đăng nó đầu tiên",
+      "một điểm ảnh"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s07",
      "v": "flow",
-     "say": "Hãy lần ngược từng bước một. Bắt đầu từ bài đăng bạn thấy. Rồi xem tài khoản đã chia sẻ nó. Rồi tìm những bài đăng sớm hơn của cùng đoạn video. Mỗi bước chỉ là một cú nhấp, không cần công cụ đặc biệt.",
-     "title": "LẦN RA NGUỒN",
+     "say": "Lần ngược lại. Bắt đầu từ bài bạn thấy, rồi tài khoản đăng nó, rồi những bài đăng trước đó.",
+     "title": "TRUY TÌM NGUỒN",
      "nodes": [
-      "Bài đăng bạn thấy",
-      "Tài khoản đăng nó",
-      "Những bài đăng sớm hơn"
+      "Bài bạn đã thấy",
+      "Tài khoản đăng bài",
+      "Các bài trước đó"
      ],
-     "caption": "Lần ngược từng bước",
+     "caption": "Lùi lại từng bước một",
      "beats": [
-      "bài đăng",
+      "Lần ngược lại",
       "tài khoản",
-      "sớm hơn"
+      "bài đăng trước đó"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s08",
      "v": "points",
-     "say": "Với mọi đoạn video, hãy hỏi ba câu cơ bản. Ai quay? Quay khi nào? Và chính xác ở đâu? Nếu chú thích không trả lời được, hãy coi nó là một lời khẳng định, chưa phải sự thật.",
+     "say": "Mỗi bước chỉ là một cú nhấp: mở tài khoản, xem bài cũ của nó, và tìm các bản sao trước đó.",
+     "title": "CHỈ VÀI CÚ NHẤP",
+     "items": [
+      "Mở tài khoản",
+      "Xem các bài cũ",
+      "Tìm bản sao trước đó"
+     ],
+     "beats": [
+      "một cú nhấp",
+      "bài cũ",
+      "bản sao trước đó"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s09",
+     "v": "points",
+     "say": "Rồi hỏi những điều cơ bản. Ai quay? Quay khi nào? Chính xác ở đâu? Các nguồn khác có khớp không?",
      "title": "AI, KHI NÀO, Ở ĐÂU",
      "items": [
-      "Ai đã quay nó?",
+      "Ai đã quay?",
       "Quay khi nào?",
       "Chính xác ở đâu?",
-      "Nguồn khác có khớp không?"
+      "Nguồn khác có khớp?"
      ],
      "beats": [
-      "ai quay",
-      "khi nào",
-      "ở đâu"
+      "Ai quay",
+      "ở đâu",
+      "nguồn khác"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s10",
+     "v": "quote",
+     "say": "Nếu chú thích không trả lời được, hãy coi nó là một tuyên bố, không phải sự thật, và tìm tiếp.",
+     "tag": "QUY TẮC NGẮN GỌN",
+     "text": "Chú thích là tuyên bố, không phải sự thật.",
+     "beats": [
+      "chú thích",
+      "một tuyên bố",
+      "tìm tiếp"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s11",
      "v": "terminal",
-     "say": "Đây là một ví dụ tự đặt. Một đoạn video nói rằng nó quay con phố ngập nước hôm nay. Bạn tìm bản cũ hơn và thấy cùng cảnh đó đã được đăng từ năm ngoái. Chú thích sai, còn điểm ảnh chẳng quan trọng.",
-     "title": "VÍ DỤ TỰ ĐẶT",
+     "say": "Đây là ví dụ giả định. Một clip nói rằng quay một con phố ngập nước, ngay hôm nay.",
+     "title": "VÍ DỤ GIẢ ĐỊNH",
      "nodes": [
       "Đọc tuyên bố",
       "Tìm bản cũ hơn",
       "So sánh ngày"
      ],
-     "caption": "Ví dụ giả định, không phải video thật",
+     "caption": "Ví dụ giả định, không phải clip thật",
      "beats": [
-      "cũ hơn",
+      "ví dụ giả định",
+      "phố ngập nước",
+      "ngay hôm nay"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tuyên bố: phố ngập, quay hôm nay"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s12",
+     "v": "terminal",
+     "say": "Bạn tìm các bản cũ hơn, và thấy đúng đoạn phim đó, đã được đăng từ năm ngoái.",
+     "title": "VÍ DỤ GIẢ ĐỊNH",
+     "nodes": [
+      "Đọc tuyên bố",
+      "Tìm bản cũ hơn",
+      "So sánh ngày"
+     ],
+     "caption": "Ví dụ giả định, không phải clip thật",
+     "beats": [
+      "bản cũ hơn",
+      "đúng đoạn phim",
       "năm ngoái"
      ],
      "term": {
@@ -146,31 +256,42 @@
         "out": "Tuyên bố: phố ngập, quay hôm nay"
        },
        {
-        "out": "Tìm thấy: cùng video đăng năm ngoái"
-       },
-       {
-        "out": "Kết luận: video cũ, sai ngày"
+        "out": "Thấy: cùng clip, đăng năm ngoái"
        }
       ]
      },
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s13",
+     "v": "stat",
+     "say": "Kết luận: một clip cũ gắn sai ngày. Chú thích sai, còn điểm ảnh chẳng hề quan trọng.",
+     "value": "SAI NGÀY",
+     "label": "clip cũ, chú thích mới: điểm ảnh không quan trọng",
+     "beats": [
+      "clip cũ",
+      "sai ngày",
+      "chẳng hề quan trọng"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s14",
      "v": "compare",
-     "say": "Chú thích chỉ là chữ gắn vào video. Hãy đặt điều nó nói cạnh điều bạn thật sự kiểm tra được. Ngày, nơi chốn và nguyên nhân là lời khẳng định. Bản sớm hơn, góc quay khác và người quay mới là bằng chứng.",
+     "say": "Đặt chú thích cạnh thứ bạn kiểm tra được. Ngày, nơi, nguyên nhân là tuyên bố. Bản sao, góc quay, người quay là bằng chứng.",
      "title": "CHÚ THÍCH HAY BẰNG CHỨNG",
      "left": {
       "title": "Chú thích nói gì",
       "items": [
        "Một ngày",
-       "Một nơi chốn",
+       "Một nơi",
        "Một nguyên nhân"
       ]
      },
      "right": {
       "title": "Bạn kiểm tra được",
       "items": [
-       "Bản sớm hơn",
+       "Bản sao cũ hơn",
        "Góc quay khác",
        "Người đã quay"
       ]
@@ -178,6 +299,7 @@
      "bad_left": false,
      "beats": [
       "chú thích",
+      "tuyên bố",
       "bằng chứng"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
@@ -185,277 +307,547 @@
    ]
   },
   {
-   "title": "Tìm kiếm bằng ảnh",
+   "title": "Câu hỏi 2: tìm kiếm bằng ảnh",
    "scenes": [
     {
+     "id": "s15",
      "v": "quote",
-     "say": "Câu hỏi hai: bạn có tìm thấy bức ảnh này ở nơi khác không? Hãy tìm bằng chính bức ảnh, không phải bằng chữ xung quanh. FBI cũng khuyên cân nhắc dùng công cụ tìm ảnh ngược.",
-     "tag": "CÂU 2: TÌM KIẾM",
-     "text": "Tìm bằng chính bức ảnh.",
+     "say": "Câu hỏi hai: bạn có tìm thấy bức ảnh này ở nơi khác không? Hãy tìm bằng ảnh, đừng tìm bằng chữ quanh nó.",
+     "tag": "CÂU HỎI 2: TÌM BẢN SAO",
+     "text": "Hãy tìm bằng chính bức ảnh.",
      "beats": [
-      "bức ảnh",
-      "ngược"
-     ],
-     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
-    },
-    {
-     "v": "flow",
-     "say": "Trang trợ giúp của Google liệt kê vài cách vào dễ dàng trên máy tính. Tải một tệp lên. Kéo ảnh vào ô tìm kiếm. Hoặc dán địa chỉ của ảnh. Cả ba đều dẫn đến cùng một loại danh sách kết quả.",
-     "title": "TÌM BẰNG ẢNH",
-     "nodes": [
-      "Tải tệp lên",
-      "Kéo ảnh vào",
-      "Dán đường dẫn"
-     ],
-     "caption": "Ba cách trên máy tính",
-     "beats": [
-      "tải",
-      "kéo",
-      "dán"
+      "Câu hỏi hai",
+      "ở nơi khác",
+      "đừng tìm bằng chữ"
      ],
      "src": "https://support.google.com/websearch/answer/1325808"
     },
     {
+     "id": "s16",
+     "v": "quote",
+     "say": "FBI cũng khuyên như vậy trong một cảnh báo công khai: hãy cân nhắc dùng công cụ tìm kiếm ảnh ngược.",
+     "tag": "THÔNG BÁO CỦA FBI",
+     "text": "Hãy cân nhắc tìm kiếm ảnh ngược.",
+     "beats": [
+      "FBI",
+      "cảnh báo công khai",
+      "tìm kiếm ảnh ngược"
+     ],
+     "src": "https://www.ic3.gov/PSA/2023/PSA230605"
+    },
+    {
+     "id": "s17",
+     "v": "flow",
+     "say": "Trang trợ giúp của Google nêu ba cách trên máy tính: tải tệp lên, kéo thả vào, hoặc dán liên kết.",
+     "title": "TÌM BẰNG ẢNH",
+     "nodes": [
+      "Tải tệp lên",
+      "Kéo thả vào",
+      "Dán liên kết"
+     ],
+     "caption": "Ba cách trên máy tính",
+     "beats": [
+      "tải tệp lên",
+      "kéo thả vào",
+      "dán liên kết"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s18",
+     "v": "points",
+     "say": "Trên Chrome có lối tắt: nhấp chuột phải vào ảnh, rồi tìm ngay từ trình đơn.",
+     "title": "LỐI TẮT TRÊN CHROME",
+     "items": [
+      "Nhấp phải vào ảnh",
+      "Tìm ngay từ trình đơn"
+     ],
+     "beats": [
+      "Chrome",
+      "nhấp chuột phải",
+      "từ trình đơn"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "Kết quả hiện các trang chứa đúng bức ảnh đó, và những ảnh tương tự chỉ trông giống nhau.",
+     "title": "KẾT QUẢ CHO THẤY",
+     "left": {
+      "title": "Cùng một ảnh",
+      "items": [
+       "Trang chứa ảnh",
+       "Nơi ảnh từng xuất hiện"
+      ]
+     },
+     "right": {
+      "title": "Ảnh tương tự",
+      "items": [
+       "Chỉ trông giống",
+       "Không phải cùng tệp"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "đúng bức ảnh",
+      "ảnh tương tự",
+      "trông giống"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s20",
      "v": "terminal",
-     "say": "Đọc kết quả giống như một việc thám tử nhỏ. Tìm trang sớm nhất. Xem các trang sau có chép cùng chú thích không. Nếu trang sớm nhất cũ hơn lời khẳng định thì lời khẳng định đó không phải đầu tiên.",
+     "say": "Giờ hãy đọc kết quả như một thám tử. Trước hết, tìm trang sớm nhất bạn có thể.",
      "title": "ĐỌC KẾT QUẢ",
      "nodes": [
-      "Tìm trang sớm nhất",
-      "So chú thích",
+      "Tìm bản sớm nhất",
+      "So sánh chú thích",
       "Đánh giá tuyên bố"
      ],
-     "caption": "Ví dụ giả định, không phải lần tìm thật",
+     "caption": "Ví dụ giả định, không phải tìm kiếm thật",
      "beats": [
-      "sớm nhất",
-      "cũ hơn"
+      "thám tử",
+      "Trước hết",
+      "trang sớm nhất"
      ],
      "term": {
       "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Trang sớm nhất: có ngày trước tuyên bố"
-       },
-       {
-        "out": "Các trang sau: chép cùng chú thích"
-       },
-       {
-        "out": "Video của bạn: không phải bản gốc"
+        "out": "Trang sớm nhất: có từ trước tuyên bố"
        }
       ]
      },
      "src": "https://support.google.com/websearch/answer/1325808"
     },
     {
+     "id": "s21",
+     "v": "terminal",
+     "say": "Tiếp theo, xem các trang sau có chỉ chép lại cùng một chú thích, gần như từng chữ không.",
+     "title": "ĐỌC KẾT QUẢ",
+     "nodes": [
+      "Tìm bản sớm nhất",
+      "So sánh chú thích",
+      "Đánh giá tuyên bố"
+     ],
+     "caption": "Ví dụ giả định, không phải tìm kiếm thật",
+     "beats": [
+      "các trang sau",
+      "cùng một chú thích",
+      "từng chữ"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Trang sớm nhất: có từ trước tuyên bố"
+       },
+       {
+        "out": "Các trang sau: chép cùng chú thích"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s22",
+     "v": "flow",
+     "say": "Rồi đến quy tắc: nếu trang sớm nhất cũ hơn tuyên bố, thì tuyên bố không phải đầu tiên.",
+     "title": "QUY TẮC",
+     "nodes": [
+      "Trang sớm nhất",
+      "Cũ hơn tuyên bố?",
+      "Không phải bản đầu"
+     ],
+     "caption": "Clip của bạn không phải bản gốc",
+     "beats": [
+      "quy tắc",
+      "cũ hơn tuyên bố",
+      "không phải đầu tiên"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s23",
      "v": "compare",
-     "say": "Google còn có một công cụ về ngữ cảnh của ảnh. Nó có thể cho biết lần đầu Google thấy bức ảnh, các lần dùng sớm và cách các trang khác dùng nó. Công cụ chỉ có ở một số khu vực, nên không thấy bảng này là bình thường.",
-     "title": "HAI CÔNG CỤ CỦA GOOGLE",
+     "say": "Công cụ Giới thiệu về hình ảnh này của Google có thể cho biết lần đầu Google thấy ảnh, và các lần dùng sớm.",
+     "title": "HAI CÔNG CỤ",
      "left": {
       "title": "Tìm bằng ảnh",
       "items": [
        "Trang chứa ảnh",
-       "Bản tương tự",
-       "Kết quả giống nhau"
+       "Ảnh tương tự",
+       "Kết quả trùng hình"
       ]
      },
      "right": {
-      "title": "Công cụ ngữ cảnh",
+      "title": "Về hình ảnh này",
       "items": [
        "Ngày thấy đầu tiên",
-       "Những lần dùng sớm",
-       "Cách ảnh được tạo"
+       "Lần dùng sớm",
+       "Cách tạo ra ảnh"
       ]
      },
      "bad_left": false,
      "beats": [
-      "lần đầu",
-      "dùng sớm"
+      "Giới thiệu về hình ảnh này",
+      "lần đầu Google thấy",
+      "lần dùng sớm"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "Nó chỉ có ở một số khu vực, nên thiếu bảng này là bình thường, không phải dấu hiệu đáng ngờ.",
+     "value": "MỘT SỐ KHU VỰC",
+     "label": "Công cụ này không có ở mọi nơi",
+     "beats": [
+      "một số khu vực",
+      "thiếu bảng này",
+      "không phải dấu hiệu đáng ngờ"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     }
    ]
   },
   {
-   "title": "Nhãn xuất xứ",
+   "title": "Câu hỏi 3: kiểm tra nhãn",
    "scenes": [
     {
+     "id": "s25",
      "v": "quote",
-     "say": "Câu hỏi ba: tệp có mang nhãn xuất xứ không? Một số ảnh và video mang nhãn của chuẩn C2PA. Đó là bản ghi cho biết tệp bắt đầu từ đâu và đã trải qua những gì.",
-     "tag": "CÂU 3: NHÃN",
-     "text": "Nó có mang nhãn của C2PA không?",
+     "say": "Câu hỏi ba: tệp có mang nhãn không? Hãy tìm Content Credentials, một chuẩn của C2PA.",
+     "tag": "CÂU HỎI 3: NHÃN",
+     "text": "Có Content Credentials không?",
      "beats": [
-      "nhãn",
+      "Câu hỏi ba",
+      "Content Credentials",
       "C2PA"
      ],
      "src": "https://c2pa.org/"
     },
     {
+     "id": "s26",
      "v": "stat",
-     "say": "Trang C2PA mô tả nhãn xuất xứ hoạt động như nhãn dinh dưỡng cho nội dung số. Nhãn dinh dưỡng không nói món ăn có ngon không. Nó cho biết bên trong có gì.",
-     "value": "NHÃN",
-     "label": "C2PA ví nhãn xuất xứ như nhãn dinh dưỡng",
+     "say": "C2PA ví Content Credentials như nhãn dinh dưỡng cho nội dung số.",
+     "value": "NHÃN DINH DƯỠNG",
+     "label": "so sánh của chính C2PA",
      "beats": [
-      "dinh dưỡng",
-      "bên trong"
+      "ví",
+      "nhãn dinh dưỡng",
+      "nội dung số"
      ],
      "src": "https://c2pa.org/"
     },
     {
+     "id": "s27",
+     "v": "compare",
+     "say": "Nhãn dinh dưỡng không nói món ăn ngon. Nó nói bên trong có gì, để bạn tự quyết định.",
+     "title": "NHÃN LÀM GÌ",
+     "left": {
+      "title": "Nó không nói",
+      "items": [
+       "Có ngon không?",
+       "Có nên ăn không?"
+      ]
+     },
+     "right": {
+      "title": "Nó có nói",
+      "items": [
+       "Bên trong có gì",
+       "Để bạn quyết định"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "không nói",
+      "bên trong có gì",
+      "tự quyết định"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "id": "s28",
      "v": "flow",
-     "say": "C2PA gọi đây là chuẩn mở để xác lập nguồn gốc và các chỉnh sửa của nội dung số. Vì vậy nhãn có thể cho biết tệp bắt đầu từ đâu, những chỉnh sửa nào theo sau, và bản ghi đó còn nguyên vẹn không.",
-     "title": "NHÃN GHI GÌ",
+     "say": "C2PA gọi đó là chuẩn mở về nguồn gốc và chỉnh sửa: tệp bắt đầu từ đâu, rồi ra sao, và hồ sơ còn nguyên không.",
+     "title": "NHÃN GHI LẠI GÌ",
      "nodes": [
       "Bắt đầu từ đâu",
-      "Những chỉnh sửa sau đó",
-      "Bản ghi còn nguyên không"
+      "Đã chỉnh sửa gì",
+      "Hồ sơ còn nguyên?"
      ],
-     "caption": "Nguồn gốc, chỉnh sửa, độ nguyên vẹn",
+     "caption": "Nguồn gốc, chỉnh sửa, toàn vẹn",
      "beats": [
-      "nguồn gốc",
-      "chỉnh sửa",
-      "nguyên vẹn"
+      "chuẩn mở",
+      "tệp bắt đầu từ đâu",
+      "hồ sơ còn nguyên"
      ],
      "src": "https://c2pa.org/"
     },
     {
+     "id": "s29",
      "v": "points",
-     "say": "Kiểm tra một nhãn thế nào? Vào trang chính thức của C2PA. Dùng một công cụ đọc được nhãn này. Đọc lịch sử mà nó hiển thị. Và xem bản ghi có còn nguyên vẹn không. Nếu không thấy gì, đó chưa phải hồi kết.",
+     "say": "Để kiểm tra: vào trang C2PA, dùng công cụ đọc credentials, đọc lịch sử, và xác nhận còn nguyên vẹn.",
      "title": "CÁCH KIỂM TRA NHÃN",
      "items": [
-      "Bắt đầu từ trang C2PA chính thức",
-      "Dùng công cụ đọc được nhãn",
-      "Đọc lịch sử nó hiển thị",
-      "Xem bản ghi còn nguyên"
+      "Vào trang C2PA",
+      "Dùng công cụ đọc nhãn",
+      "Đọc lịch sử",
+      "Xác nhận còn nguyên"
      ],
      "beats": [
-      "chính thức",
-      "lịch sử"
+      "trang C2PA",
+      "công cụ đọc credentials",
+      "đọc lịch sử"
      ],
      "src": "https://c2pa.org/"
     },
     {
+     "id": "s30",
      "v": "compare",
-     "say": "Hãy hiểu rõ nhãn hợp lệ cho thấy gì. Tài liệu giải thích của C2PA nói việc xác minh kiểm tra bản ghi đúng định dạng, không bị can thiệp và đến từ người ký đã biết. Nó không phán xét các phát biểu có đúng không.",
+     "say": "Một nhãn hợp lệ cho thấy ba điều: hồ sơ đúng chuẩn, không bị sửa, và người ký đáng tin.",
      "title": "NÓ KIỂM TRA GÌ",
      "left": {
       "title": "Nhãn hợp lệ cho thấy",
       "items": [
-       "Bản ghi đúng định dạng",
+       "Hồ sơ đúng chuẩn",
        "Không bị can thiệp",
        "Người ký đã biết"
       ]
      },
      "right": {
-      "title": "Nó không nói được",
+      "title": "Nó không cho biết",
       "items": [
-       "Lời khẳng định có đúng",
+       "Tuyên bố có đúng",
        "Chú thích có khớp",
-       "Tin giả đã hết"
+       "Hết tin giả"
       ]
      },
      "bad_left": false,
      "beats": [
-      "đúng định dạng",
-      "đúng"
+      "nhãn hợp lệ",
+      "không bị sửa",
+      "người ký đáng tin"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    },
+    {
+     "id": "s31",
+     "v": "quote",
+     "say": "Nhưng tài liệu C2PA nói rõ: việc xác minh không phán xét các tuyên bố có đúng hay không.",
+     "tag": "TÀI LIỆU C2PA",
+     "text": "Không phán xét tuyên bố đúng hay sai.",
+     "beats": [
+      "tài liệu C2PA",
+      "không phán xét",
+      "đúng hay không"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    },
+    {
+     "id": "s32",
+     "v": "points",
+     "say": "Vì vậy nhãn không cho bạn biết ba điều: tuyên bố có đúng, chú thích có khớp, hay tin giả đã hết.",
+     "title": "NHÃN KHÔNG CHO BIẾT",
+     "items": [
+      "Tuyên bố có đúng",
+      "Chú thích có khớp",
+      "Tin giả đã hết"
+     ],
+     "beats": [
+      "tuyên bố có đúng",
+      "chú thích có khớp",
+      "tin giả đã hết"
      ],
      "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
     }
    ]
   },
   {
-   "title": "Đi sâu hơn",
+   "title": "Đi sâu hơn: khi kiểm tra thất bại",
    "scenes": [
     {
+     "id": "s33",
      "v": "stat",
-     "say": "Giờ là giới hạn quan trọng nhất. Phần hỏi đáp của C2PA nói thông tin xác thực thường được nhúng trong tệp, nhưng có thể bị tách ra. Siêu dữ liệu có thể bị xóa vô tình hoặc cố ý.",
-     "value": "BỊ TÁCH",
-     "label": "nhãn có thể bị xóa, vô tình hoặc cố ý",
+     "say": "Giờ là giới hạn quan trọng nhất. Câu hỏi thường gặp của C2PA nói credentials có thể bị tách khỏi tệp.",
+     "value": "BỊ TÁCH RA",
+     "label": "nhãn có thể bị gỡ khỏi tệp",
      "beats": [
-      "tách",
-      "xóa"
+      "giới hạn",
+      "thường gặp",
+      "bị tách"
      ],
      "src": "https://c2pa.org/faq",
      "layer": "expert"
     },
     {
+     "id": "s34",
      "v": "quote",
-     "say": "Vậy thiếu nhãn nghĩa là gì? Theo cách chúng tôi đọc phần hỏi đáp đó: rất ít. Tệp không nhãn chưa bị chứng minh là giả, cũng chưa được chứng minh là thật. Nó chỉ là chưa có nhãn.",
-     "tag": "CÁCH CHÚNG TÔI ĐỌC",
-     "text": "Không có nhãn thì chẳng chứng minh gì cả.",
+     "say": "Và tài liệu nói rõ cách làm: siêu dữ liệu có thể bị xóa, vô tình hoặc cố ý.",
+     "tag": "HỎI ĐÁP C2PA",
+     "text": "Bị xóa vô tình hoặc cố ý.",
+     "beats": [
+      "nói rõ",
+      "bị xóa",
+      "cố ý"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "id": "s35",
+     "v": "quote",
+     "say": "Nên thiếu nhãn chẳng có nhiều ý nghĩa. Không nhãn không chứng minh là giả, cũng không chứng minh là thật.",
+     "tag": "CÁCH ĐỌC CỦA CHÚNG TÔI",
+     "text": "Không nhãn thì chẳng chứng minh gì.",
      "beats": [
       "thiếu nhãn",
-      "chưa có nhãn"
+      "là giả",
+      "là thật"
      ],
      "src": "https://c2pa.org/faq",
      "layer": "expert"
     },
     {
+     "id": "s36",
+     "v": "compare",
+     "say": "Tệp không nhãn chỉ là chưa được gắn nhãn. Hãy coi nó là chưa rõ, và tiếp tục kiểm tra nguồn.",
+     "title": "KHÔNG CÓ NHÃN",
+     "left": {
+      "title": "Không nhãn không phải",
+      "items": [
+       "Bằng chứng là giả",
+       "Bằng chứng là thật"
+      ]
+     },
+     "right": {
+      "title": "Không nhãn chỉ là",
+      "items": [
+       "Chưa gắn nhãn",
+       "Lý do kiểm tra tiếp"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "chưa được gắn nhãn",
+      "chưa rõ",
+      "tiếp tục kiểm tra"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "id": "s37",
      "v": "flow",
-     "say": "Phần hỏi đáp mô tả một đường quay lại. Liên kết mềm, như hình mờ vô hình hoặc dấu vân tay, có thể giúp tìm lại thông tin xác thực sau khi nó bị xóa. Việc khôi phục có thể giúp, nhưng đừng trông chờ vào nó.",
-     "title": "KHÔI PHỤC NHÃN MẤT",
+     "say": "Tài liệu mô tả một đường quay lại: hình mờ hoặc dấu vân tay giúp tìm lại thông tin đã bị gỡ.",
+     "title": "TÌM LẠI NHÃN BỊ MẤT",
      "nodes": [
       "Nhãn bị gỡ",
-      "Hình mờ hoặc dấu vân tay",
-      "Tìm lại bản ghi"
+      "Hình mờ, dấu vân tay",
+      "Tìm lại hồ sơ"
      ],
-     "caption": "Có thể giúp, không phải lúc nào cũng được",
+     "caption": "Gắn kết mềm, theo lời tài liệu",
      "beats": [
-      "gỡ",
-      "khôi phục"
+      "đường quay lại",
+      "hình mờ hoặc dấu vân tay",
+      "tìm lại"
      ],
      "src": "https://c2pa.org/faq",
      "layer": "expert"
     },
     {
+     "id": "s38",
+     "v": "stat",
+     "say": "Khôi phục có thể giúp, nhưng đừng trông chờ. Hồ sơ tìm lại được là phần thưởng, không phải bảo đảm.",
+     "value": "KHÔNG LUÔN",
+     "label": "khôi phục giúp được, nhưng không phải lần nào",
+     "beats": [
+      "Khôi phục",
+      "trông chờ",
+      "không phải bảo đảm"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
      "v": "quote",
-     "say": "Trang trợ giúp của Google thêm một cảnh báo. Thông tin ghi công và loại nguồn có thể bị sửa bằng công cụ tạo và chỉnh sửa ảnh. Vì vậy ngay cả nhãn do công cụ ngữ cảnh hiển thị cũng cần thêm một nguồn thứ hai.",
-     "tag": "TRỢ GIÚP CỦA GOOGLE",
-     "text": "Siêu dữ liệu có thể bị sửa bằng công cụ chỉnh sửa.",
+     "say": "Trang trợ giúp của Google thêm một cảnh báo: thông tin ghi công và nguồn có thể bị sửa bằng công cụ chỉnh sửa.",
+     "tag": "TRỢ GIÚP VỀ HÌNH ẢNH NÀY",
+     "text": "Siêu dữ liệu có thể bị sửa bằng công cụ.",
      "beats": [
       "cảnh báo",
-      "sửa"
+      "ghi công và nguồn",
+      "bị sửa"
      ],
      "src": "https://support.google.com/websearch/answer/14177408",
      "layer": "expert"
     },
     {
+     "id": "s40",
      "v": "points",
-     "say": "Còn khuôn mặt thì sao? Dự án nhận diện đồ giả của MIT liệt kê vài dấu hiệu. Chớp mắt có bình thường không? Ánh phản chiếu trên kính có di chuyển đúng không? Môi có khớp lời nói không? Bóng quanh mắt có hợp lý không?",
-     "title": "DẤU HIỆU KHUÔN MẶT",
+     "say": "Nên dù có nhãn trong công cụ này, bạn vẫn cần nguồn thứ hai: một bản cũ hơn, hoặc người đăng gốc.",
+     "title": "TÌM NGUỒN THỨ HAI",
      "items": [
-      "Chớp mắt có bình thường?",
-      "Ánh kính có di chuyển đúng?",
+      "Một bản cũ hơn",
+      "Người đăng gốc"
+     ],
+     "beats": [
+      "dù có nhãn",
+      "nguồn thứ hai",
+      "người đăng gốc"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "points",
+     "say": "Còn khuôn mặt thì sao? MIT nêu tám dấu hiệu. Đây là bốn: chớp mắt, ánh kính, môi, và bóng quanh mắt.",
+     "title": "4 TRONG 8 DẤU HIỆU CỦA MIT",
+     "items": [
+      "Chớp mắt có tự nhiên?",
+      "Ánh kính di chuyển đúng?",
       "Môi có khớp lời nói?",
-      "Bóng quanh mắt có hợp lý?"
+      "Bóng quanh mắt hợp lý?"
      ],
      "beats": [
+      "tám dấu hiệu",
       "chớp mắt",
-      "ánh",
-      "môi"
+      "bóng quanh mắt"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "quote",
-     "say": "Nhưng chính trang đó nói thẳng về giới hạn. Nó viết rằng không có dấu hiệu nào đơn lẻ chắc chắn cho thấy là giả, và video giả chất lượng cao không dễ nhận ra. Dấu hiệu chỉ là gợi ý, không phải bài kiểm tra.",
+     "say": "Nhưng MIT nói thẳng: không có dấu hiệu duy nhất nào, và hàng giả chất lượng cao khó nhận ra.",
      "tag": "GIỚI HẠN CỦA MIT",
-     "text": "Không có dấu hiệu nào đơn lẻ chắc chắn.",
+     "text": "Không có dấu hiệu duy nhất nào.",
      "beats": [
-      "thẳng",
-      "gợi ý"
+      "nói thẳng",
+      "không có dấu hiệu duy nhất",
+      "khó nhận ra"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "stat",
-     "say": "Đây là tóm tắt trung thực. Không công cụ nào trong video này chắc chắn. Mỗi công cụ cho một gợi ý, một manh mối hoặc một bản ghi. Chính tài liệu của C2PA cũng nói chuẩn này không phải thuốc chữa mọi tin sai lệch.",
+     "say": "Nên không công cụ nào chắc chắn. Tài liệu C2PA nói riêng chuẩn này không giải quyết được tin giả.",
      "value": "GỢI Ý",
-     "label": "không công cụ nào chắc chắn, nên hãy kết hợp",
+     "label": "không công cụ nào chắc chắn, hãy kết hợp manh mối",
      "beats": [
       "chắc chắn",
-      "thuốc chữa"
+      "Tài liệu C2PA",
+      "tin giả"
      ],
      "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
      "layer": "expert"
@@ -463,132 +855,166 @@
    ]
   },
   {
-   "title": "Dừng lại trước khi chia sẻ",
+   "title": "Câu hỏi 4: dừng lại trước khi chia sẻ",
    "scenes": [
     {
+     "id": "s44",
      "v": "stat",
-     "say": "Câu hỏi bốn: việc này có thể chờ không? Tốc độ giúp tin giả lan nhanh. Đoạn video gợi cảm xúc mạnh chính là đoạn nên giữ lại 10 phút để bạn kiểm tra. Mười phút là gợi ý của chúng tôi, không phải quy tắc.",
+     "say": "Câu hỏi bốn: có thể chờ không? Clip gây cảm xúc mạnh chính là clip nên giữ lại mười phút.",
      "value": "10 PHÚT",
-     "label": "khoảng dừng chúng tôi gợi ý: giả định, không phải quy tắc",
+     "label": "giữ clip lại: gợi ý của chúng tôi, không phải quy tắc",
      "beats": [
-      "chờ",
-      "mười"
+      "Câu hỏi bốn",
+      "cảm xúc mạnh",
+      "mười phút"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     },
     {
+     "id": "s45",
+     "v": "quote",
+     "say": "Mười phút là gợi ý của riêng chúng tôi, không phải quy tắc. Chính sự vội vàng giúp tin giả lan nhanh.",
+     "tag": "GỢI Ý CỦA CHÚNG TÔI",
+     "text": "Vội vàng giúp tin giả lan.",
+     "beats": [
+      "gợi ý của riêng",
+      "vội vàng",
+      "tin giả lan"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "id": "s46",
      "v": "flow",
-     "say": "Đây là cả quy trình, và mất khoảng hai phút. Lần ra nguồn. Tìm bằng ảnh. Kiểm tra nhãn. Rồi quyết định, với cả ba manh mối trước mặt thay vì chỉ một cảm giác.",
+     "say": "Đây là quy trình trong khoảng hai phút: truy tìm nguồn, tìm bằng ảnh, kiểm tra nhãn.",
      "title": "QUY TRÌNH 2 PHÚT",
      "nodes": [
-      "Lần ra nguồn",
+      "Truy tìm nguồn",
       "Tìm bằng ảnh",
       "Kiểm tra nhãn"
      ],
-     "caption": "Rồi mới quyết định",
+     "caption": "Rồi quyết định",
      "beats": [
-      "lần ra",
-      "tìm",
-      "nhãn"
+      "hai phút",
+      "tìm bằng ảnh",
+      "kiểm tra nhãn"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s47",
      "v": "compare",
-     "say": "Khi nào nên chia sẻ, khi nào nên giữ lại? Hãy chia sẻ khi nguồn rõ ràng và các bản sớm hơn khớp nhau. Hãy giữ lại khi không có nguồn, xuất hiện bản cũ hơn, hoặc chỉ có chú thích làm chỗ dựa.",
+     "say": "Hãy chia sẻ khi nguồn rõ và các bản sao khớp. Hãy giữ lại khi không có nguồn, hoặc có bản cũ hơn.",
      "title": "CHIA SẺ HAY GIỮ LẠI",
      "left": {
       "title": "Chia sẻ khi",
       "items": [
        "Nguồn rõ ràng",
-       "Bản sớm hơn khớp nhau",
-       "Nhãn kiểm ra đúng"
+       "Bản cũ hơn khớp",
+       "Nhãn hợp lệ"
       ]
      },
      "right": {
       "title": "Giữ lại khi",
       "items": [
        "Không có nguồn",
-       "Xuất hiện bản cũ hơn",
+       "Có bản cũ hơn",
        "Chỉ có chú thích"
       ]
      },
      "bad_left": false,
      "beats": [
       "chia sẻ",
-      "giữ lại"
+      "giữ lại",
+      "bản cũ hơn"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s48",
      "v": "points",
-     "say": "Bạn không phải chọn giữa chia sẻ và im lặng. Hãy xin đường dẫn gốc. Gửi riêng cho một người bạn am hiểu chủ đề. Nói rằng nó chưa được xác minh. Và báo cáo nếu nó có thể gây hại cho ai đó.",
+     "say": "Thay vì chia sẻ: xin liên kết gốc, hỏi riêng một người bạn, nói rằng chưa xác minh, hoặc báo cáo nếu gây hại.",
      "title": "THAY VÌ CHIA SẺ",
      "items": [
-      "Xin đường dẫn gốc",
+      "Xin liên kết gốc",
       "Hỏi riêng một người bạn",
       "Nói: chưa xác minh",
       "Báo cáo nếu gây hại"
      ],
      "beats": [
-      "đường dẫn",
-      "riêng",
-      "xác minh"
+      "liên kết gốc",
+      "hỏi riêng",
+      "báo cáo"
      ],
      "src": "https://www.ic3.gov/PSA/2023/PSA230605"
     }
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ nay, bạn kiểm tra nguồn trước khi chia sẻ",
    "scenes": [
     {
-     "v": "points",
-     "say": "Tóm lại. Lần ra nguồn trước khi soi điểm ảnh. Tìm bằng chính bức ảnh. Tìm nhãn xuất xứ, nhưng biết rằng không có nhãn thì chẳng chứng minh gì. Và dừng lại trước khi chia sẻ.",
-     "title": "TÓM TẮT",
-     "items": [
-      "Lần ra nguồn trước",
-      "Tìm bằng bức ảnh",
-      "Kiểm tra nhãn",
-      "Dừng lại trước khi chia sẻ"
-     ],
+     "id": "s49",
+     "v": "quote",
+     "say": "Tập sau: cách viết lời nhắc cho mọi việc. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Cách viết lời nhắc",
      "beats": [
-      "nguồn",
-      "nhãn"
+      "Tập sau",
+      "viết lời nhắc",
+      "đăng ký"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s50",
      "v": "flow",
-     "say": "Hãy nhớ thứ tự, vì thứ tự chính là mẹo. Bối cảnh trước, rồi tìm ảnh, rồi nhãn, và dấu hiệu hình ảnh để sau cùng. Điểm ảnh là manh mối yếu nhất nên đứng cuối.",
-     "title": "THỨ TỰ NÊN DÙNG",
+     "say": "Tóm lại: truy tìm nguồn, tìm bằng ảnh, kiểm tra nhãn, rồi dừng lại trước khi chia sẻ.",
+     "title": "TÓM TẮT",
      "nodes": [
-      "Bối cảnh và nguồn",
-      "Tìm ảnh và nhãn",
-      "Dấu hiệu hình ảnh sau cùng"
+      "Truy tìm nguồn",
+      "Tìm bằng ảnh",
+      "Kiểm tra nhãn",
+      "Dừng rồi chia sẻ"
      ],
-     "caption": "Manh mối yếu nhất đứng cuối",
+     "caption": "Bối cảnh trước, điểm ảnh sau",
      "beats": [
-      "thứ tự",
-      "sau cùng"
+      "Tóm lại",
+      "kiểm tra nhãn",
+      "dừng lại"
      ],
-     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+     "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "Vậy ai đã đăng đoạn video đó đầu tiên? Giờ bạn có thể tự tìm ra. Hãy thử hôm nay: chọn một đoạn video bạn vừa thấy, tìm nó bằng ảnh, tìm bản sớm nhất và chờ trước khi chia sẻ.",
+     "say": "Hãy thử ngay hôm nay: chọn một clip, tìm bằng ảnh, thấy bản sớm nhất, và chờ trước khi chia sẻ.",
      "title": "THỬ NGAY",
      "items": [
-      "Chọn một video bạn vừa thấy",
+      "Chọn một clip bạn đã xem",
       "Tìm nó bằng ảnh",
       "Tìm bản sớm nhất",
-      "Chờ trước khi chia sẻ"
+      "Chờ rồi mới chia sẻ"
      ],
      "beats": [
-      "video",
-      "sớm nhất"
+      "thử ngay hôm nay",
+      "bản sớm nhất",
+      "chờ"
      ],
      "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Tám dấu hiệu khuôn mặt đi sau, bốn câu hỏi bình tĩnh đi trước. Lần sau, hãy thử ngay và chờ rồi mới chia sẻ.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "4 câu hỏi trước, 8 dấu hiệu sau.",
+     "beats": [
+      "Tám dấu hiệu khuôn mặt",
+      "bốn câu hỏi bình tĩnh",
+      "Lần sau"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "outro": {
-  "takeaway": "Quelle verfolgen, Bild suchen, auf ein Label achten.",
+  "takeaway": "Erst vier Fragen, Pixel zuletzt: Quelle, Bildsuche, Label, Pause.",
   "action": "Warte zehn Minuten, bevor du einen Clip teilst.",
   "next": "Wie schreibe ich einen Prompt?"
  },
@@ -17,49 +17,77 @@
  },
  "chapters": [
   {
-   "title": "Einstieg",
+   "title": "Acht Merkmale oder vier Fragen",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "1 viraler Clip wirkt echt, doch wer postete ihn zuerst? Bevor du ihn teilst, kannst du vier ruhige Fragen stellen. Am Ende des Videos hast du eine Routine, die etwa zwei Minuten dauert.",
+     "say": "MIT nennt 8 Gesichtsmerkmale für Fälschungen. Warum beginnen wir trotzdem mit vier ruhigen Fragen?",
      "lines": [
-      "WER POSTETE",
-      "ES ZUERST?"
+      "8 GESICHTS-HINWEISE?",
+      "ODER 4 FRAGEN"
      ],
      "tag": "IST ES ECHT?",
-     "src": "https://support.google.com/websearch/answer/14177408"
+     "beats": [
+      "8 Gesichtsmerkmale",
+      "Fälschungen",
+      "vier ruhigen Fragen"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+     "hook": {
+      "from": 8,
+      "from_label": "GESICHTSMERKMALE ZUM ANSTARREN",
+      "to": 4,
+      "to_label": "FRAGEN ZUERST"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Der übliche Fehler: Man starrt auf die Pixel, sucht einen komischen Finger und teilt trotzdem. Eine sicherere Gewohnheit beginnt woanders: Quelle finden, Bild suchen und erst dann entscheiden.",
+     "say": "Der übliche Fehler: auf die Pixel starren, einen seltsamen Finger suchen und trotzdem teilen.",
      "title": "ZWEI GEWOHNHEITEN",
      "left": {
-      "title": "Riskante Gewohnheit",
+      "title": "Riskant",
       "items": [
        "Nach Pixeln urteilen",
        "Sofort teilen",
-       "Der Bildunterschrift trauen"
+       "Der Zeile trauen"
       ]
      },
      "right": {
-      "title": "Sichere Gewohnheit",
+      "title": "Sicherer",
       "items": [
        "Quelle finden",
        "Bild suchen",
-       "Pausieren, dann teilen"
+       "Pause, dann teilen"
       ]
      },
-     "beats": [
-      "Pixel",
-      "Quelle"
-     ],
      "bad_left": true,
+     "beats": [
+      "auf die Pixel starren",
+      "seltsamen Finger",
+      "trotzdem teilen"
+     ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Die sichere Gewohnheit beginnt woanders: vier Fragen, etwa zwei Minuten, und erst dann eine Entscheidung.",
+     "value": "4 FRAGEN ≈ 2 MIN",
+     "label": "erst Fragen, dann entscheiden",
+     "beats": [
+      "woanders",
+      "vier Fragen",
+      "zwei Minuten"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Wir arbeiten mit vier Fragen. Woher stammt es? Gibt es eine ältere Kopie? Trägt es ein Herkunftslabel? Und kann es warten, bevor ich teile? Zu jeder gibt es ein kleines Beispiel, das du heute ausprobieren kannst.",
+     "say": "Die vier Fragen: Woher kommt es, gibt es eine ältere Kopie, trägt es ein Label, kann es warten?",
      "title": "4 FRAGEN",
      "items": [
       "Woher stammt es?",
@@ -68,48 +96,88 @@
       "Kann es vor dem Teilen warten?"
      ],
      "beats": [
-      "Woher",
-      "ältere",
-      "Label"
+      "Woher kommt es",
+      "ältere Kopie",
+      "kann es warten"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Die Reihenfolge zählt: erst die Quelle, dann die Bildsuche, dann Labels und zuletzt die Pixel.",
+     "title": "DIE REIHENFOLGE",
+     "nodes": [
+      "Quelle",
+      "Bildsuche",
+      "Labels",
+      "Pixel zuletzt"
+     ],
+     "caption": "Der schwächste Hinweis kommt zuletzt",
+     "beats": [
+      "erst die Quelle",
+      "Bildsuche",
+      "zuletzt die Pixel"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     }
    ]
   },
   {
-   "title": "Quelle und Kontext",
+   "title": "Frage 1: Quelle verfolgen",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Frage eins: Wer hat es zuerst gepostet, und wo? Bevor du auch nur ein Pixel ansiehst, verfolge den Clip bis zum frühesten Konto und zur frühesten Seite zurück, die du finden kannst.",
+     "say": "Frage eins: Wer hat es zuerst gepostet, und wo? Klär das, bevor du ein einziges Pixel prüfst.",
      "tag": "FRAGE 1: QUELLE",
-     "text": "Wer postete es zuerst, und wo?",
+     "text": "Wer hat es zuerst gepostet, und wo?",
      "beats": [
-      "zuerst",
-      "frühesten"
+      "Frage eins",
+      "zuerst gepostet",
+      "einziges Pixel"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s07",
      "v": "flow",
-     "say": "Arbeite dich Schritt für Schritt rückwärts. Beginne mit dem Beitrag, den du gesehen hast. Dann sieh dir das Konto an, das ihn geteilt hat. Dann such nach früheren Beiträgen mit demselben Clip. Jeder Schritt ist ein einfacher Klick, kein Spezialwerkzeug, und jeder grenzt die Frage weiter ein.",
-     "title": "DIE QUELLE VERFOLGEN",
+     "say": "Geh rückwärts vor. Erst der Beitrag, den du gesehen hast, dann das Konto dahinter, dann frühere Beiträge.",
+     "title": "QUELLE VERFOLGEN",
      "nodes": [
-      "Der Beitrag, den du sahst",
+      "Der gesehene Beitrag",
       "Das Konto dahinter",
       "Frühere Beiträge"
      ],
-     "caption": "Einen Schritt nach dem anderen zurück",
+     "caption": "Geh Schritt für Schritt zurück",
      "beats": [
-      "Beitrag",
-      "Konto",
-      "früheren"
+      "rückwärts",
+      "das Konto",
+      "frühere Beiträge"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s08",
      "v": "points",
-     "say": "Stell bei jedem Clip die drei Grundfragen. Wer hat gefilmt? Wann wurde gefilmt? Und wo genau? Kann eine Bildunterschrift sie nicht beantworten, behandle sie als Behauptung, nicht als Tatsache, und such weiter.",
+     "say": "Jeder Schritt ist ein einfacher Klick: Konto öffnen, ältere Beiträge ansehen und nach früheren Kopien suchen.",
+     "title": "EINFACHE KLICKS",
+     "items": [
+      "Konto öffnen",
+      "Ältere Beiträge ansehen",
+      "Nach früheren Kopien suchen"
+     ],
+     "beats": [
+      "einfacher Klick",
+      "ältere Beiträge",
+      "früheren Kopien"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s09",
+     "v": "points",
+     "say": "Dann die Grundfragen. Wer hat gefilmt? Wann? Wo genau? Stimmen andere Quellen überein?",
      "title": "WER, WANN, WO",
      "items": [
       "Wer hat gefilmt?",
@@ -118,16 +186,30 @@
       "Stimmen andere Quellen zu?"
      ],
      "beats": [
-      "Wer",
-      "Wann",
-      "wo"
+      "Wer hat gefilmt",
+      "Wo genau",
+      "andere Quellen"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s10",
+     "v": "quote",
+     "say": "Kann eine Bildunterschrift das nicht beantworten, ist sie nur Behauptung, kein Fakt. Such weiter.",
+     "tag": "FAUSTREGEL",
+     "text": "Eine Zeile ist Behauptung, kein Fakt.",
+     "beats": [
+      "Bildunterschrift",
+      "Behauptung",
+      "Such weiter"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s11",
      "v": "terminal",
-     "say": "Ein erfundenes Beispiel. Ein Clip soll eine überflutete Straße von heute zeigen. Du suchst nach älteren Kopien und findest dasselbe Material, vor einem Jahr gepostet. Die Bildunterschrift war falsch, und die Pixel spielten nie eine Rolle.",
-     "title": "EIN ERFUNDENES BEISPIEL",
+     "say": "Hier ein erfundenes Beispiel. Ein Clip soll eine überflutete Straße zeigen, heute gefilmt.",
+     "title": "ERFUNDENES BEISPIEL",
      "nodes": [
       "Behauptung lesen",
       "Ältere Kopien finden",
@@ -135,8 +217,36 @@
      ],
      "caption": "Angenommenes Beispiel, kein echter Clip",
      "beats": [
-      "älteren",
-      "Jahr"
+      "erfundenes Beispiel",
+      "überflutete Straße",
+      "heute gefilmt"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Behauptung: überflutete Straße, heute gefilmt"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s12",
+     "v": "terminal",
+     "say": "Du suchst nach älteren Kopien und findest dasselbe Material, vor einem Jahr gepostet.",
+     "title": "ERFUNDENES BEISPIEL",
+     "nodes": [
+      "Behauptung lesen",
+      "Ältere Kopien finden",
+      "Daten vergleichen"
+     ],
+     "caption": "Angenommenes Beispiel, kein echter Clip",
+     "beats": [
+      "älteren Kopien",
+      "dasselbe Material",
+      "vor einem Jahr"
      ],
      "term": {
       "title": "Beispiel",
@@ -147,20 +257,31 @@
        },
        {
         "out": "Gefunden: derselbe Clip, vor einem Jahr gepostet"
-       },
-       {
-        "out": "Urteil: alter Clip, falsches Datum"
        }
       ]
      },
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s13",
+     "v": "stat",
+     "say": "Urteil: ein alter Clip mit falschem Datum. Die Zeile stimmte nicht, und die Pixel waren egal.",
+     "value": "FALSCHES DATUM",
+     "label": "alter Clip, neue Zeile: Pixel egal",
+     "beats": [
+      "alter Clip",
+      "falschem Datum",
+      "Pixel waren egal"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s14",
      "v": "compare",
-     "say": "Eine Bildunterschrift sind nur Worte, die an einem Clip hängen. Stell, was sie sagt, neben das, was du tatsächlich prüfen kannst. Datum, Ort und Ursache sind Behauptungen. Frühere Kopien, andere Blickwinkel und die Person, die gefilmt hat, sind Belege.",
-     "title": "BILDUNTERSCHRIFT ODER BELEG",
+     "say": "Stell die Zeile neben das Prüfbare. Datum, Ort und Ursache sind Behauptungen. Kopien, Blickwinkel und Filmende sind Belege.",
+     "title": "ZEILE ODER BELEG",
      "left": {
-      "title": "Was die Unterschrift sagt",
+      "title": "Was die Zeile sagt",
       "items": [
        "Ein Datum",
        "Ein Ort",
@@ -175,32 +296,49 @@
        "Wer gefilmt hat"
       ]
      },
+     "bad_left": false,
      "beats": [
-      "Bildunterschrift",
+      "Zeile",
+      "Behauptungen",
       "Belege"
      ],
-     "bad_left": false,
      "src": "https://support.google.com/websearch/answer/14177408"
     }
    ]
   },
   {
-   "title": "Das Bild suchen",
+   "title": "Frage 2: Bild suchen",
    "scenes": [
     {
+     "id": "s15",
      "v": "quote",
-     "say": "Frage zwei: Findest du dieses Bild woanders? Such mit dem Bild selbst, nicht mit den Worten drumherum. Auch das FBI schlägt vor, umgekehrte Bildersuchmaschinen in Betracht zu ziehen.",
+     "say": "Frage zwei: Findest du dieses Bild woanders? Such mit dem Bild, nicht mit den Worten drumherum.",
      "tag": "FRAGE 2: KOPIEN FINDEN",
      "text": "Such mit dem Bild selbst.",
      "beats": [
-      "Bild",
-      "umgekehrte"
+      "Frage zwei",
+      "woanders",
+      "nicht mit den Worten"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s16",
+     "v": "quote",
+     "say": "Das FBI rät in einer öffentlichen Warnung dasselbe: umgekehrte Bildersuche in Betracht ziehen.",
+     "tag": "FBI-WARNUNG",
+     "text": "Umgekehrte Bildersuche in Betracht ziehen.",
+     "beats": [
+      "FBI",
+      "öffentlichen Warnung",
+      "umgekehrte Bildersuche"
      ],
      "src": "https://www.ic3.gov/PSA/2023/PSA230605"
     },
     {
+     "id": "s17",
      "v": "flow",
-     "say": "Die Hilfeseite von Google nennt einfache Einstiege am Computer. Eine Datei hochladen. Das Bild ins Suchfeld ziehen. Oder die Bildadresse einfügen. Alle drei führen zu derselben Art Ergebnisliste.",
+     "say": "Googles Hilfeseite nennt drei Wege am Computer: Datei hochladen, hineinziehen oder den Link einfügen.",
      "title": "NACH BILD SUCHEN",
      "nodes": [
       "Datei hochladen",
@@ -209,25 +347,97 @@
      ],
      "caption": "Drei Wege am Computer",
      "beats": [
-      "hochladen",
-      "ziehen",
-      "einfügen"
+      "Datei hochladen",
+      "hineinziehen",
+      "Link einfügen"
      ],
      "src": "https://support.google.com/websearch/answer/1325808"
     },
     {
+     "id": "s18",
+     "v": "points",
+     "say": "In Chrome gibt es eine Abkürzung: Bild rechtsklicken und direkt aus dem Menü suchen.",
+     "title": "CHROME-ABKÜRZUNG",
+     "items": [
+      "Bild rechtsklicken",
+      "Im Menü suchen"
+     ],
+     "beats": [
+      "Chrome",
+      "rechtsklicken",
+      "aus dem Menü"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "Die Ergebnisse zeigen Seiten mit demselben Bild und ähnliche Bilder, die nur so aussehen.",
+     "title": "DIE ERGEBNISSE",
+     "left": {
+      "title": "Gleiches Bild",
+      "items": [
+       "Seiten damit",
+       "Wo es auftauchte"
+      ]
+     },
+     "right": {
+      "title": "Ähnliche Bilder",
+      "items": [
+       "Sehen nur ähnlich aus",
+       "Nicht dieselbe Datei"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "demselben Bild",
+      "ähnliche Bilder",
+      "so aussehen"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s20",
      "v": "terminal",
-     "say": "Die Ergebnisse zu lesen, ist kleine Detektivarbeit. Such die früheste Seite. Sieh, ob spätere Seiten dieselbe Bildunterschrift kopieren. Ist die früheste Seite älter als die Behauptung, war die Behauptung nicht die erste.",
+     "say": "Jetzt lies die Ergebnisse wie ein Detektiv. Finde zuerst die früheste Seite, die du kriegen kannst.",
      "title": "ERGEBNISSE LESEN",
      "nodes": [
-      "Das Früheste finden",
-      "Unterschriften vergleichen",
+      "Früheste Seite finden",
+      "Texte vergleichen",
       "Behauptung beurteilen"
      ],
      "caption": "Angenommenes Beispiel, keine echte Suche",
      "beats": [
-      "früheste",
-      "älter"
+      "Detektiv",
+      "zuerst",
+      "früheste Seite"
+     ],
+     "term": {
+      "title": "Beispiel",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Früheste Seite: vor der Behauptung datiert"
+       }
+      ]
+     },
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s21",
+     "v": "terminal",
+     "say": "Prüf dann, ob spätere Seiten einfach dieselbe Unterschrift übernehmen, fast Wort für Wort.",
+     "title": "ERGEBNISSE LESEN",
+     "nodes": [
+      "Früheste Seite finden",
+      "Texte vergleichen",
+      "Behauptung beurteilen"
+     ],
+     "caption": "Angenommenes Beispiel, keine echte Suche",
+     "beats": [
+      "spätere Seiten",
+      "dieselbe Unterschrift",
+      "Wort für Wort"
      ],
      "term": {
       "title": "Beispiel",
@@ -238,17 +448,33 @@
        },
        {
         "out": "Spätere Seiten: kopieren dieselbe Unterschrift"
-       },
-       {
-        "out": "Dein Clip: nicht das Original"
        }
       ]
      },
      "src": "https://support.google.com/websearch/answer/1325808"
     },
     {
+     "id": "s22",
+     "v": "flow",
+     "say": "Dann die Regel: Ist die früheste Seite älter als die Behauptung, war die Behauptung nicht zuerst da.",
+     "title": "DIE REGEL",
+     "nodes": [
+      "Früheste Seite",
+      "Älter als Behauptung?",
+      "Nicht die Erste"
+     ],
+     "caption": "Dein Clip ist nicht das Original",
+     "beats": [
+      "die Regel",
+      "älter als die Behauptung",
+      "nicht zuerst"
+     ],
+     "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s23",
      "v": "compare",
-     "say": "Google hat außerdem Über dieses Bild. Es kann zeigen, wann Google das Bild möglicherweise zuerst gesehen hat, frühe Verwendungen und wie andere Seiten es nutzen. Es gibt das nur in manchen Regionen, ein fehlendes Feld ist also normal.",
+     "say": "Googles Über dieses Bild kann zeigen, wann Google ein Bild erstmals gesehen hat, und frühe Verwendungen.",
      "title": "ZWEI HELFER",
      "left": {
       "title": "Bildersuche",
@@ -266,196 +492,361 @@
        "Wie es entstand"
       ]
      },
+     "bad_left": false,
      "beats": [
-      "zuerst",
+      "Über dieses Bild",
+      "erstmals gesehen",
       "frühe Verwendungen"
      ],
-     "bad_left": false,
+     "src": "https://support.google.com/websearch/answer/14177408"
+    },
+    {
+     "id": "s24",
+     "v": "stat",
+     "say": "Es gibt das nur in manchen Regionen. Ein fehlendes Feld ist also normal, kein Warnsignal.",
+     "value": "MANCHE REGIONEN",
+     "label": "Über dieses Bild nicht überall verfügbar",
+     "beats": [
+      "manchen Regionen",
+      "fehlendes Feld",
+      "kein Warnsignal"
+     ],
      "src": "https://support.google.com/websearch/answer/14177408"
     }
    ]
   },
   {
-   "title": "Labels und Herkunft",
+   "title": "Frage 3: Label prüfen",
    "scenes": [
     {
+     "id": "s25",
      "v": "quote",
-     "say": "Frage drei: Trägt die Datei ein Herkunftslabel? Manche Bilder und Videos tragen Content Credentials, einen Standard der C2PA. Das ist eine Aufzeichnung darüber, wo eine Datei begann und was mit ihr geschah.",
+     "say": "Frage drei: Trägt die Datei ein Label? Such nach Content Credentials, einem Standard der C2PA.",
      "tag": "FRAGE 3: LABEL",
      "text": "Trägt es Content Credentials?",
      "beats": [
-      "Label",
-      "Content Credentials"
+      "Frage drei",
+      "Content Credentials",
+      "C2PA"
      ],
      "src": "https://c2pa.org/"
     },
     {
+     "id": "s26",
      "v": "stat",
-     "say": "Die Seite der C2PA beschreibt Content Credentials als etwas, das wie ein Nährwert-Etikett für digitale Inhalte funktioniert. Ein Nährwert-Etikett sagt dir nicht, ob etwas schmeckt. Es sagt dir, was drin ist, damit du selbst entscheiden kannst.",
-     "value": "LABEL",
-     "label": "C2PA vergleicht Content Credentials mit einem Nährwert-Etikett",
+     "say": "Die C2PA vergleicht Content Credentials mit einem Nährwert-Etikett für digitale Inhalte.",
+     "value": "NÄHRWERT-ETIKETT",
+     "label": "der Vergleich der C2PA selbst",
      "beats": [
-      "Etikett",
-      "Nährwert",
-      "drin"
+      "vergleicht",
+      "Nährwert-Etikett",
+      "digitale Inhalte"
      ],
      "src": "https://c2pa.org/"
     },
     {
-     "v": "flow",
-     "say": "Die C2PA nennt es einen offenen Standard, um Herkunft und Bearbeitungen digitaler Inhalte festzuhalten. Ein Label kann also zeigen, wo eine Datei begann, welche Änderungen folgten und ob diese Aufzeichnung noch unversehrt ist.",
-     "title": "WAS EIN LABEL FESTHÄLT",
-     "nodes": [
-      "Wo es begann",
-      "Welche Änderungen folgten",
-      "Ist die Aufzeichnung intakt"
-     ],
-     "caption": "Herkunft, Änderungen, Integrität",
-     "beats": [
-      "Herkunft",
-      "Bearbeitungen",
-      "unversehrt"
-     ],
-     "src": "https://c2pa.org/"
-    },
-    {
-     "v": "points",
-     "say": "Wie prüfst du eines? Geh zur offiziellen Seite der C2PA. Nutze ein Werkzeug, das Content Credentials lesen kann. Lies den Verlauf, den es zeigt. Und achte darauf, ob die Aufzeichnung als intakt gilt. Taucht nichts auf, ist das noch nicht das Ende der Geschichte.",
-     "title": "SO PRÜFST DU EIN LABEL",
-     "items": [
-      "Bei der offiziellen C2PA-Seite starten",
-      "Werkzeug nutzen, das Credentials liest",
-      "Den angezeigten Verlauf lesen",
-      "Prüfen, ob die Aufzeichnung intakt ist"
-     ],
-     "beats": [
-      "offiziellen",
-      "Verlauf"
-     ],
-     "src": "https://c2pa.org/"
-    },
-    {
+     "id": "s27",
      "v": "compare",
-     "say": "Sei dir klar, was ein gültiges Label zeigt. Laut Erklärtext der C2PA prüft die Verifikation, ob die Aufzeichnung wohlgeformt, unverändert und von einem bekannten Unterzeichner ist. Ob die Aussagen wahr sind, bewertet sie nicht.",
-     "title": "WAS GEPRÜFT WIRD",
+     "say": "Ein Nährwert-Etikett sagt nicht, ob etwas schmeckt. Es sagt, was drin ist, damit du entscheiden kannst.",
+     "title": "WAS EIN LABEL TUT",
      "left": {
-      "title": "Ein gültiges Label zeigt",
+      "title": "Es sagt nicht",
       "items": [
-       "Wohlgeformte Aufzeichnung",
-       "Keine Manipulation",
-       "Bekannter Unterzeichner"
+       "Schmeckt es?",
+       "Sollst du es essen?"
       ]
      },
      "right": {
-      "title": "Es sagt dir nicht",
+      "title": "Es sagt",
       "items": [
-       "Dass Aussagen wahr sind",
-       "Dass die Unterschrift passt",
-       "Dass Desinformation gelöst ist"
+       "Was drin ist",
+       "Damit du entscheidest"
       ]
      },
-     "beats": [
-      "wohlgeformt",
-      "wahr"
-     ],
      "bad_left": false,
+     "beats": [
+      "nicht",
+      "was drin ist",
+      "entscheiden kannst"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "id": "s28",
+     "v": "flow",
+     "say": "Die C2PA nennt es offenen Standard für Herkunft und Bearbeitung: Wo eine Datei begann, was folgte, ob der Verlauf intakt ist.",
+     "title": "WAS EIN LABEL ERFASST",
+     "nodes": [
+      "Wo es begann",
+      "Welche Edits folgten",
+      "Ist es intakt?"
+     ],
+     "caption": "Herkunft, Edits, Integrität",
+     "beats": [
+      "offenen Standard",
+      "Wo eine Datei begann",
+      "Verlauf intakt"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "id": "s29",
+     "v": "points",
+     "say": "So prüfst du eines: auf der C2PA-Seite starten, einen Credentials-Reader nutzen, den Verlauf lesen, Unversehrtheit bestätigen.",
+     "title": "LABEL PRÜFEN",
+     "items": [
+      "Bei der C2PA-Seite starten",
+      "Credentials-Reader nutzen",
+      "Verlauf lesen",
+      "Unversehrtheit bestätigen"
+     ],
+     "beats": [
+      "C2PA-Seite",
+      "Credentials-Reader",
+      "Verlauf lesen"
+     ],
+     "src": "https://c2pa.org/"
+    },
+    {
+     "id": "s30",
+     "v": "compare",
+     "say": "Ein gültiges Label zeigt drei Dinge: einen korrekten Eintrag, keine Manipulation und einen bekannten Aussteller.",
+     "title": "WAS ES PRÜFT",
+     "left": {
+      "title": "Ein gültiges Label zeigt",
+      "items": [
+       "Korrekten Eintrag",
+       "Keine Manipulation",
+       "Bekannten Aussteller"
+      ]
+     },
+     "right": {
+      "title": "Es sagt nicht",
+      "items": [
+       "Dass Angaben stimmen",
+       "Dass die Zeile passt",
+       "Desinformation gelöst"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "gültiges Label",
+      "keine Manipulation",
+      "bekannten Aussteller"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    },
+    {
+     "id": "s31",
+     "v": "quote",
+     "say": "Doch die C2PA-Erklärung ist klar: Die Prüfung urteilt nicht darüber, ob die Aussagen wahr sind.",
+     "tag": "C2PA-ERKLÄRUNG",
+     "text": "Kein Werturteil darüber, ob Angaben wahr sind.",
+     "beats": [
+      "Erklärung",
+      "urteilt nicht",
+      "Aussagen wahr"
+     ],
+     "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
+    },
+    {
+     "id": "s32",
+     "v": "points",
+     "say": "Ein Label sagt dir also dreierlei nicht: ob Angaben stimmen, ob die Zeile passt, ob Desinformation gelöst ist.",
+     "title": "WAS EIN LABEL NICHT SAGT",
+     "items": [
+      "Dass Angaben stimmen",
+      "Dass die Zeile passt",
+      "Dass Desinformation gelöst ist"
+     ],
+     "beats": [
+      "Angaben stimmen",
+      "Zeile passt",
+      "Desinformation gelöst"
+     ],
      "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf"
     }
    ]
   },
   {
-   "title": "Tiefer einsteigen",
+   "title": "Tiefer einsteigen: wo Prüfungen scheitern",
    "scenes": [
     {
+     "id": "s33",
      "v": "stat",
-     "say": "Jetzt die wichtigste Grenze. Laut FAQ der C2PA sind Credentials in der Regel in die Datei eingebettet, können aber getrennt werden. Metadaten lassen sich versehentlich oder absichtlich entfernen.",
+     "say": "Nun die wichtigste Grenze. Laut C2PA-FAQ lassen sich Credentials von einer Datei trennen.",
      "value": "GETRENNT",
-     "label": "Credentials können entfernt werden, versehentlich oder absichtlich",
+     "label": "Credentials können entfernt werden",
      "beats": [
-      "getrennt",
-      "entfernen"
+      "Grenze",
+      "FAQ",
+      "trennen"
      ],
      "src": "https://c2pa.org/faq",
      "layer": "expert"
     },
     {
+     "id": "s34",
      "v": "quote",
-     "say": "Was bedeutet also ein fehlendes Label? Unsere Lesart dieser FAQ: sehr wenig. Eine Datei ohne Label ist nicht als Fälschung bewiesen und auch nicht als echt. Sie ist schlicht unbeschriftet.",
-     "tag": "UNSERE LESART",
+     "say": "Und die FAQ sagt klar, wie: Metadaten können entfernt werden, versehentlich oder absichtlich.",
+     "tag": "C2PA-FAQ",
+     "text": "Versehentlich oder absichtlich entfernt.",
+     "beats": [
+      "klar",
+      "entfernt",
+      "absichtlich"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "id": "s35",
+     "v": "quote",
+     "say": "Ein fehlendes Label sagt also wenig. Kein Label ist kein Beweis für Fälschung und keiner für Echtheit.",
+     "tag": "UNSERE DEUTUNG",
      "text": "Kein Label beweist nichts, in keine Richtung.",
      "beats": [
-      "fehlendes",
-      "unbeschriftet"
+      "fehlendes Label",
+      "Beweis für Fälschung",
+      "für Echtheit"
      ],
      "src": "https://c2pa.org/faq",
      "layer": "expert"
     },
     {
+     "id": "s36",
+     "v": "compare",
+     "say": "Eine Datei ohne Label ist einfach unbeschriftet. Behandle sie als unbekannt und prüf weiter die Quelle.",
+     "title": "KEIN LABEL",
+     "left": {
+      "title": "Kein Label ist kein",
+      "items": [
+       "Beweis für Fälschung",
+       "Beweis für Echtheit"
+      ]
+     },
+     "right": {
+      "title": "Kein Label ist",
+      "items": [
+       "Einfach unbeschriftet",
+       "Grund zum Weiterprüfen"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "unbeschriftet",
+      "unbekannt",
+      "prüf weiter"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "id": "s37",
      "v": "flow",
-     "say": "Die FAQ beschreibt einen Weg zurück. Weiche Bindungen wie unsichtbare Wasserzeichen oder Fingerabdrücke können helfen, ein entferntes Credential wiederzufinden. Wiederherstellung kann helfen, aber verlass dich nicht darauf.",
-     "title": "VERLORENES LABEL WIEDERFINDEN",
+     "say": "Die FAQ beschreibt einen Rückweg: Wasserzeichen oder Fingerabdrücke helfen, entfernte Credentials wiederzufinden.",
+     "title": "LABEL WIEDERFINDEN",
      "nodes": [
       "Credential entfernt",
-      "Wasserzeichen oder Fingerabdruck",
-      "Aufzeichnung wiedergefunden"
+      "Wasserzeichen",
+      "Eintrag wiedergefunden"
      ],
-     "caption": "Wiederherstellung kann helfen, nicht immer",
+     "caption": "Soft Bindings, laut FAQ",
      "beats": [
-      "entferntes",
-      "Wiederherstellung"
+      "Rückweg",
+      "Wasserzeichen oder Fingerabdrücke",
+      "wiederzufinden"
      ],
      "src": "https://c2pa.org/faq",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "Die Hilfeseite von Google ergänzt eine Warnung. Angaben zu Urheber und Quellentyp lassen sich mit Bilderzeugungs- und Bearbeitungswerkzeugen verändern. Auch ein Label in Über dieses Bild verdient also eine zweite Quelle.",
-     "tag": "HILFE ZU ÜBER DIESES BILD",
-     "text": "Metadaten lassen sich mit Werkzeugen verändern.",
+     "id": "s38",
+     "v": "stat",
+     "say": "Die Wiederherstellung kann helfen, doch verlass dich nicht darauf. Ein gefundener Eintrag ist Bonus, keine Garantie.",
+     "value": "NICHT IMMER",
+     "label": "Wiederfinden hilft, aber nicht jedes Mal",
      "beats": [
-      "Warnung",
-      "verändern"
+      "Wiederherstellung",
+      "verlass dich nicht",
+      "keine Garantie"
+     ],
+     "src": "https://c2pa.org/faq",
+     "layer": "expert"
+    },
+    {
+     "id": "s39",
+     "v": "quote",
+     "say": "Googles Hilfeseite warnt zusätzlich: Angaben zu Urheber und Quelle lassen sich mit Bearbeitungstools ändern.",
+     "tag": "HILFE ÜBER DIESES BILD",
+     "text": "Metadaten lassen sich mit Tools ändern.",
+     "beats": [
+      "warnt",
+      "Urheber und Quelle",
+      "ändern"
      ],
      "src": "https://support.google.com/websearch/answer/14177408",
      "layer": "expert"
     },
     {
+     "id": "s40",
      "v": "points",
-     "say": "Und Gesichter? Das Projekt Detect Fakes des MIT führt Hinweise auf. Sieht das Blinzeln normal aus? Bewegt sich der Glanz auf Brillen richtig? Passen die Lippen zu den Worten? Sind Schatten um die Augen plausibel?",
-     "title": "HINWEISE ZU GESICHTERN VOM MIT",
+     "say": "Selbst ein Label in Über dieses Bild braucht also eine zweite Quelle: eine frühere Kopie oder den Urheber.",
+     "title": "ZWEITE QUELLE HOLEN",
      "items": [
-      "Sieht Blinzeln normal aus?",
-      "Bewegt sich Brillenglanz richtig?",
-      "Passen Lippen zu den Worten?",
-      "Sind Augenschatten plausibel?"
+      "Eine frühere Kopie",
+      "Den ursprünglichen Poster"
      ],
      "beats": [
+      "Selbst ein Label",
+      "zweite Quelle",
+      "Urheber"
+     ],
+     "src": "https://support.google.com/websearch/answer/14177408",
+     "layer": "expert"
+    },
+    {
+     "id": "s41",
+     "v": "points",
+     "say": "Und Gesichter? MIT nennt acht Merkmale. Vier davon: Blinzeln, Brillenreflexe, Lippen und Augenschatten.",
+     "title": "4 VON MITS 8 MERKMALEN",
+     "items": [
+      "Blinzeln normal?",
+      "Brillenreflex stimmig?",
+      "Lippen zum Wort passend?",
+      "Augenschatten plausibel?"
+     ],
+     "beats": [
+      "acht Merkmale",
       "Blinzeln",
-      "Glanz",
-      "Lippen"
+      "Augenschatten"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "quote",
-     "say": "Dieselbe Seite ist bei den Grenzen aber deutlich. Sie sagt, es gebe kein einzelnes verräterisches Zeichen für eine Fälschung, und hochwertige Deepfakes seien nicht leicht zu erkennen. Hinweise sind Anhaltspunkte, kein Test.",
-     "tag": "GRENZE LAUT MIT",
+     "say": "Doch MIT ist deutlich: Es gibt kein einzelnes verräterisches Zeichen, gute Fälschungen sind schwer zu erkennen.",
+     "tag": "MITS GRENZE",
      "text": "Es gibt kein einzelnes verräterisches Zeichen.",
      "beats": [
       "deutlich",
-      "Anhaltspunkte"
+      "kein einzelnes",
+      "schwer zu erkennen"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "stat",
-     "say": "Die ehrliche Zusammenfassung: Kein Werkzeug in diesem Video ist sicher. Jedes liefert einen Hinweis, eine Spur oder eine Aufzeichnung. Der Erklärtext der C2PA sagt selbst, dass ihr Standard Desinformation nicht allein löst.",
+     "say": "Kein Werkzeug hier ist sicher. Laut C2PA-Erklärung löst ihr Standard allein Desinformation nicht.",
      "value": "HINWEISE",
-     "label": "kein Werkzeug ist sicher, also kombiniere sie",
+     "label": "kein Werkzeug ist sicher: Hinweise kombinieren",
      "beats": [
       "sicher",
+      "Erklärung",
       "Desinformation"
      ],
      "src": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
@@ -464,133 +855,166 @@
    ]
   },
   {
-   "title": "Vor dem Teilen innehalten",
+   "title": "Frage 4: vor dem Teilen innehalten",
    "scenes": [
     {
+     "id": "s44",
      "v": "stat",
-     "say": "Frage vier: Kann das warten? Tempo hilft einer Fälschung, sich zu verbreiten. Ein Clip, der starke Gefühle weckt, ist genau der Clip, den du 10 Minuten zurückhältst, während du die Prüfungen machst. Zehn ist unser eigener Vorschlag, keine Regel.",
+     "say": "Frage vier: Kann das warten? Einen Clip, der starke Gefühle weckt, hältst du zehn Minuten zurück.",
      "value": "10 MIN",
-     "label": "unsere vorgeschlagene Pause: eine Annahme, keine Regel",
+     "label": "Clip zurückhalten: unser Vorschlag, keine Regel",
      "beats": [
-      "Gefühle",
-      "warten",
-      "zehn"
+      "Frage vier",
+      "starke Gefühle",
+      "zehn Minuten"
      ],
      "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     },
     {
+     "id": "s45",
+     "v": "quote",
+     "say": "Zehn Minuten sind unser eigener Vorschlag, keine Regel. Gerade Tempo hilft einer Fälschung, sich zu verbreiten.",
+     "tag": "UNSER VORSCHLAG",
+     "text": "Tempo hilft Fälschungen, sich zu verbreiten.",
+     "beats": [
+      "eigener Vorschlag",
+      "Tempo",
+      "verbreiten"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+    },
+    {
+     "id": "s46",
      "v": "flow",
-     "say": "Hier die ganze Routine, sie dauert etwa zwei Minuten. Verfolge die Quelle. Such das Bild. Achte auf ein Label. Entscheide dann mit allen drei Hinweisen vor dir statt mit einem bloßen Gefühl. Ruhige Prüfungen schlagen schnelle Reaktionen.",
+     "say": "Das ist die Routine, in etwa zwei Minuten: Quelle verfolgen, Bild suchen, auf ein Label achten.",
      "title": "DIE 2-MINUTEN-ROUTINE",
      "nodes": [
-      "Die Quelle verfolgen",
-      "Das Bild suchen",
-      "Auf ein Label achten"
+      "Quelle verfolgen",
+      "Bild suchen",
+      "Label prüfen"
      ],
      "caption": "Dann entscheiden",
      "beats": [
-      "Quelle",
-      "Bild",
+      "zwei Minuten",
+      "Bild suchen",
       "Label"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s47",
      "v": "compare",
-     "say": "Wann teilst du, und wann hältst du zurück? Teile, wenn die Quelle klar ist und frühere Kopien übereinstimmen. Halte zurück, wenn es keine Quelle gibt, eine ältere Kopie auftaucht oder nur eine Bildunterschrift den Clip stützt.",
-     "title": "TEILEN ODER ZURÜCKHALTEN",
+     "say": "Teile, wenn die Quelle klar ist und Kopien übereinstimmen. Halte zurück bei fehlender Quelle oder älterer Kopie.",
+     "title": "TEILEN ODER WARTEN",
      "left": {
       "title": "Teilen, wenn",
       "items": [
        "Die Quelle klar ist",
-       "Frühere Kopien übereinstimmen",
+       "Frühere Kopien passen",
        "Ein Label stimmt"
       ]
      },
      "right": {
-      "title": "Zurückhalten, wenn",
+      "title": "Warten, wenn",
       "items": [
        "Keine Quelle da ist",
        "Eine ältere Kopie auftaucht",
-       "Nur die Unterschrift stützt"
+       "Nur eine Zeile es stützt"
       ]
      },
+     "bad_left": false,
      "beats": [
       "Teile",
-      "Halte"
+      "Halte zurück",
+      "älterer Kopie"
      ],
-     "bad_left": false,
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s48",
      "v": "points",
-     "say": "Du musst dich nicht zwischen Teilen und Schweigen entscheiden. Bitte um den Link zum Original. Schick den Clip privat an eine Freundin, die sich mit dem Thema auskennt. Sag, dass er noch nicht geprüft ist. Melde ihn, wenn er jemandem schaden könnte.",
+     "say": "Statt zu teilen: nach dem Originallink fragen, eine Freundin privat fragen, ungeprüft sagen oder Schaden melden.",
      "title": "STATT ZU TEILEN",
      "items": [
-      "Um den Originallink bitten",
-      "Privat bei Freunden nachfragen",
+      "Nach dem Originallink fragen",
+      "Privat nachfragen",
       "Sagen: noch nicht geprüft",
-      "Melden, wenn er schadet"
+      "Bei Schaden melden"
      ],
      "beats": [
-      "Link",
+      "Originallink",
       "privat",
-      "geprüft"
+      "Schaden melden"
      ],
      "src": "https://www.ic3.gov/PSA/2023/PSA230605"
     }
    ]
   },
   {
-   "title": "Fazit",
+   "title": "Ab jetzt prüfst du die Quelle vor dem Teilen",
    "scenes": [
     {
-     "v": "points",
-     "say": "Zusammengefasst. Verfolge die Quelle, bevor du Pixel studierst. Such mit dem Bild selbst. Achte auf ein Herkunftslabel, aber wisse, dass kein Label wenig beweist. Und halte inne, bevor du teilst.",
-     "title": "FAZIT",
-     "items": [
-      "Erst die Quelle verfolgen",
-      "Mit dem Bild suchen",
-      "Auf ein Label achten",
-      "Vor dem Teilen pausieren"
-     ],
+     "id": "s49",
+     "v": "quote",
+     "say": "Nächste Folge: Wie schreibe ich einen Prompt für jede Aufgabe? Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Wie schreibe ich einen Prompt?",
      "beats": [
-      "Quelle",
-      "Label"
+      "Nächste Folge",
+      "Prompt",
+      "Abonniere"
      ],
      "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s50",
      "v": "flow",
-     "say": "Merk dir die Reihenfolge, denn die Reihenfolge ist der Trick. Erst der Kontext, dann die Bildersuche, dann Labels, und optische Hinweise zuletzt. Pixel sind der schwächste Hinweis, deshalb stehen sie am Ende.",
-     "title": "DIE REIHENFOLGE",
+     "say": "Zum Schluss: Quelle verfolgen, mit dem Bild suchen, das Label prüfen, dann vor dem Teilen innehalten.",
+     "title": "ZUSAMMENFASSUNG",
      "nodes": [
-      "Kontext und Quelle",
-      "Bildersuche und Labels",
-      "Optische Hinweise zuletzt"
+      "Quelle verfolgen",
+      "Mit dem Bild suchen",
+      "Label prüfen",
+      "Pause, dann teilen"
      ],
-     "caption": "Der schwächste Hinweis kommt zuletzt",
+     "caption": "Erst Kontext, Pixel zuletzt",
      "beats": [
-      "Reihenfolge",
-      "zuletzt"
+      "Zum Schluss",
+      "Label prüfen",
+      "innehalten"
      ],
-     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
+     "src": "https://support.google.com/websearch/answer/14177408"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "Wer hat den Clip also zuerst gepostet? Jetzt kannst du es herausfinden, und du brauchst dafür keine Spezialkenntnisse. Probier es heute: Such dir einen Clip, den du gesehen hast, such ihn mit seinem Bild, finde die früheste Kopie und warte, bevor du teilst.",
-     "title": "JETZT TESTEN",
+     "say": "Probier es heute: Wähl einen Clip, such ihn per Bild, finde die früheste Kopie und warte vor dem Teilen.",
+     "title": "PROBIER ES JETZT",
      "items": [
-      "Einen gesehenen Clip wählen",
-      "Mit seinem Bild suchen",
-      "Die früheste Kopie finden",
+      "Einen Clip wählen",
+      "Per Bild suchen",
+      "Früheste Kopie finden",
       "Vor dem Teilen warten"
      ],
      "beats": [
-      "Clip",
-      "früheste"
+      "Probier es heute",
+      "früheste Kopie",
+      "warte"
      ],
      "src": "https://support.google.com/websearch/answer/1325808"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Acht Gesichtsmerkmale kommen zuletzt, vier ruhige Fragen zuerst. Nächstes Mal prüfst du, bevor du teilst.",
+     "tag": "DAS FAZIT",
+     "text": "Erst 4 Fragen, 8 Merkmale zuletzt.",
+     "beats": [
+      "Acht Gesichtsmerkmale",
+      "vier ruhige Fragen",
+      "Nächstes Mal"
+     ],
+     "src": "https://www.media.mit.edu/projects/detect-fakes/overview/"
     }
    ]
   }
@@ -603,42 +1027,42 @@
   "comparison_table",
   "decision_framework"
  ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme oder erfunden markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+ "disclosure": "Dieses Video nutzt eine KI-generierte (synthetische) Stimme und per Code erstellte Grafiken; Fakten wurden anhand der verlinkten Quellen geprüft. Als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
  "sources": [
   {
    "url": "https://support.google.com/websearch/answer/14177408",
    "verified": "2026-12-06",
-   "claim": "Über dieses Bild: Erstsichtung, frühe Verwendungen, wie erstellt oder bearbeitet, Metadaten änderbar, nur in manchen Regionen"
+   "claim": "About this image: first seen, early uses, how made or edited, metadata can be modified, only some regions"
   },
   {
    "url": "https://support.google.com/websearch/answer/1325808",
    "verified": "2026-12-06",
-   "claim": "Suche per Bild: Hochladen, Hineinziehen, Link einfügen, Rechtsklick in Chrome; Ergebnisse zeigen Seiten mit gleichem oder ähnlichem Bild"
+   "claim": "Search by image: upload, drag, paste a link, right-click in Chrome; results show sites hosting the same or similar image"
   },
   {
    "url": "https://c2pa.org/",
    "verified": "2026-12-06",
-   "claim": "C2PA: offener Standard für Herkunft und Bearbeitungen, Content Credentials wie ein Nährwert-Etikett"
+   "claim": "C2PA: open standard for origin and edits, Content Credentials like a nutrition label"
   },
   {
    "url": "https://c2pa.org/faq",
    "verified": "2026-12-06",
-   "claim": "C2PA-FAQ: Credentials können getrennt werden, weiche Bindungen können sie wiederfinden, jede Änderung bricht die Verbindung, keine Zuordnung zu Personen im Kernstandard"
+   "claim": "C2PA FAQ: credentials can be separated, soft bindings can recover them, any modification breaks the link, no attribution to people in core spec"
   },
   {
    "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
    "verified": "2026-12-06",
-   "claim": "C2PA-Erklärtext: prüft wohlgeformt, unverändert, vertrauenswürdiger Unterzeichner; keine Wertung; kein Allheilmittel gegen Desinformation"
+   "claim": "C2PA explainer: checks well-formed, untampered, trusted signer; no value judgments; not a cure-all for misinformation"
   },
   {
    "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
    "verified": "2026-12-06",
-   "claim": "MIT Media Lab Detect Fakes: kein einzelnes verräterisches Zeichen, acht Hinweise, hochwertige Fälschungen schwer erkennbar"
+   "claim": "MIT Media Lab Detect Fakes: no single tell-tale sign, eight cues, high-quality fakes not easy to discern"
   },
   {
    "url": "https://www.ic3.gov/PSA/2023/PSA230605",
    "verified": "2026-12-06",
-   "claim": "FBI-Mitteilung: umgekehrte Bildersuchmaschinen in Betracht ziehen"
+   "claim": "FBI PSA: consider using reverse image search engines"
   }
  ],
  "native_review": false
