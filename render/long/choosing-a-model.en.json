@@ -12,27 +12,40 @@
  "thumb": {
   "line1": "WHICH AI MODEL?",
   "line2": "TEST, DON'T RANK",
-  "badge": "?",
+  "badge": "5→1",
   "tag": "CHOOSE BY TESTING"
  },
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Five answers or one test",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Which AI model is best? Ask 5 people, get 5 answers. By the end, you'll have a 5-input test that picks a model for your own job.",
+     "say": "Which AI model is best? Ask five people, but you get five answers, and none tested your job.",
      "lines": [
       "BEST AI MODEL?",
-      "ASK 5, GET 5"
+      "5 PEOPLE, 5 ANSWERS"
      ],
-     "tag": "CHOOSE BY TESTING",
+     "tag": "1 TEST FOR YOUR JOB",
+     "hook": {
+      "from": 5,
+      "from_label": "ANSWERS FROM 5 PEOPLE",
+      "to": 1,
+      "to_label": "MODEL PICKED BY YOUR TEST"
+     },
+     "beats": [
+      "five people",
+      "five answers",
+      "tested your job"
+     ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "There are two ways to choose. A ranking tells you who won someone else's test. A method tells you who wins yours. This video teaches the method, with no model names and no scores. Both change whenever a new model arrives.",
+     "say": "There are two ways to choose. A ranking shows who won someone else's test. A method shows who wins yours.",
      "title": "RANKING OR METHOD",
      "left": {
       "title": "A ranking",
@@ -51,9 +64,59 @@
      "bad_left": true,
      "beats": [
       "ranking",
-      "method"
+      "someone else's test",
+      "wins yours"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s03",
+     "v": "stat",
+     "say": "This video teaches the method: a five-input test you run yourself, on two candidates, for one job.",
+     "value": "5 INPUTS",
+     "label": "on 2 candidates, for 1 job",
+     "beats": [
+      "five-input test",
+      "two candidates",
+      "one job"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "No model names and no scores here. Both change whenever a new model arrives, so they go stale fast.",
+     "title": "WHAT THIS VIDEO SKIPS",
+     "items": [
+      "No model names",
+      "No scores",
+      "Both go stale"
+     ],
+     "beats": [
+      "no model names",
+      "no scores",
+      "go stale"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "The plan for today: define the job, test five inputs, compare four axes, then go deeper.",
+     "title": "THE PLAN",
+     "nodes": [
+      "Define the job",
+      "Test 5 inputs",
+      "Compare 4 axes",
+      "Go deeper"
+     ],
+     "caption": "Four parts, one method",
+     "beats": [
+      "define the job",
+      "five inputs",
+      "four axes"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     }
    ]
   },
@@ -61,19 +124,35 @@
    "title": "Define the job",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "One official guide starts with a single idea. Having a good evaluation set is the most important step in choosing a model. That is why this video starts with the test, not with the model.",
+     "say": "One official guide starts with a single idea about how to choose a model well.",
      "tag": "FROM THE OFFICIAL GUIDE",
      "text": "A good evaluation set is the most important step.",
      "beats": [
-      "evaluation",
-      "important"
+      "official guide",
+      "single idea",
+      "choose"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s07",
+     "v": "stat",
+     "say": "Having a good evaluation set is the most important step. So this video starts with the test, not the model.",
+     "value": "TEST FIRST",
+     "label": "then the model",
+     "beats": [
+      "evaluation set",
+      "most important",
+      "the test"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s08",
      "v": "points",
-     "say": "Before any test, write the job on a card. What goes in? What should come out? What counts as good enough? And how often will it run? Four short lines on a card are enough.",
+     "say": "Before any test, write the job on a card. Four questions: what goes in, what comes out?",
      "title": "THE JOB CARD",
      "items": [
       "What goes in?",
@@ -82,15 +161,64 @@
       "How often does it run?"
      ],
      "beats": [
+      "job on a card",
       "goes in",
-      "come out",
-      "good enough"
+      "comes out"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s09",
+     "v": "flow",
+     "say": "Then two more: what counts as good enough, and how often will it run? Four short lines are enough.",
+     "title": "FOUR LINES",
+     "nodes": [
+      "In",
+      "Out",
+      "Good enough",
+      "How often"
+     ],
+     "caption": "One card per job",
+     "beats": [
+      "good enough",
+      "how often",
+      "four short lines"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s10",
      "v": "terminal",
-     "say": "An illustration of a card. Task: summarize a support email. Input: pasted text. Good enough: 3 sentences, nothing invented. Volume: about 40 emails a day, assumed.",
+     "say": "An illustration of a card. The task: summarize one support email. The input: pasted text.",
+     "title": "A SAMPLE CARD",
+     "nodes": [
+      "Task",
+      "Input"
+     ],
+     "caption": "An illustration",
+     "beats": [
+      "illustration",
+      "support email",
+      "pasted text"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Task: summarize 1 email"
+       },
+       {
+        "out": "In: pasted text"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s11",
+     "v": "terminal",
+     "say": "Good enough: three sentences, nothing invented. Volume: about forty emails a day, an assumed number.",
      "title": "A SAMPLE CARD",
      "nodes": [
       "Task",
@@ -99,9 +227,9 @@
      ],
      "caption": "Assumed numbers for illustration",
      "beats": [
-      "email",
-      "3 sentences",
-      "40"
+      "three sentences",
+      "nothing invented",
+      "forty emails"
      ],
      "term": {
       "title": "illustration",
@@ -124,8 +252,9 @@
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "Compare a vague job with a clear one. Help me with writing can't be scored. Turn 1 email into 3 sentences can be. A task you can score is a task you can compare.",
+     "say": "Help me with writing is vague and can't be scored. One email into three sentences can be.",
      "title": "VAGUE OR TESTABLE",
      "left": {
       "title": "Vague",
@@ -138,7 +267,7 @@
      "right": {
       "title": "Testable",
       "items": [
-       "Summarize 1 email in 3 sentences",
+       "1 email in 3 sentences",
        "A clear pass or fail",
        "Same task for every model"
       ]
@@ -146,24 +275,28 @@
      "bad_left": true,
      "beats": [
       "vague",
-      "scored"
+      "can't be scored",
+      "three sentences"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s13",
      "v": "stat",
-     "say": "Keep 1 job per test. If you need three jobs, run three small tests. Write each job on its own card. A model that wins at one job may not win at another.",
+     "say": "Keep one job per test. If you need three jobs, run three small tests, each on its own card.",
      "value": "1 JOB",
      "label": "per test, so the result is clear",
      "beats": [
-      "1",
-      "three"
+      "one job",
+      "three small tests",
+      "own card"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s14",
      "v": "points",
-     "say": "Three traps to avoid before you start. Choosing from a polished demo. Choosing from one lucky answer. Choosing from a headline score instead of your own data. Each one feels fast, and each one hides how the model handles your real work.",
+     "say": "Three traps to avoid: choosing from a polished demo, one lucky answer, or a headline score.",
      "title": "3 TRAPS TO AVOID",
      "items": [
       "A polished demo",
@@ -171,20 +304,34 @@
       "A headline score"
      ],
      "beats": [
-      "demo",
-      "lucky",
-      "headline"
+      "polished demo",
+      "lucky answer",
+      "headline score"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Each trap feels fast, but each one hides how the model handles your real work.",
+     "tag": "WHY THE TRAPS FAIL",
+     "text": "Fast to choose, blind to your real work.",
+     "beats": [
+      "feels fast",
+      "hides",
+      "real work"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     }
    ]
   },
   {
-   "title": "Test with 5 inputs",
+   "title": "Test with five inputs",
    "scenes": [
     {
+     "id": "s16",
      "v": "flow",
-     "say": "The whole method is three steps. Write the job card. Run the same 5 real inputs on each candidate. Score every answer the same way.",
+     "say": "The whole method is three steps: the job card, the same five real inputs, the same scoring.",
      "title": "THREE STEPS",
      "nodes": [
       "Job card",
@@ -193,26 +340,26 @@
      ],
      "caption": "Same inputs, same scoring",
      "beats": [
-      "card",
-      "5",
-      "score"
+      "three steps",
+      "five real inputs",
+      "same scoring"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s17",
      "v": "terminal",
-     "say": "Then run it fairly. Paste the same text into each candidate. Note the settings you used. Save every answer in one file, so you can score them later without relying on memory.",
+     "say": "Then run it fairly. Paste the same text into each candidate, and note the settings you used.",
      "title": "RUN IT FAIRLY",
      "nodes": [
       "Same text",
-      "Same settings",
-      "One file"
+      "Same settings"
      ],
      "caption": "An illustration of a fair run",
      "beats": [
+      "fairly",
       "same text",
-      "settings",
-      "one file"
+      "settings"
      ],
      "term": {
       "title": "illustration",
@@ -223,28 +370,72 @@
        },
        {
         "out": "Same text, same settings"
-       },
-       {
-        "out": "Save every answer in 1 file"
        }
       ]
      },
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s18",
+     "v": "points",
+     "say": "Save every answer in one file, so you can score them later without relying on memory.",
+     "title": "KEEP A RECORD",
+     "items": [
+      "Every answer",
+      "One file",
+      "Score later"
+     ],
+     "beats": [
+      "every answer",
+      "one file",
+      "memory"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s19",
      "v": "quote",
-     "say": "Use real inputs, not polished ones. The guide says to design evals that mirror your real-world task distribution. A sample built to impress is the wrong sample.",
+     "say": "Use real inputs, not polished ones. The guide says to mirror your real-world task distribution.",
      "tag": "TEST DESIGN GUIDE",
      "text": "Mirror your real-world task distribution.",
      "beats": [
-      "real",
+      "real inputs",
+      "polished",
       "real-world"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s20",
+     "v": "compare",
+     "say": "A sample built to impress is the wrong sample. Your messy everyday inputs are the right one.",
+     "title": "WHICH SAMPLE",
+     "left": {
+      "title": "Built to impress",
+      "items": [
+       "Clean and polished",
+       "Hides weak spots"
+      ]
+     },
+     "right": {
+      "title": "Everyday inputs",
+      "items": [
+       "Messy and real",
+       "Shows the gaps"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "built to impress",
+      "wrong sample",
+      "everyday inputs"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "id": "s21",
      "v": "terminal",
-     "say": "An illustration of how to pick the 5 inputs. 3 typical cases. 1 hardest case you remember. 1 case that went wrong before.",
+     "say": "An illustration of how to pick the five: three typical cases, one hardest case, one past failure.",
      "title": "PICK THE 5",
      "nodes": [
       "3 typical",
@@ -253,9 +444,9 @@
      ],
      "caption": "Our suggestion, adapt it to your job",
      "beats": [
-      "typical",
+      "three typical",
       "hardest",
-      "wrong"
+      "past failure"
      ],
      "term": {
       "title": "illustration",
@@ -275,19 +466,22 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s22",
      "v": "quote",
-     "say": "Don't skip edge cases. The guide says it directly: don't forget to factor in edge cases. Our view: the hard input is where choices usually separate.",
+     "say": "Don't skip edge cases. The guide says it directly: don't forget to factor in edge cases.",
      "tag": "EDGE CASES",
      "text": "Don't forget to factor in edge cases.",
      "beats": [
       "edge cases",
-      "hard"
+      "directly",
+      "factor in"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s23",
      "v": "points",
-     "say": "Make scoring repeatable. Prefer questions with a clear answer: right format, right length, all points covered, nothing invented. The guide says to structure questions so grading can be automated.",
+     "say": "Make scoring repeatable with clear questions: right format, right length, all points covered, nothing invented.",
      "title": "REPEATABLE SCORING",
      "items": [
       "Right format?",
@@ -304,8 +498,22 @@
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s24",
+     "v": "stat",
+     "say": "The guide says to structure questions so grading can be automated, and prefers more questions over fewer hand-graded ones.",
+     "value": "MORE > FEWER",
+     "label": "more questions beat fewer hand-graded ones",
+     "beats": [
+      "automated",
+      "more questions",
+      "hand-graded"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "id": "s25",
      "v": "compare",
-     "say": "The guide even prefers more questions with slightly weaker signal over fewer hand-graded ones. For a first pass, 5 inputs is a start, not proof. For big jobs, add more.",
+     "say": "So five inputs is a start, not proof. A fast first look spots big gaps. For big jobs, add more.",
      "title": "5 IS A START",
      "left": {
       "title": "5 inputs",
@@ -325,14 +533,16 @@
      },
      "bad_left": false,
      "beats": [
-      "5",
-      "more"
+      "start, not proof",
+      "big gaps",
+      "add more"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s26",
      "v": "terminal",
-     "say": "An illustrative scoresheet. Candidate A passes 3 of 5. B passes 4. C also passes 4 but is slow. The numbers are made up to show the layout.",
+     "say": "An illustrative scoresheet. A passes three of five. B passes four. C also passes four, but slowly.",
      "title": "THE SCORESHEET",
      "nodes": [
       "A: 3",
@@ -341,9 +551,9 @@
      ],
      "caption": "Made-up numbers, not a measurement",
      "beats": [
-      "3",
-      "4",
-      "slow"
+      "three of five",
+      "four",
+      "slowly"
      ],
      "term": {
       "title": "illustration",
@@ -363,12 +573,20 @@
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
-     "v": "quote",
-     "say": "Keep your first result as a baseline. The tuning guide says to establish a baseline before changing your prompts. Every later change gets compared against it.",
-     "tag": "BASELINE FIRST",
-     "text": "Establish a baseline before changing.",
+     "id": "s27",
+     "v": "flow",
+     "say": "Keep that first result as a baseline. The tuning guide says to establish one before changing your prompts.",
+     "title": "KEEP A BASELINE",
+     "nodes": [
+      "First result",
+      "Save as baseline",
+      "Compare changes"
+     ],
+     "caption": "Establish a baseline before changing",
      "beats": [
-      "baseline"
+      "baseline",
+      "tuning guide",
+      "changing"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-optimization"
     }
@@ -378,8 +596,9 @@
    "title": "Compare on four axes",
    "scenes": [
     {
+     "id": "s28",
      "v": "points",
-     "say": "Now compare on four axes: quality, speed, cost and privacy. Capabilities, speed and cost are the official criteria. Privacy is our addition. Write all four next to your job card.",
+     "say": "Now compare on four axes: quality, speed, cost and privacy. Write all four next to your card.",
      "title": "FOUR AXES",
      "items": [
       "Quality: pass rate",
@@ -396,20 +615,62 @@
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s29",
+     "v": "compare",
+     "say": "Capabilities, speed and cost are the official criteria. Privacy is our own addition to the list.",
+     "title": "WHERE EACH AXIS COMES FROM",
+     "left": {
+      "title": "Official criteria",
+      "items": [
+       "Capabilities",
+       "Speed",
+       "Cost"
+      ]
+     },
+     "right": {
+      "title": "Our addition",
+      "items": [
+       "Privacy"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "official criteria",
+      "privacy",
+      "our own addition"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s30",
      "v": "stat",
-     "say": "Count your own time too. One guide says to compare the time you spend checking and editing. A cheap answer you must rewrite can cost more. Time is a cost even when the bill is zero.",
+     "say": "Count your own time too. One guide says to compare the time you spend checking and editing.",
      "value": "CHECK + EDIT",
      "label": "count your time, not only the bill",
      "beats": [
-      "time",
+      "own time",
       "checking",
       "editing"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "A cheap answer you must rewrite can cost more. Time is a cost even when the bill is zero.",
+     "tag": "HIDDEN COST",
+     "text": "Time is a cost, even at zero on the bill.",
+     "beats": [
+      "cheap answer",
+      "rewrite",
+      "zero"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s32",
      "v": "compare",
-     "say": "How often it runs matters too. The same guide asks you to weigh how often the workflow runs. A weekly job differs from one that runs all day.",
+     "say": "How often it runs matters too. A weekly job differs from one that runs all day.",
      "title": "HOW OFTEN IT RUNS",
      "left": {
       "title": "A rare job",
@@ -429,14 +690,16 @@
      },
      "bad_left": false,
      "beats": [
+      "how often",
       "weekly",
       "all day"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s33",
      "v": "terminal",
-     "say": "An assumed cost sketch. Say the job runs 40 times a day. Look up the price per run on the provider page, then multiply. The multiplication is simple. The point is to do it before you commit, with your own numbers.",
+     "say": "An assumed cost sketch. Say the job runs forty times a day. Look up the price per run, then multiply.",
      "title": "THE COST SKETCH",
      "nodes": [
       "Runs a day",
@@ -445,9 +708,9 @@
      ],
      "caption": "Assumed numbers; prices change, so look them up",
      "beats": [
-      "40",
-      "multiply",
-      "price"
+      "forty",
+      "price per run",
+      "multiply"
      ],
      "term": {
       "title": "illustration",
@@ -467,19 +730,40 @@
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s34",
+     "v": "flow",
+     "say": "The math is simple. The point is to do it before you commit, with your own numbers.",
+     "title": "BEFORE YOU COMMIT",
+     "nodes": [
+      "Your numbers",
+      "Do the math",
+      "Then commit"
+     ],
+     "caption": "Prices change, so look them up",
+     "beats": [
+      "simple",
+      "before you commit",
+      "own numbers"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s35",
      "v": "quote",
-     "say": "Privacy is a real axis. One provider's page says data sent to its API is not used to train its models by default.",
+     "say": "Privacy is a real axis. One provider's page says API data is not used to train its models by default.",
      "tag": "READ THE PROVIDER PAGE",
      "text": "Read the provider page first.",
      "beats": [
+      "privacy",
       "API",
       "train"
      ],
      "src": "https://developers.openai.com/api/docs/guides/your-data"
     },
     {
+     "id": "s36",
      "v": "points",
-     "say": "The page also explains how logs are kept. Each provider has its own page and its own rules. Read yours before you paste anything sensitive, and note the date you checked.",
+     "say": "That page also explains how logs are kept. Read your provider's rules before pasting anything sensitive, and note the date.",
      "title": "ON THE PROVIDER PAGE",
      "items": [
       "Used for training?",
@@ -494,8 +778,9 @@
      "src": "https://developers.openai.com/api/docs/guides/your-data"
     },
     {
+     "id": "s37",
      "v": "flow",
-     "say": "Check context size too. A context window is the model's working memory. Sizes differ by model, so look it up on the provider page. A big window is a limit, not a promise of quality.",
+     "say": "Check context size too. The context window is the model's working memory, and sizes differ by model.",
      "title": "CONTEXT SIZE",
      "nodes": [
       "Longest input",
@@ -504,9 +789,9 @@
      ],
      "caption": "Look up the size on the provider page",
      "beats": [
-      "memory",
-      "Sizes",
-      "look it up"
+      "context size",
+      "working memory",
+      "differ by model"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     }
@@ -516,21 +801,37 @@
    "title": "Go deeper: tools, effort, drift",
    "scenes": [
     {
+     "id": "s38",
      "v": "quote",
-     "say": "But bigger isn't automatically better. The docs say that as token count grows, accuracy and recall degrade, called context rot. Test with your real long input.",
+     "say": "But bigger isn't automatically better. As token count grows, the docs say accuracy and recall degrade.",
      "tag": "FROM THE DOCS",
      "text": "More context isn't automatically better.",
      "beats": [
-      "token",
-      "accuracy",
-      "rot"
+      "bigger",
+      "token count",
+      "degrade"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "layer": "expert"
     },
     {
+     "id": "s39",
+     "v": "stat",
+     "say": "The docs call this context rot. So test with your real long input, not a short sample.",
+     "value": "CONTEXT ROT",
+     "label": "accuracy drops as tokens grow",
+     "beats": [
+      "context rot",
+      "real long input",
+      "short sample"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
      "v": "points",
-     "say": "List what the job needs beyond text. Images or documents? Tools or actions? A very long input? A faster mode? Features differ by model, so confirm each on the provider page.",
+     "say": "List what the job needs beyond text: images or documents, tools or actions, a very long input, a faster mode.",
      "title": "BEYOND TEXT",
      "items": [
       "Images or documents?",
@@ -539,16 +840,18 @@
       "A faster mode?"
      ],
      "beats": [
-      "Images",
-      "Tools",
-      "long"
+      "images",
+      "tools",
+      "long input",
+      "faster mode"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "compare",
-     "say": "There are two ways to start. Efficiency-first: begin with a faster, cheaper model and upgrade only when a gap shows. Capability-first: begin with the strongest and optimize later.",
+     "say": "There are two ways to start. Efficiency-first begins light and upgrades if needed. Capability-first begins strongest.",
      "title": "TWO WAYS TO START",
      "left": {
       "title": "Efficiency-first",
@@ -568,27 +871,31 @@
      },
      "bad_left": false,
      "beats": [
-      "Efficiency",
-      "Capability"
+      "efficiency-first",
+      "upgrades",
+      "capability-first"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "quote",
-     "say": "Some providers add an effort setting. It trades intelligence for speed and cost inside one model. Try it before you think about switching.",
+     "say": "Some providers add an effort setting. It trades intelligence for speed and cost inside one model.",
      "tag": "THE EFFORT SETTING",
      "text": "Try effort before you switch models.",
      "beats": [
-      "effort",
-      "speed"
+      "effort setting",
+      "intelligence",
+      "one model"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "One guide says tuning effort is often a better lever than switching models. Switching is the bigger change. Effort is the smaller one, and your saved test will show what it did.",
+     "say": "One guide says tuning effort is often a better lever than switching models, the bigger change.",
      "title": "SWITCH OR TUNE",
      "left": {
       "title": "Switch models",
@@ -606,27 +913,31 @@
      },
      "bad_left": false,
      "beats": [
-      "switching",
-      "smaller"
+      "tuning effort",
+      "better lever",
+      "bigger change"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "stat",
-     "say": "The other guide gives a rule: choose the lightest setting that meets your quality bar. Not the strongest. The lightest one that passes your own test.",
+     "say": "The other guide gives a rule: choose the lightest setting that meets your quality bar. Not the strongest.",
      "value": "LIGHTEST",
      "label": "setting that still meets your bar",
      "beats": [
       "lightest",
-      "quality bar"
+      "quality bar",
+      "not the strongest"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection",
      "layer": "expert"
     },
     {
+     "id": "s45",
      "v": "flow",
-     "say": "You can also combine models. A cheaper model does the bulk work and a stronger one handles hard decisions. The guide describes two patterns: executor and advisor, or orchestrator and workers. Start with one model, and add a second only when your scoresheet shows a gap.",
+     "say": "You can also combine models. A cheaper one does bulk work, and a stronger one handles hard decisions.",
      "title": "COMBINE MODELS",
      "nodes": [
       "Cheaper: bulk work",
@@ -635,33 +946,54 @@
      ],
      "caption": "Most tokens bill at the lower rate",
      "beats": [
-      "cheaper",
-      "hard",
-      "stronger"
+      "combine",
+      "bulk work",
+      "hard decisions"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "points",
-     "say": "A simple rule for staying or switching. Stay if your saved test still passes and the cost fits. Switch only if a candidate beats it on your 5 inputs, or ties it for less cost or wait. Otherwise, keep what works.",
-     "title": "STAY OR SWITCH",
+     "say": "The guide names two patterns: executor and advisor, or orchestrator and workers. Add a second model only for a gap.",
+     "title": "TWO PATTERNS",
      "items": [
-      "Still passes? Stay",
-      "Wins on 5? Switch",
-      "Tie, but cheaper? Switch",
-      "Otherwise: keep it"
+      "Executor + advisor",
+      "Orchestrator + workers",
+      "Start with one model"
      ],
      "beats": [
-      "Stay",
-      "Switch"
+      "executor and advisor",
+      "orchestrator and workers",
+      "only for a gap"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Stay if your saved test still passes. Switch if a candidate wins on your five, or ties for less.",
+     "title": "STAY OR SWITCH",
+     "nodes": [
+      "Still passes? Stay",
+      "Wins on 5? Switch",
+      "Tie, cheaper? Switch"
+     ],
+     "caption": "Otherwise, keep what works",
+     "beats": [
+      "stay",
+      "wins on your five",
+      "ties for less"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "compare",
-     "say": "Results drift when models change. The guide says: whenever a new model comes out, revisit your previous settings. Rerun the same 5 inputs and compare with your baseline.",
+     "say": "Results drift when models change. Whenever a new model comes out, the guide says to revisit your settings.",
      "title": "WHEN A NEW MODEL ARRIVES",
      "left": {
       "title": "No saved test",
@@ -681,8 +1013,9 @@
      },
      "bad_left": true,
      "beats": [
+      "drift",
       "new model",
-      "baseline"
+      "revisit"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection",
      "layer": "expert"
@@ -690,39 +1023,68 @@
    ]
   },
   {
-   "title": "Recap",
+   "title": "From now on, your own test picks the model, not the hype",
    "scenes": [
     {
+     "id": "s49",
+     "v": "quote",
+     "say": "Next episode: AI agents, AI that acts. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: AI agents, AI that acts",
+     "beats": [
+      "next episode",
+      "AI agents",
+      "subscribe"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s50",
      "v": "flow",
-     "say": "To recap. Write the job card. Test 5 real inputs on every candidate. Compare quality, speed, cost and privacy. Then pick the lightest option that passes. Four axes, one baseline, one saved test.",
+     "say": "To recap: write the job card, test five real inputs, compare four axes, and pick the lightest that passes.",
      "title": "RECAP",
      "nodes": [
       "Job card",
       "5 real inputs",
+      "4 axes",
       "Lightest that passes"
      ],
      "caption": "A method, not a ranking",
      "beats": [
-      "card",
-      "5",
+      "to recap",
+      "five real inputs",
       "lightest"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s51",
      "v": "points",
-     "say": "So which AI model is best? The one that wins on your 5 inputs. Try this now: write your job card and run 5 inputs on 2 candidates. Do it once, and you can reuse it every time. When a new model arrives, rerun the same set.",
+     "say": "Try this now: write your job card, then run five real inputs on two candidates. Save the set.",
      "title": "TRY THIS NOW",
      "items": [
       "Write the job card",
       "Pick 5 real inputs",
-      "Score the same way",
+      "Run 2 candidates",
       "Save it for next time"
      ],
      "beats": [
-      "card",
-      "5",
-      "2"
+      "try this now",
+      "two candidates",
+      "save the set"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Five people give five answers, but next time your own five inputs pick the model that fits your job.",
+     "tag": "TAKEAWAY",
+     "text": "5 answers, 1 test, 1 model for your job.",
+     "beats": [
+      "five answers",
+      "five inputs",
+      "fits your job"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     }

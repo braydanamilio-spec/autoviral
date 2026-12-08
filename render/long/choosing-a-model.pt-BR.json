@@ -12,27 +12,40 @@
  "thumb": {
   "line1": "QUAL MODELO DE IA?",
   "line2": "TESTE, NÃO RANKING",
-  "badge": "?",
+  "badge": "5→1",
   "tag": "ESCOLHA TESTANDO"
  },
  "chapters": [
   {
-   "title": "Introdução",
+   "title": "Cinco respostas ou um teste",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Qual é o melhor modelo de IA? Pergunte a 5 pessoas e você ouve 5 respostas. No fim, terá um teste de 5 entradas que escolhe o modelo para o seu trabalho.",
+     "say": "Qual é o melhor modelo de IA? Pergunte a cinco pessoas e ouça cinco respostas, nenhuma testou o seu trabalho.",
      "lines": [
       "MELHOR MODELO DE IA?",
       "5 PESSOAS, 5 RESPOSTAS"
      ],
-     "tag": "ESCOLHA TESTANDO",
+     "tag": "1 TESTE PARA O SEU TRABALHO",
+     "hook": {
+      "from": 5,
+      "from_label": "RESPOSTAS DE 5 PESSOAS",
+      "to": 1,
+      "to_label": "MODELO ESCOLHIDO PELO SEU TESTE"
+     },
+     "beats": [
+      "cinco pessoas",
+      "cinco respostas",
+      "testou o seu trabalho"
+     ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Há dois jeitos de escolher. O ranking mostra quem venceu o teste de outra pessoa. O método mostra quem vence o seu. Este vídeo ensina o método, sem nomes de modelos e sem pontuações. Ranking e nomes mudam toda vez que sai um modelo novo.",
+     "say": "Há dois jeitos de escolher. O ranking mostra quem venceu o teste de outra pessoa. O método mostra quem vence o seu.",
      "title": "RANKING OU MÉTODO",
      "left": {
       "title": "Um ranking",
@@ -44,16 +57,66 @@
      "right": {
       "title": "Um método",
       "items": [
-       "O seu trabalho",
+       "O seu próprio trabalho",
        "Continua útil"
       ]
      },
      "bad_left": true,
      "beats": [
       "ranking",
-      "método"
+      "teste de outra pessoa",
+      "vence o seu"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s03",
+     "v": "stat",
+     "say": "Este vídeo ensina o método: um teste de cinco entradas, feito por você, em dois candidatos, para um trabalho.",
+     "value": "5 ENTRADAS",
+     "label": "em 2 candidatos, para 1 trabalho",
+     "beats": [
+      "teste de cinco entradas",
+      "dois candidatos",
+      "um trabalho"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "Aqui não há nomes de modelos nem pontuações. Os dois mudam a cada modelo novo, então envelhecem rápido.",
+     "title": "O QUE O VÍDEO DEIXA DE FORA",
+     "items": [
+      "Sem nomes de modelos",
+      "Sem pontuações",
+      "Os dois envelhecem"
+     ],
+     "beats": [
+      "nomes de modelos",
+      "pontuações",
+      "envelhecem rápido"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "O plano de hoje: definir o trabalho, testar cinco entradas, comparar quatro eixos e depois aprofundar.",
+     "title": "O PLANO",
+     "nodes": [
+      "Definir o trabalho",
+      "Testar 5 entradas",
+      "Comparar 4 eixos",
+      "Aprofundar"
+     ],
+     "caption": "Quatro partes, um método",
+     "beats": [
+      "definir o trabalho",
+      "cinco entradas",
+      "quatro eixos"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     }
    ]
   },
@@ -61,19 +124,35 @@
    "title": "Defina o trabalho",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Um guia oficial começa com uma ideia só: ter um bom conjunto de avaliação é o passo mais importante para escolher um modelo. Por isso este vídeo começa pelo teste, e não pelo modelo.",
+     "say": "Um guia oficial começa com uma única ideia sobre como escolher bem um modelo.",
      "tag": "DO GUIA OFICIAL",
      "text": "Um bom conjunto de avaliação é o passo mais importante.",
      "beats": [
-      "avaliação",
-      "importante"
+      "guia oficial",
+      "única ideia",
+      "escolher"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s07",
+     "v": "stat",
+     "say": "Ter um bom conjunto de avaliação é o passo mais importante. Por isso o vídeo começa pelo teste, não pelo modelo.",
+     "value": "TESTE PRIMEIRO",
+     "label": "depois o modelo",
+     "beats": [
+      "conjunto de avaliação",
+      "mais importante",
+      "pelo teste"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s08",
      "v": "points",
-     "say": "Antes de qualquer teste, escreva o trabalho num cartão. O que entra? O que deve sair? O que é bom o bastante? E com que frequência vai rodar? Quatro linhas curtas num cartão já bastam.",
+     "say": "Antes de qualquer teste, escreva o trabalho num cartão. Quatro perguntas: o que entra, o que sai?",
      "title": "O CARTÃO DO TRABALHO",
      "items": [
       "O que entra?",
@@ -82,22 +161,76 @@
       "Com que frequência roda?"
      ],
      "beats": [
-      "entra",
-      "sai",
-      "bom o bastante"
+      "trabalho num cartão",
+      "o que entra",
+      "o que sai"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s09",
+     "v": "flow",
+     "say": "Depois mais duas: o que é bom o bastante, e com que frequência vai rodar? Quatro linhas curtas bastam.",
+     "title": "QUATRO LINHAS",
+     "nodes": [
+      "Entra",
+      "Sai",
+      "Bom o bastante",
+      "Frequência"
+     ],
+     "caption": "Um cartão por trabalho",
+     "beats": [
+      "bom o bastante",
+      "com que frequência",
+      "Quatro linhas curtas"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s10",
      "v": "terminal",
-     "say": "Um exemplo de cartão. Tarefa: resumir um e-mail de cliente da loja. Entrada: o texto colado. Bom o bastante: 3 frases, sem nada inventado. Volume: uns 40 e-mails por dia, valor suposto.",
+     "say": "Uma ilustração de cartão. A tarefa: resumir um e-mail de suporte. A entrada: texto colado.",
+     "title": "UM CARTÃO DE EXEMPLO",
+     "nodes": [
+      "Tarefa",
+      "Entrada"
+     ],
+     "caption": "Uma ilustração",
+     "beats": [
+      "ilustração",
+      "e-mail de suporte",
+      "texto colado"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tarefa: resumir 1 e-mail"
+       },
+       {
+        "out": "Entrada: texto colado"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s11",
+     "v": "terminal",
+     "say": "Bom o bastante: três frases, nada inventado. Volume: cerca de quarenta e-mails por dia, um número suposto.",
      "title": "UM CARTÃO DE EXEMPLO",
      "nodes": [
       "Tarefa",
       "Bom o bastante",
       "Volume"
      ],
-     "caption": "Números supostos, só de ilustração",
+     "caption": "Números supostos, só para ilustrar",
+     "beats": [
+      "três frases",
+      "nada inventado",
+      "quarenta e-mails"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -109,23 +242,19 @@
         "out": "Entrada: texto colado"
        },
        {
-        "out": "Bom: 3 frases, sem inventar"
+        "out": "Bom: 3 frases, sem invenção"
        },
        {
-        "out": "Roda: uns 40 por dia"
+        "out": "Roda: cerca de 40 por dia"
        }
       ]
      },
-     "beats": [
-      "e-mail",
-      "3 frases",
-      "40"
-     ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "Compare um trabalho vago com um claro. Me ajude a escrever não dá para pontuar. Transformar 1 e-mail em 3 frases dá. Tarefa que se pontua é tarefa que se compara.",
+     "say": "Me ajude a escrever é vago e não dá para pontuar. Um e-mail em três frases dá.",
      "title": "VAGO OU TESTÁVEL",
      "left": {
       "title": "Vago",
@@ -138,52 +267,71 @@
      "right": {
       "title": "Testável",
       "items": [
-       "Resumir 1 e-mail em 3 frases",
-       "Passa ou não passa",
+       "1 e-mail em 3 frases",
+       "Passa ou falha, claro",
        "Mesma tarefa para todos"
       ]
      },
      "bad_left": true,
      "beats": [
       "vago",
-      "pontuar"
+      "não dá para pontuar",
+      "três frases"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s13",
      "v": "stat",
-     "say": "Um trabalho por teste. Se você precisa de três trabalhos, faça três testes pequenos, cada um com seu cartão. Um modelo que vai bem num trabalho pode não ir bem em outro.",
+     "say": "Mantenha um trabalho por teste. Se precisar de três trabalhos, faça três testes pequenos, cada um no seu cartão.",
      "value": "1 TRABALHO",
-     "label": "por teste, para o resultado ficar claro",
+     "label": "por teste, para o resultado ser claro",
      "beats": [
-      "três"
+      "um trabalho",
+      "três testes pequenos",
+      "seu cartão"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s14",
      "v": "points",
-     "say": "Três armadilhas antes de começar. Escolher por uma demonstração bem produzida. Escolher por uma resposta que deu sorte. Escolher por uma nota de manchete em vez dos seus dados. Todas parecem rápidas, e todas escondem como o modelo lida com o seu trabalho de verdade.",
-     "title": "3 ARMADILHAS PARA EVITAR",
+     "say": "Três armadilhas a evitar: escolher por uma demo polida, por uma resposta de sorte ou por uma nota de destaque.",
+     "title": "3 ARMADILHAS A EVITAR",
      "items": [
-      "Uma demo caprichada",
+      "Uma demo polida",
       "Uma resposta de sorte",
-      "Uma nota de manchete"
+      "Uma nota de destaque"
      ],
      "beats": [
-      "demonstração",
-      "sorte",
-      "manchete"
+      "demo polida",
+      "resposta de sorte",
+      "nota de destaque"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Cada armadilha parece rápida, mas todas escondem como o modelo lida com o seu trabalho real.",
+     "tag": "POR QUE AS ARMADILHAS FALHAM",
+     "text": "Rápido de escolher, cego ao trabalho real.",
+     "beats": [
+      "parece rápida",
+      "escondem",
+      "trabalho real"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     }
    ]
   },
   {
-   "title": "Teste com 5 entradas",
+   "title": "Teste com cinco entradas",
    "scenes": [
     {
+     "id": "s16",
      "v": "flow",
-     "say": "O método inteiro tem três passos. Escreva o cartão do trabalho. Rode as mesmas 5 entradas reais em cada candidato. Pontue toda resposta do mesmo jeito.",
+     "say": "O método inteiro tem três passos: o cartão do trabalho, as mesmas cinco entradas reais, a mesma pontuação.",
      "title": "TRÊS PASSOS",
      "nodes": [
       "Cartão do trabalho",
@@ -192,22 +340,27 @@
      ],
      "caption": "Mesmas entradas, mesma pontuação",
      "beats": [
-      "cartão",
-      "5",
-      "pontue"
+      "três passos",
+      "cinco entradas reais",
+      "mesma pontuação"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s17",
      "v": "terminal",
-     "say": "Depois, rode com justiça. Cole o mesmo texto em cada candidato. Anote as configurações que usou. Guarde todas as respostas num arquivo só, para pontuar depois sem depender da memória.",
+     "say": "Depois rode com justiça. Cole o mesmo texto em cada candidato e anote as configurações usadas.",
      "title": "RODE COM JUSTIÇA",
      "nodes": [
       "Mesmo texto",
-      "Mesmas configurações",
-      "Um arquivo só"
+      "Mesmas configurações"
      ],
      "caption": "Uma ilustração de rodada justa",
+     "beats": [
+      "com justiça",
+      "mesmo texto",
+      "configurações"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -217,128 +370,191 @@
        },
        {
         "out": "Mesmo texto, mesmas configurações"
-       },
-       {
-        "out": "Guarde tudo em 1 arquivo"
        }
       ]
      },
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s18",
+     "v": "points",
+     "say": "Guarde cada resposta num só arquivo, para pontuar depois sem depender da memória.",
+     "title": "GUARDE O REGISTRO",
+     "items": [
+      "Cada resposta",
+      "Um só arquivo",
+      "Pontue depois"
+     ],
      "beats": [
-      "mesmo texto",
-      "configurações",
-      "arquivo"
+      "cada resposta",
+      "um só arquivo",
+      "memória"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s19",
      "v": "quote",
-     "say": "Use entradas reais, não as bem arrumadas. O guia manda montar avaliações que espelhem a distribuição real das suas tarefas. Uma amostra feita para impressionar é a amostra errada.",
+     "say": "Use entradas reais, não polidas. O guia diz para espelhar a distribuição das tarefas do mundo real.",
      "tag": "GUIA DE DESENHO DE TESTES",
-     "text": "Espelhe a distribuição real das suas tarefas.",
+     "text": "Espelhe a distribuição das tarefas do mundo real.",
      "beats": [
-      "reais",
-      "distribuição"
+      "entradas reais",
+      "polidas",
+      "mundo real"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s20",
+     "v": "compare",
+     "say": "Uma amostra feita para impressionar é a amostra errada. Suas entradas bagunçadas do dia a dia são a certa.",
+     "title": "QUAL AMOSTRA",
+     "left": {
+      "title": "Feita para impressionar",
+      "items": [
+       "Limpa e polida",
+       "Esconde os pontos fracos"
+      ]
+     },
+     "right": {
+      "title": "Entradas do dia a dia",
+      "items": [
+       "Bagunçadas e reais",
+       "Mostram as falhas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "para impressionar",
+      "amostra errada",
+      "do dia a dia"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "id": "s21",
      "v": "terminal",
-     "say": "Uma ilustração de como escolher as 5 entradas. 3 casos típicos. 1 caso, o mais difícil de que você se lembra. 1 caso que já deu errado antes.",
+     "say": "Uma ilustração de como escolher as cinco: três casos típicos, o caso mais difícil, uma falha do passado.",
      "title": "ESCOLHA AS 5",
      "nodes": [
-      "3 típicas",
+      "3 típicos",
       "1 mais difícil",
-      "1 que já falhou"
+      "1 falha passada"
      ],
-     "caption": "Sugestão nossa, adapte ao seu trabalho",
+     "caption": "Nossa sugestão, adapte ao seu trabalho",
+     "beats": [
+      "três casos típicos",
+      "mais difícil",
+      "falha do passado"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
       "lines": [
        {
-        "out": "1 a 3: casos típicos"
+        "out": "1–3: casos típicos"
        },
        {
         "out": "4: o mais difícil que lembra"
        },
        {
-        "out": "5: um que já deu errado"
+        "out": "5: um que deu errado"
        }
       ]
      },
-     "beats": [
-      "típicos",
-      "difícil",
-      "errado"
-     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s22",
      "v": "quote",
-     "say": "Não pule os casos de borda. O guia diz sem rodeios: não se esqueça de considerar os casos de borda. Na nossa visão, a entrada difícil é onde as escolhas costumam se separar.",
-     "tag": "CASOS DE BORDA",
-     "text": "Não se esqueça de considerar os casos de borda.",
+     "say": "Não pule os casos extremos. O guia diz direto: não esqueça de considerar os casos extremos.",
+     "tag": "CASOS EXTREMOS",
+     "text": "Não esqueça de considerar os casos extremos.",
      "beats": [
-      "casos de borda",
-      "difícil"
+      "casos extremos",
+      "direto",
+      "considerar"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s23",
      "v": "points",
-     "say": "Deixe a pontuação repetível. Prefira perguntas com resposta clara: formato certo, tamanho certo, todos os pontos cobertos, nada inventado. O guia diz para estruturar as perguntas de modo que a correção possa ser automatizada.",
+     "say": "Torne a pontuação repetível com perguntas claras: formato certo, tamanho certo, todos os pontos, nada inventado.",
      "title": "PONTUAÇÃO REPETÍVEL",
      "items": [
       "Formato certo?",
       "Tamanho certo?",
-      "Todos os pontos cobertos?",
+      "Todos os pontos?",
       "Algo inventado?"
      ],
      "beats": [
       "formato",
       "tamanho",
-      "cobertos",
+      "pontos",
       "inventado"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s24",
+     "v": "stat",
+     "say": "O guia diz para estruturar as perguntas de modo que a correção seja automática, e prefere mais perguntas a poucas corrigidas à mão.",
+     "value": "MAIS > MENOS",
+     "label": "mais perguntas vencem poucas corrigidas à mão",
+     "beats": [
+      "automática",
+      "mais perguntas",
+      "corrigidas à mão"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+     "id": "s25",
      "v": "compare",
-     "say": "O guia chega a preferir mais perguntas com sinal um pouco mais fraco a poucas corrigidas à mão. Numa primeira rodada, 5 entradas são um começo, não uma prova. Para trabalhos grandes, coloque mais.",
+     "say": "Então cinco entradas são um começo, não uma prova. Uma primeira olhada rápida vê grandes falhas. Em trabalhos grandes, acrescente mais.",
      "title": "5 É UM COMEÇO",
      "left": {
       "title": "5 entradas",
       "items": [
-       "Uma primeira olhada rápida",
-       "Pega falhas grandes",
+       "Uma olhada rápida",
+       "Vê grandes falhas",
        "Não é prova"
       ]
      },
      "right": {
       "title": "Mais entradas",
       "items": [
-       "Um retrato mais firme",
-       "Leva mais tempo",
-       "Vale em trabalho grande"
+       "Um quadro mais firme",
+       "Demora mais",
+       "Vale em trabalhos grandes"
       ]
      },
      "bad_left": false,
      "beats": [
-      "5",
-      "mais"
+      "começo, não uma prova",
+      "grandes falhas",
+      "acrescente mais"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
     },
     {
+     "id": "s26",
      "v": "terminal",
-     "say": "Uma planilha de notas ilustrativa. O candidato A passa em 3 de 5. O B passa em 4. O C também passa em 4, mas é lento. Os números são inventados só para mostrar o formato.",
-     "title": "A PLANILHA DE NOTAS",
+     "say": "Uma planilha ilustrativa. A passa em três de cinco. B passa em quatro. C também passa em quatro, mas devagar.",
+     "title": "A PLANILHA",
      "nodes": [
       "A: 3",
       "B: 4",
       "C: 4, lento"
      ],
      "caption": "Números inventados, não uma medição",
+     "beats": [
+      "três de cinco",
+      "quatro",
+      "devagar"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -354,20 +570,23 @@
        }
       ]
      },
-     "beats": [
-      "3",
-      "4",
-      "lento"
-     ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
-     "v": "quote",
-     "say": "Guarde o primeiro resultado como linha de base. O guia de ajuste diz para estabelecer uma linha de base antes de mudar seus prompts. Toda mudança depois se compara com ela.",
-     "tag": "LINHA DE BASE PRIMEIRO",
-     "text": "Estabeleça uma linha de base antes de mudar.",
+     "id": "s27",
+     "v": "flow",
+     "say": "Guarde esse primeiro resultado como base. O guia de ajuste diz para estabelecer uma antes de mudar os prompts.",
+     "title": "GUARDE UMA BASE",
+     "nodes": [
+      "Primeiro resultado",
+      "Salvar como base",
+      "Comparar mudanças"
+     ],
+     "caption": "Estabeleça uma base antes de mudar",
      "beats": [
-      "linha de base"
+      "base",
+      "guia de ajuste",
+      "mudar"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-optimization"
     }
@@ -377,8 +596,9 @@
    "title": "Compare em quatro eixos",
    "scenes": [
     {
+     "id": "s28",
      "v": "points",
-     "say": "Agora compare em quatro eixos: qualidade, velocidade, custo e privacidade. Capacidades, velocidade e custo são os critérios oficiais. Privacidade é um acréscimo nosso. Anote os quatro ao lado do cartão do trabalho.",
+     "say": "Agora compare em quatro eixos: qualidade, velocidade, custo e privacidade. Anote os quatro junto ao seu cartão.",
      "title": "QUATRO EIXOS",
      "items": [
       "Qualidade: taxa de acerto",
@@ -395,54 +615,103 @@
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
-     "v": "stat",
-     "say": "Conte também o seu tempo. Um guia manda comparar o tempo que você gasta conferindo e editando. Uma resposta barata que você precisa reescrever pode sair mais cara. Tempo é custo mesmo quando a fatura é zero.",
-     "value": "CONFERIR + EDITAR",
-     "label": "conte o seu tempo, não só a fatura",
+     "id": "s29",
+     "v": "compare",
+     "say": "Capacidades, velocidade e custo são os critérios oficiais. A privacidade é um acréscimo nosso à lista.",
+     "title": "DE ONDE VEM CADA EIXO",
+     "left": {
+      "title": "Critérios oficiais",
+      "items": [
+       "Capacidades",
+       "Velocidade",
+       "Custo"
+      ]
+     },
+     "right": {
+      "title": "Nosso acréscimo",
+      "items": [
+       "Privacidade"
+      ]
+     },
+     "bad_left": false,
      "beats": [
-      "tempo",
-      "conferindo",
-      "editando"
+      "critérios oficiais",
+      "privacidade",
+      "acréscimo nosso"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s30",
+     "v": "stat",
+     "say": "Conte também o seu tempo. Um guia diz para comparar o tempo gasto em conferir e editar.",
+     "value": "CONFERIR + EDITAR",
+     "label": "conte o seu tempo, não só a conta",
+     "beats": [
+      "seu tempo",
+      "conferir",
+      "editar"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s31",
+     "v": "quote",
+     "say": "Uma resposta barata que você precisa reescrever pode custar mais. Tempo é custo, mesmo com a conta zerada.",
+     "tag": "CUSTO ESCONDIDO",
+     "text": "Tempo é custo, mesmo com a conta em zero.",
+     "beats": [
+      "resposta barata",
+      "reescrever",
+      "zerada"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/model-selection"
+    },
+    {
+     "id": "s32",
      "v": "compare",
-     "say": "A frequência de uso também pesa. O mesmo guia pede para considerar com que frequência o fluxo roda. Um trabalho semanal é diferente de um que roda o dia inteiro.",
+     "say": "A frequência de uso também importa. Um trabalho semanal é diferente de um que roda o dia inteiro.",
      "title": "COM QUE FREQUÊNCIA RODA",
      "left": {
       "title": "Um trabalho raro",
       "items": [
        "Poucas execuções",
        "Qualidade primeiro",
-       "Custo quase não aparece"
+       "O custo quase não aparece"
       ]
      },
      "right": {
       "title": "Um trabalho constante",
       "items": [
-       "Roda o dia todo",
+       "Roda o dia inteiro",
        "Velocidade e custo somam",
-       "Um modelo mais leve pode ganhar"
+       "Um mais leve pode ganhar"
       ]
      },
      "bad_left": false,
      "beats": [
+      "frequência",
       "semanal",
       "dia inteiro"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection"
     },
     {
+     "id": "s33",
      "v": "terminal",
-     "say": "Um esboço de custo com números supostos. Digamos que o trabalho rode 40 vezes por dia. Veja o preço por execução na página do fornecedor e multiplique. A conta é simples. O importante é fazê-la antes de se comprometer, com os seus números.",
+     "say": "Um esboço de custo com números supostos. Digamos que o trabalho rode quarenta vezes por dia. Veja o preço por execução e multiplique.",
      "title": "O ESBOÇO DE CUSTO",
      "nodes": [
       "Execuções por dia",
       "Preço por execução",
-      "Multiplique"
+      "Multiplicar"
      ],
-     "caption": "Números supostos; preços mudam, então consulte",
+     "caption": "Números supostos; preços mudam, consulte",
+     "beats": [
+      "quarenta",
+      "preço por execução",
+      "multiplique"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -451,39 +720,55 @@
         "out": "execuções por dia: 40 (suposto)"
        },
        {
-        "out": "preço por execução: da página do fornecedor"
+        "out": "preço por execução: na página do provedor"
        },
        {
         "out": "custo diário = execuções × preço"
        }
       ]
      },
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s34",
+     "v": "flow",
+     "say": "A conta é simples. O importante é fazê-la antes de se comprometer, com os seus próprios números.",
+     "title": "ANTES DE SE COMPROMETER",
+     "nodes": [
+      "Seus números",
+      "Faça a conta",
+      "Então decida"
+     ],
+     "caption": "Preços mudam, consulte",
      "beats": [
-      "40",
-      "multiplique",
-      "preço"
+      "simples",
+      "antes de se comprometer",
+      "seus próprios números"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s35",
      "v": "quote",
-     "say": "Privacidade é um eixo de verdade. A página de um fornecedor diz que os dados enviados à sua API, por padrão, não são usados para treinar os modelos dele.",
-     "tag": "LEIA A PÁGINA DO FORNECEDOR",
-     "text": "Leia primeiro a página do fornecedor.",
+     "say": "Privacidade é um eixo real. A página de um provedor diz que os dados da API não treinam seus modelos por padrão.",
+     "tag": "LEIA A PÁGINA DO PROVEDOR",
+     "text": "Leia primeiro a página do provedor.",
      "beats": [
+      "Privacidade",
       "API",
-      "treinar"
+      "treinam"
      ],
      "src": "https://developers.openai.com/api/docs/guides/your-data"
     },
     {
+     "id": "s36",
      "v": "points",
-     "say": "A página também explica como os registros são guardados. Cada fornecedor tem a sua página e as suas regras. Leia a do seu antes de colar algo sensível e anote a data em que conferiu.",
-     "title": "NA PÁGINA DO FORNECEDOR",
+     "say": "Essa página também explica como os registros são guardados. Leia as regras antes de colar algo sensível e anote a data.",
+     "title": "NA PÁGINA DO PROVEDOR",
      "items": [
-      "Usado em treinamento?",
-      "Como os registros ficam?",
-      "A data em que você conferiu"
+      "Usado para treino?",
+      "Como guardam os registros?",
+      "A data da consulta"
      ],
      "beats": [
       "registros",
@@ -493,19 +778,20 @@
      "src": "https://developers.openai.com/api/docs/guides/your-data"
     },
     {
+     "id": "s37",
      "v": "flow",
-     "say": "Confira também o tamanho do contexto. A janela de contexto é a memória de trabalho do modelo. Os tamanhos variam por modelo, então consulte a página do fornecedor. Janela grande é um limite, não uma promessa de qualidade.",
+     "say": "Confira também o tamanho do contexto. A janela de contexto é a memória de trabalho do modelo, e muda de modelo para modelo.",
      "title": "TAMANHO DO CONTEXTO",
      "nodes": [
-      "A maior entrada",
+      "Maior entrada",
       "Tamanho da janela",
       "Cabe? Então teste"
      ],
-     "caption": "Consulte o tamanho na página do fornecedor",
+     "caption": "Veja o tamanho na página do provedor",
      "beats": [
-      "memória",
-      "tamanhos",
-      "consulte"
+      "tamanho do contexto",
+      "memória de trabalho",
+      "muda de modelo"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     }
@@ -515,21 +801,37 @@
    "title": "Aprofundando: ferramentas, esforço, deriva",
    "scenes": [
     {
+     "id": "s38",
      "v": "quote",
-     "say": "Mas maior não é automaticamente melhor. A documentação diz que, conforme cresce o número de tokens, caem a precisão e a lembrança, o que chamam de context rot. Teste com a sua entrada longa de verdade.",
+     "say": "Mas maior não é automaticamente melhor. Com mais tokens, a documentação diz que precisão e recordação pioram.",
      "tag": "DA DOCUMENTAÇÃO",
      "text": "Mais contexto não é automaticamente melhor.",
      "beats": [
+      "maior",
       "tokens",
-      "precisão",
-      "rot"
+      "pioram"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
      "layer": "expert"
     },
     {
+     "id": "s39",
+     "v": "stat",
+     "say": "A documentação chama isso de deterioração de contexto. Então teste com a sua entrada longa real, não com uma amostra curta.",
+     "value": "DETERIORAÇÃO DE CONTEXTO",
+     "label": "a precisão cai com mais tokens",
+     "beats": [
+      "deterioração de contexto",
+      "entrada longa real",
+      "amostra curta"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "layer": "expert"
+    },
+    {
+     "id": "s40",
      "v": "points",
-     "say": "Liste o que o trabalho exige além de texto. Imagens ou documentos? Ferramentas ou ações? Uma entrada muito longa? Um modo mais rápido? Os recursos variam por modelo, então confirme cada um na página do fornecedor.",
+     "say": "Liste o que o trabalho exige além de texto: imagens ou documentos, ferramentas ou ações, entrada muito longa, modo mais rápido.",
      "title": "ALÉM DO TEXTO",
      "items": [
       "Imagens ou documentos?",
@@ -538,22 +840,24 @@
       "Um modo mais rápido?"
      ],
      "beats": [
-      "Imagens",
-      "Ferramentas",
-      "longa"
+      "imagens",
+      "ferramentas",
+      "entrada muito longa",
+      "modo mais rápido"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s41",
      "v": "compare",
-     "say": "Há dois jeitos de começar. Eficiência primeiro: comece com um modelo mais rápido e barato e só suba quando aparecer uma lacuna. Capacidade primeiro: comece com o mais forte e otimize depois.",
+     "say": "Há dois jeitos de começar. Eficiência primeiro começa leve e sobe se precisar. Capacidade primeiro começa pelo mais forte.",
      "title": "DOIS JEITOS DE COMEÇAR",
      "left": {
       "title": "Eficiência primeiro",
       "items": [
        "Comece leve",
-       "Teste com rigor",
+       "Teste a fundo",
        "Suba se precisar"
       ]
      },
@@ -567,27 +871,31 @@
      },
      "bad_left": false,
      "beats": [
-      "Eficiência",
-      "Capacidade"
+      "Eficiência primeiro",
+      "sobe",
+      "Capacidade primeiro"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s42",
      "v": "quote",
-     "say": "Alguns fornecedores têm uma configuração de esforço. Ela troca inteligência por velocidade e custo dentro de um mesmo modelo. Experimente antes de pensar em trocar.",
-     "tag": "A CONFIGURAÇÃO DE ESFORÇO",
-     "text": "Teste o esforço antes de trocar de modelo.",
+     "say": "Alguns provedores têm um ajuste de esforço. Ele troca inteligência por velocidade e custo dentro de um só modelo.",
+     "tag": "O AJUSTE DE ESFORÇO",
+     "text": "Tente o esforço antes de trocar de modelo.",
      "beats": [
-      "esforço",
-      "velocidade"
+      "ajuste de esforço",
+      "inteligência",
+      "um só modelo"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Um guia diz que ajustar o esforço costuma ser uma alavanca melhor do que trocar de modelo. Trocar é a mudança maior. O esforço é a menor, e o seu teste guardado mostra o que ela fez.",
+     "say": "Um guia diz que ajustar o esforço costuma ser uma alavanca melhor que trocar de modelo, a mudança maior.",
      "title": "TROCAR OU AJUSTAR",
      "left": {
       "title": "Trocar de modelo",
@@ -605,68 +913,93 @@
      },
      "bad_left": false,
      "beats": [
-      "trocar",
-      "menor"
+      "ajustar o esforço",
+      "alavanca melhor",
+      "mudança maior"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "stat",
-     "say": "O outro guia dá uma regra: escolha a configuração mais leve que atinja a sua meta de qualidade. Não a mais forte. A mais leve que passa no seu próprio teste.",
+     "say": "O outro guia dá uma regra: escolha a configuração mais leve que atinja o seu nível de qualidade. Não a mais forte.",
      "value": "MAIS LEVE",
-     "label": "a configuração que ainda atinge a sua meta",
+     "label": "configuração que ainda atinge o seu nível",
      "beats": [
-      "leve",
-      "meta de qualidade"
+      "mais leve",
+      "nível de qualidade",
+      "Não a mais forte"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection",
      "layer": "expert"
     },
     {
+     "id": "s45",
      "v": "flow",
-     "say": "Também dá para combinar modelos. Um mais barato faz o trabalho em volume e um mais forte cuida das decisões difíceis. O guia descreve dois padrões: executor e conselheiro, ou orquestrador e trabalhadores. Comece com um modelo e só acrescente um segundo quando a sua planilha de notas mostrar uma lacuna.",
+     "say": "Dá também para combinar modelos. Um mais barato faz o trabalho em massa, e um mais forte cuida das decisões difíceis.",
      "title": "COMBINE MODELOS",
      "nodes": [
-      "Mais barato: trabalho em volume",
+      "Barato: trabalho em massa",
       "Casos difíceis sobem",
-      "Mais forte: decide"
+      "Forte: decide"
      ],
-     "caption": "A maior parte dos tokens sai pela tarifa menor",
+     "caption": "A maioria dos tokens custa a tarifa menor",
      "beats": [
-      "barato",
-      "difíceis",
-      "forte"
+      "combinar",
+      "trabalho em massa",
+      "decisões difíceis"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "points",
-     "say": "Uma regra simples para ficar ou trocar. Fique se o seu teste guardado ainda passa e o custo cabe. Troque só se um candidato ganhar nas suas 5 entradas, ou empatar gastando menos ou esperando menos. Fora isso, mantenha o que funciona.",
-     "title": "FICAR OU TROCAR",
+     "say": "O guia cita dois padrões: executor e conselheiro, ou orquestrador e trabalhadores. Só acrescente um segundo modelo para cobrir uma lacuna.",
+     "title": "DOIS PADRÕES",
      "items": [
-      "Ainda passa? Fique",
-      "Ganha nas 5? Troque",
-      "Empate, mas mais barato? Troque",
-      "Fora isso: mantenha"
+      "Executor + conselheiro",
+      "Orquestrador + trabalhadores",
+      "Comece com um modelo"
      ],
      "beats": [
+      "executor e conselheiro",
+      "orquestrador e trabalhadores",
+      "para cobrir uma lacuna"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "Fique se o seu teste salvo ainda passa. Troque se um candidato vencer nas suas cinco, ou empatar por menos.",
+     "title": "FICAR OU TROCAR",
+     "nodes": [
+      "Ainda passa? Fique",
+      "Vence nas 5? Troque",
+      "Empate e mais barato? Troque"
+     ],
+     "caption": "Senão, mantenha o que funciona",
+     "beats": [
       "Fique",
-      "Troque"
+      "vencer nas suas cinco",
+      "empatar por menos"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "compare",
-     "say": "Os resultados derivam quando os modelos mudam. O guia diz: sempre que sai um modelo novo, revise as configurações anteriores. Rode as mesmas 5 entradas e compare com a sua linha de base.",
+     "say": "Os resultados mudam quando os modelos mudam. A cada modelo novo, o guia diz para revisar as suas configurações.",
      "title": "QUANDO CHEGA UM MODELO NOVO",
      "left": {
-      "title": "Sem teste guardado",
+      "title": "Sem teste salvo",
       "items": [
        "A memória decide",
-       "A empolgação decide",
+       "A moda decide",
        "Não se sabe o que mudou"
       ]
      },
@@ -680,8 +1013,9 @@
      },
      "bad_left": true,
      "beats": [
+      "mudam",
       "modelo novo",
-      "base"
+      "revisar"
      ],
      "src": "https://developers.openai.com/api/docs/guides/model-selection",
      "layer": "expert"
@@ -689,39 +1023,68 @@
    ]
   },
   {
-   "title": "Resumo",
+   "title": "A partir de agora, seu teste escolhe, não a moda",
    "scenes": [
     {
-     "v": "flow",
-     "say": "Resumindo. Escreva o cartão do trabalho. Teste 5 entradas reais em cada candidato. Compare qualidade, velocidade, custo e privacidade. Depois escolha a opção mais leve que passa. Quatro eixos, uma linha de base, um teste guardado.",
-     "title": "RESUMO",
-     "nodes": [
-      "Cartão do trabalho",
-      "5 entradas reais",
-      "Mais leve que passa"
-     ],
-     "caption": "Um método, não um ranking",
+     "id": "s49",
+     "v": "quote",
+     "say": "No próximo episódio: agentes de IA, a IA que age. Inscreva-se para não perder.",
+     "tag": "PRÓXIMO EPISÓDIO",
+     "text": "Próximo: agentes de IA, a IA que age",
      "beats": [
-      "cartão",
-      "5",
-      "leve"
+      "próximo episódio",
+      "agentes de IA",
+      "Inscreva-se"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     },
     {
+     "id": "s50",
+     "v": "flow",
+     "say": "Resumindo: escreva o cartão do trabalho, teste cinco entradas reais, compare quatro eixos e escolha o mais leve que passa.",
+     "title": "RESUMO",
+     "nodes": [
+      "Cartão do trabalho",
+      "5 entradas reais",
+      "4 eixos",
+      "O mais leve que passa"
+     ],
+     "caption": "Um método, não um ranking",
+     "beats": [
+      "Resumindo",
+      "cinco entradas reais",
+      "mais leve"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s51",
      "v": "points",
-     "say": "Então, qual é o melhor modelo? O que vence nas suas 5 entradas. Faça isto agora: escreva o seu cartão e rode 5 entradas em 2 candidatos. Faça uma vez e reaproveite sempre. Quando sair um modelo novo, rode o mesmo conjunto.",
+     "say": "Faça agora: escreva o seu cartão do trabalho e rode cinco entradas reais em dois candidatos. Salve o conjunto.",
      "title": "FAÇA AGORA",
      "items": [
-      "Escreva o cartão",
+      "Escreva o cartão do trabalho",
       "Escolha 5 entradas reais",
-      "Pontue do mesmo jeito",
-      "Guarde para a próxima"
+      "Rode 2 candidatos",
+      "Salve para a próxima vez"
      ],
      "beats": [
-      "cartão",
-      "5",
-      "2"
+      "Faça agora",
+      "dois candidatos",
+      "Salve o conjunto"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Cinco pessoas dão cinco respostas, mas da próxima vez suas cinco entradas escolhem o modelo que serve ao seu trabalho.",
+     "tag": "PARA LEVAR",
+     "text": "5 respostas, 1 teste, 1 modelo para o seu trabalho.",
+     "beats": [
+      "cinco respostas",
+      "cinco entradas",
+      "serve ao seu trabalho"
      ],
      "src": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
     }
@@ -741,32 +1104,32 @@
   {
    "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
    "verified": "2026-12-06",
-   "claim": "Critérios: capacidades, velocidade, custo, esforço; conjunto de avaliação é o passo mais importante; dois jeitos de começar; combinar modelos"
+   "claim": "Criteria: capabilities, speed, cost, effort; evaluation set is the most important step; two starting approaches; combining models"
   },
   {
    "url": "https://developers.openai.com/api/docs/guides/model-selection",
    "verified": "2026-12-06",
-   "claim": "Mesmas entradas, contar tempo de conferir e editar, configuração mais leve que atinge a meta, revisar em modelos novos"
+   "claim": "Same inputs, count checking and editing time, lightest setting that meets the bar, revisit on new models"
   },
   {
    "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
    "verified": "2026-12-06",
-   "claim": "Avaliações espelham a distribuição real, incluem casos de borda, correção automatizada, preferem volume"
+   "claim": "Evals mirror the real task distribution, include edge cases, automate grading, favor volume"
   },
   {
    "url": "https://developers.openai.com/api/docs/guides/model-optimization",
    "verified": "2026-12-06",
-   "claim": "Estabelecer linha de base de avaliação antes de mudar prompts"
+   "claim": "Establish an eval baseline before changing prompts"
   },
   {
    "url": "https://developers.openai.com/api/docs/guides/your-data",
    "verified": "2026-12-06",
-   "claim": "Dados da API desse fornecedor não são usados em treinamento por padrão; a página explica a retenção de registros"
+   "claim": "This provider's API data is not used for training by default; the page explains log retention"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
    "verified": "2026-12-06",
-   "claim": "Janela de contexto é memória de trabalho, tamanhos variam por modelo, precisão cai conforme crescem os tokens"
+   "claim": "Context window is working memory, sizes differ by model, accuracy degrades as tokens grow"
   }
  ],
  "native_review": false
