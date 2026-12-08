@@ -17,458 +17,762 @@
   },
   "chapters": [
     {
-      "title": "はじめに",
+      "title": "一人の同意か全員の同意か",
       "intro": true,
       "scenes": [
         {
+          "id": "s01",
           "v": "title",
-          "say": "AIが会議を聞いている。みんな、同意しましたか？大丈夫だろうと決めつけないでください。AI議事録はとても便利ですが、先に断って、プロンプトを明確にして、結果を確認してこそです。4ステップの流れを、職場の会議を想定してお見せします。",
+          "say": "AIが会議を聞くとき、一人の同意で足りるでしょうか？アメリカ連邦法は一人でよいとしますが、約十一の州は全員の同意を求めます。",
           "lines": [
-            "誰が同意した？",
-            "AIに聞かせること"
+            "1人か全員か",
+            "誰がAIに聞かせた？"
           ],
           "tag": "AI議事録",
           "beats": [
-            "同意",
-            "4ステップ"
+            "一人の同意で足りる",
+            "連邦法",
+            "約十一の州"
           ],
-          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+          "hook": {
+            "from": 1,
+            "from_label": "同意が要る人：米連邦法",
+            "to": 11,
+            "to_label": "州：全員の同意が必要"
+          }
         },
         {
+          "id": "s02",
           "v": "compare",
-          "say": "ありがちなのは、録音ボタンを押して、うまくいくことを願い、AIが書いたものをそのまま共有すること。よい習慣は、議事録を下書きとして、事前の同意と事後の確認を欠かさないことです。",
+          "say": "多くの人は、録音ボタンを押して、大丈夫だろうと願い、AIが書いた議事録を確認せずにそのまま転送してしまいます。",
           "title": "2つの習慣",
           "left": {
             "title": "録音して祈る",
             "items": [
               "録音を押す",
-              "大丈夫だと思う",
+              "大丈夫と思う",
               "議事録を転送"
             ]
           },
           "right": {
-            "title": "断って、確認",
+            "title": "断って確認",
             "items": [
               "先に断る",
               "下書きと考える",
-              "確認してから送る"
+              "確認して送る"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "録音",
-            "下書き"
+            "録音ボタンを押して",
+            "大丈夫だろう",
+            "転送"
           ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-          "bad_left": true
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s03",
+          "v": "stat",
+          "say": "解決策は四つのステップの流れです。どんな会議でも、前、最中、後のすべてをカバーできます。",
+          "value": "4ステップ",
+          "label": "断る、頼む、確認、共有",
+          "beats": [
+            "四つのステップ",
+            "前",
+            "後"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s04",
           "v": "points",
-          "say": "流れは4つ。AIが聞く前に、全員に断る。議題、決定事項、担当者、期限をプロンプトに入れる。名前と数字を文字起こしと照合する。参加者が了承した内容だけを共有する。",
+          "say": "四つのステップは、先に全員に断る、詳しくプロンプトを書く、文字起こしを確認する、合意したことだけ共有する、です。",
           "title": "4ステップ",
           "items": [
-            "先に全員へ断る",
-            "詳細をプロンプトに",
-            "文字起こしと照合",
-            "了承した内容だけ共有"
+            "先に全員に断る",
+            "詳しくプロンプトを書く",
+            "文字起こしを確認",
+            "合意したことだけ共有"
           ],
           "beats": [
-            "全員",
-            "照合"
+            "全員に断る",
+            "文字起こしを確認",
+            "合意したことだけ"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s05",
+          "v": "flow",
+          "say": "各ステップは別々の問題を防ぎます。同意、あいまいな議事録、誤った事実、そして会議後の共有しすぎです。",
+          "title": "各ステップが防ぐこと",
+          "nodes": [
+            "断る：同意",
+            "頼む：明確さ",
+            "確認：事実",
+            "共有：範囲"
+          ],
+          "caption": "1ステップに1つの問題",
+          "beats": [
+            "同意",
+            "誤った事実",
+            "共有しすぎ"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         }
       ]
     },
     {
-      "title": "先に断る",
+      "title": "ステップ1：先に断る",
       "scenes": [
         {
+          "id": "s06",
           "v": "quote",
-          "say": "ステップ1、AIが聞く前に断ります。録音と文字起こしをすること、その理由を伝えて、返事を待つ。会議が活発なときの沈黙は、はっきりした了承ではありません。",
+          "say": "ステップ一、AIが聞く前に断ります。通話を録音して文字起こしすること、そしてその理由を、参加者に伝えましょう。",
           "tag": "ステップ1：先に断る",
           "text": "伝えて、はいを待つ。",
           "beats": [
-            "断ります",
-            "沈黙"
+            "ステップ一",
+            "録音して文字起こし",
+            "理由"
           ],
           "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         },
         {
+          "id": "s07",
+          "v": "points",
+          "say": "そして返事を待ちます。会議が活発なときの沈黙は、はっきりした了承とは言えません。",
+          "title": "断り方",
+          "items": [
+            "AIが入ると伝える",
+            "理由を伝える",
+            "返事を待つ",
+            "沈黙は了承ではない"
+          ],
+          "beats": [
+            "返事を待ちます",
+            "沈黙",
+            "はっきりした了承"
+          ],
+          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+        },
+        {
+          "id": "s08",
           "v": "stat",
-          "say": "なぜ重要か。アメリカでは、連邦法は、当事者の少なくとも1人の同意を求めています。ただ、報道の自由に関するあるガイドによると、約11の州は、主に全員の同意を求めています。",
-          "value": "約11州",
-          "label": "主に全員の同意が必要なアメリカの州",
+          "say": "なぜ大切か。アメリカの連邦法は、通話の当事者の少なくとも一人の同意を求めています。",
+          "value": "1人",
+          "label": "米連邦法：当事者の少なくとも1人の同意",
           "beats": [
+            "なぜ大切か",
             "連邦法",
-            "約11"
+            "一人"
           ],
-          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         },
         {
-          "v": "flow",
-          "say": "会議は国境を越えます。州や国の違う人が、電話で入ってきます。ある法律ガイドは、迷ったらより厳しいルールがあるものとして扱うよう勧め、どの場所の法律が適用されるかは、裁判所でも意見が分かれると述べています。",
-          "title": "法律は場所によって違う",
-          "nodes": [
-            "いろいろな場所から参加",
-            "ルールが違うことも",
-            "厳しい方に合わせる"
-          ],
-          "caption": "法律は場所によって違います。法的助言ではありません",
+          "id": "s09",
+          "v": "stat",
+          "say": "ただ、報道の自由に関するあるガイドは、約十一の州が、主に全員の同意を求めていると数えています。",
+          "value": "約11州",
+          "label": "主に全員の同意が必要な米国の州",
           "beats": [
-            "国境",
-            "厳しい"
+            "報道の自由に関するあるガイド",
+            "約十一の州",
+            "全員の同意"
           ],
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         },
         {
+          "id": "s10",
           "v": "compare",
-          "say": "2つの始め方を比べます。何も言わずにAIを起動すると、周りは推測するしかありません。招待状に一言入れて、冒頭にも口頭で伝えれば、全員が、はい、いいえを言えます。",
-          "title": "2つの始め方",
+          "say": "つまり、ある場所では一人の同意で足りても、別の場所では全員の同意が必要になることがあるのです。",
+          "title": "2種類のルール",
           "left": {
-            "title": "黙って開始",
+            "title": "一人同意ルール",
             "items": [
-              "AIが静かに参加",
-              "誰にも伝えていない",
-              "あとで知る人も"
+              "一人が同意",
+              "連邦の基本",
+              "どこでもではない"
             ]
           },
           "right": {
-            "title": "はっきり開始",
+            "title": "全員同意ルール",
             "items": [
-              "招待状に一言",
-              "口頭でも伝える",
-              "異議を聞く"
+              "全員が同意",
+              "約11州",
+              "一人の拒否で不可"
             ]
           },
           "beats": [
-            "何も言わず",
-            "招待状"
-          ],
-          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
-          "bad_left": true
-        },
-        {
-          "v": "terminal",
-          "say": "言える一言です。今日はAIの議事録ツールを使いたいと思います。通話を録音して、文字に起こし、議事録は皆さんに共有します。ご異議はありませんか。",
-          "title": "声かけの例",
-          "nodes": [
-            "AIを使うと言う",
-            "何を記録するか言う",
-            "異議を聞く"
-          ],
-          "caption": "文言は私たちの提案です",
-          "term": {
-            "title": "説明用のイメージ",
-            "cwd": "~",
-            "lines": [
-              {
-                "out": "今日は、AIの議事録ツールを使いたいと思います。"
-              },
-              {
-                "out": "通話を録音し、文字に起こします。"
-              },
-              {
-                "out": "議事録は共有します。ご異議はありませんか？"
-              }
-            ]
-          },
-          "beats": [
-            "録音",
-            "異議"
+            "一人の同意で足りても",
+            "別の場所",
+            "全員の同意"
           ],
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         },
         {
+          "id": "s11",
+          "v": "flow",
+          "say": "参加者は、違う州や国から入ってきます。迷ったら、より厳しいルールに合わせるよう、あるガイドは勧めています。",
+          "title": "法律は場所で違う",
+          "nodes": [
+            "多くの場所から参加",
+            "ルールが違うことも",
+            "厳しい方に合わせる"
+          ],
+          "caption": "法律は場所で違います。法的助言ではありません",
+          "beats": [
+            "違う州や国",
+            "迷ったら",
+            "厳しいルール"
+          ],
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s12",
+          "v": "compare",
+          "say": "二つの始め方を比べます。黙って始めると、皆が推測するだけです。はっきり始めれば、全員がはいかいいえを言えます。",
+          "title": "2つの始め方",
+          "left": {
+            "title": "黙って始める",
+            "items": [
+              "AIが静かに参加",
+              "誰も知らない",
+              "後で気づく人も"
+            ]
+          },
+          "right": {
+            "title": "はっきり始める",
+            "items": [
+              "招待状に一行",
+              "口頭で伝える",
+              "異議を募る"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "黙って始める",
+            "推測",
+            "はっきり始めれば"
+          ],
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s13",
+          "v": "terminal",
+          "say": "言える一言はこうです。今日はAI議事録ツールを使いたいと思います。",
+          "title": "言い方の例",
+          "nodes": [
+            "AIを使うと伝える"
+          ],
+          "caption": "文言は私たちの提案です",
+          "beats": [
+            "言える一言",
+            "AI議事録ツール",
+            "今日"
+          ],
+          "term": {
+            "title": "イメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "今日はAI議事録ツールを使いたいと思います。"
+              }
+            ]
+          },
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s14",
+          "v": "terminal",
+          "say": "続けてこう言います。通話を録音し、文字起こしします。議事録は私が共有します。異議のある方はいますか。",
+          "title": "言い方の例",
+          "nodes": [
+            "記録内容を伝える",
+            "異議がないか聞く"
+          ],
+          "caption": "文言は私たちの提案です",
+          "beats": [
+            "録音し、文字起こし",
+            "議事録は私が共有",
+            "異議"
+          ],
+          "term": {
+            "title": "イメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "通話を録音し、文字起こしします。"
+              },
+              {
+                "out": "議事録は私が共有します。異議のある方はいますか。"
+              }
+            ]
+          },
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s15",
           "v": "points",
-          "say": "誰かが、いいえ、と言ったら、尊重します。ツールを止めて、手書きでメモを取ります。その人に圧力をかけないでください。全員の同意が必要なルールなら、1人のいいえで録音は終わりです。迷ったら、法務か人事に聞きましょう。",
-          "title": "誰かが断ったら",
+          "say": "誰かが断ったら、録音を止めて、手書きでメモを取り、無理に説得しないでください。迷ったら法務か人事に相談しましょう。",
+          "title": "断られたら",
           "items": [
             "録音を止める",
-            "手書きでメモ",
-            "圧力をかけない",
+            "手書きでメモする",
+            "誰にも無理強いしない",
             "迷ったら法務か人事へ"
           ],
           "beats": [
-            "尊重",
-            "法務"
+            "断ったら",
+            "手書き",
+            "法務か人事"
           ],
           "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         }
       ]
     },
     {
-      "title": "プロンプトを書く",
+      "title": "ステップ2：プロンプトを書く",
       "scenes": [
         {
+          "id": "s16",
           "v": "quote",
-          "say": "ステップ2、プロンプトを書きます。議事録の質は、頼み方で決まります。Anthropicのガイドにテストがあります。文脈をほとんど知らない同僚にプロンプトを見せる。その人が戸惑うなら、AIも戸惑う、というものです。",
+          "say": "ステップ二、プロンプトを書きます。議事録の出来は、あなたの頼み方で決まります。",
           "tag": "ステップ2：プロンプト",
-          "text": "新しい同僚に通じる？",
+          "text": "議事録の質は、頼み方次第。",
           "beats": [
-            "頼み方",
-            "同僚"
+            "ステップ二",
+            "プロンプト",
+            "頼み方"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         },
         {
+          "id": "s17",
           "v": "points",
-          "say": "入れるのは4つ。議題、つまり話題の名前。決定事項、何が合意されたか。担当者、誰が何をするか。そして期限、いつまでか。",
-          "title": "入れるもの",
+          "say": "Anthropicのガイドは、同僚テストを勧めます。前提知識の少ない同僚にプロンプトを見せ、戸惑うならAIも戸惑います。",
+          "title": "同僚テスト",
           "items": [
-            "議題：話題",
-            "決定事項：合意したこと",
-            "担当者：誰が何を",
-            "期限：いつまで"
+            "同僚に見せる",
+            "前提知識が少ない人に",
+            "戸惑うならAIも同じ"
           ],
           "beats": [
-            "議題",
+            "同僚",
+            "前提知識の少ない",
+            "戸惑う"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s18",
+          "v": "stat",
+          "say": "そこでAIに四つのものを渡します。議題、決定事項、担当者、そして期限です。",
+          "value": "4つ",
+          "label": "議題、決定事項、担当者、期限",
+          "beats": [
+            "四つ",
+            "決定事項",
             "期限"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         },
         {
-          "v": "terminal",
-          "say": "コピーして使えるプロンプトです。まず議題。次に決定事項、そして、担当者と期限つきのアクション。誰も言っていなければ、言及なし、と書くよう指示します。",
-          "title": "コピーして使うプロンプト",
+          "id": "s19",
+          "v": "flow",
+          "say": "それぞれが一つの問いに答えます。何を話したか、何が決まったか、誰がやるか、いつまでにやるか。",
+          "title": "入れるもの",
           "nodes": [
-            "まず議題",
-            "担当者と期限つき",
-            "言及なし"
+            "議題：何を話した",
+            "決定：何が決まった",
+            "担当：誰がやる",
+            "期限：いつまで"
           ],
-          "caption": "コピーして、調整して",
+          "caption": "四つの問いに四つの答え",
+          "beats": [
+            "何を話した",
+            "誰がやる",
+            "いつまで"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s20",
+          "v": "terminal",
+          "say": "コピーして使えるプロンプトです。まず議題から。予算、発売日、採用です。",
+          "title": "コピーできるプロンプト",
+          "nodes": [
+            "まず議題"
+          ],
+          "caption": "コピーして調整しよう",
+          "beats": [
+            "プロンプト",
+            "議題",
+            "採用"
+          ],
           "term": {
-            "title": "説明用のイメージ",
+            "title": "イメージ",
             "cwd": "~",
             "lines": [
               {
                 "out": "議題：予算、発売日、採用。"
-              },
-              {
-                "out": "出力：1）決定事項 2）担当者と期限つきのアクション。"
-              },
-              {
-                "out": "各項目の根拠になる発言を引用して。"
-              },
-              {
-                "out": "担当者や日付が言われていなければ「言及なし」と書いて。"
               }
             ]
           },
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s21",
+          "v": "terminal",
+          "say": "次に決定事項と行動項目を頼みます。それぞれに担当者と期限を付け、根拠となる引用も添えさせます。",
+          "title": "コピーできるプロンプト",
+          "nodes": [
+            "決定事項",
+            "行動項目と担当、期限"
+          ],
+          "caption": "コピーして調整しよう",
           "beats": [
-            "議題",
-            "言及なし"
+            "決定事項",
+            "担当者と期限",
+            "引用"
+          ],
+          "term": {
+            "title": "イメージ",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "一覧：1) 決定事項 2) 担当者と期限付きの行動項目。"
+              },
+              {
+                "out": "各項目の根拠となる行を引用して。"
+              }
+            ]
+          },
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s22",
+          "v": "quote",
+          "say": "もう一つルールを足します。担当者や日付を誰も言っていなければ、AIには、記載なしと書かせます。",
+          "tag": "「記載なし」を許す",
+          "text": "不明なら、「記載なし」と書く。",
+          "beats": [
+            "もう一つルール",
+            "担当者や日付",
+            "記載なし"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s23",
+          "v": "stat",
+          "say": "Anthropicのガイドによると、分からないと答えてよいと許すだけで、誤った情報を大幅に減らせるそうです。",
+          "value": "分からない",
+          "label": "許すと誤情報を大幅に減らせる",
+          "beats": [
+            "分からない",
+            "大幅",
+            "誤った情報"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s24",
           "v": "flow",
-          "say": "構造も効きます。文字起こしをプロンプトの上に置き、質問を下に置きます。各部分を専用のタグで囲むと、AIが文字起こしと指示を混同しません。",
+          "say": "構成も役立ちます。文字起こしを専用のタグに入れて上に置き、ルールを下に、質問を最後に書きます。",
           "title": "プロンプトの構成",
           "nodes": [
-            "上に文字起こし（タグ内）",
+            "上にタグ付き文字起こし",
             "下に議題とルール",
             "最後に質問"
           ],
           "caption": "部分ごとに1つのタグ",
           "beats": [
-            "上",
-            "タグ"
+            "文字起こしを専用のタグ",
+            "上に置き",
+            "質問を最後"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         },
         {
+          "id": "s25",
           "v": "compare",
-          "say": "あいまいな頼み方と、明確な頼み方を比べます。この会議を要約して、では、ゆるい要約が返ります。明確なプロンプトは、議題、形式、情報がないときのルールを示します。",
-          "title": "あいまいか、明確か",
+          "say": "あいまいな頼み方と明確な頼み方を比べます。これを要約してでは、ざっくりした要約になり、抜けは推測で埋められます。",
+          "title": "あいまいか明確か",
           "left": {
             "title": "あいまいな頼み方",
             "items": [
               "これを要約して",
-              "議題を示さない",
-              "穴は推測"
+              "議題を伝えない",
+              "抜けを推測で埋める"
             ]
           },
           "right": {
             "title": "明確な頼み方",
             "items": [
-              "議題を示す",
+              "議題を明示",
               "形式を指定",
-              "穴は「言及なし」"
+              "抜けは記載なし"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "あいまい",
-            "明確"
+            "あいまいな頼み方",
+            "ざっくりした要約",
+            "推測で埋め"
           ],
-          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-          "bad_left": true
-        },
-        {
-          "v": "quote",
-          "say": "わからないと言ってよい、と許可を出します。Anthropicのガイドは、わからないと言える許可が、誤った情報を大幅に減らせると述べています。期限がなければ、推測ではなく、言及なし、と書かせます。",
-          "tag": "「言及なし」を許す",
-          "text": "なければ「言及なし」。",
-          "beats": [
-            "許可",
-            "言及なし"
-          ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         }
       ]
     },
     {
-      "title": "確認する",
+      "title": "ステップ3：確認する",
       "scenes": [
         {
+          "id": "s26",
           "v": "quote",
-          "say": "ステップ3、議事録を文字起こしと照合します。AIは、名前を聞き間違えたり、日付をずらしたり、タスクを別の人に割り当てたりします。小さな誤りですが、すり抜けやすいのです。",
+          "say": "ステップ三、議事録を文字起こしと照らし合わせます。AIは名前を聞き間違えたり、日付をずらしたりします。",
           "tag": "ステップ3：確認",
           "text": "同じ名前。同じ数字。同じ日付。",
           "beats": [
-            "名前",
-            "日付"
+            "ステップ三",
+            "名前を聞き間違え",
+            "日付をずらし"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s27",
+          "v": "points",
+          "say": "聞き間違えた名前、ずれた日付、違う担当者。こうした小さなミスこそ、すり抜けてしまいます。",
+          "title": "小さなミス",
+          "items": [
+            "聞き間違えた名前",
+            "ずれた日付",
+            "違う担当者"
+          ],
+          "beats": [
+            "聞き間違えた名前",
+            "違う担当者",
+            "すり抜け"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s28",
           "v": "compare",
-          "say": "架空の例です。議事録には、山田さんが報告書の担当、金曜が期限、予算は承認済み、とあります。文字起こしでは、担当は山田花子さん、日付は言っておらず、予算は話し合っただけ。小さな誤りが3つです。",
-          "title": "架空の例",
+          "say": "作り話の例です。議事録はミンさん、金曜期限、予算承認。文字起こしはミン・アインさん、期限なし、予算は議論だけでした。",
+          "title": "作り話のイメージ",
           "left": {
-            "title": "議事録の記載",
+            "title": "議事録では",
             "items": [
-              "山田さんが担当",
-              "期限は金曜",
-              "予算は承認済み"
+              "ミンさんが担当",
+              "金曜が期限",
+              "予算は承認"
             ]
           },
           "right": {
-            "title": "文字起こし",
+            "title": "文字起こしでは",
             "items": [
-              "山田花子さんが担当",
+              "ミン・アインさんが担当",
               "日付は出ていない",
               "予算は議論のみ"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "山田",
-            "3つ"
+            "ミン",
+            "金曜",
+            "議論だけ"
           ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-          "bad_left": true
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s29",
+          "v": "stat",
+          "say": "短い議事録の中に、小さな間違いが三つもあります。そしてどれも、仕事を間違った方向へ進めかねません。",
+          "value": "3つの誤り",
+          "label": "短い議事録の中に（作り話の例）",
+          "beats": [
+            "三つ",
+            "短い議事録",
+            "間違った方向"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s30",
           "v": "flow",
-          "say": "手早い方法です。アクション項目ごとに、根拠の発言を文字起こしから検索します。見つかれば残す。なければ直すか消す。Anthropicのガイドにも同じ考え方があります。裏づけとなる引用を探し、なければ主張を取り下げる、です。",
+          "say": "簡単な方法です。行動項目を一つ選び、その根拠になった行を、文字起こしの中から検索します。",
           "title": "確認の方法",
           "nodes": [
-            "項目を1つ選ぶ",
+            "行動項目を選ぶ",
             "文字起こしを検索",
-            "あれば残す。なければ直すか消す"
+            "根拠の行を探す"
           ],
-          "caption": "根拠の発言がなければ、項目もなし",
+          "caption": "根拠がなければ項目も消す",
           "beats": [
-            "検索",
+            "簡単な方法",
+            "行動項目",
+            "文字起こし"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s31",
+          "v": "points",
+          "say": "行が見つかれば、その項目は残します。見つからなければ、直します。何の裏付けもなければ、削除します。",
+          "title": "見つかった？",
+          "items": [
+            "見つかった：残す",
+            "なし：直す",
+            "裏付けなし：削除"
+          ],
+          "beats": [
+            "見つかれば",
+            "直します",
+            "削除"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s32",
+          "v": "quote",
+          "say": "Anthropicのガイドにも同じ考え方があります。裏付けとなる引用を探し、見つからなければ主張を取り下げます。",
+          "tag": "同じ考え方",
+          "text": "引用がなければ、取り下げる。",
+          "beats": [
+            "同じ考え方",
+            "裏付けとなる引用",
             "取り下げ"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s33",
           "v": "terminal",
-          "say": "AIに手伝わせることもできます。議事録を貼り、各アクションについて文字起こしの該当行を引用させて、見つからないものに印をつけさせます。それでも、その行は自分で開いて見てください。",
+          "say": "AIにも手伝わせましょう。各項目の根拠の行を引用させ、見つからない箇所に印を付けさせます。最後は自分で開いて確かめます。",
           "title": "AIに確認を手伝わせる",
           "nodes": [
             "各行を引用",
-            "穴に印",
-            "自分で開く"
+            "抜けに印を付ける",
+            "自分で確かめる"
           ],
-          "caption": "AIは補助、決めるのは自分",
+          "caption": "AIは手伝う、決めるのは自分",
+          "beats": [
+            "引用させ",
+            "印を付け",
+            "自分で"
+          ],
           "term": {
-            "title": "説明用のイメージ",
+            "title": "イメージ",
             "cwd": "~",
             "lines": [
               {
-                "out": "各アクション項目について、文字起こしの該当行を引用して。"
+                "out": "各行動項目について、文字起こしの行を引用して。"
               },
               {
-                "out": "該当行が見つからない項目に印をつけて。"
+                "out": "根拠の行が見つからない項目に印を付けて。"
               }
             ]
           },
-          "beats": [
-            "引用",
-            "自分で"
-          ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s34",
           "v": "points",
-          "say": "確認の時間は、間違いが痛いところにかけます。人や会社の名前。数字と金額。日付と期限。そして、各アクションの担当者。",
-          "title": "確認すること",
+          "say": "確認の時間は、間違いが痛い場所に使います。名前、数字、日付、そして各行動の担当者です。",
+          "title": "確認する点",
           "items": [
-            "人・会社の名前",
+            "人や会社の名前",
             "数字と金額",
             "日付と期限",
-            "各アクションの担当者"
+            "各行動の担当者"
           ],
           "beats": [
             "名前",
+            "数字",
             "担当者"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s35",
           "v": "stat",
-          "say": "最高のプロンプトでも、リスクはなくなりません。Anthropicのガイドは、これらの方法はハルシネーションを大きく減らすが、なくすことはできないので、重要な情報は必ず確かめるよう述べています。",
-          "value": "要確認",
-          "label": "重要な情報は、よいプロンプトでも確認",
+          "say": "よいプロンプトは幻覚を減らしますが、なくせはしません。だから重要な情報は、必ず自分で確かめてください。",
+          "value": "確認",
+          "label": "よいプロンプトでも、重要な情報は",
           "beats": [
-            "なくす",
-            "確かめる"
+            "幻覚を減らし",
+            "なくせはしません",
+            "確かめて"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         }
       ]
     },
     {
-      "title": "共有する",
+      "title": "ステップ4：共有する",
       "scenes": [
         {
+          "id": "s36",
           "v": "quote",
-          "say": "ステップ4、参加者が了承したことだけを共有します。人々が了承したのは議事録であって、話したことすべてではありません。冗談、健康の話、雑談は、要約に入れなくてよいかもしれません。",
+          "say": "ステップ四、参加者が合意したことだけを共有します。人々が了承したのは議事録であって、話したこと全部ではありません。",
           "tag": "ステップ4：共有",
-          "text": "了承した内容だけ。話した全部ではない。",
+          "text": "合意したことだけ。話したこと全部ではない。",
           "beats": [
-            "了承",
+            "ステップ四",
+            "合意したこと",
+            "話したこと全部"
+          ],
+          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+        },
+        {
+          "id": "s37",
+          "v": "points",
+          "say": "冗談や、健康の話、脇で交わした雑談は、そもそも要約に入れるべきではないかもしれません。",
+          "title": "入れないかも",
+          "items": [
+            "冗談",
+            "健康の話",
+            "脇の雑談"
+          ],
+          "beats": [
+            "冗談",
+            "健康の話",
             "雑談"
           ],
           "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         },
         {
+          "id": "s38",
           "v": "points",
-          "say": "送る前に、下書きを4点読みます。オフレコの発言。個人的な情報。取引先から内密に聞いた話。そして、言及なし、と印のついた項目。編集者は、あなたです。",
-          "title": "送信前に読む",
+          "say": "送る前に下書きを読み、削るべき四つの点を探します。編集者はあなたです。",
+          "title": "送る前に読む",
           "items": [
             "オフレコの発言",
             "個人的な情報",
             "内密に聞いた話",
-            "「言及なし」の項目"
+            "「記載なし」の項目"
           ],
           "beats": [
-            "オフレコ",
+            "送る前に",
+            "四つの点",
             "編集者"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
         },
         {
+          "id": "s39",
           "v": "compare",
-          "say": "出ていくものを比べます。全文の文字起こしには、雑談や間違いも含めて全部あります。確認済みの要約には、決定事項、担当者、期限があり、グループが共有に同意した内容です。",
-          "title": "何が出ていくか",
+          "say": "文字起こし全文には、雑談も間違いも全部入っています。確認済みの要約には、決定事項、担当者、日付が入ります。",
+          "title": "外に出すもの",
           "left": {
-            "title": "全文の文字起こし",
+            "title": "文字起こし全文",
             "items": [
-              "雑談も入る",
-              "AIの誤りがそのまま",
+              "雑談も含む",
+              "AIの生の間違い",
               "全員の名前"
             ]
           },
@@ -476,30 +780,46 @@
             "title": "確認済みの要約",
             "items": [
               "決定事項のみ",
-              "担当者と期限",
+              "担当者と日付",
               "人が確認済み"
             ]
           },
+          "bad_left": true,
           "beats": [
-            "全文",
-            "確認済み"
+            "文字起こし全文",
+            "間違い",
+            "確認済みの要約"
           ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-          "bad_left": true
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s40",
           "v": "flow",
-          "say": "安全な送り方です。議事録を下書きする。文字起こしと照合する。繊細な部分は、参加者に確認してもらう。そして、参加者だけに送る。",
+          "say": "安全な流れは、下書きを作って確認し、慎重な部分を確かめ、それから参加者だけに送る、です。",
           "title": "安全な流れ",
           "nodes": [
-            "下書きして確認",
-            "繊細な部分は確認",
+            "下書き、確認",
+            "慎重な部分を確認",
             "参加者だけに送る"
           ],
           "caption": "正しい相手に、正しい内容を",
           "beats": [
-            "照合",
-            "参加者"
+            "下書きを作って確認",
+            "慎重な部分",
+            "参加者だけに"
+          ],
+          "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+        },
+        {
+          "id": "s41",
+          "v": "quote",
+          "say": "正しい相手に、正しい内容を。本人たちが合意した以上のことは、決して送らないでください。",
+          "tag": "正しい相手",
+          "text": "正しい相手に、正しい内容を。",
+          "beats": [
+            "正しい相手",
+            "正しい内容",
+            "以上のこと"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
         }
@@ -509,107 +829,133 @@
       "title": "深掘り",
       "scenes": [
         {
+          "id": "s42",
           "v": "title",
-          "say": "ここからは、職場の会議向けの深掘りです。さらに2つの質問。このツールは職場で承認されていますか。そして、録音はそのあと、どうなりますか。",
+          "say": "ここからは仕事の会議向けの専門編です。そのツールは承認されているか、録音はどこに行くのか。",
           "lines": [
-            "職場の会議",
-            "深掘り"
+            "仕事の会議",
+            "さらに深掘り"
           ],
-          "tag": "経験者向け",
+          "tag": "専門編",
           "beats": [
-            "職場",
-            "2つ"
+            "専門編",
+            "承認",
+            "録音はどこに"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s43",
           "v": "compare",
-          "say": "多くの職場が、これを管理しています。ジョージア州のガイダンスは、日常的に使う生成AIツールには事前の承認を求め、無許可の使用は固く禁じています。州のビデオ会議では、AIの議事録ツールも禁止です。これは1つの政府の例で、どこでも通じるルールではありません。",
-          "title": "承認済みか、未承認か",
+          "say": "ジョージア州の指針は、日常的に使う生成AIツールに、事前の承認を求めています。",
+          "title": "事前承認は？",
           "left": {
-            "title": "承認済みのツール",
-            "items": [
-              "職場が許可した",
-              "ルールが明らか",
-              "データの条件を確認済み"
-            ]
-          },
-          "right": {
             "title": "未承認のツール",
             "items": [
               "誰も審査していない",
               "ルールが不明",
-              "機密の話には使えない"
+              "機密の話には不可"
             ]
           },
+          "right": {
+            "title": "承認済みのツール",
+            "items": [
+              "職場が許可",
+              "ルールが明確",
+              "データ条件を審査済"
+            ]
+          },
+          "bad_left": true,
           "beats": [
+            "ジョージア州",
             "事前の承認",
-            "1つの政府"
+            "日常的に使う"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
-          "layer": "expert",
-          "bad_left": true
+          "layer": "expert"
         },
         {
+          "id": "s44",
+          "v": "quote",
+          "say": "無許可の利用は固く禁止し、州のビデオ会議では、AI議事録ツールの使用そのものを禁じています。",
+          "tag": "ある政府のルール",
+          "text": "州のビデオ会議にAI議事録ツールは不可。",
+          "beats": [
+            "固く禁止",
+            "議事録ツール",
+            "ビデオ会議"
+          ],
+          "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+          "layer": "expert"
+        },
+        {
+          "id": "s45",
           "v": "points",
-          "say": "だから、機密の会議は、職場が承認していないツールに入れないでください。法務、人事、取引先の秘密、未発表の計画などです。迷ったら、先にITかセキュリティの部門に聞きましょう。",
+          "say": "機密の会議は、未承認のツールに入れないでください。法務や人事、顧客の秘密、未発表の計画です。迷ったらITか情報セキュリティへ。",
           "title": "機密の会議",
           "items": [
-            "法務・人事の話",
-            "取引先の秘密",
+            "法務と人事の案件",
+            "顧客の秘密",
             "未発表の計画",
             "迷ったらITかセキュリティへ"
           ],
           "beats": [
             "機密",
-            "IT"
+            "顧客の秘密",
+            "ITか情報セキュリティ"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s46",
           "v": "stat",
-          "say": "録音は、記録になることもあります。ジョージア州のガイダンスは、会議の録音と文字起こしは、作られたとたんに公文書になり、保存のルールの対象になると、州の組織に伝えています。自分の職場が、録音をどう扱うかを知っておきましょう。",
+          "say": "録音は記録になりえます。ジョージア州は、会議の録音と文字起こしは公的記録となり、保存規則があるとしています。",
           "value": "記録",
-          "label": "録音と文字起こしは、ルールで保管が必要なことも",
+          "label": "録音と文字起こしは規則で保存が必要なことも",
           "beats": [
-            "公文書",
-            "保存"
+            "記録になりえ",
+            "公的記録",
+            "保存規則"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s47",
           "v": "flow",
-          "say": "どのツールにも聞くべきことです。音声はどこに保存されますか。いつまで。モデルの学習に使われますか。削除できますか。",
-          "title": "どのツールにも聞く",
+          "say": "どんなツールにも聞きましょう。音声はどこに保存され、何日残り、学習に使われるのか。そして削除はできるのか。",
+          "title": "ツールに聞くこと",
           "nodes": [
             "どこに保存？",
-            "いつまで？",
-            "学習に使う？削除できる？"
+            "どれだけ？",
+            "学習に使う？",
+            "削除できる？"
           ],
-          "caption": "使う前に規約を読む",
+          "caption": "使う前に規約を読もう",
           "beats": [
-            "どこ",
-            "学習"
+            "保存",
+            "学習に使われる",
+            "削除"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s48",
           "v": "points",
-          "say": "正直な限界です。これは法的助言ではなく、法律は場所によって違います。従業員、健康、お客様に関するルールは、より厳しいことがあります。そしてAIの要約は、人の判断を補うもので、代わりにはなりません。",
+          "say": "正直な限界です。これは法的助言ではなく、法律は場所で違い、AIは人の判断を補うもので、代わりにはなりません。",
           "title": "正直な限界",
           "items": [
             "法的助言ではない",
             "法律は場所で違う",
-            "より厳しいルールも",
-            "AIは補うもの"
+            "AIは補うもの、代替ではない"
           ],
           "beats": [
             "法的助言",
-            "補う"
+            "場所で違い",
+            "補うもの"
           ],
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
           "layer": "expert"
@@ -617,60 +963,74 @@
       ]
     },
     {
-      "title": "まとめ",
+      "title": "これからは、AI議事録に全員の同意を",
       "scenes": [
         {
-          "v": "points",
-          "say": "まとめます。AIが聞く前に全員に断る。議題、決定事項、担当者、期限をプロンプトに入れる。名前と数字を文字起こしと照合する。参加者が了承した内容だけを共有する。",
-          "title": "まとめ",
-          "items": [
-            "先に全員へ断る",
-            "議題・担当者・期限",
-            "文字起こしと照合",
-            "了承した内容だけ共有"
-          ],
+          "id": "s49",
+          "v": "quote",
+          "say": "次回は、用途に合ったAIモデルの選び方です。見逃さないよう、チャンネル登録をお願いします。",
+          "tag": "次回予告",
+          "text": "次回：AIモデルの選び方",
           "beats": [
-            "全員",
-            "照合"
+            "次回",
+            "AIモデルの選び方",
+            "チャンネル登録"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s50",
+          "v": "flow",
+          "say": "まとめます。先に全員に断る、詳しくプロンプトを書く、文字起こしを確認する、合意したことだけ共有する。",
+          "title": "まとめ",
+          "nodes": [
+            "全員に断る",
+            "詳しく頼む",
+            "文字起こし確認",
+            "合意だけ共有"
+          ],
+          "caption": "断る、頼む、確認、共有",
+          "beats": [
+            "まとめます",
+            "文字起こしを確認",
+            "合意したことだけ"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
-          "v": "flow",
-          "say": "前、最中、あとで考えましょう。前に、断って、ツールが承認済みか確かめる。最中は、口に出して伝える。あとで、確認してから共有する。",
-          "title": "前・最中・あと",
-          "nodes": [
-            "前：断る、承認を確認",
-            "最中：口に出す",
-            "あと：確認して共有"
-          ],
-          "caption": "機密：承認済みのツールだけ",
-          "beats": [
-            "前",
-            "最中"
-          ],
-          "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
-        },
-        {
+          "id": "s51",
           "v": "points",
-          "say": "では、誰がAIに聞かせると同意したのか。これからは、答えは全員で、しかも確認済みです。次の会議の前に試してください。冒頭の一言を書いて、プロンプトを保存しましょう。",
+          "say": "次の会議の前に試してください。冒頭の一言を書き、プロンプトを保存し、送る前に議事録を確認しましょう。",
           "title": "今すぐ試そう",
           "items": [
             "冒頭の一言を書く",
             "プロンプトを保存",
-            "職場が承認したツールを選ぶ",
-            "送る前に議事録を確認"
+            "送る前に確認"
           ],
           "beats": [
-            "冒頭",
-            "プロンプト"
+            "冒頭の一言",
+            "プロンプトを保存",
+            "議事録を確認"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+        },
+        {
+          "id": "s52",
+          "v": "quote",
+          "say": "一人の同意で合法でも、次の会議で全員に断り、一行ずつ確認することが、信頼を生みます。",
+          "tag": "持ち帰り",
+          "text": "全員に断る。一行ずつ確認。",
+          "beats": [
+            "一人の同意",
+            "全員に断り",
+            "信頼"
+          ],
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         }
       ]
     }
   ],
-  "format": "explainer",
+  "format": "mistakes",
   "value_types": [
     "decision_framework",
     "checklist",

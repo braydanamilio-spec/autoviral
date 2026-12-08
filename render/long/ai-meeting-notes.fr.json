@@ -17,120 +17,233 @@
   },
   "chapters": [
     {
-      "title": "Introduction",
+      "title": "Un oui ou tous les oui",
       "intro": true,
       "scenes": [
         {
+          "id": "s01",
           "v": "title",
-          "say": "Qui a accepté que l'IA écoute la réunion ? Ne présumez jamais. Un compte rendu d'IA aide beaucoup, si vous demandez d'abord, écrivez une consigne claire et vérifiez. Voici la routine en quatre étapes.",
+          "say": "Un seul oui suffit-il quand l'IA écoute votre réunion ? La loi fédérale américaine dit un, mais environ onze États veulent toutes les parties.",
           "lines": [
-            "QUI A ACCEPTÉ",
-            "QUE L'IA ÉCOUTE ?"
+            "1 OUI OU TOUS LES OUI ?",
+            "QUI LAISSE L'IA ÉCOUTER ?"
           ],
-          "tag": "COMPTES RENDUS PAR IA",
-          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+          "tag": "NOTES DE RÉUNION IA",
+          "beats": [
+            "un seul oui suffit",
+            "loi fédérale",
+            "environ onze États"
+          ],
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+          "hook": {
+            "from": 1,
+            "from_label": "PARTIE D'ACCORD : FÉDÉRAL US",
+            "to": 11,
+            "to_label": "ÉTATS : TOUTES LES PARTIES"
+          }
         },
         {
+          "id": "s02",
           "v": "compare",
-          "say": "La plupart font ceci : ils lancent l'enregistrement, espèrent, puis transfèrent ce que l'IA a écrit. Mieux vaut traiter le compte rendu en brouillon : accord avant, contrôle après.",
+          "say": "La plupart lancent l'enregistrement, espèrent que tout va bien, et transfèrent ce que l'IA a écrit sans vérifier.",
           "title": "DEUX HABITUDES",
           "left": {
-            "title": "Enregistrer et espérer",
+            "title": "Enregistrer, espérer",
             "items": [
               "Lancer l'enregistrement",
-              "Espérer que tout va bien",
+              "Espérer que ça va",
               "Transférer les notes"
             ]
           },
           "right": {
-            "title": "Demander, puis vérifier",
+            "title": "Demander, vérifier",
             "items": [
               "Demander d'abord",
-              "Traiter comme un brouillon",
+              "Traiter en brouillon",
               "Vérifier, puis envoyer"
             ]
           },
           "bad_left": true,
           "beats": [
-            "enregistrement",
-            "brouillon"
+            "lancent l'enregistrement",
+            "espèrent",
+            "transfèrent"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s03",
+          "v": "stat",
+          "say": "La solution est une routine en quatre étapes, valable avant, pendant et après toute réunion.",
+          "value": "4 ÉTAPES",
+          "label": "demander, rédiger, vérifier, partager",
+          "beats": [
+            "quatre étapes",
+            "avant",
+            "après"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s04",
           "v": "points",
-          "say": "Quatre étapes. Demandez à tous avant que l'IA n'écoute. Mettez ordre du jour, décisions, responsables et échéances dans la consigne. Vérifiez noms et chiffres face à la transcription. Ne partagez que ce que les participants ont accepté.",
+          "say": "Les quatre étapes : demander à tous, rédiger avec les détails, vérifier la transcription, partager seulement l'accord.",
           "title": "4 ÉTAPES",
           "items": [
             "Demander à tous d'abord",
-            "Une consigne détaillée",
+            "Rédiger avec les détails",
             "Vérifier la transcription",
             "Partager seulement l'accord"
           ],
           "beats": [
-            "ordre du jour",
-            "transcription",
-            "Ne partagez"
+            "demander à tous",
+            "vérifier la transcription",
+            "partager seulement"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s05",
+          "v": "flow",
+          "say": "Chaque étape évite un problème différent : le consentement, les notes floues, les faits faux, le partage excessif.",
+          "title": "CE QUE CHAQUE ÉTAPE ÉVITE",
+          "nodes": [
+            "Demander : consentement",
+            "Rédiger : notes floues",
+            "Vérifier : faits faux",
+            "Partager : excès"
+          ],
+          "caption": "Un problème par étape",
+          "beats": [
+            "consentement",
+            "faits faux",
+            "partage excessif"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         }
       ]
     },
     {
-      "title": "Demander d'abord",
+      "title": "Étape 1 : demander d'abord",
       "scenes": [
         {
+          "id": "s06",
           "v": "quote",
-          "say": "Étape un : demandez avant que l'IA n'écoute. Dites qu'on enregistre et transcrit, et pourquoi. Puis attendez une réponse. Le silence, dans une réunion chargée, n'est pas un oui clair.",
+          "say": "Étape un : demandez avant que l'IA n'écoute. Dites qu'elle enregistre et transcrit l'appel, et pourquoi.",
           "tag": "ÉTAPE 1 : DEMANDER",
-          "text": "Prévenez. Puis attendez un oui.",
+          "text": "Prévenez-les. Puis attendez un oui.",
           "beats": [
-            "enregistre",
-            "attendez"
+            "étape un",
+            "enregistre et transcrit",
+            "pourquoi"
           ],
           "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         },
         {
+          "id": "s07",
+          "v": "points",
+          "say": "Puis attendez une réponse. Le silence dans une réunion chargée n'est pas un oui clair.",
+          "title": "COMMENT DEMANDER",
+          "items": [
+            "Dire que l'IA est active",
+            "Dire pourquoi",
+            "Attendre une réponse",
+            "Le silence n'est pas un oui"
+          ],
+          "beats": [
+            "attendez",
+            "silence",
+            "oui clair"
+          ],
+          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+        },
+        {
+          "id": "s08",
           "v": "stat",
-          "say": "Pourquoi est-ce important ? Aux États-Unis, la loi fédérale exige le consentement d'au moins une partie. Mais selon un guide sur la liberté de la presse, environ 11 États exigent en principe l'accord de toutes les parties.",
+          "say": "Pourquoi est-ce important ? La loi fédérale américaine exige le consentement d'au moins une partie à l'appel.",
+          "value": "1 PARTIE",
+          "label": "loi fédérale US : au moins une partie consent",
+          "beats": [
+            "pourquoi",
+            "loi fédérale",
+            "une partie"
+          ],
+          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+        },
+        {
+          "id": "s09",
+          "v": "stat",
+          "say": "Mais un guide sur la liberté de la presse compte environ onze États qui exigent surtout l'accord de toutes les parties.",
           "value": "ENVIRON 11",
-          "label": "États américains exigeant surtout l'accord de tous",
+          "label": "États US exigeant surtout l'accord de tous",
           "beats": [
-            "fédérale",
-            "11 États"
+            "liberté de la presse",
+            "environ onze États",
+            "toutes les parties"
           ],
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         },
         {
-          "v": "flow",
-          "say": "Les réunions franchissent les frontières : on se connecte depuis plusieurs États ou pays. Un guide juridique conseille, dans le doute, la règle la plus stricte, et les tribunaux divergent sur la loi applicable.",
-          "title": "LES LOIS VARIENT SELON LES LIEUX",
-          "nodes": [
-            "On se connecte de partout",
-            "Les règles peuvent différer",
-            "Suivre la plus stricte"
-          ],
-          "caption": "Les lois varient selon les lieux. Pas un avis juridique",
-          "beats": [
-            "États",
-            "stricte"
-          ],
-          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
-        },
-        {
+          "id": "s10",
           "v": "compare",
-          "say": "Deux façons de commencer. Lancer l'IA sans un mot laisse les gens deviner. Une ligne dans l'invitation et une phrase au début permettent à chacun de dire oui ou non.",
-          "title": "DEUX DÉBUTS",
+          "say": "Donc un oui peut suffire à un endroit, alors qu'ailleurs il faut le oui de chaque personne.",
+          "title": "DEUX TYPES DE RÈGLE",
           "left": {
-            "title": "Départ silencieux",
+            "title": "Une partie d'accord",
             "items": [
-              "L'IA rejoint en silence",
-              "Personne n'est prévenu",
-              "Certains l'apprennent après"
+              "Une personne accepte",
+              "Base fédérale",
+              "Pas partout"
             ]
           },
           "right": {
-            "title": "Départ clair",
+            "title": "Toutes les parties",
+            "items": [
+              "Tout le monde accepte",
+              "Environ 11 États",
+              "Un non bloque tout"
+            ]
+          },
+          "beats": [
+            "un oui",
+            "ailleurs",
+            "chaque personne"
+          ],
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s11",
+          "v": "flow",
+          "say": "Les gens se connectent depuis plusieurs États et pays. Dans le doute, un guide conseille la règle la plus stricte.",
+          "title": "LES LOIS VARIENT SELON LE LIEU",
+          "nodes": [
+            "Participants de partout",
+            "Les règles peuvent varier",
+            "Suivre la règle stricte"
+          ],
+          "caption": "Les lois varient. Pas un avis juridique",
+          "beats": [
+            "plusieurs États",
+            "dans le doute",
+            "la plus stricte"
+          ],
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s12",
+          "v": "compare",
+          "say": "Comparez deux ouvertures. Un début silencieux laisse deviner. Un début clair laisse chacun dire oui ou non.",
+          "title": "DEUX OUVERTURES",
+          "left": {
+            "title": "Début silencieux",
+            "items": [
+              "L'IA entre en silence",
+              "Personne n'est prévenu",
+              "Certains l'apprennent plus tard"
+            ]
+          },
+          "right": {
+            "title": "Début clair",
             "items": [
               "Une ligne dans l'invitation",
               "Le dire à voix haute",
@@ -139,34 +252,58 @@
           },
           "bad_left": true,
           "beats": [
+            "début silencieux",
             "deviner",
-            "invitation"
+            "début clair"
           ],
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         },
         {
+          "id": "s13",
           "v": "terminal",
-          "say": "Une phrase à dire. Je voudrais utiliser une IA de prise de notes pour cette réunion. Elle enregistrera et transcrira l'appel, et je partagerai les notes avec vous. Quelqu'un s'y oppose-t-il ?",
+          "say": "Voici une phrase à dire : je voudrais utiliser un assistant de notes IA pendant cette réunion.",
           "title": "UNE PHRASE TYPE",
           "nodes": [
-            "Dire que l'IA est active",
-            "Dire ce qu'elle enregistre",
-            "Demander les objections"
+            "Dire que l'IA est active"
           ],
           "caption": "La formulation est notre suggestion",
           "beats": [
-            "oppose",
-            "transcrira"
+            "une phrase à dire",
+            "assistant de notes IA",
+            "cette réunion"
           ],
           "term": {
             "title": "illustration",
             "cwd": "~",
             "lines": [
               {
-                "out": "Je voudrais utiliser une IA de prise de notes pour cette réunion."
-              },
+                "out": "Je voudrais utiliser un assistant de notes IA pendant cette réunion."
+              }
+            ]
+          },
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+        },
+        {
+          "id": "s14",
+          "v": "terminal",
+          "say": "Ajoutez : il va enregistrer et transcrire l'appel. Je partagerai les notes. Quelqu'un s'y oppose-t-il ?",
+          "title": "UNE PHRASE TYPE",
+          "nodes": [
+            "Dire ce qu'il enregistre",
+            "Demander s'il y a objection"
+          ],
+          "caption": "La formulation est notre suggestion",
+          "beats": [
+            "enregistrer et transcrire",
+            "partagerai les notes",
+            "s'y oppose"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
               {
-                "out": "Elle enregistrera et transcrira l'appel."
+                "out": "Il va enregistrer et transcrire l'appel."
               },
               {
                 "out": "Je partagerai les notes. Quelqu'un s'y oppose-t-il ?"
@@ -176,8 +313,9 @@
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         },
         {
+          "id": "s15",
           "v": "points",
-          "say": "Si une personne refuse, respectez-le. Coupez l'outil, prenez des notes à la main. Ne faites pas pression. Si une règle exige l'accord de tous, un seul non met fin à l'enregistrement. Un doute ? Service juridique ou RH.",
+          "say": "Si une personne refuse, arrêtez l'enregistrement, notez à la main, sans pression. Un doute ? Service juridique ou RH.",
           "title": "EN CAS DE REFUS",
           "items": [
             "Arrêter l'enregistrement",
@@ -187,56 +325,91 @@
           ],
           "beats": [
             "refuse",
-            "main",
-            "juridique"
+            "à la main",
+            "juridique ou RH"
           ],
           "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         }
       ]
     },
     {
-      "title": "Écrire la consigne",
+      "title": "Étape 2 : écrire la consigne",
       "scenes": [
         {
+          "id": "s16",
           "v": "quote",
-          "say": "Étape deux : écrire la consigne. Les notes valent ce que vous demandez. Le guide d'Anthropic propose un test : montrez votre consigne à un collègue qui connaît peu le contexte. S'il serait perdu, l'IA aussi.",
+          "say": "Étape deux : rédigez la consigne. Les notes valent ce que vaut votre demande.",
           "tag": "ÉTAPE 2 : LA CONSIGNE",
-          "text": "Un nouveau collègue comprendrait-il ?",
+          "text": "Des notes valent leur consigne.",
+          "beats": [
+            "étape deux",
+            "la consigne",
+            "votre demande"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s17",
+          "v": "points",
+          "say": "Le guide d'Anthropic propose un test : montrez votre consigne à un collègue peu informé. Perdu ? L'IA le sera aussi.",
+          "title": "LE TEST DU COLLÈGUE",
+          "items": [
+            "La montrer à un collègue",
+            "Avec peu de contexte",
+            "Perdu ? L'IA aussi"
+          ],
           "beats": [
             "collègue",
+            "peu informé",
             "perdu"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         },
         {
-          "v": "points",
-          "say": "Quatre éléments. L'ordre du jour, pour nommer les sujets. Les décisions, ce qui a été convenu. Les responsables, qui fait quoi. Et les échéances, pour quand.",
-          "title": "CE QU'IL FAUT DONNER",
-          "items": [
-            "Ordre du jour : les sujets",
-            "Décisions : ce qui est convenu",
-            "Responsables : qui fait quoi",
-            "Échéances : pour quand"
-          ],
+          "id": "s18",
+          "v": "stat",
+          "say": "Donnez donc à l'IA quatre éléments : l'ordre du jour, les décisions, les responsables et les échéances.",
+          "value": "4 ÉLÉMENTS",
+          "label": "ordre du jour, décisions, responsables, échéances",
           "beats": [
-            "ordre du jour",
+            "quatre éléments",
+            "décisions",
             "échéances"
           ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         },
         {
+          "id": "s19",
+          "v": "flow",
+          "say": "Chacun répond à une question : de quoi on a parlé, ce qui est décidé, qui s'en charge, et pour quand.",
+          "title": "CE QU'IL FAUT DONNER",
+          "nodes": [
+            "Ordre du jour : de quoi",
+            "Décisions : quoi décidé",
+            "Responsables : qui",
+            "Échéances : pour quand"
+          ],
+          "caption": "Quatre questions, quatre réponses",
+          "beats": [
+            "de quoi on a parlé",
+            "qui s'en charge",
+            "pour quand"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s20",
           "v": "terminal",
-          "say": "Une consigne à copier. L'ordre du jour d'abord. Puis les décisions, puis les actions avec responsable et date. Et dites-lui d'écrire « non précisé » quand personne ne l'a dit.",
+          "say": "Voici une consigne à copier. Commencez par l'ordre du jour : budget, date de lancement et recrutement.",
           "title": "UNE CONSIGNE À COPIER",
           "nodes": [
-            "Ordre du jour d'abord",
-            "Actions : responsable, date",
-            "Non précisé"
+            "Ordre du jour d'abord"
           ],
-          "caption": "À copier, puis à adapter",
+          "caption": "Copiez-la, puis adaptez-la",
           "beats": [
-            "non précisé",
-            "décisions"
+            "consigne à copier",
+            "ordre du jour",
+            "recrutement"
           ],
           "term": {
             "title": "illustration",
@@ -244,231 +417,363 @@
             "lines": [
               {
                 "out": "Ordre du jour : budget, date de lancement, recrutement."
-              },
-              {
-                "out": "Liste : 1) décisions 2) actions avec responsable et échéance."
-              },
-              {
-                "out": "Cite la phrase qui justifie chaque point."
-              },
-              {
-                "out": "Si un responsable ou une date n'a pas été dit, écris : non précisé."
               }
             ]
           },
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-        },
-        {
-          "v": "flow",
-          "say": "La structure aide aussi. Mettez la transcription en haut de la consigne et votre question dessous. Entourez chaque partie de sa propre balise, pour que l'IA ne confonde pas transcription et instructions.",
-          "title": "MISE EN PAGE",
-          "nodes": [
-            "Transcription en balises, en haut",
-            "Ordre du jour et règles dessous",
-            "Question à la fin"
-          ],
-          "caption": "Une balise par partie",
-          "beats": [
-            "en haut",
-            "propre balise"
-          ],
           "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
         },
         {
-          "v": "compare",
-          "say": "Comparez une demande floue et une claire. « Résume cette réunion » donne un résumé vague. Une consigne claire nomme l'ordre du jour, le format et la règle pour les infos manquantes.",
-          "title": "FLOU OU CLAIR",
-          "left": {
-            "title": "Demande floue",
-            "items": [
-              "Résume ça",
-              "Aucun ordre du jour",
-              "Devine les trous"
-            ]
-          },
-          "right": {
-            "title": "Demande claire",
-            "items": [
-              "Ordre du jour nommé",
-              "Format demandé",
-              "Trous : non précisé"
-            ]
-          },
-          "bad_left": true,
-          "beats": [
-            "floue",
-            "format"
-          ],
-          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-        },
-        {
-          "v": "quote",
-          "say": "Donnez-lui la permission de dire qu'elle ne sait pas. Selon le guide d'Anthropic, autoriser un « je ne sais pas » peut réduire fortement les fausses informations. Une échéance manquante s'écrit donc non précisé, pas une supposition.",
-          "tag": "AUTORISER « NON PRÉCISÉ »",
-          "text": "Il manque quelque chose ? Écris : non précisé.",
-          "beats": [
-            "permission",
-            "supposition"
-          ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-        }
-      ]
-    },
-    {
-      "title": "Vérifier",
-      "scenes": [
-        {
-          "v": "quote",
-          "say": "Étape trois : vérifiez les notes face à la transcription. L'IA peut mal entendre un nom, décaler une date ou donner une tâche à la mauvaise personne. Ce sont de petites erreurs, et elles passent.",
-          "tag": "ÉTAPE 3 : VÉRIFIER",
-          "text": "Même nom. Même chiffre. Même date.",
-          "beats": [
-            "nom",
-            "mauvaise personne"
-          ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-        },
-        {
-          "v": "compare",
-          "say": "Exemple inventé. Les notes disent que Marc a le rapport, pour vendredi, et le budget est validé. La transcription dit Marc-Antoine, aucune date, et le budget a seulement été discuté. Trois petites erreurs.",
-          "title": "ILLUSTRATION INVENTÉE",
-          "left": {
-            "title": "Les notes disent",
-            "items": [
-              "Marc s'en charge",
-              "Pour vendredi",
-              "Budget validé"
-            ]
-          },
-          "right": {
-            "title": "La transcription dit",
-            "items": [
-              "Marc-Antoine s'en charge",
-              "Aucune date dite",
-              "Budget seulement discuté"
-            ]
-          },
-          "bad_left": true,
-          "beats": [
-            "Marc-Antoine",
-            "vendredi"
-          ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-        },
-        {
-          "v": "flow",
-          "say": "Une méthode rapide. Pour chaque action, cherchez dans la transcription la phrase qui la fonde. Trouvée : gardez. Introuvable : corrigez ou supprimez. Le guide d'Anthropic dit pareil : une citation à l'appui, sinon retirez l'affirmation.",
-          "title": "COMMENT VÉRIFIER",
-          "nodes": [
-            "Prendre une action",
-            "Chercher dans la transcription",
-            "Trouvée ? Garder. Sinon : corriger"
-          ],
-          "caption": "Pas de phrase, pas d'action",
-          "beats": [
-            "cherchez",
-            "retirez"
-          ],
-          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-        },
-        {
+          "id": "s21",
           "v": "terminal",
-          "say": "L'IA peut aider. Collez les notes, demandez-lui de citer la ligne de transcription de chaque action et de signaler celles qu'elle ne trouve pas. Puis ouvrez les lignes vous-même.",
-          "title": "L'IA AIDE À VÉRIFIER",
+          "say": "Demandez ensuite les décisions, puis les actions, chacune avec un responsable et une échéance, et une citation.",
+          "title": "UNE CONSIGNE À COPIER",
           "nodes": [
-            "Citer chaque ligne",
-            "Signaler les trous",
-            "Ouvrir vous-même"
+            "Décisions",
+            "Actions : responsable, date"
           ],
-          "caption": "L'IA aide, vous décidez",
+          "caption": "Copiez-la, puis adaptez-la",
           "beats": [
-            "citer",
-            "signaler"
+            "décisions",
+            "un responsable et une échéance",
+            "citation"
           ],
           "term": {
             "title": "illustration",
             "cwd": "~",
             "lines": [
               {
-                "out": "Pour chaque action, cite la ligne de la transcription."
+                "out": "Listez : 1) décisions 2) actions avec responsable et échéance."
               },
               {
-                "out": "Signale tout point pour lequel tu ne trouves pas de ligne."
+                "out": "Citez la ligne qui appuie chaque point."
               }
             ]
           },
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
-          "v": "points",
-          "say": "Concentrez la vérification là où une erreur fait mal. Noms de personnes et d'entreprises. Chiffres et montants. Dates et échéances. Et qui est responsable de chaque action.",
-          "title": "QUOI VÉRIFIER",
-          "items": [
-            "Noms de personnes, d'entreprises",
-            "Chiffres et montants",
-            "Dates et échéances",
-            "Responsable de chaque action"
-          ],
+          "id": "s22",
+          "v": "quote",
+          "say": "Ajoutez une règle : si personne n'a cité de responsable ou de date, l'IA doit écrire non précisé.",
+          "tag": "AUTORISER NON PRÉCISÉ",
+          "text": "Manque ? Écrivez : non précisé.",
           "beats": [
-            "Noms",
-            "montants",
-            "échéances"
+            "une règle",
+            "responsable ou de date",
+            "non précisé"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s23",
           "v": "stat",
-          "say": "Même la meilleure consigne n'écarte pas le risque. Le guide d'Anthropic dit que ces techniques réduisent nettement les hallucinations sans les éliminer : validez toujours les informations critiques.",
-          "value": "VALIDEZ",
-          "label": "les informations critiques, même avec une bonne consigne",
+          "say": "Le guide d'Anthropic dit qu'autoriser la réponse je ne sais pas peut réduire fortement les fausses informations.",
+          "value": "JE NE SAIS PAS",
+          "label": "l'autoriser réduit fortement les fausses informations",
           "beats": [
-            "risque",
-            "éliminer"
+            "je ne sais pas",
+            "fortement",
+            "fausses informations"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s24",
+          "v": "flow",
+          "say": "La structure aide aussi. Mettez la transcription en haut dans sa propre balise, vos règles dessous, la question à la fin.",
+          "title": "PLAN DE LA CONSIGNE",
+          "nodes": [
+            "Transcription en haut, balisée",
+            "Règles dessous",
+            "Question à la fin"
+          ],
+          "caption": "Une balise par partie",
+          "beats": [
+            "transcription en haut",
+            "propre balise",
+            "la question à la fin"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s25",
+          "v": "compare",
+          "say": "Comparez une demande vague et une claire. Résume ça donne un résumé flou qui devine les trous.",
+          "title": "VAGUE OU CLAIRE",
+          "left": {
+            "title": "Demande vague",
+            "items": [
+              "Résume ça",
+              "Pas d'ordre du jour",
+              "Devine les trous"
+            ]
+          },
+          "right": {
+            "title": "Demande claire",
+            "items": [
+              "Ordre du jour cité",
+              "Format demandé",
+              "Trous : non précisé"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "demande vague",
+            "résumé flou",
+            "devine les trous"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "title": "Étape 3 : vérifier",
+      "scenes": [
+        {
+          "id": "s26",
+          "v": "quote",
+          "say": "Étape trois : vérifiez les notes avec la transcription. L'IA peut mal entendre un nom ou décaler une date.",
+          "tag": "ÉTAPE 3 : VÉRIFIER",
+          "text": "Même nom. Même chiffre. Même date.",
+          "beats": [
+            "étape trois",
+            "mal entendre un nom",
+            "décaler une date"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s27",
+          "v": "points",
+          "say": "Noms mal entendus, dates décalées, mauvais responsables : ces petites erreurs sont celles qui passent entre les mailles.",
+          "title": "PETITES ERREURS",
+          "items": [
+            "Noms mal entendus",
+            "Dates décalées",
+            "Mauvais responsables"
+          ],
+          "beats": [
+            "noms mal entendus",
+            "mauvais responsables",
+            "passent"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s28",
+          "v": "compare",
+          "say": "Exemple inventé : les notes disent Minh, vendredi, budget approuvé. La transcription dit Minh Anh, pas de date, simple discussion.",
+          "title": "ILLUSTRATION INVENTÉE",
+          "left": {
+            "title": "Les notes disent",
+            "items": [
+              "Minh en est chargé",
+              "Pour vendredi",
+              "Budget approuvé"
+            ]
+          },
+          "right": {
+            "title": "La transcription dit",
+            "items": [
+              "Minh Anh en est chargée",
+              "Aucune date citée",
+              "Budget seulement discuté"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Minh",
+            "vendredi",
+            "simple discussion"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s29",
+          "v": "stat",
+          "say": "Cela fait trois petites erreurs dans une courte note, et chacune peut mener le travail dans la mauvaise direction.",
+          "value": "3 ERREURS",
+          "label": "dans une courte note (exemple inventé)",
+          "beats": [
+            "trois petites erreurs",
+            "courte note",
+            "mauvaise direction"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s30",
+          "v": "flow",
+          "say": "Une méthode rapide : choisissez une action, puis cherchez dans la transcription la ligne qui la justifie.",
+          "title": "COMMENT VÉRIFIER",
+          "nodes": [
+            "Choisir une action",
+            "Chercher dans la transcription",
+            "Trouver la ligne"
+          ],
+          "caption": "Pas de ligne, pas de point",
+          "beats": [
+            "méthode rapide",
+            "une action",
+            "cherchez dans la transcription"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s31",
+          "v": "points",
+          "say": "Ligne trouvée ? Gardez le point. Introuvable ? Corrigez-le, ou supprimez-le si rien ne l'appuie.",
+          "title": "TROUVÉ OU NON",
+          "items": [
+            "Trouvé : le garder",
+            "Introuvable : corriger",
+            "Aucun appui : supprimer"
+          ],
+          "beats": [
+            "ligne trouvée",
+            "corrigez",
+            "supprimez"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s32",
+          "v": "quote",
+          "say": "Le guide d'Anthropic décrit la même idée : trouver une citation à l'appui, ou retirer l'affirmation.",
+          "tag": "MÊME IDÉE",
+          "text": "Pas de citation ? Retirez-le.",
+          "beats": [
+            "même idée",
+            "citation",
+            "retirer"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s33",
+          "v": "terminal",
+          "say": "Laissez l'IA aider : demandez-lui de citer la ligne de chaque action et de marquer les trous. Ouvrez-les ensuite vous-même.",
+          "title": "L'IA AIDE À VÉRIFIER",
+          "nodes": [
+            "Citer chaque ligne",
+            "Marquer les trous",
+            "Les ouvrir vous-même"
+          ],
+          "caption": "L'IA aide, vous décidez",
+          "beats": [
+            "citer la ligne",
+            "marquer les trous",
+            "vous-même"
+          ],
+          "term": {
+            "title": "illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Pour chaque action, citez la ligne de la transcription."
+              },
+              {
+                "out": "Marquez tout point sans ligne trouvée."
+              }
+            ]
+          },
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s34",
+          "v": "points",
+          "say": "Passez votre temps de vérification là où les erreurs font mal : noms, chiffres, dates, et qui est responsable.",
+          "title": "QUOI VÉRIFIER",
+          "items": [
+            "Noms de personnes, sociétés",
+            "Chiffres et montants",
+            "Dates et échéances",
+            "Qui est responsable"
+          ],
+          "beats": [
+            "noms",
+            "chiffres",
+            "qui est responsable"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s35",
+          "v": "stat",
+          "say": "De bonnes consignes réduisent les hallucinations sans les éliminer, alors validez toujours les informations critiques.",
+          "value": "VALIDER",
+          "label": "l'information critique, même avec une bonne consigne",
+          "beats": [
+            "réduisent les hallucinations",
+            "éliminer",
+            "validez"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         }
       ]
     },
     {
-      "title": "Partager",
+      "title": "Étape 4 : partager",
       "scenes": [
         {
+          "id": "s36",
           "v": "quote",
-          "say": "Étape quatre : ne partagez que ce que les participants ont accepté. Ils ont dit oui à des notes, pas à tout ce qu'ils ont dit. Une blague ou un détail de santé n'ont peut-être pas leur place dans le résumé.",
+          "say": "Étape quatre : partagez seulement ce que les participants ont accepté. Ils ont dit oui aux notes, pas à tout.",
           "tag": "ÉTAPE 4 : PARTAGER",
-          "text": "Seulement l'accord. Pas tout ce qui s'est dit.",
+          "text": "Seulement l'accord. Pas tout ce qui fut dit.",
           "beats": [
+            "étape quatre",
             "accepté",
-            "santé"
+            "pas à tout"
           ],
           "src": "https://www.law.cornell.edu/uscode/text/18/2511"
         },
         {
+          "id": "s37",
           "v": "points",
-          "say": "Avant d'envoyer, relisez le brouillon pour quatre choses. Ce qui a été dit hors micro. Les détails personnels. Ce qu'un client ou partenaire a confié. Et chaque point marqué non précisé. Vous êtes l'éditeur.",
-          "title": "RELIRE AVANT D'ENVOYER",
+          "say": "Une blague, un détail de santé ou une discussion à part n'ont peut-être pas leur place dans le résumé.",
+          "title": "PEUT-ÊTRE À RETIRER",
+          "items": [
+            "Une blague",
+            "Un détail de santé",
+            "Une discussion à part"
+          ],
+          "beats": [
+            "blague",
+            "détail de santé",
+            "discussion à part"
+          ],
+          "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+        },
+        {
+          "id": "s38",
+          "v": "points",
+          "say": "Avant l'envoi, relisez le brouillon pour quatre choses à retirer peut-être. Vous êtes le rédacteur.",
+          "title": "RELIRE AVANT L'ENVOI",
           "items": [
             "Dit hors micro",
             "Détails personnels",
-            "Confié en confidence",
-            "Points marqués non précisé"
+            "Dit en confidence",
+            "Points non précisés"
           ],
           "beats": [
+            "avant l'envoi",
             "quatre choses",
-            "éditeur"
+            "rédacteur"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
         },
         {
+          "id": "s39",
           "v": "compare",
-          "say": "Comparez ce qui sort. La transcription complète contient tout, apartés et erreurs comprises. Le résumé vérifié contient décisions, responsables et échéances, que le groupe a accepté de partager.",
+          "say": "La transcription complète contient tout, apartés et erreurs compris. Le résumé vérifié contient décisions, responsables et dates.",
           "title": "CE QUI SORT",
           "left": {
             "title": "Transcription complète",
             "items": [
               "Apartés inclus",
               "Erreurs brutes de l'IA",
-              "Noms de tout le monde"
+              "Noms de tous"
             ]
           },
           "right": {
@@ -481,24 +786,40 @@
           },
           "bad_left": true,
           "beats": [
-            "apartés",
-            "résumé"
+            "transcription complète",
+            "erreurs",
+            "résumé vérifié"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
+          "id": "s40",
           "v": "flow",
-          "say": "Un envoi sans risque. Rédigez les notes. Vérifiez-les face à la transcription. Demandez aux participants de confirmer les passages sensibles. Puis envoyez aux seuls participants.",
-          "title": "UN ENVOI SÛR",
+          "say": "Un circuit sûr : rédiger et vérifier, confirmer les parties sensibles, puis envoyer aux participants seulement.",
+          "title": "UN CIRCUIT SÛR",
           "nodes": [
             "Rédiger et vérifier",
             "Confirmer le sensible",
-            "Envoyer aux participants seuls"
+            "Envoyer aux participants"
           ],
-          "caption": "Les bonnes personnes, le bon contenu",
+          "caption": "Bonnes personnes, bon contenu",
           "beats": [
-            "confirmer",
-            "participants"
+            "rédiger et vérifier",
+            "parties sensibles",
+            "participants seulement"
+          ],
+          "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+        },
+        {
+          "id": "s41",
+          "v": "quote",
+          "say": "Les bonnes personnes doivent recevoir le bon contenu, et rien de plus que ce qu'elles ont accepté.",
+          "tag": "BONNES PERSONNES",
+          "text": "Bonnes personnes. Bon contenu.",
+          "beats": [
+            "bonnes personnes",
+            "bon contenu",
+            "rien de plus"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
         }
@@ -508,103 +829,133 @@
       "title": "Aller plus loin",
       "scenes": [
         {
+          "id": "s42",
           "v": "title",
-          "say": "Place au niveau expert, pour les réunions de travail. Deux questions de plus : votre employeur a-t-il approuvé cet outil, et que devient l'enregistrement ensuite ?",
+          "say": "Place à la couche experte pour les réunions de travail : l'outil est-il approuvé, et où va l'enregistrement ?",
           "lines": [
             "RÉUNIONS DE TRAVAIL",
             "ALLER PLUS LOIN"
           ],
-          "tag": "NIVEAU EXPERT",
+          "tag": "COUCHE EXPERTE",
+          "beats": [
+            "couche experte",
+            "approuvé",
+            "où va l'enregistrement"
+          ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s43",
           "v": "compare",
-          "say": "Beaucoup d'employeurs encadrent cela. En Géorgie, les consignes de l'État exigent une autorisation préalable pour les outils d'IA générative à usage régulier, et jugent l'usage non autorisé strictement interdit. Elles écartent les outils de notes IA dans les visioconférences d'État. Un exemple, pas une règle partout.",
-          "title": "APPROUVÉ OU NON",
+          "say": "Les consignes de l'État de Géorgie exigent une autorisation préalable pour les outils d'IA générative à usage régulier.",
+          "title": "AUTORISATION PRÉALABLE ?",
           "left": {
-            "title": "Outil approuvé",
-            "items": [
-              "Autorisé par l'employeur",
-              "Règles connues",
-              "Conditions de données revues"
-            ]
-          },
-          "right": {
             "title": "Outil non approuvé",
             "items": [
               "Personne ne l'a examiné",
               "Règles inconnues",
-              "Pas pour le confidentiel"
+              "Pas pour les échanges confidentiels"
+            ]
+          },
+          "right": {
+            "title": "Outil approuvé",
+            "items": [
+              "Le travail l'autorise",
+              "Règles connues",
+              "Conditions données examinées"
             ]
           },
           "bad_left": true,
           "beats": [
             "Géorgie",
-            "interdit"
+            "autorisation préalable",
+            "usage régulier"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s44",
+          "v": "quote",
+          "say": "Elles jugent l'usage non autorisé strictement interdit, et bannissent les assistants de notes IA dans ses visioconférences.",
+          "tag": "LA RÈGLE D'UN GOUVERNEMENT",
+          "text": "Pas d'IA de notes dans les visios d'État.",
+          "beats": [
+            "strictement interdit",
+            "assistants de notes",
+            "visioconférences"
+          ],
+          "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+          "layer": "expert"
+        },
+        {
+          "id": "s45",
           "v": "points",
-          "say": "Gardez donc les réunions confidentielles hors des outils non approuvés. Cela inclut le juridique, le personnel, les informations de clients et les projets non publiés. Dans le doute, interrogez d'abord votre équipe informatique ou sécurité.",
+          "say": "Gardez les réunions confidentielles hors des outils non approuvés : juridique, RH, données clients, projets non publiés. Un doute ? Voyez l'informatique.",
           "title": "RÉUNIONS CONFIDENTIELLES",
           "items": [
-            "Juridique et RH",
-            "Informations de clients",
+            "Dossiers juridiques et RH",
+            "Données clients",
             "Projets non publiés",
-            "Un doute ? Informatique ou sécurité"
+            "Un doute ? Informatique, sécurité"
           ],
           "beats": [
             "confidentielles",
-            "sécurité"
+            "données clients",
+            "informatique"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s46",
           "v": "stat",
-          "say": "Les enregistrements peuvent aussi devenir des documents officiels. Selon les consignes de Géorgie, les enregistrements et transcriptions deviennent des documents publics soumis à des règles de conservation. Sachez ce que fait votre employeur des vôtres.",
-          "value": "ARCHIVES",
-          "label": "enregistrements et transcriptions parfois à conserver par règle",
+          "say": "Les enregistrements peuvent devenir des documents. La Géorgie dit que enregistrements et transcriptions deviennent publics, avec règles de conservation.",
+          "value": "DOCUMENTS",
+          "label": "enregistrements et transcriptions parfois à conserver",
           "beats": [
-            "documents publics",
+            "devenir des documents",
+            "publics",
             "conservation"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s47",
           "v": "flow",
-          "say": "Des questions à poser sur tout outil. Où l'audio est-il stocké ? Combien de temps ? Sert-il à entraîner un modèle ? Et pouvez-vous le supprimer ?",
-          "title": "QUESTIONS SUR TOUT OUTIL",
+          "say": "Demandez à tout outil : où l'audio est-il stocké, combien de temps, sert-il à l'entraînement, et peut-on l'effacer ?",
+          "title": "QUESTIONS SUR UN OUTIL",
           "nodes": [
-            "Où est-ce stocké ?",
+            "Stocké où ?",
             "Combien de temps ?",
-            "Entraînement ? Suppression ?"
+            "Sert à l'entraînement ?",
+            "Puis-je l'effacer ?"
           ],
           "caption": "Lisez les conditions avant usage",
           "beats": [
             "stocké",
-            "entraîner"
+            "combien de temps",
+            "effacer"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
           "layer": "expert"
         },
         {
+          "id": "s48",
           "v": "points",
-          "say": "Les limites, honnêtement. Ceci n'est pas un avis juridique, et les lois varient selon les lieux. Les règles sur les salariés, la santé ou les clients peuvent être plus strictes. Et un résumé d'IA complète le jugement humain, il ne le remplace pas.",
+          "say": "Limites honnêtes : ce n'est pas un avis juridique, les lois varient selon le lieu, et l'IA complète le jugement humain sans le remplacer.",
           "title": "LIMITES HONNÊTES",
           "items": [
             "Pas un avis juridique",
-            "Les lois varient selon les lieux",
-            "Des règles plus strictes possibles",
+            "Lois variables selon le lieu",
             "L'IA complète, ne remplace pas"
           ],
           "beats": [
             "avis juridique",
-            "remplace"
+            "varient selon le lieu",
+            "complète"
           ],
           "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
           "layer": "expert"
@@ -612,60 +963,74 @@
       ]
     },
     {
-      "title": "Récap",
+      "title": "Désormais, tous ont dit oui à vos notes IA",
       "scenes": [
         {
-          "v": "points",
-          "say": "En résumé. Demandez à tous avant que l'IA n'écoute. Ordre du jour, décisions, responsables et échéances dans la consigne. Vérifiez noms et chiffres sur la transcription. Ne partagez que l'accord des participants.",
+          "id": "s49",
+          "v": "quote",
+          "say": "Prochain épisode : choisir le bon modèle d'IA pour votre tâche. Abonnez-vous pour ne pas le manquer.",
+          "tag": "PROCHAIN ÉPISODE",
+          "text": "Suite : choisir le bon modèle d'IA",
+          "beats": [
+            "prochain épisode",
+            "bon modèle d'IA",
+            "abonnez-vous"
+          ],
+          "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "id": "s50",
+          "v": "flow",
+          "say": "En résumé : demandez à tous d'abord, rédigez avec les détails, vérifiez la transcription, partagez seulement l'accord.",
           "title": "RÉCAP",
-          "items": [
+          "nodes": [
             "Demander à tous d'abord",
-            "Ordre du jour, responsables, échéances",
+            "Rédiger avec les détails",
             "Vérifier la transcription",
             "Partager seulement l'accord"
           ],
+          "caption": "Demander, rédiger, vérifier, partager",
           "beats": [
-            "Demandez à tous",
-            "Ne partagez"
+            "en résumé",
+            "vérifiez la transcription",
+            "partagez seulement"
           ],
           "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
         },
         {
-          "v": "flow",
-          "say": "Pensez avant, pendant, après. Avant : demandez, et vérifiez que l'outil est approuvé. Pendant : dites-le à voix haute. Après : vérifiez, puis partagez.",
-          "title": "AVANT, PENDANT, APRÈS",
-          "nodes": [
-            "Avant : demander, outil approuvé",
-            "Pendant : le dire à voix haute",
-            "Après : vérifier, puis partager"
+          "id": "s51",
+          "v": "points",
+          "say": "Essayez avant votre prochaine réunion : écrivez votre phrase d'ouverture, gardez votre consigne, et vérifiez les notes avant l'envoi.",
+          "title": "À ESSAYER MAINTENANT",
+          "items": [
+            "Écrire votre phrase d'ouverture",
+            "Garder votre consigne",
+            "Vérifier avant l'envoi"
           ],
-          "caption": "Confidentiel : outils approuvés seulement",
           "beats": [
-            "Avant",
-            "Après"
+            "phrase d'ouverture",
+            "gardez votre consigne",
+            "vérifiez les notes"
           ],
           "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
         },
         {
-          "v": "points",
-          "say": "Alors, qui a accepté que l'IA écoute ? Désormais, tout le monde, et vous avez vérifié. Essayez avant votre prochaine réunion : écrivez votre phrase d'ouverture, et gardez la consigne.",
-          "title": "ESSAYEZ MAINTENANT",
-          "items": [
-            "Écrire votre phrase d'ouverture",
-            "Garder la consigne",
-            "Choisir l'outil approuvé par l'employeur",
-            "Vérifier les notes avant d'envoyer"
-          ],
+          "id": "s52",
+          "v": "quote",
+          "say": "Un oui peut être légal, mais à votre prochaine réunion, demander à tous et vérifier chaque ligne crée la confiance.",
+          "tag": "À RETENIR",
+          "text": "Demandez à tous. Vérifiez chaque ligne.",
           "beats": [
-            "IA écoute",
-            "tout le monde"
+            "un oui",
+            "demander à tous",
+            "confiance"
           ],
-          "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+          "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
         }
       ]
     }
   ],
-  "format": "explainer",
+  "format": "mistakes",
   "value_types": [
     "decision_framework",
     "checklist",
@@ -673,7 +1038,7 @@
     "pitfalls",
     "runnable_code"
   ],
-  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+  "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les exemples marqués comme inventés ou supposés sont des illustrations. Ce n'est pas un avis juridique ; les lois varient selon le lieu.",
   "sources": [
     {
       "url": "https://www.law.cornell.edu/uscode/text/18/2511",

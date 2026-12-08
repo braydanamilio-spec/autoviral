@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Giới thiệu",
+   "title": "Một đồng ý hay mọi đồng ý",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Ai đã đồng ý cho AI nghe? Đừng mặc định là ổn. Ghi chú họp bằng AI rất tiện, nhưng chỉ khi bạn hỏi trước, viết lời nhắc rõ và kiểm tra kết quả. Đây là quy trình bốn bước.",
+     "say": "Một cái gật đầu có đủ khi AI nghe họp? Luật liên bang Mỹ nói một, nhưng khoảng mười một bang cần mọi bên.",
      "lines": [
-      "AI ĐANG NGHE.",
-      "AI ĐÃ ĐƯỢC HỎI?"
+      "1 ĐỒNG Ý HAY MỌI NGƯỜI?",
+      "AI ĐƯỢC PHÉP NGHE?"
      ],
      "tag": "GHI CHÚ HỌP BẰNG AI",
-     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+     "beats": [
+      "có đủ",
+      "luật liên bang",
+      "mười một bang"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "hook": {
+      "from": 1,
+      "from_label": "BÊN ĐỒNG Ý: LIÊN BANG MỸ",
+      "to": 11,
+      "to_label": "BANG: CẦN MỌI BÊN"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Nhiều người ấn ghi âm, hy vọng ổn, rồi chuyển tiếp nguyên văn điều AI viết. Tốt hơn là coi ghi chú là bản nháp: xin phép trước, kiểm tra sau.",
+     "say": "Hầu hết mọi người ấn ghi âm, hy vọng ổn, rồi chuyển tiếp nguyên văn ghi chú của AI mà không kiểm tra.",
      "title": "HAI THÓI QUEN",
      "left": {
       "title": "Ghi rồi hy vọng",
@@ -45,139 +58,264 @@
      "right": {
       "title": "Hỏi rồi kiểm",
       "items": [
-       "Xin phép trước",
+       "Hỏi trước",
        "Coi là bản nháp",
        "Kiểm rồi mới gửi"
       ]
      },
      "bad_left": true,
      "beats": [
-      "ghi âm",
-      "bản nháp"
+      "ấn ghi âm",
+      "hy vọng ổn",
+      "chuyển tiếp"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Cách sửa là một quy trình bốn bước, dùng được trước, trong và sau mọi cuộc họp.",
+     "value": "4 BƯỚC",
+     "label": "hỏi, nhắc, kiểm, chia sẻ",
+     "beats": [
+      "bốn bước",
+      "trước",
+      "sau"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Bốn bước. Hỏi mọi người trước khi AI nghe. Đưa chương trình, quyết định, người phụ trách và hạn chót vào lời nhắc. Đối chiếu tên và con số với bản chép lời. Chỉ chia sẻ điều đã được đồng ý.",
+     "say": "Bốn bước: hỏi mọi người trước, nhắc kèm chi tiết, kiểm tra bản chép lời, và chỉ chia sẻ điều đã đồng ý.",
      "title": "4 BƯỚC",
      "items": [
       "Hỏi mọi người trước",
-      "Lời nhắc có đủ thông tin",
-      "Đối chiếu bản chép lời",
+      "Nhắc kèm chi tiết",
+      "Kiểm tra bản chép lời",
       "Chỉ chia sẻ điều đã đồng ý"
      ],
      "beats": [
-      "chương trình họp",
-      "bản chép lời",
-      "chia sẻ"
+      "hỏi mọi người",
+      "kiểm tra bản chép lời",
+      "chỉ chia sẻ"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Mỗi bước chặn một vấn đề khác nhau: sự đồng ý, ghi chú mơ hồ, sự thật sai, và chia sẻ quá mức sau họp.",
+     "title": "MỖI BƯỚC CHẶN GÌ",
+     "nodes": [
+      "Hỏi: sự đồng ý",
+      "Nhắc: ghi chú mơ hồ",
+      "Kiểm: sự thật sai",
+      "Chia sẻ: lộ quá mức"
+     ],
+     "caption": "Mỗi bước một vấn đề",
+     "beats": [
+      "sự đồng ý",
+      "sự thật sai",
+      "chia sẻ quá mức"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
    ]
   },
   {
-   "title": "Hỏi trước",
+   "title": "Bước 1: hỏi trước",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Bước một: hỏi trước khi AI nghe. Nói rõ cuộc họp đang được ghi âm và chép lời, và vì sao. Rồi chờ câu trả lời. Im lặng chưa phải là đồng ý.",
+     "say": "Bước một: hỏi trước khi AI nghe. Hãy nói rằng nó ghi âm và chép lời cuộc gọi, và nói lý do.",
      "tag": "BƯỚC 1: HỎI TRƯỚC",
      "text": "Nói cho họ biết. Rồi chờ một lời đồng ý.",
      "beats": [
-      "ghi âm",
-      "chờ"
+      "bước một",
+      "ghi âm và chép lời",
+      "lý do"
      ],
      "src": "https://www.law.cornell.edu/uscode/text/18/2511"
     },
     {
-     "v": "stat",
-     "say": "Vì sao điều này quan trọng? Ở Mỹ, luật liên bang cần sự đồng ý của ít nhất một bên. Nhưng theo một hướng dẫn của báo chí, khoảng 11 bang chủ yếu yêu cầu mọi bên đều đồng ý.",
-     "value": "KHOẢNG 11",
-     "label": "bang của Mỹ chủ yếu yêu cầu mọi bên đồng ý",
+     "id": "s07",
+     "v": "points",
+     "say": "Rồi chờ câu trả lời. Im lặng trong một cuộc họp đông người không phải là lời đồng ý rõ ràng.",
+     "title": "CÁCH HỎI",
+     "items": [
+      "Nói là AI đang bật",
+      "Nói lý do",
+      "Chờ câu trả lời",
+      "Im lặng không phải đồng ý"
+     ],
      "beats": [
-      "liên bang",
-      "11 bang"
+      "chờ",
+      "im lặng",
+      "đồng ý rõ ràng"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "id": "s08",
+     "v": "stat",
+     "say": "Vì sao quan trọng? Luật liên bang Mỹ cần sự đồng ý của ít nhất một bên trong cuộc gọi.",
+     "value": "1 BÊN",
+     "label": "luật liên bang Mỹ: ít nhất một bên đồng ý",
+     "beats": [
+      "vì sao",
+      "luật liên bang",
+      "một bên"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Nhưng một hướng dẫn về tự do báo chí đếm khoảng mười một bang chủ yếu yêu cầu mọi bên đồng ý.",
+     "value": "KHOẢNG 11",
+     "label": "bang Mỹ thường cần mọi bên đồng ý",
+     "beats": [
+      "tự do báo chí",
+      "mười một bang",
+      "mọi bên"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s10",
+     "v": "compare",
+     "say": "Vậy một lời đồng ý có thể đủ ở nơi này, còn nơi khác cần lời đồng ý của từng người một.",
+     "title": "HAI KIỂU QUY ĐỊNH",
+     "left": {
+      "title": "Một bên đồng ý",
+      "items": [
+       "Một người đồng ý",
+       "Mức nền liên bang",
+       "Không đâu cũng vậy"
+      ]
+     },
+     "right": {
+      "title": "Mọi bên đồng ý",
+      "items": [
+       "Mọi người đồng ý",
+       "Khoảng 11 bang",
+       "Một người từ chối là dừng"
+      ]
+     },
+     "beats": [
+      "một lời đồng ý",
+      "nơi khác",
+      "từng người"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "id": "s11",
      "v": "flow",
-     "say": "Cuộc họp vượt biên giới. Mọi người vào từ nhiều bang và nhiều nước. Một hướng dẫn khuyên: chưa chắc thì theo quy tắc chặt hơn. Tòa án còn không thống nhất luật nơi nào được áp dụng.",
+     "say": "Mọi người vào họp từ nhiều bang và nhiều nước. Khi còn nghi ngờ, một hướng dẫn khuyên theo quy tắc chặt hơn.",
      "title": "LUẬT KHÁC NHAU THEO NƠI",
      "nodes": [
-      "Mọi người vào từ nhiều nơi",
-      "Luật có thể khác nhau",
+      "Người dự từ nhiều nơi",
+      "Quy định có thể khác",
       "Theo quy tắc chặt hơn"
      ],
-     "caption": "Luật khác nhau theo nơi. Đây không phải tư vấn pháp lý",
+     "caption": "Luật khác nhau theo nơi. Không phải tư vấn pháp lý",
      "beats": [
       "nhiều bang",
+      "khi còn nghi ngờ",
       "chặt hơn"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "So sánh hai cách mở đầu. Bật AI mà không nói gì khiến mọi người phải đoán. Một dòng trong lời mời và một câu nói lúc bắt đầu giúp mọi người có thể nói có hoặc không.",
+     "say": "So sánh hai cách mở đầu. Mở lặng lẽ khiến mọi người phải đoán. Mở rõ ràng cho mỗi người nói đồng ý hay không.",
      "title": "HAI CÁCH MỞ ĐẦU",
      "left": {
-      "title": "Bật im lặng",
+      "title": "Mở lặng lẽ",
       "items": [
-       "AI vào không báo",
-       "Không ai được nói",
+       "AI vào lặng lẽ",
+       "Không ai được báo",
        "Có người biết sau"
       ]
      },
      "right": {
-      "title": "Mở đầu rõ ràng",
+      "title": "Mở rõ ràng",
       "items": [
-       "Một dòng trong lời mời",
-       "Nói thành tiếng",
-       "Mời mọi người phản đối"
+       "Một dòng trong thư mời",
+       "Nói thành lời",
+       "Mời phản đối"
       ]
      },
      "bad_left": true,
      "beats": [
-      "đoán",
-      "lời mời"
+      "mở lặng lẽ",
+      "phải đoán",
+      "mở rõ ràng"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s13",
      "v": "terminal",
-     "say": "Đây là câu bạn có thể nói. Hôm nay tôi muốn dùng AI ghi chú. Nó sẽ ghi âm và chép lời cuộc họp, và tôi sẽ gửi ghi chú cho các bạn. Có ai phản đối không?",
-     "title": "CÂU MẪU",
+     "say": "Đây là một câu bạn có thể nói: tôi muốn dùng một trợ lý ghi chú AI trong buổi họp này.",
+     "title": "MỘT CÂU MẪU",
      "nodes": [
-      "Nói AI đang bật",
-      "Nói nó ghi gì",
-      "Hỏi có ai phản đối"
+      "Nói AI đang bật"
      ],
-     "caption": "Cách diễn đạt là gợi ý của chúng tôi",
+     "caption": "Câu chữ là gợi ý của chúng tôi",
      "beats": [
-      "phản đối",
-      "chép lời"
+      "câu bạn có thể nói",
+      "ghi chú AI",
+      "buổi họp này"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Hôm nay tôi muốn dùng AI ghi chú."
-       },
-       {
-        "out": "Nó ghi âm và chép lời cuộc họp."
-       },
-       {
-        "out": "Tôi sẽ gửi ghi chú cho các bạn. Có ai phản đối không?"
+        "out": "Tôi muốn dùng trợ lý ghi chú AI trong buổi họp này."
        }
       ]
      },
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s14",
+     "v": "terminal",
+     "say": "Rồi nói thêm: nó sẽ ghi âm và chép lời cuộc gọi. Tôi sẽ chia sẻ ghi chú. Có ai phản đối không?",
+     "title": "MỘT CÂU MẪU",
+     "nodes": [
+      "Nói nó ghi gì",
+      "Hỏi có ai phản đối"
+     ],
+     "caption": "Câu chữ là gợi ý của chúng tôi",
+     "beats": [
+      "ghi âm và chép lời",
+      "chia sẻ ghi chú",
+      "phản đối"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Nó sẽ ghi âm và chép lời cuộc gọi."
+       },
+       {
+        "out": "Tôi sẽ chia sẻ ghi chú. Có ai phản đối không?"
+       }
+      ]
+     },
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "id": "s15",
      "v": "points",
-     "say": "Nếu ai đó nói không, hãy tôn trọng. Tắt công cụ và ghi chú bằng tay. Đừng gây áp lực. Nếu cần mọi người đồng ý thì một người từ chối là dừng ghi âm. Chưa chắc thì hỏi pháp chế hoặc nhân sự.",
+     "say": "Nếu ai nói không, hãy dừng ghi âm, ghi chú bằng tay và đừng ép họ. Chưa chắc thì hỏi pháp chế hoặc nhân sự.",
      "title": "NẾU AI ĐÓ NÓI KHÔNG",
      "items": [
       "Dừng ghi âm",
@@ -186,7 +324,7 @@
       "Chưa chắc: hỏi pháp chế, nhân sự"
      ],
      "beats": [
-      "không",
+      "nói không",
       "bằng tay",
       "pháp chế"
      ],
@@ -195,145 +333,239 @@
    ]
   },
   {
-   "title": "Viết lời nhắc",
+   "title": "Bước 2: viết lời nhắc",
    "scenes": [
     {
+     "id": "s16",
      "v": "quote",
-     "say": "Bước hai: viết lời nhắc. Hướng dẫn của Anthropic có một phép thử: đưa lời nhắc cho một đồng nghiệp ít biết về việc này. Nếu họ thấy rối, AI cũng sẽ rối.",
+     "say": "Bước hai: viết lời nhắc. Ghi chú chỉ tốt bằng những gì bạn yêu cầu.",
      "tag": "BƯỚC 2: LỜI NHẮC",
-     "text": "Đồng nghiệp mới có hiểu được không?",
+     "text": "Ghi chú chỉ tốt bằng yêu cầu.",
+     "beats": [
+      "bước hai",
+      "lời nhắc",
+      "những gì bạn yêu cầu"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s17",
+     "v": "points",
+     "say": "Hướng dẫn của Anthropic đưa ra một phép thử: cho đồng nghiệp ít ngữ cảnh xem lời nhắc. Họ rối thì AI cũng rối.",
+     "title": "PHÉP THỬ ĐỒNG NGHIỆP",
+     "items": [
+      "Cho đồng nghiệp xem",
+      "Họ ít ngữ cảnh",
+      "Họ rối? AI cũng rối"
+     ],
      "beats": [
       "đồng nghiệp",
+      "ít ngữ cảnh",
       "rối"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "points",
-     "say": "Hãy đưa bốn thứ. Chương trình họp, để chủ đề có tên. Quyết định, tức điều đã thống nhất. Người phụ trách, ai làm gì. Và hạn chót, làm xong khi nào.",
-     "title": "LỜI NHẮC CẦN GÌ",
-     "items": [
-      "Chương trình: các chủ đề",
-      "Quyết định: điều đã thống nhất",
-      "Người phụ trách: ai làm gì",
-      "Hạn chót: khi nào xong"
-     ],
+     "id": "s18",
+     "v": "stat",
+     "say": "Vậy hãy đưa AI bốn thứ: chương trình họp, các quyết định, người phụ trách và hạn chót.",
+     "value": "4 THỨ",
+     "label": "chương trình, quyết định, người phụ trách, hạn chót",
      "beats": [
-      "chương trình",
+      "bốn thứ",
+      "quyết định",
       "hạn chót"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
-     "v": "terminal",
-     "say": "Đây là lời nhắc để chép. Chương trình trước. Rồi yêu cầu quyết định, và việc cần làm kèm người phụ trách và ngày. Chưa ai nhắc tới thì bảo nó ghi chưa nói rõ.",
-     "title": "LỜI NHẮC ĐỂ CHÉP",
+     "id": "s19",
+     "v": "flow",
+     "say": "Mỗi thứ trả lời một câu hỏi: đã bàn gì, đã thống nhất gì, ai làm, và làm trước khi nào.",
+     "title": "ĐƯA GÌ VÀO",
      "nodes": [
-      "Chương trình trước",
-      "Việc kèm người, ngày",
-      "Chưa nói rõ"
+      "Chương trình: đã bàn gì",
+      "Quyết định: thống nhất gì",
+      "Người phụ trách: ai làm",
+      "Hạn chót: trước khi nào"
      ],
-     "caption": "Chép nguyên văn, rồi sửa cho hợp",
+     "caption": "Bốn câu hỏi, bốn câu trả lời",
      "beats": [
-      "chưa nói rõ",
-      "trích"
+      "đã bàn gì",
+      "ai làm",
+      "trước khi nào"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s20",
+     "v": "terminal",
+     "say": "Đây là lời nhắc để sao chép. Bắt đầu bằng chương trình họp: ngân sách, ngày ra mắt và tuyển người.",
+     "title": "LỜI NHẮC ĐỂ SAO CHÉP",
+     "nodes": [
+      "Chương trình trước"
+     ],
+     "caption": "Sao chép rồi chỉnh lại",
+     "beats": [
+      "lời nhắc để sao chép",
+      "chương trình",
+      "tuyển người"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
         "out": "Chương trình: ngân sách, ngày ra mắt, tuyển người."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s21",
+     "v": "terminal",
+     "say": "Rồi yêu cầu các quyết định, rồi hành động, mỗi mục có người phụ trách và hạn chót, kèm một câu trích.",
+     "title": "LỜI NHẮC ĐỂ SAO CHÉP",
+     "nodes": [
+      "Quyết định",
+      "Hành động: người, ngày"
+     ],
+     "caption": "Sao chép rồi chỉnh lại",
+     "beats": [
+      "quyết định",
+      "người phụ trách và hạn chót",
+      "câu trích"
+     ],
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Liệt kê: 1) quyết định 2) hành động kèm người và hạn."
        },
        {
-        "out": "Liệt kê: 1) quyết định 2) việc cần làm, kèm người và hạn."
-       },
-       {
-        "out": "Với mỗi mục, trích dòng trong bản chép lời."
-       },
-       {
-        "out": "Chưa ai nói người hay ngày thì ghi: chưa nói rõ."
+        "out": "Trích câu làm căn cứ cho từng mục."
        }
       ]
      },
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "flow",
-     "say": "Cấu trúc cũng giúp. Đặt bản chép lời ở đầu lời nhắc, câu hỏi ở dưới. Bọc từng phần trong thẻ riêng để AI không nhầm bản chép lời với chỉ dẫn.",
-     "title": "CẤU TRÚC LỜI NHẮC",
-     "nodes": [
-      "Bản chép lời, ở đầu",
-      "Quy tắc ở dưới",
-      "Câu hỏi đặt cuối"
-     ],
-     "caption": "Mỗi phần một thẻ riêng",
+     "id": "s22",
+     "v": "quote",
+     "say": "Thêm một quy tắc nữa: nếu không ai nói người phụ trách hay ngày, AI hãy viết chưa nêu.",
+     "tag": "CHO PHÉP CHƯA NÊU",
+     "text": "Thiếu? Hãy viết: chưa nêu.",
      "beats": [
-      "đầu",
-      "thẻ riêng"
+      "một quy tắc nữa",
+      "người phụ trách hay ngày",
+      "chưa nêu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s23",
+     "v": "stat",
+     "say": "Hướng dẫn của Anthropic nói cho phép câu trả lời tôi không biết có thể giảm mạnh thông tin sai.",
+     "value": "TÔI KHÔNG BIẾT",
+     "label": "cho phép câu này có thể giảm mạnh thông tin sai",
+     "beats": [
+      "tôi không biết",
+      "giảm mạnh",
+      "thông tin sai"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s24",
+     "v": "flow",
+     "say": "Cấu trúc cũng giúp. Đặt bản chép lời ở trên trong thẻ riêng, quy tắc bên dưới, và câu hỏi ở cuối.",
+     "title": "BỐ CỤC LỜI NHẮC",
+     "nodes": [
+      "Chép lời, trong thẻ, ở trên",
+      "Quy tắc bên dưới",
+      "Câu hỏi ở cuối"
+     ],
+     "caption": "Mỗi phần một thẻ",
+     "beats": [
+      "bản chép lời ở trên",
+      "thẻ riêng",
+      "câu hỏi ở cuối"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s25",
      "v": "compare",
-     "say": "So sánh một yêu cầu mơ hồ với một yêu cầu rõ. Tóm tắt cuộc họp này sẽ cho một bản tóm tắt lỏng lẻo. Lời nhắc rõ nêu chương trình, định dạng và cách xử lý chỗ còn thiếu.",
+     "say": "So sánh yêu cầu mơ hồ với yêu cầu rõ. Tóm tắt cái này chỉ ra bản tóm tắt lỏng lẻo, tự đoán chỗ thiếu.",
      "title": "MƠ HỒ HAY RÕ",
      "left": {
       "title": "Yêu cầu mơ hồ",
       "items": [
-       "Tóm tắt giúp tôi",
-       "Không có chương trình",
-       "AI tự đoán chỗ thiếu"
+       "Tóm tắt cái này",
+       "Không nêu chương trình",
+       "Tự đoán chỗ thiếu"
       ]
      },
      "right": {
       "title": "Yêu cầu rõ",
       "items": [
-       "Có chương trình",
-       "Có định dạng",
-       "Thiếu: chưa nói rõ"
+       "Nêu chương trình",
+       "Nói rõ định dạng",
+       "Chỗ thiếu: chưa nêu"
       ]
      },
      "bad_left": true,
      "beats": [
-      "mơ hồ",
-      "định dạng"
+      "yêu cầu mơ hồ",
+      "lỏng lẻo",
+      "tự đoán chỗ thiếu"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    },
-    {
-     "v": "quote",
-     "say": "Hãy cho phép nó nói là không biết. Hướng dẫn của Anthropic nói cho phép nói không biết có thể giảm mạnh thông tin sai. Vì vậy, hạn chót còn thiếu phải ghi là chưa nói rõ, không phải đoán.",
-     "tag": "CHO PHÉP CHƯA NÓI RÕ",
-     "text": "Thiếu thì ghi: chưa nói rõ.",
-     "beats": [
-      "cho phép",
-      "đoán"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Kiểm tra",
+   "title": "Bước 3: kiểm tra",
    "scenes": [
     {
+     "id": "s26",
      "v": "quote",
-     "say": "Bước ba: đối chiếu ghi chú với bản chép lời. AI có thể nghe nhầm một cái tên, dời một ngày, hay giao việc cho nhầm người. Đó là những lỗi nhỏ, và chính chúng dễ lọt qua.",
+     "say": "Bước ba: đối chiếu ghi chú với bản chép lời. AI có thể nghe sai một cái tên hoặc dời một ngày.",
      "tag": "BƯỚC 3: KIỂM TRA",
-     "text": "Cùng tên. Cùng con số. Cùng ngày.",
+     "text": "Cùng tên. Cùng số. Cùng ngày.",
      "beats": [
-      "cái tên",
-      "nhầm người"
+      "bước ba",
+      "nghe sai một cái tên",
+      "dời một ngày"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s27",
+     "v": "points",
+     "say": "Tên nghe sai, ngày bị dời, người phụ trách sai: những lỗi nhỏ như vậy là thứ dễ lọt qua nhất.",
+     "title": "LỖI NHỎ",
+     "items": [
+      "Tên nghe sai",
+      "Ngày bị dời",
+      "Sai người phụ trách"
+     ],
+     "beats": [
+      "tên nghe sai",
+      "người phụ trách sai",
+      "lọt qua"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s28",
      "v": "compare",
-     "say": "Đây là ví dụ bịa. Ghi chú nói Minh phụ trách báo cáo, hạn thứ Sáu, ngân sách đã duyệt. Bản chép lời nói Minh Anh, không có ngày, ngân sách mới chỉ được bàn. Ba lỗi nhỏ.",
-     "title": "VÍ DỤ BỊA ĐỂ MINH HỌA",
+     "say": "Ví dụ bịa: ghi chú ghi Minh, hạn thứ Sáu, ngân sách đã duyệt. Bản chép lời nói Minh Anh, không có ngày, mới chỉ bàn.",
+     "title": "MINH HỌA TỰ BỊA",
      "left": {
-      "title": "Ghi chú AI nói",
+      "title": "Ghi chú ghi",
       "items": [
        "Minh phụ trách",
        "Hạn thứ Sáu",
@@ -344,161 +576,250 @@
       "title": "Bản chép lời nói",
       "items": [
        "Minh Anh phụ trách",
-       "Không nói ngày",
+       "Không nêu ngày",
        "Ngân sách mới bàn"
       ]
      },
      "bad_left": true,
      "beats": [
-      "Minh Anh",
-      "thứ Sáu"
+      "Minh",
+      "thứ Sáu",
+      "mới chỉ bàn"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s29",
+     "v": "stat",
+     "say": "Đó là ba lỗi nhỏ trong một ghi chú ngắn, và mỗi lỗi có thể đẩy công việc đi sai hướng.",
+     "value": "3 LỖI",
+     "label": "trong một ghi chú ngắn (ví dụ bịa)",
+     "beats": [
+      "ba lỗi nhỏ",
+      "một ghi chú ngắn",
+      "sai hướng"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s30",
      "v": "flow",
-     "say": "Một cách làm nhanh. Với mỗi việc cần làm, tìm trong bản chép lời dòng làm căn cứ. Thấy thì giữ. Không thấy thì sửa hoặc bỏ. Hướng dẫn của Anthropic cũng nói vậy: tìm một trích dẫn chứng minh, hoặc rút lại ý đó.",
-     "title": "CÁCH ĐỐI CHIẾU",
+     "say": "Một cách nhanh: chọn một việc cần làm, rồi tìm trong bản chép lời câu làm căn cứ cho nó.",
+     "title": "CÁCH KIỂM",
      "nodes": [
       "Chọn một việc cần làm",
       "Tìm trong bản chép lời",
-      "Thấy: giữ. Không: sửa/bỏ"
+      "Tìm câu làm căn cứ"
      ],
-     "caption": "Không có dòng căn cứ, không giữ",
+     "caption": "Không có căn cứ, không giữ mục",
      "beats": [
-      "tìm",
+      "cách nhanh",
+      "việc cần làm",
+      "tìm trong bản chép lời"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s31",
+     "v": "points",
+     "say": "Thấy câu đó? Giữ mục lại. Không thấy? Sửa nó, hoặc xóa nếu không có gì làm căn cứ.",
+     "title": "THẤY HAY KHÔNG",
+     "items": [
+      "Thấy: giữ lại",
+      "Không thấy: sửa",
+      "Không căn cứ: xóa"
+     ],
+     "beats": [
+      "thấy câu",
+      "sửa nó",
+      "xóa"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s32",
+     "v": "quote",
+     "say": "Hướng dẫn của Anthropic nêu cùng ý tưởng: tìm một câu trích làm căn cứ, hoặc rút lại ý đó.",
+     "tag": "CÙNG Ý TƯỞNG",
+     "text": "Không có câu trích? Rút lại.",
+     "beats": [
+      "cùng ý tưởng",
+      "câu trích",
       "rút lại"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s33",
      "v": "terminal",
-     "say": "Bạn cũng có thể nhờ AI giúp. Dán ghi chú vào, bảo nó trích dòng bản chép lời cho từng việc và đánh dấu việc không tìm thấy. Rồi vẫn tự mở các dòng đó ra xem.",
-     "title": "NHỜ AI KIỂM LẠI",
+     "say": "Hãy để AI giúp: bảo nó trích câu làm căn cứ cho từng việc và đánh dấu chỗ thiếu. Rồi tự mở ra xem.",
+     "title": "ĐỂ AI GIÚP KIỂM",
      "nodes": [
-      "Trích từng dòng",
+      "Trích từng câu",
       "Đánh dấu chỗ thiếu",
       "Tự mở ra xem"
      ],
-     "caption": "AI hỗ trợ, bạn quyết định",
+     "caption": "AI giúp, bạn quyết",
      "beats": [
-      "trích",
-      "đánh dấu"
+      "trích câu",
+      "đánh dấu chỗ thiếu",
+      "tự mở"
      ],
      "term": {
-      "title": "ví dụ minh họa",
+      "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Với mỗi việc cần làm, trích dòng trong bản chép lời."
+        "out": "Với mỗi việc cần làm, trích câu trong bản chép lời."
        },
        {
-        "out": "Đánh dấu việc nào bạn không tìm được dòng căn cứ."
+        "out": "Đánh dấu mục nào bạn không tìm được câu."
        }
       ]
      },
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s34",
      "v": "points",
-     "say": "Hãy dành thời gian kiểm ở chỗ lỗi gây đau. Tên người và công ty. Con số và số tiền. Ngày và hạn chót. Và ai phụ trách từng việc.",
-     "title": "KIỂM CHỖ NÀO",
+     "say": "Dành thời gian kiểm tra ở nơi lỗi gây hại: tên, con số, ngày tháng, và ai phụ trách từng việc.",
+     "title": "CẦN KIỂM GÌ",
      "items": [
-      "Tên người và công ty",
+      "Tên người, công ty",
       "Con số và số tiền",
       "Ngày và hạn chót",
       "Ai phụ trách từng việc"
      ],
      "beats": [
-      "Tên",
-      "số tiền",
-      "hạn chót"
+      "tên",
+      "con số",
+      "ai phụ trách"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s35",
      "v": "stat",
-     "say": "Lời nhắc tốt nhất cũng không xóa hết rủi ro. Hướng dẫn của Anthropic nói các kỹ thuật này giảm đáng kể ảo giác nhưng không loại bỏ hoàn toàn, nên luôn phải kiểm tra thông tin quan trọng.",
-     "value": "LUÔN KIỂM",
+     "say": "Lời nhắc tốt giảm ảo giác nhưng không loại bỏ hết, nên luôn kiểm tra thông tin quan trọng.",
+     "value": "KIỂM TRA",
      "label": "thông tin quan trọng, dù lời nhắc tốt",
      "beats": [
-      "rủi ro",
-      "không loại bỏ"
+      "giảm ảo giác",
+      "loại bỏ",
+      "kiểm tra"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Chia sẻ",
+   "title": "Bước 4: chia sẻ",
    "scenes": [
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Bước bốn: chỉ chia sẻ điều người dự họp đã đồng ý. Họ đồng ý với ghi chú, không phải mọi câu đã nói. Một câu đùa hay chi tiết sức khỏe có thể không nên nằm trong bản tóm tắt.",
+     "say": "Bước bốn: chỉ chia sẻ điều người dự đã đồng ý. Họ đồng ý với ghi chú, không phải với mọi lời đã nói.",
      "tag": "BƯỚC 4: CHIA SẺ",
-     "text": "Chỉ điều đã thống nhất, không phải mọi điều đã nói.",
+     "text": "Chỉ điều đã đồng ý. Không phải mọi lời đã nói.",
      "beats": [
-      "đồng ý",
-      "sức khỏe"
+      "bước bốn",
+      "đã đồng ý",
+      "mọi lời đã nói"
      ],
      "src": "https://www.law.cornell.edu/uscode/text/18/2511"
     },
     {
+     "id": "s37",
      "v": "points",
-     "say": "Trước khi gửi, đọc bản nháp để tìm bốn thứ. Điều nói ngoài biên bản. Chi tiết cá nhân. Điều đối tác nói riêng với bạn. Và mục còn ghi chưa nói rõ. Bạn là người biên tập.",
-     "title": "ĐỌC LẠI TRƯỚC KHI GỬI",
+     "say": "Một câu đùa, một chi tiết sức khỏe hay chuyện riêng có thể không nên có trong bản tóm tắt.",
+     "title": "CÓ THỂ KHÔNG NÊN CÓ",
      "items": [
-      "Điều nói ngoài biên bản",
-      "Chi tiết cá nhân",
-      "Điều đối tác nói riêng",
-      "Mục còn chưa nói rõ"
+      "Một câu đùa",
+      "Chi tiết sức khỏe",
+      "Chuyện riêng"
      ],
      "beats": [
+      "câu đùa",
+      "sức khỏe",
+      "chuyện riêng"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "id": "s38",
+     "v": "points",
+     "say": "Trước khi gửi, đọc bản nháp tìm bốn thứ có thể cần cắt. Bạn là biên tập viên.",
+     "title": "ĐỌC TRƯỚC KHI GỬI",
+     "items": [
+      "Nói ngoài lề",
+      "Thông tin cá nhân",
+      "Nói trong tin cậy",
+      "Mục đánh dấu chưa nêu"
+     ],
+     "beats": [
+      "trước khi gửi",
       "bốn thứ",
-      "biên tập"
+      "biên tập viên"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
     },
     {
+     "id": "s39",
      "v": "compare",
-     "say": "So sánh thứ được gửi đi. Bản chép lời đầy đủ chứa mọi thứ, kể cả chuyện bên lề và lỗi. Bản tóm tắt đã kiểm chỉ chứa quyết định, người phụ trách và hạn chót.",
-     "title": "GỬI THỨ GÌ",
+     "say": "Bản chép lời đầy đủ chứa mọi thứ, cả chuyện riêng và lỗi. Bản tóm tắt đã kiểm chứa quyết định, người phụ trách và ngày.",
+     "title": "GỬI RA NGOÀI GÌ",
      "left": {
       "title": "Bản chép lời đầy đủ",
       "items": [
-       "Cả chuyện bên lề",
-       "Lỗi của AI còn nguyên",
-       "Tên của tất cả mọi người"
+       "Gồm cả chuyện riêng",
+       "Lỗi thô của AI",
+       "Tên của mọi người"
       ]
      },
      "right": {
-      "title": "Bản tóm tắt đã kiểm",
+      "title": "Tóm tắt đã kiểm",
       "items": [
        "Chỉ quyết định",
-       "Người phụ trách và hạn",
-       "Có người đã duyệt"
+       "Người phụ trách, ngày",
+       "Có người xem lại"
       ]
      },
      "bad_left": true,
      "beats": [
-      "chuyện bên lề",
-      "tóm tắt"
+      "bản chép lời đầy đủ",
+      "lỗi",
+      "bản tóm tắt đã kiểm"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s40",
      "v": "flow",
-     "say": "Một luồng gửi an toàn. Soạn ghi chú. Đối chiếu với bản chép lời. Nhờ người dự họp xác nhận phần nhạy cảm. Rồi chỉ gửi cho người dự họp.",
-     "title": "LUỒNG GỬI AN TOÀN",
+     "say": "Một quy trình an toàn: soạn và kiểm, xác nhận phần nhạy cảm, rồi chỉ gửi cho người dự họp.",
+     "title": "QUY TRÌNH AN TOÀN",
      "nodes": [
-      "Soạn và đối chiếu",
+      "Soạn và kiểm",
       "Xác nhận phần nhạy cảm",
       "Chỉ gửi người dự họp"
      ],
-     "caption": "Gửi đúng người, đúng nội dung",
+     "caption": "Đúng người, đúng nội dung",
      "beats": [
-      "xác nhận",
+      "soạn và kiểm",
+      "phần nhạy cảm",
       "người dự họp"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+     "id": "s41",
+     "v": "quote",
+     "say": "Đúng người nên nhận đúng nội dung, và không hơn những gì họ đã đồng ý.",
+     "tag": "ĐÚNG NGƯỜI",
+     "text": "Đúng người. Đúng nội dung.",
+     "beats": [
+      "đúng người",
+      "đúng nội dung",
+      "không hơn"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
     }
@@ -508,67 +829,93 @@
    "title": "Đi sâu hơn",
    "scenes": [
     {
+     "id": "s42",
      "v": "title",
-     "say": "Giờ là phần chuyên sâu, cho cuộc họp ở nơi làm việc. Còn hai câu hỏi nữa: công cụ này đã được nơi làm việc của bạn cho phép chưa, và bản ghi được xử lý thế nào sau đó?",
+     "say": "Giờ đến lớp chuyên sâu cho họp công việc: công cụ đã được duyệt chưa, và bản ghi đi về đâu?",
      "lines": [
-      "CUỘC HỌP CÔNG VIỆC",
+      "HỌP CÔNG VIỆC",
       "ĐI SÂU HƠN"
      ],
-     "tag": "TẦNG CHUYÊN SÂU",
+     "tag": "LỚP CHUYÊN SÂU",
+     "beats": [
+      "chuyên sâu",
+      "được duyệt",
+      "bản ghi đi về đâu"
+     ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Nhiều nơi làm việc kiểm soát việc này. Hướng dẫn của một bang Mỹ yêu cầu cho phép trước với công cụ AI tạo sinh dùng thường xuyên, và cấm công cụ ghi chú AI trong họp video của bang. Đó là ví dụ của một chính quyền, không phải quy tắc ở mọi nơi.",
-     "title": "ĐÃ DUYỆT HAY CHƯA",
+     "say": "Hướng dẫn của bang Georgia yêu cầu cho phép trước với công cụ AI tạo sinh dùng thường xuyên.",
+     "title": "CẦN CHO PHÉP TRƯỚC?",
      "left": {
+      "title": "Công cụ chưa duyệt",
+      "items": [
+       "Chưa ai xem xét",
+       "Quy định không rõ",
+       "Không dùng cho họp mật"
+      ]
+     },
+     "right": {
       "title": "Công cụ đã duyệt",
       "items": [
        "Nơi làm việc cho phép",
        "Quy định đã rõ",
-       "Điều khoản dữ liệu đã xem"
-      ]
-     },
-     "right": {
-      "title": "Công cụ chưa duyệt",
-      "items": [
-       "Chưa ai xem xét",
-       "Quy định chưa rõ",
-       "Không dùng cho họp mật"
+       "Đã xem điều khoản dữ liệu"
       ]
      },
      "bad_left": true,
      "beats": [
-      "một bang",
-      "cấm"
+      "Georgia",
+      "cho phép trước",
+      "thường xuyên"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s44",
+     "v": "quote",
+     "say": "Hướng dẫn gọi việc dùng trái phép là nghiêm cấm, và cấm công cụ ghi chú AI trong họp video của bang.",
+     "tag": "QUY ĐỊNH CỦA MỘT CHÍNH QUYỀN",
+     "text": "Không dùng ghi chú AI trong họp video của bang.",
+     "beats": [
+      "nghiêm cấm",
+      "ghi chú AI",
+      "họp video"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "id": "s45",
      "v": "points",
-     "say": "Vì vậy, đừng đưa cuộc họp bí mật vào công cụ mà nơi làm việc chưa duyệt. Gồm việc pháp lý, nhân sự, bí mật khách hàng và kế hoạch chưa công bố. Chưa chắc thì hỏi bộ phận công nghệ trước.",
-     "title": "HỌP BÍ MẬT",
+     "say": "Đừng đưa họp mật vào công cụ chưa duyệt: pháp chế, nhân sự, bí mật khách hàng, kế hoạch chưa công bố. Chưa chắc thì hỏi IT hoặc bảo mật.",
+     "title": "HỌP BẢO MẬT",
      "items": [
-      "Việc pháp lý và nhân sự",
-      "Bí mật của khách hàng",
+      "Việc pháp chế, nhân sự",
+      "Bí mật khách hàng",
       "Kế hoạch chưa công bố",
-      "Chưa chắc: hỏi IT, an ninh"
+      "Chưa chắc: hỏi IT, bảo mật"
      ],
      "beats": [
-      "bí mật",
-      "an ninh"
+      "họp mật",
+      "bí mật khách hàng",
+      "IT hoặc bảo mật"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "stat",
-     "say": "Bản ghi cũng có thể trở thành hồ sơ. Hướng dẫn của một bang Mỹ nói bản ghi và bản chép lời cuộc họp thành hồ sơ công và chịu quy định lưu trữ. Hãy biết nơi làm việc của bạn xử lý chúng ra sao.",
+     "say": "Bản ghi có thể thành hồ sơ. Georgia nói bản ghi và bản chép lời họp thành hồ sơ công và có quy định lưu trữ.",
      "value": "HỒ SƠ",
      "label": "bản ghi và bản chép lời có thể phải lưu theo quy định",
      "beats": [
+      "thành hồ sơ",
       "hồ sơ công",
       "lưu trữ"
      ],
@@ -576,35 +923,39 @@
      "layer": "expert"
     },
     {
+     "id": "s47",
      "v": "flow",
-     "say": "Những câu hỏi dành cho mọi công cụ. Âm thanh được lưu ở đâu? Trong bao lâu? Công ty có dùng nó để huấn luyện mô hình không? Và bạn có xóa được không?",
+     "say": "Hãy hỏi mọi công cụ: âm thanh lưu ở đâu, trong bao lâu, có dùng để huấn luyện không, và có xóa được không?",
      "title": "HỎI VỀ MỌI CÔNG CỤ",
      "nodes": [
       "Lưu ở đâu?",
       "Trong bao lâu?",
-      "Huấn luyện? Xóa được không?"
+      "Dùng để huấn luyện?",
+      "Tôi xóa được không?"
      ],
      "caption": "Đọc điều khoản trước khi dùng",
      "beats": [
-      "ở đâu",
-      "huấn luyện"
+      "lưu ở đâu",
+      "trong bao lâu",
+      "xóa được"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "points",
-     "say": "Giới hạn trung thực. Đây không phải tư vấn pháp lý, và luật khác nhau theo nơi. Quy tắc về nhân viên, sức khỏe hay khách hàng có thể chặt hơn. Bản tóm tắt AI chỉ bổ sung cho con người, không thay thế.",
-     "title": "GIỚI HẠN TRUNG THỰC",
+     "say": "Giới hạn thẳng thắn: đây không phải tư vấn pháp lý, luật khác nhau theo nơi, và AI chỉ bổ sung cho phán đoán của con người, không thay thế.",
+     "title": "GIỚI HẠN",
      "items": [
       "Không phải tư vấn pháp lý",
       "Luật khác nhau theo nơi",
-      "Có thể có quy tắc chặt hơn",
       "AI bổ sung, không thay thế"
      ],
      "beats": [
       "tư vấn pháp lý",
-      "thay thế"
+      "khác nhau theo nơi",
+      "bổ sung"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
      "layer": "expert"
@@ -612,60 +963,74 @@
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Từ nay, mọi người đã đồng ý với ghi chú AI của bạn",
    "scenes": [
     {
-     "v": "points",
-     "say": "Tóm lại. Hỏi mọi người trước khi AI nghe. Đưa chương trình họp, quyết định, người phụ trách và hạn chót vào lời nhắc. Đối chiếu tên và con số với bản chép lời. Chỉ chia sẻ điều người dự họp đã đồng ý.",
+     "id": "s49",
+     "v": "quote",
+     "say": "Tập sau: chọn đúng mô hình AI cho việc của bạn. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tiếp: chọn mô hình AI phù hợp",
+     "beats": [
+      "tập sau",
+      "mô hình AI",
+      "đăng ký"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Tóm lại: hỏi mọi người trước, nhắc kèm chi tiết, kiểm tra bản chép lời, và chỉ chia sẻ điều đã đồng ý.",
      "title": "TÓM TẮT",
-     "items": [
+     "nodes": [
       "Hỏi mọi người trước",
-      "Chương trình, người, hạn",
-      "Đối chiếu bản chép lời",
+      "Nhắc kèm chi tiết",
+      "Kiểm tra bản chép lời",
       "Chỉ chia sẻ điều đã đồng ý"
      ],
+     "caption": "Hỏi, nhắc, kiểm, chia sẻ",
      "beats": [
-      "Hỏi mọi người",
-      "chia sẻ"
+      "tóm lại",
+      "kiểm tra bản chép lời",
+      "chỉ chia sẻ"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "flow",
-     "say": "Hãy nghĩ theo ba lúc: trước, trong và sau. Trước: hỏi, và xem công cụ đã được duyệt chưa. Trong: nói thành tiếng. Sau: kiểm tra, rồi mới chia sẻ.",
-     "title": "TRƯỚC, TRONG, SAU",
-     "nodes": [
-      "Trước: hỏi, xem công cụ",
-      "Trong: nói thành tiếng",
-      "Sau: kiểm rồi chia sẻ"
+     "id": "s51",
+     "v": "points",
+     "say": "Hãy thử trước cuộc họp tới: viết câu mở đầu, lưu lời nhắc của bạn, và kiểm tra ghi chú trước khi gửi.",
+     "title": "THỬ NGAY",
+     "items": [
+      "Viết câu mở đầu",
+      "Lưu lời nhắc",
+      "Kiểm trước khi gửi"
      ],
-     "caption": "Họp bí mật: chỉ dùng công cụ đã duyệt",
      "beats": [
-      "trước",
-      "sau"
+      "câu mở đầu",
+      "lưu lời nhắc",
+      "kiểm tra ghi chú"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
     },
     {
-     "v": "points",
-     "say": "Vậy ai đã đồng ý cho AI nghe? Giờ câu trả lời là mọi người, và bạn đã kiểm tra. Làm ngay trước cuộc họp tới: viết câu mở đầu của bạn và lưu lại lời nhắc.",
-     "title": "LÀM NGAY",
-     "items": [
-      "Viết câu mở đầu của bạn",
-      "Lưu lời nhắc",
-      "Chọn công cụ nơi làm việc đã duyệt",
-      "Kiểm tra ghi chú trước khi gửi"
-     ],
+     "id": "s52",
+     "v": "quote",
+     "say": "Một lời đồng ý có thể hợp pháp, nhưng ở cuộc họp tới, hỏi mọi người và kiểm từng dòng sẽ tạo niềm tin.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "Hỏi mọi người. Kiểm từng dòng.",
      "beats": [
-      "AI nghe",
-      "mọi người"
+      "một lời đồng ý",
+      "hỏi mọi người",
+      "niềm tin"
      ],
-     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     }
    ]
   }
  ],
- "format": "explainer",
+ "format": "mistakes",
  "value_types": [
   "decision_framework",
   "checklist",

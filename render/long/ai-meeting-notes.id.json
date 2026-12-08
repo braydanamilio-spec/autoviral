@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Pengantar",
+   "title": "Satu setuju atau semua setuju",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Siapa yang setuju AI ikut mendengarkan? Jangan pernah anggap boleh. Catatan rapat dari AI sangat membantu, tapi hanya kalau kamu minta izin dulu, menulis prompt yang jelas, dan mengecek hasilnya. Ini rutinitas empat langkahnya.",
+     "say": "Apakah satu persetujuan cukup saat AI mendengarkan rapatmu? Hukum federal AS bilang cukup, tapi sekitar sebelas negara bagian minta semua pihak.",
      "lines": [
-      "SIAPA SETUJU",
-      "AI IKUT MENDENGAR?"
+      "1 SETUJU ATAU SEMUA?",
+      "SIAPA IZINKAN AI?"
      ],
      "tag": "CATATAN RAPAT AI",
-     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+     "beats": [
+      "satu persetujuan cukup",
+      "Hukum federal",
+      "sebelas negara bagian"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+     "hook": {
+      "from": 1,
+      "from_label": "SATU PIHAK: HUKUM FEDERAL AS",
+      "to": 11,
+      "to_label": "NEGARA BAGIAN: SEMUA SETUJU"
+     }
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Kebanyakan orang begini: tekan rekam, berharap yang terbaik, lalu meneruskan apa pun yang ditulis AI. Kebiasaan yang lebih baik: anggap catatan itu draf yang butuh persetujuan sebelumnya dan pengecekan sesudahnya.",
+     "say": "Kebanyakan orang menekan rekam, berharap aman, lalu meneruskan tulisan AI begitu saja tanpa dicek.",
      "title": "DUA KEBIASAAN",
      "left": {
       "title": "Rekam dan berharap",
@@ -52,191 +65,351 @@
      },
      "bad_left": true,
      "beats": [
-      "tekan rekam",
-      "draf"
+      "menekan rekam",
+      "berharap aman",
+      "meneruskan"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Solusinya rutinitas empat langkah, untuk sebelum, selama, dan sesudah setiap rapat.",
+     "value": "4 LANGKAH",
+     "label": "izin, prompt, cek, bagikan",
+     "beats": [
+      "empat langkah",
+      "sebelum",
+      "sesudah"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Rutinitasnya empat langkah. Tanya semua orang sebelum AI mendengarkan. Masukkan agenda, keputusan, penanggung jawab, dan tenggat ke prompt. Cek nama dan angka dengan transkrip. Bagikan hanya yang disetujui peserta.",
+     "say": "Empat langkahnya: minta izin semua orang, prompt dengan detail, cek transkrip, dan bagikan hanya yang disepakati.",
      "title": "4 LANGKAH",
      "items": [
-      "Tanya semua orang dulu",
+      "Minta izin semua orang",
       "Prompt dengan detail",
       "Cek transkripnya",
-      "Bagikan yang disetujui saja"
+      "Bagikan yang disepakati"
      ],
      "beats": [
-      "agenda",
-      "transkrip",
-      "Bagikan"
+      "izin semua orang",
+      "cek transkrip",
+      "hanya yang disepakati"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Tiap langkah menghentikan masalah berbeda: tanpa izin, catatan kabur, fakta salah, dan terlalu banyak dibagikan.",
+     "title": "APA YANG DICEGAH",
+     "nodes": [
+      "Izin: persetujuan",
+      "Prompt: catatan kabur",
+      "Cek: fakta salah",
+      "Bagikan: terlalu terbuka"
+     ],
+     "caption": "Satu masalah per langkah",
+     "beats": [
+      "tanpa izin",
+      "fakta salah",
+      "terlalu banyak dibagikan"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     }
    ]
   },
   {
-   "title": "Tanya dulu",
+   "title": "Langkah 1: izin dulu",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Langkah satu: tanya sebelum AI mendengarkan. Beri tahu bahwa rapat direkam dan ditranskripsi, dan alasannya. Lalu tunggu jawaban. Diam di rapat yang ramai bukan ya yang jelas.",
-     "tag": "LANGKAH 1: TANYA DULU",
+     "say": "Langkah satu: minta izin sebelum AI mendengarkan. Beri tahu bahwa AI merekam dan mentranskripsi, dan alasannya.",
+     "tag": "LANGKAH 1: IZIN DULU",
      "text": "Beri tahu. Lalu tunggu jawaban ya.",
      "beats": [
-      "direkam",
-      "tunggu"
+      "Langkah satu",
+      "merekam dan mentranskripsi",
+      "alasannya"
      ],
      "src": "https://www.law.cornell.edu/uscode/text/18/2511"
     },
     {
-     "v": "stat",
-     "say": "Kenapa penting? Di Amerika Serikat, hukum federal butuh persetujuan minimal satu pihak. Tapi menurut satu panduan kebebasan pers, sekitar 11 negara bagian pada dasarnya mewajibkan semua pihak setuju.",
-     "value": "SEKITAR 11",
-     "label": "negara bagian AS yang umumnya wajib izin semua pihak",
+     "id": "s07",
+     "v": "points",
+     "say": "Lalu tunggu jawaban. Diam di rapat yang ramai bukan persetujuan yang jelas.",
+     "title": "CARA MEMINTA IZIN",
+     "items": [
+      "Sebut AI aktif",
+      "Sebut alasannya",
+      "Tunggu jawaban",
+      "Diam bukan setuju"
+     ],
      "beats": [
-      "federal",
-      "11 negara bagian"
+      "tunggu",
+      "Diam",
+      "persetujuan yang jelas"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "id": "s08",
+     "v": "stat",
+     "say": "Mengapa penting? Hukum federal AS butuh persetujuan minimal satu pihak dalam percakapan itu.",
+     "value": "1 PIHAK",
+     "label": "Hukum federal AS: minimal satu pihak setuju",
+     "beats": [
+      "Mengapa",
+      "Hukum federal",
+      "satu pihak"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Tapi satu panduan kebebasan pers menghitung sekitar sebelas negara bagian yang pada dasarnya butuh persetujuan semua pihak.",
+     "value": "SEKITAR 11",
+     "label": "Negara bagian AS yang umumnya wajib semua pihak",
+     "beats": [
+      "kebebasan pers",
+      "sebelas negara bagian",
+      "semua pihak"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s10",
+     "v": "compare",
+     "say": "Jadi satu persetujuan mungkin cukup di satu tempat, sementara tempat lain butuh persetujuan setiap orang.",
+     "title": "DUA JENIS ATURAN",
+     "left": {
+      "title": "Aturan satu pihak",
+      "items": [
+       "Satu orang setuju",
+       "Dasar hukum federal",
+       "Tidak di mana-mana"
+      ]
+     },
+     "right": {
+      "title": "Aturan semua pihak",
+      "items": [
+       "Semua setuju",
+       "Sekitar 11 negara bagian",
+       "Satu tolak, batal"
+      ]
+     },
+     "beats": [
+      "satu persetujuan",
+      "tempat lain",
+      "setiap orang"
+     ],
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "id": "s11",
      "v": "flow",
-     "say": "Rapat melintasi batas. Orang bergabung dari negara bagian dan negara berbeda. Satu panduan hukum menyarankan, kalau ragu, anggap aturan yang lebih ketat berlaku, dan pengadilan pun berbeda pendapat soal hukum tempat mana yang berlaku.",
+     "say": "Peserta bergabung dari berbagai negara bagian dan negara. Jika ragu, kata satu panduan, ikuti aturan yang lebih ketat.",
      "title": "HUKUM BEDA TIAP TEMPAT",
      "nodes": [
       "Peserta dari banyak tempat",
       "Aturan bisa berbeda",
       "Ikuti yang lebih ketat"
      ],
-     "caption": "Hukum berbeda tiap tempat. Bukan nasihat hukum",
+     "caption": "Hukum beda tiap tempat. Bukan nasihat hukum",
      "beats": [
-      "negara bagian",
-      "ketat"
+      "berbagai negara bagian",
+      "Jika ragu",
+      "lebih ketat"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s12",
      "v": "compare",
-     "say": "Bandingkan dua pembukaan. Menyalakan AI tanpa sepatah kata membuat orang menebak-nebak. Satu kalimat di undangan dan satu kalimat di awal memberi semua orang kesempatan bilang ya atau tidak.",
+     "say": "Bandingkan dua pembukaan. Awal diam-diam membuat orang menebak. Awal yang jelas memungkinkan semua bilang ya atau tidak.",
      "title": "DUA PEMBUKAAN",
      "left": {
-      "title": "Mulai diam-diam",
+      "title": "Awal diam-diam",
       "items": [
-       "AI masuk senyap",
+       "AI masuk diam-diam",
        "Tak ada yang diberi tahu",
        "Ada yang tahu belakangan"
       ]
      },
      "right": {
-      "title": "Mulai jelas",
+      "title": "Awal yang jelas",
       "items": [
-       "Satu kalimat di undangan",
-       "Ucapkan keras",
-       "Persilakan keberatan"
+       "Satu baris di undangan",
+       "Ucapkan langsung",
+       "Beri ruang keberatan"
       ]
      },
      "bad_left": true,
      "beats": [
-      "menebak-nebak",
-      "undangan"
+      "Awal diam-diam",
+      "menebak",
+      "Awal yang jelas"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s13",
      "v": "terminal",
-     "say": "Ini kalimat yang bisa kamu ucapkan. Hari ini aku mau pakai pencatat AI. Ia akan merekam dan mentranskripsi panggilan, dan catatannya kubagikan ke kalian. Ada yang keberatan?",
+     "say": "Ini kalimat yang bisa kamu ucapkan: Hari ini saya ingin memakai pencatat AI.",
      "title": "KALIMAT CONTOH",
      "nodes": [
-      "Sebut AI menyala",
-      "Sebut yang direkam",
-      "Tanya keberatan"
+      "Sebut AI aktif"
      ],
-     "caption": "Redaksinya saran kami",
+     "caption": "Kata-katanya saran kami",
      "beats": [
-      "keberatan",
-      "mentranskripsi"
+      "kalimat yang bisa kamu ucapkan",
+      "pencatat AI",
+      "Hari ini"
      ],
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Hari ini aku mau pakai pencatat AI."
-       },
-       {
-        "out": "Ia akan merekam dan mentranskripsi panggilan."
-       },
-       {
-        "out": "Catatan kubagikan. Ada yang keberatan?"
+        "out": "Hari ini saya ingin memakai pencatat AI."
        }
       ]
      },
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     },
     {
+     "id": "s14",
+     "v": "terminal",
+     "say": "Lalu tambahkan: AI akan merekam dan mentranskripsi percakapan. Saya bagikan catatannya. Ada yang keberatan?",
+     "title": "KALIMAT CONTOH",
+     "nodes": [
+      "Sebut apa yang direkam",
+      "Tanya soal keberatan"
+     ],
+     "caption": "Kata-katanya saran kami",
+     "beats": [
+      "merekam dan mentranskripsi",
+      "bagikan catatannya",
+      "keberatan"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "AI akan merekam dan mentranskripsi percakapan."
+       },
+       {
+        "out": "Saya bagikan catatannya. Ada yang keberatan?"
+       }
+      ]
+     },
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+     "id": "s15",
      "v": "points",
-     "say": "Kalau ada yang bilang tidak, hormati. Matikan alatnya, dan catat dengan tangan. Jangan menekan orangnya. Kalau aturan mewajibkan semua setuju, satu penolakan mengakhiri perekaman. Kalau ragu, tanya tim hukum atau HRD-mu.",
-     "title": "KALAU ADA YANG MENOLAK",
+     "say": "Kalau ada yang menolak, hentikan rekaman, catat manual, dan jangan menekan siapa pun. Ragu? Tanya bagian hukum atau HR.",
+     "title": "JIKA ADA YANG MENOLAK",
      "items": [
-      "Hentikan perekaman",
-      "Catat dengan tangan",
+      "Hentikan rekaman",
+      "Catat secara manual",
       "Jangan menekan siapa pun",
-      "Ragu? Tanya hukum atau HRD"
+      "Ragu? Tanya hukum atau HR"
      ],
      "beats": [
-      "tidak",
-      "tangan",
-      "hukum"
+      "menolak",
+      "catat manual",
+      "hukum atau HR"
      ],
      "src": "https://www.law.cornell.edu/uscode/text/18/2511"
     }
    ]
   },
   {
-   "title": "Tulis prompt",
+   "title": "Langkah 2: tulis prompt",
    "scenes": [
     {
+     "id": "s16",
      "v": "quote",
-     "say": "Langkah dua: tulis prompt. Catatannya hanya sebagus permintaanmu. Panduan Anthropic punya ujian: tunjukkan prompt-mu ke rekan yang minim konteks. Kalau ia bingung, AI pun akan bingung.",
+     "say": "Langkah dua: tulis prompt. Catatannya hanya sebagus apa yang kamu minta.",
      "tag": "LANGKAH 2: PROMPT",
-     "text": "Apakah rekan baru akan paham ini?",
+     "text": "Catatan sebagus permintaannya.",
      "beats": [
-      "rekan",
-      "bingung"
+      "Langkah dua",
+      "prompt",
+      "apa yang kamu minta"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s17",
      "v": "points",
-     "say": "Beri empat hal. Agenda, supaya topiknya bernama. Keputusan, apa yang disepakati. Penanggung jawab, siapa mengerjakan apa. Dan tenggat, kapan selesainya.",
-     "title": "APA YANG MASUK",
+     "say": "Panduan Anthropic menawarkan tes: tunjukkan prompt ke rekan dengan konteks minim. Bingung? AI juga akan bingung.",
+     "title": "TES REKAN KERJA",
      "items": [
-      "Agenda: topiknya",
-      "Keputusan: yang disepakati",
-      "Penanggung jawab: siapa",
-      "Tenggat: kapan"
+      "Tunjukkan ke rekan kerja",
+      "Dengan konteks minim",
+      "Bingung? AI juga"
      ],
      "beats": [
-      "Agenda",
+      "rekan",
+      "konteks minim",
+      "Bingung"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s18",
+     "v": "stat",
+     "say": "Jadi beri AI empat hal: agenda, keputusan, penanggung jawab, dan tenggat.",
+     "value": "4 HAL",
+     "label": "agenda, keputusan, penanggung jawab, tenggat",
+     "beats": [
+      "empat hal",
+      "keputusan",
       "tenggat"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s19",
+     "v": "flow",
+     "say": "Masing-masing menjawab satu pertanyaan: apa yang dibahas, apa yang disepakati, siapa yang mengerjakan, dan kapan selesai.",
+     "title": "ISI PROMPT",
+     "nodes": [
+      "Agenda: apa dibahas",
+      "Keputusan: apa disepakati",
+      "Penanggung jawab: siapa",
+      "Tenggat: kapan"
+     ],
+     "caption": "Empat pertanyaan, empat jawaban",
+     "beats": [
+      "dibahas",
+      "siapa yang mengerjakan",
+      "kapan selesai"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s20",
      "v": "terminal",
-     "say": "Ini prompt untuk disalin. Agenda dulu. Lalu minta keputusan, lalu tindakan lengkap dengan penanggung jawab dan tanggal. Dan suruh ia menulis tidak disebutkan kalau tak ada yang mengatakannya.",
+     "say": "Ini prompt untuk disalin. Mulai dengan agenda: anggaran, tanggal peluncuran, dan perekrutan.",
      "title": "PROMPT UNTUK DISALIN",
      "nodes": [
-      "Agenda dulu",
-      "Tindakan: pemilik, tanggal",
-      "Tidak disebutkan"
+      "Agenda dulu"
      ],
      "caption": "Salin, lalu sesuaikan",
      "beats": [
-      "tidak disebutkan",
-      "tindakan"
+      "prompt untuk disalin",
+      "agenda",
+      "perekrutan"
      ],
      "term": {
       "title": "ilustrasi",
@@ -244,23 +417,70 @@
       "lines": [
        {
         "out": "Agenda: anggaran, tanggal peluncuran, perekrutan."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s21",
+     "v": "terminal",
+     "say": "Lalu minta keputusan, lalu tindakan, masing-masing dengan penanggung jawab dan tenggat, didukung kutipan.",
+     "title": "PROMPT UNTUK DISALIN",
+     "nodes": [
+      "Keputusan",
+      "Tindakan dengan penanggung jawab, tanggal"
+     ],
+     "caption": "Salin, lalu sesuaikan",
+     "beats": [
+      "keputusan",
+      "penanggung jawab dan tenggat",
+      "kutipan"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Daftar: 1) keputusan 2) tindakan dengan penanggung jawab dan tenggat."
        },
        {
-        "out": "Daftar: 1) keputusan 2) tindakan + pemilik + tenggat."
-       },
-       {
-        "out": "Kutip kalimat yang mendukung tiap butir."
-       },
-       {
-        "out": "Kalau pemilik atau tanggal tak disebut, tulis: tidak disebutkan."
+        "out": "Kutip baris yang mendukung tiap butir."
        }
       ]
      },
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s22",
+     "v": "quote",
+     "say": "Tambahkan satu aturan lagi: jika tak ada yang menyebut penanggung jawab atau tanggal, AI menulis tidak disebutkan.",
+     "tag": "IZINKAN TIDAK DISEBUTKAN",
+     "text": "Kosong? Tulis: tidak disebutkan.",
+     "beats": [
+      "satu aturan lagi",
+      "penanggung jawab atau tanggal",
+      "tidak disebutkan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s23",
+     "v": "stat",
+     "say": "Panduan Anthropic menyebut, membolehkan jawaban saya tidak tahu dapat menurunkan informasi palsu secara drastis.",
+     "value": "TIDAK TAHU",
+     "label": "jika dibolehkan, informasi palsu turun drastis",
+     "beats": [
+      "saya tidak tahu",
+      "drastis",
+      "informasi palsu"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s24",
      "v": "flow",
-     "say": "Struktur juga membantu. Taruh transkrip di atas prompt dan pertanyaanmu di bawahnya. Bungkus tiap bagian dengan tag-nya sendiri, supaya AI tak mencampur transkrip dengan instruksimu.",
+     "say": "Struktur juga membantu. Taruh transkrip di atas dalam tagnya sendiri, aturanmu di bawah, dan pertanyaan terakhir.",
      "title": "TATA LETAK PROMPT",
      "nodes": [
       "Transkrip dalam tag, di atas",
@@ -269,21 +489,23 @@
      ],
      "caption": "Satu tag per bagian",
      "beats": [
-      "atas",
-      "tag-nya sendiri"
+      "transkrip di atas",
+      "tagnya sendiri",
+      "pertanyaan terakhir"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
     },
     {
+     "id": "s25",
      "v": "compare",
-     "say": "Bandingkan permintaan kabur dengan yang jelas. Rangkum rapat ini menghasilkan ringkasan longgar. Prompt yang jelas menyebut agenda, format, dan aturan untuk fakta yang hilang.",
+     "say": "Bandingkan permintaan kabur dengan yang jelas. Rangkum ini menghasilkan ringkasan longgar yang menebak bagian kosong.",
      "title": "KABUR ATAU JELAS",
      "left": {
       "title": "Permintaan kabur",
       "items": [
        "Rangkum ini",
        "Agenda tak disebut",
-       "Menebak celahnya"
+       "Menebak bagian kosong"
       ]
      },
      "right": {
@@ -291,214 +513,313 @@
       "items": [
        "Agenda disebut",
        "Format diminta",
-       "Celah: tidak disebutkan"
+       "Kosong: tidak disebutkan"
       ]
      },
      "bad_left": true,
      "beats": [
-      "kabur",
-      "format"
+      "permintaan kabur",
+      "ringkasan longgar",
+      "menebak"
      ],
      "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
-    },
-    {
-     "v": "quote",
-     "say": "Beri ia izin untuk bilang tidak tahu. Panduan Anthropic bilang membolehkan jawaban tidak tahu bisa sangat mengurangi informasi keliru. Jadi tenggat yang hilang harus tertulis tidak disebutkan, bukan tebakan.",
-     "tag": "BOLEHKAN: TIDAK DISEBUTKAN",
-     "text": "Hilang? Tulis: tidak disebutkan.",
-     "beats": [
-      "izin",
-      "tebakan"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Cek",
+   "title": "Langkah 3: cek",
    "scenes": [
     {
+     "id": "s26",
      "v": "quote",
-     "say": "Langkah tiga: cek catatan dengan transkrip. AI bisa salah dengar nama, menggeser tanggal, atau memberi tugas ke orang yang salah. Kesalahannya kecil, dan justru itu yang lolos.",
+     "say": "Langkah tiga: cek catatan dengan transkrip. AI bisa salah dengar nama atau menggeser tanggal.",
      "tag": "LANGKAH 3: CEK",
      "text": "Nama sama. Angka sama. Tanggal sama.",
      "beats": [
-      "nama",
-      "orang yang salah"
+      "Langkah tiga",
+      "salah dengar nama",
+      "menggeser tanggal"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s27",
+     "v": "points",
+     "say": "Nama salah dengar, tanggal bergeser, penanggung jawab keliru: kesalahan kecil seperti inilah yang lolos.",
+     "title": "KESALAHAN KECIL",
+     "items": [
+      "Nama salah dengar",
+      "Tanggal bergeser",
+      "Penanggung jawab keliru"
+     ],
+     "beats": [
+      "Nama salah dengar",
+      "penanggung jawab keliru",
+      "lolos"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s28",
      "v": "compare",
-     "say": "Ini contoh karangan. Catatan bilang Rina pemilik laporan, tenggat Jumat, dan anggaran disetujui. Transkrip bilang Rina Putri, tanpa tanggal, dan anggaran baru dibahas. Tiga kesalahan kecil.",
-     "title": "ILUSTRASI KARANGAN",
+     "say": "Contoh rekaan: catatan menulis Minh, tenggat Jumat, anggaran disetujui. Transkrip: Minh Anh, tanpa tanggal, baru dibahas.",
+     "title": "ILUSTRASI REKAAN",
      "left": {
-      "title": "Catatan bilang",
+      "title": "Catatan menulis",
       "items": [
-       "Rina pemiliknya",
+       "Minh penanggung jawab",
        "Tenggat Jumat",
        "Anggaran disetujui"
       ]
      },
      "right": {
-      "title": "Transkrip bilang",
+      "title": "Transkrip menyebut",
       "items": [
-       "Rina Putri pemiliknya",
+       "Minh Anh penanggung jawab",
        "Tak ada tanggal",
        "Anggaran baru dibahas"
       ]
      },
      "bad_left": true,
      "beats": [
-      "Rina Putri",
-      "Jumat"
+      "Minh",
+      "Jumat",
+      "baru dibahas"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s29",
+     "v": "stat",
+     "say": "Itu tiga kesalahan kecil dalam satu catatan pendek, dan masing-masing bisa membelokkan pekerjaan.",
+     "value": "3 KESALAHAN",
+     "label": "dalam satu catatan pendek (contoh rekaan)",
+     "beats": [
+      "tiga kesalahan kecil",
+      "satu catatan pendek",
+      "membelokkan pekerjaan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s30",
      "v": "flow",
-     "say": "Cara cepatnya. Untuk tiap butir tindakan, cari di transkrip kalimat di baliknya. Ketemu: simpan. Tak ketemu: perbaiki atau hapus. Panduan Anthropic menggambarkan ide yang sama: cari kutipan pendukung, atau tarik klaimnya.",
+     "say": "Cara cepat: pilih satu butir tindakan, lalu cari di transkrip baris yang mendasarinya.",
      "title": "CARA MENGECEK",
      "nodes": [
-      "Pilih satu butir tindakan",
+      "Pilih butir tindakan",
       "Cari di transkrip",
-      "Ketemu? Simpan. Tidak? Perbaiki atau buang"
+      "Temukan baris pendukung"
      ],
-     "caption": "Tanpa kalimat pendukung, tanpa butir",
+     "caption": "Tanpa baris pendukung, hapus butir",
      "beats": [
-      "cari",
-      "tarik"
+      "Cara cepat",
+      "butir tindakan",
+      "cari di transkrip"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s31",
+     "v": "points",
+     "say": "Baris ketemu? Pertahankan butirnya. Tidak ketemu? Perbaiki, atau hapus jika tak ada yang mendukung.",
+     "title": "KETEMU ATAU TIDAK",
+     "items": [
+      "Ketemu: pertahankan",
+      "Tidak ketemu: perbaiki",
+      "Tak ada dukungan: hapus"
+     ],
+     "beats": [
+      "Baris ketemu",
+      "Perbaiki",
+      "hapus"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s32",
+     "v": "quote",
+     "say": "Panduan Anthropic menggambarkan ide yang sama: temukan kutipan pendukung, atau tarik klaimnya.",
+     "tag": "IDE YANG SAMA",
+     "text": "Tak ada kutipan? Tarik klaimnya.",
+     "beats": [
+      "ide yang sama",
+      "kutipan pendukung",
+      "tarik klaimnya"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s33",
      "v": "terminal",
-     "say": "Kamu bisa minta AI membantu. Tempel catatannya, suruh ia mengutip kalimat transkrip untuk tiap tindakan dan menandai yang tak ia temukan. Lalu tetap buka sendiri kalimat-kalimatnya.",
-     "title": "BIARKAN AI BANTU CEK",
+     "say": "Biarkan AI membantu: minta ia mengutip baris di balik tiap tindakan dan menandai yang kosong. Lalu cek sendiri.",
+     "title": "AI BANTU MENGECEK",
      "nodes": [
-      "Kutip tiap kalimat",
-      "Tandai yang bolong",
-      "Buka sendiri"
+      "Kutip tiap baris",
+      "Tandai yang kosong",
+      "Cek sendiri"
      ],
      "caption": "AI membantu, kamu memutuskan",
      "beats": [
-      "mengutip",
-      "menandai"
+      "mengutip baris",
+      "menandai yang kosong",
+      "sendiri"
      ],
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Untuk tiap butir tindakan, kutip kalimat transkripnya."
+        "out": "Untuk tiap butir tindakan, kutip baris transkrip."
        },
        {
-        "out": "Tandai butir yang tak punya kalimat pendukung."
+        "out": "Tandai butir yang barisnya tak ketemu."
        }
       ]
      },
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s34",
      "v": "points",
-     "say": "Pakai waktu cekmu di tempat kesalahan paling merugikan. Nama orang dan perusahaan. Angka dan jumlah uang. Tanggal dan tenggat. Dan siapa pemilik tiap tindakan.",
-     "title": "APA YANG DICEK",
+     "say": "Habiskan waktu cek di tempat kesalahan paling merugikan: nama, angka, tanggal, dan siapa pemilik tiap tindakan.",
+     "title": "YANG DICEK",
      "items": [
       "Nama orang, perusahaan",
-      "Angka dan jumlah uang",
+      "Angka dan jumlah",
       "Tanggal dan tenggat",
-      "Pemilik tiap tindakan"
+      "Siapa pemilik tiap tindakan"
      ],
      "beats": [
-      "Nama",
-      "uang",
-      "tenggat"
+      "nama",
+      "angka",
+      "siapa pemilik"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s35",
      "v": "stat",
-     "say": "Prompt terbaik pun tak menghapus risikonya. Panduan Anthropic bilang teknik ini mengurangi halusinasi secara signifikan tapi tidak menghilangkannya, jadi selalu validasi informasi penting.",
+     "say": "Prompt yang baik mengurangi halusinasi tapi tidak menghapusnya, jadi selalu validasi informasi penting.",
      "value": "VALIDASI",
-     "label": "informasi penting, meski prompt-nya bagus",
+     "label": "informasi penting, walau prompt bagus",
      "beats": [
-      "risikonya",
-      "menghilangkannya"
+      "mengurangi halusinasi",
+      "menghapusnya",
+      "validasi"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Bagikan",
+   "title": "Langkah 4: bagikan",
    "scenes": [
     {
+     "id": "s36",
      "v": "quote",
-     "say": "Langkah empat: bagikan hanya yang disetujui peserta. Orang setuju dengan catatan, bukan dengan semua yang mereka ucapkan. Lelucon, detail kesehatan, atau obrolan samping mungkin tak pantas masuk ringkasan.",
+     "say": "Langkah empat: bagikan hanya yang disetujui peserta. Mereka setuju pada catatan, bukan pada semua yang diucapkan.",
      "tag": "LANGKAH 4: BAGIKAN",
-     "text": "Hanya yang disetujui. Bukan semua yang terucap.",
+     "text": "Yang disepakati saja. Bukan semua yang diucapkan.",
      "beats": [
-      "disetujui",
-      "kesehatan"
+      "Langkah empat",
+      "disetujui peserta",
+      "semua yang diucapkan"
      ],
      "src": "https://www.law.cornell.edu/uscode/text/18/2511"
     },
     {
+     "id": "s37",
      "v": "points",
-     "say": "Sebelum mengirim, baca draf untuk empat hal. Apa pun yang diucapkan bukan untuk dicatat. Detail pribadi tentang orang. Apa pun yang diberitahukan klien atau mitra secara rahasia. Dan butir yang bertanda tidak disebutkan. Kamulah editornya.",
+     "say": "Lelucon, detail kesehatan, atau obrolan sampingan mungkin tidak pantas masuk ringkasan sama sekali.",
+     "title": "MUNGKIN TAK PANTAS",
+     "items": [
+      "Lelucon",
+      "Detail kesehatan",
+      "Obrolan sampingan"
+     ],
+     "beats": [
+      "Lelucon",
+      "detail kesehatan",
+      "obrolan sampingan"
+     ],
+     "src": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+     "id": "s38",
+     "v": "points",
+     "say": "Sebelum mengirim, baca draf untuk empat hal yang mungkin harus dibuang. Kamulah editornya.",
      "title": "BACA SEBELUM KIRIM",
      "items": [
-      "Ucapan bukan untuk dicatat",
+      "Dibilang off the record",
       "Detail pribadi",
-      "Yang diberitahukan rahasia",
+      "Diceritakan rahasia",
       "Butir tidak disebutkan"
      ],
      "beats": [
+      "Sebelum mengirim",
       "empat hal",
       "editornya"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
     },
     {
+     "id": "s39",
      "v": "compare",
-     "say": "Bandingkan apa yang keluar. Transkrip lengkap memuat segalanya, termasuk obrolan samping dan kesalahan. Ringkasan yang sudah dicek memuat keputusan, penanggung jawab, dan tenggat, yang disetujui kelompok untuk dibagikan.",
-     "title": "YANG DIKIRIM KELUAR",
+     "say": "Transkrip lengkap memuat semuanya, termasuk obrolan sampingan dan kesalahan. Ringkasan yang dicek memuat keputusan, pemilik, dan tanggal.",
+     "title": "YANG KELUAR",
      "left": {
       "title": "Transkrip lengkap",
       "items": [
-       "Obrolan samping ikut",
+       "Termasuk obrolan samping",
        "Kesalahan mentah AI",
        "Nama semua orang"
       ]
      },
      "right": {
-      "title": "Ringkasan teruji",
+      "title": "Ringkasan dicek",
       "items": [
-       "Keputusan saja",
+       "Hanya keputusan",
        "Pemilik dan tanggal",
-       "Ditinjau seseorang"
+       "Ditinjau manusia"
       ]
      },
      "bad_left": true,
      "beats": [
-      "obrolan samping",
-      "Ringkasan"
+      "Transkrip lengkap",
+      "kesalahan",
+      "Ringkasan yang dicek"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s40",
      "v": "flow",
-     "say": "Alur kirim yang aman. Susun catatan. Cek dengan transkrip. Minta peserta mengonfirmasi hal sensitif. Lalu kirim ke peserta saja.",
+     "say": "Alur aman: buat draf dan cek, konfirmasi bagian sensitif, lalu kirim hanya ke peserta.",
      "title": "ALUR YANG AMAN",
      "nodes": [
-      "Susun dan cek",
+      "Draf dan cek",
       "Konfirmasi bagian sensitif",
       "Kirim ke peserta saja"
      ],
      "caption": "Orang tepat, isi tepat",
      "beats": [
-      "mengonfirmasi",
-      "peserta"
+      "buat draf dan cek",
+      "bagian sensitif",
+      "hanya ke peserta"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+    },
+    {
+     "id": "s41",
+     "v": "quote",
+     "say": "Orang yang tepat harus menerima isi yang tepat, dan tidak lebih dari yang mereka setujui.",
+     "tag": "ORANG TEPAT",
+     "text": "Orang tepat. Isi tepat.",
+     "beats": [
+      "Orang yang tepat",
+      "isi yang tepat",
+      "tidak lebih"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
     }
@@ -508,103 +829,133 @@
    "title": "Lebih dalam",
    "scenes": [
     {
+     "id": "s42",
      "v": "title",
-     "say": "Sekarang lapisan ahli, untuk rapat kerja. Dua pertanyaan lagi: apakah alat ini disetujui tempat kerjamu, dan apa yang terjadi pada rekamannya sesudahnya?",
+     "say": "Sekarang lapisan pakar untuk rapat kerja: apakah alatnya disetujui, dan ke mana rekamannya pergi?",
      "lines": [
       "RAPAT KERJA",
       "LEBIH DALAM"
      ],
-     "tag": "LAPISAN AHLI",
+     "tag": "LAPISAN PAKAR",
+     "beats": [
+      "lapisan pakar",
+      "disetujui",
+      "rekamannya pergi"
+     ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Banyak tempat kerja mengaturnya. Panduan Negara Bagian Georgia mewajibkan izin lebih dulu untuk alat AI generatif yang dipakai rutin, dan menyebut pemakaian tanpa izin sangat dilarang. Panduan itu bahkan melarang alat pencatat AI di rapat video negara bagian. Itu contoh satu pemerintah, bukan aturan di mana-mana.",
-     "title": "DISETUJUI ATAU TIDAK",
+     "say": "Panduan negara bagian Georgia mewajibkan izin lebih dulu untuk alat AI generatif yang dipakai rutin.",
+     "title": "PERLU IZIN DULU?",
      "left": {
-      "title": "Alat yang disetujui",
+      "title": "Alat tak disetujui",
       "items": [
-       "Tempat kerja mengizinkan",
-       "Aturannya diketahui",
-       "Syarat data ditinjau"
+       "Belum ada yang meninjau",
+       "Aturan tak diketahui",
+       "Bukan untuk rapat rahasia"
       ]
      },
      "right": {
-      "title": "Alat tak disetujui",
+      "title": "Alat disetujui",
       "items": [
-       "Tak ada yang meninjau",
-       "Aturan tak diketahui",
-       "Bukan untuk bahasan rahasia"
+       "Kantor mengizinkan",
+       "Aturan diketahui",
+       "Ketentuan data ditinjau"
       ]
      },
      "bad_left": true,
      "beats": [
       "Georgia",
-      "dilarang"
+      "izin lebih dulu",
+      "dipakai rutin"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s44",
+     "v": "quote",
+     "say": "Panduan itu menyebut pemakaian tanpa izin sangat dilarang, dan melarang pencatat AI di rapat video negara.",
+     "tag": "ATURAN SATU PEMERINTAH",
+     "text": "Tak ada pencatat AI di rapat video negara.",
+     "beats": [
+      "sangat dilarang",
+      "pencatat AI",
+      "rapat video"
+     ],
+     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+     "layer": "expert"
+    },
+    {
+     "id": "s45",
      "v": "points",
-     "say": "Jadi jauhkan rapat rahasia dari alat yang belum disetujui tempat kerjamu. Itu mencakup urusan hukum, kepegawaian, rahasia klien, dan rencana yang belum rilis. Kalau ragu, tanya tim IT atau keamananmu lebih dulu.",
+     "say": "Jauhkan rapat rahasia dari alat tak disetujui: hukum dan HR, rahasia klien, rencana belum rilis. Ragu? Tanya IT atau keamanan.",
      "title": "RAPAT RAHASIA",
      "items": [
-      "Urusan hukum dan HRD",
+      "Urusan hukum dan HR",
       "Rahasia klien",
       "Rencana belum rilis",
       "Ragu? Tanya IT atau keamanan"
      ],
      "beats": [
       "rahasia",
-      "keamanan"
+      "rahasia klien",
+      "IT atau keamanan"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s46",
      "v": "stat",
-     "say": "Rekaman juga bisa jadi arsip resmi. Panduan Georgia memberi tahu organisasi negara bahwa begitu dibuat, rekaman dan transkrip rapat menjadi catatan publik dan tunduk pada aturan penyimpanan. Ketahui apa yang dilakukan tempat kerjamu dengan rekamanmu.",
-     "value": "ARSIP",
-     "label": "rekaman dan transkrip bisa wajib disimpan menurut aturan",
+     "say": "Rekaman bisa menjadi catatan resmi. Georgia menyebut rekaman dan transkrip rapat menjadi catatan publik dengan aturan penyimpanan.",
+     "value": "CATATAN",
+     "label": "rekaman dan transkrip mungkin wajib disimpan",
      "beats": [
+      "menjadi catatan resmi",
       "catatan publik",
-      "penyimpanan"
+      "aturan penyimpanan"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s47",
      "v": "flow",
-     "say": "Pertanyaan untuk alat apa pun. Di mana audionya disimpan? Berapa lama? Apakah dipakai melatih model? Dan bisakah kamu menghapusnya?",
-     "title": "TANYAKAN PADA ALAT APA PUN",
+     "say": "Tanyakan pada alat apa pun: di mana audio disimpan, berapa lama, dipakai untuk pelatihan, dan bisakah dihapus?",
+     "title": "TANYAKAN PADA ALAT",
      "nodes": [
       "Disimpan di mana?",
       "Berapa lama?",
-      "Melatih model? Bisa dihapus?"
+      "Dipakai melatih?",
+      "Bisa dihapus?"
      ],
-     "caption": "Baca syaratnya sebelum pakai",
+     "caption": "Baca ketentuan sebelum pakai",
      "beats": [
-      "disimpan",
-      "melatih"
+      "di mana audio disimpan",
+      "berapa lama",
+      "dihapus"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations",
      "layer": "expert"
     },
     {
+     "id": "s48",
      "v": "points",
-     "say": "Batas yang jujur. Ini bukan nasihat hukum, dan hukum berbeda tiap tempat. Aturan soal pekerja, kesehatan, atau pelanggan bisa lebih ketat. Dan ringkasan AI melengkapi penilaian manusia, bukan menggantikannya.",
-     "title": "BATAS YANG JUJUR",
+     "say": "Batasan jujur: ini bukan nasihat hukum, hukum berbeda tiap tempat, dan AI melengkapi penilaian manusia, bukan menggantikannya.",
+     "title": "BATASAN JUJUR",
      "items": [
-      "Hukum beda tiap tempat",
-      "Aturan lebih ketat mungkin",
       "Bukan nasihat hukum",
+      "Hukum beda tiap tempat",
       "AI melengkapi, bukan ganti"
      ],
      "beats": [
       "nasihat hukum",
-      "menggantikannya"
+      "berbeda tiap tempat",
+      "melengkapi"
      ],
      "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
      "layer": "expert"
@@ -612,60 +963,74 @@
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "Mulai sekarang, semua setuju dengan catatan AI-mu",
    "scenes": [
     {
-     "v": "points",
-     "say": "Untuk merangkum. Tanya semua orang sebelum AI mendengarkan. Masukkan agenda, keputusan, penanggung jawab, dan tenggat ke prompt. Cek nama dan angka dengan transkrip. Bagikan hanya yang disetujui peserta.",
-     "title": "RINGKASAN",
-     "items": [
-      "Tanya semua orang dulu",
-      "Agenda, pemilik, tenggat",
-      "Cek transkripnya",
-      "Bagikan yang disetujui saja"
-     ],
+     "id": "s49",
+     "v": "quote",
+     "say": "Episode berikutnya: memilih model AI yang tepat untuk tugasmu. Subscribe agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Berikutnya: memilih model AI yang tepat",
      "beats": [
-      "Tanya semua",
-      "Bagikan"
+      "Episode berikutnya",
+      "model AI yang tepat",
+      "Subscribe"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Rangkuman: minta izin semua orang, prompt dengan detail, cek transkrip, dan bagikan hanya yang disepakati.",
+     "title": "RANGKUMAN",
+     "nodes": [
+      "Minta izin semua orang",
+      "Prompt dengan detail",
+      "Cek transkripnya",
+      "Bagikan yang disepakati"
+     ],
+     "caption": "Izin, prompt, cek, bagikan",
+     "beats": [
+      "Rangkuman",
+      "cek transkrip",
+      "hanya yang disepakati"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "flow",
-     "say": "Anggap sebagai sebelum, selama, dan sesudah. Sebelum: tanya, dan cek apakah alatnya disetujui. Selama: ucapkan dengan keras. Sesudah: cek, baru bagikan.",
-     "title": "SEBELUM, SELAMA, SESUDAH",
-     "nodes": [
-      "Sebelum: tanya, cek izin alat",
-      "Selama: ucapkan keras",
-      "Sesudah: cek, baru bagikan"
+     "id": "s51",
+     "v": "points",
+     "say": "Coba sebelum rapat berikutnya: tulis kalimat pembukamu, simpan promptmu, dan cek catatan sebelum mengirim.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Tulis kalimat pembuka",
+      "Simpan promptmu",
+      "Cek sebelum kirim"
      ],
-     "caption": "Rahasia: hanya alat yang disetujui",
      "beats": [
-      "Sebelum",
-      "Sesudah"
+      "kalimat pembukamu",
+      "simpan promptmu",
+      "cek catatan"
      ],
      "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
     },
     {
-     "v": "points",
-     "say": "Jadi, siapa yang setuju AI mendengarkan? Sekarang jawabannya semua orang, dan kamu sudah mengeceknya. Coba sebelum rapat berikutnya: tulis kalimat pembukamu, dan simpan prompt-nya.",
-     "title": "COBA SEKARANG",
-     "items": [
-      "Tulis kalimat pembukamu",
-      "Simpan prompt-nya",
-      "Pilih alat yang disetujui kantor",
-      "Cek catatan sebelum kirim"
-     ],
+     "id": "s52",
+     "v": "quote",
+     "say": "Satu persetujuan mungkin sah, tapi di rapat berikutnya, meminta izin semua orang dan mengecek tiap baris membangun kepercayaan.",
+     "tag": "INTI",
+     "text": "Izin semua orang. Cek tiap baris.",
      "beats": [
-      "AI mendengarkan",
-      "semua orang"
+      "Satu persetujuan",
+      "izin semua orang",
+      "kepercayaan"
      ],
-     "src": "https://ai.georgia.gov/guidance/guidance-state-organizations"
+     "src": "https://www.rcfp.org/introduction-to-reporters-recording-guide/"
     }
    ]
   }
  ],
- "format": "explainer",
+ "format": "mistakes",
  "value_types": [
   "decision_framework",
   "checklist",
