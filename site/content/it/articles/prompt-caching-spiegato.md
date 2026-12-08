@@ -1,159 +1,175 @@
 ---
 id: caching
 title: Mini-progetto prompt caching: vedi le cache hit in 45 min
-description: Costruisci un piccolo script che prova il prompt caching: scrivi la cache, rileggila, rompila apposta e calcola il tuo punto di pareggio.
+description: Simula una cache dei prompt offline, trova cosa rompe il prefisso, calcola il punto di pareggio e conferma le hit con i campi usage di una chiamata API.
 date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Aggiunge un calcolo del punto di pareggio dai moltiplicatori di prezzo pubblicati, uno snippet cache_control corretto e un manuale per il debug del tasso di hit.
-verified: 2026-12-06
+value: Un simulatore offline della fatturazione della cache di prefisso (durata di 5 minuti o 1 ora, quattro schemi di traffico), una tabella del punto di pareggio per diversi moltiplicatori di lettura e uno strumento di confronto dei prefissi, tutti eseguiti da noi.
+verified: 2026-12-04
+updated: 2026-12-08
+code_test: run
 sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
 
-La documentazione di Anthropic sul prompt caching dice in sostanza (la parafrasi è nostra) che il provider può riutilizzare un prefisso memorizzato del tuo prompt invece di rielaborarlo, e che il report di utilizzo indica quanto è stato scritto e quanto è stato letto. Le guide di OpenAI e Google descrivono la stessa idea con i propri dettagli. Leggerlo è facile e si annuisce senza pensarci. Vedere i numeri cambiare sul tuo schermo è meglio.
+La documentazione di Anthropic dice in sostanza (la parafrasi è nostra) che l'API può ripartire da un prefisso memorizzato del tuo prompt invece di elaborarlo di nuovo, e che il report di utilizzo mostra quanto è stato scritto e quanto è stato letto. È facile annuire leggendo. La domanda più difficile è se *il tuo* traffico ne trarrà davvero vantaggio, perché la stessa funzione può abbassare la fattura o alzarla.
 
-In questo mini-progetto costruisci un piccolo script Python, lo esegui quattro volte e osservi la cache che si scrive, risponde, si rompe e si ricostruisce. Prevedi da 30 a 45 minuti e pochi centesimi di utilizzo dell'API. Ti servono una chiave API Anthropic nell'ambiente e Python 3. Se usi solo app di chat, il caching non lo controlli tu (gli strumenti che usi potrebbero applicarlo dietro le quinte), ma il modello mentale qui sotto ti aiuta comunque a strutturare i prompt lunghi.
+Questo mini-progetto parte quindi offline. In circa 45 minuti simuli una cache, calcoli il tuo punto di pareggio, costruisci un piccolo strumento che trova ciò che rompe una hit e solo dopo (se vuoi) spendi pochi centesimi per confermarlo su una vera API. I passi da 1 a 3 richiedono solo Python 3. Se usi soltanto app di chat, il caching non lo controlli tu, ma la regola sull'ordine dei contenuti ti aiuta comunque a strutturare i prompt lunghi.
 
-## Perché farlo: il problema in un paragrafo
+## Il modello mentale in un paragrafo
 
-Un modello linguistico legge tutto l'input a ogni richiesta. Immagina l'assistente di un servizio clienti con 6.000 token di istruzioni e una domanda di 50 token. Senza caching, ognuna delle mille domande al giorno fa elaborare al modello circa 6.050 token, e il 99% è identico. L'input si paga a [token](@guide:tokens), e un input lungo richiede anche più tempo. Con il caching, il provider conserva per un tempo limitato lo stato elaborato dell'**inizio** del tuo prompt. Se la richiesta successiva comincia con lo stesso identico testo, carica quello stato ed elabora solo la parte nuova. La risposta resta dello stesso tipo: il caching cambia come l'input viene elaborato e fatturato, non il comportamento del modello.
+Un modello elabora il suo input a ogni richiesta. Se un lungo blocco di istruzioni, migliaia di [token](@guide:tokens), è identico in mille domande al giorno, quel lavoro viene ripetuto mille volte. Il prompt caching conserva per un tempo limitato il **prefisso** già elaborato. Una richiesta successiva che inizia con esattamente lo stesso contenuto lo rilegge a una tariffa più bassa. Scrivere la voce in cache può costare più dell'input ordinario, quindi una cache che nessuno legge è una perdita. La risposta viene prodotta nello stesso modo: cambiano solo l'elaborazione e la fatturazione.
 
-## Le tappe
+## Passo 1: il punto di pareggio, prima di qualsiasi codice su un server
 
-Sei tappe, ciascuna con il risultato atteso.
-
-### Tappa 0: preparazione (5 minuti)
-
-```
-pip install anthropic
-export ANTHROPIC_API_KEY="la tua chiave"   # mai incollarla nel codice o in chat
-```
-
-Scegli un nome di modello attuale dall'elenco dei modelli Anthropic e tienilo a portata di mano. Nel codice qui sotto usiamo un segnaposto di proposito, perché i nomi dei modelli cambiano.
-
-**Risultato atteso:** `python -c "import anthropic"` non stampa nulla e termina senza errori.
-
-### Tappa 1: un prefisso abbastanza lungo (5 minuti)
-
-I provider richiedono una lunghezza minima del prompt perché il caching si applichi. Anthropic indica minimi da 512 a 4.096 token a seconda del modello; i prompt più corti vengono elaborati senza caching e senza errore. Rendi quindi la parte stabile decisamente lunga. Salva questo come `cache_test.py`:
+Considera il prezzo del prefisso alla tariffa base di input pari a 1. I moltiplicatori pubblicati da Anthropic (controllati il 2026-12-04) sono 1.25 per una scrittura da 5 minuti, 2 per una scrittura da 1 ora e 0.1 per una lettura, con tariffe di lettura più basse su alcuni modelli più recenti (0.05 e 0.025). Conta quante richieste servono prima che il caching diventi più economico, supponendo che ogni richiesta dopo la prima sia una hit.
 
 ```python
-import sys, time
+def cached_cost(n, write, read):
+    return write + read * (n - 1)
+
+print("write  read    cheaper from request #   cost of 10 requests (no cache = 10)")
+for write in (1.25, 2.0):
+    for read in (0.1, 0.05, 0.025):
+        first = next(n for n in range(1, 100) if cached_cost(n, write, read) < n)
+        print(f"{write:<6} {read:<7} {first:<24} {cached_cost(10, write, read):.3f}")
+```
+
+```text
+write  read    cheaper from request #   cost of 10 requests (no cache = 10)
+1.25   0.1     2                        2.150
+1.25   0.05    2                        1.700
+1.25   0.025   2                        1.475
+2.0    0.1     3                        2.900
+2.0    0.05    3                        2.450
+2.0    0.025   3                        2.225
+```
+
+Con la scrittura da 5 minuti, la seconda richiesta ripaga già il costo. Con la scrittura da 1 ora ne serve una terza. Questo riguarda solo il prefisso in cache, non la parte che cambia né l'output.
+
+## Passo 2: simula il tuo traffico
+
+Il punto di pareggio presuppone le hit. Le hit reali dipendono dagli intervalli tra le richieste. Questa **simulazione** segue le regole della documentazione di Anthropic: la durata viene rinnovata a ogni utilizzo della voce e si misura dall'inizio della richiesta. Ipotesi: un solo prefisso stabile, richieste espresse in minuti dall'inizio, ogni richiesta parte esattamente all'orario indicato e non ci sono espulsioni per altri motivi.
+
+```python
+def bill(arrivals, ttl, write, read=0.1):
+    expires, cost, hits = -1, 0.0, 0
+    for t in arrivals:
+        if t <= expires:
+            cost += read
+            hits += 1
+        else:
+            cost += write
+        expires = t + ttl           # refreshed on write and on read
+    return hits, round(cost, 2)
+
+traffic = {
+    "burst: 20 requests, 1 min apart": [i * 1 for i in range(20)],
+    "steady: every 4 min":             [i * 4 for i in range(20)],
+    "slow: every 8 min":               [i * 8 for i in range(20)],
+    "rare: every 90 min":              [i * 90 for i in range(20)],
+}
+print(f"{'traffic':<33}{'no cache':>9}{'5 min':>14}{'1 hour':>14}")
+for name, a in traffic.items():
+    h5, c5 = bill(a, 5, 1.25)
+    h60, c60 = bill(a, 60, 2.0)
+    print(f"{name:<33}{len(a):>9}{c5:>8} ({h5:>2}h){c60:>8} ({h60:>2}h)")
+```
+
+```text
+traffic                           no cache         5 min        1 hour
+burst: 20 requests, 1 min apart         20    3.15 (19h)     3.9 (19h)
+steady: every 4 min                     20    3.15 (19h)     3.9 (19h)
+slow: every 8 min                       20    25.0 ( 0h)     3.9 (19h)
+rare: every 90 min                      20    25.0 ( 0h)    40.0 ( 0h)
+```
+
+Questa tabella è l'intera decisione. Con traffico fitto entrambe le durate funzionano e vince la scrittura più economica. Con una richiesta ogni 8 minuti, la cache da 5 minuti viene scritta 20 volte e **costa più di nessuna cache**, mentre quella da 1 ora costa molto meno. Con una richiesta ogni 90 minuti perdono entrambe. Sostituisci le liste con i timestamp dei tuoi log.
+
+## Passo 3: trova cosa rompe il prefisso
+
+Il confronto parte dall'inizio assoluto e Anthropic costruisce il prefisso in quest'ordine: prima gli strumenti, poi il system, poi i messaggi. Una differenza all'inizio rovina tutto ciò che segue. Questa funzione confronta due richieste e mostra dove divergono.
+
+```python
+import json
+
+def first_difference(a, b):
+    x, y = (json.dumps(r, ensure_ascii=False) for r in (a, b))
+    i = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+    return i, len(x), x[max(0, i - 20): i + 20]
+
+policy = "Refunds are reviewed by the support team. " * 40
+good_a = {"system": policy, "question": "Where is my order?"}
+good_b = {"system": policy, "question": "Can I get a refund?"}
+bad_a = {"system": "Time 09:00:01. " + policy, "question": "Where is my order?"}
+bad_b = {"system": "Time 09:00:07. " + policy, "question": "Where is my order?"}
+
+for label, a, b in (("stable first", good_a, good_b), ("timestamp first", bad_a, bad_b)):
+    i, total, around = first_difference(a, b)
+    print(f"{label:<16} shared {i:>5} of {total} characters; differs at: {around!r}")
+```
+
+```text
+stable first     shared  1708 of 1728 characters; differs at: 'am. ", "question": "Where is my order?"}'
+timestamp first  shared    24 of 1743 characters; differs at: 'stem": "Time 09:00:01. Refunds are revie'
+```
+
+I caratteri sono un ripiego: i provider confrontano token o blocchi di contenuto, non caratteri. Conta la forma del risultato. Nei progetti reali mantieni quest'ordine:
+
+```
+[ stable ]   tool definitions
+[ stable ]   system instructions, reference documents, examples
+[ changing ] timestamps, user data, the current question
+```
+
+## Passo 4 (facoltativo): conferma su una vera API
+
+Questa parte **non** l'abbiamo eseguita (serve la tua chiave API). Segue la struttura della richiesta mostrata nella documentazione di Anthropic. Installa `anthropic`, imposta `ANTHROPIC_API_KEY` nell'ambiente, sostituisci il segnaposto con il nome di un modello attuale ed eseguila due volte entro cinque minuti.
+
+```py
 import anthropic
 
-client = anthropic.Anthropic()  # legge ANTHROPIC_API_KEY dall'ambiente
-MODEL = "MODEL_ID_HERE"         # segnaposto: scegli un modello attuale
-
-FRASE = "I rimborsi vengono esaminati dall'assistenza entro il termine previsto dalla politica descritta nella sezione quattro. "
-STABILE = "Sei un assistente del servizio clienti. Segui questa politica.\n" + FRASE * 400   # lungo, non cambia mai
-
-def chiedi(domanda, prefisso=STABILE):
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=100,
-        system=[{
-            "type": "text",
-            "text": prefisso,
-            "cache_control": {"type": "ephemeral"},   # punto di interruzione dopo questo blocco
-        }],
-        messages=[{"role": "user", "content": domanda}],
-    )
-    u = resp.usage
-    print("creati:", u.cache_creation_input_tokens or 0,
-          "| letti:", u.cache_read_input_tokens or 0,
-          "| non in cache:", u.input_tokens)
-
-modo = sys.argv[1]
-if modo == "a":
-    chiedi("Riassumi la politica in una frase.")
-elif modo == "b":
-    chiedi("Come si chiama il termine di revisione?")
-elif modo == "c":   # rompe il prefisso apposta
-    chiedi("Riassumi la politica in una frase.", prefisso=f"Ora: {time.time()}\n" + STABILE)
+client = anthropic.Anthropic()
+STABLE = "You are a support assistant. " + "Refunds are reviewed by the support team. " * 600
+resp = client.messages.create(
+    model="MODEL_ID_HERE",
+    max_tokens=100,
+    system=[{"type": "text", "text": STABLE, "cache_control": {"type": "ephemeral"}}],
+    messages=[{"role": "user", "content": "Summarize the policy."}],
+)
+u = resp.usage
+print(u.cache_creation_input_tokens, u.cache_read_input_tokens, u.input_tokens)
 ```
 
-**Risultato atteso:** il file gira senza errori di sintassi. Sostituisci `MODEL_ID_HERE` prima del passo successivo.
+Aspettati un numero grande al primo posto alla prima esecuzione e un numero grande al secondo posto alla successiva. Secondo la documentazione, `input_tokens` conta solo ciò che viene dopo l'ultimo breakpoint, quindi il totale reale dell'input è la somma di tutti e tre.
 
-### Tappa 2: scrivi la cache (5 minuti)
+Se le letture restano a zero:
 
-Esegui `python cache_test.py a`.
+1. Il prefisso supera il minimo del modello? Anthropic indica da 512 a 4.096 token a seconda del modello, e i prompt più corti vengono elaborati senza caching e senza alcun errore.
+2. Esegui il confronto del passo 3 su due richieste reali.
+3. Sono cambiati nomi, descrizioni o parametri degli strumenti? Questo invalida l'intera cache.
+4. Tra le chiamate è passato più tempo della durata?
+5. Hai inviato richieste in parallelo? Una voce diventa disponibile solo dopo l'inizio della prima risposta.
+6. `cache_control` è sull'ultimo blocco che resta identico, non su un blocco che cambia?
 
-**Risultato atteso:** `creati` è un numero grande (la dimensione del tuo prefisso), `letti` è 0, `non in cache` è piccolo (solo la tua domanda). Secondo la documentazione, l'input totale è la somma di token letti, creati e non in cache. La scrittura può costare un po' più dell'input normale: è il prezzo d'ingresso.
+## Approfondimento
 
-### Tappa 3: colpisci la cache (5 minuti)
+**Limiti che sorprendono.** Su Anthropic puoi impostare fino a 4 breakpoint, e la ricerca torna indietro al massimo di 20 blocchi da ciascuno, quindi una conversazione che tra due scritture cresce di più di così può non trovare la hit. Le cache non sono condivise tra organizzazioni.
 
-Entro cinque minuti, esegui `python cache_test.py b`. La domanda è diversa ma il prefisso è identico.
+**Altri provider (controllati il 2026-12-04).** La [guida](https://developers.openai.com/api/docs/guides/prompt-caching) di OpenAI descrive un minimo di 1.024 token per GPT-5.6 e successivi, una tariffa di scrittura di 1.25x per una durata predefinita di 30 minuti, letture a 0.1x o 0.05x a seconda del modello e `cached_tokens` nell'usage. La [documentazione di Gemini](https://aistudio.google.com/docs/caching) di Google descrive un caching implicito senza sovrapprezzo di scrittura, un minimo di 4.096 token sui modelli Gemini 3 e 4, e afferma che la conservazione è al meglio delle possibilità, senza alcun risparmio garantito.
 
-**Risultato atteso:** `letti` ora è circa uguale a `creati` della prova precedente, `creati` è 0 e `non in cache` è piccolo. Questa è una cache hit: per la parte lunga hai pagato la tariffa bassa di lettura.
+**Dove si inserisce.** Il caching è una leva fra tante. Prompt più brevi, il [recupero](@guide:rag) al posto di documenti interi e la cronologia riassunta riducono ciò che invii. I token in cache occupano comunque la [finestra di contesto](@guide:context). Uno schema comune è un [prompt di sistema](@guide:system-prompts) in cache seguito dal materiale che cambia. Anche strumenti di programmazione come [Claude Code](@guide:claude-code) dipendono da un inizio stabile.
 
-### Tappa 4: rompila apposta (5 minuti)
+**Privacy.** Il contenuto in cache resta comunque un tuo dato. Leggi le condizioni di conservazione e non mettere mai segreti di singoli utenti in un prefisso condiviso.
 
-Esegui `python cache_test.py c`. Mette un'ora che cambia proprio in cima.
+**Quando questo NON vale.** Prompt sotto il minimo, richieste isolate e traffico molto diradato. Non abbiamo misurato alcuna latenza, quindi non facciamo affermazioni nostre sulla latenza.
 
-**Risultato atteso:** `letti` torna a 0 e `creati` è di nuovo grande. Una piccola modifica all'inizio invalida tutto ciò che segue, perché la corrispondenza deve avvenire dall'inizio ed essere identica carattere per carattere (corrispondenza di prefisso).
+Usa la [checklist gratuita sul prompt caching](@res:caching) per controllare un prompt prima di metterlo in produzione.
 
-L'ordine conta, quindi nei progetti reali tieni questo schema:
-
-```
-[ stabile ]    istruzioni di sistema
-[ stabile ]    documenti di riferimento
-[ stabile ]    esempi
-[ variabile ]  la domanda attuale dell'utente
-```
-
-Altri classici modi di rompere la cache: un nome utente o un ID casuale vicino all'inizio, esempi o strumenti riordinati tra una richiesta e l'altra, piccole modifiche alle istruzioni e un elemento variabile a metà (tutto ciò che viene dopo la prima differenza viene ricalcolato).
-
-### Tappa 5: calcola il tuo punto di pareggio (5-10 minuti)
-
-Con i moltiplicatori pubblicati da Anthropic, verificati il 2026-12-06 (scrittura 1,25x per la durata predefinita di 5 minuti, 2x per l'opzione da 1 ora, lettura 0,1x per la maggior parte dei modelli; la documentazione elenca moltiplicatori di lettura più bassi per alcuni modelli più recenti, 0,05x per Opus 5.5 e Sonnet 5.5, quindi usa la riga del tuo modello), il costo in unità di dimensione del prefisso per prezzo base dell'input è:
-
-| Richieste entro la durata della cache (N) | Senza caching | Con caching |
-| --- | --- | --- |
-| 1 | 1 | 1,25 |
-| 2 | 2 | 1,35 |
-| 10 | 10 | 2,15 |
-
-La formula è `1,25 + 0,1 x (N - 1)`, supponendo che ogni richiesta colpisca la cache. Per i prompt usati una sola volta il caching perde. Se le richieste arrivano a più di 5 minuti l'una dall'altra, ognuna paga di nuovo la scrittura, e l'opzione da 1 ora può essere più adatta. Rifai il conto con il listino aggiornato del tuo provider. Gli altri provider sono diversi: la [guida di OpenAI al prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) dice che per i modelli supportati il caching è attivo di default e sconta l'input in cache fino al 95% a seconda del modello, mentre la [documentazione di Gemini sul caching](https://aistudio.google.com/docs/caching) descrive un caching implicito (senza sovrapprezzo di scrittura) e uno esplicito che gestisci tu.
-
-**Risultato atteso:** un valore di N da cui il caching comincia a convenire sul tuo traffico.
-
-## Non funziona: il manuale di risoluzione
-
-Se `letti` resta a 0 quando ti aspetti delle hit, procedi in quest'ordine:
-
-1. Il prefisso supera la lunghezza minima del modello? I prompt corti non vengono messi in cache in silenzio. Aggiungi frasi ripetute e riprova.
-2. Confronta i primi 500 caratteri di due richieste. Marche temporali e ID sono i colpevoli abituali.
-3. Le definizioni degli strumenti o il loro ordine cambiano tra una chiamata e l'altra?
-4. È passato più della durata della cache tra le chiamate? Esegui a e poi b uno dopo l'altro.
-5. Il blocco `cache_control` è sull'ultimo blocco stabile, e il nome del modello è lo stesso in entrambe le chiamate?
-6. Su OpenAI, leggi `cached_tokens` nei dettagli di utilizzo e valuta una `prompt_cache_key` stabile; le chiavi influenzano l'instradamento ma non garantiscono una hit.
-
-## Approfondimento per esperti
-
-**Dove si colloca il caching.** È una delle leve di costo, non l'unica. Prompt più corti risparmiano token di ogni tipo, modelli più piccoli abbassano il prezzo per token, il [RAG](@guide:rag) evita di inviare interi documenti e il riassunto della cronologia accorcia le chat lunghe. Un'architettura comune unisce un prompt di sistema in cache, il recupero dei documenti rilevanti e un breve riassunto dei turni precedenti. I token in cache occupano comunque la finestra: il caching cambia ciò che paghi, non se contano. Vedi la nostra [guida alla finestra di contesto](@guide:context).
-
-**Durata e limiti.** Lo stato memorizzato è temporaneo, spesso di minuti, e viene rinnovato a ogni riuso. I provider limitano anche quanti punti di cache puoi indicare. Durate e minimi cambiano spesso: leggi la documentazione attuale del tuo modello.
-
-**Il caching che usi già.** Molti assistenti per la programmazione usano il caching dietro le quinte per mantenere sostenibili le sessioni lunghe. Tenere all'inizio del contesto una descrizione stabile del progetto aiuta a riutilizzarla. La nostra [guida a Claude Code](@guide:claude-code) spiega come si inseriscono file di progetto e sessioni.
-
-**Sicurezza e privacy.** Il contenuto in cache resta un tuo dato. Leggi le condizioni di conservazione dei dati del provider e non mettere mai segreti di singoli utenti in un prefisso condiviso.
-
-**Quando questo non vale:** Le app a basso volume, i prompt sotto il minimo e il traffico diluito su molte ore ne ricavano poco. Chi usa le app di chat non controlla nulla di tutto questo. Inoltre i nostri numeri vengono da moltiplicatori pubblicati e da uno script illustrativo: non abbiamo misurato la latenza, quindi misura tu.
-
-## Punti chiave
-
-- Il prompt caching riutilizza la forma elaborata di un prefisso di prompt identico.
-- Riduce costi e latenza per il contenuto ripetuto, non per i prompt una tantum.
-- Metti il contenuto stabile per primo e quello variabile per ultimo.
-- Non fidarti di prezzi o tempi esatti letti in un articolo: controlla la documentazione attuale del provider.
-- Verifica con i numeri di utilizzo che le hit avvengano davvero, come nelle tappe da 2 a 4.
-
-Scarica qui sotto la [checklist gratuita sul prompt caching](@res:caching) per controllare i tuoi prompt prima di metterli in produzione.
-
-**Fonti (controllate il 2026-12-06)**
+**Fonti (controllate il 2026-12-04)**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
@@ -164,20 +180,16 @@ Scarica qui sotto la [checklist gratuita sul prompt caching](@res:caching) per c
 
 ### Il prompt caching cambia le risposte che ricevo?
 
-No. Cambia come l'input viene elaborato e fatturato, non ciò che viene chiesto al modello. La qualità dell'output non dovrebbe esserne toccata.
+Cambia il modo in cui l'input viene elaborato e fatturato, non ciò che viene chiesto al modello.
 
 ### Quanto dura un prompt in cache?
 
-Dipende dal provider e dalle impostazioni. Molte cache durano pochi minuti e si rinnovano a ogni uso, e alcuni provider offrono opzioni più lunghe. Per le cifre esatte consulta la documentazione.
-
-### Devo essere uno sviluppatore per usarlo?
-
-Il controllo diretto richiede l'accesso all'API. Chi non programma ne beneficia in modo indiretto, perché molti prodotti IA usano il caching internamente.
+Dipende dal provider e dal modello: 5 minuti o 1 ora su Anthropic, con altre impostazioni predefinite altrove. Controlla la documentazione aggiornata.
 
 ### Il caching equivale al fatto che il modello si ricorda di me?
 
-No. È un'ottimizzazione temporanea delle prestazioni su testo identico. Non è una memoria di te o delle tue chat passate.
+No. È un'ottimizzazione temporanea per contenuti identici, non una memoria di te.
 
-### Cosa fa fallire una cache hit?
+### Il caching può far salire la mia fattura?
 
-Qualsiasi cambiamento nel prefisso: parole diverse, contenuto riordinato, una nuova marca temporale, un modello o un elenco di strumenti diverso. Tieni stabile l'inizio del prompt.
+Sì, dove le scritture costano di più e le voci scadono prima che qualcuno le legga, come mostra la riga degli 8 minuti qui sopra.

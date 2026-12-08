@@ -1,158 +1,175 @@
 ---
 id: caching
 title: 프롬프트 캐싱 미니 프로젝트: 45분 만에 적중 확인
-description: 짧은 파이썬 스크립트로 프롬프트 캐시를 만들고, 적중시키고, 일부러 깨뜨려 본 뒤 내 트래픽의 손익분기까지 직접 계산해 보세요.
+description: 프롬프트 캐시를 오프라인으로 흉내 내 보고, 프리픽스를 깨뜨리는 원인을 찾고, 손익분기를 계산한 뒤, 실제 API 호출의 usage 필드로 적중을 확인해요.
 date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
-verified: 2026-12-02
+value: 프리픽스 캐시 요금을 오프라인으로 재현하는 시뮬레이터(유지 시간 5분과 1시간, 트래픽 패턴 4가지), 읽기 배수별 손익분기 표, 프리픽스 비교 도구를 모두 우리가 직접 실행했어요.
+verified: 2026-12-04
+updated: 2026-12-08
+code_test: run
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
 
-Anthropic의 프롬프트 캐싱 문서는 대략 이렇게 설명해요(우리가 의역했어요). 제공사는 프롬프트의 앞부분을 저장해 두었다가 다시 처리하는 대신 재사용할 수 있고, 사용량 보고서에는 얼마나 기록됐고 얼마나 읽혔는지가 나온다는 내용이에요. OpenAI와 Google의 안내서도 세부 사항만 다를 뿐 같은 아이디어를 설명해요. 읽을 때는 고개가 끄덕여지지만, 내 화면에서 숫자가 바뀌는 걸 보는 쪽이 훨씬 확실해요.
+Anthropic의 문서는 대략 이렇게 설명해요(우리가 의역했어요). API는 저장해 둔 프롬프트의 앞부분에서 이어서 시작할 수 있어서 같은 내용을 다시 처리하지 않아도 되고, 사용량 보고서에는 얼마나 기록됐고 얼마나 읽혔는지가 나온다는 내용이에요. 읽으면서 고개를 끄덕이기는 쉬워요. 어려운 질문은 *내* 트래픽이 정말 이득을 볼까 하는 거예요. 같은 기능이 청구서를 줄일 수도, 늘릴 수도 있으니까요.
 
-이 미니 프로젝트에서는 작은 파이썬 스크립트 하나를 만들고 네 번 실행하면서 캐시가 기록되고, 적중하고, 깨지고, 다시 회복되는 과정을 지켜봐요. 30~45분 정도와 몇 센트 수준의 API 사용량이 필요해요. 환경 변수에 Anthropic API 키가 있어야 하고 파이썬 3가 설치돼 있어야 해요. 채팅 앱만 쓴다면 캐싱을 직접 제어할 수는 없지만(도구가 뒤에서 알아서 쓰기도 해요), 아래의 개념은 긴 프롬프트를 짤 때 그대로 도움이 돼요.
+그래서 이 미니 프로젝트는 오프라인에서 시작해요. 45분 정도 동안 캐시를 흉내 내 보고, 손익분기를 계산하고, 적중을 깨뜨리는 원인을 찾는 작은 도구를 만들어요. 그런 다음에야(선택이에요) 몇 센트를 들여 실제 API로 확인해요. 1~3단계에는 파이썬 3만 있으면 돼요. 채팅 앱만 쓴다면 캐싱을 직접 제어할 수는 없지만, 배치 규칙은 긴 프롬프트를 짤 때 여전히 도움이 돼요.
 
-## 왜 하는가: 문제를 한 단락으로
+## 개념을 한 단락으로
 
-언어 모델은 요청할 때마다 입력 전체를 읽어요. 지시문이 6,000토큰이고 고객 질문이 50토큰인 고객 지원 봇을 생각해 보세요. 캐싱이 없으면 하루 천 건의 질문마다 모델이 약 6,050토큰을 처리하는데, 그중 99%는 똑같아요. 입력은 [토큰](@guide:tokens) 단위로 청구되고, 입력이 길면 처리 시간도 길어져요. 캐싱을 쓰면 제공사가 프롬프트의 **맨 앞부분**을 처리한 상태로 잠시 저장해 두고, 다음 요청이 정확히 같은 글로 시작하면 그 상태를 불러와 새로 추가된 부분만 처리해요. 답변은 같은 종류의 답변이에요. 캐싱은 입력을 처리하고 청구하는 방식을 바꿀 뿐 모델의 동작을 바꾸지 않아요.
+모델은 요청할 때마다 입력을 처리해요. 수천 [토큰](@guide:tokens)에 이르는 긴 지시문이 하루 천 건의 질문에서 모두 똑같다면, 그 작업이 천 번 반복되는 거예요. 프롬프트 캐싱은 처리가 끝난 **프리픽스**를 제한된 시간 동안 보관해요. 이후 요청이 정확히 같은 내용으로 시작하면 더 낮은 요율로 그것을 다시 읽어 와요. 캐시 항목을 기록하는 데는 일반 입력보다 비용이 더 들 수 있어서, 아무도 읽지 않는 캐시는 손해예요. 답변이 만들어지는 방식은 같아요. 바뀌는 건 처리와 청구뿐이에요.
 
-## 마일스톤 0~1. 준비와 프리픽스 만들기 (10분)
+## 1단계: 서버에 코드를 올리기 전에 손익분기부터
 
-**0. 준비**
-
-```
-pip install anthropic
-export ANTHROPIC_API_KEY="여러분의 키"   # 코드나 채팅에는 절대 붙여 넣지 마세요
-```
-
-Anthropic 모델 목록에서 현재 모델 이름을 하나 골라 두세요. 모델 이름은 자주 바뀌어서 아래에는 일부러 자리 표시자를 썼어요.
-
-**기대 결과:** `python -c "import anthropic"`가 아무 출력 없이 정상 종료돼요.
-
-**1. 충분히 긴 프리픽스 만들기**
-
-제공사는 캐싱이 적용되려면 최소 프롬프트 길이를 요구해요. Anthropic은 모델에 따라 512~4,096토큰의 최소 길이를 명시하고, 그보다 짧으면 오류 없이 캐싱 없이 처리돼요. 그러니 고정 부분을 확실히 길게 만드세요. 아래를 `cache_test.py`로 저장하세요.
+프리픽스 가격을 기본 입력 요율로 1이라고 해요. Anthropic이 공개한 배수(2026-12-04 확인)는 5분 기록이 1.25, 1시간 기록이 2, 읽기가 0.1이고, 일부 최신 모델은 읽기 요율이 더 낮아요(0.05와 0.025). 첫 요청 이후의 모든 요청이 적중한다고 가정하고, 몇 번째 요청부터 캐싱이 더 싸지는지 세어 봐요.
 
 ```python
-import sys, time
+def cached_cost(n, write, read):
+    return write + read * (n - 1)
+
+print("write  read    cheaper from request #   cost of 10 requests (no cache = 10)")
+for write in (1.25, 2.0):
+    for read in (0.1, 0.05, 0.025):
+        first = next(n for n in range(1, 100) if cached_cost(n, write, read) < n)
+        print(f"{write:<6} {read:<7} {first:<24} {cached_cost(10, write, read):.3f}")
+```
+
+```text
+write  read    cheaper from request #   cost of 10 requests (no cache = 10)
+1.25   0.1     2                        2.150
+1.25   0.05    2                        1.700
+1.25   0.025   2                        1.475
+2.0    0.1     3                        2.900
+2.0    0.05    3                        2.450
+2.0    0.025   3                        2.225
+```
+
+5분 기록이라면 두 번째 요청에서 이미 본전을 찾아요. 1시간 기록은 세 번째가 필요해요. 이것은 캐시되는 프리픽스만 계산한 것이고, 바뀌는 부분이나 출력은 포함하지 않아요.
+
+## 2단계: 내 트래픽 시뮬레이션
+
+손익분기는 적중을 전제로 해요. 실제 적중은 요청 사이의 간격에 달려 있어요. 이 **시뮬레이션**은 Anthropic 문서의 규칙을 따라요. 유지 시간은 항목이 쓰일 때마다 갱신되고, 요청이 시작된 시점부터 재요. 가정은 이래요. 안정적인 프리픽스는 하나, 요청은 시작 후 경과 분으로 주어짐, 각 요청은 적힌 시각에 정확히 시작함, 다른 이유로 인한 삭제는 없음.
+
+```python
+def bill(arrivals, ttl, write, read=0.1):
+    expires, cost, hits = -1, 0.0, 0
+    for t in arrivals:
+        if t <= expires:
+            cost += read
+            hits += 1
+        else:
+            cost += write
+        expires = t + ttl           # refreshed on write and on read
+    return hits, round(cost, 2)
+
+traffic = {
+    "burst: 20 requests, 1 min apart": [i * 1 for i in range(20)],
+    "steady: every 4 min":             [i * 4 for i in range(20)],
+    "slow: every 8 min":               [i * 8 for i in range(20)],
+    "rare: every 90 min":              [i * 90 for i in range(20)],
+}
+print(f"{'traffic':<33}{'no cache':>9}{'5 min':>14}{'1 hour':>14}")
+for name, a in traffic.items():
+    h5, c5 = bill(a, 5, 1.25)
+    h60, c60 = bill(a, 60, 2.0)
+    print(f"{name:<33}{len(a):>9}{c5:>8} ({h5:>2}h){c60:>8} ({h60:>2}h)")
+```
+
+```text
+traffic                           no cache         5 min        1 hour
+burst: 20 requests, 1 min apart         20    3.15 (19h)     3.9 (19h)
+steady: every 4 min                     20    3.15 (19h)     3.9 (19h)
+slow: every 8 min                       20    25.0 ( 0h)     3.9 (19h)
+rare: every 90 min                      20    25.0 ( 0h)    40.0 ( 0h)
+```
+
+이 표가 결정의 전부예요. 트래픽이 촘촘하면 두 유지 시간 모두 잘 작동하고 기록이 더 싼 쪽이 이겨요. 8분에 한 번 요청하면 5분 캐시는 20번 기록되어 **캐시가 없을 때보다 비싸고**, 1시간 캐시는 훨씬 싸요. 90분에 한 번이면 둘 다 손해예요. 리스트를 내 로그의 타임스탬프로 바꿔 보세요.
+
+## 3단계: 프리픽스를 깨뜨리는 원인 찾기
+
+일치 검사는 맨 처음부터 시작하고, Anthropic은 프리픽스를 도구, system, messages 순서로 만들어요. 앞쪽에서 하나라도 다르면 그 뒤는 전부 소용없어져요. 이 도우미는 두 요청을 비교해서 어디서 갈라지는지 보여 줘요.
+
+```python
+import json
+
+def first_difference(a, b):
+    x, y = (json.dumps(r, ensure_ascii=False) for r in (a, b))
+    i = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+    return i, len(x), x[max(0, i - 20): i + 20]
+
+policy = "Refunds are reviewed by the support team. " * 40
+good_a = {"system": policy, "question": "Where is my order?"}
+good_b = {"system": policy, "question": "Can I get a refund?"}
+bad_a = {"system": "Time 09:00:01. " + policy, "question": "Where is my order?"}
+bad_b = {"system": "Time 09:00:07. " + policy, "question": "Where is my order?"}
+
+for label, a, b in (("stable first", good_a, good_b), ("timestamp first", bad_a, bad_b)):
+    i, total, around = first_difference(a, b)
+    print(f"{label:<16} shared {i:>5} of {total} characters; differs at: {around!r}")
+```
+
+```text
+stable first     shared  1708 of 1728 characters; differs at: 'am. ", "question": "Where is my order?"}'
+timestamp first  shared    24 of 1743 characters; differs at: 'stem": "Time 09:00:01. Refunds are revie'
+```
+
+글자 수는 대용품이에요. 제공사는 글자가 아니라 토큰이나 콘텐츠 블록 단위로 맞춰 봐요. 중요한 건 결과의 모양이에요. 실제 프로젝트에서는 이 순서를 지키세요.
+
+```
+[ stable ]   tool definitions
+[ stable ]   system instructions, reference documents, examples
+[ changing ] timestamps, user data, the current question
+```
+
+## 4단계(선택): 실제 API로 확인
+
+이 부분은 우리가 **실행하지 않았어요**(본인의 API 키가 필요해요). Anthropic 문서의 요청 형태를 그대로 따랐어요. `anthropic`을 설치하고, 환경 변수에 `ANTHROPIC_API_KEY`를 설정하고, 자리 표시자 대신 현재 모델 이름을 넣은 뒤, 5분 안에 두 번 실행하세요.
+
+```py
 import anthropic
 
-client = anthropic.Anthropic()  # 환경 변수 ANTHROPIC_API_KEY를 읽어요
-MODEL = "MODEL_ID_HERE"         # 자리 표시자: 현재 모델로 바꾸세요
-
-SENTENCE = "환불은 정책 4항에 명시된 기간 안에 지원팀이 검토합니다. "
-STABLE = "당신은 고객 지원 도우미입니다. 아래 정책을 따르세요.\n" + SENTENCE * 400   # 길고, 절대 안 바뀌는 부분
-
-def ask(question, prefix=STABLE):
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=100,
-        system=[{
-            "type": "text",
-            "text": prefix,
-            "cache_control": {"type": "ephemeral"},   # 이 블록 뒤에 캐시 지점
-        }],
-        messages=[{"role": "user", "content": question}],
-    )
-    u = resp.usage
-    print("생성:", u.cache_creation_input_tokens or 0,
-          "| 읽기:", u.cache_read_input_tokens or 0,
-          "| 캐시 안 됨:", u.input_tokens)
-
-mode = sys.argv[1]
-if mode == "a":
-    ask("정책을 한 문장으로 요약해 줘.")
-elif mode == "b":
-    ask("검토 기간은 무엇이라고 부르나요?")
-elif mode == "c":   # 프리픽스를 일부러 깨뜨려요
-    ask("정책을 한 문장으로 요약해 줘.", prefix=f"Time: {time.time()}\n" + STABLE)
+client = anthropic.Anthropic()
+STABLE = "You are a support assistant. " + "Refunds are reviewed by the support team. " * 600
+resp = client.messages.create(
+    model="MODEL_ID_HERE",
+    max_tokens=100,
+    system=[{"type": "text", "text": STABLE, "cache_control": {"type": "ephemeral"}}],
+    messages=[{"role": "user", "content": "Summarize the policy."}],
+)
+u = resp.usage
+print(u.cache_creation_input_tokens, u.cache_read_input_tokens, u.input_tokens)
 ```
 
-**기대 결과:** 문법 오류 없이 파일이 실행돼요. 다음 단계 전에 `MODEL_ID_HERE`를 바꿔 주세요.
+첫 실행에서는 첫 번째 숫자가 크고, 다음 실행에서는 두 번째 숫자가 클 거예요. 문서에 따르면 `input_tokens`는 마지막 브레이크포인트 뒤의 내용만 세므로, 실제 입력 총량은 세 값의 합이에요.
 
-## 마일스톤 2~3. 캐시 기록과 적중 (10분)
+읽기가 계속 0이라면 이렇게 확인해 보세요.
 
-**2. 캐시 기록하기**
-
-`python cache_test.py a`를 실행하세요.
-
-**기대 결과:** `생성`은 큰 숫자(프리픽스의 크기), `읽기`는 0, `캐시 안 됨`은 작은 숫자(질문뿐)예요. 문서에 따르면 전체 입력은 읽기 + 생성 + 캐시되지 않은 토큰의 합이에요. 기록은 일반 입력보다 조금 더 비쌀 수 있는데, 이건 입장료예요.
-
-**3. 캐시 적중시키기**
-
-5분 안에 `python cache_test.py b`를 실행하세요. 질문은 다르지만 프리픽스는 같아요.
-
-**기대 결과:** `읽기`가 앞서 `생성`이었던 값과 비슷해지고, `생성`은 0, `캐시 안 됨`은 작아요. 이게 캐시 적중이에요. 긴 부분에 대해 낮은 읽기 가격을 낸 거죠.
-
-## 마일스톤 4. 일부러 깨뜨리기 (5분)
-
-`python cache_test.py c`를 실행하세요. 맨 위에 계속 바뀌는 타임스탬프를 넣어요.
-
-**기대 결과:** `읽기`가 다시 0으로 떨어지고 `생성`이 다시 커져요. 맨 앞의 작은 변화가 그 뒤의 모든 것을 무효로 만든 거예요. 일치는 맨 앞에서, 글자 하나까지 똑같이 일어나야 하기 때문이에요(프리픽스 일치).
-
-그래서 순서가 중요해요. 실제 프로젝트에서는 이 배치를 유지하세요.
-
-```
-[ 고정 ] 시스템 지시
-[ 고정 ] 참고 문서
-[ 고정 ] 예시
-[ 변동 ] 사용자의 현재 질문
-```
-
-캐시를 깨는 다른 흔한 원인은 맨 위의 사용자 이름이나 무작위 ID, 요청마다 달라지는 예시나 도구의 순서, 지시문의 사소한 수정, 중간에 끼어든 변동 항목(처음 달라진 지점 이후는 모두 다시 계산돼요)이에요.
-
-## 마일스톤 5. 내 손익분기 계산하기 (5~10분)
-
-2026-12-06에 확인한 Anthropic 공개 배수(기본 5분 수명의 기록 1.25배, 1시간 옵션 2배, 대부분의 모델에서 읽기 0.1배이고, 문서에는 일부 최신 모델의 읽기 배수가 더 낮게 나와 있어요. Opus 5.5와 Sonnet 5.5는 0.05배이니 내 모델의 행을 보세요)를 쓰면, "프리픽스 크기 x 기본 입력 가격"을 단위로 한 비용은 다음과 같아요.
-
-| 캐시 수명 안의 요청 수 (N) | 캐싱 없음 | 캐싱 사용 |
-| --- | --- | --- |
-| 1 | 1 | 1.25 |
-| 2 | 2 | 1.35 |
-| 10 | 10 | 2.15 |
-
-모든 요청이 적중한다고 가정하면 공식은 `1.25 + 0.1 x (N - 1)`이에요. 일회성 프롬프트에서는 캐싱이 손해예요. 요청 간격이 5분을 넘으면 매번 기록 비용을 다시 내므로 1시간 옵션이 맞을 수 있어요. 제공사의 최신 가격표로 다시 계산해 보세요. 제공사마다 달라요. OpenAI의 [프롬프트 캐싱 가이드](https://developers.openai.com/api/docs/guides/prompt-caching)는 지원 모델에서 캐싱이 기본으로 켜져 있고 캐시된 입력을 모델에 따라 최대 95% 할인한다고 설명하고, Google [Gemini 캐싱 문서](https://aistudio.google.com/docs/caching)는 기록 할증이 없는 암묵적 캐싱과 직접 관리하는 명시적 캐싱을 설명해요.
-
-**기대 결과:** 내 트래픽에서 캐싱이 이득이 되기 시작하는 N의 값이 나와요.
-
-## 안 될 때: 점검 순서
-
-적중을 기대하는데 `읽기`가 계속 0이면 이 순서로 확인하세요.
-
-1. 프리픽스가 모델의 최소 길이를 넘나요? 짧은 프롬프트는 조용히 캐시되지 않아요. 반복 문장을 늘려서 다시 해 보세요.
-2. 두 요청의 첫 500자를 비교(diff)해 보세요. 타임스탬프와 ID가 가장 흔한 원인이에요.
-3. 호출 사이에 도구 정의나 그 순서가 바뀌고 있지 않나요?
-4. 호출 사이에 캐시 수명보다 오래 지나지 않았나요? a와 b를 연달아 실행해 보세요.
-5. `cache_control`이 마지막 고정 블록에 붙어 있고, 두 호출의 모델 이름이 같은가요?
-6. OpenAI라면 사용량 상세의 `cached_tokens`를 읽고 안정적인 `prompt_cache_key`를 고려해 보세요. 이 키는 라우팅에 영향을 줄 뿐 적중을 보장하지는 않아요.
+1. 프리픽스가 모델의 최소 길이를 넘나요? Anthropic은 모델에 따라 512~4,096토큰이라고 하고, 그보다 짧은 프롬프트는 캐싱 없이, 오류도 없이 처리돼요.
+2. 3단계의 비교를 실제 요청 두 개에 돌려 보세요.
+3. 도구 이름, 설명, 매개변수가 바뀌었나요? 그러면 캐시 전체가 무효가 돼요.
+4. 호출 사이에 유지 시간보다 더 오래 지났나요?
+5. 요청을 병렬로 보냈나요? 항목은 첫 응답이 시작된 뒤에야 사용할 수 있어요.
+6. `cache_control`이 계속 같은 마지막 블록에 붙어 있나요, 바뀌는 블록에 붙어 있지 않나요?
 
 ## 더 깊이 알아보기
 
-**캐싱의 자리.** 캐싱은 여러 비용 절감 수단 중 하나예요. 짧은 프롬프트는 모든 종류의 토큰을 아끼고, 작은 모델은 토큰당 가격을 낮추고, [RAG](@guide:rag)는 문서 전체를 보내지 않게 해 주고, 기록 요약은 긴 채팅을 줄여 줘요. 흔한 설계는 캐시된 [시스템 프롬프트](@guide:system-prompts), 관련 문서 검색, 이전 턴의 짧은 요약을 조합하는 거예요. 캐시된 토큰도 여전히 윈도우를 차지해요. 캐싱은 내는 돈을 바꿀 뿐 계산에서 빼 주지는 않아요. [컨텍스트 윈도우 가이드](@guide:context)를 보세요.
+**의외의 한계.** Anthropic에서는 브레이크포인트를 최대 4개까지 설정할 수 있고, 조회는 각 브레이크포인트에서 최대 20개 블록까지만 거슬러 올라가요. 그래서 기록 사이에 대화가 그보다 더 길어지면 적중을 놓칠 수 있어요. 캐시는 조직 간에 공유되지 않아요.
 
-**수명과 제한.** 저장된 상태는 임시예요. 보통 몇 분이고 재사용될 때 갱신돼요. 캐시 지점을 몇 개까지 지정할 수 있는지에도 제한이 있어요. 시간과 최소 길이는 자주 바뀌니 쓰는 모델의 최신 문서를 읽으세요.
+**다른 제공사(2026-12-04 확인).** OpenAI의 [안내서](https://developers.openai.com/api/docs/guides/prompt-caching)에는 GPT-5.6 이후 모델의 최소 1,024토큰, 기본 유지 시간 30분에 기록 요율 1.25배, 모델에 따라 0.1배 또는 0.05배인 읽기, 그리고 usage의 `cached_tokens`가 나와요. Google의 [Gemini 문서](https://aistudio.google.com/docs/caching)는 기록 추가 요금이 없는 암묵적 캐싱과 Gemini 3, 4 모델의 최소 4,096토큰을 설명하고, 보관은 최선 노력 방식이며 절감은 보장되지 않는다고 밝혀요.
 
-**이미 쓰고 있는 캐싱.** 많은 코딩 어시스턴트가 뒤에서 캐싱을 써서 긴 세션의 비용을 낮춰요. 프로젝트 설명을 컨텍스트 맨 앞에 고정해 두면 재사용에 도움이 돼요. 프로젝트 파일과 세션의 관계는 [Claude Code 가이드](@guide:claude-code)에 설명돼 있어요.
+**어디에 들어맞나.** 캐싱은 여러 방법 중 하나예요. 프롬프트를 줄이거나, 문서 전체 대신 [검색](@guide:rag)을 쓰거나, 대화 기록을 요약하는 것도 보내는 양을 줄여 줘요. 캐시된 토큰도 여전히 [컨텍스트 윈도우](@guide:context)를 차지해요. 흔한 구성은 캐시된 [시스템 프롬프트](@guide:system-prompts) 뒤에 바뀌는 자료를 붙이는 거예요. [Claude Code](@guide:claude-code) 같은 코딩 도구도 안정적인 앞부분에 의존해요.
 
-**보안과 개인정보.** 캐시된 내용도 여러분의 데이터예요. 제공사의 데이터 보관 약관을 읽고, 사용자별 비밀 정보는 공유 프리픽스에 넣지 마세요. ([AI 안전하게 쓰기](@guide:safety)도 참고하세요.)
+**개인정보.** 캐시된 내용도 여러분의 데이터예요. 보관 약관을 읽고, 사용자별 비밀 정보는 공유 프리픽스에 절대 넣지 마세요.
 
-**이 조언이 맞지 않는 경우:** 요청량이 적은 앱, 최소 길이에 못 미치는 프롬프트, 몇 시간에 걸쳐 드문드문 들어오는 트래픽에서는 효과가 거의 없어요. 채팅 앱 사용자는 이를 직접 제어할 수 없어요. 또 이 글의 숫자는 공개된 배수와 예시 스크립트에서 나온 거예요. 지연 시간은 벤치마크하지 않았으니 직접 재 보세요.
+**해당하지 않는 경우.** 최소 길이에 못 미치는 프롬프트, 일회성 요청, 간격이 아주 넓은 트래픽이에요. 지연 시간은 측정하지 않았기 때문에, 지연 시간에 대해서는 우리가 따로 주장하지 않아요.
 
-아래의 무료 [프롬프트 캐싱 체크리스트](@res:caching)로 배포 전에 내 프롬프트를 점검해 보세요.
+배포하기 전에 프롬프트를 점검하려면 무료 [프롬프트 캐싱 체크리스트](@res:caching)를 써 보세요.
 
-## 핵심 정리
-
-- 프롬프트 캐싱은 동일한 프롬프트 프리픽스의 처리된 결과를 재사용해요.
-- 반복되는 내용의 비용과 지연을 줄여 주고, 일회성 프롬프트에는 효과가 없어요.
-- 고정된 내용은 앞에, 변하는 내용은 뒤에 두세요.
-- 정확한 가격이나 시간 제한을 기사에만 의존하지 말고 제공사의 최신 문서를 확인하세요.
-- 마일스톤 2~4처럼 사용량 숫자로 캐시 적중이 실제로 일어나는지 검증하세요.
-
-**출처 (2026-12-06 확인)**
+**출처 (2026-12-04 확인)**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
@@ -163,20 +180,16 @@ elif mode == "c":   # 프리픽스를 일부러 깨뜨려요
 
 ### 프롬프트 캐싱을 쓰면 답변이 달라지나요?
 
-아니에요. 입력이 처리되고 청구되는 방식이 달라질 뿐 모델에게 묻는 내용은 그대로예요. 출력 품질에는 영향이 없도록 설계되어 있어요.
+입력이 처리되고 청구되는 방식이 달라질 뿐, 모델에게 묻는 내용은 달라지지 않아요.
 
 ### 캐시된 프롬프트는 얼마나 오래 유지되나요?
 
-제공사와 설정에 따라 달라요. 많은 캐시가 몇 분 동안 유지되고 사용될 때마다 갱신되며, 일부 제공사는 더 긴 옵션도 제공해요. 정확한 수치는 문서에서 확인하세요.
-
-### 개발자가 아니어도 쓸 수 있나요?
-
-직접 제어하려면 API 접근이 필요해요. 개발자가 아닌 분들은 많은 AI 제품이 내부적으로 캐싱을 쓰기 때문에 간접적으로 혜택을 봐요.
+제공사와 모델에 따라 달라요. Anthropic은 5분 또는 1시간이고, 다른 곳은 기본값이 달라요. 최신 문서를 확인하세요.
 
 ### 캐싱은 모델이 저를 기억하는 것과 같은 건가요?
 
-아니에요. 캐싱은 동일한 텍스트에 대한 임시 성능 최적화일 뿐이고, 여러분이나 과거 채팅에 대한 기억이 아니에요.
+아니요. 같은 내용에 대한 임시 최적화일 뿐, 여러분을 기억하는 게 아니에요.
 
-### 어떤 경우에 캐시 적중이 깨지나요?
+### 캐싱 때문에 청구서가 더 커질 수도 있나요?
 
-프리픽스가 조금이라도 달라지면 깨져요. 표현이 다르거나, 내용 순서가 바뀌거나, 새 타임스탬프가 들어가거나, 모델이나 도구 목록이 달라지는 경우가 있어요. 프롬프트의 앞부분을 안정적으로 유지하세요.
+네, 기록에 추가 요금이 들고 아무도 읽기 전에 항목이 만료되는 경우예요. 위의 8분 행이 그 예예요.

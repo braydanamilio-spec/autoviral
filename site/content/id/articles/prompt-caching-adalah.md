@@ -1,159 +1,175 @@
 ---
 id: caching
 title: Mini-Proyek Prompt Caching: Lihat Cache Hit dalam 45 Menit
-description: Buat skrip kecil yang membuktikan prompt caching bekerja: tulis cache, baca kembali, patahkan dengan sengaja, lalu hitung titik impas biaya Anda sendiri.
+description: Simulasikan prompt cache secara offline, temukan penyebab awalan rusak, hitung titik impas, lalu pastikan hit lewat kolom usage dari panggilan API asli.
 date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
-value: Perhitungan titik impas dari pengali harga yang dipublikasikan, potongan cache_control yang benar, dan panduan penelusuran masalah tingkat cache hit.
-sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
-verified: 2026-12-02
+value: Simulator tagihan cache awalan secara offline (masa berlaku 5 menit vs 1 jam, empat pola lalu lintas), tabel titik impas untuk berbagai pengali baca, dan alat diff awalan, semuanya kami jalankan.
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
+verified: 2026-12-04
+updated: 2026-12-08
+code_test: run
 format: mini-project
 opening: quote-from-docs
 ---
 
-Dokumentasi prompt caching milik Anthropic menyatakan, kurang lebih (parafrasa kami), bahwa penyedia dapat memakai ulang awalan prompt yang sudah tersimpan alih-alih memprosesnya lagi, dan laporan pemakaian memberi tahu berapa banyak yang ditulis dan berapa banyak yang dibaca. Panduan OpenAI dan Google menjelaskan gagasan yang sama dengan rincian masing-masing. Membaca itu mudah dan gampang diiyakan. Melihat angkanya berubah di layar Anda sendiri jauh lebih meyakinkan.
+Dokumentasi Anthropic menyatakan, kurang lebih (parafrasa kami), bahwa API dapat melanjutkan dari awalan prompt yang sudah tersimpan alih-alih memprosesnya lagi, dan laporan pemakaian menunjukkan berapa banyak yang ditulis dan berapa banyak yang dibaca. Membaca itu mudah dan gampang diiyakan. Pertanyaan yang lebih sulit adalah apakah lalu lintas *Anda* benar-benar untung, karena fitur yang sama bisa menurunkan tagihan sekaligus menaikkannya.
 
-Di mini-proyek ini Anda akan membuat satu skrip Python kecil, menjalankannya beberapa kali, dan melihat cache tertulis, terpakai, rusak, lalu pulih. Siapkan 30 sampai 45 menit dan biaya API beberapa sen. Anda butuh API key Anthropic di variabel lingkungan dan Python 3. Kalau Anda hanya memakai aplikasi chat, Anda tidak bisa mengatur caching sendiri (alat yang Anda pakai mungkin melakukannya di belakang layar), tetapi model mental di bawah tetap berguna untuk menyusun prompt yang panjang.
+Karena itu mini-proyek ini dimulai secara offline. Dalam sekitar 45 menit Anda akan mensimulasikan cache, menghitung titik impas, membuat alat kecil yang menemukan penyebab hit gagal, dan baru setelah itu (opsional) mengeluarkan beberapa sen untuk memastikannya di API asli. Langkah 1 sampai 3 hanya butuh Python 3. Kalau Anda hanya memakai aplikasi chat, Anda tidak bisa mengatur caching sendiri, tetapi aturan tata letaknya tetap membantu menyusun prompt yang panjang.
 
-## Mengapa repot: masalahnya dalam satu paragraf
+## Model mental dalam satu paragraf
 
-Model bahasa membaca seluruh inputnya pada setiap permintaan. Bayangkan bot layanan pelanggan sebuah toko online dengan 6.000 token instruksi dan pertanyaan pelanggan sepanjang 50 token. Tanpa caching, setiap dari seribu pertanyaan harian membuat model memproses sekitar 6.050 token, dan 99 persennya identik. Input ditagih per [token](@guide:tokens), dan input panjang juga butuh waktu lebih lama. Dengan caching, penyedia menyimpan hasil pemrosesan **bagian awal** prompt untuk waktu terbatas. Kalau permintaan berikutnya diawali teks yang persis sama, ia memuat hasil itu dan hanya memproses bagian barunya. Jawabannya tetap jawaban yang sama jenisnya: caching mengubah cara input diproses dan ditagih, bukan perilaku model.
+Model memproses inputnya di setiap permintaan. Kalau satu blok instruksi yang panjang, ribuan [token](@guide:tokens), identik di seribu pertanyaan per hari, pekerjaan itu diulang seribu kali. Prompt caching menyimpan **awalan** yang sudah diproses untuk waktu terbatas. Permintaan berikutnya yang dimulai dengan isi yang persis sama membacanya kembali dengan tarif lebih rendah. Menulis entri bisa lebih mahal daripada input biasa, jadi cache yang tidak pernah dibaca adalah kerugian. Jawabannya dihasilkan dengan cara yang sama; hanya pemrosesan dan penagihan yang berubah.
 
-## Lima milestone
+## Langkah 1: titik impas, sebelum kode apa pun di server
 
-### Milestone 0: persiapan (5 menit)
-
-```
-pip install anthropic
-export ANTHROPIC_API_KEY="key-Anda"   # jangan tempel ke kode atau chat
-```
-
-Pilih nama model terkini dari daftar model Anthropic dan siapkan. Di bawah kami sengaja memakai placeholder karena nama model sering berganti.
-
-**Hasil yang diharapkan:** `python -c "import anthropic"` tidak mencetak apa pun dan selesai tanpa galat.
-
-### Milestone 1: buat awalan yang cukup panjang (5 menit)
-
-Penyedia mensyaratkan panjang prompt minimum agar caching berlaku. Anthropic mencantumkan minimum dari 512 sampai 4.096 token tergantung model, dan prompt yang lebih pendek diproses tanpa caching serta tanpa pesan galat. Jadi buat bagian yang stabil jelas-jelas panjang. Simpan sebagai `cache_test.py`:
+Anggap harga awalan pada tarif input dasar sebagai 1. Pengali yang dipublikasikan Anthropic (diperiksa 2026-12-04) adalah 1,25 untuk tulis 5 menit, 2 untuk tulis 1 jam, dan 0,1 untuk baca, dengan tarif baca yang lebih rendah pada beberapa model baru (0,05 dan 0,025). Hitung berapa permintaan yang dibutuhkan sebelum caching menjadi lebih murah, dengan asumsi setiap permintaan setelah yang pertama kena hit.
 
 ```python
-import sys, time
+def cached_cost(n, write, read):
+    return write + read * (n - 1)
+
+print("write  read    cheaper from request #   cost of 10 requests (no cache = 10)")
+for write in (1.25, 2.0):
+    for read in (0.1, 0.05, 0.025):
+        first = next(n for n in range(1, 100) if cached_cost(n, write, read) < n)
+        print(f"{write:<6} {read:<7} {first:<24} {cached_cost(10, write, read):.3f}")
+```
+
+```text
+write  read    cheaper from request #   cost of 10 requests (no cache = 10)
+1.25   0.1     2                        2.150
+1.25   0.05    2                        1.700
+1.25   0.025   2                        1.475
+2.0    0.1     3                        2.900
+2.0    0.05    3                        2.450
+2.0    0.025   3                        2.225
+```
+
+Dengan tulis 5 menit, permintaan kedua sudah menutup biayanya. Dengan tulis 1 jam, Anda butuh permintaan ketiga. Ini hanya mencakup awalan yang di-cache, bukan bagian yang berubah atau outputnya.
+
+## Langkah 2: simulasikan lalu lintas Anda
+
+Titik impas mengasumsikan hit. Hit yang nyata bergantung pada jeda antar permintaan. **Simulasi** ini mengikuti aturan dari dokumentasi Anthropic: masa berlaku diperpanjang setiap kali entri dipakai dan dihitung dari awal permintaan. Asumsi: satu awalan yang stabil, permintaan diberikan dalam menit sejak awal, setiap permintaan mulai tepat pada waktu yang tercantum, dan tidak ada pengusiran entri karena alasan lain.
+
+```python
+def bill(arrivals, ttl, write, read=0.1):
+    expires, cost, hits = -1, 0.0, 0
+    for t in arrivals:
+        if t <= expires:
+            cost += read
+            hits += 1
+        else:
+            cost += write
+        expires = t + ttl           # refreshed on write and on read
+    return hits, round(cost, 2)
+
+traffic = {
+    "burst: 20 requests, 1 min apart": [i * 1 for i in range(20)],
+    "steady: every 4 min":             [i * 4 for i in range(20)],
+    "slow: every 8 min":               [i * 8 for i in range(20)],
+    "rare: every 90 min":              [i * 90 for i in range(20)],
+}
+print(f"{'traffic':<33}{'no cache':>9}{'5 min':>14}{'1 hour':>14}")
+for name, a in traffic.items():
+    h5, c5 = bill(a, 5, 1.25)
+    h60, c60 = bill(a, 60, 2.0)
+    print(f"{name:<33}{len(a):>9}{c5:>8} ({h5:>2}h){c60:>8} ({h60:>2}h)")
+```
+
+```text
+traffic                           no cache         5 min        1 hour
+burst: 20 requests, 1 min apart         20    3.15 (19h)     3.9 (19h)
+steady: every 4 min                     20    3.15 (19h)     3.9 (19h)
+slow: every 8 min                       20    25.0 ( 0h)     3.9 (19h)
+rare: every 90 min                      20    25.0 ( 0h)    40.0 ( 0h)
+```
+
+Tabel ini adalah seluruh keputusannya. Dengan lalu lintas padat, kedua masa berlaku bekerja dan tulis yang lebih murah menang. Pada satu permintaan setiap 8 menit, cache 5 menit ditulis 20 kali dan **lebih mahal daripada tanpa cache**, sedangkan cache 1 jam jauh lebih murah. Pada satu permintaan setiap 90 menit, keduanya rugi. Ganti daftar itu dengan cap waktu dari log Anda sendiri.
+
+## Langkah 3: temukan penyebab awalan rusak
+
+Pencocokan berjalan dari awal sekali, dan Anthropic menyusun awalan dengan urutan tools, lalu system, lalu messages. Satu perbedaan di bagian awal merusak semua yang sesudahnya. Fungsi bantu ini membandingkan dua permintaan dan menunjukkan di mana keduanya berbeda.
+
+```python
+import json
+
+def first_difference(a, b):
+    x, y = (json.dumps(r, ensure_ascii=False) for r in (a, b))
+    i = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+    return i, len(x), x[max(0, i - 20): i + 20]
+
+policy = "Refunds are reviewed by the support team. " * 40
+good_a = {"system": policy, "question": "Where is my order?"}
+good_b = {"system": policy, "question": "Can I get a refund?"}
+bad_a = {"system": "Time 09:00:01. " + policy, "question": "Where is my order?"}
+bad_b = {"system": "Time 09:00:07. " + policy, "question": "Where is my order?"}
+
+for label, a, b in (("stable first", good_a, good_b), ("timestamp first", bad_a, bad_b)):
+    i, total, around = first_difference(a, b)
+    print(f"{label:<16} shared {i:>5} of {total} characters; differs at: {around!r}")
+```
+
+```text
+stable first     shared  1708 of 1728 characters; differs at: 'am. ", "question": "Where is my order?"}'
+timestamp first  shared    24 of 1743 characters; differs at: 'stem": "Time 09:00:01. Refunds are revie'
+```
+
+Karakter hanyalah pengganti: penyedia mencocokkan token atau blok konten, bukan karakter. Yang penting adalah bentuk hasilnya. Pertahankan urutan ini di proyek nyata:
+
+```
+[ stable ]   tool definitions
+[ stable ]   system instructions, reference documents, examples
+[ changing ] timestamps, user data, the current question
+```
+
+## Langkah 4 (opsional): pastikan di API asli
+
+Kami **tidak** menjalankan bagian ini (butuh API key Anda sendiri). Bagian ini mengikuti bentuk permintaan di dokumentasi Anthropic. Instal `anthropic`, atur `ANTHROPIC_API_KEY` di variabel lingkungan, ganti placeholder dengan nama model terbaru, lalu jalankan dua kali dalam lima menit.
+
+```py
 import anthropic
 
-client = anthropic.Anthropic()  # membaca ANTHROPIC_API_KEY dari variabel lingkungan
-MODEL = "MODEL_ID_HERE"         # placeholder: pilih model terkini
-
-SENTENCE = "Refunds are reviewed by the support team within the policy window described in section four. "
-STABLE = "You are a support assistant. Follow this policy.\n" + SENTENCE * 400   # panjang, tidak pernah berubah
-
-def ask(question, prefix=STABLE):
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=100,
-        system=[{
-            "type": "text",
-            "text": prefix,
-            "cache_control": {"type": "ephemeral"},   # titik cache setelah blok ini
-        }],
-        messages=[{"role": "user", "content": question}],
-    )
-    u = resp.usage
-    print("created:", u.cache_creation_input_tokens or 0,
-          "| read:", u.cache_read_input_tokens or 0,
-          "| uncached:", u.input_tokens)
-
-mode = sys.argv[1]
-if mode == "a":
-    ask("Summarize the policy in one sentence.")
-elif mode == "b":
-    ask("What is the review window called?")
-elif mode == "c":   # merusak awalan dengan sengaja
-    ask("Summarize the policy in one sentence.", prefix=f"Time: {time.time()}\n" + STABLE)
+client = anthropic.Anthropic()
+STABLE = "You are a support assistant. " + "Refunds are reviewed by the support team. " * 600
+resp = client.messages.create(
+    model="MODEL_ID_HERE",
+    max_tokens=100,
+    system=[{"type": "text", "text": STABLE, "cache_control": {"type": "ephemeral"}}],
+    messages=[{"role": "user", "content": "Summarize the policy."}],
+)
+u = resp.usage
+print(u.cache_creation_input_tokens, u.cache_read_input_tokens, u.input_tokens)
 ```
 
-**Hasil yang diharapkan:** berkas berjalan tanpa galat sintaks. Ganti `MODEL_ID_HERE` sebelum langkah berikutnya.
+Harapkan angka pertama yang besar pada run pertama dan angka kedua yang besar pada run berikutnya. Menurut dokumentasi, `input_tokens` hanya menghitung bagian setelah breakpoint terakhir, jadi total input yang sebenarnya adalah jumlah ketiganya.
 
-### Milestone 2: tulis cache (5 menit)
+Kalau angka baca tetap nol:
 
-Jalankan `python cache_test.py a`.
+1. Apakah awalan melebihi minimum model? Anthropic mencantumkan 512 sampai 4.096 token tergantung model, dan prompt yang lebih pendek diproses tanpa caching dan tanpa galat.
+2. Jalankan diff dari langkah 3 pada dua permintaan nyata.
+3. Apakah nama, deskripsi, atau parameter alat berubah? Itu membatalkan seluruh cache.
+4. Apakah jeda antar panggilan melebihi masa berlaku?
+5. Apakah Anda mengirim permintaan secara paralel? Entri baru tersedia setelah respons pertama mulai.
+6. Apakah `cache_control` ada di blok terakhir yang tetap sama, bukan di blok yang berubah?
 
-**Hasil yang diharapkan:** `created` berupa angka besar (ukuran awalan Anda), `read` bernilai 0, dan `uncached` kecil (hanya pertanyaan Anda). Menurut dokumentasi, total input adalah read ditambah created ditambah uncached. Penulisan cache bisa sedikit lebih mahal daripada input biasa, itulah tiket masuknya.
+## Lebih dalam
 
-### Milestone 3: kena cache (5 menit)
+**Batas yang mengejutkan.** Di Anthropic Anda dapat mengatur hingga 4 breakpoint, dan pencarian mundur paling banyak 20 blok dari masing-masing, sehingga percakapan yang bertambah lebih dari itu di antara dua penulisan bisa meleset. Cache tidak dibagi antar organisasi.
 
-Dalam lima menit, jalankan `python cache_test.py b`. Pertanyaannya berbeda, tetapi awalannya identik.
+**Penyedia lain (diperiksa 2026-12-04).** [Panduan](https://developers.openai.com/api/docs/guides/prompt-caching) OpenAI menjelaskan minimum 1.024 token untuk GPT-5.6 dan yang lebih baru, tarif tulis 1,25x untuk masa berlaku bawaan 30 menit, baca 0,1x atau 0,05x tergantung model, dan `cached_tokens` di usage. [Dokumentasi Gemini](https://aistudio.google.com/docs/caching) dari Google menjelaskan implicit caching tanpa biaya tambahan tulis, minimum 4.096 token pada model Gemini 3 dan 4, dan menyatakan bahwa penyimpanan bersifat sebisanya (best-effort), tanpa jaminan penghematan.
 
-**Hasil yang diharapkan:** `read` kini kira-kira sebesar `created` tadi, `created` bernilai 0, dan `uncached` kecil. Itu cache hit: bagian panjangnya Anda bayar dengan harga baca yang murah.
+**Posisi caching.** Caching hanyalah satu tuas. Prompt yang lebih pendek, [retrieval](@guide:rag) alih-alih dokumen utuh, dan riwayat yang diringkas sama-sama mengurangi yang Anda kirim. Token yang di-cache tetap menempati [jendela konteks](@guide:context). Tata letak yang umum adalah [system prompt](@guide:system-prompts) yang di-cache, diikuti materi yang berubah. Alat coding seperti [Claude Code](@guide:claude-code) juga bergantung pada awal yang stabil.
 
-### Milestone 4: rusakkan dengan sengaja (5 menit)
+**Privasi.** Konten yang di-cache tetaplah data Anda. Baca ketentuan retensi, dan jangan pernah menaruh rahasia per pengguna dalam awalan yang dibagi bersama.
 
-Jalankan `python cache_test.py c`. Mode ini menaruh cap waktu yang selalu berubah di bagian paling atas.
+**Kapan ini tidak berlaku:** prompt di bawah minimum, permintaan sekali pakai, dan lalu lintas yang tersebar jauh. Kami tidak mengukur latensi, jadi kami tidak membuat klaim latensi sendiri.
 
-**Hasil yang diharapkan:** `read` kembali ke 0 dan `created` besar lagi. Perubahan kecil di bagian awal membatalkan semua yang ada sesudahnya, karena pencocokan harus dimulai dari awal dan identik karakter demi karakter (prefix match).
+Gunakan [daftar periksa prompt caching](@res:caching) gratis untuk mengaudit prompt sebelum Anda merilisnya.
 
-Urutan sangat berpengaruh, jadi inilah tata letak yang perlu dipertahankan di proyek nyata:
-
-```
-[ stabil ] instruksi sistem
-[ stabil ] dokumen referensi
-[ stabil ] contoh
-[ berubah ] pertanyaan pengguna saat ini
-```
-
-Perusak cache lain yang umum: nama pengguna atau ID acak di dekat bagian atas, urutan contoh atau alat yang berganti antarpermintaan, suntingan kecil pada instruksi, dan satu bagian yang berubah di tengah (semua sesudah perbedaan pertama dihitung ulang).
-
-### Milestone 5: hitung titik impas Anda (5 sampai 10 menit)
-
-Dengan pengali harga terbitan Anthropic yang dicek pada 2026-12-06 (tulis 1,25x untuk masa berlaku standar 5 menit, 2x untuk opsi 1 jam, baca 0,1x untuk sebagian besar model; dokumentasi mencantumkan pengali baca yang lebih rendah untuk beberapa model yang lebih baru, 0,05x untuk Opus 5.5 dan Sonnet 5.5, jadi gunakan baris untuk model Anda), biaya dalam satuan ukuran awalan kali harga input dasar adalah:
-
-| Permintaan dalam masa berlaku cache (N) | Tanpa caching | Dengan caching |
-| --- | --- | --- |
-| 1 | 1 | 1,25 |
-| 2 | 2 | 1,35 |
-| 10 | 10 | 2,15 |
-
-Rumusnya `1,25 + 0,1 x (N - 1)`, dengan asumsi setiap permintaan kena cache. Untuk prompt sekali pakai, caching rugi. Kalau permintaan datang berjarak lebih dari 5 menit, tiap permintaan membayar penulisan lagi, dan opsi 1 jam mungkin lebih cocok. Hitung ulang dengan daftar harga terbaru penyedia. Penyedia lain berbeda: [panduan prompt caching OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) menyebut caching aktif otomatis untuk model yang didukung dan memberi diskon input ter-cache hingga 95 persen tergantung model, sedangkan [dokumentasi caching Gemini](https://aistudio.google.com/docs/caching) menjelaskan caching implisit (tanpa biaya tambahan penulisan) dan caching eksplisit yang Anda kelola sendiri.
-
-**Hasil yang diharapkan:** satu angka N di mana caching mulai untung untuk lalu lintas Anda sendiri.
-
-## Kalau tidak berhasil: runbook
-
-Kalau `read` tetap 0 padahal Anda mengharapkan hit, periksa berurutan:
-
-1. Apakah awalan melebihi panjang minimum model? Prompt pendek diam-diam tidak di-cache. Tambah kalimat berulang lalu coba lagi.
-2. Bandingkan 500 karakter pertama dari dua permintaan. Cap waktu dan ID biasanya pelakunya.
-3. Apakah definisi alat atau urutannya berubah antarpanggilan?
-4. Apakah jeda antarpanggilan melewati masa berlaku cache? Jalankan a lalu b berurutan.
-5. Apakah blok `cache_control` ada di blok stabil yang terakhir, dan apakah nama model sama di kedua panggilan?
-6. Di OpenAI, baca `cached_tokens` pada rincian usage dan pertimbangkan `prompt_cache_key` yang stabil. Key itu memengaruhi perutean, tetapi tidak menjamin hit.
-
-## Lebih dalam: posisi caching, batas, dan keamanan
-
-**Posisi caching.** Caching hanyalah salah satu tuas biaya. Prompt yang lebih pendek menghemat semua jenis token, model yang lebih kecil memangkas harga per token, [RAG](@guide:rag) menghindari pengiriman dokumen utuh, dan meringkas riwayat memangkas chat panjang. Rancangan yang umum menggabungkan system prompt yang di-cache, pencarian dokumen relevan, dan ringkasan giliran sebelumnya. Token yang di-cache tetap menempati jendela: caching mengubah apa yang Anda bayar, bukan apakah token itu dihitung. Lihat [panduan jendela konteks](@guide:context).
-
-**Masa berlaku dan batas.** Keadaan yang tersimpan bersifat sementara, sering hanya beberapa menit, dan diperpanjang saat dipakai lagi. Penyedia juga membatasi berapa banyak titik cache yang boleh Anda tandai. Durasi dan minimum sering berubah, jadi baca dokumentasi terbaru untuk model Anda.
-
-**Caching yang sudah Anda pakai.** Banyak asisten coding memakai caching di belakang layar supaya sesi panjang tetap terjangkau. Menaruh deskripsi proyek yang stabil di awal konteks membantu mereka memakainya ulang. [Panduan Claude Code](@guide:claude-code) menjelaskan bagaimana berkas proyek dan sesi berperan.
-
-**Keamanan dan privasi.** Konten yang di-cache tetaplah data Anda. Baca ketentuan retensi data penyedia, dan jangan pernah menaruh rahasia per pengguna di awalan yang dipakai bersama.
-
-**Kapan ini tidak berlaku:** Aplikasi dengan volume rendah, prompt di bawah minimum, dan lalu lintas yang tersebar tipis sepanjang jam akan merasakan manfaat kecil. Pengguna aplikasi chat tidak bisa mengendalikan semua ini. Angka kami juga berasal dari pengali harga yang dipublikasikan dan satu skrip ilustrasi. Kami tidak mengukur latensi, jadi ukurlah sendiri.
-
-Unduh [daftar periksa prompt caching](@res:caching) gratis di bawah untuk mengaudit prompt Anda sendiri sebelum dirilis.
-
-## Poin penting
-
-- Prompt caching memakai ulang bentuk terproses dari awalan prompt yang identik.
-- Ia menurunkan biaya dan latensi untuk konten berulang, bukan untuk prompt sekali pakai.
-- Taruh konten stabil di depan dan konten yang berubah di belakang.
-- Jangan bergantung pada harga atau batas waktu dari sebuah artikel. Cek dokumentasi terbaru penyedia.
-- Pastikan lewat angka usage bahwa cache hit benar terjadi, seperti di milestone 2 sampai 4.
-
-## Sumber
-
-**Terakhir diverifikasi: 2026-12-06.**
+**Sumber (diperiksa 2026-12-04)**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
@@ -164,20 +180,16 @@ Unduh [daftar periksa prompt caching](@res:caching) gratis di bawah untuk mengau
 
 ### Apakah prompt caching mengubah jawaban yang saya dapatkan?
 
-Tidak. Ia mengubah cara input diproses dan ditagih, bukan apa yang ditanyakan ke model. Kualitas keluaran tidak dimaksudkan terpengaruh.
+Ia mengubah cara input diproses dan ditagih, bukan apa yang ditanyakan ke model.
 
 ### Berapa lama prompt yang di-cache bertahan?
 
-Berbeda menurut penyedia dan pengaturan. Banyak cache bertahan beberapa menit dan diperpanjang setiap kali dipakai, dan sebagian penyedia menawarkan opsi lebih lama. Cek dokumentasi untuk angka pastinya.
-
-### Apakah saya harus jadi developer untuk memakainya?
-
-Kendali langsung butuh akses API. Non-developer tetap mendapat manfaat secara tidak langsung karena banyak produk AI memakai caching secara internal.
+Tergantung penyedia dan model: 5 menit atau 1 jam di Anthropic, dengan bawaan lain di tempat lain. Cek dokumentasi terbaru.
 
 ### Apakah caching sama dengan model mengingat saya?
 
-Bukan. Caching adalah optimasi performa sementara untuk teks yang identik. Ia bukan ingatan tentang Anda atau chat lama Anda.
+Bukan. Ini optimasi sementara untuk konten yang identik, bukan ingatan tentang Anda.
 
-### Apa yang membuat cache hit gagal?
+### Apakah caching bisa membuat tagihan saya membengkak?
 
-Setiap perubahan pada awalan: kata-kata berbeda, urutan konten yang ditukar, cap waktu baru, atau model dan daftar alat yang berbeda. Jaga bagian awal prompt tetap stabil.
+Bisa, jika penulisan berbiaya lebih dan entri kedaluwarsa sebelum ada yang membacanya, seperti yang ditunjukkan baris 8 menit di atas.

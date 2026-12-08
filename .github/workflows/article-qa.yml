@@ -35,9 +35,9 @@ jobs:
       - name: Upgrade drafts pass the SEO gate
         run: python3 scripts/seo_gate.py --drafts
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        if: inputs.artifact != ''
+        if: (success() || failure()) && inputs.artifact != ''   # also after a red parity step, so the html check below reports real pages, not "no built article pages"
         with: { name: "${{ inputs.artifact }}", path: site }
-      - if: "!inputs.artifact"
+      - if: (success() || failure()) && !inputs.artifact
         run: python3 site/build.py
       - name: Alt text, JSON-LD, page weight
         if: success() || failure()
