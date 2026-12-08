@@ -1,6 +1,6 @@
 {
  "outro": {
-  "takeaway": "One task: a trigger, an action, a check.",
+  "takeaway": "Three risky steps, zero run without a yes.",
   "action": "Write one boring task as a sentence today.",
   "next": "Spotting AI-made scams"
  },
@@ -17,29 +17,42 @@
  },
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Three risky steps, zero alone",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Same boring task, every week. But what if it ran itself, safely? In this video you will plan a tiny automation: one trigger, one action, one check.",
+     "say": "Which three automation steps should never run alone? Send, spend and delete. Today, all three wait for a person's yes.",
      "lines": [
-      "ONE BORING TASK.",
-      "THREE PARTS."
+      "3 RISKY STEPS.",
+      "0 RUN ALONE."
      ],
-     "tag": "AUTOMATION BASICS",
-     "src": "https://docs.n8n.io/workflows/"
+     "tag": "SEND · SPEND · DELETE",
+     "hook": {
+      "from": 3,
+      "from_label": "RISKY STEPS: SEND, SPEND, DELETE",
+      "to": 0,
+      "to_label": "RUN WITHOUT A YES"
+     },
+     "beats": [
+      "three automation steps",
+      "send, spend and delete",
+      "person's yes"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Here is the difference. By hand, you remember it, you do every step, and you hope nothing slipped. As a workflow, a trigger starts it, actions do the steps, and a check reports back.",
+     "say": "By hand, you remember it, do every step, and hope. Automated, a trigger starts it, actions work, a check reports.",
      "title": "BY HAND OR AUTOMATED",
      "left": {
       "title": "By hand",
       "items": [
        "You remember it",
        "You do every step",
-       "You hope nothing slipped"
+       "You hope it worked"
       ]
      },
      "right": {
@@ -52,14 +65,29 @@
      },
      "bad_left": true,
      "beats": [
-      "remember",
-      "reports back"
+      "by hand",
+      "a trigger starts it",
+      "a check reports"
      ],
      "src": "https://docs.n8n.io/workflows/"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "So every safe automation has three parts: a trigger that starts it, an action, and a check.",
+     "value": "3 PARTS",
+     "label": "trigger, action, check",
+     "beats": [
+      "three parts",
+      "a trigger",
+      "a check"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Here is the plan. Pick one small task. Choose a trigger. Add an action and a check. Test with fake data. Then ask a person before anything that sends, spends or deletes.",
+     "say": "The plan: pick one small task, add a trigger, an action and a check, test with fake data, then ask a human.",
      "title": "THE PLAN",
      "items": [
       "Pick one small task",
@@ -69,8 +97,22 @@
       "Risky steps: a human OKs"
      ],
      "beats": [
-      "small task",
-      "fake data"
+      "one small task",
+      "fake data",
+      "ask a human"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "id": "s05",
+     "v": "quote",
+     "say": "We only plan today, nothing gets built yet. A sentence and a pen are enough for the whole video.",
+     "tag": "PLAN FIRST",
+     "text": "Plan first. Build later.",
+     "beats": [
+      "only plan",
+      "built yet",
+      "sentence and a pen"
      ],
      "src": "https://docs.n8n.io/workflows/"
     }
@@ -80,19 +122,22 @@
    "title": "Pick one task",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Step one: start small. Choose one task that is boring, repeated, and easy to describe in one sentence. If you cannot say it in one sentence, it is too big for a first try.",
+     "say": "Step one: start small. Choose one boring, repeated task that you can describe in a single sentence.",
      "tag": "STEP 1: START SMALL",
      "text": "One task. One sentence.",
      "beats": [
-      "small",
-      "one sentence"
+      "start small",
+      "boring, repeated",
+      "single sentence"
      ],
      "src": "https://docs.n8n.io/workflows/"
     },
     {
+     "id": "s07",
      "v": "points",
-     "say": "Good first tasks have three marks. They repeat on a schedule. The steps are always the same. And a mistake is cheap to undo. Copying rows, filing a report, or tidying a list all fit.",
+     "say": "A good first task has three marks: it repeats often, the steps never change, and a mistake is cheap to undo.",
      "title": "A GOOD FIRST TASK",
      "items": [
       "Repeats often",
@@ -100,15 +145,16 @@
       "A mistake is cheap to undo"
      ],
      "beats": [
-      "repeat",
-      "same",
-      "cheap"
+      "repeats often",
+      "never change",
+      "cheap to undo"
      ],
      "src": "https://docs.n8n.io/workflows/"
     },
     {
+     "id": "s08",
      "v": "compare",
-     "say": "Compare two ideas, both made up. Copying new form answers into a sheet each Monday is small and safe. Letting a bot reply to every customer and refund orders is big, and it spends money. Start with the first.",
+     "say": "Two made-up ideas. Copying form answers every Monday is small and safe. A bot that refunds orders is not.",
      "title": "SMALL OR TOO BIG",
      "left": {
       "title": "Start here",
@@ -128,14 +174,33 @@
      },
      "bad_left": false,
      "beats": [
-      "Monday",
-      "refund"
+      "made-up ideas",
+      "every Monday",
+      "refunds orders"
      ],
      "src": "https://docs.n8n.io/workflows/"
     },
     {
+     "id": "s09",
+     "v": "points",
+     "say": "Copying rows, filing a report, or tidying a list all fit. Each one repeats, and each is easy to undo.",
+     "title": "TASKS THAT FIT",
+     "items": [
+      "Copying rows",
+      "Filing a report",
+      "Tidying a list"
+     ],
+     "beats": [
+      "copying rows",
+      "filing a report",
+      "tidying a list"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "id": "s10",
      "v": "flow",
-     "say": "Write it as one sentence with three blanks. When this happens, do that, and tell me the result. For example: every Monday, copy the new answers into a sheet, and note how many rows moved.",
+     "say": "Now write it with three blanks: when this happens, do that, and tell me the result.",
      "title": "THE ONE-SENTENCE TEST",
      "nodes": [
       "When this happens",
@@ -144,8 +209,55 @@
      ],
      "caption": "Our own template, adjust it",
      "beats": [
-      "Monday",
-      "rows"
+      "three blanks",
+      "do that",
+      "tell me the result"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "id": "s11",
+     "v": "terminal",
+     "say": "For example: every Monday, copy the new answers into a sheet, and tell me how many rows moved.",
+     "title": "FILL THE BLANKS",
+     "nodes": [
+      "When",
+      "Do",
+      "Tell me"
+     ],
+     "caption": "A made-up example",
+     "beats": [
+      "every Monday",
+      "into a sheet",
+      "rows moved"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "when: every Monday"
+       },
+       {
+        "out": "do: copy new answers to the sheet"
+       },
+       {
+        "out": "tell me: how many rows moved"
+       }
+      ]
+     },
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "id": "s12",
+     "v": "quote",
+     "say": "If you cannot say it in one sentence, it is too big for a first try. Cut it down.",
+     "tag": "THE SIZE TEST",
+     "text": "Too long? Too big.",
+     "beats": [
+      "one sentence",
+      "too big",
+      "cut it down"
      ],
      "src": "https://docs.n8n.io/workflows/"
     }
@@ -155,30 +267,35 @@
    "title": "Trigger and action",
    "scenes": [
     {
+     "id": "s13",
      "v": "quote",
-     "say": "Step two: the trigger. It is the thing that starts the workflow. The n8n docs say triggers start a workflow in response to specific events or conditions in your services.",
+     "say": "Step two: the trigger. The n8n docs say triggers start a workflow in response to specific events.",
      "tag": "STEP 2: THE TRIGGER",
      "text": "What starts it?",
      "beats": [
-      "starts",
-      "events"
+      "the trigger",
+      "start a workflow",
+      "specific events"
      ],
      "src": "https://docs.n8n.io/workflows/components/nodes/"
     },
     {
+     "id": "s14",
      "v": "stat",
-     "say": "Here is a rule from the n8n docs. All production workflows need at least one trigger to decide when the workflow should run. No trigger, no automatic run.",
+     "say": "And a rule from the same docs: every production workflow needs at least one trigger. No trigger, no run.",
      "value": "AT LEAST ONE",
      "label": "trigger in every production workflow",
      "beats": [
-      "at least one",
-      "trigger"
+      "same docs",
+      "at least one trigger",
+      "no run"
      ],
      "src": "https://docs.n8n.io/workflows/components/nodes/"
     },
     {
+     "id": "s15",
      "v": "points",
-     "say": "The n8n docs on executions mention three common kinds of trigger. A schedule, which fires at set times. A webhook, which fires when another service sends a request. And polling, which checks for new data.",
+     "say": "There are three common kinds of trigger: a schedule at set times, a webhook when a request arrives, or polling.",
      "title": "3 KINDS OF TRIGGER",
      "items": [
       "Schedule: set times",
@@ -193,19 +310,53 @@
      "src": "https://docs.n8n.io/workflows/executions/"
     },
     {
+     "id": "s16",
+     "v": "flow",
+     "say": "Our Monday example uses a schedule. Monday arrives, the trigger fires, and the workflow starts by itself.",
+     "title": "OUR MONDAY TRIGGER",
+     "nodes": [
+      "Monday arrives",
+      "Trigger fires",
+      "Workflow starts"
+     ],
+     "caption": "A schedule trigger",
+     "beats": [
+      "Monday example",
+      "trigger fires",
+      "workflow starts"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "id": "s17",
      "v": "quote",
-     "say": "Step three: the action. Actions are operations that do a specific task, such as fetching data, changing it, or sending it somewhere. Keep the first workflow to two or three actions.",
+     "say": "Step three: the action. An action does one specific task, like fetching data, changing it, or sending it.",
      "tag": "STEP 3: THE ACTION",
      "text": "One job per step.",
      "beats": [
-      "specific",
-      "two or three"
+      "the action",
+      "specific task",
+      "sending it"
      ],
      "src": "https://docs.n8n.io/workflows/components/nodes/"
     },
     {
+     "id": "s18",
+     "v": "stat",
+     "say": "Keep your first workflow small: two or three actions at most. Fewer steps mean fewer places to break.",
+     "value": "2 OR 3",
+     "label": "actions in a first workflow (our advice)",
+     "beats": [
+      "two or three actions",
+      "fewer steps",
+      "places to break"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "id": "s19",
      "v": "flow",
-     "say": "Think in a straight line. Fetch the data. Clean it up. Put it where it belongs. Each step is one node, and each node does one small thing, so you can see where a problem starts.",
+     "say": "Think in a straight line: fetch the new rows, tidy the values, then write them into the sheet.",
      "title": "A STRAIGHT LINE",
      "nodes": [
       "Fetch the new rows",
@@ -214,14 +365,29 @@
      ],
      "caption": "One node, one job",
      "beats": [
-      "Fetch",
-      "node"
+      "straight line",
+      "tidy the values",
+      "into the sheet"
      ],
      "src": "https://docs.n8n.io/workflows/components/nodes/"
     },
     {
+     "id": "s20",
+     "v": "quote",
+     "say": "Each step is one node, and each node does one small job. Then you can see where a problem starts.",
+     "tag": "ONE NODE, ONE JOB",
+     "text": "One node. One job.",
+     "beats": [
+      "one node",
+      "one small job",
+      "problem starts"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/"
+    },
+    {
+     "id": "s21",
      "v": "compare",
-     "say": "Read-only steps are the safest. Reading and copying cannot hurt anyone. Sending, paying and deleting change the outside world, and cannot always be taken back. Mark those steps now.",
+     "say": "Reading and copying are safe. Sending, spending and deleting change the world, and cannot always be undone.",
      "title": "SAFE OR RISKY ACTIONS",
      "left": {
       "title": "Safe",
@@ -241,8 +407,9 @@
      },
      "bad_left": false,
      "beats": [
-      "Read-only",
-      "deleting"
+      "reading and copying",
+      "sending, spending and deleting",
+      "always be undone"
      ],
      "src": "https://docs.n8n.io/workflows/components/nodes/"
     }
@@ -252,30 +419,35 @@
    "title": "Check and log",
    "scenes": [
     {
+     "id": "s22",
      "v": "quote",
-     "say": "Step four: the check. An automation you cannot see is an automation you cannot trust. After each run, you want to know: did it start, what did it do, and did it finish.",
+     "say": "Step four: the check. An automation you cannot see is an automation you cannot trust.",
      "tag": "STEP 4: CHECK AND LOG",
      "text": "What ran? Did it work?",
      "beats": [
-      "see",
-      "finish"
+      "the check",
+      "cannot see",
+      "cannot trust"
      ],
      "src": "https://docs.n8n.io/workflows/executions/"
     },
     {
+     "id": "s23",
      "v": "stat",
-     "say": "In n8n, one run of a workflow is called an execution. The docs define an execution as a single run of a workflow, and the executions list shows each one.",
+     "say": "In n8n, one run of a workflow is called an execution. The docs define it as a single run.",
      "value": "EXECUTION",
      "label": "a single run of a workflow",
      "beats": [
+      "one run",
       "execution",
       "single run"
      ],
      "src": "https://docs.n8n.io/glossary/"
     },
     {
+     "id": "s24",
      "v": "points",
-     "say": "So log what ran. For every run, note when it started, how it ended, and how many items it touched. The n8n executions list shows runs for one workflow or across all of them.",
+     "say": "For every run, log four things: when it started, how it ended, how many items it touched, and what changed.",
      "title": "WHAT TO LOG",
      "items": [
       "When it started",
@@ -284,14 +456,43 @@
       "What it changed"
      ],
      "beats": [
-      "started",
-      "ended"
+      "when it started",
+      "how it ended",
+      "what changed"
      ],
      "src": "https://docs.n8n.io/workflows/executions/"
     },
     {
+     "id": "s25",
+     "v": "compare",
+     "say": "The executions list can show the runs of one workflow, or the runs across all of your workflows.",
+     "title": "ONE OR ALL",
+     "left": {
+      "title": "One workflow",
+      "items": [
+       "Its own runs",
+       "Find one problem"
+      ]
+     },
+     "right": {
+      "title": "All workflows",
+      "items": [
+       "Every run",
+       "The big picture"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "executions list",
+      "one workflow",
+      "all of your workflows"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
+    },
+    {
+     "id": "s26",
      "v": "flow",
-     "say": "When it fails, you want to hear about it. In n8n you can set an error workflow. It starts with an Error Trigger, and one error workflow can serve several workflows. A common use is an alert.",
+     "say": "When a run fails, n8n can start an error workflow. It begins with an Error Trigger and can alert you.",
      "title": "WHEN IT FAILS",
      "nodes": [
       "A run fails",
@@ -300,41 +501,108 @@
      ],
      "caption": "Seen in n8n's docs",
      "beats": [
-      "fails",
-      "alert"
+      "run fails",
+      "error workflow",
+      "alert you"
      ],
      "src": "https://docs.n8n.io/flow-logic/error-handling/"
+    },
+    {
+     "id": "s27",
+     "v": "stat",
+     "say": "One error workflow can serve several workflows, so a single alert setup can watch all of them.",
+     "value": "1 → MANY",
+     "label": "one error workflow, several workflows",
+     "beats": [
+      "one error workflow",
+      "several workflows",
+      "single alert"
+     ],
+     "src": "https://docs.n8n.io/flow-logic/error-handling/"
+    },
+    {
+     "id": "s28",
+     "v": "quote",
+     "say": "Silence is not success. If you hear nothing, open the executions list and look for yourself.",
+     "tag": "OUR RULE",
+     "text": "Silence is not success.",
+     "beats": [
+      "silence",
+      "hear nothing",
+      "look for yourself"
+     ],
+     "src": "https://docs.n8n.io/workflows/executions/"
     }
    ]
   },
   {
-   "title": "Fake data",
+   "title": "Test with fake data",
    "scenes": [
     {
+     "id": "s29",
      "v": "quote",
-     "say": "Step five: test with fake data. Never aim a new automation at real customers or real money. Make a few pretend rows first, with odd cases such as an empty value or a very long name.",
+     "say": "Step five: test with fake data. Never aim a new automation at real customers or real money.",
      "tag": "STEP 5: FAKE DATA",
      "text": "Pretend rows first.",
      "beats": [
-      "pretend",
-      "empty"
+      "fake data",
+      "real customers",
+      "real money"
      ],
      "src": "https://docs.n8n.io/data/data-pinning/"
     },
     {
+     "id": "s30",
+     "v": "points",
+     "say": "Make a few pretend rows first, with three odd cases: an empty value, a very long name, and a duplicate.",
+     "title": "ADD ODD CASES",
+     "items": [
+      "An empty value",
+      "A very long name",
+      "A duplicate row"
+     ],
+     "beats": [
+      "pretend rows",
+      "empty value",
+      "duplicate"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "id": "s31",
      "v": "stat",
-     "say": "n8n has a feature for this called data pinning. It saves a node's output so later runs reuse it instead of fetching fresh data, and it avoids using up the limits of outside services.",
+     "say": "n8n has a feature for this called data pinning. It saves a node's output so later test runs reuse it.",
      "value": "PIN IT",
      "label": "reuse saved data while you build",
      "beats": [
-      "pinning",
+      "data pinning",
+      "saves a node's output",
+      "reuse it"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "id": "s32",
+     "v": "flow",
+     "say": "Fetch once, pin the output, then reuse it while building. That avoids using up the limits of outside services.",
+     "title": "HOW PINNING HELPS",
+     "nodes": [
+      "Fetch once",
+      "Pin the output",
+      "Reuse while building"
+     ],
+     "caption": "Saves outside limits",
+     "beats": [
+      "fetch once",
+      "pin the output",
       "limits"
      ],
      "src": "https://docs.n8n.io/data/data-pinning/"
     },
     {
+     "id": "s33",
      "v": "terminal",
-     "say": "Here is an illustration of a fake test file. Three pretend rows, one of them broken on purpose. Run the workflow, then read the result before you go near real data. Expect two written and one flagged.",
+     "say": "Here is an illustration: three pretend rows, one of them broken on purpose. Run it, then read the result.",
      "title": "A FAKE TEST",
      "nodes": [
       "Fake rows",
@@ -343,8 +611,9 @@
      ],
      "caption": "Made-up data",
      "beats": [
-      "rows",
-      "flagged"
+      "three pretend rows",
+      "broken on purpose",
+      "read the result"
      ],
      "term": {
       "title": "illustration",
@@ -361,8 +630,22 @@
      "src": "https://docs.n8n.io/data/data-pinning/"
     },
     {
+     "id": "s34",
+     "v": "stat",
+     "say": "Expect two rows written and one flagged. If the numbers differ, fix it before going near real data.",
+     "value": "2 + 1",
+     "label": "written, flagged (made-up test)",
+     "beats": [
+      "two rows written",
+      "one flagged",
+      "real data"
+     ],
+     "src": "https://docs.n8n.io/data/data-pinning/"
+    },
+    {
+     "id": "s35",
      "v": "compare",
-     "say": "A test run and a live run are different. In n8n, a manual execution is one you start yourself from the editor. A production execution starts when the trigger fires on a published workflow. Test by hand first.",
+     "say": "A manual run is one you start yourself from the editor. A production run starts when the trigger fires.",
      "title": "TEST OR LIVE",
      "left": {
       "title": "Manual run",
@@ -382,8 +665,22 @@
      },
      "bad_left": false,
      "beats": [
-      "manual",
-      "production"
+      "manual run",
+      "production run",
+      "trigger fires"
+     ],
+     "src": "https://docs.n8n.io/glossary/"
+    },
+    {
+     "id": "s36",
+     "v": "quote",
+     "say": "So test by hand first. Publish only once the fake run gives exactly the result you expected.",
+     "tag": "TEST BY HAND",
+     "text": "Fake run first. Then publish.",
+     "beats": [
+      "by hand",
+      "fake run",
+      "exactly the result"
      ],
      "src": "https://docs.n8n.io/glossary/"
     }
@@ -393,35 +690,53 @@
    "title": "A human says yes",
    "scenes": [
     {
+     "id": "s37",
      "v": "quote",
-     "say": "Step six: a human says yes. Anything that sends, spends or deletes should wait for a person at first. The n8n guide on human review for AI tools gives the same advice: start with review on, then reduce oversight as confidence grows.",
+     "say": "Step six: a human says yes. Anything that sends, spends or deletes waits for a person at first.",
      "tag": "STEP 6: A HUMAN SAYS YES",
      "text": "Send, spend, delete: ask first.",
      "beats": [
-      "person",
-      "confidence"
+      "human says yes",
+      "sends, spends or deletes",
+      "waits for a person"
      ],
      "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
     },
     {
+     "id": "s38",
      "v": "flow",
-     "say": "Here is how approval works in that guide. The workflow pauses. A request goes to a person, showing what will happen. The person approves or denies. If denied, the action is cancelled.",
+     "say": "Here is approval in the n8n guide: the workflow pauses, a person sees the action, then approves or denies.",
      "title": "THE APPROVAL LOOP",
      "nodes": [
       "Workflow pauses",
-      "Person sees the action",
+      "Person sees action",
       "Approve or deny"
      ],
-     "caption": "Denied means cancelled",
+     "caption": "From n8n's human review guide",
      "beats": [
-      "pauses",
-      "denied"
+      "workflow pauses",
+      "person sees the action",
+      "approves or denies"
      ],
      "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
     },
     {
+     "id": "s39",
+     "v": "stat",
+     "say": "If the person denies it, the action is cancelled. Nothing goes out, and nothing is spent.",
+     "value": "DENY = STOP",
+     "label": "a denied action is cancelled",
+     "beats": [
+      "denies it",
+      "cancelled",
+      "nothing is spent"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "id": "s40",
      "v": "points",
-     "say": "Which steps need approval? Sending a message to other people. Spending anything. Deleting or overwriting data. Changing who has access. If you hesitate, add the approval.",
+     "say": "Which steps need approval? Four kinds: sending to other people, spending anything, deleting or overwriting, and changing access.",
      "title": "ASK A HUMAN FIRST",
      "items": [
       "Sending to other people",
@@ -430,8 +745,52 @@
       "Changing access"
      ],
      "beats": [
-      "Sending",
-      "Deleting"
+      "sending to other people",
+      "deleting or overwriting",
+      "changing access"
+     ],
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Here is a made-up approval request. It says exactly what will happen, then waits for approve or deny.",
+     "title": "AN APPROVAL REQUEST",
+     "nodes": [
+      "Action",
+      "Wait",
+      "Decide"
+     ],
+     "caption": "A made-up request",
+     "beats": [
+      "made-up approval request",
+      "what will happen",
+      "approve or deny"
+     ],
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Approve: send weekly report to the team?"
+       },
+       {
+        "out": "[ approve ]   [ deny ]"
+       }
+      ]
+     },
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
+    },
+    {
+     "id": "s42",
+     "v": "quote",
+     "say": "The guide's advice: start with review on, then reduce oversight as your confidence grows. If you hesitate, add approval.",
+     "tag": "START WITH REVIEW ON",
+     "text": "Review on first.",
+     "beats": [
+      "review on",
+      "confidence grows",
+      "add approval"
      ],
      "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
     }
@@ -441,35 +800,77 @@
    "title": "Go deeper",
    "scenes": [
     {
+     "id": "s43",
      "v": "title",
-     "say": "Now a deeper look at what usually goes wrong. Three traps catch most beginners: testing on live data, silent failures, and giving an automation more power than the job needs.",
+     "say": "Now a deeper look. Three traps catch most beginners: pinned data, blind retries, and too much power.",
      "lines": [
       "GO DEEPER:",
       "3 TRAPS"
      ],
      "tag": "FOR VETERANS",
+     "beats": [
+      "three traps",
+      "blind retries",
+      "too much power"
+     ],
      "src": "https://docs.n8n.io/glossary/",
      "layer": "expert"
     },
     {
+     "id": "s44",
      "v": "points",
-     "say": "Trap one: pinned data hides change. The docs say production workflows ignore pinned data and fetch new data every run. So a test that passed on pinned data can still fail live. Unpin and retest with a small real sample, read-only.",
+     "say": "Trap one: pinned data hides change. The docs say production workflows ignore pinned data and fetch fresh data.",
      "title": "TRAP 1: PINNED DATA",
      "items": [
       "Pinned data passes the test",
       "Production ignores it",
-      "Unpin, retest read-only"
+      "Live data can differ"
      ],
      "beats": [
-      "ignore",
-      "Unpin"
+      "trap one",
+      "ignore pinned data",
+      "fresh data"
      ],
      "src": "https://docs.n8n.io/glossary/",
      "layer": "expert"
     },
     {
+     "id": "s45",
+     "v": "flow",
+     "say": "So a test that passed on pinned data can still fail live. Unpin, then retest a small real sample, read-only.",
+     "title": "THE FIX",
+     "nodes": [
+      "Unpin",
+      "Small real sample",
+      "Read-only retest"
+     ],
+     "caption": "Before you publish",
+     "beats": [
+      "fail live",
+      "unpin",
+      "read-only"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "id": "s46",
+     "v": "quote",
+     "say": "Trap two: a retry is not a fix. n8n's Retry On Fail setting reruns a node until it succeeds.",
+     "tag": "TRAP 2: RETRIES",
+     "text": "A retry is not a fix.",
+     "beats": [
+      "trap two",
+      "Retry On Fail",
+      "until it succeeds"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/",
+     "layer": "expert"
+    },
+    {
+     "id": "s47",
      "v": "compare",
-     "say": "Trap two: a retry is not a fix. n8n has a Retry On Fail setting that reruns a node until it succeeds, and an On Error setting to stop or continue. Retrying a read is fine. Retrying a send can send twice. That is our own reasoning, so choose per step.",
+     "say": "Retrying a read is fine. Retrying a send can send twice. That is our own reasoning, so choose per step.",
      "title": "RETRY OR STOP",
      "left": {
       "title": "Retry is fine",
@@ -489,24 +890,59 @@
      },
      "bad_left": false,
      "beats": [
-      "Retry",
-      "twice"
+      "retrying a read",
+      "send twice",
+      "choose per step"
      ],
      "src": "https://docs.n8n.io/workflows/components/nodes/",
      "layer": "expert"
     },
     {
+     "id": "s48",
+     "v": "points",
+     "say": "The On Error setting lets a node stop the workflow or continue. Our view: risky steps should stop.",
+     "title": "ON ERROR",
+     "items": [
+      "Stop the workflow",
+      "Or continue",
+      "Risky steps: stop"
+     ],
+     "beats": [
+      "On Error",
+      "stop the workflow",
+      "risky steps"
+     ],
+     "src": "https://docs.n8n.io/workflows/components/nodes/",
+     "layer": "expert"
+    },
+    {
+     "id": "s49",
+     "v": "quote",
+     "say": "Trap three: too much power. Credentials are stored authentication details that let a node reach a service.",
+     "tag": "TRAP 3: TOO MUCH POWER",
+     "text": "Less access, less risk.",
+     "beats": [
+      "trap three",
+      "credentials",
+      "reach a service"
+     ],
+     "src": "https://docs.n8n.io/glossary/",
+     "layer": "expert"
+    },
+    {
+     "id": "s50",
      "v": "flow",
-     "say": "Trap three: too much power. Credentials are stored authentication details that let a node reach a service. Give each workflow the narrowest access that does the job, and never paste a secret into a note or a chat.",
+     "say": "Give each workflow the narrowest access that does the job, and never paste a secret into a note.",
      "title": "LEAST POWER",
      "nodes": [
       "Name the job",
-      "Grant only that access",
-      "Keep secrets out of notes"
+      "Grant only that",
+      "No secrets in notes"
      ],
      "caption": "The narrowest access that works",
      "beats": [
-      "Credentials",
+      "narrowest access",
+      "the job",
       "secret"
      ],
      "src": "https://docs.n8n.io/glossary/",
@@ -515,11 +951,25 @@
    ]
   },
   {
-   "title": "Recap",
+   "title": "From now on, your first automation runs safely",
    "scenes": [
     {
+     "id": "s51",
+     "v": "quote",
+     "say": "Next episode: how to spot AI-made scams. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: spotting AI-made scams",
+     "beats": [
+      "next episode",
+      "AI-made scams",
+      "subscribe"
+     ],
+     "src": "https://docs.n8n.io/workflows/"
+    },
+    {
+     "id": "s52",
      "v": "points",
-     "say": "To recap. Pick one small task. Choose a trigger. Add an action. Add a check that logs the run. Test with fake data. And ask a human before anything that sends, spends or deletes.",
+     "say": "To recap: pick one small task, choose a trigger, add an action and a check, test fake data, and ask a human.",
      "title": "RECAP",
      "items": [
       "Pick one small task",
@@ -529,14 +979,16 @@
       "A human OKs risky steps"
      ],
      "beats": [
-      "small task",
-      "fake data"
+      "to recap",
+      "test fake data",
+      "ask a human"
      ],
      "src": "https://docs.n8n.io/workflows/"
     },
     {
+     "id": "s53",
      "v": "flow",
-     "say": "Try this today. Write one boring task as a sentence: when this happens, do that, tell me the result. Do not build anything yet. Just mark which step is risky.",
+     "say": "Try this today: write one boring task as a sentence, mark the risky step, and add a human check.",
      "title": "TRY THIS TODAY",
      "nodes": [
       "Write the sentence",
@@ -545,30 +997,29 @@
      ],
      "caption": "Ten minutes is enough",
      "beats": [
-      "sentence",
-      "risky"
+      "try this today",
+      "risky step",
+      "human check"
      ],
      "src": "https://docs.n8n.io/workflows/"
     },
     {
-     "v": "points",
-     "say": "So, one boring task, three parts: a trigger, an action and a check. That is enough to start, safely. Try it today. Next time, how to spot AI-made scams.",
-     "title": "ONE TASK, THREE PARTS",
-     "items": [
-      "Trigger: what starts it",
-      "Action: what it does",
-      "Check: what happened"
-     ],
+     "id": "s54",
+     "v": "quote",
+     "say": "Three risky steps, send, spend and delete, and next time, not one of them runs without a person saying yes.",
+     "tag": "TAKEAWAY",
+     "text": "3 risky steps. 0 run alone.",
      "beats": [
-      "one task",
-      "three parts"
+      "three risky steps",
+      "send, spend and delete",
+      "person saying yes"
      ],
-     "src": "https://docs.n8n.io/workflows/"
+     "src": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/"
     }
    ]
   }
  ],
- "format": "mini_project",
+ "format": "decision_tree",
  "value_types": [
   "runnable_code",
   "decision_framework",
