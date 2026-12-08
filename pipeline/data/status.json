@@ -1,6 +1,13 @@
 {
  "breaking": [],
  "paused": false,
- "sources_disabled": [],
- "stories": 26
+ "sources_disabled": [
+  "lobsters-ai",
+  "ms-ai",
+  "reddit-artificial",
+  "reddit-claudeai",
+  "reddit-localllama",
+  "reddit-openai"
+ ],
+ "stories": 38
 }

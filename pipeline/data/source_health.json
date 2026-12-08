@@ -1,27 +1,33 @@
 {
  "deepmind": {
-  "status": "error"
+  "status": "ok"
  },
  "github-changelog": {
   "fails": 0,
   "status": "ok"
  },
  "lobsters-ai": {
+  "disabled": true,
   "status": "robots_disallow"
  },
  "ms-ai": {
+  "disabled": true,
   "status": "error"
  },
  "reddit-artificial": {
+  "disabled": true,
   "status": "robots_disallow"
  },
  "reddit-claudeai": {
+  "disabled": true,
   "status": "robots_disallow"
  },
  "reddit-localllama": {
+  "disabled": true,
   "status": "robots_disallow"
  },
  "reddit-openai": {
+  "disabled": true,
   "status": "robots_disallow"
  },
  "simonw": {
@@ -29,6 +35,6 @@
   "status": "ok"
  },
  "vnexpress-sohoa": {
-  "status": "ok"
+  "status": "error"
  }
 }
