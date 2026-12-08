@@ -42,6 +42,7 @@ jobs:
         with:
           path: ~/.cache/pip
           key: pip-fast-${{ matrix.name }}-${{ hashFiles('tests/fast_map.json') }}
+          restore-keys: pip-fast-${{ matrix.name }}-   # a fast_map.json edit starts from the last cache instead of a cold pip download (ci-fast #121: 192 s legs)
       - name: ${{ matrix.name }}
         run: python3 tests/fast_run.py --only "${{ matrix.name }}" --ci
   ci-fast-ok:
