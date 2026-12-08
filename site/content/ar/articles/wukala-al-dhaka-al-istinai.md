@@ -8,7 +8,7 @@ resource: agents
 related: rag, claude-code, prompts
 value: حلقة وكيل دنيا بسقف للخطوات، وحساب مفصّل لتكلفة التوكنات، وأنماط فشل أمنية مرتبطة بمصادر أولية.
 sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-verified: 2026-12-02
+verified: 2026-12-06
 format: decision-tree
 opening: number-from-a-source
 ---

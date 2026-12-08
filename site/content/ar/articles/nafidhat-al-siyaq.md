@@ -7,7 +7,8 @@ order: 2
 resource: context
 related: tokens, caching, claude-code
 value: يضيف معادلة لميزانية السياق، وقالب برومبت للمستندات الطويلة، واختبارًا ذاتيًا لموضع المعلومة، وقائمة بأنماط الإخفاق، وكلها مربوطة بمصادر أولية.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic, Prompting best practices (long context)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: troubleshooting
 opening: mistake
 ---
@@ -132,7 +133,7 @@ opening: mistake
 - الملخصات والمحادثات الجديدة والمقتطفات المحددة والتخزين المؤقت هي الحلول الرئيسية.
 - أحجام النوافذ تتغير كثيرًا، فراجع وثائق النموذج الذي تستخدمه.
 
-**المصادر (روجعت في 2026-12-02)**
+**المصادر (روجعت في 2026-12-06)**
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

@@ -7,7 +7,7 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: يضيف إطار قرار سريعًا لاختيار العادة المناسبة، وقالبًا يعتمد الفواصل للنص الملصق، وروتين اختبار من خمس حالات، وقائمة بأنماط الإخفاق مع روابط لأدلة المزوّدين.
-verified: 2026-12-02
+verified: 2026-12-06
 sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
@@ -159,7 +159,7 @@ opening: question
 - اطلب من النموذج الإشارة إلى عدم اليقين، وتحقق من الحقائق المهمة.
 - احفظ البرومبتات الناجحة قوالب.
 
-**المصادر (روجعت في 2026-12-02)**
+**المصادر (روجعت في 2026-12-06)**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)

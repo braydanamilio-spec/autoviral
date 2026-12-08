@@ -8,7 +8,7 @@ resource: rag
 related: context, caching, settings, choose-approach, agents
 value: فحص قابل للقياس لجودة الاسترجاع، وجدول قرار بين اللصق وRAG والضبط الدقيق، وأنماط فشل موثّقة بمصادرها.
 sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
-verified: 2026-12-02
+verified: 2026-12-06
 format: qa-interview
 opening: mistake
 ---
@@ -119,7 +119,7 @@ opening: mistake
 
 ### كيف أعرف أن استرجاعي جيد؟
 
-قِسه قبل أن تمس البرومبت. يفترض المقتطف أدناه أنك ثبّتّ `pip install sentence-transformers numpy`. وللنصوص العربية اختر نموذج تضمين متعدد اللغات من [وثائق Sentence Transformers](https://www.sbert.net/)، فبعض النماذج الصغيرة مدرَّبة على الإنجليزية أساسًا. نترك اسم النموذج عنصرًا نائبًا عمدًا.
+قِسه قبل أن تمس البرومبت. يفترض المقتطف أدناه أنك ثبّتّ `pip install sentence-transformers numpy`. وللنصوص العربية اختر نموذج تضمين متعدد اللغات من [وثائق Sentence Transformers](https://www.sbert.net/)، فبعض النماذج الصغيرة مدرَّبة على الإنجليزية أساسًا. نترك اسم النموذج عنصرًا نائبًا عمدًا لأن هذه الصفحة لم تتأكد من أي اسم في الوثائق.
 
 ```python
 from sentence_transformers import SentenceTransformer

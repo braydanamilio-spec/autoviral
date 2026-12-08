@@ -8,7 +8,7 @@ resource: claude-code
 related: agents, context, prompts
 seo_title: شرح Claude Code للمبتدئين: الجلسة الأولى خطوة بخطوة
 value: مسار تثبيت متحقَّق منه، وقالب CLAUDE.md، وقواعد سماح ومنع للصلاحيات مع أسبقية كل منها.
-verified: 2026-12-02
+verified: 2026-12-06
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation

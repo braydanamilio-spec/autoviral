@@ -8,7 +8,9 @@ resource: tokens
 related: context, caching, prompts
 value: يضيف مقتطفًا مجرَّبًا لعدّ التوكنات، وحسابًا مفصّلًا لتكلفة المحادثات التي تطول، وقائمة بأنماط الفشل مع روابط إلى مصادر أولية.
 sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
+updated: 2026-12-04
 format: myth-fact
 quiz: أي مما يلي يُحسب ضمن توكنات طلب محادثة واحد؟|3|إضافةً إلى رسالتك المكتوبة، تُحسب الرسائل السابقة وتعليمات النظام والملفات المرفقة ونتائج الأدوات والرد نفسه.|الرسالة التي كتبتها للتو فقط|رسالتك والرد فقط|التعليمات والرسائل السابقة والملفات ونتائج الأدوات والرد;;لماذا قد يكون ردّ من سطرين مكلفًا؟|1|بعض النماذج تنفق توكنات تفكير قبل أن تجيب، وقد تُحسب ضمن الإخراج.|توكنات التفكير الخفية قد تُحسب ضمن الإخراج|المُجزِّئ يحاسب على كل سطر|الإجابات القصيرة تُحاسَب بسعر أعلى;;هل يمكن الوثوق بعدد توكنات واحد لكل مزوّد؟|2|لا: لكل عائلة نماذج مُجزِّئ وقاموس مفردات خاصان بها، فيعطي النص نفسه أعدادًا مختلفة.|نعم، فالتوكن وحدة قياسية|لا، فكل عائلة تجزّئ بطريقتها|فقط للنص الإنجليزي
 opening: generic-you-situation
@@ -77,7 +79,7 @@ opening: generic-you-situation
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # راجع README لمعرفة الترميز الذي يستخدمه نموذجك
+enc = tiktoken.get_encoding("o200k_base")  # أو tiktoken.encoding_for_model("gpt-4o")
 samples = {
     "en": "Where is the nearest train station?",
     "ar": "أين تقع أقرب محطة قطار؟",   # استبدلها بنصك الحقيقي
