@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T00:22:50Z",
+ "updated": "2026-12-08T00:53:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -170,7 +170,7 @@
     "example": false,
     "updated": "2026-12-03T11:15:23Z"
    },
-   "updated": "2026-12-08T00:22:38Z",
+   "updated": "2026-12-08T00:53:53Z",
    "kind": "long",
    "script_sha": "c2301d98a298a018",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259700401",
@@ -180,7 +180,7 @@
     "voiced": [
      "2026-12-08T00:22:38Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47953136786,
     "since": "2026-12-08T00:22:38Z",
@@ -192,14 +192,16 @@
      "visual": "2d88cc95e8ea283a"
     },
     "script_sha": "db5a28232f18bb63",
-    "reason": "",
+    "reason": "POST 87.3: [technical] duration 264 s outside 270-520 s target; [loudness] true peak -0.8 dBTP > -1.0 (clipping risk): lower TP target; [voice_asr] numbers/abbreviations not heard as written: ['2000', 'RAG']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 18.4% > 10%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [visual] 3/39 scenes are mostly empty ",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.9
+     "draft": 95.9,
+     "post": 87.3
     },
-    "fails": 0,
-    "updated": "2026-12-07T14:36:25Z"
+    "fails": 1,
+    "updated": "2026-12-08T00:53:53Z",
+    "fail_kind": "visual"
    }
   },
   {
