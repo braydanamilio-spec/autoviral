@@ -32,8 +32,8 @@ def texts(S):
     return [o.get(k) or d[i] for i, k in enumerate(("takeaway", "action", "next"))], LABELS.get(lang, LABELS["en"])
 
 def _block(d, box, head, body, col, a, hot, hs, bs):
-    x0, y0, x1, y1 = box
-    d.rounded_rectangle(box, 26, fill=mix(col, .34 * a if hot else .06 * a), outline=mix(col, a), width=6 if hot else 3)
+    x0, y0, x1, y1 = box; hot = float(hot)   # 0..1: the highlight fades between boxes (a hard switch read as a jerky cut + a repeated scene to QC)
+    d.rounded_rectangle(box, 26, fill=mix(col, (.06 + .28 * hot) * a), outline=mix(col, a), width=3 + int(round(3 * hot)))
     d.text((x0 + 34, y0 + 22), head, font=font(hs, True), fill=mix(col, a))
     for size in range(bs, 27, -2):
         f = font(size, True); ls = wrap(d, body, f, x1 - x0 - 68)
@@ -49,27 +49,31 @@ def card(S, W, H, t, dur=SECONDS):
     for x in range(0, W, 64): d.line([(x, 0), (x, H)], fill=(14, 20, 38))
     for y in range(0, H, 64): d.line([(0, y), (W, y)], fill=(14, 20, 38))
     d.text((90, 34) if wide else (50, 14), str(S.get("series", "AI STEP BY STEP")), font=font(32 if wide else 28, True), fill=C["yellow"])
-    boxes = [(90, 140 + i * 245, 990, 365 + i * 245) for i in range(3)] if wide else [(60, 190 + i * 330, W - 60, 490 + i * 330) for i in range(3)]
-    hot = int(max(0.0, t - 2.6) / 1.5) % 3 if t >= 2.6 else min(2, int(t / 1.0))
+    k = W / 1080.0   # 9:16 geometry in 1080x1920 units: everything inside the content zone (255-1500) or the caption band (1545-1815), as QC checks
+    boxes = [(90, 140 + i * 245, 990, 365 + i * 245) for i in range(3)] if wide else [(int(60 * k), int((262 + i * 275) * k), W - int(60 * k), int((512 + i * 275) * k)) for i in range(3)]
+    def hotness(i):
+        if t < 2.6: return (1.0 if i == min(2, int(t / 1.0)) else 0.0) if wide else (1.0 if i == 0 else 0.0)
+        x = ((t - 2.6) / 2.5 + (0 if wide else 1)) % 3; dist = min(abs(x - i - .5), 3 - abs(x - i - .5))   # distance (in slots) from the middle of box i's slot
+        return max(0.0, min(1.0, (0.5 - dist) / 0.12 + 0.5))   # a quick (0.3 s) smooth hand-over
     for i, (head, body, col) in enumerate(zip(L[:3], (take, act, nxt), (C["cyan"], C["green"], C["yellow"]))):
-        a = ease(min(1.0, max(0.0, (t - i * .9) * 2.2)))
+        a = ease(min(1.0, max(0.0, (t - (i * .9 if wide else i * .15)) * 2.2)))   # 9:16: the three blocks land together (one beat)
         if a <= 0: continue
         dy = int(30 * (1 - a)); x0, y0, x1, y1 = boxes[i]
-        _block(d, (x0, y0 + dy, x1, y1 + dy), head, body, col, a, hot == i, 34 if wide else 40, 46 if wide else 54)
-    a = ease(min(1.0, max(0.0, (t - 1.2) * 1.6))); pulse = .75 + .25 * math.sin(t * math.pi)
-    vx = (1060, 150, 1830, 583) if wide else (90, 1200, W - 90, 1650)
+        _block(d, (x0, y0 + dy, x1, y1 + dy), head, body, col, a, hotness(i), 34 if wide else 40, 46 if wide else 54)
+    a = ease(min(1.0, max(0.0, (t - (1.2 if wide else .3)) * 1.6))); pulse = .75 + .25 * math.sin(t * math.pi)
+    vx = (1060, 150, 1830, 583) if wide else (int(90 * k), int(1100 * k), W - int(90 * k), int(1485 * k))
     d.rounded_rectangle(vx, 28, outline=mix(C["cyan"], a * pulse), width=5)
     cx, cy = (vx[0] + vx[2]) // 2, (vx[1] + vx[3]) // 2
     d.polygon([(cx - 40, cy - 62), (cx - 40, cy + 38), (cx + 52, cy - 12)], fill=mix(C["cyan"], a * pulse))
-    f = font(40, True); d.text((cx - tw(d, L[3], f)[0] / 2, cy + 90), L[3], font=f, fill=mix(C["white"], a))
+    f = font(40, True); d.text((cx - tw(d, L[3], f)[0] / 2, cy + (90 if wide else 60)), L[3], font=f, fill=mix(C["white"], a))
     if wide:
         d.ellipse((1330, 630, 1560, 860), outline=mix(C["yellow"], a * pulse), width=6)
         f = font(34, True); d.text((1445 - tw(d, L[4], f)[0] / 2, 726), L[4], font=f, fill=mix(C["yellow"], a))
     else:
-        f = font(48, True); d.text((W / 2 - tw(d, L[4], f)[0] / 2, 1700), L[4], font=f, fill=mix(C["yellow"], a))
+        f = font(int(56 * k), True); d.text((W / 2 - tw(d, L[4], f)[0] / 2, int(1640 * k)), L[4], font=f, fill=mix(C["yellow"], a))
     d.rectangle((0, H - 6, W, H), fill=C["cyan"])
     fade = min(1.0, max(0.0, (t - (dur - 0.5)) / 0.5))
-    return Image.blend(im, Image.new("RGB", (W, H), R.BG), 0.6 * fade) if fade else im
+    return Image.blend(im, Image.new("RGB", (W, H), R.BG), 0.3 * fade) if fade and wide else im   # gentle: the card stays readable to the last frame
 
 def _probe(mp4):
     j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", mp4]))["streams"]

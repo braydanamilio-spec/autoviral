@@ -136,7 +136,7 @@ def install(R):
                 size -= 10
             bottom = text_c(d, word, cyc - h / 2 - 8, f, col, min(1, a * 1.4), cx=cx + dx, name="shock:main")[3]
         else:
-            f, ls, lh = lines_fit(d, " ".join(sc.get("lines", [])), 88 if land else 84, cw - 40, ch * .62, k=1.3)
+            f, ls, lh = lines_fit(d, " ".join(sc.get("lines", [])), 88 if land else 84, cw - 40 if land else cw * .56, ch * .62, k=1.3)   # 9:16: shorter lines, more of them (a full-width bold line reads as a card border to QC and fills less height)
             ty = cyc - len(ls) * lh / 2
             bottom = block(d, "shock:l", ls, f, lh, ty, col, min(1, a * 1.4), cx=cx + dx)
         if sub:

@@ -49,10 +49,23 @@ def map_to_sub(say, say_times, sub_words):
     sw = [m for m in re.finditer(r"\S+", say)]
     if not say_times or not sub_words: return []
     if len(sw) == len(sub_words): return list(say_times)
-    sc = [(m.start() + m.end()) / 2 / max(1, len(say)) for m in sw]; plain_txt = " ".join(sub_words); pos = 0; out = []
-    for w in sub_words:
+    # a displayed word that is also spoken takes the time it is spoken (by word match, in order): positional mapping gave "Input" in
+    # "Input tokens, assumed example" the time of "That" in "That is 800 thousand input tokens ...", ~1 s early (QC sync drift)
+    import difflib
+    key = lambda w: re.sub(r"[^\w]", "", w.lower())
+    a_ = [key(m.group()) for m in sw]; b_ = [key(w) for w in sub_words]; out = [None] * len(sub_words)
+    for blk in difflib.SequenceMatcher(None, a_, b_, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            if b_[blk.b + k]: out[blk.b + k] = say_times[blk.a + k]
+    sc = [(m.start() + m.end()) / 2 / max(1, len(say)) for m in sw]; plain_txt = " ".join(sub_words); pos = 0
+    for i, w in enumerate(sub_words):   # the rest: by position in the sentence, kept between the matched neighbours
         c = (pos + len(w) / 2) / max(1, len(plain_txt)); pos += len(w) + 1
-        j = min(range(len(sc)), key=lambda i: abs(sc[i] - c)); out.append(say_times[j])
+        if out[i] is not None: continue
+        t = say_times[min(range(len(sc)), key=lambda j: abs(sc[j] - c))]
+        lo = max([out[j][0] for j in range(i) if out[j] is not None], default=None); hi = min([out[j][0] for j in range(i + 1, len(out)) if out[j] is not None], default=None)
+        if lo is not None and t[0] < lo: t = (lo, max(lo, t[1]))
+        if hi is not None and t[0] > hi: t = (hi, hi)
+        out[i] = t
     return out
 
 

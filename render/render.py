@@ -153,14 +153,15 @@ def set_format(fmt):
     if fmt == "16:9": W, H, MX = 1280, 720, 60; Z_HUD = (0, 0, W, 92); Z_CONTENT = (MX, 108, W - MX, 596); Z_SUB = (MX, 612, W - MX, 702)
     else: W, H, MX = 720, 1280, 40; Z_HUD = (0, 0, W, 150); Z_CONTENT = (MX, 170, W - MX, 1000); Z_SUB = (MX, 1030, W - MX, 1210)
     ZL.update(content=Z_CONTENT, sub=Z_SUB)
-    ZK.update(content=(MX, 170, W - MX, 780) if fmt == "9:16" else Z_CONTENT, sub=(MX, 790, W - MX, 952) if fmt == "9:16" else Z_SUB)   # karaoke layout keeps ~220 px at the bottom free of captions/platform UI
+    ZK.update(content=Z_CONTENT, sub=Z_SUB)   # karaoke uses the standard caption band (QC: subtitles 1545-1815 of 1920, OCR-checked there); the old raised band (790-952) sat inside the content zone, so QC read the big caption words as card edges and the scene as lopsided
     ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}; _OFFS.clear(); BGIM = make_bg()
 
 ZL, ZK = {}, {}
+KARA = False   # the scene being painted uses word-timed karaoke captions
 def use_zones(karaoke):
     """Switch content/subtitle zones for the scene about to be painted (karaoke captions sit higher; legacy scene types keep the old layout)."""
-    global Z_CONTENT, Z_SUB, ZONES
-    z = ZK if karaoke else ZL; Z_CONTENT, Z_SUB = z["content"], z["sub"]; ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}
+    global Z_CONTENT, Z_SUB, ZONES, KARA
+    KARA = bool(karaoke); z = ZK if karaoke else ZL; Z_CONTENT, Z_SUB = z["content"], z["sub"]; ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}
 
 # ---------- bbox registry (collision checker) ----------
 LAY = []   # (name, (x0,y0,x1,y1), parent, zone)
@@ -220,7 +221,7 @@ def box(d, x0, y0, x1, y1, col, a=1.0, fill=None, r=18, wd=3, name=None, parent=
 
 def corner_ticks(d, x0, y0, x1, y1, col, a=1.0, L=22, o=10):
     """HUD framing corners (Stitch 'Cybernetic Telemetry' video-preview ticks), drawn just outside the box."""
-    c = mix(col, a)
+    c = mix(col, a * .5)   # framing decor at half strength: at full strength each 15 px arm outside the border reads as a sub-20 px text line to QC
     for (cx, cy, sx, sy) in ((x0 - o, y0 - o, 1, 1), (x1 + o, y0 - o, -1, 1), (x0 - o, y1 + o, 1, -1), (x1 + o, y1 + o, -1, -1)):
         d.line([(cx, cy), (cx + sx * L, cy)], fill=c, width=3); d.line([(cx, cy), (cx, cy + sy * L)], fill=c, width=3)
 
@@ -370,7 +371,7 @@ def kara_layout(chunk, scale=1.0):
         for u, gap in zip(ln, gaps):
             for it in u["items"]: iw = f.getlength(kupper(it["w"])); row.append((it, x, iw)); x += iw
             x += gap
-        out.append(row); pad = 4 if SCRIPT == "latin" else -2; boxes.append((cx - w / 2 - 8, y0 + li * lh - pad, cx + w / 2 + 8, y0 + li * lh + lh + pad))
+        out.append(row); pad = 4 if SCRIPT == "latin" else -2; boxes.append((cx - w / 2 - 8, y0 + li * lh - (pad if li == 0 else 0), cx + w / 2 + 8, y0 + li * lh + lh + (pad if li == len(lines) - 1 else 0)))   # outer edges padded; the two lines meet at their shared pitch line instead of overlapping by 2*pad
     return sz, out, y0, lh, boxes
 
 def _outback(x, k=1.70158): x = max(0.0, min(1.0, x)); return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
@@ -410,7 +411,7 @@ def sub_words(s):
     return out
 
 def subtitle(d, s, t, sc=None):
-    if SUBCFG["karaoke"] and SUBCFG["mode"] == "chunk" and sc is not None and sc.get("_kt") and ZONES["sub"] == tuple(ZK["sub"]) and FORMAT == "9:16": return karaoke_sub(d, sc, t)
+    if SUBCFG["karaoke"] and SUBCFG["mode"] == "chunk" and sc is not None and sc.get("_kt") and KARA and FORMAT == "9:16": return karaoke_sub(d, sc, t)
     land = LAND(); f = font(28 if land else 34, True); words = sub_words(s); sp = f.getlength(" ")
     maxw = W - 2 * MX - 48; groups = []
     for w, hl, glue in words:   # glued words (punctuation / highlight edges) must stay with the previous word
@@ -486,23 +487,24 @@ def p_hook(d, sc, t, dur):
 def p_stamp(d, sc, t, dur):
     a = ease(t * 6); k = 1.25 - 0.25 * ease(t * 5)
     # hazard stripes band (decor) above and below the stamp
-    for yy in (230, 770):
-        for x in range(MX, W - MX, 48):
-            d.polygon([(x, yy + 24), (x + 24, yy + 24), (x + 48, yy), (x + 24, yy)], fill=mix(C["yellow"], .5 * a))
-    cx, cy = W // 2, 500
+    for yy in (290, 830):   # hazard bands frame the stamp (bright enough to read as the card's top/bottom edge)
+        for x in range(MX, W - MX - 54, 48):   # the last stripe ends inside the margin (QC right gutter)
+            d.polygon([(x, yy + 24), (x + 30, yy + 24), (x + 54, yy), (x + 24, yy)], fill=mix(C["yellow"], .85 * a))
+    cx, cy = W // 2, 572
     d.ellipse((cx - 250, cy - 250, cx + 250, cy + 250), outline=mix(C["red"], .22 * a), width=3)
     d.ellipse((cx - 215, cy - 215, cx + 215, cy + 215), outline=mix(C["red"], .12 * a), width=2)
     f = font(int(116 * k), True); w, h = tw(d, sc["word"], f)
-    while w > 420 and k > .3: k -= .05; f = font(int(116 * k), True); w, h = tw(d, sc["word"], f)
+    while w > 500 and k > .3: k -= .05; f = font(int(116 * k), True); w, h = tw(d, sc["word"], f)
     layer = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
-    ld.rounded_rectangle((4, 4, w + 76, h + 76), 14, outline=C["red"] + (255,), width=8)
-    ld.text((40 - 0, 24 - 0), sc["word"], font=f, fill=C["red"] + (255,))
+    sred = lerpc(C["red"], (255, 255, 255), .3)   # a lighter red: the stamp is the scene's text and must read as text (luma >= 140), not as a dark decoration
+    ld.rounded_rectangle((4, 4, w + 76, h + 76), 14, outline=sred + (255,), width=8)
+    ld.text((40 - 0, 24 - 0), sc["word"], font=f, fill=sred + (255,))
     layer = layer.rotate(-8, expand=True, resample=Image.BICUBIC)
     px, py = int(cx - layer.width / 2), int(cy - layer.height / 2)
     d._image.paste(layer, (px, py + YOFF), layer)
     reg("stamp:word", (px, py, px + layer.width, py + layer.height))   # reg() adds YOFF
     sf = fit_font(d, sc["sub"], 36, W - 2 * MX, True)
-    text_c(d, sc["sub"], 830, sf, C["yellow"], ease((t - .5) * 3), name="stamp:sub")
+    text_c(d, sc["sub"], 890, sf, C["yellow"], ease((t - .5) * 3), name="stamp:sub")
 
 def p_tokens(d, sc, t, dur):
     words = sc["words"]; idf = font(18, False, True); maxw, gap = W - 2 * MX - 24, 16
@@ -547,20 +549,20 @@ def p_big(d, sc, t, dur):
     # micro-ticks decoration (gauge)
     for i in range(21):
         x = cx0 + 40 + i * ((cx1 - cx0 - 80) / 20)
-        d.line([(x, cy1 - 40), (x, cy1 - (58 if i % 5 == 0 else 48))], fill=mix(C["cyan"], .5 * s), width=2)
-    reg("big:gauge", (cx0 + 40, cy1 - 58, cx1 - 40, cy1 - 40), "big:card")
+        d.line([(x, cy1 - 40), (x, cy1 - (66 if i % 5 == 0 else 56))], fill=mix(C["cyan"], .5 * s), width=2)   # >= 16 px tall at 720p (24 px delivered): QC reads shorter ink as sub-20 px text
+    reg("big:gauge", (cx0 + 40, cy1 - 66, cx1 - 40, cy1 - 40), "big:card")
     tag = "● LIVE"
-    text_c(d, tag, cy0 + 24, font(18, True, True), C["green"], s, glow=False, x=cx0 + 30, name="big:tag", parent="big:card")
+    text_c(d, tag, cy0 + 24, font(24, True, True), C["green"], s, glow=False, x=cx0 + 30, name="big:tag", parent="big:card")
     size = int(60 + 80 * s)
     f = fit_font(d, sc["value"], size, cx1 - cx0 - 60, True, True)
     _, vh = tw(d, sc["value"], f)
     text_c(d, sc["value"], cy0 + (cy1 - cy0 - 70) / 2 - vh / 2 + 6, f, C["cyan"], min(1, s * 1.5), name="big:value", parent="big:card")
-    lab = sc["label"]; ff = font(30, True)
+    lab = sc["label"]; ff = font(44, True)   # the label carries the meaning of the number: big enough to balance it (QC: ink in the lower half >= 35% of the upper)
     ln = wrap(d, lab, ff, W - 2 * MX - 100)
-    h = 30 + 40 * len(ln); ly = 700; a = ease((t - .4) * 3)
+    h = 40 + 58 * len(ln); ly = 680; a = ease((t - .4) * 3)
     box(d, 70, ly, W - 70, ly + h, C["yellow"], a, fill=C["yellow"], r=16, name="big:labelbox")
-    yy = ly + 16
-    for i, l in enumerate(ln): text_c(d, l, yy, ff, C["yellow"], a, glow=False, name=f"big:l{i}", parent="big:labelbox"); yy += 40
+    yy = ly + 20
+    for i, l in enumerate(ln): text_c(d, l, yy, ff, C["yellow"], a, glow=False, name=f"big:l{i}", parent="big:labelbox"); yy += 58
 
 def p_bar(d, sc, t, dur):
     col = C[sc["color"]]; pct = sc["pct"] * ease(t * 1.2)
@@ -634,7 +636,7 @@ def p_recap(d, sc, t, dur):
     f = font(36, True, True); y = 350
     cols = [C["orange"], C["cyan"], C["green"], C["yellow"]]
     for i, it in enumerate(sc["items"]):
-        a = ease((t - i * .7) * 3); c = cols[i % 4]
+        a = ease((t - i * .25) * 3); c = cols[i % 4]   # items land as one quick cascade = one beat (0.7 s apart counted as 3 beats: too busy)
         box(d, 70, y, W - 70, y + 96, c, a, fill=c, r=16, name=f"rec:row{i}")
         d.ellipse((92, y + 24, 140, y + 72), outline=mix(c, a), width=3)
         reg(f"rec:ico{i}", (92, y + 24, 140, y + 72), f"rec:row{i}")
@@ -661,7 +663,7 @@ def p_next(d, sc, t, dur):
     for i, l in enumerate(ls): text_c(d, l, yy, ff, C["white"], a, glow=False, x=170, name=f"next:h{i}", parent="next:card"); yy += nl
     ty = y0 + h + 70
     for i in range(4):
-        aa = ease((t - .5 - i * .2) * 3); x0 = 105 + i * 125
+        aa = ease((t - .15 - i * .1) * 3); x0 = 105 + i * 125   # the teaser boxes arrive with the card: one beat, not four
         box(d, x0, ty, x0 + 95, ty + 105, C["yellow"], aa, fill=C["yellow"], r=14, name=f"next:q{i}")
         text_c(d, "?", ty + 12, font(64, True, True), C["yellow"], aa, cx=x0 + 47.5, name=f"next:qm{i}", parent=f"next:q{i}")
 
@@ -708,13 +710,17 @@ def content_offset(sc, S):
         im = BGIM.copy(); P[sc["v"]](OD(ImageDraw.Draw(im)), sc, 3.0, 3.5)
         ys = [b for n, b, p, z in LAY if p is None and z == "content"]
         y0, y1 = min(b[1] for b in ys), max(b[3] for b in ys)
-        off = max(0, min(200, (Z_CONTENT[1] + Z_CONTENT[3]) / 2 - 15 - (y0 + y1) / 2))
+        off = max(0, (Z_CONTENT[1] + Z_CONTENT[3]) / 2 - 15 - (y0 + y1) / 2)   # truly centred: the old 200 px cap left the lower third of a 9:16 frame empty (QC: lopsided)
         _OFFS[key] = int(max(Z_CONTENT[1] - y0, min(off, Z_CONTENT[3] - y1)))
     return _OFFS[key]
 
-def kb_zoom(im, t, dur, T):
+def kb_zoom(im, t, dur, T, punch=True):
     """Slow whole-frame push-in (1.00 -> 1.035 over the scene, easeInOut) around the content centre + a tiny float, so nothing is ever static."""
     x = max(0.0, min(1.0, t / max(dur, 0.5))); s = 1 + 0.035 * (3 * x * x - 2 * x ** 3)
+    n = int(dur / 3.2) if punch else 0   # owner rule "a beat every 2-3 s": a scene held longer than ~3.2 s gets evenly spaced soft punch-ins (0.5 s, +5%) so no stretch stands still > 3.5 s
+    for k in range(1, n + 1):
+        u = (t - dur * k / (n + 1)) / 0.25
+        if -1 < u < 1: s *= 1 + 0.05 * (0.5 + 0.5 * math.cos(u * math.pi))
     px, py = (Z_CONTENT[0] + Z_CONTENT[2]) / 2, (Z_CONTENT[1] + Z_CONTENT[3]) / 2; dy = 2.0 * math.sin(T * 2.1); dx = 1.5 * math.sin(T * 1.3)
     return im.transform((W, H), Image.EXTENT, (px - px / s + dx, py - py / s + dy, px + (W - px) / s + dx, py + (H - py) / s + dy), Image.BICUBIC)
 
@@ -725,7 +731,7 @@ def paint(im, sc, S, t, dur, total=0.5, T=None, subs=True):
     PHASE = T if T is not None else t
     if T is not None: im.paste(HAZEIM); draw_pattern(ImageDraw.Draw(im), T)
     P[sc["v"]](OD(ImageDraw.Draw(im)), sc, t, dur)
-    if T is not None: im.paste(kb_zoom(im, t, dur, T))
+    if T is not None: im.paste(kb_zoom(im, t, dur, T, sc["v"] != "vis"))   # vis scenes animate themselves (typing, reveals) and fill the zone to its edge
     d = ImageDraw.Draw(im)
     chrome(d, sc, S, t, total)
     if SUBCFG["burn_in"] and subs: subtitle(d, sc.get("sub") or sc["say"], t, sc)

@@ -612,7 +612,7 @@ def install(R):
         if cap:
             cs = 40 if not land else 34; cf = font(cs, True, True); cl = wrap(d, cap, cf, w - 110)[:2]
             while len(cl) > 1 and cs > 26 and any(tw(d, l, font(cs, True, True))[0] > w - 110 for l in cl): cs -= 2
-            cf = font(cs, True, True); ch_ = 36 + int(cs * 1.25) * len(cl); cy0 = y1 - ch_ - 4; bottom = cy0 - 24; a = ease((t - .35) * 3)
+            cf = font(cs, True, True); ch_ = 36 + int(cs * 1.25) * len(cl); cy0 = y1 - ch_ - (4 if land else 16); bottom = cy0 - 24; a = ease((t - .35) * 3)
             box(d, x0 + 30, cy0, x1 - 30, cy0 + ch_, tone, a, fill=tone, r=18, name="cap:box", ticks=True)
             R.block(d, "cap:t", cl, cf, int(cs * 1.25), cy0 + 18, tone, a, cx=(x0 + x1) / 2, parent="cap:box", glow=True)
         shown_in_visual = set(re.findall(r'"(?:brand|id)": "([a-z0-9-]+)"', json.dumps(sc.get("visual", {})))); bids = [b for b in brand_ids(sc) if b not in shown_in_visual] if kind not in ("brands", "logos", "claudecode") else []

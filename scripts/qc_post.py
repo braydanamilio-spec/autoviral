@@ -413,7 +413,9 @@ def frame_visual(im, sx=1.0, zone=None):
     t0, t1, c0, c1 = rr[0][0], rr[-1][1], cc[0][0], cc[-1][1]
     cont_t, cont_b = (long_rows[0], long_rows[-1]) if has_box else (0, H - 1)
     ch = max(1, cont_b - cont_t)
-    lines = _runs(rowt, 0.004, gap=int(6 * sx)); lh = [(b - a + 1) / sx for a, b in lines if (b - a + 1) / sx >= 14]   # runs < 14 px are borders/noise, not text
+    lines = _runs(rowt, 0.004, gap=int(6 * sx))
+    hug = lambda a, b: any(i in lr_s for i in range(a - 3, b + 4))   # a short run touching a card border row is the border's rounded corners (blurred by scaling/glow), never a text line
+    lh = [(b - a + 1) / sx for a, b in lines if (b - a + 1) / sx >= 14 and not ((b - a + 1) / sx < 24 and hug(a, b))]   # runs < 14 px are borders/noise, not text
     mid = (cont_t + cont_b) // 2; top = sum(rowt[cont_t:mid]); bot = sum(rowt[mid:cont_b])
     lmass = sum(colt[:W // 2]); rmass = sum(colt[W // 2:])
     srt = sorted(_gd(L.resize((W // 8, H // 8)))); contrast_l = (srt[int(len(srt) * .99)] / 255.0, srt[len(srt) // 2] / 255.0)
@@ -443,7 +445,8 @@ def scene_segments(path, dur):
 def visual_checks(path, dur, w, h, max_scenes=60):
     from PIL import Image
     sx, zb = zone_scale(w, h); segs = scene_segments(path, dur)
-    if len(segs) < 12: segs = [(dur * i / 40.0, dur * (i + 1) / 40.0) for i in range(40)]
+    uniform = len(segs) < 12
+    if uniform: segs = [(dur * i / 40.0, dur * (i + 1) / 40.0) for i in range(40)]
     rows = []
     with tempfile.TemporaryDirectory() as td:
         k = 0
@@ -454,7 +457,7 @@ def visual_checks(path, dur, w, h, max_scenes=60):
                 # fingerprint = coarse 8x4 ink layout, for the "no 3 identical layouts in a row" rule
                 im = Image.open(p).convert("L").crop(tuple(int(v * sx) for v in zb)).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
                 fp = tuple(1 if v > 8 else 0 for v in _gd(im))
-                if j and rows and rows[-1]["fp"] == fp: continue   # sub-sample shows the same layout = same scene, already measured
+                if (j or uniform) and rows and rows[-1]["fp"] == fp: continue   # same layout as the previous sample of this segment (or, with no cuts detected, of the previous uniform slice) = the same scene still on screen, already measured
                 m = frame_visual(Image.open(p).convert("RGB"), sx, zb if h > w else None); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1)); m["fp"] = fp; rows.append(m)
     return rows
 
@@ -543,7 +546,11 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
                 r = run(["tesseract", q, "stdout", "-l", tl, "--psm", psm]); return norm(r.stdout)
             cue = next((x for x in (cues or []) if x[0] <= t <= x[1]), None)
             if cue:
-                got = read((60, 1545, 1020, 1815) if portrait else (90, 900, 1830, 1040), "6"); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
+                got = read((60, 1545, 1020, 1815) if portrait else (90, 900, 1830, 1040), "6"); exp = norm(cue[2])
+                if portrait and got and len(got.split()) < len(exp.split()):   # 9:16 karaoke shows the cue a few words at a time: compare with the words on screen (best window of the cue)
+                    ew, g = exp.split(), len(got.split())
+                    exp = min((" ".join(ew[i:i + m]) for m in (g, g + 1) for i in range(0, max(1, len(ew) - m + 1))), key=lambda x: edit_distance(x, got) / max(1, len(x)))
+                out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
             hud = "" if portrait else read((900, 20, 1830, 76))   # the Shorts HUD carries no chapter title to compare
             if titles and hud:
                 best = min(titles, key=lambda x: edit_distance(x, _hud(hud)) / max(1, len(x)))
@@ -798,6 +805,10 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
                 if fr and not any(m["maxline"] >= 150 or m["sat"] >= 0.045 for m in fr): nowow.append(ch.get("title", ci))
             c.add("each chapter has a 'wow' element (big number >= 150 px type, or diagram/meter colour)", 4, 1 - len(nowow) / K, "no wow in: %s" % nowow)
             if nowow: fix("visual", "chapters without a wow visual (big stat, animated diagram, meter): %s" % nowow)
+        elif S and short:   # a Short is one chapter: it needs one wow visual somewhere (it has scenes, no chapters)
+            ok = any(m["maxline"] >= 150 or m["sat"] >= 0.045 for m in vs)
+            c.add("the Short has a 'wow' element (big number >= 150 px type, or diagram/meter colour)", 4, 1 if ok else 0, "" if ok else "none found")
+            if not ok: fix("visual", "no wow visual (big stat >= 150 px, animated diagram, meter) anywhere in the Short")
         else: c.skip("wow per chapter", 4, "no --script")
         og = ocr_glyphs(mp4, dur, w, h, S, parse_srt(srt) if srt and os.path.exists(srt) else None)
         if og is None: c.skip("glyph/diacritic OCR of HUD + subtitles", 2, "tesseract not installed")
