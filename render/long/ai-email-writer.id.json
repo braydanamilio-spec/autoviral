@@ -17,29 +17,42 @@
  },
  "chapters": [
   {
-   "title": "Pengantar",
+   "title": "Tiga kesalahan atau nol",
    "intro": true,
    "scenes": [
     {
-     "v": "title",
-     "say": "Ada 3 kesalahan di email AI yang sopan ini. Bisa kamu temukan? Di akhir video, kamu punya tiga langkah menulis email profesional dengan AI, plus tiga pengecekan sebelum email terkirim.",
+     "id": "s01",
+     "say": "Bisakah kamu temukan 3 kesalahan di email AI ini? Lima baris, terdengar sopan, tapi salah. Tiga pengecekan sederhana menangkap semuanya.",
      "lines": [
       "3 KESALAHAN",
-      "DI SATU EMAIL AI"
+      "DI SATU EMAIL AI?"
      ],
-     "tag": "CEK DULU SEBELUM KIRIM",
-     "src": "https://support.google.com/mail/answer/13955415"
+     "tag": "5 BARIS · 3 CEK",
+     "hook": {
+      "from": 3,
+      "from_label": "KESALAHAN DI DRAF",
+      "to": 0,
+      "to_label": "SETELAH 3 CEK"
+     },
+     "beats": [
+      "3 kesalahan",
+      "terdengar sopan",
+      "Tiga pengecekan sederhana"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "v": "title"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Ini kebiasaan yang paling sering terjadi. Satu kalimat samar dimasukkan, draf yang mulus keluar, lalu langsung dikirim tanpa dibaca. Kebiasaan yang lebih aman: beri konteks dulu, lalu baca setiap baris.",
+     "say": "Kesalahan yang umum: satu kalimat samar masuk, draf mulus keluar, lalu dikirim tanpa dibaca.",
      "title": "DUA KEBIASAAN",
      "left": {
       "title": "Pola berisiko",
       "items": [
        "Satu kalimat samar",
-       "Kirim tanpa baca",
-       "Berharap sudah benar"
+       "Draf mulus",
+       "Kirim tanpa baca"
       ]
      },
      "right": {
@@ -52,25 +65,59 @@
      },
      "bad_left": true,
      "beats": [
-      "samar",
+      "kalimat samar",
+      "draf mulus",
       "tanpa dibaca"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Kebiasaan yang lebih aman adalah tiga langkah, lalu tiga pengecekan. Itulah seluruh metode hari ini.",
+     "value": "3 + 3",
+     "label": "langkah, lalu cek sebelum kirim",
+     "beats": [
+      "tiga langkah",
+      "tiga pengecekan",
+      "seluruh metode"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Tiga langkah. Satu: beri konteks, tujuan, dan nada. Dua: minta draf. Tiga: sunting, lalu cek fakta, nama, dan lampiran. Setiap langkah ada contoh kecil yang bisa kamu tiru.",
+     "say": "Tiga langkahnya: beri konteks, tujuan, dan nada. Lalu minta draf. Lalu edit dan periksa.",
      "title": "3 LANGKAH",
      "items": [
       "Konteks, tujuan, nada",
       "Minta draf",
-      "Sunting dan cek"
+      "Edit dan periksa"
      ],
      "beats": [
-      "tiga",
-      "draf"
+      "konteks, tujuan, dan nada",
+      "minta draf",
+      "edit dan periksa"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Lalu tiga pengecekan sebelum kirim: apakah namanya benar, apakah faktanya benar, apakah file sudah terlampir?",
+     "title": "3 PENGECEKAN",
+     "nodes": [
+      "Nama benar?",
+      "Fakta benar?",
+      "File terlampir?"
+     ],
+     "caption": "Lolos ketiganya, baru kirim",
+     "beats": [
+      "namanya benar",
+      "faktanya benar",
+      "file sudah terlampir"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     }
    ]
   },
@@ -78,57 +125,121 @@
    "title": "Langkah 1: konteks, tujuan, nada",
    "scenes": [
     {
+     "id": "s06",
      "v": "quote",
-     "say": "Langkah satu. Sampaikan tiga hal ke AI: konteks, tujuan, dan nada. Konteks itu siapa yang kamu tulisi dan apa yang terjadi. Tujuan itu apa yang kamu mau dia lakukan. Nada itu bagaimana email terdengar.",
+     "say": "Langkah satu. Beri tahu AI tiga hal tentang emailmu: konteks, tujuan, dan nada.",
      "tag": "LANGKAH 1",
      "text": "Konteks. Tujuan. Nada.",
      "beats": [
+      "Langkah satu",
       "konteks",
-      "tujuan",
       "nada"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
-     "v": "flow",
-     "say": "Bayangkan kamu sedang memberi arahan ke asisten baru. Untuk siapa? Apa yang terjadi? Apa yang harus dilakukan pembaca setelahnya? Dan seformal apa? Empat pertanyaan, sekitar semenit. Pakai bahasa biasa, seolah bicara dengan orang baik yang sama sekali tidak tahu situasimu.",
-     "title": "ARAHKAN ASISTEN BARU",
-     "nodes": [
-      "Untuk siapa",
-      "Apa yang terjadi",
-      "Setelah ini apa"
+     "id": "s07",
+     "v": "points",
+     "say": "Konteks: kamu menulis ke siapa dan apa yang terjadi. Tujuan: apa yang harus mereka lakukan. Nada: bagaimana kedengarannya.",
+     "title": "TIGA BAHAN",
+     "items": [
+      "Konteks: siapa, apa yang terjadi",
+      "Tujuan: yang harus dilakukan",
+      "Nada: bagaimana terdengar"
      ],
-     "caption": "Empat pertanyaan, semenit",
      "beats": [
-      "siapa",
-      "setelahnya"
+      "Konteks",
+      "Tujuan",
+      "Nada"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s08",
+     "v": "flow",
+     "say": "Jelaskan seperti ke asisten baru, dengan empat pertanyaan: untuk siapa, apa yang terjadi, lalu apa, seformal apa?",
+     "title": "BRIEF ASISTEN BARU",
+     "nodes": [
+      "Untuk siapa?",
+      "Apa yang terjadi?",
+      "Lalu apa?",
+      "Seformal apa?"
+     ],
+     "caption": "Empat pertanyaan",
+     "beats": [
+      "asisten baru",
+      "empat pertanyaan",
+      "seformal apa"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s09",
+     "v": "stat",
+     "say": "Keempat pertanyaan itu butuh sekitar semenit, dan menghindarkanmu dari memperbaiki draf yang samar nanti.",
+     "value": "4 TANYA ≈ 1 MNT",
+     "label": "empat pertanyaan, sekitar semenit",
+     "beats": [
+      "empat pertanyaan",
+      "sekitar semenit",
+      "draf yang samar"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s10",
      "v": "terminal",
-     "say": "Ini contoh prompt untuk kasus rekaan. Tulis email untuk Rina, rekan kerja. Konteks: laporan bulanan jatuh tempo hari Jumat. Tujuan: minta dia mengirimnya sebelum pukul lima sore. Nada: sopan, singkat, ramah.",
+     "say": "Ini kasus rekaan. Tulis email ke Mai, rekan kerja. Laporan bulanan jatuh tempo hari Jumat.",
      "title": "PROMPT YANG BAIK",
      "nodes": [
-      "Konteks",
-      "Tujuan",
-      "Nada"
+      "Penerima",
+      "Konteks"
      ],
      "caption": "Kasus rekaan",
      "beats": [
-      "Konteks",
-      "Tujuan",
-      "Nada"
+      "kasus rekaan",
+      "mai",
+      "hari Jumat"
      ],
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Tulis email untuk Rina, rekan kerja."
+        "out": "Tulis email ke Mai, rekan kerja."
        },
        {
-        "out": "Konteks: laporan bulanan tenggatnya Jumat."
+        "out": "Konteks: laporan bulanan jatuh tempo hari Jumat."
+       }
+      ]
+     },
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s11",
+     "v": "terminal",
+     "say": "Lalu tujuannya: minta dia mengirim sebelum jam lima sore. Dan nadanya: sopan, singkat, ramah.",
+     "title": "PROMPT YANG BAIK",
+     "nodes": [
+      "Konteks",
+      "Tujuan",
+      "Nada"
+     ],
+     "caption": "Konteks, tujuan, nada",
+     "beats": [
+      "tujuannya",
+      "jam lima sore",
+      "sopan, singkat, ramah"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tulis email ke Mai, rekan kerja."
+       },
+       {
+        "out": "Konteks: laporan bulanan jatuh tempo hari Jumat."
        },
        {
         "out": "Tujuan: minta dikirim sebelum jam 5 sore."
@@ -141,57 +252,79 @@
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s12",
      "v": "quote",
-     "say": "Halaman bantuan Gmail dari Google menyarankan hal yang sama. Buat prompt sespesifik dan sedetail mungkin, sebut penerima dan tindakan yang kamu butuhkan, dan pakai kata nada seperti formal atau santai.",
+     "say": "Halaman bantuan Gmail memberi saran serupa: buat prompt sespesifik dan sedetail mungkin.",
      "tag": "BANTUAN GMAIL",
      "text": "Sespesifik dan sedetail mungkin.",
      "beats": [
-      "spesifik",
-      "penerima",
-      "nada"
+      "Halaman bantuan Gmail",
+      "sespesifik",
+      "sedetail"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s13",
+     "v": "points",
+     "say": "Halaman itu juga menyarankan menyebut penerima, menyebut tindakan yang diminta, dan memakai kata nada seperti formal.",
+     "title": "SARAN GMAIL",
+     "items": [
+      "Sebut penerima",
+      "Sebut tindakan",
+      "Pakai kata nada"
+     ],
+     "beats": [
+      "penerima",
+      "tindakan",
+      "kata nada"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s14",
      "v": "compare",
-     "say": "Nada mengubah pesan yang sama. Formal cocok untuk klien atau kontak pertama. Santai cocok untuk rekan tim yang kamu ajak bicara tiap hari. Kalau ragu, ambil nada sopan yang netral dan minta kalimat pendek.",
+     "say": "Nada mengubah pesan yang sama. Formal cocok untuk klien atau kontak pertama. Santai cocok untuk rekan yang kamu kenal.",
      "title": "PILIH NADA",
      "left": {
       "title": "Formal",
       "items": [
-       "Klien atau kontak baru",
+       "Klien, kontak pertama",
        "Salam lengkap",
-       "Tanpa bahasa gaul"
+       "Tanpa slang"
       ]
      },
      "right": {
       "title": "Santai",
       "items": [
-       "Rekan yang akrab",
+       "Rekan yang dikenal",
        "Salam singkat",
-       "Kata-kata sederhana"
+       "Kata sederhana"
       ]
      },
      "bad_left": false,
      "beats": [
-      "formal",
-      "santai"
+      "Formal",
+      "klien",
+      "Santai"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s15",
      "v": "points",
-     "say": "Tambahkan satu hal lagi: fakta yang tidak bisa ditebak AI. Nama, tanggal, nominal, dan apa yang sudah disepakati. Isi sendiri, karena model tidak punya cara untuk mengetahuinya.",
+     "say": "Terakhir, tambahkan fakta yang tak bisa ditebak AI: nama, tanggal, jumlah, dan apa yang sudah disepakati.",
      "title": "FAKTA DARIMU",
      "items": [
       "Nama dan jabatan",
       "Tanggal dan jam",
-      "Nominal dan angka",
-      "Hal yang disepakati"
+      "Jumlah dan angka",
+      "Yang sudah disepakati"
      ],
      "beats": [
-      "nama",
-      "tanggal"
+      "tak bisa ditebak",
+      "nama, tanggal, jumlah",
+      "sudah disepakati"
      ],
      "src": "https://support.google.com/mail/answer/14355636"
     }
@@ -201,30 +334,51 @@
    "title": "Langkah 2: minta draf",
    "scenes": [
     {
+     "id": "s16",
      "v": "quote",
-     "say": "Langkah dua: biarkan AI menulis draf pertama. Perlakukan sebagai draf, bukan jawaban akhir. Tugasnya memberi awalan, tugasmu bertanggung jawab atas setiap kalimat.",
+     "say": "Langkah dua: biarkan AI menulis draf pertama. Anggap itu draf, bukan jawaban akhir.",
      "tag": "LANGKAH 2",
      "text": "Draf, bukan jawaban akhir.",
      "beats": [
-      "draf",
-      "kalimat"
+      "Langkah dua",
+      "draf pertama",
+      "jawaban akhir"
      ],
      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     },
     {
+     "id": "s17",
+     "v": "flow",
+     "say": "Tugas AI memberimu awalan. Tugasmu membacanya dan bertanggung jawab atas setiap kalimat.",
+     "title": "SIAPA PEMILIKNYA",
+     "nodes": [
+      "AI beri awalan",
+      "Kamu membaca",
+      "Kamu tanggung jawab"
+     ],
+     "caption": "Draf itu kamu yang perbaiki",
+     "beats": [
+      "awalan",
+      "membacanya",
+      "setiap kalimat"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s18",
      "v": "terminal",
-     "say": "Ini draf yang mungkin dikembalikan AI, juga rekaan. Perhatikan baik-baik. Subjeknya aman. Tapi tertulis Yth. Budi, padahal rekannya Rina. Ada kalimat soal lampiran, padahal tidak ada yang dilampirkan. Dan tertulis hari Kamis, padahal kita minta Jumat.",
+     "say": "Ini draf rekaan yang mungkin dihasilkan AI. Kedengarannya sopan. Sekarang baca lima baris itu dengan teliti.",
      "title": "DRAF DARI AI",
      "nodes": [
-      "Nama salah",
-      "Hari salah",
-      "File tak ada"
+      "Subjek",
+      "Salam",
+      "Isi"
      ],
-     "caption": "Terdengar sopan, tapi ada yang meleset",
+     "caption": "Lima baris, rekaan",
      "beats": [
-      "Budi",
-      "Kamis",
-      "lampiran"
+      "draf rekaan",
+      "Kedengarannya sopan",
+      "lima baris"
      ],
      "term": {
       "title": "ilustrasi",
@@ -234,7 +388,7 @@
         "out": "Subjek: Laporan bulanan"
        },
        {
-        "out": "Yth. Budi,"
+        "out": "Yth. Minh,"
        },
        {
         "out": "Mohon kirim laporan paling lambat Kamis."
@@ -250,133 +404,243 @@
      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     },
     {
-     "v": "stat",
-     "say": "Tiga yang meleset dalam lima baris, dan tulisannya tetap terdengar sangat sopan. Itulah jebakannya. Nada yang mulus membuat kesalahan gampang terlewat.",
-     "value": "3",
-     "label": "yang meleset dalam draf 5 baris (contoh rekaan)",
-     "beats": [
-      "tiga",
-      "lima"
-     ],
-     "src": "https://support.google.com/mail/answer/14355636"
-    },
-    {
-     "v": "quote",
-     "say": "Halaman bantuan Google memperingatkan bahwa fitur Gemini bisa menyarankan informasi yang tidak akurat atau tidak pantas. Alat apa pun yang kamu pakai, anggap drafnya bisa salah.",
-     "tag": "PERINGATAN GOOGLE",
-     "text": "Bisa menyarankan info tak akurat.",
-     "beats": [
-      "akurat",
-      "salah"
-     ],
-     "src": "https://support.google.com/mail/answer/14355636"
-    },
-    {
-     "v": "compare",
-     "say": "Kedua alat memungkinkan kamu mengarahkan draf. Gmail punya Formalize, Friendly, dan Shorten, ditambah Undo dan Redo. Outlook membiarkan kamu mengubah panjang dan nada, atau membuat ulang. Keduanya menyerahkan sunting akhir kepadamu. Nama tombol bisa berubah; ini hasil cek kami per Desember 2026.",
-     "title": "DUA HALAMAN BANTUAN",
-     "left": {
-      "title": "Halaman Gmail",
-      "items": [
-       "Formalize, Friendly, Shorten",
-       "Undo dan Redo antar draf",
-       "Sources menampilkan rujukan"
-      ]
-     },
-     "right": {
-      "title": "Halaman Outlook",
-      "items": [
-       "Ubah panjang dan nada",
-       "Buat ulang draf",
-       "Simpan, lalu sunting"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "Gmail",
-      "Outlook"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
-    },
-    {
-     "v": "flow",
-     "say": "Kalau drafnya kurang pas, jangan buru-buru menulis ulang sendiri. Minta satu perubahan setiap kali: lebih singkat, lebih hangat, lebih formal. Permintaan kecil jauh lebih mudah dibandingkan.",
-     "title": "SATU PERUBAHAN SEKALI MINTA",
-     "nodes": [
-      "Baca drafnya",
-      "Minta satu perubahan",
-      "Bandingkan keduanya"
-     ],
-     "caption": "Kecil itu mudah dibandingkan",
-     "beats": [
-      "singkat",
-      "hangat"
-     ],
-     "src": "https://support.google.com/mail/answer/13955415"
-    }
-   ]
-  },
-  {
-   "title": "Langkah 3: sunting dan cek",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Langkah tiga adalah yang melindungimu. Sunting drafnya, lalu cek tiga hal sebelum kirim: nama, fakta, dan lampiran.",
-     "tag": "LANGKAH 3",
-     "text": "Nama. Fakta. Lampiran.",
-     "beats": [
-      "nama",
-      "fakta",
-      "lampiran"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
-    },
-    {
-     "v": "points",
-     "say": "Ini daftar ceknya. Nama: penerima, ejaan, gelar. Fakta: tanggal, nominal, janji. Lampiran: apakah filenya benar-benar terlampir. Nada: apakah kamu berani mengucapkannya keras-keras.",
-     "title": "SEBELUM KIRIM",
-     "items": [
-      "Nama: penerima, ejaan",
-      "Fakta: tanggal, uang, janji",
-      "Lampiran: benar ada",
-      "Nada: layak diucapkan"
-     ],
-     "beats": [
-      "nama",
-      "terlampir"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
-    },
-    {
+     "id": "s19",
      "v": "terminal",
-     "say": "Ini versi yang sudah diperbaiki. Namanya Rina. Harinya Jumat. Dan templatnya benar-benar terlampir, yang kamu pastikan dengan melihat ikon klip kertas, bukan dengan memercayai kalimatnya.",
-     "title": "VERSI PERBAIKAN",
+     "say": "Kesalahan satu: tertulis Yth. Minh, padahal rekannya Mai. Kesalahan dua: Kamis, padahal kita minta Jumat.",
+     "title": "TEMUKAN KESALAHAN",
      "nodes": [
-      "Nama Rina",
-      "Hari Jumat",
-      "File nyata"
+      "Nama salah",
+      "Hari salah"
      ],
-     "caption": "Sudah disunting dan dicek",
+     "caption": "Baru dua kesalahan",
      "beats": [
-      "Rina",
-      "Jumat",
-      "klip"
+      "Minh",
+      "Mai",
+      "Kamis"
      ],
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Subjek: Laporan bulanan, tenggat Jumat"
+        "out": "Subjek: Laporan bulanan"
        },
        {
-        "out": "Halo Rina,"
+        "out": "Yth. Minh,"
        },
        {
-        "out": "Bisa kirim laporannya sebelum jam 5 Jumat?"
+        "out": "Mohon kirim laporan paling lambat Kamis."
        },
        {
-        "out": "Templat bulan lalu sudah saya lampirkan."
+        "out": "Templat bulan lalu saya lampirkan."
+       },
+       {
+        "out": "Salam hormat"
+       }
+      ]
+     },
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s20",
+     "v": "points",
+     "say": "Kesalahan tiga: disebut ada templat terlampir, tetapi tidak ada file. Jadi totalnya tiga kesalahan.",
+     "title": "TIGA KESALAHAN",
+     "items": [
+      "Minh, bukan Mai",
+      "Kamis, bukan Jumat",
+      "Tidak ada file"
+     ],
+     "beats": [
+      "Kesalahan tiga",
+      "templat terlampir",
+      "tiga kesalahan"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s21",
+     "v": "stat",
+     "say": "Tiga kesalahan dalam lima baris, tetapi tetap terdengar sopan. Nada yang mulus menyembunyikan kesalahan.",
+     "value": "3 dari 5",
+     "label": "salah di draf 5 baris (contoh rekaan)",
+     "beats": [
+      "Tiga kesalahan",
+      "lima baris",
+      "Nada yang mulus"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "id": "s22",
+     "v": "quote",
+     "say": "Halaman bantuan Google memperingatkan bahwa fitur Gemini bisa menyarankan informasi yang tidak akurat atau tidak pantas.",
+     "tag": "PERINGATAN DARI GOOGLE",
+     "text": "Bisa menyarankan info tak akurat.",
+     "beats": [
+      "Halaman bantuan Google",
+      "Gemini",
+      "tidak akurat"
+     ],
+     "src": "https://support.google.com/mail/answer/14355636"
+    },
+    {
+     "id": "s23",
+     "v": "compare",
+     "say": "Kedua alat memungkinkan kamu mengarahkan draf. Gmail punya Formalize, Friendly, Shorten. Outlook mengubah panjang dan nada.",
+     "title": "DUA HALAMAN BANTUAN",
+     "left": {
+      "title": "Halaman Gmail",
+      "items": [
+       "Formalize",
+       "Friendly",
+       "Shorten"
+      ]
+     },
+     "right": {
+      "title": "Halaman Outlook",
+      "items": [
+       "Ubah panjang",
+       "Ubah nada"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Gmail",
+      "Formalize",
+      "Outlook"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s24",
+     "v": "points",
+     "say": "Gmail menambah Undo dan Redo antar draf. Outlook bisa membuat ulang. Keduanya menyerahkan edit akhir padamu.",
+     "title": "KONTROL LAIN",
+     "items": [
+      "Gmail: Undo dan Redo",
+      "Outlook: Buat ulang",
+      "Edit akhir: kamu"
+     ],
+     "beats": [
+      "Undo dan Redo",
+      "membuat ulang",
+      "edit akhir"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s25",
+     "v": "stat",
+     "say": "Nama tombol bisa berubah. Pengecekan kami atas kedua halaman bantuan itu dilakukan Desember dua ribu dua puluh enam.",
+     "value": "DES 2026",
+     "label": "waktu kami cek kedua halaman bantuan",
+     "beats": [
+      "Nama tombol",
+      "kedua halaman bantuan",
+      "Desember"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s26",
+     "v": "flow",
+     "say": "Kalau draf kurang pas, jangan langsung tulis ulang. Minta satu perubahan sekali, lalu bandingkan.",
+     "title": "SATU PERUBAHAN SEKALI",
+     "nodes": [
+      "Baca draf",
+      "Minta satu ubahan",
+      "Bandingkan keduanya"
+     ],
+     "caption": "Kecil mudah dibandingkan",
+     "beats": [
+      "draf kurang pas",
+      "satu perubahan",
+      "bandingkan"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    }
+   ]
+  },
+  {
+   "title": "Langkah 3: edit dan periksa",
+   "scenes": [
+    {
+     "id": "s27",
+     "v": "quote",
+     "say": "Langkah tiga yang melindungimu. Edit, lalu periksa tiga hal: nama, fakta, dan lampiran.",
+     "tag": "LANGKAH 3",
+     "text": "Nama. Fakta. Lampiran.",
+     "beats": [
+      "Langkah tiga",
+      "melindungimu",
+      "nama, fakta, dan lampiran"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s28",
+     "v": "points",
+     "say": "Nama: penerima, ejaan, jabatan. Fakta: tanggal, jumlah, dan setiap janji.",
+     "title": "CEK 1 DAN 2",
+     "items": [
+      "Nama: penerima, ejaan, jabatan",
+      "Fakta: tanggal, jumlah, janji"
+     ],
+     "beats": [
+      "penerima",
+      "ejaan",
+      "janji"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s29",
+     "v": "points",
+     "say": "Lampiran: apakah filenya benar-benar ada? Dan nadanya: apakah kamu akan mengucapkannya langsung kepada mereka?",
+     "title": "CEK 3, PLUS NADA",
+     "items": [
+      "Lampiran: benar ada?",
+      "Nada: bisa diucapkan?"
+     ],
+     "beats": [
+      "Lampiran",
+      "benar-benar ada",
+      "mengucapkannya langsung"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s30",
+     "v": "terminal",
+     "say": "Ini versi yang sudah diperbaiki. Namanya Mai, harinya Jumat, dan templat sudah terlampir.",
+     "title": "VERSI PERBAIKAN",
+     "nodes": [
+      "Nama: Mai",
+      "Hari: Jumat",
+      "File ada"
+     ],
+     "caption": "Sudah diedit dan dicek",
+     "beats": [
+      "versi yang sudah diperbaiki",
+      "Mai",
+      "Jumat"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Subjek: Laporan bulanan, jatuh tempo Jumat"
+       },
+       {
+        "out": "Hai Mai,"
+       },
+       {
+        "out": "Bisakah kirim laporan sebelum jam 5 sore hari Jumat?"
+       },
+       {
+        "out": "Templat bulan lalu terlampir."
        },
        {
         "out": "Terima kasih."
@@ -386,36 +650,79 @@
      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     },
     {
-     "v": "flow",
-     "say": "Satu kebiasaan yang membantu, dan ini saran kami sendiri: isi kolom penerima paling akhir. Baca draf keras-keras, cek fakta, lampirkan file, baru masukkan penerima. Email setengah jadi tidak akan terkirim tanpa sengaja.",
-     "title": "PENERIMA TERAKHIR",
-     "nodes": [
-      "Baca keras-keras",
-      "Cek fakta",
-      "Lampirkan file",
-      "Isi penerima"
-     ],
-     "caption": "Saran kami sendiri",
+     "id": "s31",
+     "v": "compare",
+     "say": "Pastikan file dengan mencari ikon penjepit kertas, bukan percaya pada kalimat yang menyebut terlampir.",
+     "title": "BUKTI ADA FILE",
+     "left": {
+      "title": "Percaya kalimatnya",
+      "items": [
+       "Tertulis terlampir",
+       "Tak ada yang terlihat"
+      ]
+     },
+     "right": {
+      "title": "Cari penjepit kertas",
+      "items": [
+       "File terlihat",
+       "Dibuka dan dicek"
+      ]
+     },
+     "bad_left": true,
      "beats": [
-      "keras",
-      "penerima"
+      "penjepit kertas",
+      "percaya pada kalimat",
+      "terlampir"
      ],
      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     },
     {
+     "id": "s32",
+     "v": "flow",
+     "say": "Saran kami sendiri: isi penerima paling akhir. Baca keras, cek fakta, lampirkan file, baru tambahkan penerima.",
+     "title": "PENERIMA TERAKHIR",
+     "nodes": [
+      "Baca keras",
+      "Cek fakta",
+      "Lampirkan file",
+      "Tambah penerima"
+     ],
+     "caption": "Saran kami sendiri",
+     "beats": [
+      "penerima paling akhir",
+      "Baca keras",
+      "lampirkan file"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s33",
+     "v": "stat",
+     "say": "Kalau kolom Kepada kosong sampai akhir, email setengah jadi tidak bisa terkirim tanpa sengaja.",
+     "value": "Kepada: ___",
+     "label": "kosong sampai langkah terakhir",
+     "beats": [
+      "kolom Kepada",
+      "setengah jadi",
+      "tanpa sengaja"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
+    },
+    {
+     "id": "s34",
      "v": "compare",
-     "say": "Siapa mengerjakan apa? AI jago menyusun struktur, merangkai kata sopan, dan membuat beberapa versi dengan cepat. Nama, fakta, keputusan, dan lampiran tetap urusanmu.",
+     "say": "Siapa mengerjakan apa? AI jago menyusun struktur, kata sopan, dan versi cepat. Nama, fakta, dan keputusan tetap milikmu.",
      "title": "AI DAN KAMU",
      "left": {
       "title": "AI unggul di",
       "items": [
        "Struktur email",
-       "Kata-kata sopan",
-       "Versi dengan cepat"
+       "Kata sopan",
+       "Versi cepat"
       ]
      },
      "right": {
-      "title": "Tugasmu",
+      "title": "Harus kamu",
       "items": [
        "Nama dan fakta",
        "Keputusan, janji",
@@ -425,33 +732,38 @@
      "bad_left": false,
      "beats": [
       "struktur",
+      "kata sopan",
       "keputusan"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s35",
      "v": "quote",
-     "say": "Satu aturan yang tidak makan biaya: jangan biarkan AI membuat janji atas namamu. Kalau draf bilang kamu akan membayar, mengirim, atau bertemu pada tanggal tertentu, itu keputusanmu. Hapus, atau konfirmasi sendiri.",
-     "tag": "JANJI",
-     "text": "Yang berjanji itu kamu, bukan AI.",
+     "say": "Jangan biarkan AI membuat janji untukmu. Membayar, mengirim, atau bertemu pada tanggal tertentu adalah keputusanmu.",
+     "tag": "KEPUTUSAN",
+     "text": "Janji itu milikmu, bukan AI.",
      "beats": [
       "janji",
-      "keputusan"
+      "mengirim",
+      "keputusanmu"
      ],
      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     },
     {
+     "id": "s36",
      "v": "points",
-     "say": "Satu tips: setelah draf jadi, minta AI mendaftar semua nama, tanggal, angka, dan janji di dalam email. Kamu dapat daftar untuk diperiksa, tapi tetap cocokkan dengan catatanmu sendiri.",
+     "say": "Tips: minta AI mendaftar setiap nama, tanggal, angka, dan janji, lalu cocokkan dengan catatanmu.",
      "title": "PROMPT CEK DIRI",
      "items": [
-      "Daftar semua nama",
+      "Daftar setiap nama",
       "Daftar tanggal dan angka",
-      "Daftar semua janji",
-      "Cocokkan dengan catatanmu"
+      "Daftar setiap janji",
+      "Cocokkan dengan catatan"
      ],
      "beats": [
-      "daftar",
+      "setiap nama",
+      "angka, dan janji",
       "catatanmu"
      ],
      "src": "https://support.google.com/mail/answer/14355636"
@@ -459,86 +771,122 @@
    ]
   },
   {
-   "title": "Rahasia jangan ikut",
+   "title": "Jauhkan rahasia",
    "scenes": [
     {
+     "id": "s37",
      "v": "stat",
-     "say": "Kenapa harus hati-hati? Halaman bantuan OpenAI menyebut bahwa untuk paket konsumen, kontenmu bisa dipakai melatih model, dan kamu bisa menolaknya di pengaturan. Sebuah email juga termasuk konten.",
-     "value": "TOLAK",
-     "label": "paket konsumen bisa melatih dari konten kecuali kamu menolak",
+     "say": "Kenapa harus hati-hati? OpenAI menyatakan paket konsumen bisa memakai kontenmu untuk melatih model, kecuali kamu menolak.",
+     "value": "OPT OUT",
+     "label": "paket konsumen bisa melatih dengan konten, kecuali opt out",
      "beats": [
-      "melatih",
+      "OpenAI",
+      "melatih model",
       "menolak"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s38",
+     "v": "quote",
+     "say": "Dan email yang kamu tempel ke prompt juga termasuk konten, jadi aturan yang sama berlaku.",
+     "tag": "EMAIL ADALAH KONTEN",
+     "text": "Email juga konten.",
+     "beats": [
+      "tempel ke prompt",
+      "termasuk konten",
+      "aturan yang sama"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s39",
      "v": "compare",
-     "say": "Halaman yang sama menyebut konten paket Business, Enterprise, Edu, dan API dikecualikan secara bawaan. Aturannya berbeda tiap layanan dan paket, jadi baca halaman untuk alat yang benar-benar kamu pakai.",
+     "say": "Halaman yang sama menyebut konten Business, Enterprise, Edu, dan API dikecualikan dari pelatihan secara default.",
      "title": "PRIBADI ATAU BISNIS",
      "left": {
       "title": "Paket konsumen",
       "items": [
-       "Bisa melatih dari konten",
-       "Tolak di pengaturan",
-       "Umpan balik pengecualian"
+       "Bisa melatih model",
+       "Opt out di pengaturan"
       ]
      },
      "right": {
       "title": "Paket bisnis",
       "items": [
-       "Dikecualikan bawaan",
-       "Konten tak melatih model",
-       "Cek paketmu sendiri"
+       "Dikecualikan default",
+       "Business, Enterprise, Edu, API"
       ]
      },
      "bad_left": false,
      "beats": [
-      "paket",
-      "bawaan"
+      "Business",
+      "Enterprise",
+      "secara default"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s40",
+     "v": "flow",
+     "say": "Aturannya berbeda tiap layanan dan paket. Jadi temukan alatmu, temukan paketmu, lalu baca halaman datanya.",
+     "title": "CEK ALATMU SENDIRI",
+     "nodes": [
+      "Alatmu",
+      "Paketmu",
+      "Halaman datanya"
+     ],
+     "caption": "Aturan beda tiap layanan dan paket",
+     "beats": [
+      "layanan dan paket",
+      "alatmu",
+      "halaman datanya"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s41",
      "v": "points",
-     "say": "Yang tidak boleh masuk prompt: kata sandi dan kode, nomor identitas atau rekening bank, data pribadi orang lain, serta nama klien atau isi kontrak.",
+     "say": "Jangan masukkan ini ke prompt: sandi dan kode, nomor identitas atau bank, data pribadi, syarat klien.",
      "title": "JANGAN MASUK PROMPT",
      "items": [
-      "Kata sandi dan kode",
-      "Nomor identitas dan rekening",
+      "Sandi dan kode",
+      "Nomor identitas dan bank",
       "Data pribadi orang",
-      "Nama klien, isi kontrak"
+      "Nama klien, syarat kontrak"
      ],
      "beats": [
       "sandi",
-      "klien"
+      "nomor identitas",
+      "syarat klien"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s42",
      "v": "terminal",
-     "say": "Pakai penanda tempat sebagai gantinya. Tulis ke KLIEN soal tagihan yang terlambat, dengan JUMLAH dan TANGGAL dikosongkan. Setelah draf datang, kamu isi sendiri bagian kosongnya di emailmu.",
-     "title": "PAKAI PENANDA",
+     "say": "Pakai placeholder saja. Tulis ke KLIEN soal faktur terlambat, dengan JUMLAH dan TANGGAL dikosongkan.",
+     "title": "PAKAI PLACEHOLDER",
      "nodes": [
-      "Bagian kosong",
+      "Kolom kosong",
       "Draf",
       "Kamu isi"
      ],
      "caption": "Nilai asli tetap padamu",
      "beats": [
+      "placeholder",
       "KLIEN",
-      "JUMLAH",
-      "TANGGAL"
+      "JUMLAH dan TANGGAL"
      ],
      "term": {
       "title": "ilustrasi",
       "cwd": "~",
       "lines": [
        {
-        "out": "Tulis ke [KLIEN] soal tagihan terlambat."
+        "out": "Tulis ke [KLIEN] soal faktur terlambat."
        },
        {
-        "out": "Konteks: [JUMLAH] jatuh tempo [TANGGAL]."
+        "out": "Konteks: [JUMLAH] jatuh tempo pada [TANGGAL]."
        },
        {
         "out": "Tujuan: minta pembayaran dengan sopan."
@@ -551,18 +899,33 @@
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s43",
      "v": "flow",
-     "say": "Kalau ragu, lihat aturan kantormu soal alat AI. Kalau tidak ada, pakai penanda tempat, dan anggap apa pun yang tidak akan kamu tulis di kartu pos sebagai hal yang harus ditahan.",
+     "say": "Isi bagian kosong itu sendiri setelah draf datang. Dan cek dulu aturan tempat kerjamu soal alat AI.",
      "title": "KALAU RAGU",
      "nodes": [
       "Cek aturan kantor",
-      "Pakai penanda",
+      "Pakai placeholder",
       "Isi sendiri"
      ],
-     "caption": "Uji kartu pos",
+     "caption": "Nilai asli tak pernah keluar",
      "beats": [
-      "aturan",
-      "kartu pos"
+      "Isi bagian kosong",
+      "aturan tempat kerjamu",
+      "alat AI"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s44",
+     "v": "quote",
+     "say": "Tes sederhana: kalau tak mau menulisnya di kartu pos, jangan masukkan ke prompt.",
+     "tag": "TES KARTU POS",
+     "text": "Bukan di kartu pos? Bukan di prompt.",
+     "beats": [
+      "Tes sederhana",
+      "kartu pos",
+      "ke prompt"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
@@ -572,59 +935,65 @@
    "title": "Lebih dalam",
    "scenes": [
     {
+     "id": "s45",
      "v": "quote",
-     "say": "Halaman bantuan Gmail menyebut Help me write bisa menarik rincian dari email dan file Drive lain, bahkan tanpa diminta, dan tombol Sources menunjukkan apa yang dipakai. Kalau kamu memakainya, buka Sources dan bandingkan.",
+     "say": "Gmail menyebut Help me write bisa mengambil detail dari email lain dan file Drive-mu, bahkan tanpa diminta.",
      "tag": "HALAMAN GMAIL (PARAFRASE)",
-     "text": "Sources menunjukkan bahan draf.",
+     "text": "Bisa mengambil dari email dan Drive.",
      "beats": [
-      "Sources",
+      "Help me write",
+      "email lain",
+      "file Drive"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415",
+     "layer": "expert"
+    },
+    {
+     "id": "s46",
+     "v": "flow",
+     "say": "Tombol Sources menunjukkan apa yang dipakai. Buka Sources, lalu bandingkan dengan maksudmu.",
+     "title": "CEK SUMBERNYA",
+     "nodes": [
+      "Draf muncul",
+      "Buka Sources",
+      "Bandingkan maksud"
+     ],
+     "caption": "Lihat yang dipakai draf",
+     "beats": [
+      "Tombol Sources",
+      "Buka Sources",
       "bandingkan"
      ],
      "src": "https://support.google.com/mail/answer/13955415",
      "layer": "expert"
     },
     {
+     "id": "s47",
      "v": "points",
-     "say": "Kesopanan berbeda antarbahasa. Ada bahasa yang membedakan sapaan formal dan akrab, ada yang menunjukkan hormat lewat pilihan kata atau gelar. Ini panduan umum, bukan aturan untuk satu negara tertentu.",
-     "title": "CEK TINGKAT BAHASA",
+     "say": "Kesopanan berbeda antarbahasa: ada yang punya kata kamu formal dan informal, ada yang memakai gelar atau pilihan kata.",
+     "title": "CEK REGISTER",
      "items": [
-      "Tanya: ragam apa yang dipakai",
-      "Sesuaikan dengan hubungan",
-      "Email penting: minta penutur asli baca",
-      "Jangan tiru kebiasaan bahasa lain"
+      "Kamu formal dan informal",
+      "Gelar",
+      "Pilihan kata"
      ],
      "beats": [
-      "formal",
-      "hormat"
+      "Kesopanan",
+      "formal dan informal",
+      "gelar atau pilihan kata"
      ],
      "src": "https://support.google.com/mail/answer/13955415",
      "layer": "expert"
     },
     {
-     "v": "flow",
-     "say": "Saat membalas dalam satu utas, tempel hanya baris yang perlu. Hapus tanda tangan dan nomor telepon. Lalu minta balasan yang menjawab tiap pertanyaan secara berurutan.",
-     "title": "MEMBALAS DI UTAS",
-     "nodes": [
-      "Tempel baris perlu",
-      "Buang tanda tangan, nomor",
-      "Jawab tiap pertanyaan"
-     ],
-     "caption": "Data sedikit, risiko kecil",
-     "beats": [
-      "tanda tangan",
-      "pertanyaan"
-     ],
-     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
-     "layer": "expert"
-    },
-    {
+     "id": "s48",
      "v": "compare",
-     "say": "Bedah prompt yang lemah. Satu kalimat samar tidak menyebut penerima, tujuan, atau nada. Prompt yang spesifik menyebut Rina, tenggat Jumat, nada sopan, dan penanda untuk hal rahasia.",
-     "title": "BEDAH CONTOH",
+     "say": "Bedah prompt: yang lemah tak menyebut penerima, tujuan, atau nada. Yang lebih baik menyebut Mai dan Jumat.",
+     "title": "ANALISIS PROMPT",
      "left": {
       "title": "Prompt lemah",
       "items": [
-       "Tulis email soal keterlambatan",
+       "Soal keterlambatan",
        "Tanpa penerima",
        "Tanpa tujuan"
       ]
@@ -632,27 +1001,49 @@
      "right": {
       "title": "Prompt lebih baik",
       "items": [
-       "Ke Rina, tenggat Jumat",
-       "Nada sopan dan singkat",
-       "Penanda untuk rahasia"
+       "Ke Mai, tempo Jumat",
+       "Nada sopan, singkat",
+       "Placeholder rahasia"
       ]
      },
      "bad_left": true,
      "beats": [
-      "samar",
-      "spesifik"
+      "Bedah prompt",
+      "penerima",
+      "Mai dan Jumat"
      ],
      "src": "https://support.google.com/mail/answer/13955415",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "Batas yang perlu diakui. Jendela obrolan tidak bisa melihat kotak masukmu. Bahkan alat yang bisa membacanya pun bisa salah memilih rincian. Bagian itu tetap tugasmu.",
-     "tag": "BATAS",
-     "text": "Bisa salah memilih rincian.",
+     "id": "s49",
+     "v": "flow",
+     "say": "Membalas di utas? Tempel hanya baris yang perlu, hapus tanda tangan dan nomor, lalu jawab tiap pertanyaan.",
+     "title": "MEMBALAS DI UTAS",
+     "nodes": [
+      "Tempel baris perlu",
+      "Hapus tanda tangan, nomor",
+      "Jawab tiap pertanyaan"
+     ],
+     "caption": "Data lebih sedikit, risiko lebih kecil",
      "beats": [
+      "utas",
+      "tanda tangan",
+      "tiap pertanyaan"
+     ],
+     "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+     "layer": "expert"
+    },
+    {
+     "id": "s50",
+     "v": "quote",
+     "say": "Batas jujur: jendela chat tak bisa melihat kotak masukmu, dan alat yang bisa pun mungkin salah memilih detail.",
+     "tag": "SATU BATAS",
+     "text": "Bisa salah memilih detail.",
+     "beats": [
+      "Batas jujur",
       "kotak masuk",
-      "salah"
+      "salah memilih detail"
      ],
      "src": "https://support.google.com/mail/answer/14355636",
      "layer": "expert"
@@ -660,53 +1051,66 @@
    ]
   },
   {
-   "title": "Ringkasan",
+   "title": "Mulai sekarang, kamu tangkap setiap kesalahan sebelum kirim",
    "scenes": [
     {
-     "v": "points",
-     "say": "Ringkasnya. Beri konteks, tujuan, dan nada. Minta draf dan bertanggung jawablah atas tiap kalimat. Cek nama, fakta, dan lampiran. Dan jauhkan rahasia dari prompt.",
-     "title": "RINGKASAN",
-     "items": [
-      "Konteks, tujuan, nada",
-      "Draf, kamu pemiliknya",
-      "Nama, fakta, lampiran",
-      "Rahasia jangan masuk"
-     ],
+     "id": "s51",
+     "v": "quote",
+     "say": "Episode berikutnya: cara menulis prompt untuk tugas apa pun. Subscribe agar tidak ketinggalan.",
+     "tag": "EPISODE BERIKUTNYA",
+     "text": "Lanjut: cara menulis prompt",
      "beats": [
-      "konteks",
-      "nama"
+      "Episode berikutnya",
+      "menulis prompt",
+      "Subscribe"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     },
     {
+     "id": "s52",
      "v": "flow",
-     "say": "Ingat tiga pengecekannya. Apakah namanya benar? Apakah faktanya benar? Apakah filenya terlampir? Lolos ketiganya, baru tekan kirim.",
-     "title": "TIGA PENGECEKAN",
+     "say": "Rangkumannya: beri konteks, tujuan, dan nada, bertanggung jawab atas draf, lalu cek nama, fakta, dan file.",
+     "title": "RANGKUMAN",
      "nodes": [
-      "Nama benar?",
-      "Fakta benar?",
-      "File terlampir?"
+      "Konteks, tujuan, nada",
+      "Bertanggung jawab",
+      "Nama, fakta, file"
      ],
-     "caption": "Lolos ketiganya, baru kirim",
+     "caption": "Tiga langkah, tiga cek",
      "beats": [
-      "nama",
-      "file"
+      "Rangkumannya",
+      "atas draf",
+      "nama, fakta, dan file"
      ],
      "src": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b"
     },
     {
+     "id": "s53",
      "v": "points",
-     "say": "Jadi, tiga kesalahan di email AI tadi. Sudah bisa kamu temukan? Kamu tahu apa yang dicek sebelum kirim. Coba hari ini: tulis prompt untuk satu email sungguhan, baca drafnya keras-keras, dan perbaiki satu hal sebelum mengirim.",
+     "say": "Coba hari ini: buat prompt satu email asli, baca drafnya keras-keras, dan perbaiki satu hal sebelum kirim.",
      "title": "COBA SEKARANG",
      "items": [
-      "Prompt untuk satu email nyata",
-      "Penanda untuk rahasia",
+      "Prompt satu email asli",
       "Baca draf keras-keras",
-      "Perbaiki satu hal, lalu kirim"
+      "Perbaiki satu hal, kirim"
      ],
      "beats": [
-      "kirim",
-      "email"
+      "Coba hari ini",
+      "keras-keras",
+      "satu hal"
+     ],
+     "src": "https://support.google.com/mail/answer/13955415"
+    },
+    {
+     "id": "s54",
+     "v": "quote",
+     "say": "Tiga kesalahan bersembunyi di lima baris sopan. Lain kali, coba tiga pengecekan agar jadi nol sebelum kamu kirim.",
+     "tag": "INTI",
+     "text": "3 kesalahan, 3 cek, 0 terkirim.",
+     "beats": [
+      "Tiga kesalahan",
+      "tiga pengecekan",
+      "nol"
      ],
      "src": "https://support.google.com/mail/answer/13955415"
     }
