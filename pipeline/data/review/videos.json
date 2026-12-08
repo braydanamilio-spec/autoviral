@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:53:06Z",
+ "updated": "2026-12-08T05:58:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1691,13 +1691,13 @@
    "stage": "draft_silent",
    "script_sha": "c8c5f67f156fb955",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47996884759,
     "since": "2026-12-08T05:46:41Z",
     "sig": "6bf515efec6d5729",
     "script_sha": "c8c5f67f156fb955",
-    "reason": "",
+    "reason": "POST 70.5: [voice_asr] numbers/abbreviations not heard as written: ['40', '40']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 11.9% > 10%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [sync] subtitle drift median 0.82 s / p90 2.34 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [layout] text near/over safe-area or zo",
     "alert": false,
     "voiced": [
      "2026-12-06T14:21:49Z",
@@ -1706,18 +1706,19 @@
     ],
     "tries": 0,
     "scores": {
-     "post": 58.3
+     "post": 70.5
     },
-    "fails": 2,
-    "updated": "2026-12-06T14:51:11Z",
+    "fails": 3,
+    "updated": "2026-12-08T05:58:11Z",
     "sig_parts": {
      "script": "c8c5f67f156fb955",
      "render": "376a4a2f21ee051a",
      "qc": "b781be335f43f4e4",
      "visual": "2d88cc95e8ea283a"
-    }
+    },
+    "fail_kind": "visual"
    },
-   "updated": "2026-12-08T05:46:41Z"
+   "updated": "2026-12-08T05:58:11Z"
   },
   {
    "id": "context-windows.en.v3",
