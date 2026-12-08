@@ -398,7 +398,13 @@ def frame_visual(im, sx=1.0, zone=None):
     zone = im.crop((X0, Y0, X1, Y1)).convert("RGB"); W, H = zone.size
     L = zone.convert("L"); ink = L.point(lambda v: 255 if v >= 140 else 0)
     row, col = _proj(ink, W, H)
-    long_rows = [i for i, v in enumerate(row) if v > 0.45]; long_cols = [i for i, v in enumerate(col) if v > 0.30]
+    def _span(y):   # longest unbroken ink run of row y: a card border is one continuous line, a wide bold text line is many letters
+        bs = ink.crop((0, y, W, y + 1)).tobytes(); best = cur = 0
+        for v in bs:
+            cur = cur + 1 if v else 0
+            if cur > best: best = cur
+        return best / float(W)
+    long_rows = [i for i, v in enumerate(row) if v > 0.45 and _span(i) >= 0.30]; long_cols = [i for i, v in enumerate(col) if v > 0.30]
     box_rows = _runs([1 if v > 0.45 else 0 for v in row], 1); has_box = len(long_rows) >= 4
     lr_s, lc_s = set(long_rows), set(long_cols)
     rowt = [0 if i in lr_s else v for i, v in enumerate(row)]; colt = [0 if i in lc_s else v for i, v in enumerate(col)]
@@ -414,7 +420,15 @@ def frame_visual(im, sx=1.0, zone=None):
     cont_t, cont_b = (long_rows[0], long_rows[-1]) if has_box else (0, H - 1)
     ch = max(1, cont_b - cont_t)
     lines = _runs(rowt, 0.004, gap=int(6 * sx))
-    hug = lambda a, b: any(i in lr_s for i in range(a - 3, b + 4))   # a short run touching a card border row is the border's rounded corners (blurred by scaling/glow), never a text line
+    mg = []   # accents over capitals (À É Ấ) sit up to ~12 px above the letters: they belong to the line below, not a separate small line
+    for r in lines:
+        if mg and (mg[-1][1] - mg[-1][0] + 1) / sx < 24 and (r[1] - r[0] + 1) / sx >= 40 and (r[0] - mg[-1][1]) / sx <= 12: mg[-1] = (mg[-1][0], r[1])
+        else: mg.append(r)
+    lines = mg
+    def _strokes(a, b):   # ink of the band is at most two narrow vertical strokes (a card's side borders / corner ticks between its top edge and the first text line), not letters
+        cp = _proj(ink.crop((0, a, W, b + 1)), W, b - a + 1)[1]; cl = _runs(cp, 0.02, gap=1)
+        return 0 < len(cl) <= 2 and all((e - s_ + 1) / sx <= 10 for s_, e in cl)
+    hug = lambda a, b: any(i in lr_s for i in range(a - 3, b + 4)) or _strokes(a, b)   # a short run touching a card border row is the border's rounded corners (blurred by scaling/glow), never a text line
     lh = [(b - a + 1) / sx for a, b in lines if (b - a + 1) / sx >= 14 and not ((b - a + 1) / sx < 24 and hug(a, b))]   # runs < 14 px are borders/noise, not text
     mid = (cont_t + cont_b) // 2; top = sum(rowt[cont_t:mid]); bot = sum(rowt[mid:cont_b])
     lmass = sum(colt[:W // 2]); rmass = sum(colt[W // 2:])

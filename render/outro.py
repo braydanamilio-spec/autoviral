@@ -64,7 +64,7 @@ def card(S, W, H, t, dur=SECONDS):
     vx = (1060, 150, 1830, 583) if wide else (int(90 * k), int(1100 * k), W - int(90 * k), int(1485 * k))
     d.rounded_rectangle(vx, 28, outline=mix(C["cyan"], a * pulse), width=5)
     cx, cy = (vx[0] + vx[2]) // 2, (vx[1] + vx[3]) // 2
-    d.polygon([(cx - 40, cy - 62), (cx - 40, cy + 38), (cx + 52, cy - 12)], fill=mix(C["cyan"], a * pulse))
+    d.polygon([(cx - 40, cy - 62), (cx - 40, cy + 38), (cx + 52, cy - 12)], fill=mix(C["cyan"], a))   # solid: a pulsing fill hovers at the QC ink threshold and the sliver of tip reads as sub-20 px text (only the frame pulses)
     f = font(40, True); d.text((cx - tw(d, L[3], f)[0] / 2, cy + (90 if wide else 60)), L[3], font=f, fill=mix(C["white"], a))
     if wide:
         d.ellipse((1330, 630, 1560, 860), outline=mix(C["yellow"], a * pulse), width=6)

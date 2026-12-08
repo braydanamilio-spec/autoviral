@@ -130,6 +130,12 @@ def set_theme(name):
     global THEME, THEME_NAME, BG, FACE, PANEL, LINEC, OFFC, SUBBG, SUBTXT, SUBLINE, BGIM
     THEME = dict(TH.THEMES[name]); THEME_NAME = name; BG = THEME["bg"]; FACE = THEME["face"]
     for k in ("cyan", "yellow", "green", "red", "orange", "white", "dim"): C[k] = THEME[k]
+    luma = lambda c: .299 * c[0] + .587 * c[1] + .114 * c[2]
+    if luma(BG) < 80:   # dark themes: accent colours carry text (labels, %, big words); below luma ~150 they read as dim decoration (QC counts ink >= 140)
+        for k in ("cyan", "yellow", "green", "red", "orange"):
+            c = C[k]; m = 0.0
+            while luma(c) < 150 and m < .6: m += .05; c = tuple(int(v + (255 - v) * m) for v in THEME[k])
+            C[k] = c
     up = lambda c, n: tuple(min(255, v + n) for v in c)
     PANEL = THEME.get("panel", up(BG, 10)); LINEC = THEME.get("line", up(BG, 10)); OFFC = THEME.get("off", up(BG, 22))
     SUBBG = THEME.get("subbg", tuple(int(v * .55) for v in BG)); SUBTXT = THEME.get("subtxt", C["white"]); SUBLINE = THEME.get("subline", up(BG, 14))
@@ -488,8 +494,9 @@ def p_stamp(d, sc, t, dur):
     a = ease(t * 6); k = 1.25 - 0.25 * ease(t * 5)
     # hazard stripes band (decor) above and below the stamp
     for yy in (290, 830):   # hazard bands frame the stamp (bright enough to read as the card's top/bottom edge)
-        for x in range(MX, W - MX - 54, 48):   # the last stripe ends inside the margin (QC right gutter)
+        for x in range(MX + 24, W - MX - 78, 48):   # inset from the margins so the scene's push-in/punch-in never carries a stripe into the side gutters
             d.polygon([(x, yy + 24), (x + 30, yy + 24), (x + 54, yy), (x + 24, yy)], fill=mix(C["yellow"], .85 * a))
+        reg(f"stamp:band{yy}", (MX + 24, yy, W - MX - 24, yy + 24))
     cx, cy = W // 2, 572
     d.ellipse((cx - 250, cy - 250, cx + 250, cy + 250), outline=mix(C["red"], .22 * a), width=3)
     d.ellipse((cx - 215, cy - 215, cx + 215, cy + 215), outline=mix(C["red"], .12 * a), width=2)
@@ -545,21 +552,22 @@ def p_tokens(d, sc, t, dur):
 
 def p_big(d, sc, t, dur):
     s = ease(t * 3); cx0, cx1, cy0, cy1 = 70, W - 70, 300, 640
+    lab = sc["label"]; ff = font(44, True)   # the label carries the meaning of the number: big enough to balance it
+    ln = wrap(d, lab, ff, W - 2 * MX - 100); h = 40 + 58 * len(ln); ly = 680
     box(d, cx0, cy0, cx1, cy1, C["cyan"], s, fill=PANEL, r=24, name="big:card", ticks=True)
-    # micro-ticks decoration (gauge)
+    # micro-ticks decoration (gauge), under the LIVE tag
     for i in range(21):
         x = cx0 + 40 + i * ((cx1 - cx0 - 80) / 20)
-        d.line([(x, cy1 - 40), (x, cy1 - (66 if i % 5 == 0 else 56))], fill=mix(C["cyan"], .5 * s), width=2)   # >= 16 px tall at 720p (24 px delivered): QC reads shorter ink as sub-20 px text
-    reg("big:gauge", (cx0 + 40, cy1 - 66, cx1 - 40, cy1 - 40), "big:card")
+        d.line([(x, cy0 + 70), (x, cy0 + 70 + (26 if i % 5 == 0 else 16))], fill=mix(C["cyan"], .5 * s), width=2)   # >= 16 px tall at 720p (24 px delivered): QC reads shorter ink as sub-20 px text
+    reg("big:gauge", (cx0 + 40, cy0 + 70, cx1 - 40, cy0 + 96), "big:card")
     tag = "● LIVE"
     text_c(d, tag, cy0 + 24, font(24, True, True), C["green"], s, glow=False, x=cx0 + 30, name="big:tag", parent="big:card")
     size = int(60 + 80 * s)
     f = fit_font(d, sc["value"], size, cx1 - cx0 - 60, True, True)
-    _, vh = tw(d, sc["value"], f)
-    text_c(d, sc["value"], cy0 + (cy1 - cy0 - 70) / 2 - vh / 2 + 6, f, C["cyan"], min(1, s * 1.5), name="big:value", parent="big:card")
-    lab = sc["label"]; ff = font(44, True)   # the label carries the meaning of the number: big enough to balance it (QC: ink in the lower half >= 35% of the upper)
-    ln = wrap(d, lab, ff, W - 2 * MX - 100)
-    h = 40 + 58 * len(ln); ly = 680; a = ease((t - .4) * 3)
+    vh = max(tw(d, sc["value"], f)[1], d.textbbox((0, 0), sc["value"], font=f)[3])   # true ink bottom (Devanagari/serif descend below the tw box)
+    vy = min(cy1 - 30 - vh, max(cy0 + 110, (cy0 + ly + h) / 2 - vh / 2))   # the number sits on the middle of card + label (QC: ink in the lower half >= 35% of the upper)
+    text_c(d, sc["value"], vy, f, C["cyan"], min(1, s * 1.5), name="big:value", parent="big:card")
+    a = ease((t - .1) * 3.5)   # the label lands right after the card: an empty label slab on screen reads as a blank card (QC)
     box(d, 70, ly, W - 70, ly + h, C["yellow"], a, fill=C["yellow"], r=16, name="big:labelbox")
     yy = ly + 20
     for i, l in enumerate(ln): text_c(d, l, yy, ff, C["yellow"], a, glow=False, name=f"big:l{i}", parent="big:labelbox"); yy += 58
@@ -571,17 +579,17 @@ def p_bar(d, sc, t, dur):
     # desk-like panel with segmented meter
     px0, px1, py0, py1 = 70, W - 70, 400, 700
     box(d, px0, py0, px1, py1, col, 1, fill=PANEL, r=22, name="bar:panel", ticks=True)
-    nseg = 20; sx0, sx1, sy0, sy1 = px0 + 30, px1 - 30, py0 + 60, py0 + 170
+    nseg = 20; sx0, sx1, sy0, sy1 = px0 + 30, px1 - 30, py0 + 140, py0 + 240   # reading on top, meter below: the meter's heavy ink balances the number (QC top/bottom mass)
     sw = (sx1 - sx0 - (nseg - 1) * 6) / nseg
     for i in range(nseg):
         on = (i + 1) * 100 / nseg <= pct + 2.5
         c = C["green"] if i < 12 else (C["yellow"] if i < 17 else C["red"])
         x = sx0 + i * (sw + 6)
-        d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(c, .9) if on else OFFC)
+        d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(c, .9) if on else OFFC, outline=None if on else mix(c, .75), width=2)   # unlit segments keep a coloured rim: a low reading still shows the whole scale
     reg("bar:meter", (sx0, sy0, sx1, sy1), "bar:panel")
     for v, xx in ((0, sx0), (50, (sx0 + sx1) / 2), (100, sx1)):
         text_c(d, f"{v}", sy1 + 14, font(20, False, True), C["dim"], 1, glow=False, cx=xx, name=f"bar:t{v}", parent="bar:panel")
-    text_c(d, f"{int(pct)}%", py0 + 205, font(70, True, True), col, 1, name="bar:pct", parent="bar:panel")
+    text_c(d, f"{int(pct)}%", py0 + 22, font(92, True, True), col, 1, name="bar:pct", parent="bar:panel")   # the reading is the point: big
 
 def p_blocks(d, sc, t, dur):
     n, cols_ = 40, 8; drop = sc["drop"]
@@ -714,14 +722,33 @@ def content_offset(sc, S):
         _OFFS[key] = int(max(Z_CONTENT[1] - y0, min(off, Z_CONTENT[3] - y1)))
     return _OFFS[key]
 
-def kb_zoom(im, t, dur, T, punch=True):
+PANEL_V = ("hook", "hookq", "question")
+def frame_panel(d, sc, t):
+    """9:16 text-only cards (hook / question / lines-only shock) sit in a framed panel like every other scene: a few big words floating
+    on the background left most of the zone empty (QC: mostly-empty scene)."""
+    if FORMAT != "9:16" or not (sc["v"] in PANEL_V or (sc["v"] == "shock" and not (sc.get("word") or sc.get("value")))): return
+    bs = [b for n, b, p, z in LAY if p is None and z == "content"]
+    if not bs: return
+    x0 = max(MX + 6, min(b[0] for b in bs) - 40); x1 = min(W - MX - 6, max(b[2] for b in bs) + 40)
+    y0 = max(Z_CONTENT[1] + 22, min(b[1] for b in bs) - 44); y1 = min(Z_CONTENT[3] - 26, max(b[3] for b in bs) + 44)   # inset so the scene push-in has room before the frame meets the HUD / caption gaps
+    a = ease(t * 3)
+    if a > .03: d.rounded_rectangle((x0, y0, x1, y1), THEME["r"] + 4, fill=None, outline=mix(C["yellow"], a), width=3)
+    return (x0, y0, x1, y1)
+
+def kb_zoom(im, t, dur, T, punch=True, xspan=None):
     """Slow whole-frame push-in (1.00 -> 1.035 over the scene, easeInOut) around the content centre + a tiny float, so nothing is ever static."""
     x = max(0.0, min(1.0, t / max(dur, 0.5))); s = 1 + 0.035 * (3 * x * x - 2 * x ** 3)
     n = int(dur / 3.2) if punch else 0   # owner rule "a beat every 2-3 s": a scene held longer than ~3.2 s gets evenly spaced soft punch-ins (0.5 s, +5%) so no stretch stands still > 3.5 s
     for k in range(1, n + 1):
         u = (t - dur * k / (n + 1)) / 0.25
         if -1 < u < 1: s *= 1 + 0.05 * (0.5 + 0.5 * math.cos(u * math.pi))
-    px, py = (Z_CONTENT[0] + Z_CONTENT[2]) / 2, (Z_CONTENT[1] + Z_CONTENT[3]) / 2; dy = 2.0 * math.sin(T * 2.1); dx = 1.5 * math.sin(T * 1.3)
+    px, py = (Z_CONTENT[0] + Z_CONTENT[2]) / 2, (Z_CONTENT[1] + Z_CONTENT[3]) / 2
+    if xspan and FORMAT == "9:16":   # never zoom content into the 40 px (1080p) side gutters, the HUD/content gap or the content/subtitle gap (QC safe-area)
+        x0, y0, x1, y1 = xspan
+        for lim, e in ((px - 30, px - x0), (W - 30 - px, x1 - px), (py - Z_CONTENT[1] + 3, py - y0), (Z_CONTENT[3] + 1 - py, y1 - py)):
+            if e > 1: s = min(s, lim / e)
+        s = max(1.0, s)
+    dy = 2.0 * math.sin(T * 2.1); dx = 1.5 * math.sin(T * 1.3)
     return im.transform((W, H), Image.EXTENT, (px - px / s + dx, py - py / s + dy, px + (W - px) / s + dx, py + (H - py) / s + dy), Image.BICUBIC)
 
 def paint(im, sc, S, t, dur, total=0.5, T=None, subs=True):
@@ -731,7 +758,9 @@ def paint(im, sc, S, t, dur, total=0.5, T=None, subs=True):
     PHASE = T if T is not None else t
     if T is not None: im.paste(HAZEIM); draw_pattern(ImageDraw.Draw(im), T)
     P[sc["v"]](OD(ImageDraw.Draw(im)), sc, t, dur)
-    if T is not None: im.paste(kb_zoom(im, t, dur, T, sc["v"] != "vis"))   # vis scenes animate themselves (typing, reveals) and fill the zone to its edge
+    pb = frame_panel(ImageDraw.Draw(im), sc, t)
+    bb = [b for n, b, p, z in LAY if z == "content"] + ([pb] if pb else [])
+    if T is not None: im.paste(kb_zoom(im, t, dur, T, sc["v"] != "vis", (min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb)) if bb else None))   # vis scenes animate themselves (typing, reveals) and fill the zone to its edge
     d = ImageDraw.Draw(im)
     chrome(d, sc, S, t, total)
     if SUBCFG["burn_in"] and subs: subtitle(d, sc.get("sub") or sc["say"], t, sc)
@@ -1119,6 +1148,10 @@ def transition(prev, cur, k, kind):
     k = max(0.0, min(1.0, k))
     if kind in ("fade", "cut"):   # crossfade + a small slide-in of the new scene
         s = int((1 - k) * 28); sh = cur.copy()
+        if s: sh.paste(cur.crop((0, 0, W - s, H)), (s, 0))
+        return Image.blend(prev, sh, k)
+    if kind == "slide" and FORMAT == "9:16":   # a full-width push drags every text line through the 40 px side gutters (QC safe-area): portrait keeps the soft crossfade with a wider drift instead
+        s = int((1 - k) * 36); sh = cur.copy()
         if s: sh.paste(cur.crop((0, 0, W - s, H)), (s, 0))
         return Image.blend(prev, sh, k)
     if kind == "slide":

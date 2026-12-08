@@ -523,6 +523,11 @@ def install(R):
         tcx = min(max(fcx, crop_w / 2), iw - crop_w / 2) if crop_w <= iw else iw / 2; tcy = min(max(fcy, crop_h / 2), ih - crop_h / 2) if crop_h <= ih else ih / 2
         p = 1.0 if (not zoom and derived < 1.3) else max(0.0, min(1.0, ease(t / 1.7)))
         cw_i = math.exp(math.log(full_w) * (1 - p) + math.log(crop_w) * p) if not (not zoom and derived < 1.3) else crop_w
+        u = max(0.0, t - 1.9); dz = 1 + min(0.12, 0.02 * u)   # after the focus move the page keeps drifting in, with a soft push every ~2.4 s: a screenshot held still > 3.5 s is a frozen frame (QC pacing)
+        for k in range(1, 6):
+            v = (u - 2.4 * k + 1.2) / 0.3
+            if -1 < v < 1: dz *= 1 + 0.035 * (0.5 + 0.5 * math.cos(v * math.pi))
+        cw_i = cw_i / dz
         cx_i = iw / 2 * (1 - p) + tcx * p; cy_i = ih / 2 * (1 - p) + tcy * p; ch_i = cw_i / ar
         L, T = cx_i - cw_i / 2, cy_i - ch_i / 2
         tr = im.transform((ww, wh), Image.EXTENT, (L, T, L + cw_i, T + ch_i), Image.BICUBIC); canvas = Image.new("RGB", (ww, wh), P()); canvas.paste(tr, (0, 0), tr)
@@ -574,6 +579,11 @@ def install(R):
         def run(d, V, t, A):
             dur = V.get("_dur", 4.0); p = max(0.0, min(1.0, t / max(1.4, .75 * dur))); yo = R.YOFF
             box_ = (A[0], A[1] + yo, A[2], A[3] + yo)
+            if R.FORMAT == "9:16" and fn is UK.claude_code:   # a tall terminal holding three lines is a mostly-empty card (QC): size the window to its finished transcript
+                f_ = UK.mono(24); cols = max(10, (A[2] - A[0] - 88) / f_.getlength("M")); evs = V.get("events", [])
+                n = 2 + sum((2 + len(e.get("diff", [])) + .5) if "tool" in e else (math.ceil(len(e.get("say", "")) / cols) + .5) for e in evs)
+                hh = min(A[3] - A[1], int(46 + 18 + 76 + n * 36 + 58 + 36 + 60)); cy = (A[1] + A[3]) / 2
+                box_ = (A[0], cy - hh / 2 + yo, A[2], cy + hh / 2 + yo)
             rg = lambda n, b, parent=None: reg(n, (b[0], b[1] - yo, b[2], b[3] - yo), None) if parent is None else None
             fn(d._image, box_, {k: v for k, v in V.items() if not k.startswith("_")}, p, a=ease(t * 3), reg=rg, scale=1.0 if R.FORMAT == "9:16" else None)
         return run
