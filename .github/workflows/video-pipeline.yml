@@ -1,12 +1,12 @@
 name: video-pipeline
 # One tick of the video pipeline (docs/VIDEO-PIPELINE.md): read finished renders, start the next ones. Never waits, never publishes.
 # Free voices only. A red run means a video needs attention (stuck, blocked or not stored): the reason is in the annotation.
-# GitHub schedules start late or are skipped (no cron run in 3 h here), so a finished render, auto-draft or live-check run also ticks the pipeline.
+# GitHub schedules start late or are skipped (no cron run in 3 h here), so a finished render, auto-draft or ci run also ticks the pipeline (live-check dropped: ci already ticks on every push).
 on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_run:   # zizmor: ignore[dangerous-triggers] -- checks out main only; reads no artifact, input or code from the triggering run
-    workflows: [auto-draft, render-long, live-check, ci]   # ci runs on every push to main (other sessions push all day): the one clock that fires here; GitHub's own cron does not
+    workflows: [auto-draft, render-long, ci]   # ci runs on every push to main (other sessions push all day): the one clock that fires here; GitHub's own cron does not
     types: [completed]
     branches: [main]
   push:   # a change to the pipeline itself: tests + plan only (DRY), never starts renders, so a push cannot be used to dispatch them
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.11' }
       - run: pip install -q google-auth requests huggingface_hub
-      - run: python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py && python3 tests/check_drive_upload.py && python3 tests/check_gc_caps.py && python3 tests/check_voiced_scripts.py && python3 tests/check_private_test.py && python3 tests/check_qc_short.py   # fail closed: broken gate logic starts nothing
+      - run: python3 tests/check_video_pipeline.py && python3 tests/check_qc_pace.py && python3 tests/check_qc_norm.py && python3 tests/check_drive_upload.py && python3 tests/check_gc_caps.py && python3 tests/check_voiced_scripts.py && python3 tests/check_private_test.py && python3 tests/check_qc_short.py   # fail closed: broken gate logic starts nothing (all 8 < 1 s; keep them that way: stub sleeps)
       - name: Tick
         run: |
           git config user.name "github-actions[bot]"

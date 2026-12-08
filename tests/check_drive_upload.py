@@ -42,6 +42,7 @@ class T(unittest.TestCase):
         def boom(req, timeout=0):
             raise urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b'{"error": "d1-budget"}'))
         ns["urllib"].request.urlopen = boom
+        ns["time"].sleep = lambda s: None                            # the budget backoff waits 60 s + 120 s for real otherwise (181 s per pipeline tick)
         out, code = io.StringIO(), "unset"
         try:
             with contextlib.redirect_stdout(out): ns["api"]("k" * 32, "upload_session", name="v.mp4")

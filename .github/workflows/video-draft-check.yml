@@ -30,7 +30,8 @@ jobs:
       - name: Draft render
         env: { HF: "${{ matrix.lang != 'hi' && matrix.lang != 'ja' && '1' || '' }}" }
         run: |
-          if [ -z "$HF" ]; then (cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent) | tee render/render.log; exit 0; fi
+          set -o pipefail   # a failed render must fail the step, not hide behind tee
+          if [ -z "$HF" ]; then (cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent) | tee render/render.log; exit 0; fi   # exit 0 = PIL path done (skip the HyperFrames steps below); a render error still fails via pipefail
           (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --allow-silent)
           python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
           (cd out/hf-proj && npx --yes hyperframes@0.10.15 render --output hero.mp4)
@@ -40,13 +41,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          cd out/hf-proj && npx --yes hyperframes@0.10.15 check > ../hf-check.txt 2>&1 || true
+          set -o pipefail
+          cd out/hf-proj && npx --yes hyperframes@0.10.15 check > ../hf-check.txt 2>&1 || true   # report only: check findings go to the notice, never fail the draft
           msg=$(tail -c 3200 ../hf-check.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice title=hyperframes check $SLUG.$LANG_::$msg"
       - name: QC report
         run: |
+          set -o pipefail
           mkdir -p out/qc
-          python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --script "render/long/$SLUG.$LANG_.json" --json out/qc/draft.json > out/qc/report.txt 2>&1 || true
+          python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --script "render/long/$SLUG.$LANG_.json" --json out/qc/draft.json > out/qc/report.txt 2>&1 || true   # report only: QC_FAILED exits 1 by design; a crash still fails via the test -s below
           cat out/qc/report.txt; test -s out/qc/draft.json
           msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice title=Draft QC $SLUG.$LANG_::$msg"
