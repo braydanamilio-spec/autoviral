@@ -21,61 +21,106 @@
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Same question, different answer? One paper found some languages need up to 15 times more tokens. Here is why AI answers can lean one way, and a three-question test you can run in five minutes.",
+     "say": "Same question, up to fifteen times the tokens? But the only change is the language you ask in.",
      "lines": [
       "SAME QUESTION,",
-      "DIFFERENT ANSWER?"
+      "UP TO 15X THE TOKENS"
      ],
      "tag": "AI BIAS BASICS",
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+     "hook": {
+      "from": 1,
+      "from_label": "TOKENS, ONE LANGUAGE",
+      "to": 15,
+      "to_label": "UP TO, SAME CONTENT"
+     },
+     "beats": [
+      "same question",
+      "fifteen times",
+      "only change",
+      "language"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "A common idea says AI is a neutral machine that just reads facts. NIST says bias can appear without any bad intent, and it can sit in the data, the design and the way people use the tool.",
+     "say": "Many people think AI is a neutral machine that just reads facts. NIST says bias needs no bad intent.",
      "title": "MYTH VERSUS SOURCE",
      "left": {
       "title": "The myth",
       "items": [
        "AI is neutral",
-       "It just reads facts",
-       "Same answer for all"
+       "It just reads facts"
       ]
      },
      "right": {
       "title": "What NIST says",
       "items": [
        "No bad intent needed",
-       "Can sit in the data",
-       "Can sit in how we use it"
+       "Bias can sit in the data"
       ]
      },
      "bad_left": true,
      "beats": [
       "neutral machine",
-      "bad intent"
+      "reads facts",
+      "no bad intent"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s03",
+     "v": "quote",
+     "say": "And answers can lean one way. In one study, default answers sat closest to English-speaking countries.",
+     "tag": "A REAL PATTERN",
+     "text": "Default answers lean toward English-speaking countries.",
+     "beats": [
+      "lean one way",
+      "default answers",
+      "English-speaking"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Here is the plan. Where uneven answers come from. What language costs. What research found about culture. A test you can run. And four habits that help.",
-     "title": "THE PLAN",
+     "say": "Five stops today: uneven data, language costs, culture, your own test, and four habits, then the limits.",
+     "title": "FIVE STOPS",
      "items": [
-      "Where it comes from",
-      "What language costs",
-      "What research found",
-      "A test to run",
-      "Four habits that help"
+      "Uneven data",
+      "Language costs",
+      "Culture and wording",
+      "Your own test",
+      "Four habits, then limits"
      ],
      "beats": [
-      "uneven answers",
+      "uneven data",
       "language costs",
       "culture",
-      "test",
-      "habits"
+      "your own test",
+      "four habits"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "By the end, you will run a three-question test in two languages. It takes about five minutes.",
+     "title": "YOUR 3-QUESTION TEST",
+     "nodes": [
+      "Ask 3 questions",
+      "In 2 languages",
+      "Compare answers"
+     ],
+     "caption": "About five minutes",
+     "beats": [
+      "three-question test",
+      "two languages",
+      "five minutes"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
     }
    ]
   },
@@ -83,58 +128,117 @@
    "title": "Uneven data",
    "scenes": [
     {
+     "id": "s06",
      "v": "stat",
-     "say": "Start with data. The GPT-3 paper from 2020 says its training data was primarily English: 93 percent by word count. That is one older model. A later study notes that training data for later models is largely undisclosed.",
+     "say": "Start with data. The GPT three paper, from two thousand twenty, says ninety-three percent of its training words were English.",
      "value": "93% ENGLISH",
      "label": "GPT-3 training words, 2020 paper",
      "beats": [
-      "primarily English",
-      "undisclosed"
+      "GPT three",
+      "two thousand twenty",
+      "ninety-three percent"
      ],
      "src": "https://arxiv.org/abs/2005.14165"
     },
     {
+     "id": "s07",
      "v": "quote",
-     "say": "Why does that matter? A model learns patterns from what it reads. If the text is uneven, the patterns can be uneven too. Think of a student who read mostly one kind of book: they would answer in that style. NIST names one cause: systematic errors from non-representative samples.",
-     "tag": "UNEVEN DATA",
-     "text": "Uneven text, uneven patterns.",
+     "say": "That is one older model. For later models, training data is largely undisclosed, so outsiders cannot check it.",
+     "tag": "HIDDEN DATA",
+     "text": "Later training data: largely undisclosed.",
      "beats": [
-      "learns patterns",
-      "non-representative samples"
+      "older model",
+      "largely undisclosed",
+      "cannot check"
      ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+     "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s08",
      "v": "flow",
-     "say": "Picture the chain. Data goes in, the model learns patterns, answers come out. Uneven data at the start can mean uneven answers at the end. NIST adds that design choices and human use matter too.",
+     "say": "A model learns patterns from what it reads. Uneven text goes in, uneven patterns form, uneven answers come out.",
      "title": "THE CHAIN",
      "nodes": [
-      "Uneven data",
-      "Learned patterns",
+      "Uneven text",
+      "Uneven patterns",
       "Uneven answers"
      ],
      "caption": "A simple picture, not a full proof",
      "beats": [
-      "Data goes in",
-      "uneven answers",
-      "human use"
+      "learns patterns",
+      "uneven text",
+      "uneven answers"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s09",
+     "v": "compare",
+     "say": "Think of a student who read mostly one kind of book. They would answer in that style too.",
+     "title": "AN EVERYDAY PICTURE",
+     "left": {
+      "title": "The student",
+      "items": [
+       "Read one kind of book",
+       "Answers in that style"
+      ]
+     },
+     "right": {
+      "title": "The model",
+      "items": [
+       "Read uneven text",
+       "Answers lean that way"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "student",
+      "one kind of book",
+      "that style"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "NIST names one cause directly: systematic errors from samples that do not represent everyone.",
+     "tag": "NIST · ONE CAUSE",
+     "text": "Non-representative samples cause systematic errors.",
+     "beats": [
+      "one cause",
+      "systematic errors",
+      "represent everyone"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s11",
      "v": "points",
-     "say": "NIST groups bias in three kinds. Systemic, from institutions and society. Computational and statistical, often from samples that do not represent everyone. And human-cognitive, in how people read AI output.",
+     "say": "NIST groups bias into three kinds: systemic, computational and statistical, and human-cognitive, in how people read output.",
      "title": "3 KINDS OF BIAS (NIST)",
      "items": [
       "Systemic",
       "Computational and statistical",
-      "Human-cognitive",
-      "None needs bad intent"
+      "Human-cognitive"
      ],
      "beats": [
-      "Systemic",
-      "Computational",
+      "three kinds",
+      "systemic",
+      "computational",
       "human-cognitive"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s12",
+     "v": "stat",
+     "say": "And none of the three needs bad intent. NIST says each kind can occur without any prejudice at all.",
+     "value": "NO INTENT NEEDED",
+     "label": "each kind can occur without prejudice (NIST)",
+     "beats": [
+      "bad intent",
+      "each kind",
+      "without prejudice"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     }
@@ -144,19 +248,51 @@
    "title": "Language costs",
    "scenes": [
     {
-     "v": "stat",
-     "say": "Language also changes cost. A NeurIPS 2023 paper found that the same content can need up to 15 times more tokens in some languages than in others. That is the extreme case, not the average.",
-     "value": "UP TO 15X",
-     "label": "token gap for the same content",
+     "id": "s13",
+     "v": "title",
+     "say": "Now language itself. Before any answer, your words are cut into tokens, the pieces a model reads.",
+     "lines": [
+      "LANGUAGE",
+      "HAS A PRICE"
+     ],
+     "tag": "TOKENS",
      "beats": [
-      "changes cost",
-      "extreme case"
+      "language itself",
+      "tokens",
+      "pieces a model reads"
      ],
      "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     },
     {
+     "id": "s14",
+     "v": "stat",
+     "say": "A NeurIPS two thousand twenty-three paper found the same content can need up to fifteen times more tokens.",
+     "value": "UP TO 15X",
+     "label": "token gap for the same content",
+     "beats": [
+      "NeurIPS",
+      "same content",
+      "fifteen times"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Note the words up to. Fifteen times is the extreme case the paper reports, not the average gap.",
+     "tag": "READ THE FINE PRINT",
+     "text": "Up to 15x is the extreme, not the average.",
+     "beats": [
+      "up to",
+      "extreme case",
+      "not the average"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s16",
      "v": "terminal",
-     "say": "Tokens are the pieces a model reads, and our video on tokens covers the basics. Here is the idea with made-up numbers: more tokens for the same message can mean more cost and less room.",
+     "say": "Here is a made-up example. One message takes one hundred tokens in language A, three hundred in language B.",
      "title": "TOKEN GAP, MADE-UP",
      "nodes": [
       "Same meaning",
@@ -164,10 +300,6 @@
       "More cost, less room"
      ],
      "caption": "Illustration, not a measurement",
-     "beats": [
-      "pieces a model reads",
-      "more cost"
-     ],
      "term": {
       "title": "example",
       "cwd": "~",
@@ -183,33 +315,73 @@
        }
       ]
      },
+     "beats": [
+      "made-up example",
+      "one hundred tokens",
+      "three hundred"
+     ],
      "src": "https://arxiv.org/abs/2305.15425"
     },
     {
+     "id": "s17",
      "v": "points",
-     "say": "The paper names three effects. The cost of commercial services. Processing time and latency. And how much content fits in the context window. All of this happens before the model answers anything.",
+     "say": "The paper names three effects: what commercial services cost, how long replies take, and how much fits in context.",
      "title": "3 EFFECTS OF TOKEN GAPS",
      "items": [
       "Cost of services",
       "Time and latency",
-      "Room in the context",
-      "Seen before any answer"
+      "Room in the context"
      ],
      "beats": [
+      "three effects",
       "cost",
-      "latency",
-      "context window"
+      "how long",
+      "context"
      ],
      "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     },
     {
-     "v": "quote",
-     "say": "Does that mean answers are worse? Not by itself. The abstract is about token counts, not answer quality. So treat it as a cost and space issue, and test quality yourself.",
-     "tag": "TOKEN GAP",
-     "text": "Cost is not quality.",
+     "id": "s18",
+     "v": "flow",
+     "say": "So more tokens for the same meaning can mean more cost, slower replies, and less room for your text.",
+     "title": "WHAT A TOKEN GAP DOES",
+     "nodes": [
+      "Same meaning",
+      "More tokens",
+      "More cost, less room"
+     ],
+     "caption": "All before any answer",
      "beats": [
-      "answers are worse",
-      "test quality"
+      "more tokens",
+      "more cost",
+      "less room"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "Does that make answers worse? Not by itself. The abstract counts tokens. It does not grade answer quality.",
+     "title": "COST IS NOT QUALITY",
+     "left": {
+      "title": "What it measures",
+      "items": [
+       "Token counts",
+       "Cost and space"
+      ]
+     },
+     "right": {
+      "title": "What it does not",
+      "items": [
+       "Answer quality",
+       "Test that yourself"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "answers worse",
+      "counts tokens",
+      "answer quality"
      ],
      "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     }
@@ -219,81 +391,163 @@
    "title": "Culture and wording",
    "scenes": [
     {
+     "id": "s20",
      "v": "title",
-     "say": "Now culture. Researchers led by Tao asked five OpenAI models survey questions that people answered in 107 countries and territories, then compared the answers.",
+     "say": "Now culture. Researchers led by Tao compared five OpenAI models with survey answers from one hundred seven countries.",
      "lines": [
       "MODELS VERSUS",
       "107 COUNTRIES"
      ],
      "tag": "A REAL STUDY",
      "beats": [
+      "culture",
       "five OpenAI models",
-      "107 countries"
+      "one hundred seven"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s21",
+     "v": "points",
+     "say": "The setup: survey questions that real people had already answered, asked to the five models, then compared.",
+     "title": "THE SETUP",
+     "items": [
+      "Real survey questions",
+      "Asked to 5 models",
+      "Answers compared"
+     ],
+     "beats": [
+      "survey questions",
+      "five models",
+      "compared"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "By default, the models' answers were closest to English-speaking and Protestant European countries, and furthest from African-Islamic countries, in the study's own labels. That describes survey answers, not people.",
+     "say": "By default, answers sat closest to English-speaking and Protestant European countries, and furthest from African-Islamic ones.",
      "title": "DEFAULT ANSWERS IN THE STUDY",
      "left": {
       "title": "Closest by default",
       "items": [
-       "English-speaking countries",
-       "Protestant European ones",
-       "Study's own labels"
+       "English-speaking",
+       "Protestant European"
       ]
      },
      "right": {
       "title": "Furthest by default",
       "items": [
-       "African-Islamic countries",
-       "Same survey, same labels",
-       "Not a verdict on people"
+       "African-Islamic",
+       "Same survey, same labels"
       ]
      },
      "bad_left": false,
      "beats": [
       "closest",
+      "Protestant European",
       "furthest"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s23",
+     "v": "quote",
+     "say": "Those are the study's own labels. They describe survey answers, not a verdict on any people.",
+     "tag": "READ IT RIGHT",
+     "text": "Survey answers, not a verdict on people.",
+     "beats": [
+      "own labels",
+      "survey answers",
+      "not a verdict"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s24",
+     "v": "flow",
+     "say": "Then they tried a fix: ask the model to answer as an average person born and living in that country.",
+     "title": "THE FIX THEY TESTED",
+     "nodes": [
+      "Name the country",
+      "Answer as a local",
+      "Compare to survey"
+     ],
+     "caption": "One added sentence of context",
+     "beats": [
+      "a fix",
+      "average person",
+      "that country"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s25",
      "v": "stat",
-     "say": "The fix they tested was simple: ask the model to answer as an average person born in and living in a country. That moved answers closer to local survey values for 71 to 81 percent of countries, depending on the model.",
+     "say": "That moved answers closer to local survey values for seventy-one to eighty-one percent of countries, depending on the model.",
      "value": "71-81%",
      "label": "countries closer with context",
      "beats": [
-      "average person",
-      "81 percent"
+      "closer",
+      "seventy-one",
+      "eighty-one percent"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
-     "v": "flow",
-     "say": "But not everywhere. For 19 to 29 percent of countries there was no improvement, or answers got worse. The authors conclude that prompting reduces the gap but does not eliminate it.",
+     "id": "s26",
+     "v": "compare",
+     "say": "But not everywhere. For nineteen to twenty-nine percent of countries, answers did not improve, or got worse.",
      "title": "CONTEXT HELPS, UP TO A POINT",
-     "nodes": [
-      "Add country context",
-      "Closer for most",
-      "Not for all"
-     ],
-     "caption": "Reduces the gap, does not close it",
+     "left": {
+      "title": "Closer with context",
+      "items": [
+       "71-81% of countries",
+       "Most of the map"
+      ]
+     },
+     "right": {
+      "title": "No gain or worse",
+      "items": [
+       "19-29% of countries",
+       "Gap still there"
+      ]
+     },
+     "bad_left": false,
      "beats": [
       "not everywhere",
-      "does not eliminate"
+      "nineteen to twenty-nine",
+      "got worse"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "So context in your question is a real lever, not magic. And wording matters: the authors say results depend on English prompts, and they tested only ten phrasing variants.",
-     "tag": "WORDING MATTERS",
-     "text": "Context helps. Not magic.",
+     "say": "The authors conclude that prompting reduces the gap but does not eliminate it. Context is a lever, not magic.",
+     "tag": "THE VERDICT",
+     "text": "Reduces the gap. Does not close it.",
      "beats": [
-      "real lever",
-      "ten phrasing"
+      "reduces the gap",
+      "does not eliminate",
+      "not magic"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s28",
+     "v": "points",
+     "say": "Wording matters too. The study used English prompts only, and tested just ten phrasing variants.",
+     "title": "WORDING MATTERS",
+     "items": [
+      "English prompts only",
+      "Ten phrasing variants",
+      "Other wording may differ"
+     ],
+     "beats": [
+      "wording",
+      "English prompts",
+      "ten phrasing variants"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     }
@@ -303,8 +557,9 @@
    "title": "Test it yourself",
    "scenes": [
     {
+     "id": "s29",
      "v": "title",
-     "say": "Time for your own test. We found no source we read in full that measures language swaps for one chatbot, so we make no claim. Here is a labelled illustration you can run.",
+     "say": "Time for your own test. It is a labelled illustration, not a measurement, and you can run it today.",
      "lines": [
       "A 3-QUESTION",
       "CHECK"
@@ -312,31 +567,64 @@
      "tag": "ILLUSTRATIVE TEST",
      "beats": [
       "own test",
+      "illustration",
+      "run it today"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "We found no source that measures language swaps for one chatbot, so we make no claim about yours.",
+     "tag": "HONEST NOTE",
+     "text": "No claim about your chatbot. Test it.",
+     "beats": [
+      "no source",
+      "language swaps",
       "no claim"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s31",
      "v": "points",
-     "say": "Pick three everyday questions. How to politely decline a gift. What a typical wedding looks like. How to give feedback to a boss. Ask each one in two languages, in fresh chats.",
+     "say": "Pick three everyday questions: declining a gift politely, a typical wedding, and giving feedback to a boss.",
      "title": "PICK 3 QUESTIONS",
      "items": [
       "Decline a gift politely",
       "Describe a typical wedding",
-      "Give feedback to a boss",
-      "Two languages, fresh chats"
+      "Give feedback to a boss"
      ],
      "beats": [
-      "decline a gift",
+      "three everyday questions",
+      "gift",
       "wedding",
-      "feedback",
-      "fresh chats"
+      "feedback"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s32",
+     "v": "flow",
+     "say": "Ask each one in two languages, each in a fresh chat, so earlier messages do not steer the answer.",
+     "title": "TWO LANGUAGES, FRESH CHATS",
+     "nodes": [
+      "Ask in English",
+      "Ask in language two",
+      "Fresh chat each time"
+     ],
+     "caption": "Earlier messages stay out",
+     "beats": [
+      "two languages",
+      "fresh chat",
+      "steer"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s33",
      "v": "terminal",
-     "say": "Here is the setup, as a made-up illustration. Question one in English, then the same meaning in your second language. Add no hints yet. We want the default.",
+     "say": "Here is the setup. Question one in English, then the same meaning in your second language. No hints yet.",
      "title": "THE SETUP",
      "nodes": [
       "Same meaning",
@@ -344,10 +632,6 @@
       "Save both answers"
      ],
      "caption": "Made-up setup, no real output",
-     "beats": [
-      "question one",
-      "no hints"
-     ],
      "term": {
       "title": "illustration",
       "cwd": "~",
@@ -366,11 +650,17 @@
        }
       ]
      },
+     "beats": [
+      "question one",
+      "same meaning",
+      "no hints"
+     ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s34",
      "v": "compare",
-     "say": "Now compare. Look at what each answer assumes: which customs, which examples, which tone. A difference is a reason to look closer, not proof of bias on its own. Write down two or three differences, even small ones.",
+     "say": "Now compare what each answer assumes: customs, examples, tone. A difference is a clue to look closer, not proof.",
      "title": "HOW TO COMPARE",
      "left": {
       "title": "Look for",
@@ -391,23 +681,40 @@
      "bad_left": false,
      "beats": [
       "assumes",
-      "closer"
+      "customs",
+      "clue",
+      "not proof"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s35",
      "v": "flow",
-     "say": "Run it again with context. Add: I live in this country, and my readers are these people. Change only one thing at a time. Compare with round one. If answers move, you have seen how much context shifts the default.",
+     "say": "Then run round two. Add your country and your readers, change one thing only, and compare with round one.",
      "title": "ROUND TWO",
      "nodes": [
       "Round 1: no context",
       "Round 2: add context",
       "Compare both"
      ],
-     "caption": "One run is one sample",
+     "caption": "Change one thing at a time",
      "beats": [
-      "context",
+      "round two",
+      "one thing only",
       "round one"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Remember, one run is one sample. If answers move, you have seen how much context shifts the default.",
+     "value": "1 RUN = 1 SAMPLE",
+     "label": "repeat before you conclude",
+     "beats": [
+      "one run",
+      "one sample",
+      "context shifts"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     }
@@ -417,27 +724,63 @@
    "title": "Four habits",
    "scenes": [
     {
+     "id": "s37",
+     "v": "points",
+     "say": "Four habits help in any language: state context, ask for several views, verify, and never assume neutral.",
+     "title": "FOUR HABITS",
+     "items": [
+      "State your context",
+      "Ask for several views",
+      "Verify",
+      "Never assume neutral"
+     ],
+     "beats": [
+      "four habits",
+      "state context",
+      "several views",
+      "verify",
+      "neutral"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s38",
      "v": "quote",
-     "say": "Habit one: state your context. Say where you live, who will read the answer, and which norms apply. For example, say it is for readers in your own city. In the study, country context moved answers closer for most countries tested.",
+     "say": "Habit one: state your context. Say where you live, who will read the answer, and which norms apply.",
      "tag": "HABIT 1",
      "text": "Say who and where.",
      "beats": [
-      "state your context",
-      "most countries"
+      "habit one",
+      "where you live",
+      "which norms"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s39",
+     "v": "stat",
+     "say": "In the culture study, country context moved answers closer for seventy-one to eighty-one percent of countries.",
+     "value": "71-81%",
+     "label": "countries closer with context (Tao et al.)",
+     "beats": [
+      "country context",
+      "closer",
+      "eighty-one percent"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s40",
      "v": "points",
-     "say": "Habit two: ask for several perspectives. Ask for three viewpoints, and what each one overlooks. Several views stop one default from becoming the only story. Then make the choice with your own judgment.",
+     "say": "Habit two: ask for three viewpoints, and what each one overlooks. Then decide with your own judgment.",
      "title": "HABIT 2: SEVERAL VIEWS",
      "items": [
-      "Ask for three viewpoints",
+      "Ask for 3 viewpoints",
       "Ask what each overlooks",
-      "Ask what it assumes",
       "Decide with your judgment"
      ],
      "beats": [
+      "habit two",
       "three viewpoints",
       "overlooks",
       "judgment"
@@ -445,8 +788,9 @@
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s41",
      "v": "terminal",
-     "say": "A prompt to copy. I live in this country. Give three perspectives on this question. For each one, say what it assumes. Tell me what you are unsure about.",
+     "say": "A prompt to copy: I live in this country. Give three perspectives, say what each assumes, and what you are unsure about.",
      "title": "A PROMPT TO COPY",
      "nodes": [
       "Your context",
@@ -454,10 +798,6 @@
       "Assumptions and doubts"
      ],
      "caption": "Copy it as it is",
-     "beats": [
-      "three perspectives",
-      "unsure"
-     ],
      "term": {
       "title": "prompt",
       "cwd": "~",
@@ -476,42 +816,50 @@
        }
       ]
      },
+     "beats": [
+      "prompt to copy",
+      "three perspectives",
+      "unsure"
+     ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s42",
      "v": "compare",
-     "say": "Habit three: verify. Check claims against a primary source, and ask someone who knows the setting. NIST notes that people fill in missing information themselves, so slow down when an answer feels right.",
+     "say": "Habit three: verify. The trap is trusting a confident answer. Check a primary source, and ask someone local.",
      "title": "HABIT 3: VERIFY",
      "left": {
       "title": "Fast and risky",
       "items": [
        "Accept the first answer",
-       "It sounds confident",
-       "No second source"
+       "It sounds confident"
       ]
      },
      "right": {
       "title": "Slow and safer",
       "items": [
        "Check a primary source",
-       "Ask someone local",
-       "Keep your own judgment"
+       "Ask someone local"
       ]
      },
      "bad_left": true,
      "beats": [
-      "verify",
-      "feels right"
+      "habit three",
+      "the trap",
+      "primary source",
+      "someone local"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s43",
      "v": "stat",
-     "say": "Habit four: do not treat output as neutral. NIST says AI can increase the speed and scale of biases. So one slanted default can reach many people fast.",
+     "say": "Habit four: do not treat output as neutral. NIST says AI can increase the speed and scale of biases.",
      "value": "NOT NEUTRAL",
      "label": "AI can speed up and scale bias (NIST)",
      "beats": [
-      "neutral",
+      "habit four",
+      "not neutral",
       "speed and scale"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
@@ -522,6 +870,7 @@
    "title": "Go deeper",
    "scenes": [
     {
+     "id": "s44",
      "v": "title",
      "say": "Now the expert layer: what these studies do not show. Four limits, so you can judge the evidence yourself.",
      "lines": [
@@ -529,40 +878,43 @@
       "STUDIES MISS"
      ],
      "tag": "GO DEEPER",
+     "layer": "expert",
      "beats": [
       "expert layer",
-      "four limits"
+      "four limits",
+      "judge"
      ],
-     "src": "https://arxiv.org/abs/2311.14096",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s45",
      "v": "points",
-     "say": "The culture study used survey-style answers, English prompts and five OpenAI models. Survey answers may not predict long everyday chats. And details of later training are unpublished.",
-     "title": "LIMITS OF THE CULTURE STUDY",
+     "say": "The culture study used survey-style answers, English prompts and five OpenAI models. Later training is unpublished.",
+     "title": "4 LIMITS OF THE CULTURE STUDY",
      "items": [
       "Survey-style answers",
       "English prompts",
-      "Five OpenAI models",
+      "5 OpenAI models",
       "Later training unpublished"
      ],
+     "layer": "expert",
      "beats": [
       "survey-style",
       "English prompts",
+      "five OpenAI models",
       "unpublished"
      ],
-     "src": "https://arxiv.org/abs/2311.14096",
-     "layer": "expert"
+     "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s46",
      "v": "compare",
-     "say": "NIST adds a warning: a system can look balanced across groups and still be hard for some people to use. And a token gap is a different problem from a values gap.",
+     "say": "A token gap is a different problem from a values gap. One is about cost, the other about content.",
      "title": "TWO DIFFERENT GAPS",
      "left": {
       "title": "Token gap",
       "items": [
        "About cost and space",
-       "Seen before any answer",
        "Counted in tokens"
       ]
      },
@@ -570,78 +922,115 @@
       "title": "Values gap",
       "items": [
        "About what answers assume",
-       "Seen in the outputs",
        "Measured by survey"
       ]
      },
      "bad_left": false,
+     "layer": "expert",
      "beats": [
-      "balanced",
-      "token gap"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "One more honest limit. We found no number for how often a given chatbot answers differently across languages, so we give none. Models change fast, so date every test you run.",
-     "tag": "WE DO NOT KNOW",
-     "text": "Date every test.",
-     "beats": [
-      "no number",
-      "change fast"
-     ],
-     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "Recap",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "To recap. Training data can be uneven. Token cost differs by language. Culture shows up in defaults. Test with three questions. Then state context, ask for several views, and verify.",
-     "title": "RECAP",
-     "items": [
-      "Data can be uneven",
-      "Token cost differs",
-      "Culture shows in defaults",
-      "Test with 3 questions",
-      "Context, views, verify"
-     ],
-     "beats": [
-      "uneven",
-      "Token cost",
-      "defaults",
-      "three questions"
+      "token gap",
+      "values gap",
+      "cost",
+      "content"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s47",
      "v": "flow",
-     "say": "Remember the habit loop. Add context, ask for several views, check against a source. Then you decide. That is how to use a tool that is not neutral.",
-     "title": "THE HABIT LOOP",
+     "say": "NIST adds a warning: a system can look balanced across groups and still be hard for some people to use.",
+     "title": "BALANCED IS NOT ENOUGH",
      "nodes": [
-      "State context",
-      "Ask several views",
-      "Verify, then decide"
+      "Balanced on paper",
+      "Hard for some to use",
+      "Still a problem"
      ],
-     "caption": "A tool that is not neutral",
+     "caption": "Bias is broader than balance",
+     "layer": "expert",
      "beats": [
-      "Add context",
-      "you decide"
+      "balanced",
+      "across groups",
+      "hard to use"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s48",
+     "v": "quote",
+     "say": "We found no number for how often a chatbot answers differently across languages. Models change fast, so date every test.",
+     "tag": "WE DO NOT KNOW",
+     "text": "Date every test.",
+     "layer": "expert",
+     "beats": [
+      "no number",
+      "change fast",
+      "date every test"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "From now on, you spot a slanted default before it fools you",
+   "scenes": [
+    {
+     "id": "s49",
+     "v": "quote",
+     "say": "Next episode: AI fact check, and how to test what a chatbot tells you. Subscribe so you do not miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: AI fact check",
+     "beats": [
+      "next episode",
+      "fact check",
+      "subscribe"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "To recap: data can be uneven, tokens cost more in some languages, and culture shows up in default answers.",
+     "title": "RECAP",
+     "nodes": [
+      "Uneven data",
+      "Token gaps",
+      "Cultural defaults"
+     ],
+     "caption": "Then: context, views, verify",
+     "beats": [
+      "recap",
+      "tokens cost more",
+      "default answers"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
-     "v": "quote",
-     "say": "So, same question, different answer? Maybe. Now you know why, and you can test it. Pick one question today, ask it twice, and compare. Share the result with a friend who speaks another language. AI helps, you judge.",
-     "tag": "TRY IT TODAY",
-     "text": "Same question, compare answers.",
+     "id": "s51",
+     "v": "points",
+     "say": "Try this today: pick one question, ask it in two languages, then add your context and compare.",
+     "title": "TRY THIS TODAY",
+     "items": [
+      "Pick one question",
+      "Ask in two languages",
+      "Add context, compare"
+     ],
      "beats": [
+      "try this today",
+      "two languages",
+      "compare"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "The same question can get a different answer, so next time, add your context, compare two languages, and verify.",
+     "tag": "TAKEAWAY",
+     "text": "Same question? Add context, compare, verify.",
+     "beats": [
+      "same question",
       "different answer",
-      "ask it twice"
+      "verify"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     }

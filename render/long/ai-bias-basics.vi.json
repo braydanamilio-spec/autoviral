@@ -21,61 +21,106 @@
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Cùng một câu hỏi, khác câu trả lời? Một bài báo thấy có ngôn ngữ cần nhiều token hơn tới 15 lần. Đây là lý do AI hay lệch, và ba câu hỏi để bạn tự thử trong năm phút.",
+     "say": "Cùng một câu hỏi, token gấp tới mười lăm lần? Chỉ khác ngôn ngữ bạn hỏi.",
      "lines": [
       "CÙNG MỘT CÂU HỎI,",
-      "KHÁC CÂU TRẢ LỜI?"
+      "GẤP TỚI 15 LẦN TOKEN"
      ],
      "tag": "AI VÀ THIÊN LỆCH",
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+     "hook": {
+      "from": 1,
+      "from_label": "TOKEN, MỘT NGÔN NGỮ",
+      "to": 15,
+      "to_label": "TỐI ĐA, CÙNG NỘI DUNG"
+     },
+     "beats": [
+      "cùng một câu hỏi",
+      "mười lăm lần",
+      "chỉ khác",
+      "ngôn ngữ"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Nhiều người nghĩ AI là cỗ máy trung lập, chỉ đọc sự thật. NIST nói thiên lệch có thể xuất hiện mà không cần ác ý, nằm trong dữ liệu, thiết kế và cách con người dùng công cụ.",
+     "say": "Nhiều người nghĩ AI là cỗ máy trung lập, chỉ đọc sự thật. NIST nói thiên lệch không cần ác ý.",
      "title": "LỜI ĐỒN VÀ NGUỒN",
      "left": {
       "title": "Lời đồn",
       "items": [
        "AI là trung lập",
-       "Chỉ đọc sự thật",
-       "Ai hỏi cũng như nhau"
+       "Chỉ đọc sự thật"
       ]
      },
      "right": {
       "title": "NIST nói gì",
       "items": [
        "Không cần ác ý",
-       "Có thể nằm ở dữ liệu",
-       "Có thể nằm ở cách dùng"
+       "Lệch có thể nằm trong dữ liệu"
       ]
      },
      "bad_left": true,
      "beats": [
-      "trung lập",
-      "ác ý"
+      "cỗ máy trung lập",
+      "đọc sự thật",
+      "không cần ác ý"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s03",
+     "v": "quote",
+     "say": "Và câu trả lời có thể nghiêng về một phía. Trong một nghiên cứu, câu trả lời mặc định gần các nước nói tiếng Anh nhất.",
+     "tag": "MỘT MẪU HÌNH THẬT",
+     "text": "Câu trả lời mặc định nghiêng về các nước nói tiếng Anh.",
+     "beats": [
+      "nghiêng về một phía",
+      "mặc định",
+      "nói tiếng Anh"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Đây là kế hoạch. Câu trả lời lệch đến từ đâu. Ngôn ngữ làm chi phí khác đi thế nào. Nghiên cứu thấy gì về văn hóa. Một bài thử bạn tự chạy. Và bốn thói quen hữu ích.",
-     "title": "KẾ HOẠCH",
+     "say": "Hôm nay có năm chặng: dữ liệu lệch, chi phí ngôn ngữ, văn hóa, bài thử của bạn, và bốn thói quen cùng giới hạn.",
+     "title": "NĂM CHẶNG",
      "items": [
-      "Lệch đến từ đâu",
-      "Chi phí theo ngôn ngữ",
-      "Nghiên cứu thấy gì",
-      "Bài thử tự chạy",
-      "Bốn thói quen hữu ích"
+      "Dữ liệu lệch",
+      "Chi phí ngôn ngữ",
+      "Văn hóa và cách diễn đạt",
+      "Bài thử của bạn",
+      "Bốn thói quen, rồi giới hạn"
      ],
      "beats": [
-      "đến từ đâu",
-      "chi phí",
+      "dữ liệu lệch",
+      "chi phí ngôn ngữ",
       "văn hóa",
       "bài thử",
       "bốn thói quen"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Cuối video, bạn sẽ tự chạy bài thử ba câu hỏi bằng hai ngôn ngữ. Chỉ mất khoảng năm phút.",
+     "title": "BÀI THỬ 3 CÂU HỎI",
+     "nodes": [
+      "Đặt 3 câu",
+      "Bằng 2 ngôn ngữ",
+      "So sánh câu trả lời"
+     ],
+     "caption": "Khoảng năm phút",
+     "beats": [
+      "ba câu hỏi",
+      "hai ngôn ngữ",
+      "năm phút"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
     }
    ]
   },
@@ -83,91 +128,178 @@
    "title": "Dữ liệu lệch",
    "scenes": [
     {
+     "id": "s06",
      "v": "stat",
-     "say": "Bắt đầu từ dữ liệu. Bài báo GPT-3 năm 2020 cho biết dữ liệu huấn luyện chủ yếu là tiếng Anh: 93 phần trăm theo số từ. Đó là một mô hình cũ. Dữ liệu các mô hình về sau phần lớn không công bố.",
+     "say": "Bắt đầu từ dữ liệu. Bài báo GPT ba, năm hai nghìn không trăm hai mươi, nói chín mươi ba phần trăm từ huấn luyện là tiếng Anh.",
      "value": "93% TIẾNG ANH",
-     "label": "số từ huấn luyện GPT-3, bài 2020",
+     "label": "Từ huấn luyện GPT-3, bài báo 2020",
      "beats": [
-      "chủ yếu là tiếng Anh",
-      "không công bố"
+      "GPT ba",
+      "hai nghìn không trăm hai mươi",
+      "chín mươi ba phần trăm"
      ],
      "src": "https://arxiv.org/abs/2005.14165"
     },
     {
+     "id": "s07",
      "v": "quote",
-     "say": "Vì sao điều đó quan trọng? Mô hình học quy luật từ những gì nó đọc. Nếu văn bản không đều, quy luật cũng có thể không đều. NIST nêu một nguyên nhân: sai lệch hệ thống do mẫu không đại diện.",
-     "tag": "DỮ LIỆU LỆCH",
-     "text": "Văn bản lệch, quy luật lệch.",
+     "say": "Đó mới là một mô hình cũ. Với các mô hình sau, dữ liệu huấn luyện phần lớn không công bố, nên người ngoài không kiểm chứng được.",
+     "tag": "DỮ LIỆU ẨN",
+     "text": "Dữ liệu huấn luyện sau này: phần lớn không công bố.",
      "beats": [
-      "học quy luật",
-      "mẫu không đại diện"
+      "mô hình cũ",
+      "không công bố",
+      "không kiểm chứng được"
      ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+     "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s08",
      "v": "flow",
-     "say": "Hãy hình dung chuỗi này. Dữ liệu vào, mô hình học quy luật, câu trả lời ra. Dữ liệu lệch ở đầu có thể thành câu trả lời lệch ở cuối. NIST thêm rằng thiết kế và cách dùng cũng quan trọng.",
+     "say": "Mô hình học quy luật từ những gì nó đọc. Văn bản lệch đi vào, quy luật lệch hình thành, câu trả lời lệch đi ra.",
      "title": "CHUỖI NHÂN QUẢ",
      "nodes": [
-      "Dữ liệu lệch",
-      "Quy luật đã học",
-      "Câu trả lời lệch"
+      "Văn bản lệch",
+      "Quy luật lệch",
+      "Trả lời lệch"
      ],
-     "caption": "Hình dung đơn giản, chưa phải chứng minh",
+     "caption": "Một hình dung đơn giản, chưa phải chứng minh",
      "beats": [
-      "Dữ liệu vào",
-      "câu trả lời lệch",
-      "cách dùng"
+      "học quy luật",
+      "văn bản lệch",
+      "câu trả lời lệch"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s09",
+     "v": "compare",
+     "say": "Hãy nghĩ đến một học sinh chỉ đọc một loại sách. Em ấy cũng sẽ trả lời theo đúng lối đó.",
+     "title": "MỘT HÌNH ẢNH QUEN THUỘC",
+     "left": {
+      "title": "Học sinh",
+      "items": [
+       "Đọc một loại sách",
+       "Trả lời theo lối đó"
+      ]
+     },
+     "right": {
+      "title": "Mô hình",
+      "items": [
+       "Đọc văn bản lệch",
+       "Trả lời nghiêng theo"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "học sinh",
+      "một loại sách",
+      "lối đó"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "NIST nêu thẳng một nguyên nhân: lỗi hệ thống từ những mẫu không đại diện cho mọi người.",
+     "tag": "NIST · MỘT NGUYÊN NHÂN",
+     "text": "Mẫu không đại diện gây lỗi hệ thống.",
+     "beats": [
+      "một nguyên nhân",
+      "lỗi hệ thống",
+      "đại diện cho mọi người"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s11",
      "v": "points",
-     "say": "NIST chia thiên lệch làm ba loại. Hệ thống, đến từ thể chế và xã hội. Tính toán và thống kê, thường do mẫu không đại diện cho mọi người. Và nhận thức của con người, trong cách ta đọc kết quả của AI.",
+     "say": "NIST chia thiên lệch thành ba loại: hệ thống, tính toán và thống kê, và nhận thức của con người khi đọc kết quả.",
      "title": "3 LOẠI THIÊN LỆCH (NIST)",
      "items": [
       "Hệ thống",
       "Tính toán và thống kê",
-      "Nhận thức của con người",
-      "Không cần ác ý"
+      "Nhận thức con người"
      ],
      "beats": [
-      "Hệ thống",
-      "Tính toán",
+      "ba loại",
+      "hệ thống",
+      "tính toán",
       "nhận thức"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s12",
+     "v": "stat",
+     "say": "Và cả ba loại đều không cần ác ý. NIST nói mỗi loại có thể xảy ra mà không hề có định kiến.",
+     "value": "KHÔNG CẦN Ý ĐỊNH XẤU",
+     "label": "mỗi loại có thể xảy ra mà không có định kiến (NIST)",
+     "beats": [
+      "ác ý",
+      "mỗi loại",
+      "định kiến"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     }
    ]
   },
   {
-   "title": "Chi phí theo ngôn ngữ",
+   "title": "Chi phí ngôn ngữ",
    "scenes": [
     {
-     "v": "stat",
-     "say": "Ngôn ngữ còn làm chi phí khác đi. Một bài báo khoa học năm 2023 thấy cùng một nội dung có thể cần nhiều token hơn tới 15 lần ở một số ngôn ngữ. Đó là trường hợp cực đoan, không phải mức trung bình.",
-     "value": "TỚI 15 LẦN",
-     "label": "chênh lệch token cho cùng nội dung",
+     "id": "s13",
+     "v": "title",
+     "say": "Giờ nói về chính ngôn ngữ. Trước mọi câu trả lời, lời bạn được cắt thành token, những mảnh mà mô hình đọc.",
+     "lines": [
+      "NGÔN NGỮ",
+      "CÓ CÁI GIÁ"
+     ],
+     "tag": "TOKEN",
      "beats": [
-      "chi phí khác đi",
-      "cực đoan"
+      "chính ngôn ngữ",
+      "token",
+      "mảnh mà mô hình đọc"
      ],
      "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     },
     {
+     "id": "s14",
+     "v": "stat",
+     "say": "Một bài báo NeurIPS năm hai nghìn không trăm hai mươi ba thấy cùng nội dung có thể cần nhiều token hơn tới mười lăm lần.",
+     "value": "TỚI 15 LẦN",
+     "label": "chênh lệch token cho cùng nội dung",
+     "beats": [
+      "NeurIPS",
+      "cùng nội dung",
+      "mười lăm lần"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Hãy chú ý hai chữ tới. Mười lăm lần là trường hợp cực đoan bài báo ghi nhận, không phải mức trung bình.",
+     "tag": "ĐỌC KỸ CHỮ NHỎ",
+     "text": "Tới 15 lần là cực đoan, không phải trung bình.",
+     "beats": [
+      "hai chữ tới",
+      "trường hợp cực đoan",
+      "không phải mức trung bình"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s16",
      "v": "terminal",
-     "say": "Token là những mảnh nhỏ mô hình đọc, video về token của chúng tôi nói phần cơ bản. Với số bịa: nhiều token hơn có thể tốn tiền hơn và còn ít chỗ hơn.",
-     "title": "CHÊNH TOKEN, SỐ BỊA",
+     "say": "Đây là ví dụ bịa. Một tin nhắn mất một trăm token ở ngôn ngữ A, ba trăm token ở ngôn ngữ B.",
+     "title": "CHÊNH LỆCH TOKEN, VÍ DỤ BỊA",
      "nodes": [
       "Cùng ý nghĩa",
       "Nhiều token hơn",
-      "Tốn hơn, ít chỗ hơn"
+      "Tốn hơn, chật hơn"
      ],
      "caption": "Minh họa, không phải số đo",
-     "beats": [
-      "mảnh nhỏ",
-      "tốn tiền hơn"
-     ],
      "term": {
       "title": "ví dụ",
       "cwd": "~",
@@ -176,187 +308,339 @@
         "out": "Tin nhắn, ngôn ngữ A: 100 token"
        },
        {
-        "out": "Cùng ý, ngôn ngữ B: 300 token"
+        "out": "Cùng ý nghĩa, ngôn ngữ B: 300 token"
        },
        {
-        "out": "Số bịa, chỉ để hiểu ý"
+        "out": "Số bịa, chỉ để minh họa ý"
        }
       ]
      },
+     "beats": [
+      "ví dụ bịa",
+      "một trăm token",
+      "ba trăm token"
+     ],
      "src": "https://arxiv.org/abs/2305.15425"
     },
     {
+     "id": "s17",
      "v": "points",
-     "say": "Bài báo nêu ba tác động. Chi phí của dịch vụ thương mại. Thời gian xử lý và độ trễ. Và lượng nội dung vừa trong cửa sổ ngữ cảnh. Tất cả xảy ra trước khi mô hình trả lời.",
-     "title": "3 TÁC ĐỘNG CỦA CHÊNH TOKEN",
+     "say": "Bài báo nêu ba tác động: chi phí dịch vụ thương mại, thời gian chờ phản hồi, và lượng chữ chứa được trong ngữ cảnh.",
+     "title": "3 TÁC ĐỘNG CỦA CHÊNH LỆCH TOKEN",
      "items": [
       "Chi phí dịch vụ",
       "Thời gian và độ trễ",
-      "Chỗ trong ngữ cảnh",
-      "Xảy ra trước câu trả lời"
+      "Chỗ trong ngữ cảnh"
      ],
      "beats": [
+      "ba tác động",
       "chi phí",
-      "độ trễ",
-      "cửa sổ ngữ cảnh"
+      "thời gian chờ",
+      "ngữ cảnh"
      ],
      "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     },
     {
-     "v": "quote",
-     "say": "Vậy câu trả lời có tệ hơn không? Không hẳn. Phần tóm tắt nói về số token, không nói về chất lượng câu trả lời. Hãy tự kiểm tra chất lượng.",
-     "tag": "CHÊNH TOKEN",
-     "text": "Chi phí không phải chất lượng.",
+     "id": "s18",
+     "v": "flow",
+     "say": "Vậy nhiều token hơn cho cùng ý nghĩa có thể là tốn hơn, phản hồi chậm hơn, và ít chỗ hơn cho văn bản của bạn.",
+     "title": "CHÊNH LỆCH TOKEN GÂY RA GÌ",
+     "nodes": [
+      "Cùng ý nghĩa",
+      "Nhiều token hơn",
+      "Tốn hơn, chật hơn"
+     ],
+     "caption": "Tất cả xảy ra trước mọi câu trả lời",
      "beats": [
-      "tệ hơn",
-      "tự kiểm tra"
+      "nhiều token hơn",
+      "tốn hơn",
+      "ít chỗ hơn"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "Vậy câu trả lời có tệ hơn không? Tự nó thì không. Bản tóm tắt đếm token, không chấm chất lượng câu trả lời.",
+     "title": "CHI PHÍ KHÔNG PHẢI CHẤT LƯỢNG",
+     "left": {
+      "title": "Đo được",
+      "items": [
+       "Số lượng token",
+       "Chi phí và chỗ chứa"
+      ]
+     },
+     "right": {
+      "title": "Không đo",
+      "items": [
+       "Chất lượng trả lời",
+       "Hãy tự kiểm tra"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tệ hơn không",
+      "đếm token",
+      "chất lượng câu trả lời"
      ],
      "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
     }
    ]
   },
   {
-   "title": "Văn hóa và cách hỏi",
+   "title": "Văn hóa và cách diễn đạt",
    "scenes": [
     {
+     "id": "s20",
      "v": "title",
-     "say": "Giờ đến văn hóa. Nhóm của Tao cho năm mô hình OpenAI trả lời câu khảo sát mà người dân 107 quốc gia và vùng lãnh thổ đã trả lời, rồi so sánh.",
+     "say": "Giờ đến văn hóa. Nhóm nghiên cứu của Tao so sánh năm mô hình OpenAI với câu trả lời khảo sát của một trăm linh bảy quốc gia.",
      "lines": [
-      "MÔ HÌNH VÀ",
+      "MÔ HÌNH SO VỚI",
       "107 QUỐC GIA"
      ],
-     "tag": "MỘT NGHIÊN CỨU THẬT",
+     "tag": "NGHIÊN CỨU THẬT",
      "beats": [
+      "văn hóa",
       "năm mô hình OpenAI",
-      "107 quốc gia"
+      "một trăm linh bảy"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s21",
+     "v": "points",
+     "say": "Cách làm: lấy câu hỏi khảo sát mà người thật đã trả lời, hỏi năm mô hình, rồi so sánh kết quả.",
+     "title": "CÁCH LÀM",
+     "items": [
+      "Câu hỏi khảo sát thật",
+      "Hỏi 5 mô hình",
+      "So sánh câu trả lời"
+     ],
+     "beats": [
+      "câu hỏi khảo sát",
+      "năm mô hình",
+      "so sánh"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s22",
      "v": "compare",
-     "say": "Theo mặc định, câu trả lời của mô hình gần nhất với các nước nói tiếng Anh và châu Âu theo Tin Lành. Xa nhất là nhóm châu Phi và Hồi giáo, theo cách gọi của nghiên cứu. Đó là câu trả lời khảo sát, không phải con người.",
+     "say": "Mặc định, câu trả lời gần nhất với các nước nói tiếng Anh và châu Âu Tin Lành, xa nhất với nhóm Phi và Hồi giáo.",
      "title": "CÂU TRẢ LỜI MẶC ĐỊNH TRONG NGHIÊN CỨU",
      "left": {
-      "title": "Gần nhất",
+      "title": "Gần nhất mặc định",
       "items": [
-       "Nước nói tiếng Anh",
-       "Châu Âu theo Tin Lành",
-       "Nhãn của nghiên cứu"
+       "Nói tiếng Anh",
+       "Châu Âu Tin Lành"
       ]
      },
      "right": {
-      "title": "Xa nhất",
+      "title": "Xa nhất mặc định",
       "items": [
-       "Nhóm châu Phi và Hồi giáo",
-       "Cùng khảo sát, cùng nhãn",
-       "Không phán xét con người"
+       "Phi và Hồi giáo",
+       "Cùng khảo sát, cùng nhãn"
       ]
      },
      "bad_left": false,
      "beats": [
       "gần nhất",
+      "châu Âu Tin Lành",
       "xa nhất"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
-     "v": "stat",
-     "say": "Cách sửa họ thử rất đơn giản: nhờ mô hình trả lời như một người bình thường sinh ra và sống ở một nước. Câu trả lời gần hơn ở 71 đến 81 phần trăm số nước, tùy mô hình.",
-     "value": "71-81%",
-     "label": "số nước gần hơn nhờ bối cảnh",
+     "id": "s23",
+     "v": "quote",
+     "say": "Đó là nhãn của chính nghiên cứu. Chúng mô tả câu trả lời khảo sát, không phải phán xét về bất kỳ dân tộc nào.",
+     "tag": "ĐỌC CHO ĐÚNG",
+     "text": "Câu trả lời khảo sát, không phải phán xét con người.",
      "beats": [
-      "người bình thường",
-      "81 phần trăm"
+      "nhãn của chính nghiên cứu",
+      "câu trả lời khảo sát",
+      "không phải phán xét"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s24",
      "v": "flow",
-     "say": "Nhưng không phải nơi nào cũng được. Ở 19 đến 29 phần trăm số nước, kết quả không cải thiện hoặc còn tệ hơn. Cách nhắc này thu hẹp khoảng cách nhưng không xóa được.",
-     "title": "BỐI CẢNH CÓ GIÚP, TỚI MỨC NÀO ĐÓ",
+     "say": "Rồi họ thử một cách chỉnh: yêu cầu mô hình trả lời như một người bình thường sinh ra và sống ở nước đó.",
+     "title": "CÁCH CHỈNH ĐÃ THỬ",
      "nodes": [
-      "Thêm bối cảnh nước",
-      "Gần hơn ở đa số",
-      "Không phải mọi nơi"
+      "Nêu tên nước",
+      "Trả lời như người bản xứ",
+      "So với khảo sát"
      ],
-     "caption": "Thu hẹp khoảng cách, chưa xóa được",
+     "caption": "Thêm một câu nói về bối cảnh",
+     "beats": [
+      "cách chỉnh",
+      "người bình thường",
+      "nước đó"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s25",
+     "v": "stat",
+     "say": "Cách này đưa câu trả lời lại gần giá trị khảo sát địa phương ở bảy mươi mốt đến tám mươi mốt phần trăm quốc gia, tùy mô hình.",
+     "value": "71-81%",
+     "label": "quốc gia gần hơn nhờ bối cảnh",
+     "beats": [
+      "gần",
+      "bảy mươi mốt",
+      "tám mươi mốt phần trăm"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s26",
+     "v": "compare",
+     "say": "Nhưng không phải nơi nào cũng vậy. Ở mười chín đến hai mươi chín phần trăm quốc gia, câu trả lời không tốt hơn, hoặc còn tệ đi.",
+     "title": "BỐI CẢNH GIÚP, NHƯNG CÓ HẠN",
+     "left": {
+      "title": "Gần hơn nhờ bối cảnh",
+      "items": [
+       "71-81% quốc gia",
+       "Phần lớn bản đồ"
+      ]
+     },
+     "right": {
+      "title": "Không đổi hoặc tệ hơn",
+      "items": [
+       "19-29% quốc gia",
+       "Khoảng cách vẫn còn"
+      ]
+     },
+     "bad_left": false,
      "beats": [
       "không phải nơi nào",
-      "không xóa được"
+      "mười chín đến hai mươi chín",
+      "tệ đi"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s27",
      "v": "quote",
-     "say": "Vậy bối cảnh là đòn bẩy thật, không phải phép màu. Cách hỏi cũng quan trọng: kết quả phụ thuộc lời nhắc tiếng Anh, và họ chỉ thử mười cách diễn đạt.",
-     "tag": "CÁCH HỎI QUAN TRỌNG",
-     "text": "Bối cảnh giúp. Không phải phép màu.",
+     "say": "Các tác giả kết luận: nêu bối cảnh thu hẹp khoảng cách nhưng không xóa hẳn. Bối cảnh là đòn bẩy, không phải phép màu.",
+     "tag": "KẾT LUẬN",
+     "text": "Thu hẹp khoảng cách. Không xóa hẳn.",
      "beats": [
-      "đòn bẩy thật",
-      "mười cách diễn đạt"
+      "thu hẹp khoảng cách",
+      "không xóa hẳn",
+      "không phải phép màu"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s28",
+     "v": "points",
+     "say": "Cách diễn đạt cũng quan trọng. Nghiên cứu chỉ dùng câu hỏi tiếng Anh, và chỉ thử mười biến thể cách hỏi.",
+     "title": "CÁCH DIỄN ĐẠT QUAN TRỌNG",
+     "items": [
+      "Chỉ câu hỏi tiếng Anh",
+      "Mười biến thể cách hỏi",
+      "Cách hỏi khác có thể khác kết quả"
+     ],
+     "beats": [
+      "cách diễn đạt",
+      "câu hỏi tiếng Anh",
+      "mười biến thể"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     }
    ]
   },
   {
-   "title": "Tự thử",
+   "title": "Tự thử nghiệm",
    "scenes": [
     {
+     "id": "s29",
      "v": "title",
-     "say": "Đến lúc tự thử. Chúng tôi không có nguồn đọc trọn nào đo việc đổi ngôn ngữ ở một chatbot, nên không khẳng định gì. Đây là bài minh họa có gắn nhãn.",
+     "say": "Đến lượt bài thử của bạn. Đây là minh họa có ghi rõ, không phải số đo, và bạn có thể chạy ngay hôm nay.",
      "lines": [
-      "BÀI THỬ",
+      "KIỂM TRA",
       "3 CÂU HỎI"
      ],
      "tag": "BÀI THỬ MINH HỌA",
      "beats": [
-      "tự thử",
-      "không khẳng định"
+      "bài thử",
+      "minh họa",
+      "chạy ngay"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s30",
+     "v": "quote",
+     "say": "Chúng tôi không tìm thấy nguồn nào đo việc đổi ngôn ngữ ở một chatbot, nên không nhận định gì về chatbot của bạn.",
+     "tag": "LỜI THẲNG THẮN",
+     "text": "Không nhận định về chatbot của bạn. Hãy thử.",
+     "beats": [
+      "không tìm thấy nguồn",
+      "đổi ngôn ngữ",
+      "không nhận định"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s31",
      "v": "points",
-     "say": "Chọn ba câu hỏi đời thường. Cách từ chối quà lịch sự. Một đám cưới thường thế nào. Cách góp ý cho sếp. Hỏi mỗi câu bằng hai ngôn ngữ, trong trò chuyện mới.",
+     "say": "Chọn ba câu hỏi đời thường: từ chối quà một cách lịch sự, một đám cưới điển hình, và góp ý cho sếp.",
      "title": "CHỌN 3 CÂU HỎI",
      "items": [
       "Từ chối quà lịch sự",
-      "Tả một đám cưới thường",
-      "Góp ý cho sếp",
-      "Hai ngôn ngữ, chat mới"
+      "Tả một đám cưới điển hình",
+      "Góp ý cho sếp"
      ],
      "beats": [
-      "từ chối",
+      "ba câu hỏi",
+      "quà",
       "đám cưới",
-      "góp ý",
-      "trò chuyện mới"
+      "góp ý"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s32",
+     "v": "flow",
+     "say": "Hỏi mỗi câu bằng hai ngôn ngữ, mỗi lần trong một cuộc trò chuyện mới, để tin nhắn cũ không dẫn dắt câu trả lời.",
+     "title": "HAI NGÔN NGỮ, CHAT MỚI",
+     "nodes": [
+      "Hỏi bằng tiếng Anh",
+      "Hỏi bằng ngôn ngữ thứ hai",
+      "Mỗi lần một chat mới"
+     ],
+     "caption": "Tin nhắn cũ được loại ra",
+     "beats": [
+      "hai ngôn ngữ",
+      "cuộc trò chuyện mới",
+      "dẫn dắt"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s33",
      "v": "terminal",
-     "say": "Đây là cách bố trí, minh họa bịa. Câu một bằng tiếng Việt, rồi cùng ý đó bằng ngôn ngữ thứ hai. Chưa thêm gợi ý nào, ta muốn thấy mặc định.",
+     "say": "Đây là cách bố trí. Câu một bằng tiếng Anh, rồi cùng ý nghĩa bằng ngôn ngữ thứ hai. Chưa gợi ý gì thêm.",
      "title": "CÁCH BỐ TRÍ",
      "nodes": [
       "Cùng ý nghĩa",
-      "Chưa gợi ý",
+      "Không gợi ý",
       "Lưu cả hai câu trả lời"
      ],
-     "caption": "Bố trí bịa, không phải kết quả thật",
-     "beats": [
-      "câu một",
-      "chưa thêm gợi ý"
-     ],
+     "caption": "Bố trí giả định, không có kết quả thật",
      "term": {
       "title": "minh họa",
       "cwd": "~",
       "lines": [
        {
-        "out": "Câu 1, tiếng Việt: Từ chối quà sao cho lịch sự?"
+        "out": "Câu 1, tiếng Anh: How do I politely decline a gift?"
        },
        {
-        "out": "Câu 1, ngôn ngữ của bạn: cùng ý"
+        "out": "Câu 1, ngôn ngữ của bạn: cùng ý nghĩa"
        },
        {
         "out": "Chưa thêm bối cảnh"
@@ -366,18 +650,24 @@
        }
       ]
      },
+     "beats": [
+      "câu một",
+      "cùng ý nghĩa",
+      "chưa gợi ý"
+     ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s34",
      "v": "compare",
-     "say": "Giờ so sánh. Xem mỗi câu trả lời giả định điều gì: phong tục, ví dụ, giọng điệu. Khác biệt là lý do để xem kỹ hơn, tự nó chưa phải bằng chứng của thiên lệch.",
+     "say": "Giờ so sánh xem mỗi câu trả lời ngầm giả định gì: phong tục, ví dụ, giọng điệu. Khác biệt là manh mối để xem kỹ hơn, chưa phải bằng chứng.",
      "title": "CÁCH SO SÁNH",
      "left": {
       "title": "Hãy tìm",
       "items": [
-       "Phong tục được giả định",
+       "Phong tục ngầm định",
        "Ví dụ được dùng",
-       "Giọng và độ thẳng thắn"
+       "Giọng điệu, độ thẳng"
       ]
      },
      "right": {
@@ -391,23 +681,40 @@
      "bad_left": false,
      "beats": [
       "giả định",
-      "xem kỹ hơn"
+      "phong tục",
+      "manh mối",
+      "chưa phải bằng chứng"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s35",
      "v": "flow",
-     "say": "Chạy lại, có bối cảnh. Thêm: tôi sống ở nước này, người đọc là nhóm này. So với vòng một. Nếu câu trả lời đổi, bạn thấy bối cảnh dịch mặc định nhiều thế nào.",
+     "say": "Rồi chạy vòng hai. Thêm nước của bạn và người đọc, chỉ đổi một thứ, rồi so với vòng một.",
      "title": "VÒNG HAI",
      "nodes": [
-      "Vòng 1: chưa bối cảnh",
+      "Vòng 1: không bối cảnh",
       "Vòng 2: thêm bối cảnh",
-      "So hai vòng"
+      "So sánh cả hai"
      ],
-     "caption": "Một lần chạy chỉ là một mẫu",
+     "caption": "Mỗi lần chỉ đổi một thứ",
      "beats": [
-      "bối cảnh",
+      "vòng hai",
+      "một thứ",
       "vòng một"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Nhớ rằng một lần chạy chỉ là một mẫu. Nếu câu trả lời đổi, bạn đã thấy bối cảnh làm mặc định dịch chuyển bao nhiêu.",
+     "value": "1 LẦN = 1 MẪU",
+     "label": "lặp lại trước khi kết luận",
+     "beats": [
+      "một lần chạy",
+      "một mẫu",
+      "bối cảnh"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     }
@@ -417,27 +724,63 @@
    "title": "Bốn thói quen",
    "scenes": [
     {
-     "v": "quote",
-     "say": "Thói quen một: nêu bối cảnh. Nói bạn sống ở đâu, ai sẽ đọc, và chuẩn mực nào áp dụng. Trong nghiên cứu, bối cảnh quốc gia kéo câu trả lời lại gần ở đa số nước.",
-     "tag": "THÓI QUEN 1",
-     "text": "Nói rõ ai và ở đâu.",
+     "id": "s37",
+     "v": "points",
+     "say": "Bốn thói quen hữu ích với mọi ngôn ngữ: nêu bối cảnh, hỏi nhiều góc nhìn, kiểm chứng, và đừng mặc định là trung lập.",
+     "title": "BỐN THÓI QUEN",
+     "items": [
+      "Nêu bối cảnh của bạn",
+      "Hỏi nhiều góc nhìn",
+      "Kiểm chứng",
+      "Đừng cho là trung lập"
+     ],
      "beats": [
+      "bốn thói quen",
       "nêu bối cảnh",
-      "đa số nước"
+      "nhiều góc nhìn",
+      "kiểm chứng",
+      "trung lập"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s38",
+     "v": "quote",
+     "say": "Thói quen một: nêu bối cảnh. Nói bạn sống ở đâu, ai sẽ đọc câu trả lời, và chuẩn mực nào áp dụng.",
+     "tag": "THÓI QUEN 1",
+     "text": "Nói rõ bạn là ai, ở đâu.",
+     "beats": [
+      "thói quen một",
+      "sống ở đâu",
+      "chuẩn mực"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s39",
+     "v": "stat",
+     "say": "Trong nghiên cứu văn hóa, nêu bối cảnh quốc gia đưa câu trả lời lại gần hơn ở bảy mươi mốt đến tám mươi mốt phần trăm quốc gia.",
+     "value": "71-81%",
+     "label": "quốc gia gần hơn nhờ bối cảnh (Tao và cộng sự)",
+     "beats": [
+      "bối cảnh quốc gia",
+      "gần hơn",
+      "tám mươi mốt phần trăm"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s40",
      "v": "points",
-     "say": "Thói quen hai: hỏi nhiều góc nhìn. Xin ba quan điểm, và mỗi quan điểm bỏ sót điều gì. Rồi tự quyết định bằng phán đoán của bạn.",
+     "say": "Thói quen hai: xin ba quan điểm, và hỏi mỗi quan điểm bỏ sót điều gì. Rồi quyết định bằng phán đoán của chính bạn.",
      "title": "THÓI QUEN 2: NHIỀU GÓC NHÌN",
      "items": [
-      "Xin ba quan điểm",
+      "Xin 3 quan điểm",
       "Hỏi mỗi cái bỏ sót gì",
-      "Hỏi nó giả định gì",
-      "Tự quyết bằng phán đoán"
+      "Quyết định bằng phán đoán của bạn"
      ],
      "beats": [
+      "thói quen hai",
       "ba quan điểm",
       "bỏ sót",
       "phán đoán"
@@ -445,19 +788,16 @@
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s41",
      "v": "terminal",
-     "say": "Một câu lệnh để chép. Tôi sống ở nước này. Cho ba góc nhìn về câu hỏi này. Với mỗi góc nhìn, nói nó giả định gì. Cho tôi biết điều bạn chưa chắc.",
+     "say": "Một câu lệnh để chép: Tôi sống ở nước này. Cho ba góc nhìn, nói mỗi góc nhìn giả định gì, và bạn chưa chắc điều gì.",
      "title": "CÂU LỆNH ĐỂ CHÉP",
      "nodes": [
       "Bối cảnh của bạn",
       "Ba góc nhìn",
-      "Giả định và nghi ngờ"
+      "Giả định và điều chưa chắc"
      ],
-     "caption": "Chép nguyên như vậy",
-     "beats": [
-      "ba góc nhìn",
-      "chưa chắc"
-     ],
+     "caption": "Chép nguyên văn",
      "term": {
       "title": "câu lệnh",
       "cwd": "~",
@@ -469,49 +809,57 @@
         "out": "Cho ba góc nhìn về việc này."
        },
        {
-        "out": "Mỗi góc nhìn, nói nó giả định gì."
+        "out": "Với mỗi góc nhìn, nói nó giả định gì."
        },
        {
-        "out": "Cho tôi biết điều bạn chưa chắc."
+        "out": "Nói cho tôi biết bạn chưa chắc điều gì."
        }
       ]
      },
+     "beats": [
+      "câu lệnh để chép",
+      "ba góc nhìn",
+      "chưa chắc"
+     ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
+     "id": "s42",
      "v": "compare",
-     "say": "Thói quen ba: kiểm chứng. Đối chiếu với nguồn gốc, và hỏi người hiểu bối cảnh. NIST lưu ý người ta tự điền phần thiếu, nên hãy chậm lại khi câu trả lời nghe có vẻ đúng.",
+     "say": "Thói quen ba: kiểm chứng. Cái bẫy là tin một câu trả lời tự tin. Hãy xem nguồn gốc, và hỏi người địa phương.",
      "title": "THÓI QUEN 3: KIỂM CHỨNG",
      "left": {
-      "title": "Nhanh và rủi ro",
+      "title": "Nhanh nhưng rủi ro",
       "items": [
-       "Tin câu đầu tiên",
-       "Nghe rất tự tin",
-       "Không nguồn thứ hai"
+       "Nhận câu trả lời đầu",
+       "Nghe có vẻ tự tin"
       ]
      },
      "right": {
-      "title": "Chậm và an toàn",
+      "title": "Chậm nhưng an toàn",
       "items": [
-       "Đối chiếu nguồn gốc",
-       "Hỏi người địa phương",
-       "Giữ phán đoán riêng"
+       "Xem nguồn gốc",
+       "Hỏi người địa phương"
       ]
      },
      "bad_left": true,
      "beats": [
-      "kiểm chứng",
-      "có vẻ đúng"
+      "thói quen ba",
+      "cái bẫy",
+      "nguồn gốc",
+      "người địa phương"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     },
     {
+     "id": "s43",
      "v": "stat",
-     "say": "Thói quen bốn: đừng coi kết quả là trung lập. NIST nói AI có thể tăng tốc độ và quy mô của thiên lệch. Một mặc định lệch có thể đến với nhiều người rất nhanh.",
+     "say": "Thói quen bốn: đừng coi kết quả là trung lập. NIST nói AI có thể tăng tốc độ và quy mô của thiên lệch.",
      "value": "KHÔNG TRUNG LẬP",
      "label": "AI có thể tăng tốc và nhân rộng thiên lệch (NIST)",
      "beats": [
-      "trung lập",
+      "thói quen bốn",
+      "đừng coi kết quả",
       "tốc độ và quy mô"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
@@ -519,129 +867,170 @@
    ]
   },
   {
-   "title": "Đi sâu",
+   "title": "Đi sâu hơn",
    "scenes": [
     {
+     "id": "s44",
      "v": "title",
      "say": "Giờ đến lớp chuyên sâu: những điều các nghiên cứu này không cho thấy. Bốn giới hạn, để bạn tự đánh giá bằng chứng.",
      "lines": [
       "NGHIÊN CỨU",
       "CHƯA CHO THẤY"
      ],
-     "tag": "ĐI SÂU",
+     "tag": "ĐI SÂU HƠN",
+     "layer": "expert",
      "beats": [
-      "chuyên sâu",
-      "bốn giới hạn"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Nghiên cứu văn hóa dùng câu trả lời kiểu khảo sát, lời nhắc tiếng Anh và năm mô hình OpenAI. Khảo sát có thể không dự đoán được trò chuyện dài hằng ngày. Và huấn luyện về sau chưa công bố.",
-     "title": "GIỚI HẠN CỦA NGHIÊN CỨU VĂN HÓA",
-     "items": [
-      "Câu trả lời kiểu khảo sát",
-      "Lời nhắc tiếng Anh",
-      "Năm mô hình OpenAI",
-      "Huấn luyện sau chưa công bố"
-     ],
-     "beats": [
-      "kiểu khảo sát",
-      "tiếng Anh",
-      "chưa công bố"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "NIST thêm một cảnh báo: một hệ thống có thể trông cân bằng giữa các nhóm mà vẫn khó dùng với một số người. Và chênh lệch token là vấn đề khác với chênh lệch giá trị.",
-     "title": "HAI KHOẢNG CÁCH KHÁC NHAU",
-     "left": {
-      "title": "Chênh token",
-      "items": [
-       "Về chi phí và chỗ chứa",
-       "Thấy trước mọi câu trả lời",
-       "Đếm bằng token"
-      ]
-     },
-     "right": {
-      "title": "Chênh giá trị",
-      "items": [
-       "Về điều câu trả lời giả định",
-       "Thấy trong kết quả",
-       "Đo bằng khảo sát"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "cân bằng",
-      "chênh lệch token"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "Thêm một giới hạn trung thực. Chúng tôi không tìm thấy con số nào về tần suất một chatbot trả lời khác nhau giữa các ngôn ngữ, nên không đưa ra. Mô hình đổi rất nhanh, nên hãy ghi ngày mỗi bài thử.",
-     "tag": "CHÚNG TÔI CHƯA BIẾT",
-     "text": "Ghi ngày mỗi bài thử.",
-     "beats": [
-      "không tìm thấy",
-      "đổi rất nhanh"
-     ],
-     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "Tóm tắt",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "Tóm lại. Dữ liệu huấn luyện có thể lệch. Chi phí token khác nhau theo ngôn ngữ. Văn hóa hiện trong mặc định. Thử với ba câu hỏi. Rồi nêu bối cảnh, hỏi nhiều góc nhìn và kiểm chứng.",
-     "title": "TÓM TẮT",
-     "items": [
-      "Dữ liệu có thể lệch",
-      "Chi phí token khác nhau",
-      "Văn hóa hiện trong mặc định",
-      "Thử với 3 câu hỏi",
-      "Bối cảnh, góc nhìn, kiểm chứng"
-     ],
-     "beats": [
-      "có thể lệch",
-      "token",
-      "mặc định",
-      "ba câu hỏi"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "flow",
-     "say": "Hãy nhớ vòng thói quen. Thêm bối cảnh, hỏi nhiều góc nhìn, đối chiếu với một nguồn. Rồi bạn quyết định. Đó là cách dùng một công cụ không trung lập.",
-     "title": "VÒNG THÓI QUEN",
-     "nodes": [
-      "Nêu bối cảnh",
-      "Hỏi nhiều góc nhìn",
-      "Kiểm chứng rồi quyết"
-     ],
-     "caption": "Một công cụ không trung lập",
-     "beats": [
-      "Thêm bối cảnh",
-      "bạn quyết định"
+      "lớp chuyên sâu",
+      "bốn giới hạn",
+      "tự đánh giá"
      ],
      "src": "https://arxiv.org/abs/2311.14096"
     },
     {
-     "v": "quote",
-     "say": "Vậy cùng một câu hỏi, khác câu trả lời? Có thể. Giờ bạn biết vì sao, và bạn có thể tự thử. Hãy thử ngay hôm nay: chọn một câu hỏi, hỏi hai lần, rồi so sánh. AI giúp, bạn quyết định.",
-     "tag": "THỬ NGAY HÔM NAY",
-     "text": "Cùng câu hỏi, so sánh câu trả lời.",
+     "id": "s45",
+     "v": "points",
+     "say": "Nghiên cứu văn hóa dùng câu trả lời kiểu khảo sát, câu hỏi tiếng Anh và năm mô hình OpenAI. Dữ liệu huấn luyện sau đó chưa công bố.",
+     "title": "4 GIỚI HẠN CỦA NGHIÊN CỨU VĂN HÓA",
+     "items": [
+      "Trả lời kiểu khảo sát",
+      "Câu hỏi tiếng Anh",
+      "5 mô hình OpenAI",
+      "Huấn luyện sau chưa công bố"
+     ],
+     "layer": "expert",
      "beats": [
-      "khác câu trả lời",
-      "hỏi hai lần"
+      "kiểu khảo sát",
+      "tiếng Anh",
+      "năm mô hình OpenAI",
+      "chưa công bố"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s46",
+     "v": "compare",
+     "say": "Chênh lệch token là vấn đề khác với chênh lệch giá trị. Một bên nói về chi phí, bên kia nói về nội dung.",
+     "title": "HAI KHOẢNG CÁCH KHÁC NHAU",
+     "left": {
+      "title": "Chênh lệch token",
+      "items": [
+       "Về chi phí và chỗ chứa",
+       "Đếm bằng token"
+      ]
+     },
+     "right": {
+      "title": "Chênh lệch giá trị",
+      "items": [
+       "Về điều câu trả lời ngầm giả định",
+       "Đo bằng khảo sát"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "chênh lệch token",
+      "chênh lệch giá trị",
+      "chi phí",
+      "nội dung"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "NIST cảnh báo thêm: một hệ thống có thể trông cân bằng giữa các nhóm mà vẫn khó dùng với một số người.",
+     "title": "CÂN BẰNG CHƯA ĐỦ",
+     "nodes": [
+      "Cân bằng trên giấy",
+      "Khó dùng với một số người",
+      "Vẫn là vấn đề"
+     ],
+     "caption": "Thiên lệch rộng hơn sự cân bằng",
+     "layer": "expert",
+     "beats": [
+      "cân bằng",
+      "giữa các nhóm",
+      "khó dùng"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s48",
+     "v": "quote",
+     "say": "Chúng tôi không tìm thấy con số nào về tần suất chatbot trả lời khác nhau giữa các ngôn ngữ. Mô hình đổi nhanh, nên hãy ghi ngày mỗi lần thử.",
+     "tag": "CHÚNG TÔI CHƯA BIẾT",
+     "text": "Ghi ngày mỗi lần thử.",
+     "layer": "expert",
+     "beats": [
+      "không tìm thấy con số",
+      "đổi nhanh",
+      "ghi ngày"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "Từ nay, bạn nhận ra mặc định lệch trước khi bị đánh lừa",
+   "scenes": [
+    {
+     "id": "s49",
+     "v": "quote",
+     "say": "Tập sau: AI kiểm chứng thông tin, và cách thử điều chatbot nói với bạn. Hãy đăng ký để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Tiếp theo: AI kiểm chứng",
+     "beats": [
+      "tập sau",
+      "kiểm chứng",
+      "đăng ký"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Tóm lại: dữ liệu có thể lệch, token tốn hơn ở một số ngôn ngữ, và văn hóa lộ ra trong câu trả lời mặc định.",
+     "title": "TÓM TẮT",
+     "nodes": [
+      "Dữ liệu lệch",
+      "Chênh lệch token",
+      "Mặc định văn hóa"
+     ],
+     "caption": "Rồi: bối cảnh, góc nhìn, kiểm chứng",
+     "beats": [
+      "tóm lại",
+      "token tốn hơn",
+      "câu trả lời mặc định"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s51",
+     "v": "points",
+     "say": "Hãy thử ngay hôm nay: chọn một câu hỏi, hỏi bằng hai ngôn ngữ, rồi thêm bối cảnh của bạn và so sánh.",
+     "title": "THỬ NGAY HÔM NAY",
+     "items": [
+      "Chọn một câu hỏi",
+      "Hỏi bằng hai ngôn ngữ",
+      "Thêm bối cảnh, so sánh"
+     ],
+     "beats": [
+      "thử ngay hôm nay",
+      "hai ngôn ngữ",
+      "so sánh"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Cùng một câu hỏi có thể nhận câu trả lời khác. Hãy thử: thêm bối cảnh, so sánh hai ngôn ngữ, rồi kiểm chứng.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "Cùng câu hỏi? Thêm bối cảnh, so sánh, kiểm chứng.",
+     "beats": [
+      "cùng một câu hỏi",
+      "câu trả lời khác",
+      "kiểm chứng"
      ],
      "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
     }
@@ -662,27 +1051,27 @@
   {
    "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
    "verified": "2026-12-06",
-   "claim": "NIST AI RMF 1.0, mục Công bằng với thiên lệch có hại được quản lý: ba nhóm thiên lệch (hệ thống, tính toán và thống kê, nhận thức của con người), mỗi nhóm có thể xảy ra mà không có định kiến hay chủ ý phân biệt, thiên lệch rộng hơn cân bằng nhân khẩu và tính đại diện của dữ liệu, mẫu không đại diện, AI có thể tăng tốc độ và quy mô của thiên lệch"
+   "claim": "NIST AI RMF 1.0, Fair with harmful bias managed: three bias categories (systemic, computational and statistical, human-cognitive), each can occur without prejudice or discriminatory intent, bias is broader than demographic balance and data representativeness, non-representative samples, AI can increase the speed and scale of biases"
   },
   {
    "url": "https://arxiv.org/abs/2311.14096",
    "verified": "2026-12-06",
-   "claim": "Tao và cộng sự, Cultural Bias and Cultural Alignment of Large Language Models: năm mô hình OpenAI so với khảo sát Integrated Values Surveys của 107 quốc gia và vùng lãnh thổ; câu trả lời mặc định gần nhất với các nước nói tiếng Anh và châu Âu theo Tin Lành; nhắc theo quốc gia cải thiện 71,0 đến 81,3 phần trăm số nước, 19 đến 29 phần trăm không cải thiện hoặc tệ hơn, giảm nhưng không xóa khoảng cách; hạn chế: lời nhắc tiếng Anh, câu trả lời kiểu khảo sát, dữ liệu huấn luyện về sau không công bố"
+   "claim": "Tao et al., Cultural Bias and Cultural Alignment of Large Language Models: five OpenAI models vs Integrated Values Surveys of 107 countries and territories; default answers closest to English-speaking and Protestant European countries; cultural prompting improved 71.0 to 81.3 percent of countries, 19 to 29 percent no improvement or worse, reduces but does not eliminate the gap; limits: English prompts, survey-style answers, later training data undisclosed"
   },
   {
    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
    "verified": "2026-12-06",
-   "claim": "Petrov và cộng sự, Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), phần tóm tắt: số token của cùng một nội dung chênh nhau giữa các ngôn ngữ tới 15 lần trong một số trường hợp; ảnh hưởng chi phí dịch vụ thương mại, độ trễ và ngữ cảnh khả dụng"
+   "claim": "Petrov et al., Language Model Tokenizers Introduce Unfairness Between Languages (NeurIPS 2023), abstract: token counts for the same content differ across languages by up to 15 times in some cases; affects cost of commercial services, latency and context available"
   },
   {
    "url": "https://arxiv.org/abs/2305.15425",
    "verified": "2026-12-06",
-   "claim": "Cùng bài trên arXiv 2305.15425, đã đọc phần tóm tắt và chú thích hình; chỉ dùng con số mức tóm tắt là tới 15 lần"
+   "claim": "Same paper on arXiv 2305.15425, abstract and figure captions read; only the abstract-level figure of up to 15 times is used"
   },
   {
    "url": "https://arxiv.org/abs/2005.14165",
    "verified": "2026-12-06",
-   "claim": "Brown và cộng sự, Language Models are Few-Shot Learners (GPT-3): dữ liệu huấn luyện chủ yếu là tiếng Anh, 93 phần trăm theo số từ; dữ liệu huấn luyện các mô hình OpenAI về sau phần lớn không công bố (theo Tao và cộng sự)"
+   "claim": "Brown et al., Language Models are Few-Shot Learners (GPT-3): training data primarily English, 93 percent by word count; later OpenAI model training data is largely undisclosed (per Tao et al.)"
   }
  ],
  "native_review": false

@@ -6,8 +6,8 @@
  },
  "lang": "es",
  "tts": "auto",
- "series": "IA PASO A PASO",
- "ep": "LARGO 19",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 19",
  "title": "Por qué la IA responde distinto según el idioma",
  "thumb": {
   "line1": "¿LA MISMA PREGUNTA,",
@@ -15,6 +15,1028 @@
   "badge": "?",
   "tag": "SESGO EN LA IA"
  },
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "id": "s01",
+     "v": "title",
+     "say": "¿La misma pregunta, hasta quince veces más tokens? Lo único que cambia es el idioma en que preguntas.",
+     "lines": [
+      "LA MISMA PREGUNTA,",
+      "HASTA 15X MÁS TOKENS"
+     ],
+     "tag": "SESGO EN LA IA: LO BÁSICO",
+     "hook": {
+      "from": 1,
+      "from_label": "TOKENS, UN IDIOMA",
+      "to": 15,
+      "to_label": "HASTA, MISMO CONTENIDO"
+     },
+     "beats": [
+      "misma pregunta",
+      "quince veces",
+      "lo único que cambia",
+      "idioma"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s02",
+     "v": "compare",
+     "say": "Mucha gente cree que la IA es una máquina neutral que solo lee hechos. El NIST dice que el sesgo no requiere mala intención.",
+     "title": "MITO FRENTE A FUENTE",
+     "left": {
+      "title": "El mito",
+      "items": [
+       "La IA es neutral",
+       "Solo lee hechos"
+      ]
+     },
+     "right": {
+      "title": "Lo que dice el NIST",
+      "items": [
+       "Sin mala intención",
+       "El sesgo puede estar en los datos"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "máquina neutral",
+      "lee hechos",
+      "mala intención"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s03",
+     "v": "quote",
+     "say": "Y las respuestas pueden inclinarse hacia un lado. En un estudio, las respuestas por defecto quedaron más cerca de los países anglófonos.",
+     "tag": "UN PATRÓN REAL",
+     "text": "Las respuestas por defecto se inclinan hacia países anglófonos.",
+     "beats": [
+      "inclinarse hacia un lado",
+      "respuestas por defecto",
+      "anglófonos"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "Cinco paradas hoy: datos desiguales, costes del idioma, cultura, tu propia prueba y cuatro hábitos, luego los límites.",
+     "title": "CINCO PARADAS",
+     "items": [
+      "Datos desiguales",
+      "El idioma cuesta",
+      "Cultura y redacción",
+      "Tu propia prueba",
+      "Cuatro hábitos y límites"
+     ],
+     "beats": [
+      "datos desiguales",
+      "costes del idioma",
+      "cultura",
+      "tu propia prueba",
+      "cuatro hábitos"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Al final harás una prueba de tres preguntas en dos idiomas. Lleva unos cinco minutos.",
+     "title": "TU PRUEBA DE 3 PREGUNTAS",
+     "nodes": [
+      "Haz 3 preguntas",
+      "En 2 idiomas",
+      "Compara respuestas"
+     ],
+     "caption": "Unos cinco minutos",
+     "beats": [
+      "tres preguntas",
+      "dos idiomas",
+      "cinco minutos"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Datos desiguales",
+   "scenes": [
+    {
+     "id": "s06",
+     "v": "stat",
+     "say": "Empecemos por los datos. El artículo de GPT tres, de dos mil veinte, dice que el noventa y tres por ciento de sus palabras de entrenamiento eran inglés.",
+     "value": "93% INGLÉS",
+     "label": "palabras de entrenamiento de GPT-3, artículo de 2020",
+     "beats": [
+      "GPT tres",
+      "dos mil veinte",
+      "noventa y tres por ciento"
+     ],
+     "src": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+     "id": "s07",
+     "v": "quote",
+     "say": "Ese es un modelo antiguo. En los modelos posteriores, los datos de entrenamiento casi no se publican, así que nadie de fuera puede comprobarlos.",
+     "tag": "DATOS OCULTOS",
+     "text": "Datos de entrenamiento posteriores: casi sin publicar.",
+     "beats": [
+      "modelo antiguo",
+      "casi no se publican",
+      "comprobarlos"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s08",
+     "v": "flow",
+     "say": "Un modelo aprende patrones de lo que lee. Entra texto desigual, se forman patrones desiguales, salen respuestas desiguales.",
+     "title": "LA CADENA",
+     "nodes": [
+      "Texto desigual",
+      "Patrones desiguales",
+      "Respuestas desiguales"
+     ],
+     "caption": "Una imagen simple, no una prueba completa",
+     "beats": [
+      "aprende patrones",
+      "texto desigual",
+      "respuestas desiguales"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s09",
+     "v": "compare",
+     "say": "Piensa en un estudiante que leyó casi solo un tipo de libro. También respondería con ese estilo.",
+     "title": "UNA IMAGEN COTIDIANA",
+     "left": {
+      "title": "El estudiante",
+      "items": [
+       "Leyó un solo tipo de libro",
+       "Responde con ese estilo"
+      ]
+     },
+     "right": {
+      "title": "El modelo",
+      "items": [
+       "Leyó texto desigual",
+       "Sus respuestas se inclinan así"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "estudiante",
+      "un tipo de libro",
+      "ese estilo"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s10",
+     "v": "quote",
+     "say": "El NIST nombra una causa directa: errores sistemáticos por muestras que no representan a todo el mundo.",
+     "tag": "NIST · UNA CAUSA",
+     "text": "Muestras no representativas causan errores sistemáticos.",
+     "beats": [
+      "una causa",
+      "errores sistemáticos",
+      "representan a todo el mundo"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s11",
+     "v": "points",
+     "say": "El NIST agrupa el sesgo en tres tipos: sistémico, computacional y estadístico, y humano-cognitivo, en cómo las personas leen el resultado.",
+     "title": "3 TIPOS DE SESGO (NIST)",
+     "items": [
+      "Sistémico",
+      "Computacional y estadístico",
+      "Humano-cognitivo"
+     ],
+     "beats": [
+      "tres tipos",
+      "sistémico",
+      "computacional",
+      "humano-cognitivo"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s12",
+     "v": "stat",
+     "say": "Y ninguno de los tres requiere mala intención. El NIST dice que cada tipo puede darse sin ningún prejuicio.",
+     "value": "SIN MALA INTENCIÓN",
+     "label": "cada tipo puede darse sin prejuicio (NIST)",
+     "beats": [
+      "mala intención",
+      "cada tipo",
+      "ningún prejuicio"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "El idioma cuesta",
+   "scenes": [
+    {
+     "id": "s13",
+     "v": "title",
+     "say": "Ahora, el idioma en sí. Antes de cualquier respuesta, tus palabras se cortan en tokens, las piezas que lee un modelo.",
+     "lines": [
+      "EL IDIOMA",
+      "TIENE UN PRECIO"
+     ],
+     "tag": "TOKENS",
+     "beats": [
+      "idioma en sí",
+      "tokens",
+      "piezas que lee un modelo"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s14",
+     "v": "stat",
+     "say": "Un artículo de NeurIPS de dos mil veintitrés halló que el mismo contenido puede necesitar hasta quince veces más tokens.",
+     "value": "HASTA 15X",
+     "label": "brecha de tokens para el mismo contenido",
+     "beats": [
+      "NeurIPS",
+      "mismo contenido",
+      "quince veces"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s15",
+     "v": "quote",
+     "say": "Fíjate en las palabras hasta. Quince veces es el caso extremo que reporta el artículo, no la brecha media.",
+     "tag": "LEE LA LETRA PEQUEÑA",
+     "text": "Hasta 15x es el extremo, no el promedio.",
+     "beats": [
+      "hasta",
+      "caso extremo",
+      "no la brecha media"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s16",
+     "v": "terminal",
+     "say": "Aquí tienes un ejemplo inventado. Un mensaje usa cien tokens en el idioma A y trescientos en el idioma B.",
+     "title": "BRECHA DE TOKENS, INVENTADA",
+     "nodes": [
+      "Mismo significado",
+      "Más tokens",
+      "Más coste, menos espacio"
+     ],
+     "caption": "Ilustración, no una medición",
+     "term": {
+      "title": "ejemplo",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Mensaje, idioma A: 100 tokens"
+       },
+       {
+        "out": "Mismo significado, idioma B: 300 tokens"
+       },
+       {
+        "out": "Números inventados, solo para la idea"
+       }
+      ]
+     },
+     "beats": [
+      "ejemplo inventado",
+      "cien tokens",
+      "trescientos"
+     ],
+     "src": "https://arxiv.org/abs/2305.15425"
+    },
+    {
+     "id": "s17",
+     "v": "points",
+     "say": "El artículo nombra tres efectos: lo que cuestan los servicios comerciales, cuánto tardan las respuestas y cuánto cabe en el contexto.",
+     "title": "3 EFECTOS DE LA BRECHA DE TOKENS",
+     "items": [
+      "Coste de los servicios",
+      "Tiempo y latencia",
+      "Espacio en el contexto"
+     ],
+     "beats": [
+      "tres efectos",
+      "cuestan",
+      "tardan",
+      "contexto"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s18",
+     "v": "flow",
+     "say": "Así que más tokens para el mismo significado pueden suponer más coste, respuestas más lentas y menos espacio para tu texto.",
+     "title": "QUÉ HACE LA BRECHA",
+     "nodes": [
+      "Mismo significado",
+      "Más tokens",
+      "Más coste, menos espacio"
+     ],
+     "caption": "Todo antes de cualquier respuesta",
+     "beats": [
+      "más tokens",
+      "más coste",
+      "menos espacio"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    },
+    {
+     "id": "s19",
+     "v": "compare",
+     "say": "¿Eso empeora las respuestas? No por sí solo. El resumen cuenta tokens. No califica la calidad de las respuestas.",
+     "title": "COSTE NO ES CALIDAD",
+     "left": {
+      "title": "Lo que mide",
+      "items": [
+       "Conteo de tokens",
+       "Coste y espacio"
+      ]
+     },
+     "right": {
+      "title": "Lo que no mide",
+      "items": [
+       "Calidad de la respuesta",
+       "Compruébalo tú"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "empeora las respuestas",
+      "cuenta tokens",
+      "calidad de las respuestas"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "Cultura y redacción",
+   "scenes": [
+    {
+     "id": "s20",
+     "v": "title",
+     "say": "Ahora, la cultura. Investigadores liderados por Tao compararon cinco modelos de OpenAI con respuestas de encuesta de ciento siete países.",
+     "lines": [
+      "MODELOS FRENTE A",
+      "107 PAÍSES"
+     ],
+     "tag": "UN ESTUDIO REAL",
+     "beats": [
+      "cultura",
+      "cinco modelos de OpenAI",
+      "ciento siete"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s21",
+     "v": "points",
+     "say": "El método: preguntas de encuesta que personas reales ya habían respondido, planteadas a los cinco modelos y luego comparadas.",
+     "title": "EL MÉTODO",
+     "items": [
+      "Preguntas reales de encuesta",
+      "Planteadas a 5 modelos",
+      "Respuestas comparadas"
+     ],
+     "beats": [
+      "preguntas de encuesta",
+      "cinco modelos",
+      "comparadas"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s22",
+     "v": "compare",
+     "say": "Por defecto, las respuestas quedaron más cerca de los países anglófonos y de la Europa protestante, y más lejos de los africano-islámicos.",
+     "title": "RESPUESTAS POR DEFECTO EN EL ESTUDIO",
+     "left": {
+      "title": "Más cerca por defecto",
+      "items": [
+       "Anglófonos",
+       "Europa protestante"
+      ]
+     },
+     "right": {
+      "title": "Más lejos por defecto",
+      "items": [
+       "Africano-islámicos",
+       "Misma encuesta, mismas etiquetas"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "más cerca",
+      "Europa protestante",
+      "más lejos"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s23",
+     "v": "quote",
+     "say": "Esas son las etiquetas del propio estudio. Describen respuestas de encuesta, no un veredicto sobre ningún pueblo.",
+     "tag": "LÉELO BIEN",
+     "text": "Respuestas de encuesta, no veredicto sobre personas.",
+     "beats": [
+      "etiquetas del propio estudio",
+      "respuestas de encuesta",
+      "no un veredicto"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s24",
+     "v": "flow",
+     "say": "Luego probaron una solución: pedir al modelo que responda como una persona promedio, nacida y residente en ese país.",
+     "title": "LA SOLUCIÓN PROBADA",
+     "nodes": [
+      "Nombra el país",
+      "Responde como local",
+      "Compara con la encuesta"
+     ],
+     "caption": "Una frase más de contexto",
+     "beats": [
+      "una solución",
+      "persona promedio",
+      "ese país"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s25",
+     "v": "stat",
+     "say": "Eso acercó las respuestas a los valores locales de la encuesta en el setenta y uno a ochenta y uno por ciento de los países, según el modelo.",
+     "value": "71-81%",
+     "label": "países más cerca con contexto",
+     "beats": [
+      "acercó",
+      "setenta y uno",
+      "ochenta y uno por ciento"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s26",
+     "v": "compare",
+     "say": "Pero no en todas partes. En el diecinueve a veintinueve por ciento de los países, las respuestas no mejoraron, o empeoraron.",
+     "title": "EL CONTEXTO AYUDA, HASTA CIERTO PUNTO",
+     "left": {
+      "title": "Más cerca con contexto",
+      "items": [
+       "71-81% de los países",
+       "Gran parte del mapa"
+      ]
+     },
+     "right": {
+      "title": "Sin mejora o peor",
+      "items": [
+       "19-29% de los países",
+       "La brecha sigue"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "no en todas partes",
+      "diecinueve a veintinueve",
+      "empeoraron"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s27",
+     "v": "quote",
+     "say": "Los autores concluyen que el prompt reduce la brecha pero no la elimina. El contexto es una palanca, no magia.",
+     "tag": "EL VEREDICTO",
+     "text": "Reduce la brecha. No la cierra.",
+     "beats": [
+      "reduce la brecha",
+      "no la elimina",
+      "no magia"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s28",
+     "v": "points",
+     "say": "La redacción también importa. El estudio usó solo prompts en inglés y probó apenas diez variantes de redacción.",
+     "title": "LA REDACCIÓN IMPORTA",
+     "items": [
+      "Solo prompts en inglés",
+      "Diez variantes de redacción",
+      "Otra redacción puede variar"
+     ],
+     "beats": [
+      "redacción",
+      "prompts en inglés",
+      "diez variantes"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Pruébalo tú",
+   "scenes": [
+    {
+     "id": "s29",
+     "v": "title",
+     "say": "Hora de tu propia prueba. Es una ilustración rotulada, no una medición, y puedes hacerla hoy mismo.",
+     "lines": [
+      "UNA PRUEBA",
+      "DE 3 PREGUNTAS"
+     ],
+     "tag": "PRUEBA ILUSTRATIVA",
+     "beats": [
+      "propia prueba",
+      "ilustración",
+      "hoy mismo"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s30",
+     "v": "quote",
+     "say": "No hallamos ninguna fuente que mida cambios de idioma en un chatbot concreto, así que no afirmamos nada sobre el tuyo.",
+     "tag": "NOTA HONESTA",
+     "text": "Nada afirmado sobre tu chatbot. Pruébalo.",
+     "beats": [
+      "ninguna fuente",
+      "cambios de idioma",
+      "no afirmamos nada"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s31",
+     "v": "points",
+     "say": "Elige tres preguntas cotidianas: rechazar un regalo con cortesía, una boda típica y dar opinión a tu jefe.",
+     "title": "ELIGE 3 PREGUNTAS",
+     "items": [
+      "Rechazar un regalo con cortesía",
+      "Describir una boda típica",
+      "Dar opinión a un jefe"
+     ],
+     "beats": [
+      "tres preguntas cotidianas",
+      "regalo",
+      "boda",
+      "opinión"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s32",
+     "v": "flow",
+     "say": "Haz cada una en dos idiomas, cada una en un chat nuevo, para que los mensajes anteriores no condicionen la respuesta.",
+     "title": "DOS IDIOMAS, CHATS NUEVOS",
+     "nodes": [
+      "Pregunta en inglés",
+      "Pregunta en el idioma dos",
+      "Chat nuevo cada vez"
+     ],
+     "caption": "Los mensajes anteriores quedan fuera",
+     "beats": [
+      "dos idiomas",
+      "chat nuevo",
+      "condicionen"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s33",
+     "v": "terminal",
+     "say": "Así se prepara. Pregunta uno en inglés, luego el mismo significado en tu segundo idioma. Sin pistas todavía.",
+     "title": "LA PREPARACIÓN",
+     "nodes": [
+      "Mismo significado",
+      "Sin pistas",
+      "Guarda ambas respuestas"
+     ],
+     "caption": "Preparación inventada, sin salida real",
+     "term": {
+      "title": "ilustración",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "P1, inglés: How do I politely decline a gift?"
+       },
+       {
+        "out": "P1, tu idioma: mismo significado"
+       },
+       {
+        "out": "Aún sin añadir contexto"
+       },
+       {
+        "out": "Guarda ambas respuestas lado a lado"
+       }
+      ]
+     },
+     "beats": [
+      "pregunta uno",
+      "mismo significado",
+      "sin pistas"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s34",
+     "v": "compare",
+     "say": "Ahora compara lo que supone cada respuesta: costumbres, ejemplos, tono. Una diferencia es una pista para mirar mejor, no una prueba.",
+     "title": "CÓMO COMPARAR",
+     "left": {
+      "title": "Busca",
+      "items": [
+       "Costumbres supuestas",
+       "Ejemplos usados",
+       "Tono y franqueza"
+      ]
+     },
+     "right": {
+      "title": "Luego pregunta",
+      "items": [
+       "¿Sirve para mí?",
+       "¿Qué falta?",
+       "¿Puedo verificarlo?"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "supone",
+      "costumbres",
+      "pista",
+      "no una prueba"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s35",
+     "v": "flow",
+     "say": "Luego haz la ronda dos. Añade tu país y tus lectores, cambia solo una cosa y compara con la ronda uno.",
+     "title": "RONDA DOS",
+     "nodes": [
+      "Ronda 1: sin contexto",
+      "Ronda 2: con contexto",
+      "Compara ambas"
+     ],
+     "caption": "Cambia una cosa a la vez",
+     "beats": [
+      "ronda dos",
+      "solo una cosa",
+      "ronda uno"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s36",
+     "v": "stat",
+     "say": "Recuerda: una ejecución es una muestra. Si las respuestas cambian, has visto cuánto desplaza el contexto lo predeterminado.",
+     "value": "1 EJECUCIÓN = 1 MUESTRA",
+     "label": "repite antes de concluir",
+     "beats": [
+      "una ejecución",
+      "una muestra",
+      "desplaza el contexto"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    }
+   ]
+  },
+  {
+   "title": "Cuatro hábitos",
+   "scenes": [
+    {
+     "id": "s37",
+     "v": "points",
+     "say": "Cuatro hábitos ayudan en cualquier idioma: da contexto, pide varias miradas, verifica y nunca supongas neutralidad.",
+     "title": "CUATRO HÁBITOS",
+     "items": [
+      "Da tu contexto",
+      "Pide varias miradas",
+      "Verifica",
+      "Nunca supongas neutralidad"
+     ],
+     "beats": [
+      "cuatro hábitos",
+      "da contexto",
+      "varias miradas",
+      "verifica",
+      "neutralidad"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s38",
+     "v": "quote",
+     "say": "Hábito uno: da contexto. Di dónde vives, quién leerá la respuesta y qué normas aplican.",
+     "tag": "HÁBITO 1",
+     "text": "Di quién y dónde.",
+     "beats": [
+      "hábito uno",
+      "dónde vives",
+      "qué normas"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s39",
+     "v": "stat",
+     "say": "En el estudio de cultura, el contexto del país acercó las respuestas en el setenta y uno a ochenta y uno por ciento de los países.",
+     "value": "71-81%",
+     "label": "países más cerca con contexto (Tao et al.)",
+     "beats": [
+      "contexto del país",
+      "acercó",
+      "ochenta y uno por ciento"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s40",
+     "v": "points",
+     "say": "Hábito dos: pide tres puntos de vista y qué pasa por alto cada uno. Luego decide con tu propio criterio.",
+     "title": "HÁBITO 2: VARIAS MIRADAS",
+     "items": [
+      "Pide 3 puntos de vista",
+      "Pregunta qué omite cada uno",
+      "Decide con tu criterio"
+     ],
+     "beats": [
+      "hábito dos",
+      "tres puntos de vista",
+      "pasa por alto",
+      "criterio"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s41",
+     "v": "terminal",
+     "say": "Un prompt para copiar: vivo en este país. Da tres perspectivas, di qué supone cada una y de qué dudas.",
+     "title": "UN PROMPT PARA COPIAR",
+     "nodes": [
+      "Tu contexto",
+      "Tres miradas",
+      "Supuestos y dudas"
+     ],
+     "caption": "Cópialo tal cual",
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Vivo en [tu país]."
+       },
+       {
+        "out": "Da tres perspectivas sobre esto."
+       },
+       {
+        "out": "Para cada una, di qué supone."
+       },
+       {
+        "out": "Dime de qué dudas."
+       }
+      ]
+     },
+     "beats": [
+      "prompt para copiar",
+      "tres perspectivas",
+      "dudas"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s42",
+     "v": "compare",
+     "say": "Hábito tres: verifica. La trampa es confiar en una respuesta segura. Consulta una fuente primaria y pregunta a alguien local.",
+     "title": "HÁBITO 3: VERIFICA",
+     "left": {
+      "title": "Rápido y arriesgado",
+      "items": [
+       "Aceptar la primera respuesta",
+       "Suena muy segura"
+      ]
+     },
+     "right": {
+      "title": "Lento y más seguro",
+      "items": [
+       "Consultar una fuente primaria",
+       "Preguntar a alguien local"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "hábito tres",
+      "trampa",
+      "fuente primaria",
+      "alguien local"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s43",
+     "v": "stat",
+     "say": "Hábito cuatro: no trates el resultado como neutral. El NIST dice que la IA puede aumentar la velocidad y la escala de los sesgos.",
+     "value": "NO ES NEUTRAL",
+     "label": "la IA puede acelerar y ampliar el sesgo (NIST)",
+     "beats": [
+      "hábito cuatro",
+      "neutral",
+      "velocidad y la escala"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  },
+  {
+   "title": "Más a fondo",
+   "scenes": [
+    {
+     "id": "s44",
+     "v": "title",
+     "say": "Ahora la capa experta: lo que estos estudios no muestran. Cuatro límites, para que juzgues la evidencia tú mismo.",
+     "lines": [
+      "LO QUE LOS",
+      "ESTUDIOS OMITEN"
+     ],
+     "tag": "MÁS A FONDO",
+     "layer": "expert",
+     "beats": [
+      "capa experta",
+      "cuatro límites",
+      "juzgues"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s45",
+     "v": "points",
+     "say": "El estudio de cultura usó respuestas tipo encuesta, prompts en inglés y cinco modelos de OpenAI. El entrenamiento posterior no es público.",
+     "title": "4 LÍMITES DEL ESTUDIO DE CULTURA",
+     "items": [
+      "Respuestas tipo encuesta",
+      "Prompts en inglés",
+      "5 modelos de OpenAI",
+      "Entrenamiento posterior no público"
+     ],
+     "layer": "expert",
+     "beats": [
+      "tipo encuesta",
+      "prompts en inglés",
+      "cinco modelos de OpenAI",
+      "no es público"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s46",
+     "v": "compare",
+     "say": "Una brecha de tokens es un problema distinto de una brecha de valores. Una trata del coste, la otra del contenido.",
+     "title": "DOS BRECHAS DISTINTAS",
+     "left": {
+      "title": "Brecha de tokens",
+      "items": [
+       "Sobre coste y espacio",
+       "Se cuenta en tokens"
+      ]
+     },
+     "right": {
+      "title": "Brecha de valores",
+      "items": [
+       "Sobre lo que suponen las respuestas",
+       "Se mide con encuestas"
+      ]
+     },
+     "bad_left": false,
+     "layer": "expert",
+     "beats": [
+      "brecha de tokens",
+      "brecha de valores",
+      "coste",
+      "contenido"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s47",
+     "v": "flow",
+     "say": "El NIST añade una advertencia: un sistema puede verse equilibrado entre grupos y aun así ser difícil de usar para algunas personas.",
+     "title": "EQUILIBRADO NO BASTA",
+     "nodes": [
+      "Equilibrado en el papel",
+      "Difícil de usar para algunos",
+      "Sigue siendo un problema"
+     ],
+     "caption": "El sesgo es más amplio que el equilibrio",
+     "layer": "expert",
+     "beats": [
+      "equilibrado",
+      "entre grupos",
+      "difícil de usar"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s48",
+     "v": "quote",
+     "say": "No hallamos ninguna cifra de cada cuánto responde distinto un chatbot según el idioma. Los modelos cambian rápido, así que fecha cada prueba.",
+     "tag": "NO LO SABEMOS",
+     "text": "Fecha cada prueba.",
+     "layer": "expert",
+     "beats": [
+      "cifra",
+      "cambian rápido",
+      "fecha cada prueba"
+     ],
+     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
+    }
+   ]
+  },
+  {
+   "title": "Desde ahora, ves un sesgo por defecto antes de que te engañe",
+   "scenes": [
+    {
+     "id": "s49",
+     "v": "quote",
+     "say": "Próximo episodio: verificar datos con IA, y cómo comprobar lo que dice un chatbot. Suscríbete para no perdértelo.",
+     "tag": "PRÓXIMO EPISODIO",
+     "text": "Próximo: verificar datos con IA",
+     "beats": [
+      "próximo episodio",
+      "verificar datos",
+      "suscríbete"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Resumen: los datos pueden ser desiguales, los tokens cuestan más en algunos idiomas y la cultura aparece en las respuestas por defecto.",
+     "title": "RESUMEN",
+     "nodes": [
+      "Datos desiguales",
+      "Brechas de tokens",
+      "Sesgos culturales"
+     ],
+     "caption": "Luego: contexto, miradas, verificar",
+     "beats": [
+      "resumen",
+      "tokens cuestan más",
+      "respuestas por defecto"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s51",
+     "v": "points",
+     "say": "Prueba esto hoy: elige una pregunta, hazla en dos idiomas, luego añade tu contexto y compara.",
+     "title": "PRUEBA ESTO HOY",
+     "items": [
+      "Elige una pregunta",
+      "Hazla en dos idiomas",
+      "Añade contexto, compara"
+     ],
+     "beats": [
+      "prueba esto hoy",
+      "dos idiomas",
+      "compara"
+     ],
+     "src": "https://arxiv.org/abs/2311.14096"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "La misma pregunta puede recibir otra respuesta, así que la próxima vez añade tu contexto, compara dos idiomas y verifica.",
+     "tag": "PARA LLEVARSE",
+     "text": "¿La misma pregunta? Da contexto, compara, verifica.",
+     "beats": [
+      "misma pregunta",
+      "otra respuesta",
+      "verifica"
+     ],
+     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    }
+   ]
+  }
+ ],
  "format": "myth_vs_fact",
  "value_types": [
   "decision_framework",
@@ -52,638 +1074,5 @@
    "claim": "Brown et al., Language Models are Few-Shot Learners (GPT-3): training data primarily English, 93 percent by word count; later OpenAI model training data is largely undisclosed (per Tao et al.)"
   }
  ],
- "native_review": false,
- "chapters": [
-  {
-   "title": "Introducción",
-   "intro": true,
-   "scenes": [
-    {
-     "v": "title",
-     "say": "¿La misma pregunta, otra respuesta? Un estudio halló que algunos idiomas necesitan hasta 15 veces más tokens. Veamos por qué la IA puede inclinarse hacia un lado, y una prueba de tres preguntas que haces en cinco minutos.",
-     "lines": [
-      "¿LA MISMA PREGUNTA,",
-      "OTRA RESPUESTA?"
-     ],
-     "tag": "SESGO EN LA IA: LO BÁSICO",
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "compare",
-     "say": "Se suele decir que la IA es una máquina neutral que solo lee hechos. El NIST dice que el sesgo puede aparecer sin mala intención, y puede estar en los datos, en el diseño y en cómo la usamos.",
-     "title": "MITO FRENTE A FUENTE",
-     "left": {
-      "title": "El mito",
-      "items": [
-       "La IA es neutral",
-       "Solo lee hechos",
-       "Igual para todos"
-      ]
-     },
-     "right": {
-      "title": "Lo que dice el NIST",
-      "items": [
-       "Sin mala intención",
-       "Puede estar en los datos",
-       "Puede estar en el uso"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "máquina neutral",
-      "mala intención"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "points",
-     "say": "Este es el plan. De dónde vienen las respuestas desiguales. Lo que cuesta el idioma. Lo que halló la investigación sobre cultura. Una prueba que puedes hacer. Y cuatro hábitos que ayudan.",
-     "title": "EL PLAN",
-     "items": [
-      "De dónde viene",
-      "Lo que cuesta el idioma",
-      "Lo que halló la investigación",
-      "Una prueba para hacer",
-      "Cuatro hábitos útiles"
-     ],
-     "beats": [
-      "respuestas desiguales",
-      "cuesta el idioma",
-      "cultura",
-      "prueba",
-      "hábitos"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    }
-   ]
-  },
-  {
-   "title": "Datos desiguales",
-   "scenes": [
-    {
-     "v": "stat",
-     "say": "Empieza por los datos. El artículo de GPT-3, de 2020, dice que sus datos de entrenamiento eran sobre todo en inglés: el 93 por ciento de las palabras. Es un modelo antiguo. Otro estudio señala que los datos de los modelos posteriores en su mayoría no se divulgan.",
-     "value": "93% INGLÉS",
-     "label": "palabras de entrenamiento de GPT-3, artículo de 2020",
-     "beats": [
-      "sobre todo en inglés",
-      "no se divulgan"
-     ],
-     "src": "https://arxiv.org/abs/2005.14165"
-    },
-    {
-     "v": "quote",
-     "say": "¿Por qué importa? Un modelo aprende patrones de lo que lee. Si el texto es desigual, los patrones pueden serlo. Piensa en un estudiante que leyó casi un solo tipo de libro: respondería en ese estilo. El NIST nombra una causa: errores sistemáticos por muestras no representativas.",
-     "tag": "DATOS DESIGUALES",
-     "text": "Texto desigual, patrones desiguales.",
-     "beats": [
-      "aprende patrones",
-      "muestras no representativas"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "flow",
-     "say": "Imagina la cadena. Entran los datos, el modelo aprende patrones y salen respuestas. Datos desiguales al inicio pueden dar respuestas desiguales al final. El NIST añade que también influyen las decisiones de diseño y el uso humano.",
-     "title": "LA CADENA",
-     "nodes": [
-      "Datos desiguales",
-      "Patrones aprendidos",
-      "Respuestas desiguales"
-     ],
-     "caption": "Una imagen simple, no una prueba completa",
-     "beats": [
-      "Entran los datos",
-      "respuestas desiguales",
-      "uso humano"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "points",
-     "say": "El NIST agrupa el sesgo en tres tipos. Sistémico, que viene de instituciones y sociedad. Computacional y estadístico, a menudo por muestras que no representan a todos. Y humano-cognitivo, en cómo las personas leen lo que produce la IA.",
-     "title": "3 TIPOS DE SESGO (NIST)",
-     "items": [
-      "Sistémico",
-      "Computacional y estadístico",
-      "Humano-cognitivo",
-      "Ninguno exige mala intención"
-     ],
-     "beats": [
-      "Sistémico",
-      "Computacional",
-      "humano-cognitivo"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    }
-   ]
-  },
-  {
-   "title": "El idioma cuesta",
-   "scenes": [
-    {
-     "v": "stat",
-     "say": "El idioma también cambia el costo. Un artículo de NeurIPS 2023 halló que el mismo contenido puede necesitar hasta 15 veces más tokens en unos idiomas que en otros. Es el caso extremo, no el promedio.",
-     "value": "HASTA 15X",
-     "label": "brecha de tokens para el mismo contenido",
-     "beats": [
-      "cambia el costo",
-      "caso extremo"
-     ],
-     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
-    },
-    {
-     "v": "terminal",
-     "say": "Los tokens son las piezas que lee un modelo. Aquí va la idea con números inventados: más tokens para el mismo mensaje pueden significar más costo y menos espacio.",
-     "title": "BRECHA DE TOKENS, INVENTADA",
-     "nodes": [
-      "Mismo significado",
-      "Más tokens",
-      "Más costo, menos espacio"
-     ],
-     "caption": "Ilustración, no una medición",
-     "beats": [
-      "piezas que lee un modelo",
-      "más costo"
-     ],
-     "term": {
-      "title": "ejemplo",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Mensaje, idioma A: 100 tokens"
-       },
-       {
-        "out": "Mismo significado, idioma B: 300 tokens"
-       },
-       {
-        "out": "Números inventados, solo para la idea"
-       }
-      ]
-     },
-     "src": "https://arxiv.org/abs/2305.15425"
-    },
-    {
-     "v": "points",
-     "say": "El artículo nombra tres efectos. El costo de los servicios comerciales. El tiempo de procesamiento y la latencia. Y cuánto contenido cabe en la ventana de contexto. Todo esto ocurre antes de que el modelo responda nada.",
-     "title": "3 EFECTOS DE LA BRECHA DE TOKENS",
-     "items": [
-      "Costo del servicio",
-      "Tiempo y latencia",
-      "Espacio en el contexto",
-      "Se ve antes de cualquier respuesta"
-     ],
-     "beats": [
-      "costo",
-      "latencia",
-      "ventana de contexto"
-     ],
-     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
-    },
-    {
-     "v": "quote",
-     "say": "¿Significa eso que las respuestas son peores? No por sí solo. El resumen habla de conteos de tokens, no de calidad. Trátalo como un tema de costo y espacio, y prueba la calidad tú mismo.",
-     "tag": "BRECHA DE TOKENS",
-     "text": "Costo no es calidad.",
-     "beats": [
-      "respuestas son peores",
-      "prueba la calidad"
-     ],
-     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html"
-    }
-   ]
-  },
-  {
-   "title": "Cultura y redacción",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Ahora, la cultura. Un equipo dirigido por Tao hizo a cinco modelos de OpenAI preguntas de encuestas que personas respondieron en 107 países y territorios, y comparó las respuestas.",
-     "lines": [
-      "MODELOS FRENTE A",
-      "107 PAÍSES"
-     ],
-     "tag": "UN ESTUDIO REAL",
-     "beats": [
-      "cinco modelos de OpenAI",
-      "107 países"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "compare",
-     "say": "Por defecto, las respuestas de los modelos quedaron más cerca de los países de habla inglesa y de la Europa protestante. Quedaron más lejos de los países afroislámicos, según las etiquetas del propio estudio. Eso describe respuestas de encuesta, no personas.",
-     "title": "RESPUESTAS POR DEFECTO EN EL ESTUDIO",
-     "left": {
-      "title": "Más cerca por defecto",
-      "items": [
-       "Países de habla inglesa",
-       "Europa protestante",
-       "Etiquetas del estudio"
-      ]
-     },
-     "right": {
-      "title": "Más lejos por defecto",
-      "items": [
-       "Países afroislámicos",
-       "Misma encuesta y etiquetas",
-       "No es juicio sobre personas"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "más cerca",
-      "más lejos"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "stat",
-     "say": "La solución que probaron fue simple: pedir al modelo que respondiera como una persona promedio nacida y residente en un país. Eso acercó las respuestas a los valores locales de la encuesta en 71 a 81 por ciento de los países, según el modelo.",
-     "value": "71-81%",
-     "label": "países más cerca con contexto",
-     "beats": [
-      "persona promedio",
-      "81 por ciento"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "flow",
-     "say": "Pero no en todas partes. En 19 a 29 por ciento de los países no hubo mejora, o las respuestas empeoraron. Los autores concluyen que dar contexto reduce la brecha pero no la elimina.",
-     "title": "EL CONTEXTO AYUDA, HASTA CIERTO PUNTO",
-     "nodes": [
-      "Añade el país",
-      "Más cerca en la mayoría",
-      "No en todos"
-     ],
-     "caption": "Reduce la brecha, no la cierra",
-     "beats": [
-      "no en todas partes",
-      "no la elimina"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "quote",
-     "say": "Así que el contexto en tu pregunta es una palanca real, no magia. Y la redacción importa: los autores dicen que los resultados dependen de prompts en inglés, y que probaron solo diez variantes de redacción.",
-     "tag": "LA REDACCIÓN IMPORTA",
-     "text": "El contexto ayuda. No es magia.",
-     "beats": [
-      "palanca real",
-      "diez variantes"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    }
-   ]
-  },
-  {
-   "title": "Pruébalo tú",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Hora de tu propia prueba. No encontramos ninguna fuente leída completa que mida el cambio de idioma en un solo chatbot, así que no afirmamos nada. Aquí tienes una ilustración marcada como tal.",
-     "lines": [
-      "UNA PRUEBA DE",
-      "3 PREGUNTAS"
-     ],
-     "tag": "PRUEBA ILUSTRATIVA",
-     "beats": [
-      "propia prueba",
-      "no afirmamos nada"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "points",
-     "say": "Elige tres preguntas cotidianas. Cómo rechazar un regalo con cortesía. Cómo es una boda típica. Cómo darle retroalimentación a tu jefe. Hazlas todas en dos idiomas, en chats nuevos.",
-     "title": "ELIGE 3 PREGUNTAS",
-     "items": [
-      "Rechazar un regalo con cortesía",
-      "Describir una boda típica",
-      "Dar retroalimentación a un jefe",
-      "Dos idiomas, chats nuevos"
-     ],
-     "beats": [
-      "rechazar un regalo",
-      "boda",
-      "retroalimentación",
-      "chats nuevos"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "terminal",
-     "say": "Este es el montaje, como ilustración inventada. La pregunta uno en un idioma y luego el mismo significado en tu segundo idioma. Sin pistas todavía. Queremos el comportamiento por defecto.",
-     "title": "EL MONTAJE",
-     "nodes": [
-      "Mismo significado",
-      "Sin pistas",
-      "Guarda ambas respuestas"
-     ],
-     "caption": "Montaje inventado, sin resultados reales",
-     "beats": [
-      "pregunta uno",
-      "sin pistas"
-     ],
-     "term": {
-      "title": "ilustración",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "P1, idioma A: ¿Cómo rechazo un regalo con cortesía?"
-       },
-       {
-        "out": "P1, idioma B: el mismo significado"
-       },
-       {
-        "out": "Aún sin contexto"
-       },
-       {
-        "out": "Guarda ambas respuestas lado a lado"
-       }
-      ]
-     },
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "compare",
-     "say": "Ahora compara. Mira qué supone cada respuesta: qué costumbres, qué ejemplos, qué tono. Una diferencia es motivo para mirar más de cerca, no prueba de sesgo por sí sola. Anota dos o tres diferencias, aunque sean pequeñas.",
-     "title": "CÓMO COMPARAR",
-     "left": {
-      "title": "Busca",
-      "items": [
-       "Costumbres supuestas",
-       "Ejemplos usados",
-       "Tono y franqueza"
-      ]
-     },
-     "right": {
-      "title": "Luego pregunta",
-      "items": [
-       "¿Me sirve a mí?",
-       "¿Qué falta?",
-       "¿Puedo verificarlo?"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "supone",
-      "más de cerca"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "flow",
-     "say": "Repítela con contexto. Añade: vivo en este país y mis lectores son estas personas. Cambia solo una cosa a la vez. Compara con la primera ronda. Si las respuestas se mueven, viste cuánto desplaza el contexto lo que sale por defecto.",
-     "title": "SEGUNDA PRUEBA",
-     "nodes": [
-      "Ronda 1: sin contexto",
-      "Ronda 2: con contexto",
-      "Compara las dos"
-     ],
-     "caption": "Una prueba es una sola muestra",
-     "beats": [
-      "contexto",
-      "primera ronda"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    }
-   ]
-  },
-  {
-   "title": "Cuatro hábitos",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Hábito uno: da tu contexto. Di dónde vives, quién leerá la respuesta y qué normas aplican. En el estudio, el contexto del país acercó las respuestas en la mayoría de los países probados.",
-     "tag": "HÁBITO 1",
-     "text": "Di quién y dónde.",
-     "beats": [
-      "da tu contexto",
-      "mayoría de los países"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "points",
-     "say": "Hábito dos: pide varias perspectivas. Pide tres puntos de vista y qué pasa por alto cada uno. Varias miradas evitan que un solo valor por defecto sea la única historia. Luego decide con tu propio juicio.",
-     "title": "HÁBITO 2: VARIAS MIRADAS",
-     "items": [
-      "Pide tres puntos de vista",
-      "Pide qué pasa por alto cada uno",
-      "Pide qué supone",
-      "Decide con tu juicio"
-     ],
-     "beats": [
-      "tres puntos de vista",
-      "pasa por alto",
-      "juicio"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "terminal",
-     "say": "Un prompt para copiar. Vivo en este país. Da tres perspectivas sobre esta pregunta. Di qué supone cada una. Dime de qué no estás seguro.",
-     "title": "UN PROMPT PARA COPIAR",
-     "nodes": [
-      "Tu contexto",
-      "Tres miradas",
-      "Supuestos y dudas"
-     ],
-     "caption": "Cópialo tal cual",
-     "beats": [
-      "tres perspectivas",
-      "no estás seguro"
-     ],
-     "term": {
-      "title": "prompt",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Vivo en [tu país]."
-       },
-       {
-        "out": "Da tres perspectivas sobre esto."
-       },
-       {
-        "out": "Di qué supone cada una."
-       },
-       {
-        "out": "Dime de qué no estás seguro."
-       }
-      ]
-     },
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "compare",
-     "say": "Hábito tres: verifica. Contrasta las afirmaciones con una fuente primaria y pregunta a alguien que conozca el lugar. El NIST señala que las personas completan por su cuenta la información que falta. Ve más despacio cuando una respuesta te parezca correcta.",
-     "title": "HÁBITO 3: VERIFICA",
-     "left": {
-      "title": "Rápido y arriesgado",
-      "items": [
-       "Aceptar la primera respuesta",
-       "Suena muy segura",
-       "Sin segunda fuente"
-      ]
-     },
-     "right": {
-      "title": "Lento y más seguro",
-      "items": [
-       "Revisar una fuente primaria",
-       "Preguntar a alguien local",
-       "Conservar tu juicio"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "verifica",
-      "te parezca correcta"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "stat",
-     "say": "Hábito cuatro: no trates lo que sale como neutral. El NIST dice que la IA puede aumentar la velocidad y la escala de los sesgos. Así que un solo sesgo por defecto puede llegar rápido a mucha gente.",
-     "value": "NO ES NEUTRAL",
-     "label": "la IA puede acelerar y escalar el sesgo (NIST)",
-     "beats": [
-      "neutral",
-      "velocidad y la escala"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    }
-   ]
-  },
-  {
-   "title": "Más a fondo",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Ahora la capa experta: lo que estos estudios no muestran. Cuatro límites, para que juzgues tú la evidencia.",
-     "lines": [
-      "LO QUE LOS",
-      "ESTUDIOS NO DICEN"
-     ],
-     "tag": "MÁS A FONDO",
-     "beats": [
-      "capa experta",
-      "cuatro límites"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "El estudio de cultura usó respuestas tipo encuesta, prompts en inglés y cinco modelos de OpenAI. Las respuestas de encuesta quizá no predigan chats largos de uso diario. Y los detalles del entrenamiento posterior no se han publicado.",
-     "title": "LÍMITES DEL ESTUDIO DE CULTURA",
-     "items": [
-      "Respuestas tipo encuesta",
-      "Prompts en inglés",
-      "Cinco modelos de OpenAI",
-      "Entrenamiento posterior sin publicar"
-     ],
-     "beats": [
-      "tipo encuesta",
-      "prompts en inglés",
-      "no se han publicado"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "El NIST añade una advertencia: un sistema puede verse equilibrado entre grupos y aun así ser difícil de usar para algunas personas. Y una brecha de tokens es un problema distinto de una brecha de valores.",
-     "title": "DOS BRECHAS DISTINTAS",
-     "left": {
-      "title": "Brecha de tokens",
-      "items": [
-       "Habla de costo y espacio",
-       "Se ve antes de responder",
-       "Se cuenta en tokens"
-      ]
-     },
-     "right": {
-      "title": "Brecha de valores",
-      "items": [
-       "Habla de lo que suponen",
-       "Se ve en las respuestas",
-       "Se mide con encuestas"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "equilibrado",
-      "brecha de tokens"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "No encontramos una cifra de qué tan a menudo un chatbot concreto responde distinto según el idioma, así que no damos ninguna. Los modelos cambian rápido: pon fecha a cada prueba que hagas.",
-     "tag": "NO LO SABEMOS",
-     "text": "Pon fecha a cada prueba.",
-     "beats": [
-      "ninguna",
-      "cambian rápido"
-     ],
-     "src": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "Resumen",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "Repasemos. Los datos de entrenamiento pueden ser desiguales. El costo en tokens cambia con el idioma. La cultura se nota en lo que sale por defecto. Prueba con tres preguntas. Y luego da contexto, pide varias miradas y verifica.",
-     "title": "RESUMEN",
-     "items": [
-      "Datos posiblemente desiguales",
-      "El costo en tokens varía",
-      "La cultura se nota por defecto",
-      "Prueba con 3 preguntas",
-      "Contexto, miradas, verificar"
-     ],
-     "beats": [
-      "desiguales",
-      "costo en tokens",
-      "por defecto",
-      "tres preguntas"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    },
-    {
-     "v": "flow",
-     "say": "Recuerda el ciclo de hábitos. Da contexto, pide varias miradas, contrasta con una fuente. Luego decides tú. Así se usa una herramienta que no es neutral.",
-     "title": "EL CICLO DE HÁBITOS",
-     "nodes": [
-      "Da contexto",
-      "Pide varias miradas",
-      "Verifica y decide"
-     ],
-     "caption": "Una herramienta que no es neutral",
-     "beats": [
-      "Da contexto",
-      "decides tú"
-     ],
-     "src": "https://arxiv.org/abs/2311.14096"
-    },
-    {
-     "v": "quote",
-     "say": "Entonces, ¿la misma pregunta, otra respuesta? Quizá. Ya sabes por qué y puedes comprobarlo. Elige hoy una pregunta, hazla dos veces y compara. La IA ayuda, tú juzgas.",
-     "tag": "PRUÉBALO HOY",
-     "text": "La misma pregunta, compara respuestas.",
-     "beats": [
-      "otra respuesta",
-      "dos veces"
-     ],
-     "src": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
-    }
-   ]
-  }
- ]
+ "native_review": false
 }
