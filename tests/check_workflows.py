@@ -9,6 +9,9 @@ SOFT = re.compile(r"^(ci|pipeline|video-post|lighthouse|site-qa|ui-overlap|apps-
 crons = {}
 
 
+MAX_PARALLEL = 16
+
+
 def legs(matrix):
     """Number of legs of a static matrix; None when it is built from an expression."""
     if not isinstance(matrix, dict): return None
@@ -39,9 +42,10 @@ def hygiene(path, d):
         st = job.get("strategy") or {}
         if "matrix" not in st: continue
         n, mp = legs(st["matrix"]), st.get("max-parallel")
-        if isinstance(mp, int) and mp > 6: out.append("%s job %s: max-parallel %d > 6" % (path, j, mp))
-        elif mp is None and (n is None or n > 6):
-            out.append("%s job %s: matrix (%s legs) without max-parallel <= 6" % (path, j, n or "dynamic"))
+        # 16 of the 20 free concurrent jobs: leaves room for the deploy / publish workflows that run at the same time
+        if isinstance(mp, int) and mp > MAX_PARALLEL: out.append("%s job %s: max-parallel %d > %d" % (path, j, mp, MAX_PARALLEL))
+        elif mp is None and (n is None or n > MAX_PARALLEL):
+            out.append("%s job %s: matrix (%s legs) without max-parallel <= %d" % (path, j, n or "dynamic", MAX_PARALLEL))
 
 
 for p in sorted(glob.glob(".github/workflows/*.y*ml")):
