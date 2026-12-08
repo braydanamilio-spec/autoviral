@@ -334,10 +334,16 @@ def word_times(audio, lang, text, model="small"):
         if tag == "equal":
             for k in range(i2 - i1): ts[i1 + k] = (hw[j1 + k][1], hw[j1 + k][2])
     total = duration(audio)
+    known = sorted(t[1] - t[0] for t in ts if t)
+    wd = max(0.15, known[len(known) // 2]) if known else 0.3   # typical spoken word length in this clip
     for i in range(len(ts)):
         if ts[i] is None:
             pa = max([j for j in range(i) if ts[j]], default=None); nb = min([j for j in range(i + 1, len(ts)) if ts[j]], default=None)
-            lo = ts[pa][1] if pa is not None else 0.0; hi = ts[nb][0] if nb is not None else total
+            n_gap = sum(1 for j in range(len(ts)) if ts[j] is None and (pa is None or j > pa) and (nb is None or j < nb))
+            # unmatched words before the first heard word are spoken just before it, not from 0.0 s (the clip's lead-in silence would open the caption early);
+            # likewise unmatched words after the last heard word end a few word-lengths after it, not at the clip's tail
+            lo = ts[pa][1] if pa is not None else (max(0.0, ts[nb][0] - n_gap * wd) if nb is not None else 0.0)
+            hi = ts[nb][0] if nb is not None else (min(total, lo + n_gap * wd) if pa is not None else total)
             gap = [j for j in range(len(ts)) if ts[j] is None and (pa is None or j > pa) and (nb is None or j < nb)]
             st = (hi - lo) / len(gap); k = gap.index(i); ts[i] = (lo + k * st, lo + (k + 1) * st)
     return [(w, t[0], t[1]) for w, t in zip(words, ts)]

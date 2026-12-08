@@ -471,7 +471,7 @@ def p_hook(d, sc, t, dur):
     rows = [("user", 200, C["cyan"]), ("ai", 280, C["green"]), ("user", 160, C["cyan"]), ("ai", 0, C["red"])]
     by = cy0 + 62
     for k, (who, wd, col) in enumerate(rows):
-        ba = ease((t - .45 - k * .2) * 3) * a   # the chat fills in early: half a card of empty bubbles read as a lopsided, mostly-empty frame (QC)
+        ba = ease((t - .45 - k * .06) * 3) * a   # the chat fills in early: half a card of empty bubbles read as a lopsided, mostly-empty frame (QC)
         h = 52
         if wd:
             x0 = cx1 - 30 - wd if who == "user" else cx0 + 30
@@ -586,7 +586,8 @@ def p_bar(d, sc, t, dur):
         on = (i + 1) * 100 / nseg <= pct + 2.5
         c = C["green"] if i < 12 else (C["yellow"] if i < 17 else C["red"])
         x = sx0 + i * (sw + 6)
-        d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(c, .9) if on else OFFC, outline=None if on else mix(c, .75), width=2)   # unlit segments keep a coloured rim: a low reading still shows the whole scale
+        fl = max(0.0, 1 - abs(t - max(1.6, dur * .55)) / .3) if dur > 3.2 else 0.0   # one emphasis beat once the meter has settled: a held meter > 3.5 s is a frozen frame (QC pacing)
+        d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=(lerpc(mix(c, .9), (255, 255, 255), .55 * fl) if on else lerpc(OFFC, c, .5 * fl)), outline=None if on else mix(c, .75), width=2)   # unlit segments keep a coloured rim: a low reading still shows the whole scale
     reg("bar:meter", (sx0, sy0, sx1, sy1), "bar:panel")
     for v, xx in ((0, sx0), (50, (sx0 + sx1) / 2), (100, sx1)):
         text_c(d, f"{v}", sy1 + 14, font(20, False, True), C["dim"], 1, glow=False, cx=xx, name=f"bar:t{v}", parent="bar:panel")
@@ -612,14 +613,14 @@ def p_blocks(d, sc, t, dur):
 
 def p_question(d, sc, t, dur):
     cx, cy = W // 2, 400; pul = .5 + .5 * math.sin(t * 5)
-    for rr, al in ((190, .15), (160, .3)):
-        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=mix(C["yellow"], al + .15 * pul), width=3)
+    d.ellipse((cx - 190, cy - 190, cx + 190, cy + 190), outline=mix(C["yellow"], .15 + .15 * pul), width=3)   # outer halo breathes
+    d.ellipse((cx - 160, cy - 160, cx + 160, cy + 160), outline=mix(C["yellow"], .8 * ease(t * 3)), width=6)   # inner ring steady and bright: a ring pulsing around the ink threshold flickered the card between 'framed' and 'mostly empty' (QC)
     reg("q:ring", (cx - 190, cy - 190, cx + 190, cy + 190))
     f = font(260, True); b = d.textbbox((0, 0), "?", font=f)
     text_c(d, "?", cy - (b[1] + b[3]) / 2, f, C["yellow"], 1, name="q:mark", parent="q:ring")
-    f = fit_font(d, sc["text"], 50, W - 2 * MX - 20, True); y = 660
+    f = fit_font(d, sc["text"], 58, W - 2 * MX - 20, True); y = 660
     for i, ln in enumerate(wrap(d, sc["text"], f, W - 2 * MX - 20)):
-        text_c(d, ln, y, f, C["cyan"], ease((t - .2) * 3), name=f"q:t{i}"); y += 66
+        text_c(d, ln, y, f, C["cyan"], ease((t - .2) * 3), name=f"q:t{i}"); y += 74
 
 def p_check(d, sc, t, dur):
     tf = fit_font(d, sc["title"], 56, W - 2 * MX - 20, True, True)
