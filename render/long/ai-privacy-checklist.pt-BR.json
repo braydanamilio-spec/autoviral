@@ -17,425 +17,650 @@
  },
  "chapters": [
   {
-   "title": "Introdução",
+   "title": "Três dados ou zero",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Você colou 1 contrato num chatbot. Para onde ele foi? No fim, você terá dois botões para conferir e uma lista de 5 itens.",
+     "say": "Três dados privados em uma colagem: para onde foram? Você clicou em enviar, mas quem mais pode ler?",
      "lines": [
-      "COLOU UM CONTRATO",
-      "NUM CHATBOT?"
+      "3 DADOS PRIVADOS",
+      "EM UMA COLAGEM?"
      ],
-     "tag": "PRIVACIDADE NA IA",
+     "tag": "PRIVACIDADE NA IA · LISTA DE 5 ITENS",
+     "hook": {
+      "from": 3,
+      "from_label": "DADOS PRIVADOS COLADOS",
+      "to": 0,
+      "to_label": "COM MARCADORES"
+     },
+     "beats": [
+      "três dados privados",
+      "para onde foram",
+      "quem mais pode ler"
+     ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s02",
      "v": "terminal",
-     "say": "Um exemplo suposto. O assistente pede o texto completo, então você cola tudo. Nomes, valores e o endereço de casa, tudo numa caixinha de chat. Parece conversa reservada, mas não é um bloco de notas privado.",
-     "title": "UM COLAR SÓ",
+     "say": "Um exemplo suposto. O chatbot pede o contrato completo, e você cola o texto inteiro, linha por linha.",
+     "title": "UMA COLAGEM",
      "nodes": [
       "Nomes",
-      "Valores",
+      "Preços",
       "Endereço"
      ],
-     "caption": "Um clique em Enviar",
+     "caption": "Um clique em enviar",
+     "beats": [
+      "exemplo suposto",
+      "contrato completo",
+      "linha por linha"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
       "lines": [
        {
-        "out": "> Cole aqui o contrato inteiro"
+        "out": "> Cole o contrato inteiro aqui"
        },
        {
         "out": "[nomes das duas partes]"
        },
        {
-        "out": "[valores, endereço de casa]"
+        "out": "[preços, endereço de casa]"
        },
        {
         "out": "→ Enviar"
        }
       ]
      },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s03",
+     "v": "stat",
+     "say": "Parece uma conversa privada com um ajudante. Mas uma caixa de chat não é um caderno privado.",
+     "value": "CHAT ≠ CADERNO",
+     "label": "uma caixa de chat não é um caderno privado",
      "beats": [
-      "nomes",
-      "valores",
-      "endereço"
+      "conversa privada",
+      "caixa de chat",
+      "caderno privado"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s04",
+     "v": "points",
+     "say": "Cinco perguntas para hoje: para onde vão os chats, quais botões ajudam, o que dizem as letras miúdas, o que fica de fora, qual hábito.",
+     "title": "5 PERGUNTAS",
+     "items": [
+      "Para onde vão os chats?",
+      "Quais botões ajudam?",
+      "O que dizem as letras miúdas?",
+      "O que fica de fora?",
+      "Qual hábito ajuda?"
+     ],
+     "beats": [
+      "cinco perguntas",
+      "letras miúdas",
+      "qual hábito"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "A resposta curta: confira dois botões, deixe cinco coisas de fora e troque nomes reais por marcadores.",
+     "title": "A RESPOSTA CURTA",
+     "nodes": [
+      "Dois botões",
+      "Cinco coisas fora",
+      "Marcadores"
+     ],
+     "caption": "O plano completo",
+     "beats": [
+      "dois botões",
+      "cinco coisas",
+      "marcadores"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     }
    ]
   },
   {
-   "title": "Para onde seus chats podem ir",
+   "title": "Pergunta 1: para onde vão os chats?",
    "scenes": [
     {
+     "id": "s06",
      "v": "points",
-     "say": "Um chat não é um caderninho privado. Dependendo do produto e das suas configurações, a empresa pode guardá-lo, deixar pessoas lerem uma amostra ou usá-lo para treinar modelos futuros.",
-     "title": "TRÊS COISAS PODEM ACONTECER",
+     "say": "Um chat pode ir para três lugares. O provedor pode guardá-lo, pessoas podem ler uma amostra, ou ele pode treinar modelos.",
+     "title": "TRÊS DESTINOS DE UM CHAT",
      "items": [
-      "Fica guardado",
+      "É guardado",
       "Uma amostra é lida",
       "Treina modelos"
      ],
      "beats": [
       "guardá-lo",
-      "amostra",
-      "treinar"
+      "ler uma amostra",
+      "treinar modelos"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s07",
      "v": "quote",
-     "say": "A página de ajuda da OpenAI diz que, nos planos individuais, seu conteúdo pode ser usado para treinar os modelos. Se você não quer isso, precisa desativar por conta própria. Não é uma escolha única feita no cadastro.",
+     "say": "A página de ajuda da OpenAI diz que o conteúdo de planos individuais pode ser usado para treinar seus modelos.",
      "tag": "PÁGINA DE AJUDA DA OPENAI",
-     "text": "Planos individuais: pode treinar, a menos que você desative.",
+     "text": "Planos individuais: podem treinar, a menos que você desative.",
      "beats": [
-      "individuais",
-      "desativar"
+      "página de ajuda da OpenAI",
+      "planos individuais",
+      "treinar"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s08",
+     "v": "stat",
+     "say": "Para impedir isso, você mesmo desativa. Não é uma escolha única, feita só no cadastro.",
+     "value": "DESATIVE",
+     "label": "em planos individuais, você mesmo desliga",
+     "beats": [
+      "desativa",
+      "escolha única",
+      "cadastro"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s09",
      "v": "compare",
-     "say": "Nem todo plano é igual. A mesma página diz que conteúdo de planos empresariais e da API não é usado, por padrão, para melhorar modelos. Planos pessoais funcionam de outro jeito, então importa em qual conta você está.",
+     "say": "Os planos diferem. A mesma página diz que conteúdo de empresas, corporativo e de API não melhora modelos por padrão.",
      "title": "MESMO CHATBOT, REGRAS DIFERENTES",
      "left": {
       "title": "Planos pessoais",
       "items": [
        "Podem treinar modelos",
        "Você desativa",
-       "Confira a opção"
+       "Confira o ajuste"
       ]
      },
      "right": {
-      "title": "Empresarial e API",
+      "title": "Empresas e API",
       "items": [
-       "Sem uso por padrão",
+       "Não usado por padrão",
        "Definido em contrato",
-       "Pergunte ao administrador"
+       "Pergunte ao admin"
       ]
      },
      "bad_left": false,
      "beats": [
-      "pessoais"
+      "planos diferem",
+      "empresas",
+      "por padrão"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s10",
+     "v": "flow",
+     "say": "Então veja em qual conta você está. Pessoal é o seu próprio ajuste; de trabalho, pergunte ao administrador.",
+     "title": "QUAL CONTA?",
+     "nodes": [
+      "Qual conta?",
+      "Pessoal: você confere",
+      "Trabalho: pergunte ao admin"
+     ],
+     "caption": "A conta define as regras",
+     "beats": [
+      "em qual conta",
+      "seu próprio ajuste",
+      "ao administrador"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s11",
      "v": "stat",
-     "say": "A página do Google é direta sobre pessoas. Revisores, incluindo prestadores de serviço treinados, leem uma parte dos chats. Não digite nada que você não queira que eles vejam.",
-     "value": "PESSOAS DE VERDADE",
+     "say": "A página do Google é direta sobre pessoas. Revisores, incluindo prestadores treinados, leem uma parte dos chats.",
+     "value": "PESSOAS REAIS",
      "label": "podem ler uma parte dos chats",
      "beats": [
-      "Revisores",
-      "leem"
+      "direta sobre pessoas",
+      "revisores",
+      "parte dos chats"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s12",
      "v": "quote",
-     "say": "A central de privacidade do Claude diz que um chat pode treinar o modelo em dois casos. Um: a opção de melhoria do modelo está ligada. Dois: a conversa foi sinalizada para revisão de segurança.",
-     "tag": "CENTRAL DE PRIVACIDADE DO CLAUDE",
-     "text": "Duas portas: a opção ligada ou um alerta de segurança.",
+     "say": "Por isso o conselho do Google é simples: não digite nada que você não queira que um revisor veja.",
+     "tag": "PÁGINA DE AJUDA DO GEMINI (PARÁFRASE)",
+     "text": "Nada que você não queira que um revisor veja.",
      "beats": [
-      "opção",
-      "sinalizada"
+      "conselho do Google",
+      "não digite nada",
+      "revisor veja"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s13",
+     "v": "points",
+     "say": "A central de privacidade do Claude cita dois caminhos para o treino: o ajuste Model Improvement ligado, ou um alerta de segurança.",
+     "title": "DOIS CAMINHOS PARA O TREINO",
+     "items": [
+      "Model Improvement: ligado",
+      "Marcado para revisão de segurança"
+     ],
+     "beats": [
+      "dois caminhos",
+      "Model Improvement",
+      "alerta de segurança"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
     },
     {
+     "id": "s14",
      "v": "flow",
-     "say": "Então o caminho do trecho que você colou é este. Você cola, ele fica guardado e as suas configurações decidem o resto. Cada empresa dá um nome às opções, e as telas mudam com frequência.",
-     "title": "O CAMINHO DE UM TRECHO COLADO",
+     "say": "Então uma colagem viaja assim: você cola, o texto é guardado, e seus ajustes decidem o resto.",
+     "title": "O CAMINHO DE UMA COLAGEM",
      "nodes": [
       "Você cola",
-      "Fica guardado",
-      "Configurações decidem"
+      "É guardado",
+      "Ajustes decidem"
      ],
-     "caption": "Abra a página da sua empresa de IA",
+     "caption": "Abra a página do seu provedor",
      "beats": [
-      "cola",
-      "guardado",
-      "configurações"
+      "você cola",
+      "é guardado",
+      "ajustes decidem"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s15",
      "v": "terminal",
-     "say": "Para conferir você mesmo, abra a página de privacidade do serviço que usa. Busque três palavras: treinamento, histórico e retenção. E anote as três respostas no papel.",
+     "say": "Confira você mesmo. Abra a página de privacidade do provedor e busque três palavras: treino, histórico, humanos.",
      "title": "CONFIRA COM 3 PALAVRAS",
      "nodes": [
-      "Treinamento",
+      "Treino",
       "Histórico",
-      "Pessoas"
+      "Humanos"
      ],
      "caption": "Três perguntas, três respostas",
+     "beats": [
+      "confira você mesmo",
+      "três palavras",
+      "humanos"
+     ],
      "term": {
-      "title": "buscar na página do serviço",
+      "title": "busque na página do provedor",
       "cwd": "~",
       "lines": [
        {
-        "out": "1. treinamento: ligado ou desligado?"
+        "out": "1. treino: ligado ou desligado?"
        },
        {
         "out": "2. histórico: guardado por quanto tempo?"
        },
        {
-        "out": "3. pessoas: alguém lê?"
+        "out": "3. humanos: alguém lê?"
        }
       ]
      },
-     "beats": [
-      "treinamento",
-      "histórico",
-      "retenção"
-     ],
      "src": "https://support.google.com/gemini/answer/13594961"
     }
    ]
   },
   {
-   "title": "Os dois botões",
+   "title": "Pergunta 2: quais botões ajudam?",
    "scenes": [
     {
+     "id": "s16",
+     "v": "points",
+     "say": "Dois botões fazem quase todo o trabalho. O primeiro desliga o treino. O segundo é o chat temporário.",
+     "title": "OS DOIS BOTÕES",
+     "items": [
+      "Botão 1: treino desligado",
+      "Botão 2: chat temporário"
+     ],
+     "beats": [
+      "dois botões",
+      "desliga o treino",
+      "chat temporário"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s17",
      "v": "terminal",
-     "say": "Botão um: desligar o treinamento. No ChatGPT, abra Configurações, depois Controle de dados, e desligue a opção de melhorar o modelo para todos. Os nomes dos menus mudam, então confira a página do serviço.",
-     "title": "BOTÃO 1: TREINAMENTO DESLIGADO",
+     "say": "Botão um no ChatGPT: abra Configurações, depois Controles de dados, e desligue Melhorar o modelo para todos.",
+     "title": "BOTÃO 1: TREINO DESLIGADO",
      "nodes": [
       "Abra Configurações",
-      "Controle de dados",
-      "Desligue a opção"
+      "Controles de dados",
+      "Desligue"
      ],
      "caption": "Menus mudam: confira a página",
+     "beats": [
+      "Configurações",
+      "Controles de dados",
+      "desligue"
+     ],
      "term": {
       "title": "caminho da página de ajuda",
       "cwd": "~",
       "lines": [
        {
-        "out": "Settings"
+        "out": "Configurações"
        },
        {
-        "out": "  → Data controls"
+        "out": "  → Controles de dados"
        },
        {
-        "out": "    Improve the model for everyone: Off"
+        "out": "    Melhorar o modelo para todos: Desligado"
        }
       ]
      },
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s18",
+     "v": "stat",
+     "say": "Nomes de menus podem mudar, então veja a data. Conferimos essas páginas de ajuda em dezembro de dois mil e vinte e seis.",
+     "value": "DEZ 2026",
+     "label": "quando conferimos as páginas de ajuda",
      "beats": [
-      "Configurações",
-      "dados",
-      "desligue"
+      "nomes de menus",
+      "veja a data",
+      "dezembro"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s19",
      "v": "points",
-     "say": "O botão dois é o chat temporário, e leva um clique. A OpenAI diz que um chat temporário fica fora do histórico, não cria memórias e não é usado para melhorar modelos enquanto continuar temporário.",
+     "say": "O botão dois leva um clique. A OpenAI diz que o chat temporário não entra no histórico, não cria memórias e não treina modelos.",
      "title": "BOTÃO 2: CHAT TEMPORÁRIO",
      "items": [
       "Fora do histórico",
-      "Sem memórias novas",
-      "Não treina o modelo"
+      "Sem novas memórias",
+      "Não usado para treino"
      ],
      "beats": [
-      "histórico",
-      "memórias",
-      "temporário"
+      "um clique",
+      "não cria memórias",
+      "não treina"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
     },
     {
+     "id": "s20",
      "v": "compare",
-     "say": "Outras empresas têm a mesma ideia com outros nomes, e vale buscar antes de uma conversa delicada. O Claude chama de chat anônimo e diz que ele nunca melhora o Claude. O Gemini diz que os temporários não entram em treinamento. Nomes e menus variam. Olhe em cada app.",
+     "say": "Outros usam outros nomes. O Claude tem chats anônimos, nunca usados para melhorá-lo. O Gemini tem chats temporários, sem treino.",
      "title": "MESMA IDEIA, OUTROS NOMES",
      "left": {
       "title": "Claude",
       "items": [
        "Chat anônimo",
-       "Não melhora o modelo",
-       "Veja no app"
+       "Não usado para melhorar",
+       "Está no app"
       ]
      },
      "right": {
       "title": "Gemini",
       "items": [
        "Chat temporário",
-       "Não é usado em treino",
-       "Veja no app"
+       "Não usado para treino",
+       "Está no app"
       ]
      },
      "bad_left": false,
      "beats": [
-      "anônimo",
-      "temporários"
+      "outros nomes",
+      "anônimos",
+      "chats temporários"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
     },
     {
+     "id": "s21",
      "v": "stat",
-     "say": "Mas temporário não quer dizer invisível. A OpenAI diz que pode guardar uma cópia por tempo limitado, por segurança. O Gemini também mantém chats temporários na sua conta por um tempo.",
-     "value": "TEMPORÁRIO NÃO É INVISÍVEL",
-     "label": "ainda pode ficar guardado um tempo, por segurança",
+     "say": "Mas temporário não é invisível. A OpenAI diz que pode manter uma cópia por um tempo limitado, por segurança.",
+     "value": "TEMPORÁRIO ≠ INVISÍVEL",
+     "label": "uma cópia pode ficar um tempo por segurança",
      "beats": [
-      "invisível",
-      "segurança"
+      "não é invisível",
+      "manter uma cópia",
+      "por segurança"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
     },
     {
-     "v": "flow",
-     "say": "Como escolher, então? Primeiro pergunte: isso é delicado? Se sim, use chat temporário e tire os nomes. Se é do trabalho, pergunte ao administrador. Se é texto público, um chat normal serve.",
-     "title": "UMA ESCOLHA RÁPIDA EM 3 CAMINHOS",
-     "nodes": [
-      "Delicado: chat temporário",
-      "Do trabalho: pergunte ao admin",
-      "Texto público: chat normal"
-     ],
-     "caption": "Uma regra prática nossa",
+     "id": "s22",
+     "v": "quote",
+     "say": "O Google diz o mesmo sobre o Gemini: chats temporários ficam por um tempo na sua conta.",
+     "tag": "PÁGINA DE AJUDA DO GEMINI (PARÁFRASE)",
+     "text": "Chats temporários ficam guardados por um tempo.",
      "beats": [
-      "delicado",
-      "trabalho",
-      "público"
+      "o mesmo sobre o Gemini",
+      "na sua conta",
+      "por um tempo"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s23",
+     "v": "flow",
+     "say": "Então como escolher? Sensível pede chat temporário. Arquivo de trabalho pede o administrador. Texto público, chat normal.",
+     "title": "ESCOLHA RÁPIDA EM 3 CASOS",
+     "nodes": [
+      "Sensível: temporário",
+      "Trabalho: pergunte ao admin",
+      "Público: chat normal"
+     ],
+     "caption": "Nossa regra prática",
+     "beats": [
+      "Sensível",
+      "Arquivo de trabalho",
+      "Texto público"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
     }
    ]
   },
   {
-   "title": "Aprofundando: as letras miúdas",
+   "title": "Pergunta 3: o que dizem as letras miúdas?",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "O joinha e o não gostei escondem uma pegadinha. A OpenAI diz que o feedback ainda pode enviar a conversa inteira para treinamento, mesmo que você tenha desligado a opção.",
-     "tag": "A PEGADINHA DO FEEDBACK",
-     "text": "Um clique no joinha pode anular sua escolha.",
+     "say": "Os polegares para cima e para baixo escondem um detalhe. A OpenAI diz que o feedback pode enviar a conversa inteira para treino.",
+     "tag": "O DETALHE DO FEEDBACK",
+     "text": "O feedback pode enviar o chat inteiro.",
      "beats": [
+      "polegares",
       "feedback",
-      "inteira"
+      "conversa inteira"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
      "layer": "expert"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "A página do Claude diz que o feedback é desvinculado do seu ID de usuário, mas pode ser usado em treinamento. Apertar o botão de feedback é decidir compartilhar, então faça isso de propósito.",
-     "value": "FEEDBACK",
-     "label": "desvinculado do seu ID, ainda pode treinar",
+     "say": "Isso pode acontecer mesmo com o treino desligado. Um clique num polegar pode anular a sua escolha.",
+     "value": "1 CLIQUE",
+     "label": "o feedback pode anular o ajuste de treino",
      "beats": [
-      "feedback",
-      "compartilhar"
+      "treino desligado",
+      "um clique",
+      "anular"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "id": "s26",
+     "v": "points",
+     "say": "A página do Claude diz que o feedback é desvinculado do seu ID de usuário, mas ainda pode ser usado para treino.",
+     "title": "CLAUDE E FEEDBACK",
+     "items": [
+      "Desvinculado do seu ID",
+      "Ainda pode treinar",
+      "Clique de propósito"
+     ],
+     "beats": [
+      "desvinculado",
+      "ID de usuário",
+      "ainda pode ser usado"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
      "layer": "expert"
     },
     {
+     "id": "s27",
      "v": "compare",
-     "say": "Salvar um chat temporário também muda as regras. A OpenAI diz que, depois de salvar, a sua configuração de melhoria do modelo volta a valer.",
+     "say": "Salvar um chat temporário muda as regras. A OpenAI diz que seu ajuste de melhoria do modelo volta a valer.",
      "title": "SALVAR MUDA AS REGRAS",
      "left": {
       "title": "Enquanto temporário",
       "items": [
        "Fora do histórico",
-       "Não treina",
-       "Sem memórias novas"
+       "Não usado para treino",
+       "Sem novas memórias"
       ]
      },
      "right": {
       "title": "Depois de salvar",
       "items": [
-       "Vira chat normal",
-       "Sua opção vale",
+       "Um chat normal",
+       "Seu ajuste vale",
        "Aparece no histórico"
       ]
      },
      "bad_left": false,
      "beats": [
-      "salvar"
+      "Salvar",
+      "muda as regras",
+      "volta a valer"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
      "layer": "expert"
     },
     {
+     "id": "s28",
      "v": "points",
-     "say": "E os conectores? A página do Claude diz que o conteúdo bruto vindo de conectores fica de fora, a menos que você mesmo o copie para o chat. A colagem é a decisão.",
-     "title": "COLAR É O PONTO DE VAZAMENTO",
+     "say": "E os conectores? A página do Claude diz que o conteúdo bruto dos conectores fica de fora, a menos que você o copie no chat.",
+     "title": "CONECTORES",
      "items": [
-      "Dados do conector: fora",
-      "Copiado no chat: conta",
-      "Sua colagem é a escolha"
+      "Dados de conectores: fora",
+      "Copiado no chat: conta"
      ],
      "beats": [
       "conectores",
-      "copie",
-      "colagem"
+      "fica de fora",
+      "copie no chat"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
      "layer": "expert"
     },
     {
-     "v": "stat",
-     "say": "Um botão não é máquina do tempo. A página do Google diz que desligar o treinamento impede que chats futuros sejam usados. Para os que já foram enviados, leia a página do serviço.",
-     "value": "FUTURO",
-     "label": "o botão vale só para chats novos",
+     "id": "s29",
+     "v": "quote",
+     "say": "Então a própria colagem é o ponto de decisão. O que você copia para a caixa é o que conta.",
+     "tag": "O PONTO DE VAZAMENTO",
+     "text": "A colagem é a decisão.",
      "beats": [
-      "futuros",
-      "enviados"
+      "própria colagem",
+      "ponto de decisão",
+      "o que conta"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "id": "s30",
+     "v": "stat",
+     "say": "Um botão não é uma máquina do tempo. O Google diz que desligar o treino vale para chats futuros, não passados.",
+     "value": "SÓ O FUTURO",
+     "label": "o botão vale para novos chats",
+     "beats": [
+      "máquina do tempo",
+      "desligar o treino",
+      "chats futuros"
      ],
      "src": "https://support.google.com/gemini/answer/13594961",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "Um aviso honesto: isto não é aconselhamento jurídico, e as políticas mudam. Trate cada detalhe daqui como motivo para abrir a página da empresa, não como substituto dela. E confira a data da página.",
-     "tag": "LIMITES DESTE VÍDEO",
-     "text": "As políticas mudam. Confira a página do serviço.",
+     "id": "s31",
+     "v": "flow",
+     "say": "E apagar não é o fim. O Google diz que chats vistos por um revisor podem ser mantidos depois de apagados.",
+     "title": "APAGAR NÃO É O FIM",
+     "nodes": [
+      "Revisor lê",
+      "Você apaga",
+      "Uma cópia pode ficar"
+     ],
+     "caption": "Leia a seção de retenção",
      "beats": [
-      "jurídico",
-      "mudam"
+      "apagar",
+      "vistos por um revisor",
+      "mantidos"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    },
+    {
+     "id": "s32",
+     "v": "quote",
+     "say": "Uma nota honesta: isto não é aconselhamento jurídico, e as políticas mudam. Abra a página do provedor e veja a data.",
+     "tag": "LIMITES DESTE VÍDEO",
+     "text": "Políticas mudam. Confira a página do provedor.",
+     "beats": [
+      "nota honesta",
+      "aconselhamento jurídico",
+      "veja a data"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
-     "layer": "expert"
-    },
-    {
-     "v": "stat",
-     "say": "Sobre retenção, a página do Google diz que chats que revisores já olharam podem ser mantidos mesmo depois de você apagar. Desligar o histórico também não apaga tudo de uma vez.",
-     "value": "APAGAR NÃO É O FIM",
-     "label": "um chat revisado pode sobreviver ao seu apagar",
-     "beats": [
-      "retenção",
-      "apagar"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961",
      "layer": "expert"
     }
    ]
   },
   {
-   "title": "A lista de 5 itens",
+   "title": "Pergunta 4: o que fica fora do chat?",
    "scenes": [
     {
-     "v": "flow",
-     "say": "Aqui está a lista. Cinco coisas para ficar fora do chatbot, mais um hábito: trocar os dados reais por espaços em branco. Vamos um por um, sem complicar. Cada item leva uns dez segundos para decorar.",
-     "title": "5 ITENS E 1 HÁBITO",
-     "nodes": [
-      "Senhas e códigos",
+     "id": "s33",
+     "v": "points",
+     "say": "Cinco coisas ficam de fora: credenciais, documentos e dinheiro, dados de outras pessoas, arquivos de trabalho, e saúde ou questões jurídicas.",
+     "title": "5 COISAS FICAM DE FORA",
+     "items": [
+      "Credenciais",
       "Documentos e dinheiro",
-      "Dados de outras pessoas"
+      "Dados de outras pessoas",
+      "Arquivos de trabalho",
+      "Saúde e jurídico"
      ],
-     "caption": "Os dois últimos: arquivos do trabalho, saúde",
      "beats": [
-      "Cinco",
-      "hábito"
+      "Cinco coisas",
+      "dados de outras pessoas",
+      "saúde ou questões jurídicas"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s34",
      "v": "points",
-     "say": "Um: acessos. Senhas, chaves de API, códigos de uso único e frases de recuperação de carteira. O chatbot nunca precisa deles para ajudar você. Se um desses cair num chat mesmo assim, considere-o exposto e troque na hora.",
-     "title": "ITEM 1: ACESSOS",
+     "say": "Um: credenciais. Senhas, chaves de API, códigos de uso único e frases de recuperação de carteira. Um chatbot nunca precisa deles.",
+     "title": "ITEM 1: CREDENCIAIS",
      "items": [
       "Senhas",
       "Chaves de API",
@@ -444,156 +669,184 @@
      ],
      "beats": [
       "Senhas",
-      "chaves",
-      "códigos",
-      "recuperação"
+      "códigos de uso único",
+      "nunca precisa deles"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "flow",
-     "title": "ITEM 2: DOCUMENTOS E DINHEIRO",
-     "nodes": [
-      "CPF e RG",
-      "Número do passaporte",
-      "Número do cartão",
-      "Número da conta bancária"
-     ],
-     "say": "Dois: identidade e dinheiro. CPF, RG, número de passaporte, número de cartão e de conta bancária. Nenhuma tarefa de escrever, programar ou planejar pede isso, então não há motivo bom para compartilhar.",
-     "src": "https://support.google.com/gemini/answer/13594961",
+     "id": "s35",
+     "v": "stat",
+     "say": "Se uma credencial cair num chat mesmo assim, trate como exposta e troque na hora.",
+     "value": "EXPOSTA",
+     "label": "troque na hora uma credencial colada",
      "beats": [
-      "CPF",
-      "passaporte",
-      "cartão",
-      "conta"
-     ]
+      "cair num chat",
+      "exposta",
+      "na hora"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s36",
+     "v": "flow",
+     "say": "Dois: identidade e dinheiro. CPF, passaporte, números de cartão e de conta bancária. Nenhuma tarefa de escrita precisa deles.",
+     "title": "ITEM 2: DOCUMENTOS E DINHEIRO",
+     "nodes": [
+      "CPF ou RG",
+      "Passaporte",
+      "Cartão",
+      "Conta bancária"
+     ],
+     "caption": "Nenhuma tarefa precisa disso",
+     "beats": [
+      "identidade e dinheiro",
+      "passaporte",
+      "conta bancária"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s37",
      "v": "compare",
-     "say": "Três: dados de outras pessoas. A mensagem de um amigo, o arquivo de um cliente, o detalhe de um paciente. Elas não concordaram com isso, então use um exemplo inventado.",
+     "say": "Três: dados de outras pessoas. A mensagem de um amigo, um arquivo de cliente, um detalhe de paciente. Eles nunca concordaram.",
      "title": "ITEM 3: DADOS DE OUTRAS PESSOAS",
      "left": {
       "title": "Pode colar",
       "items": [
        "Seu próprio texto",
        "Um exemplo inventado",
-       "Um rascunho sem nomes"
+       "Rascunho sem nomes"
       ]
      },
      "right": {
-      "title": "Fica de fora",
+      "title": "Deixe de fora",
       "items": [
        "Mensagem de um amigo",
-       "Arquivo de um cliente",
-       "Detalhe de um paciente"
+       "Arquivo de cliente",
+       "Detalhe de paciente"
       ]
      },
      "bad_left": false,
      "beats": [
-      "outras",
-      "inventado"
+      "dados de outras pessoas",
+      "arquivo de cliente",
+      "nunca concordaram"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s38",
      "v": "terminal",
-     "say": "Quatro: arquivos do trabalho. Contratos, código ainda não lançado, documentos internos. Antes de colar, faça três perguntas e veja qual ferramenta a sua empresa permite.",
-     "title": "ITEM 4: ARQUIVOS DO TRABALHO",
+     "say": "Quatro: arquivos de trabalho, como contratos e código inédito. Faça três perguntas antes de colar algo do trabalho.",
+     "title": "ITEM 4: ARQUIVOS DE TRABALHO",
      "nodes": [
       "Público?",
       "Permitido?",
       "Sem nomes?"
      ],
-     "caption": "Um não: pare",
+     "caption": "Um 'não' significa parar",
+     "beats": [
+      "arquivos de trabalho",
+      "código inédito",
+      "três perguntas"
+     ],
      "term": {
       "title": "três perguntas antes de colar",
       "cwd": "~",
       "lines": [
        {
-        "out": "1. Esse arquivo já é público?"
+        "out": "1. Este arquivo já é público?"
        },
        {
-        "out": "2. Minha empresa permite essa ferramenta?"
+        "out": "2. Meu empregador permite esta ferramenta?"
        },
        {
         "out": "3. Tirei os nomes?"
        }
       ]
      },
-     "beats": [
-      "permite"
-     ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s39",
      "v": "points",
-     "say": "Cinco: dados de saúde e jurídicos ligados ao seu nome. Se precisar perguntar, tire o nome, a data de nascimento e o endereço, e lembre que chatbot não substitui médico nem advogado.",
+     "say": "Cinco: saúde e questões jurídicas ligadas ao seu nome. Antes de perguntar, tire o nome, a data de nascimento e o endereço.",
      "title": "ITEM 5: SAÚDE E JURÍDICO",
      "items": [
-      "Exames com seu nome",
-      "Data de nascimento",
-      "Detalhes do processo",
-      "Pergunte sem nomes"
+      "Dados de saúde",
+      "Detalhes de processos",
+      "Tire nome, nascimento, endereço"
      ],
      "beats": [
-      "saúde",
-      "jurídicos",
-      "nome"
+      "saúde e questões jurídicas",
+      "seu nome",
+      "data de nascimento"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s40",
+     "v": "quote",
+     "say": "E lembre: para essas dúvidas, um chatbot não substitui um médico nem um advogado.",
+     "tag": "UM LEMBRETE",
+     "text": "Não é médico. Não é advogado.",
+     "beats": [
+      "lembre",
+      "um médico",
+      "um advogado"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Pergunta 5: qual hábito ajuda?",
+   "scenes": [
+    {
+     "id": "s41",
      "v": "compare",
-     "say": "Agora o hábito: troque os dados reais por espaços em branco antes de colar. O chatbot ainda arruma a estrutura e o texto, e os nomes de verdade ficam com você.",
-     "title": "O HÁBITO: ESPAÇOS EM BRANCO",
+     "say": "O hábito: troque os dados reais por marcadores antes de colar. O texto é corrigido, e os nomes ficam em casa.",
+     "title": "O HÁBITO: MARCADORES",
      "left": {
       "title": "Antes",
       "items": [
-       "Prezada Sra. Souza",
-       "Pedido 4471",
+       "Prezada Sra. Tran",
+       "Fatura 4471",
        "Um endereço real"
       ]
      },
      "right": {
       "title": "Depois",
       "items": [
-       "Prezado(a) [CLIENTE]",
-       "Pedido [NÚMERO]",
+       "Prezado [CLIENTE]",
+       "Fatura [NÚMERO]",
        "[ENDEREÇO]"
       ]
      },
      "bad_left": true,
      "beats": [
-      "Antes"
+      "marcadores",
+      "texto é corrigido",
+      "nomes ficam em casa"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Some o nosso teste de 10 segundos antes de cada colagem. É um hábito, não uma regra de nenhuma empresa. Se um estranho lesse isso, eu ficaria tranquilo? Se vazasse, quem seria atingido? Dá para usar um espaço em branco?",
-     "title": "O TESTE DE 10 SEGUNDOS",
-     "items": [
-      "Estranho lê: tudo bem?",
-      "Se vazar, quem é atingido?",
-      "Dá para usar um espaço em branco?"
-     ],
-     "beats": [
-      "estranho",
-      "vazasse",
-      "em branco"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
+     "id": "s42",
      "v": "terminal",
-     "say": "Veja um prompt limpo. Em vez de colar o e-mail inteiro, você escreve: deixe esta carta mais educada, e cola a versão com lacunas. Depois, preencha os nomes de verdade no seu próprio aparelho.",
-     "title": "UM PROMPT LIMPO",
+     "say": "Escreva o pedido: deixe esta carta mais educada. Depois cole a versão com lacunas, como cliente e número.",
+     "title": "UM PEDIDO LIMPO",
      "nodes": [
       "Escreva o pedido",
-      "Cole as lacunas",
-      "Preencha os nomes depois"
+      "Cole as lacunas"
      ],
-     "caption": "O bot arruma o texto, os nomes ficam com você",
+     "caption": "Sem nomes reais dentro",
+     "beats": [
+      "Escreva o pedido",
+      "mais educada",
+      "lacunas"
+     ],
      "term": {
       "title": "ilustração",
       "cwd": "~",
@@ -602,16 +855,57 @@
         "cmd": "Deixe esta carta mais educada:"
        },
        {
-        "out": "Prezado(a) [CLIENTE], pedido [NÚMERO] da [EMPRESA]"
-       },
-       {
-        "out": "→ preencha os nomes depois, no seu aparelho"
+        "out": "Prezado [CLIENTE], fatura [NÚMERO] da [EMPRESA]"
        }
       ]
      },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Quando a resposta voltar, preencha os nomes reais você mesmo, no seu aparelho. Esse é o hábito completo.",
+     "title": "PREENCHA DEPOIS",
+     "nodes": [
+      "Escreva o pedido",
+      "Cole as lacunas",
+      "Preencha no seu aparelho"
+     ],
+     "caption": "Os nomes reais ficam com você",
      "beats": [
-      "carta",
-      "lacunas"
+      "resposta voltar",
+      "preencha os nomes reais",
+      "hábito completo"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s44",
+     "v": "points",
+     "say": "Some o nosso teste de dez segundos. Um estranho lendo, tudo bem? Quem sofre se vazar? Um marcador resolveria?",
+     "title": "O TESTE DE 10 SEGUNDOS",
+     "items": [
+      "Estranho lê: tudo bem?",
+      "Se vazar, quem sofre?",
+      "Um marcador resolveria?"
+     ],
+     "beats": [
+      "teste de dez segundos",
+      "quem sofre",
+      "marcador"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s45",
+     "v": "stat",
+     "say": "No começo entraram três dados privados. Com marcadores, zero dados reais saem do seu aparelho.",
+     "value": "3 → 0",
+     "label": "dados reais colados, antes e depois",
+     "beats": [
+      "três dados privados",
+      "marcadores",
+      "zero"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     }
@@ -621,102 +915,139 @@
    "title": "Faça hoje",
    "scenes": [
     {
+     "id": "s46",
      "v": "flow",
-     "say": "Faça isto hoje, em uns 10 minutos supostos. Abra as configurações de dados, desligue o treinamento e use um chat temporário para o que for delicado. Depois, peça a um amigo ou colega que faça o mesmo.",
+     "say": "Faça hoje, em dez minutos supostos: abra os ajustes de dados, desligue o treino, teste um chat temporário.",
      "title": "10 MINUTOS HOJE",
      "nodes": [
-      "Abra as configurações de dados",
-      "Desligue o treinamento",
-      "Chat temporário para o delicado"
+      "Abra ajustes de dados",
+      "Treino desligado",
+      "Teste chat temporário"
      ],
-     "caption": "Os minutos são uma suposição nossa",
+     "caption": "Os minutos são nossa suposição",
      "beats": [
-      "configurações",
-      "desligue",
-      "temporário"
+      "dez minutos",
+      "desligue o treino",
+      "chat temporário"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s47",
      "v": "compare",
-     "say": "Dois grupos de hábitos. Os úteis: conferir as configurações, usar o chat temporário, trocar nomes por lacunas. Os de risco: colar primeiro e pensar depois, clicar em feedback sem cuidado e usar conta pessoal para o trabalho.",
-     "title": "HÁBITOS ÚTEIS E DE RISCO",
+     "say": "Hábitos bons: conferir ajustes, usar chat temporário, trocar nomes por lacunas. Arriscados: colar primeiro, clicar em feedback sem pensar.",
+     "title": "HÁBITOS BONS E ARRISCADOS",
      "left": {
-      "title": "Hábitos úteis",
+      "title": "Hábitos bons",
       "items": [
-       "Conferir as configurações",
+       "Confira seus ajustes",
        "Chat temporário",
        "Nomes trocados por lacunas"
       ]
      },
      "right": {
-      "title": "Hábitos de risco",
+      "title": "Hábitos arriscados",
       "items": [
-       "Colar e pensar depois",
-       "Feedback sem cuidado",
+       "Colar primeiro, pensar depois",
+       "Cliques soltos em feedback",
        "Conta pessoal no trabalho"
       ]
      },
      "bad_left": false,
      "beats": [
-      "úteis",
-      "risco"
+      "Hábitos bons",
+      "Arriscados",
+      "feedback sem pensar"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s48",
      "v": "points",
-     "say": "E a conta do trabalho? Planos empresariais têm padrões diferentes. Pergunte ao administrador antes de colar qualquer coisa do trabalho. Se ninguém souber responder, trate o chat como público.",
-     "title": "SUA CONTA DO TRABALHO",
+     "say": "Numa conta de trabalho, os padrões mudam. Pergunte antes ao administrador e, se ninguém souber, não cole.",
+     "title": "SUA CONTA DE TRABALHO",
      "items": [
-      "Padrões diferem do pessoal",
-      "Pergunte ao administrador",
+      "Padrões mudam",
+      "Pergunte ao admin",
       "Na dúvida, não cole"
      ],
      "beats": [
-      "empresariais",
-      "administrador"
-     ],
-     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
-    },
-    {
-     "v": "flow",
-     "say": "Recapitulando. Chats podem ser guardados, amostrados por revisores e usados em treinamento. Dois botões ajudam, e cinco coisas ficam fora da caixa de chat.",
-     "title": "RESUMO",
-     "nodes": [
-      "Guarda, lê, treina",
-      "Dois botões",
-      "Cinco ficam de fora"
-     ],
-     "caption": "Confira a página da sua empresa de IA",
-     "beats": [
-      "guardados",
-      "botões",
-      "cinco"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
-     "v": "points",
-     "say": "Em resumo: e o contrato, para onde foi? Talvez guardado, talvez lido, talvez usado em treino. Agora você sabe conferir. Faça isto agora: abra as configurações de dados de um chatbot e vire a chave.",
-     "title": "FAÇA AGORA",
-     "items": [
-      "Abra as configurações de dados",
-      "Desligue o treinamento",
-      "Teste um chat temporário",
-      "Troque nomes por lacunas"
-     ],
-     "beats": [
-      "contrato",
-      "conferir",
-      "chave"
+      "conta de trabalho",
+      "ao administrador",
+      "não cole"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
    ]
+  },
+  {
+   "title": "A partir de agora, você sabe o que é seguro colar",
+   "scenes": [
+    {
+     "id": "s49",
+     "v": "quote",
+     "say": "Próximo episódio: por que a IA inventa coisas? Inscreva-se para não perder.",
+     "tag": "PRÓXIMO EPISÓDIO",
+     "text": "A seguir: por que a IA inventa coisas?",
+     "beats": [
+      "Próximo episódio",
+      "inventa coisas",
+      "Inscreva-se"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Resumindo: chats podem ser guardados, lidos e usados em treino. Dois botões ajudam, e cinco coisas ficam de fora.",
+     "title": "RESUMO",
+     "nodes": [
+      "Guardado, lido, treinado",
+      "Dois botões",
+      "Cinco coisas fora"
+     ],
+     "caption": "Confira a página do provedor",
+     "beats": [
+      "Resumindo",
+      "Dois botões",
+      "cinco coisas"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s51",
+     "v": "points",
+     "say": "Teste agora: abra os ajustes de dados de um chatbot, desligue o treino e troque nomes por marcadores.",
+     "title": "TESTE AGORA",
+     "items": [
+      "Abra ajustes de dados",
+      "Desligue o treino",
+      "Use marcadores"
+     ],
+     "beats": [
+      "Teste agora",
+      "desligue o treino",
+      "marcadores"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Três dados privados entraram numa colagem; da próxima vez, dois botões e marcadores levam isso a zero.",
+     "tag": "RESUMO FINAL",
+     "text": "3 dados entram, 0 precisam.",
+     "beats": [
+      "Três dados privados",
+      "da próxima vez",
+      "zero"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
   }
  ],
- "format": "teardown",
+ "format": "qa",
  "value_types": [
   "decision_framework",
   "pitfalls",
@@ -728,22 +1059,22 @@
   {
    "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
    "verified": "2026-12-06",
-   "claim": "OpenAI: planos individuais podem treinar, como desativar, ressalva do feedback, padrões de empresa e API"
+   "claim": "OpenAI: individual plans may train, how to opt out, feedback caveat, business and API defaults"
   },
   {
    "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
    "verified": "2026-12-06",
-   "claim": "OpenAI: chats temporários fora do histórico e do treino enquanto temporários; salvar aplica sua configuração"
+   "claim": "OpenAI: temporary chats not in history or training while temporary; saving applies your setting"
   },
   {
    "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
    "verified": "2026-12-06",
-   "claim": "Claude: opção de melhoria do modelo, chats anônimos, alertas de segurança, feedback, conectores"
+   "claim": "Claude: Model Improvement setting, incognito chats, safety flags, feedback, connectors"
   },
   {
    "url": "https://support.google.com/gemini/answer/13594961",
    "verified": "2026-12-06",
-   "claim": "Gemini: revisores leem uma parte, chats temporários, desligar o treinamento vale para chats futuros"
+   "claim": "Gemini: reviewers read a subset, temporary chats, turning training off covers future chats"
   }
  ],
  "native_review": false

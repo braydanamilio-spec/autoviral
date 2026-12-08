@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Einführung",
+   "title": "Drei Angaben oder null",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "Du hast 1 Mietvertrag in einen Chatbot kopiert. Wo ist er jetzt? Am Ende hast du zwei Schalter zum Prüfen und eine Checkliste mit 5 Punkten.",
+     "say": "Drei private Angaben in einem Einfügen: Wo sind sie gelandet? Du klickst auf Senden, aber wer kann sie noch lesen?",
      "lines": [
-      "MIETVERTRAG IM",
-      "CHATBOT EINGEFÜGT?"
+      "3 PRIVATE ANGABEN",
+      "IN EINEM EINFÜGEN?"
      ],
-     "tag": "KI-DATENSCHUTZ-CHECKLISTE",
+     "tag": "KI-DATENSCHUTZ · 5-PUNKTE-CHECK",
+     "hook": {
+      "from": 3,
+      "from_label": "PRIVATE ANGABEN EINGEFÜGT",
+      "to": 0,
+      "to_label": "MIT PLATZHALTERN"
+     },
+     "beats": [
+      "Drei private Angaben",
+      "Wo sind sie gelandet",
+      "wer kann sie noch lesen"
+     ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s02",
      "v": "terminal",
-     "say": "Ein angenommenes Beispiel. Der Assistent will den vollen Text, also fügst du alles ein. Namen, Preise und eine Wohnadresse, alles in einem Chatfenster. Es fühlt sich privat an, ist aber kein privater Notizzettel.",
+     "say": "Ein angenommenes Beispiel. Der Chatbot will den ganzen Vertrag, also fügst du wirklich jede Zeile davon ein.",
      "title": "EINMAL EINFÜGEN",
      "nodes": [
       "Namen",
@@ -41,9 +54,9 @@
      ],
      "caption": "Ein Klick auf Senden",
      "beats": [
-      "Namen",
-      "Preise",
-      "Adresse"
+      "angenommenes Beispiel",
+      "ganzen Vertrag",
+      "jede Zeile"
      ],
      "term": {
       "title": "Beispiel",
@@ -64,45 +77,112 @@
       ]
      },
      "src": "https://support.google.com/gemini/answer/13594961"
-    }
-   ]
-  },
-  {
-   "title": "Wohin deine Chats gehen können",
-   "scenes": [
+    },
     {
-     "v": "points",
-     "say": "Ein Chat ist kein privater Zettel. Je nach Produkt und Einstellung darf der Anbieter ihn speichern, Stichproben von Menschen lesen lassen oder damit künftige Modelle trainieren.",
-     "title": "DREI DINGE KÖNNEN PASSIEREN",
-     "items": [
-      "Er wird gespeichert",
-      "Stichproben werden gelesen",
-      "Er trainiert Modelle"
-     ],
+     "id": "s03",
+     "v": "stat",
+     "say": "Es fühlt sich an wie ein privates Gespräch mit einem Helfer. Aber ein Chatfenster ist kein privater Notizzettel.",
+     "value": "CHAT ≠ NOTIZ",
+     "label": "ein Chat ist kein privates Notizbuch",
      "beats": [
-      "speichern",
-      "lesen",
-      "trainieren"
+      "privates Gespräch",
+      "Chatfenster",
+      "privater Notizzettel"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "quote",
-     "say": "Auf der Hilfeseite von OpenAI steht: Bei Einzelpaketen dürfen deine Inhalte zum Training der Modelle genutzt werden. Wer das nicht will, muss selbst widersprechen. Das ist keine einmalige Wahl bei der Anmeldung.",
-     "tag": "HILFESEITE VON OPENAI",
-     "text": "Einzelpakete: Training möglich, bis du widersprichst.",
+     "id": "s04",
+     "v": "points",
+     "say": "Fünf Fragen für heute: Wohin Chats gehen, welche Schalter helfen, was im Kleingedruckten steht, was draußen bleibt, welche Gewohnheit hilft.",
+     "title": "5 FRAGEN",
+     "items": [
+      "Wohin gehen Chats?",
+      "Welche Schalter helfen?",
+      "Was steht im Kleingedruckten?",
+      "Was bleibt draußen?",
+      "Welche Gewohnheit hilft?"
+     ],
      "beats": [
+      "Fünf Fragen",
+      "Kleingedruckten",
+      "welche Gewohnheit"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s05",
+     "v": "flow",
+     "say": "Die kurze Antwort: zwei Schalter prüfen, fünf Dinge draußen lassen und echte Namen durch Platzhalter ersetzen.",
+     "title": "KURZE ANTWORT",
+     "nodes": [
+      "2 Schalter",
+      "5 Dinge raus",
+      "Platzhalter"
+     ],
+     "caption": "Der ganze Plan",
+     "beats": [
+      "zwei Schalter",
+      "fünf Dinge draußen",
+      "Platzhalter"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Frage 1: Wohin gehen Chats?",
+   "scenes": [
+    {
+     "id": "s06",
+     "v": "points",
+     "say": "Ein Chat kann an drei Orte gehen. Der Anbieter speichert ihn, Menschen lesen eine Stichprobe, oder er trainiert Modelle.",
+     "title": "DREI ORTE FÜR EINEN CHAT",
+     "items": [
+      "Wird gespeichert",
+      "Stichprobe wird gelesen",
+      "Trainiert Modelle"
+     ],
+     "beats": [
+      "speichert",
+      "lesen eine Stichprobe",
+      "trainiert Modelle"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s07",
+     "v": "quote",
+     "say": "Auf der Hilfeseite von OpenAI steht: Inhalte bei Einzelpaketen dürfen zum Training der Modelle genutzt werden.",
+     "tag": "OPENAI-HILFESEITE",
+     "text": "Einzelpakete: Training möglich, außer du widersprichst.",
+     "beats": [
+      "Hilfeseite von OpenAI",
       "Einzelpaketen",
-      "widersprechen"
+      "Training"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s08",
+     "v": "stat",
+     "say": "Um das zu stoppen, schaltest du es selbst aus. Das ist keine einmalige Wahl bei der Anmeldung.",
+     "value": "SELBST AUS",
+     "label": "bei Einzelpaketen schaltest du es selbst aus",
+     "beats": [
+      "schaltest du es selbst aus",
+      "einmalige Wahl",
+      "Anmeldung"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s09",
      "v": "compare",
-     "say": "Nicht jedes Paket ist gleich. Dieselbe Seite sagt: Inhalte von Business-, Enterprise- und API-Kunden werden standardmäßig nicht zur Verbesserung der Modelle genutzt. Private Pakete funktionieren anders, das Konto zählt also.",
-     "title": "GLEICHER CHATBOT, ANDERE REGELN",
+     "say": "Die Pakete unterscheiden sich. Dieselbe Seite sagt: Business-, Enterprise- und API-Inhalte trainieren standardmäßig keine Modelle.",
+     "title": "GLEICHER BOT, ANDERE REGELN",
      "left": {
-      "title": "Private Pakete",
+      "title": "Privatpakete",
       "items": [
        "Training möglich",
        "Du widersprichst",
@@ -112,61 +192,102 @@
      "right": {
       "title": "Business und API",
       "items": [
-       "Standard: nicht genutzt",
-       "Vertrag regelt es",
+       "Standard: kein Training",
+       "Per Vertrag geregelt",
        "Admin fragen"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Private",
-      "Business"
+      "unterscheiden sich",
+      "Business",
+      "standardmäßig"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
-     "v": "stat",
-     "say": "Googles Seite ist beim Thema Menschen deutlich. Prüfer, auch geschulte Dienstleister, lesen einen Teil der Chats. Gib nichts ein, was sie nicht sehen sollen.",
-     "value": "ECHTE MENSCHEN",
-     "label": "können einen Teil der Chats lesen",
+     "id": "s10",
+     "v": "flow",
+     "say": "Prüfe also, in welchem Konto du angemeldet bist. Privat heißt eigene Einstellung, Arbeit heißt den Admin fragen.",
+     "title": "WELCHES KONTO?",
+     "nodes": [
+      "Welches Konto?",
+      "Privat: prüfen",
+      "Arbeit: Admin"
+     ],
+     "caption": "Das Konto bestimmt die Regeln",
      "beats": [
+      "angemeldet",
+      "eigene Einstellung",
+      "Admin fragen"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s11",
+     "v": "stat",
+     "say": "Googles Seite ist deutlich. Prüfer, auch geschulte Dienstleister, lesen einen Teil der Chats.",
+     "value": "ECHTE MENSCHEN",
+     "label": "lesen einen Teil der Chats",
+     "beats": [
+      "deutlich",
       "Prüfer",
-      "lesen"
+      "Teil der Chats"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s12",
      "v": "quote",
-     "say": "Im Datenschutz-Center von Claude steht: Chats können für das Training genutzt werden, wenn die Einstellung zur Modellverbesserung an ist oder wenn ein Chat für eine Sicherheitsprüfung markiert wurde.",
-     "tag": "DATENSCHUTZ-CENTER VON CLAUDE",
-     "text": "Zwei Wege hinein: Einstellung an oder Sicherheitsmarkierung.",
+     "say": "Googles Rat ist einfach: Gib nichts ein, was ein Prüfer nicht sehen soll.",
+     "tag": "GEMINI-HILFESEITE (SINNGEMÄSS)",
+     "text": "Nichts, was ein Prüfer nicht sehen soll.",
      "beats": [
-      "Einstellung",
-      "markiert"
+      "Googles Rat",
+      "Gib nichts ein",
+      "Prüfer nicht sehen"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s13",
+     "v": "points",
+     "say": "Claudes Datenschutzseite nennt zwei Wege ins Training: Die Modellverbesserung ist an, oder eine Sicherheitsmarkierung.",
+     "title": "ZWEI WEGE INS TRAINING",
+     "items": [
+      "Modellverbesserung: an",
+      "Sicherheitsprüfung markiert"
+     ],
+     "beats": [
+      "zwei Wege",
+      "Modellverbesserung",
+      "Sicherheitsmarkierung"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
     },
     {
+     "id": "s14",
      "v": "flow",
-     "say": "So sieht der Weg eines eingefügten Textes aus. Du fügst ein, er wird gespeichert, und deine Einstellungen entscheiden den Rest. Jeder Anbieter nennt sie anders, und die Menüs ändern sich oft.",
+     "say": "So wandert ein Einfügen: Du fügst ein, es wird gespeichert, und deine Einstellungen entscheiden den Rest.",
      "title": "DER WEG EINES TEXTES",
      "nodes": [
       "Du fügst ein",
-      "Er wird gespeichert",
-      "Einstellungen entscheiden"
+      "Wird gespeichert",
+      "Einstellung zählt"
      ],
      "caption": "Öffne die Seite deines Anbieters",
      "beats": [
-      "fügst",
-      "gespeichert",
-      "Einstellungen"
+      "Du fügst ein",
+      "wird gespeichert",
+      "Einstellungen entscheiden"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s15",
      "v": "terminal",
-     "say": "Zum Selbstprüfen öffne die Datenschutzseite deines Anbieters. Suche nach drei Wörtern: Training, Verlauf und Aufbewahrung. Schreib die drei Antworten auf einen Zettel.",
-     "title": "MIT 3 WÖRTERN PRÜFEN",
+     "say": "Prüf es selbst. Öffne die Datenschutzseite deines Anbieters und suche drei Wörter: Training, Verlauf, Menschen.",
+     "title": "PRÜFE MIT 3 WÖRTERN",
      "nodes": [
       "Training",
       "Verlauf",
@@ -174,12 +295,12 @@
      ],
      "caption": "Drei Fragen, drei Antworten",
      "beats": [
-      "Training",
-      "Verlauf",
-      "Aufbewahrung"
+      "Prüf es selbst",
+      "drei Wörter",
+      "Menschen"
      ],
      "term": {
-      "title": "Anbieterseite durchsuchen",
+      "title": "Seite des Anbieters durchsuchen",
       "cwd": "~",
       "lines": [
        {
@@ -198,319 +319,437 @@
    ]
   },
   {
-   "title": "Die zwei Schalter",
+   "title": "Frage 2: Welche Schalter helfen?",
    "scenes": [
     {
+     "id": "s16",
+     "v": "points",
+     "say": "Zwei Schalter leisten das Meiste. Schalter eins schaltet das Training aus. Schalter zwei ist ein temporärer Chat.",
+     "title": "DIE ZWEI SCHALTER",
+     "items": [
+      "1: Training aus",
+      "2: Temporärer Chat"
+     ],
+     "beats": [
+      "Zwei Schalter",
+      "Training aus",
+      "temporärer Chat"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s17",
      "v": "terminal",
-     "say": "Schalter eins: Training ausschalten. In ChatGPT öffnest du Einstellungen, dann Datenkontrollen, und schaltest »Das Modell für alle verbessern« aus. Menünamen ändern sich, prüfe also die Anbieterseite.",
+     "say": "Schalter eins in ChatGPT: Öffne Einstellungen, dann Datenkontrolle, und schalte Modell für alle verbessern aus.",
      "title": "SCHALTER 1: TRAINING AUS",
      "nodes": [
-      "Einstellungen öffnen",
-      "Datenkontrollen",
+      "Einstellungen",
+      "Datenkontrolle",
       "Ausschalten"
      ],
      "caption": "Menüs ändern sich: Seite prüfen",
      "beats": [
       "Einstellungen",
-      "Datenkontrollen",
-      "aus"
+      "Datenkontrolle",
+      "verbessern aus"
      ],
      "term": {
       "title": "Pfad laut Hilfeseite",
       "cwd": "~",
       "lines": [
        {
-        "out": "Settings"
+        "out": "Einstellungen"
        },
        {
-        "out": "  → Data controls"
+        "out": "  → Datenkontrolle"
        },
        {
-        "out": "    Improve the model for everyone: Off"
+        "out": "    Modell für alle verbessern: Aus"
        }
       ]
      },
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s18",
+     "v": "stat",
+     "say": "Menünamen können sich ändern, also prüfe das Datum. Wir haben diese Hilfeseiten im Dezember zweitausendsechsundzwanzig geprüft.",
+     "value": "DEZ 2026",
+     "label": "da haben wir die Hilfeseiten geprüft",
+     "beats": [
+      "Menünamen",
+      "prüfe das Datum",
+      "Dezember"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s19",
      "v": "points",
-     "say": "Schalter zwei ist der temporäre Chat, und er braucht nur einen Klick. Laut OpenAI landet er nicht im Verlauf, erzeugt keine Erinnerungen und wird nicht zur Modellverbesserung genutzt, solange er temporär bleibt.",
+     "say": "Schalter zwei braucht einen Klick. Laut OpenAI landet ein temporärer Chat nicht im Verlauf, erzeugt keine Erinnerungen und trainiert nicht.",
      "title": "SCHALTER 2: TEMPORÄRER CHAT",
      "items": [
       "Nicht im Verlauf",
       "Keine neuen Erinnerungen",
-      "Nicht zum Training"
+      "Kein Modelltraining"
      ],
      "beats": [
-      "Verlauf",
-      "Erinnerungen",
-      "Modellverbesserung"
+      "einen Klick",
+      "keine Erinnerungen",
+      "trainiert nicht"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
     },
     {
+     "id": "s20",
      "v": "compare",
-     "say": "Andere Anbieter haben dieselbe Idee unter anderem Namen, such sie vor einem heiklen Chat. Claude nennt es Inkognito-Chat und sagt, er wird nie zur Verbesserung von Claude genutzt. Gemini sagt, temporäre Chats werden nicht zum Training genutzt. Namen und Menüs unterscheiden sich, schau in jede App.",
+     "say": "Andere nennen es anders. Claude hat Inkognito-Chats, die nie zur Verbesserung dienen. Gemini hat temporäre Chats ohne Training.",
      "title": "GLEICHE IDEE, ANDERE NAMEN",
      "left": {
       "title": "Claude",
       "items": [
        "Inkognito-Chat",
        "Nicht zur Verbesserung",
-       "In der App suchen"
+       "In der App finden"
       ]
      },
      "right": {
       "title": "Gemini",
       "items": [
        "Temporärer Chat",
-       "Nicht zum Training",
-       "In der App suchen"
+       "Kein Training",
+       "In der App finden"
       ]
      },
      "bad_left": false,
      "beats": [
+      "anders",
       "Inkognito",
-      "temporäre"
+      "temporäre Chats"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
     },
     {
+     "id": "s21",
      "v": "stat",
-     "say": "Aber temporär heißt nicht unsichtbar. OpenAI sagt, eine Kopie kann aus Sicherheitsgründen begrenzt lange aufbewahrt werden. Auch Gemini behält temporäre Chats eine Weile bei deinem Konto.",
-     "value": "TEMPORÄR IST NICHT UNSICHTBAR",
-     "label": "kann aus Sicherheitsgründen noch eine Weile bleiben",
+     "say": "Aber temporär heißt nicht unsichtbar. OpenAI sagt, eine Kopie kann aus Sicherheitsgründen kurz bleiben.",
+     "value": "TEMPORÄR ≠ UNSICHTBAR",
+     "label": "eine Kopie bleibt evtl. kurz erhalten",
      "beats": [
-      "unsichtbar",
+      "nicht unsichtbar",
+      "eine Kopie",
       "Sicherheitsgründen"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
     },
     {
+     "id": "s22",
+     "v": "quote",
+     "say": "Google sagt dasselbe über Gemini: Temporäre Chats bleiben eine Weile bei deinem Konto.",
+     "tag": "GEMINI-HILFESEITE (SINNGEMÄSS)",
+     "text": "Temporäre Chats bleiben eine Weile.",
+     "beats": [
+      "dasselbe über Gemini",
+      "deinem Konto",
+      "eine Weile"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s23",
      "v": "flow",
-     "say": "Wie wählst du also? Frag zuerst: Ist es heikel? Dann nimm einen temporären Chat und entferne die Namen. Ist es Arbeit, frag deine Administration. Ist es öffentlicher Text, genügt ein normaler Chat.",
-     "title": "EINE SCHNELLE 3-WEGE-WAHL",
+     "say": "Wie wählst du? Sensibel heißt temporärer Chat. Eine Arbeitsdatei heißt Admin fragen. Öffentlicher Text heißt normaler Chat.",
+     "title": "3 WEGE ZUR WAHL",
      "nodes": [
-      "Heikel: temporärer Chat",
-      "Arbeitsdatei: Admin fragen",
-      "Öffentlich: normaler Chat"
+      "Sensibel: temporär",
+      "Arbeit: Admin",
+      "Öffentlich: normal"
      ],
      "caption": "Unsere eigene Faustregel",
      "beats": [
-      "heikel",
-      "Arbeit",
-      "öffentlicher"
+      "Sensibel",
+      "Arbeitsdatei",
+      "Öffentlicher Text"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
     }
    ]
   },
   {
-   "title": "Tiefer: das Kleingedruckte",
+   "title": "Frage 3: Was steht im Kleingedruckten?",
    "scenes": [
     {
+     "id": "s24",
      "v": "quote",
-     "say": "Daumen hoch und runter haben einen Haken. OpenAI sagt, Feedback kann das ganze Gespräch trotzdem zum Training senden, auch wenn du die Einstellung ausgeschaltet hast.",
+     "say": "Daumen hoch und runter haben einen Haken. Laut OpenAI kann Feedback den ganzen Chat zum Training senden.",
      "tag": "DER FEEDBACK-HAKEN",
-     "text": "Ein Daumen-Klick kann deine Wahl aushebeln.",
+     "text": "Feedback kann den ganzen Chat senden.",
      "beats": [
+      "Daumen hoch und runter",
       "Feedback",
-      "ganze"
+      "ganzen Chat"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
      "layer": "expert"
     },
     {
+     "id": "s25",
      "v": "stat",
-     "say": "Laut Claude-Seite wird Feedback von deiner Nutzer-ID getrennt, kann aber trotzdem zum Training dienen. Ein Feedback-Klick ist eine Entscheidung zum Teilen, triff sie also mit Absicht.",
-     "value": "FEEDBACK",
-     "label": "von deiner ID getrennt, kann trotzdem trainieren",
+     "say": "Das kann auch bei ausgeschaltetem Training passieren. Ein Klick auf einen Daumen kann deine Wahl überstimmen.",
+     "value": "1 KLICK",
+     "label": "Feedback kann die Trainings-Einstellung übergehen",
      "beats": [
-      "Feedback",
-      "Teilen"
+      "ausgeschaltetem Training",
+      "Ein Klick",
+      "überstimmen"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+     "layer": "expert"
+    },
+    {
+     "id": "s26",
+     "v": "points",
+     "say": "Laut Claude wird Feedback von deiner Nutzer-ID entkoppelt, kann aber trotzdem fürs Training genutzt werden.",
+     "title": "CLAUDE UND FEEDBACK",
+     "items": [
+      "Von deiner ID entkoppelt",
+      "Kann trotzdem trainieren",
+      "Klicke mit Absicht"
+     ],
+     "beats": [
+      "entkoppelt",
+      "Nutzer-ID",
+      "trotzdem fürs Training"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
      "layer": "expert"
     },
     {
+     "id": "s27",
      "v": "compare",
-     "say": "Auch Speichern ändert die Regeln. OpenAI sagt: Sobald du einen temporären Chat speicherst, gilt wieder deine Einstellung zur Modellverbesserung.",
+     "say": "Speichern ändert die Regeln. Laut OpenAI gilt dann wieder deine Einstellung zur Modellverbesserung.",
      "title": "SPEICHERN ÄNDERT DIE REGELN",
      "left": {
       "title": "Solange temporär",
       "items": [
        "Nicht im Verlauf",
-       "Nicht zum Training",
+       "Kein Training",
        "Keine neuen Erinnerungen"
       ]
      },
      "right": {
       "title": "Nach dem Speichern",
       "items": [
-       "Wird ein normaler Chat",
+       "Ein normaler Chat",
        "Deine Einstellung gilt",
        "Erscheint im Verlauf"
       ]
      },
      "bad_left": false,
      "beats": [
-      "speicherst",
-      "Einstellung"
+      "Speichern",
+      "ändert die Regeln",
+      "gilt dann wieder"
      ],
      "src": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
      "layer": "expert"
     },
     {
+     "id": "s28",
      "v": "points",
-     "say": "Und Konnektoren? Laut Claude-Seite sind Rohinhalte aus Konnektoren ausgenommen, es sei denn, du kopierst sie selbst in den Chat. Das Einfügen ist die Entscheidung.",
-     "title": "DAS EINFÜGEN IST DIE LÜCKE",
+     "say": "Und Konnektoren? Laut Claude bleibt roher Konnektor-Inhalt außen vor, außer du kopierst ihn in den Chat.",
+     "title": "KONNEKTOREN",
      "items": [
       "Konnektor-Daten: ausgenommen",
-      "In den Chat kopiert: zählt",
-      "Dein Einfügen entscheidet"
+      "In Chat kopiert: zählt"
      ],
      "beats": [
       "Konnektoren",
-      "kopierst",
-      "Einfügen"
+      "außen vor",
+      "kopierst ihn"
      ],
      "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
      "layer": "expert"
     },
     {
-     "v": "stat",
-     "say": "Ein Schalter ist keine Zeitmaschine. Googles Seite sagt: Wer das Training ausschaltet, stoppt es für künftige Chats. Für bereits gesendete Chats lies die Anbieterseite.",
-     "value": "KÜNFTIGE",
-     "label": "ein Schalter gilt nur für neue Chats",
+     "id": "s29",
+     "v": "quote",
+     "say": "Also ist das Einfügen selbst der Entscheidungspunkt. Was du in das Feld kopierst, zählt.",
+     "tag": "DIE LECKSTELLE",
+     "text": "Das Einfügen entscheidet.",
      "beats": [
-      "künftige",
-      "gesendete"
+      "Einfügen selbst",
+      "Entscheidungspunkt",
+      "zählt"
+     ],
+     "src": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+     "layer": "expert"
+    },
+    {
+     "id": "s30",
+     "v": "stat",
+     "say": "Ein Schalter ist keine Zeitmaschine. Laut Google gilt Training aus nur für künftige Chats, nicht für frühere.",
+     "value": "NUR ZUKÜNFTIG",
+     "label": "ein Schalter gilt für neue Chats",
+     "beats": [
+      "Zeitmaschine",
+      "Training aus",
+      "künftige Chats"
      ],
      "src": "https://support.google.com/gemini/answer/13594961",
      "layer": "expert"
     },
     {
-     "v": "quote",
-     "say": "Ein ehrlicher Hinweis: Das ist keine Rechtsberatung, und Richtlinien ändern sich. Nimm jedes Detail als Anlass, die Anbieterseite zu öffnen, nicht als Ersatz dafür. Achte auch auf das Datum der Seite.",
-     "tag": "GRENZEN DIESES VIDEOS",
-     "text": "Richtlinien ändern sich. Anbieterseite prüfen.",
-     "beats": [
-      "Rechtsberatung",
-      "ändern"
+     "id": "s31",
+     "v": "flow",
+     "say": "Und Löschen ist nicht das Ende. Google sagt, von Prüfern gesehene Chats können nach dem Löschen bleiben.",
+     "title": "LÖSCHEN IST NICHT DAS ENDE",
+     "nodes": [
+      "Prüfer liest mit",
+      "Du löschst",
+      "Kopie kann bleiben"
      ],
-     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
-     "layer": "expert"
-    },
-    {
-     "v": "stat",
-     "say": "Zur Aufbewahrung sagt Googles Seite: Chats, die Prüfer angesehen haben, können auch nach dem Löschen bleiben. Und den Verlauf auszuschalten löscht nicht alles auf einmal.",
-     "value": "LÖSCHEN IST NICHT DAS ENDE",
-     "label": "ein geprüfter Chat kann dein Löschen überdauern",
+     "caption": "Lies den Abschnitt zur Aufbewahrung",
      "beats": [
       "Löschen",
+      "von Prüfern gesehene",
       "bleiben"
      ],
      "src": "https://support.google.com/gemini/answer/13594961",
+     "layer": "expert"
+    },
+    {
+     "id": "s32",
+     "v": "quote",
+     "say": "Ein ehrlicher Hinweis: Das ist keine Rechtsberatung, und Richtlinien ändern sich. Öffne die Anbieterseite und prüfe das Datum.",
+     "tag": "GRENZEN DIESES VIDEOS",
+     "text": "Richtlinien ändern sich. Anbieterseite prüfen.",
+     "beats": [
+      "ehrlicher Hinweis",
+      "Rechtsberatung",
+      "prüfe das Datum"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
      "layer": "expert"
     }
    ]
   },
   {
-   "title": "Die Checkliste mit 5 Punkten",
+   "title": "Frage 4: Was bleibt aus dem Chat?",
    "scenes": [
     {
-     "v": "flow",
-     "say": "Hier ist die Checkliste. Fünf Dinge gehören nicht in einen Chatbot, dazu eine Gewohnheit: echte Angaben durch Platzhalter ersetzen. Wir gehen sie einzeln durch, und jeder Punkt ist in zehn Sekunden gemerkt.",
-     "title": "5 PUNKTE, 1 GEWOHNHEIT",
-     "nodes": [
-      "Zugänge und Codes",
-      "Ausweise und Geld",
-      "Daten anderer Menschen"
+     "id": "s33",
+     "v": "points",
+     "say": "Fünf Dinge bleiben draußen: Zugangsdaten, Ausweise und Geld, fremde Daten, Arbeitsdateien sowie Gesundheits- und Rechtsdetails.",
+     "title": "5 DINGE BLEIBEN DRAUSSEN",
+     "items": [
+      "Zugangsdaten",
+      "Ausweise, Geld",
+      "Fremde Daten",
+      "Arbeitsdateien",
+      "Gesundheit, Recht"
      ],
-     "caption": "Die letzten zwei: Arbeitsdateien, Gesundheit",
      "beats": [
-      "Fünf",
-      "Gewohnheit"
+      "Fünf Dinge",
+      "fremde Daten",
+      "Rechtsdetails"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s34",
      "v": "points",
-     "say": "Eins: Zugangsdaten. Passwörter, API-Schlüssel, Einmalcodes und Wiederherstellungsphrasen von Wallets. Ein Chatbot braucht sie nie, um dir zu helfen. Landet doch eines im Chat, gilt es als offengelegt: sofort ändern.",
+     "say": "Eins: Zugangsdaten. Passwörter, API-Schlüssel, Einmalcodes und Wallet-Wiederherstellungsphrasen. Ein Chatbot braucht sie nie.",
      "title": "PUNKT 1: ZUGANGSDATEN",
      "items": [
       "Passwörter",
       "API-Schlüssel",
       "Einmalcodes",
-      "Wallet-Wiederherstellungsphrasen"
+      "Wallet-Phrasen"
      ],
      "beats": [
       "Passwörter",
-      "Schlüssel",
       "Einmalcodes",
-      "Wiederherstellungsphrasen"
+      "braucht sie nie"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Zwei: Identität und Geld. Personalausweisnummer, Reisepassnummer, Kartennummer und Kontonummer. Keine Schreib-, Programmier- oder Planungsaufgabe braucht sie, also gibt es keinen guten Grund, sie zu teilen.",
-     "title": "PUNKT 2: AUSWEIS UND GELD",
-     "items": [
-      "Personalausweisnummer",
-      "Reisepassnummer",
-      "Kartennummer",
-      "Kontonummer"
-     ],
+     "id": "s35",
+     "v": "stat",
+     "say": "Landen Zugangsdaten trotzdem im Chat, gelten sie als offengelegt. Ändere sie sofort.",
+     "value": "OFFEN",
+     "label": "eingefügte Zugangsdaten sofort ändern",
      "beats": [
-      "Personalausweisnummer",
-      "Reisepassnummer",
-      "Kartennummer",
-      "Kontonummer"
+      "im Chat",
+      "offengelegt",
+      "sofort"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s36",
+     "v": "flow",
+     "say": "Zwei: Identität und Geld. Ausweisnummer, Reisepass, Karten- und Kontonummern. Keine Schreibaufgabe braucht sie.",
+     "title": "PUNKT 2: AUSWEISE, GELD",
+     "nodes": [
+      "Ausweis",
+      "Reisepass",
+      "Karte",
+      "Konto"
+     ],
+     "caption": "Keine Aufgabe braucht das",
+     "beats": [
+      "Identität und Geld",
+      "Reisepass",
+      "Kontonummern"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s37",
      "v": "compare",
-     "say": "Drei: Daten anderer Menschen. Die Nachricht einer Freundin, eine Kundenakte, ein Patientendetail. Sie haben nicht zugestimmt, nimm also ein ausgedachtes Beispiel.",
+     "say": "Drei: Daten anderer. Die Nachricht eines Freundes, eine Kundendatei, ein Patientendetail. Sie haben nie zugestimmt.",
      "title": "PUNKT 3: DATEN ANDERER",
      "left": {
-      "title": "Darf hinein",
+      "title": "Okay zum Einfügen",
       "items": [
        "Dein eigener Text",
-       "Ein ausgedachtes Beispiel",
+       "Ein erfundenes Beispiel",
        "Entwurf ohne Namen"
       ]
      },
      "right": {
       "title": "Bleibt draußen",
       "items": [
-       "Nachricht einer Freundin",
-       "Eine Kundenakte",
+       "Nachricht eines Freundes",
+       "Eine Kundendatei",
        "Ein Patientendetail"
       ]
      },
      "bad_left": false,
      "beats": [
-      "Freundin",
-      "ausgedachtes"
+      "Daten anderer",
+      "Kundendatei",
+      "nie zugestimmt"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s38",
      "v": "terminal",
-     "say": "Vier: Arbeitsdateien. Verträge, unveröffentlichter Code, interne Dokumente. Frag dich vor dem Einfügen drei Dinge, und prüfe, welches Tool dein Arbeitgeber erlaubt.",
+     "say": "Vier: Arbeitsdateien, etwa Verträge und unveröffentlichter Code. Stelle drei Fragen, bevor du etwas von der Arbeit einfügst.",
      "title": "PUNKT 4: ARBEITSDATEIEN",
      "nodes": [
       "Öffentlich?",
       "Erlaubt?",
       "Namen raus?"
      ],
-     "caption": "Ein Nein heißt: stopp",
+     "caption": "Ein Nein heißt stopp",
      "beats": [
-      "öffentlich",
-      "Arbeitgeber",
-      "Einfügen"
+      "Arbeitsdateien",
+      "unveröffentlichter Code",
+      "drei Fragen"
      ],
      "term": {
       "title": "drei Fragen vor dem Einfügen",
@@ -530,30 +769,49 @@
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s39",
      "v": "points",
-     "say": "Fünf: Gesundheits- und Rechtsdaten mit deinem Namen. Wenn du fragen musst, lass Namen, Geburtsdatum und Adresse weg, und denk daran: Ein Chatbot ersetzt weder Ärztin noch Anwalt.",
+     "say": "Fünf: Gesundheits- und Rechtsdetails mit deinem Namen. Lass vor der Frage Namen, Geburtsdatum und Adresse weg.",
      "title": "PUNKT 5: GESUNDHEIT, RECHT",
      "items": [
-      "Akten mit deinem Namen",
-      "Geburtsdatum",
-      "Falldetails",
-      "Ohne Namen fragen"
+      "Gesundheitsdaten",
+      "Details zum Rechtsfall",
+      "Name, Geburtsdatum, Adresse weg"
      ],
      "beats": [
-      "Gesundheits",
-      "Namen",
+      "Gesundheits- und Rechtsdetails",
+      "deinem Namen",
       "Geburtsdatum"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
+     "id": "s40",
+     "v": "quote",
+     "say": "Und denk daran: Ein Chatbot ersetzt bei solchen Fragen weder Ärztin noch Anwalt.",
+     "tag": "ZUR ERINNERUNG",
+     "text": "Kein Arzt. Kein Anwalt.",
+     "beats": [
+      "denk daran",
+      "Ärztin",
+      "Anwalt"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
+  },
+  {
+   "title": "Frage 5: Welche Gewohnheit hilft?",
+   "scenes": [
+    {
+     "id": "s41",
      "v": "compare",
-     "say": "Jetzt die Gewohnheit: Ersetze echte Angaben vor dem Einfügen durch Platzhalter. Der Chatbot kann Aufbau und Wortwahl trotzdem verbessern, und die echten Namen bleiben bei dir.",
-     "title": "GEWOHNHEIT: PLATZHALTER",
+     "say": "Die Gewohnheit: Tausche echte Angaben vor dem Einfügen gegen Platzhalter. Der Text wird besser, die Namen bleiben zu Hause.",
+     "title": "DIE GEWOHNHEIT: PLATZHALTER",
      "left": {
       "title": "Vorher",
       "items": [
-       "Sehr geehrte Frau Müller",
+       "Hallo Frau Tran",
        "Rechnung 4471",
        "Echte Wohnadresse"
       ]
@@ -561,7 +819,7 @@
      "right": {
       "title": "Nachher",
       "items": [
-       "Sehr geehrte [KUNDIN]",
+       "Hallo [KUNDIN]",
        "Rechnung [NUMMER]",
        "[ADRESSE]"
       ]
@@ -569,38 +827,24 @@
      "bad_left": true,
      "beats": [
       "Platzhalter",
-      "Namen"
+      "Text wird besser",
+      "Namen bleiben zu Hause"
      ],
      "src": "https://support.google.com/gemini/answer/13594961"
     },
     {
-     "v": "points",
-     "say": "Dazu unser eigener 10-Sekunden-Test vor jedem Einfügen. Er ist eine Gewohnheit, keine Regel eines Anbieters. Wäre es okay, wenn ein Fremder das liest? Wen träfe es, wenn es herauskäme? Ginge auch ein Platzhalter?",
-     "title": "DER 10-SEKUNDEN-TEST",
-     "items": [
-      "Fremder liest mit: okay?",
-      "Käme es raus: wen trifft es?",
-      "Ginge ein Platzhalter?"
-     ],
-     "beats": [
-      "Fremder",
-      "herauskäme",
-      "Platzhalter"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
+     "id": "s42",
      "v": "terminal",
-     "say": "So sieht ein bereinigter Prompt aus. Statt die ganze E-Mail einzufügen, schreibst du: Formuliere diesen Brief höflicher, und fügst die Fassung mit Lücken ein. Die echten Namen trägst du danach auf deinem eigenen Gerät wieder ein.",
+     "say": "Schreibe die Bitte: Mach diesen Brief höflicher. Füge dann die Fassung mit Lücken ein, etwa Kunde und Nummer.",
      "title": "EIN BEREINIGTER PROMPT",
      "nodes": [
-      "Auftrag schreiben",
-      "Lücken einfügen",
-      "Namen später eintragen"
+      "Bitte schreiben",
+      "Lücken einfügen"
      ],
-     "caption": "Der Bot verbessert Wortwahl, echte Namen bleiben bei dir",
+     "caption": "Keine echten Namen drin",
      "beats": [
-      "Brief",
+      "Schreibe die Bitte",
+      "höflicher",
       "Lücken"
      ],
      "term": {
@@ -608,16 +852,61 @@
       "cwd": "~",
       "lines": [
        {
-        "cmd": "Formuliere diesen Brief höflicher:"
+        "cmd": "Mach diesen Brief höflicher:"
        },
        {
-        "out": "Sehr geehrte [KUNDIN], Rechnung [NUMMER] von [FIRMA]"
-       },
-       {
-        "out": "→ echte Namen später am eigenen Gerät eintragen"
+        "out": "Hallo [KUNDIN], Rechnung [NUMMER] von [FIRMA]"
        }
       ]
      },
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s43",
+     "v": "flow",
+     "say": "Kommt die Antwort zurück, setze die echten Namen selbst ein, auf deinem eigenen Gerät. Das ist die ganze Gewohnheit.",
+     "title": "SPÄTER EINSETZEN",
+     "nodes": [
+      "Bitte schreiben",
+      "Lücken einfügen",
+      "Am Gerät ergänzen"
+     ],
+     "caption": "Echte Namen bleiben bei dir",
+     "beats": [
+      "Antwort zurück",
+      "echten Namen",
+      "ganze Gewohnheit"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s44",
+     "v": "points",
+     "say": "Dazu unser eigener Zehn-Sekunden-Test. Wäre es für Fremde okay? Wen trifft ein Leck? Würde ein Platzhalter reichen?",
+     "title": "DER 10-SEKUNDEN-TEST",
+     "items": [
+      "Fremde lesen mit: okay?",
+      "Bei Leck: wen trifft es?",
+      "Reicht ein Platzhalter?"
+     ],
+     "beats": [
+      "Zehn-Sekunden-Test",
+      "Wen trifft ein Leck",
+      "Platzhalter"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s45",
+     "v": "stat",
+     "say": "Am Anfang gingen drei private Angaben raus. Mit Platzhaltern verlassen null echte Angaben dein Gerät.",
+     "value": "3 → 0",
+     "label": "echte Angaben eingefügt, vorher und nachher",
+     "beats": [
+      "drei private Angaben",
+      "Platzhaltern",
+      "null"
+     ],
      "src": "https://support.google.com/gemini/answer/13594961"
     }
    ]
@@ -626,129 +915,166 @@
    "title": "Heute umsetzen",
    "scenes": [
     {
+     "id": "s46",
      "v": "flow",
-     "say": "Mach das heute, angenommen in 10 Minuten. Öffne deine Dateneinstellungen, schalte das Training aus und nimm für alles Heikle einen temporären Chat. Dann sag einer Freundin oder einem Kollegen, dass er dasselbe tun soll.",
+     "say": "Mach das heute, in angenommenen zehn Minuten: Datenschutz-Einstellungen öffnen, Training ausschalten, temporären Chat testen.",
      "title": "10 MINUTEN HEUTE",
      "nodes": [
-      "Dateneinstellungen öffnen",
-      "Training ausschalten",
-      "Heikles im temporären Chat"
+      "Einstellungen öffnen",
+      "Training aus",
+      "Temporär testen"
      ],
-     "caption": "Die Minuten sind angenommen",
+     "caption": "Die Minuten sind unsere Annahme",
      "beats": [
-      "Dateneinstellungen",
-      "aus",
-      "temporären"
+      "zehn Minuten",
+      "Training ausschalten",
+      "temporären Chat"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s47",
      "v": "compare",
-     "say": "Zwei Gruppen von Gewohnheiten. Die hilfreichen: Einstellungen prüfen, temporären Chat nutzen, Namen durch Lücken ersetzen. Die riskanten: erst einfügen, dann denken, Feedback großzügig klicken und das private Konto für die Arbeit nutzen.",
-     "title": "HILFREICH UND RISKANT",
+     "say": "Gute Gewohnheiten: Einstellungen prüfen, temporärer Chat, Namen durch Lücken ersetzen. Riskante: erst einfügen, Feedback wild klicken.",
+     "title": "GUTE UND RISKANTE GEWOHNHEITEN",
      "left": {
-      "title": "Hilfreiche Gewohnheiten",
+      "title": "Gute Gewohnheiten",
       "items": [
        "Einstellungen prüfen",
        "Temporärer Chat",
-       "Namen durch Lücken"
+       "Namen durch Lücken ersetzt"
       ]
      },
      "right": {
       "title": "Riskante Gewohnheiten",
       "items": [
        "Erst einfügen, dann denken",
-       "Feedback großzügig klicken",
-       "Privates Konto für Arbeit"
+       "Wild Feedback klicken",
+       "Privatkonto für Arbeit"
       ]
      },
      "bad_left": false,
      "beats": [
-      "hilfreichen",
-      "riskanten"
+      "Gute Gewohnheiten",
+      "Riskante",
+      "Feedback wild klicken"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     },
     {
+     "id": "s48",
      "v": "points",
-     "say": "Und dein Arbeitskonto? Business-Pakete haben andere Standards. Frag deine Administration, bevor du etwas von der Arbeit einfügst. Kann niemand antworten, behandle den Chat wie öffentlich.",
+     "say": "Bei einem Arbeitskonto sind die Standards anders. Frag zuerst den Admin, und weiß es niemand, füge es nicht ein.",
      "title": "DEIN ARBEITSKONTO",
      "items": [
-      "Standards weichen ab",
-      "Administration fragen",
-      "Unsicher heißt: nicht einfügen"
+      "Standards sind anders",
+      "Admin fragen",
+      "Unsicher: nicht einfügen"
      ],
      "beats": [
-      "Business",
-      "Administration"
-     ],
-     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
-    },
-    {
-     "v": "flow",
-     "say": "Kurz gesagt: Chats können gespeichert, von Prüfern stichprobenartig gelesen und zum Training genutzt werden. Zwei Schalter helfen, und fünf Dinge bleiben aus dem Chatfenster draußen.",
-     "title": "FAZIT",
-     "nodes": [
-      "Gespeichert, gelesen, trainiert",
-      "Zwei Schalter",
-      "Fünf Dinge bleiben draußen"
-     ],
-     "caption": "Prüfe die Seite deines Anbieters",
-     "beats": [
-      "gespeichert",
-      "Schalter",
-      "Fünf"
-     ],
-     "src": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
-     "v": "points",
-     "say": "Wo ist der Mietvertrag also gelandet? Vielleicht gespeichert, vielleicht gelesen, vielleicht trainiert. Jetzt kannst du es prüfen. Probier es jetzt: Öffne die Dateneinstellungen eines Chatbots und leg den Schalter um.",
-     "title": "JETZT TESTEN",
-     "items": [
-      "Dateneinstellungen öffnen",
-      "Training ausschalten",
-      "Temporären Chat testen",
-      "Namen durch Platzhalter"
-     ],
-     "beats": [
-      "Mietvertrag",
-      "prüfen",
-      "Schalter"
+      "Arbeitskonto",
+      "Frag zuerst den Admin",
+      "füge es nicht ein"
      ],
      "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
     }
    ]
+  },
+  {
+   "title": "Ab jetzt weißt du, was sicher ist",
+   "scenes": [
+    {
+     "id": "s49",
+     "v": "quote",
+     "say": "Nächste Folge: Warum erfindet KI Dinge? Abonniere, damit du sie nicht verpasst.",
+     "tag": "NÄCHSTE FOLGE",
+     "text": "Weiter: Warum erfindet KI Dinge?",
+     "beats": [
+      "Nächste Folge",
+      "erfindet KI Dinge",
+      "Abonniere"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s50",
+     "v": "flow",
+     "say": "Zum Abschluss: Chats können gespeichert, gelesen und fürs Training genutzt werden. Zwei Schalter helfen, fünf Dinge bleiben draußen.",
+     "title": "ZUSAMMENFASSUNG",
+     "nodes": [
+      "Gespeichert, gelesen",
+      "Zwei Schalter",
+      "Fünf Dinge raus"
+     ],
+     "caption": "Prüfe die Seite deines Anbieters",
+     "beats": [
+      "Zum Abschluss",
+      "Zwei Schalter",
+      "fünf Dinge"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+     "id": "s51",
+     "v": "points",
+     "say": "Probier es jetzt: Öffne die Datenschutz-Einstellungen eines Chatbots, schalte das Training aus und nutze Platzhalter.",
+     "title": "JETZT AUSPROBIEREN",
+     "items": [
+      "Einstellungen öffnen",
+      "Training ausschalten",
+      "Platzhalter nutzen"
+     ],
+     "beats": [
+      "Probier es jetzt",
+      "Training aus",
+      "Platzhalter"
+     ],
+     "src": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance"
+    },
+    {
+     "id": "s52",
+     "v": "quote",
+     "say": "Drei private Angaben gingen in ein Einfügen; nächstes Mal bringen zwei Schalter und Platzhalter das auf null.",
+     "tag": "FAZIT",
+     "text": "3 Angaben rein, 0 nötig.",
+     "beats": [
+      "Drei private Angaben",
+      "nächstes Mal",
+      "null"
+     ],
+     "src": "https://support.google.com/gemini/answer/13594961"
+    }
+   ]
   }
  ],
- "format": "teardown",
+ "format": "qa",
  "value_types": [
   "decision_framework",
   "pitfalls",
   "runnable_code",
   "checklist"
  ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "disclosure": "Dieses Video nutzt eine KI-generierte (synthetische) Stimme und per Code erstellte Grafiken; Fakten wurden anhand der verlinkten Quellen geprüft. Als Annahme markierte Zahlen sind Illustrationen.",
  "sources": [
   {
    "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
    "verified": "2026-12-06",
-   "claim": "OpenAI: Einzelpakete können trainieren, Widerspruch, Feedback-Hinweis, Standards für Business und API"
+   "claim": "OpenAI: individual plans may train, how to opt out, feedback caveat, business and API defaults"
   },
   {
    "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
    "verified": "2026-12-06",
-   "claim": "OpenAI: temporäre Chats nicht im Verlauf oder Training, solange temporär; Speichern wendet deine Einstellung an"
+   "claim": "OpenAI: temporary chats not in history or training while temporary; saving applies your setting"
   },
   {
    "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
    "verified": "2026-12-06",
-   "claim": "Claude: Einstellung zur Modellverbesserung, Inkognito-Chats, Sicherheitsmarkierung, Feedback, Konnektoren"
+   "claim": "Claude: Model Improvement setting, incognito chats, safety flags, feedback, connectors"
   },
   {
    "url": "https://support.google.com/gemini/answer/13594961",
    "verified": "2026-12-06",
-   "claim": "Gemini: Prüfer lesen einen Teil, temporäre Chats, Training aus gilt für künftige Chats"
+   "claim": "Gemini: reviewers read a subset, temporary chats, turning training off covers future chats"
   }
  ],
  "native_review": false
