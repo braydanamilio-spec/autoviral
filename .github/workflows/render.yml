@@ -76,8 +76,10 @@ jobs:
           )"
           read -r TORCH PIP <<< "$D"
           python3 -m venv --system-site-packages /tmp/voice && echo /tmp/voice/bin >> "$GITHUB_PATH"
-          if [ "$TORCH" = 1 ]; then /tmp/voice/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
-          /tmp/voice/bin/pip install -q $PIP faster-whisper pillow numpy
+          # pip resolution/index hiccups are transient (run 47997714430: ResolutionImpossible in 23 s, same deps passed 5 min before and after): retry, and show the reason on the run page
+          pipq() { for n in 1 2 3; do /tmp/voice/bin/pip install -q "$@" > "$RUNNER_TEMP/pip.log" 2>&1 && return 0; echo "pip install attempt $n failed ($*)"; tail -n 12 "$RUNNER_TEMP/pip.log"; sleep $((n * 20)); done; echo "::error title=pip install failed ($*)::$(tail -n 6 "$RUNNER_TEMP/pip.log" | tr '\n' ' ')"; exit 1; }
+          if [ "$TORCH" = 1 ]; then pipq torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
+          pipq $PIP faster-whisper pillow numpy
           case " $LANGS" in *" ja."*) /tmp/voice/bin/python -m unidic download ;; esac
       - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
