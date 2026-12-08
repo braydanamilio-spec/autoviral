@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:22:49Z",
+ "updated": "2026-12-08T05:33:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -601,13 +601,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Cara kerja jendela konteks AI (dan kenapa chat Anda makin buruk)",
-   "stage": "draft_silent",
-   "script_sha": "22ba4fc18fd72f55",
-   "run_id": "47370183155",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47370183155",
+   "stage": "final_review",
+   "script_sha": "423d7fdf2aa6333e",
+   "run_id": "47991349839",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47991349839",
    "artifact": "long-context-windows-id",
    "drafted_at": "2026-12-04T16:30:51Z",
-   "updated": "2026-12-08T05:04:25Z",
+   "updated": "2026-12-08T05:33:49Z",
    "qc": {
     "pre": {
      "score": 99.8,
@@ -620,13 +620,32 @@
      "pacing": 7.9,
      "run_id": "47987379253",
      "updated": "2026-12-08T04:57:36Z"
+    },
+    "post": {
+     "score": 94.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.908,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.932,
+      "pacing": 0.966
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-08T05:04:25Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47991349839,
     "since": "2026-12-08T05:04:25Z",
@@ -642,11 +661,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.3
+     "draft": 97.3,
+     "post": 94.6
     },
     "fails": 0,
-    "updated": "2026-12-08T05:03:21Z"
-   }
+    "updated": "2026-12-08T05:33:49Z",
+    "stored": true
+   },
+   "voiced_sha": "423d7fdf2aa6333e",
+   "voiced_at": "2026-12-08T05:33:49Z"
   },
   {
    "id": "rag.pt-BR",
