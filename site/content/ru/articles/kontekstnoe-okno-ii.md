@@ -7,7 +7,8 @@ order: 2
 resource: context
 related: tokens, caching, claude-code
 value: Формула бюджета контекста, шаблон промпта для длинных документов, самотест позиции и список типичных сбоев, всё с опорой на первоисточники.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic, Prompting best practices (long context)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: troubleshooting
 opening: mistake
 ---
@@ -134,7 +135,7 @@ opening: mistake
 
 ## Источники
 
-**Проверено: 2026-12-02.**
+**Проверено: 2026-12-06.**
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

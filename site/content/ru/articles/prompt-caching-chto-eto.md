@@ -7,7 +7,7 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Расчёт точки окупаемости по опубликованным множителям цены, корректный фрагмент cache_control и порядок поиска причин, почему кеш не срабатывает.
-verified: 2026-12-02
+verified: 2026-12-06
 sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs

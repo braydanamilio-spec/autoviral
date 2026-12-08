@@ -7,7 +7,8 @@ order: 6
 resource: agents
 related: rag, claude-code, prompts
 value: Минимальный агентный цикл с лимитом шагов, разобранный расчёт стоимости в токенах и типичные сбои безопасности со ссылками на первоисточники.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
 ---
@@ -122,7 +123,7 @@ else:
 
 ## Источники
 
-**Проверено: 2026-12-02.**
+**Проверено: 2026-12-06.**
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

@@ -7,7 +7,7 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Схема выбора, какую привычку применить первой, шаблон с разделителями для вставляемого текста, тест из пяти случаев и список типичных сбоев со ссылками на руководства вендоров.
-verified: 2026-12-02
+verified: 2026-12-06
 sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question

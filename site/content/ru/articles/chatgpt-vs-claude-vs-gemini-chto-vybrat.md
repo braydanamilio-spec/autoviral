@@ -7,7 +7,7 @@ order: 9
 related: context, prompts, free-workflow
 seo_title: ChatGPT vs Claude vs Gemini: как выбрать
 value: Таблица маршрутизации, разобранный расчёт стоимости токенов с заданными допущениями и список ловушек, которые делают тест из трёх задач быстрее и защищают его от предвзятости.
-verified: 2026-12-02
+verified: 2026-12-06
 format: head-to-head
 opening: question
 sources: Claude models overview and pricing (Anthropic docs)|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI models (API docs)|https://developers.openai.com/api/docs/models;;Gemini models|https://aistudio.google.com/docs/models;;Data controls FAQ (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Is my data used for model training? (Anthropic privacy center)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Claude plans and pricing|https://claude.com/pricing;;Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;ChatGPT plans|https://chatgpt.com/pricing;;Google AI plans (Gemini)|https://gemini.google/us/subscriptions/?hl=en

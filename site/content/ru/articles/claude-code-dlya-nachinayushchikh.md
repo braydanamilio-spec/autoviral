@@ -8,7 +8,8 @@ resource: claude-code
 related: agents, context, prompts
 seo_title: Claude Code для начинающих: первая сессия
 value: Проверенный путь установки, шаблон CLAUDE.md и правила разрешений allow и deny с порядком их приоритета.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
 ---
@@ -34,7 +35,7 @@ git switch -c claude-trial
 
 ### Этап 1. Установка и запуск (10 минут)
 
-На 2026-12-02 в [быстром старте](https://code.claude.com/docs/en/quickstart) рекомендован нативный установщик для macOS, Linux и WSL (`curl -fsSL https://claude.ai/install.sh | bash`), а также варианты через Homebrew, WinGet и для Windows. Команды меняются, так что сверьтесь со страницей перед копированием. Учтите: `curl | bash` запускает скрипт с удалённого сервера, поэтому прочитайте его заранее, если этого требует ваша политика безопасности.
+На 2026-12-06 в [быстром старте](https://code.claude.com/docs/en/quickstart) рекомендован нативный установщик для macOS, Linux и WSL (`curl -fsSL https://claude.ai/install.sh | bash`), а также варианты через Homebrew, WinGet и для Windows. Команды меняются, так что сверьтесь со страницей перед копированием. Учтите: `curl | bash` запускает скрипт с удалённого сервера, поэтому прочитайте его заранее, если этого требует ваша политика безопасности.
 
 ```
 claude --version
@@ -132,7 +133,7 @@ Claude Code работает в рамках контекстного окна, 
 
 ## Источники
 
-**Проверено: 2026-12-02.**
+**Проверено: 2026-12-06.**
 
 - [Claude Code: быстрый старт](https://code.claude.com/docs/en/quickstart)
 - [Как Claude помнит ваш проект (CLAUDE.md)](https://code.claude.com/docs/en/memory)

@@ -17,7 +17,7 @@ format: experiment
 opening: number-from-a-source
 date: 2026-12-07
 publish_at: 2026-12-07T05:00
-verified: 2026-12-05
+verified: 2026-12-06
 code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
