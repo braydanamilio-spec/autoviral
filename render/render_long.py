@@ -94,8 +94,12 @@ def title_of(c, sc, u, y=150):
 def fit_wrap(c, s, sizes, maxw, maxlines, bold=True, mono=False):
     for sz in sizes:
         f = font(sz, bold, mono); ls = wrap(c.d, s, f, maxw)
-        if len(ls) <= maxlines: return f, ls, sz
-    return f, ls, sz
+        if len(ls) <= maxlines and all(tw(c.d, l, f)[0] <= maxw for l in ls): return f, ls, sz
+    for sz in range(min(sizes) - 2, 27, -2):   # one long unbreakable word (de/fr) still wider than the box at the smallest size: shrink further instead of overflowing
+        f = font(sz, bold, mono); ls = wrap(c.d, s, f, maxw)
+        if len(ls) <= maxlines and all(tw(c.d, l, f)[0] <= maxw for l in ls): return f, ls, sz
+    f = font(sizes[-1], bold, mono); ls = wrap(c.d, s, f, maxw)
+    return f, ls, sizes[-1]
 
 def balance(c, s, f, ls):
     """Two-line titles: break where the longer line is shortest (no orphan word under a full line)."""
@@ -212,7 +216,7 @@ def s_quote(c, sc, u):
     a = A(sc, u, 0, 0)
     for si in range(len(QUOTE_SIZES)):   # biggest type whose card still fits the content zone (y 130-880)
         f, ls, _ = fit_wrap(c, sc["text"], QUOTE_SIZES[si:], W - 2 * 200 - 120, 4)
-        lh = max(int(f.size * 1.3), int(max(c.d.textbbox((0, 0), l, font=f)[3] - c.d.textbbox((0, 0), l, font=f)[1] for l in ls) * 1.1), int(c.d.textbbox((0, 0), "Ağ|ेंQy", font=f)[3] * 1.12))   # line pitch from the real ink height of these very lines (stacked Devanagari marks on CI fonts)
+        lh = max(int(f.size * 1.3), int(max(c.d.textbbox((0, 0), l, font=f)[3] - c.d.textbbox((0, 0), l, font=f)[1] for l in ls) * 1.1), int(c.d.textbbox((0, 0), "Ağ|ेंQy", font=f)[3] * 1.12), int(max(c.d.textbbox((0, 0), l, font=f)[3] for l in ls) - min(c.d.textbbox((0, 0), l, font=f)[1] for l in ls)) + 6)   # + bottom of the lowest ink minus top of the highest ink: neighbouring line boxes never touch whatever the font's bearings   # line pitch from the real ink height of these very lines (stacked Devanagari marks on CI fonts)
         if 150 + lh * len(ls) + 50 <= 700 and all(tw(c.d, l, f)[0] <= W - 2 * 200 - 120 for l in ls): break   # and no long word (de) wider than the card
     ch = max(250, 130 + lh * len(ls) + 40); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
     c.box(200, top, W - 200, top + ch, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
