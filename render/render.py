@@ -471,17 +471,18 @@ def p_hook(d, sc, t, dur):
     rows = [("user", 200, C["cyan"]), ("ai", 280, C["green"]), ("user", 160, C["cyan"]), ("ai", 0, C["red"])]
     by = cy0 + 62
     for k, (who, wd, col) in enumerate(rows):
-        ba = ease((t - 1.0 - k * .25) * 3) * a
-        h = 48
+        ba = ease((t - .45 - k * .2) * 3) * a   # the chat fills in early: half a card of empty bubbles read as a lopsided, mostly-empty frame (QC)
+        h = 52
         if wd:
             x0 = cx1 - 30 - wd if who == "user" else cx0 + 30
             box(d, x0, by, x0 + wd, by + h, col, ba, fill=col, r=16, wd=2, name=f"hook:b{k}", parent="hook:chat")
-            d.line([(x0 + 18, by + h / 2), (x0 + wd - 18, by + h / 2)], fill=mix(C["white"], ba * .8), width=4)
+            for yy_, ww_ in ((by + h * .34, wd - 36), (by + h * .68, (wd - 36) * .6)):   # two 'text' strokes per bubble
+                d.line([(x0 + 18, yy_), (x0 + 18 + ww_, yy_)], fill=mix(C["white"], ba * .9), width=7)
         else:
             x0 = cx0 + 30; ww = 150
             box(d, x0, by, x0 + ww, by + h, col, ba, fill=col, r=16, wd=2, name=f"hook:b{k}", parent="hook:chat")
             text_c(d, "...?", by + 6, font(32, True, True), C["red"], ba * (0.55 + 0.45 * math.sin(t * 6)), glow=False, cx=x0 + ww / 2)
-        by += h + 14
+        by += h + 10
     # context meter
     my = cy1 - 60
     d.text((cx0 + 30, my - 34), "context", font=font(20, False, True), fill=mix(C["dim"], a))
@@ -1184,7 +1185,7 @@ def caption_cues(S, durs, starts):
     cues = []
     for i, sc in enumerate(S["scenes"]):
         kt = sc.get("_kt") or []; a = starts[i] + (max(0.0, kt[0]["t0"] - 0.05) if kt else 0.05); b = min(starts[i] + durs[i] - 0.05, starts[i] + (kt[-1]["t1"] + 0.4 if kt else durs[i] - 0.2))
-        cues.append((a, max(b, a + 0.8), SUBS.plain(sc.get("sub") or sc["say"])))
+        cues.append((a, max(b, a + 0.8), SUBS.plain(sc.get("say") or sc.get("sub") or "")))   # closed captions carry the spoken words (the short on-screen `sub` label is a headline, not a transcript: QC sync and CC viewers need the speech)
     return cues
 
 def write_captions(S, durs, starts, out_base):

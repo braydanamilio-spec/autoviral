@@ -564,6 +564,9 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
                 if portrait and got and len(got.split()) < len(exp.split()):   # 9:16 karaoke shows the cue a few words at a time: compare with the words on screen (best window of the cue)
                     ew, g = exp.split(), len(got.split())
                     exp = min((" ".join(ew[i:i + m]) for m in (g, g + 1) for i in range(0, max(1, len(ew) - m + 1))), key=lambda x: edit_distance(x, got) / max(1, len(x)))
+                if portrait and got:   # 9:16 non-karaoke scenes burn the scene's short `sub` label (the .srt holds the speech): that label is also a correct reading
+                    for sb in (norm(x.get("sub", "").replace("*", "")) for x in (S or {}).get("scenes", []) if x.get("sub")):
+                        if sb and edit_distance(sb, got) / max(1, len(sb)) < edit_distance(exp, got) / max(1, len(exp)): exp = sb
                 out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
             hud = "" if portrait else read((900, 20, 1830, 76))   # the Shorts HUD carries no chapter title to compare
             if titles and hud:
