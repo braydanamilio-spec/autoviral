@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T06:00:52Z",
+ "updated": "2026-12-08T06:32:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -683,7 +683,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463611102",
    "artifact": "long-rag-pt-BR",
    "drafted_at": "2026-12-05T02:14:56Z",
-   "updated": "2026-12-08T05:41:02Z",
+   "updated": "2026-12-08T06:32:06Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -702,7 +702,7 @@
     "voiced": [
      "2026-12-08T05:41:02Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 47996155708,
     "since": "2026-12-08T05:41:02Z",
@@ -714,14 +714,16 @@
      "visual": "2d88cc95e8ea283a"
     },
     "script_sha": "6576f519d62f634e",
-    "reason": "",
+    "reason": "POST 91.9: [voice_asr] numbers/abbreviations not heard as written: ['2000', 'RAG']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 13.1% > 7%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [visual] 1/40 scenes are mostly empty cards (t=[83.1] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] text smaller than 20 p",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.2
+     "draft": 97.2,
+     "post": 91.9
     },
-    "fails": 0,
-    "updated": "2026-12-08T05:39:58Z"
+    "fails": 1,
+    "updated": "2026-12-08T06:32:06Z",
+    "fail_kind": "visual"
    }
   },
   {
