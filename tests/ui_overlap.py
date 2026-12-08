@@ -85,12 +85,15 @@ if (sw > W + 1) { const wide = [];
 
 // small tap targets that overlap another target
 const tg = [...document.body.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[tabindex="0"]')]
-  .filter(el => isVis(el)).map(el => ({ el, r: el.getBoundingClientRect() })).filter(x => !srOnly(x.r));
+  .filter(el => isVis(el)).map(el => ({ el, r: el.getBoundingClientRect(), f: [...el.getClientRects()].filter(q => q.width > 0 && q.height > 0) })).filter(x => !srOnly(x.r));
+// compare line fragments, not the union box: an inline link wrapped over two lines (CJK breaks mid-word) has a union box spanning both lines and
+// the whole width, which "overlaps" a neighbour whose fragments do not touch it. Same thresholds, measured on what is actually drawn.
+const hit = (p, q) => { const ix = Math.min(p.right, q.right) - Math.max(p.left, q.left), iy = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top); return ix > 4 && iy > Math.max(4, 0.3 * Math.min(p.height, q.height)); };
 const inline = el => getComputedStyle(el).display === 'inline' && el.parentElement && [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim().length > 20);
 for (let i = 0; i < tg.length; i++) { const a = tg[i]; if ((a.r.width >= 44 && a.r.height >= 44) || inline(a.el)) continue;
   for (let j = 0; j < tg.length; j++) { if (i === j) continue; const b = tg[j]; if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
-    const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-    if (ix > 4 && iy > Math.max(4, 0.3 * Math.min(a.r.height, b.r.height))) { add('tap', a.el, b.el, { size: [Math.round(a.r.width), Math.round(a.r.height)] }); break; } } }
+    const fa = a.f.length ? a.f : [a.r], fb = b.f.length ? b.f : [b.r];
+    if (fa.some(p => fb.some(q => hit(p, q)))) { add('tap', a.el, b.el, { size: [Math.round(a.r.width), Math.round(a.r.height)] }); break; } } }
 
 // focus ring clipped by an overflow-hidden ancestor (first 80 targets)
 for (const { el } of tg.slice(0, 80)) { try { el.focus({ preventScroll: true, focusVisible: true }); } catch (e) { continue; } if (document.activeElement !== el) continue;

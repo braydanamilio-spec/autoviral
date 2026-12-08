@@ -652,3 +652,5 @@ html .lh,html footer.site h2,html .bnav a,html .tag,html .free,html .tool-card .
 html .h4t::before{content:"";display:inline-block;width:22px;height:6px;margin-inline-end:10px;vertical-align:middle;background:radial-gradient(circle at 3px 3px,var(--acc) 3px,transparent 3.5px) 0 0/8px 6px repeat-x;opacity:.9}
 ::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
 @media (max-width:1024px),(pointer:coarse){html .mlist .btn,html .mtools .btn,html .mform .btn{min-height:44px}}
+/* CJK: an inline link may break mid-word, and a link wrapped over two lines gets one bounding box spanning both, overlapping its neighbour (ui-overlap tap, ja/ko "related" lines at 375px). Keep short links on one line; overflow-wrap still breaks a link longer than the line. */
+:lang(ja) .post p a,:lang(ko) .post p a,:lang(zh) .post p a{word-break:keep-all;overflow-wrap:anywhere}
