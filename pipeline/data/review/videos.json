@@ -1729,17 +1729,19 @@
    "stage": "draft_silent",
    "script_sha": "24fbebe1b25be17a",
    "pipe": {
-    "state": "blocked",
+    "state": "voice_running",
     "step": "voice",
-    "run": 47997714430,
-    "since": "2026-12-08T05:53:06Z",
+    "run": 48001168596,
+    "since": "2026-12-08T06:19:12Z",
     "sig": "73d71182c4a675cf",
     "script_sha": "24fbebe1b25be17a",
-    "reason": "run 47997714430 ended failure without a QC report (try 4/3)",
-    "alert": true,
-    "voiced": [],
-    "tries": 4,
-    "updated": "2026-12-08T05:58:13Z",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-08T06:19:12Z"
+    ],
+    "tries": 0,
+    "updated": "2026-12-08T06:19:12Z",
     "sig_parts": {
      "script": "24fbebe1b25be17a",
      "render": "376a4a2f21ee051a",
