@@ -1,7 +1,7 @@
 ---
 id: agent-cost
 title: Custo de um agente de IA: por que cresce e como estimar
-description: Uma fórmula e um script em Python que calculam o preço de uma execução de agente por número de passos, com a API do Claude, com e sem cache.
+description: Uma fórmula e um script em Python que calculam o preço de uma execução de agente por número de passos, com preços da API do Claude de 2026-12-06, com e sem cache.
 order: 202
 category: agents-tools
 tags: agente de IA|custo de API|prompt caching
@@ -17,12 +17,12 @@ format: experiment
 opening: number-from-a-source
 date: 2026-12-07
 publish_at: 2026-12-07T12:00
-verified: 2026-12-05
+verified: 2026-12-06
 code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-O Claude Sonnet 5.5 custa US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída ([página de preços](https://platform.claude.com/docs/en/about-claude/pricing), consultada em 2026-12-05). Parece barato. Mas uma execução de agente com 20 passos, nas premissas abaixo, lê **595.000 tokens de entrada** e custa cerca de **US$ 1,29** sem cache, ou **US$ 0,29** com cache. Com cem execuções por dia, a diferença fica em torno de US$ 100.
+O Claude Sonnet 5.5 custa US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída ([página de preços](https://platform.claude.com/docs/en/about-claude/pricing), consultada em 2026-12-06). Parece barato. Mas uma execução de agente com 20 passos, nas premissas abaixo, lê **595.000 tokens de entrada** e custa cerca de **US$ 1,29** sem cache, ou **US$ 0,29** com cache. Com cem execuções por dia, a diferença fica em torno de US$ 100.
 
 É um cálculo a partir de premissas declaradas, não uma fatura real. A fórmula está abaixo para você usar os seus números. Para um formulário rápido, use o [estimador de custo de agentes](/pt/apps/agent-cost-estimator/).
 
@@ -51,7 +51,7 @@ Definições de ferramentas também são tokens de entrada. A página de preços
 
 ## Preços usados aqui
 
-USD por milhão de tokens, da [página de preços da Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) em 2026-12-05:
+USD por milhão de tokens, da [página de preços da Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) em 2026-12-06:
 
 | Modelo | Entrada | Escrita de cache de 5 minutos | Leitura de cache | Saída |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ USD por milhão de tokens, da [página de preços da Anthropic](https://platform
 | Claude Sonnet 5.5 | 2 | 2,50 | 0,10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0,20 | 20 |
 
-O Haiku 5.5 tem uma faixa mais cara para prompts acima de 100.000 tokens (US$ 0,50 de entrada, US$ 2,50 de saída). Uma execução longa de agente pode ultrapassá-la facilmente.
+A leitura de cache custa 0,05 vez o preço de entrada no Sonnet 5.5 e no Opus 5.5 e 0,1 vez no Haiku 5.5, como a página de preços lista. O Haiku 5.5 tem uma faixa mais cara para prompts acima de 100.000 tokens (US$ 0,50 de entrada, US$ 2,50 de saída). Uma execução longa de agente pode ultrapassá-la facilmente.
 
 ## Faça as contas
 

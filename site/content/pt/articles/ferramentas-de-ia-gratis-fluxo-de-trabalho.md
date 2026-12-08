@@ -6,7 +6,8 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 value: Um modelo de registro de limites e uma regra de pagar ou alternar, com base nas páginas atuais de limites e de controle de dados dos próprios fornecedores.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Gemini Notebook (NotebookLM) usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM) plans|https://support.google.com/notebooklm/answer/16213268;;OpenAI, Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: prompts, tokens, rag
 seo_title: Ferramentas de IA grátis: fluxo para pesquisar e criar
 format: checklist

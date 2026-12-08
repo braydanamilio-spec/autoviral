@@ -6,10 +6,10 @@ date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
 value: Uma tabela de encaminhamento, um cálculo de custo em tokens com as premissas declaradas e uma lista de armadilhas que tornam o teste de 3 tarefas mais rápido e mais difícil de enviesar.
-verified: 2026-12-02
+verified: 2026-12-06
 format: head-to-head
 opening: question
-sources: Visão geral dos modelos Claude e preços (docs da Anthropic)|https://platform.claude.com/docs/en/about-claude/models/overview;;Modelos da OpenAI (docs da API)|https://developers.openai.com/api/docs/models;;Modelos Gemini|https://aistudio.google.com/docs/models;;FAQ de controles de dados (Ajuda da OpenAI)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Meus dados são usados para treinar modelos? (central de privacidade da Anthropic)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Visão geral dos modelos Claude e preços (docs da Anthropic)|https://platform.claude.com/docs/en/about-claude/models/overview;;Modelos da OpenAI (docs da API)|https://developers.openai.com/api/docs/models;;Modelos Gemini|https://aistudio.google.com/docs/models;;FAQ de controles de dados (Ajuda da OpenAI)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Meus dados são usados para treinar modelos? (central de privacidade da Anthropic)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Claude plans and pricing|https://claude.com/pricing;;Claude API pricing|https://platform.claude.com/docs/en/about-claude/pricing;;ChatGPT plans|https://chatgpt.com/pricing;;Google AI plans (Gemini)|https://gemini.google/us/subscriptions/?hl=en
 seo_title: ChatGPT vs Claude vs Gemini: qual escolher?
 ---
 
@@ -41,7 +41,7 @@ Leia a tabela como um mapa, não como um placar. Nenhuma das cinco linhas tem um
 
 ## Escolha A, B ou C se...
 
-A tabela liga situações ao que pesar. Ela não nomeia nenhuma marca como vencedora, porque os fatos dos produtos mudam: diz o que você deve conferir.
+A tabela liga situações ao que pesar, sem citar marcas, para continuar útil quando os produtos mudarem. Para indicações de marcas com data, veja “Recomendações por necessidade” logo depois dela.
 
 | Se a sua situação é... | Incline-se para o assistente que... | Contrapartida |
 | --- | --- | --- |
@@ -52,7 +52,22 @@ A tabela liga situações ao que pesar. Ela não nomeia nenhuma marca como vence
 | Construir um aplicativo | Tem o melhor preço de API por token e um SDK para a sua linguagem | A assinatura de chat não cobre o uso da API |
 | Você quer uma segunda opinião em perguntas importantes | É de um fornecedor diferente do seu principal | Duas contas para gerenciar, com uma regra sobre quais dados vão para onde |
 
-Usar mais de um é legítimo. Muita gente mantém um assistente principal e um segundo para tarefas específicas, e os planos gratuitos tornam isso barato de testar. O nosso [workflow com ferramentas de IA grátis](@guide:free-workflow) mostra uma forma de combiná-los.
+Usar mais de um é legítimo. Muita gente mantém um assistente principal e um segundo para tarefas específicas, e os planos gratuitos tornam isso barato de testar. O nosso [workflow com ferramentas de IA grátis](@guide:free-workflow) mostra uma forma de combiná-los. Para um ângulo específico de programação, veja [ChatGPT vs Claude para programar](@guide:chatgpt-vs-claude-coding), e para escolher o tamanho do modelo dentro de um mesmo fornecedor, veja [qual modelo de IA usar](@guide:choosing-an-ai-model).
+
+## Recomendações por necessidade
+
+Aqui está a resposta direta que muitos leitores querem. Leia primeiro o aviso: **não fizemos um teste lado a lado dos três assistentes.** Cada indicação abaixo vem apenas das páginas de planos e preços dos próprios fornecedores, que lemos em 2026-12-06, mais os fatos já citados com fonte nesta página. Uma indicação significa “a oferta publicada atende melhor essa necessidade, no papel”, não “escreveu respostas melhores”. Preços e conteúdo dos planos mudam com frequência, então confira a página indicada antes de pagar.
+
+| Necessidade | Indicação | Por quê (página do fornecedor, conferida em 2026-12-06) | Contrapartida |
+| --- | --- | --- | --- |
+| Plano gratuito | Sem indicação clara no papel: teste os três | A [página de planos do Gemini](https://gemini.google/us/subscriptions/?hl=en) lista apenas “Access to Gemini” e 15 GB de armazenamento no Free, sem citar um modelo. O [Claude Free](https://claude.com/pricing) exclui o Opus e o Claude Code e tem “limited usage” a cada 5 horas e a cada semana; o [ChatGPT Free](https://chatgpt.com/pricing) lista o GPT-6 Luna com contexto de 27K no Instant e o Codex limitado. | Nenhum dos três publica um limite de mensagens para o plano gratuito, então você descobre o limite ao atingi-lo. |
+| Programação | Claude Pro | O [Claude Pro](https://claude.com/pricing) (US$ 20 com cobrança mensal) inclui o Claude Code; o Claude Free não. O ChatGPT Plus também inclui o Codex, mas o preço não apareceu na página que obtivemos. | O ChatGPT (Codex, limitado no Free) e o Google (Antigravity, limitado no Free e no AI Plus) também trazem agentes de programação; escolha conforme o seu editor e o seu repositório. Veja [ChatGPT vs Claude para programar](@guide:chatgpt-vs-claude-coding). |
+| Documentos longos | Claude | A [página de planos do Claude](https://claude.com/pricing) lista uma janela de contexto de até 1M (varia conforme o modelo) em todos os planos, inclusive o Free. O ChatGPT lista de 256K (Plus) a 400K (Pro) para raciocínio; a página de planos do Gemini lista uma janela de contexto de 1 milhão de tokens, mas não deixa claro quais planos a recebem. | Uma janela grande ainda custa tokens e atenção; reduza o que você cola. |
+| Privacidade e controle de dados | Claude Team, ou o plano aprovado pelo seu empregador | A [página de planos do Claude](https://claude.com/pricing) diz que Team e Enterprise não treinam com os seus dados por padrão. Nos planos pessoais do Claude e do ChatGPT o treinamento funciona por opt-out. | Nos planos pessoais é você quem precisa desligar o treinamento; um plano empresarial custa mais por assento. |
+| Ecossistema | Gemini para quem usa o Google Workspace | O [Google AI Pro](https://gemini.google/us/subscriptions/?hl=en) lista o Gemini no Docs, Sheets, Drive e Slides. O Claude Pro lista uma integração com o Microsoft 365, então quem usa Microsoft deve testar o Claude também. | A integração profunda com um pacote prende você a um só fornecedor. |
+| Preço | Google AI Plus para a entrada paga mais barata; Claude Pro ou Google AI Pro por cerca de US$ 20 | O Google lista o AI Plus a US$ 4,99 e o AI Pro a US$ 19,99 por mês (página dos EUA); o Claude lista o Pro a US$ 20 por mês ou US$ 17 por mês com cobrança anual. | Os preços do ChatGPT não apareceram na nossa consulta, então não conseguimos classificá-lo por preço; os preços regionais variam (a página de planos do Google sem região, [gemini.google/subscriptions](https://gemini.google/subscriptions/), mostrou preços em VND quando a abrimos). |
+
+Como usar a tabela: encontre a sua necessidade principal, comece um plano gratuito ou mensal da indicação e faça o teste de 3 tarefas abaixo antes de assumir um plano anual. Se duas necessidades puxarem em direções diferentes, a linha do ecossistema costuma vencer no uso diário.
 
 ## O teste de 3 tarefas lado a lado
 
@@ -80,7 +95,7 @@ Confira os fatos de cada resposta. Uma resposta confiante não é necessariament
 
 ### Cálculo de custo (com as premissas declaradas)
 
-Suponha que você resuma relatórios por uma API. Premissas: 15.000 tokens de entrada e 1.000 de saída por relatório, 100 relatórios por mês e um preço de US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída, que é o que a [visão geral dos modelos](https://platform.claude.com/docs/en/about-claude/models/overview) da Anthropic listava para um modelo em 2026-12-02. Entrada: 15.000 x 100 = 1,5 milhão de tokens = US$ 3,00. Saída: 1.000 x 100 = 0,1 milhão de tokens = US$ 1,00. Total de cerca de US$ 4 por mês. Troque pelos preços atuais de cada candidato, tirados da página dele, e pelas suas contagens reais de tokens (veja [o que são tokens](@guide:tokens)). Para uso leve, a API pode custar menos que uma assinatura, enquanto para uso interativo pesado um plano fixo pode sair na frente.
+Suponha que você resuma relatórios por uma API. Premissas: 15.000 tokens de entrada e 1.000 de saída por relatório, 100 relatórios por mês e um preço de US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída, que é o que a [página de preços](https://platform.claude.com/docs/en/about-claude/pricing) da Anthropic lista para o Claude Sonnet 5.5 (conferido em 2026-12-06). Entrada: 15.000 x 100 = 1,5 milhão de tokens = US$ 3,00. Saída: 1.000 x 100 = 0,1 milhão de tokens = US$ 1,00. Total de cerca de US$ 4 por mês. Troque pelos preços atuais de cada candidato, tirados da página dele, e pelas suas contagens reais de tokens (veja [o que são tokens](@guide:tokens)). Para uso leve, a API pode custar menos que uma assinatura, enquanto para uso interativo pesado um plano fixo pode sair na frente.
 
 ### Armadilhas que enviesam uma comparação
 
@@ -106,7 +121,12 @@ Quer um quadro de notas reutilizável? Baixe o nosso [checklist gratuito](@res:f
 
 ## Fontes
 
-**Última conferência: 2026-12-02.**
+**Última conferência: 2026-12-02; páginas de planos e preços conferidas em 2026-12-06.**
+
+- [Claude plans and pricing](https://claude.com/pricing)
+- [Claude API pricing, docs da Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)
+- [ChatGPT plans](https://chatgpt.com/pricing)
+- [Google AI plans (Gemini)](https://gemini.google/us/subscriptions/?hl=en)
 
 - [Visão geral dos modelos Claude e preços, docs da Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview)
 - [Modelos da OpenAI, docs da API](https://developers.openai.com/api/docs/models)
@@ -119,7 +139,7 @@ Quer um quadro de notas reutilizável? Baixe o nosso [checklist gratuito](@res:f
 
 ### Qual assistente é o melhor?
 
-Não há resposta única, porque “melhor” depende das suas tarefas, do seu orçamento e das suas necessidades de privacidade. Faça o teste de 3 tarefas com o seu próprio trabalho e deixe as notas decidirem.
+Não há resposta única, porque “melhor” depende das suas tarefas, do seu orçamento e das suas necessidades de privacidade. A tabela “Recomendações por necessidade” dá uma indicação inicial por necessidade, a partir das páginas dos próprios fornecedores; depois faça o teste de 3 tarefas com o seu próprio trabalho e deixe as notas decidirem.
 
 ### Vale a pena pagar pelo plano pago?
 

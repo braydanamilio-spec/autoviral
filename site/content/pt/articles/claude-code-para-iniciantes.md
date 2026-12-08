@@ -6,7 +6,8 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 value: Um caminho de instalação conferido, um modelo de CLAUDE.md e regras de permissão allow/deny com a ordem de precedência.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 related: agents, context, prompts
 seo_title: Claude Code para iniciantes: guia da 1ª sessão
 format: mini-project
@@ -34,7 +35,7 @@ git switch -c teste-claude
 
 ### Marco 1: instalar e iniciar (10 min)
 
-Em 2026-12-02, o [guia de início rápido](https://code.claude.com/docs/en/quickstart) lista um instalador nativo como o recomendado para macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), além de variantes com Homebrew, WinGet e Windows. Os comandos mudam, então confirme na página antes de copiar. Atenção: `curl | bash` executa um script remoto, então leia o script antes se a política da sua empresa exigir.
+Em 2026-12-06, o [guia de início rápido](https://code.claude.com/docs/en/quickstart) lista um instalador nativo como o recomendado para macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), além de variantes com Homebrew, WinGet e Windows. Os comandos mudam, então confirme na página antes de copiar. Atenção: `curl | bash` executa um script remoto, então leia o script antes se a política da sua empresa exigir.
 
 ```
 claude --version
@@ -132,12 +133,12 @@ Baixe o guia rápido gratuito logo abaixo (@res:claude-code) para manter o essen
 
 ## Fontes
 
-**Última conferência: 2026-12-02.**
+**Última conferência: 2026-12-06.**
 
 - [Guia de início rápido do Claude Code](https://code.claude.com/docs/en/quickstart)
 - [Como o Claude lembra do seu projeto (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configurar permissões](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Referência de comandos do Claude Code](https://code.claude.com/docs/en/commands)
 
 ## Perguntas frequentes
 

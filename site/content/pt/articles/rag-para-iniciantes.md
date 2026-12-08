@@ -6,7 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 value: Uma checagem mensurável da recuperação, uma tabela de decisão entre colar, RAG e fine-tuning e falhas comuns com fontes.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 related: context, caching, settings, choose-approach, agents
 format: qa-interview
 opening: mistake
@@ -103,7 +104,7 @@ Filtre pelas permissões de quem pergunta antes da recuperação, não depois da
 ## Para se aprofundar: torne a recuperação mensurável
 
 **P: Como saber se a minha recuperação é boa?**
-Meça antes de mexer no prompt. O esboço abaixo pressupõe `pip install sentence-transformers numpy`; o nome do modelo é uma opção pequena e comum, então consulte a [documentação do Sentence Transformers](https://www.sbert.net/) para as escolhas atuais.
+Meça antes de mexer no prompt. O esboço abaixo pressupõe `pip install sentence-transformers numpy`; o nome do modelo é uma opção pequena e comum que esta página não confirmou na documentação, então consulte a [documentação do Sentence Transformers](https://www.sbert.net/) para as escolhas atuais.
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -155,7 +156,7 @@ Use o [checklist inicial gratuito de RAG](@res:rag) abaixo ao planejar o seu pri
 
 ## Fontes
 
-**Última conferência: 2026-12-02.**
+**Última conferência: 2026-12-06.**
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)

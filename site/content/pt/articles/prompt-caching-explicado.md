@@ -7,7 +7,8 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Acrescenta um cálculo de ponto de equilíbrio a partir dos multiplicadores de preço publicados, um trecho correto de cache_control e um roteiro para depurar a taxa de acertos.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
@@ -107,7 +108,7 @@ Outros quebra-caches comuns: nome de usuário ou ID aleatório perto do topo, tr
 
 ## Marco 5: calcular o seu ponto de equilíbrio (5 a 10 minutos)
 
-Com os multiplicadores publicados pela Anthropic, conferidos em 2026-12-02 (gravação 1,25x para a vida padrão de 5 minutos, 2x para a opção de 1 hora e leitura 0,1x por padrão), o custo em unidades de tamanho do prefixo vezes o preço-base de entrada é:
+Com os multiplicadores publicados pela Anthropic, conferidos em 2026-12-06 (gravação 1,25x para a vida padrão de 5 minutos, 2x para a opção de 1 hora e leitura 0,1x para a maioria dos modelos; a documentação lista multiplicadores de leitura menores para alguns modelos mais novos, 0,05x para o Opus 5.5 e o Sonnet 5.5, então use a linha do seu modelo), o custo em unidades de tamanho do prefixo vezes o preço-base de entrada é:
 
 | Requisições dentro da vida do cache (N) | Sem cache | Com cache |
 | --- | --- | --- |
@@ -153,7 +154,7 @@ Baixe o [checklist gratuito de prompt caching](@res:caching) abaixo para auditar
 
 ## Fontes
 
-**Última conferência: 2026-12-02.**
+**Última conferência: 2026-12-06.**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
