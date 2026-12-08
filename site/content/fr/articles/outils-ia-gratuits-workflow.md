@@ -8,7 +8,8 @@ order: 8
 resource: free-workflow
 related: prompts, tokens, rag
 value: Un modèle de journal des limites et une règle pour décider de payer ou de changer d'outil, appuyés sur les pages officielles des éditeurs (limites actuelles et contrôle des données).
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Gemini Notebook (NotebookLM) usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM) plans|https://support.google.com/notebooklm/answer/16213268;;OpenAI, Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: checklist
 opening: command-or-code
 ---
@@ -74,7 +75,7 @@ Cette ligne est l'habitude la plus utile de tout le guide : un **journal des lim
 
 ## Pour aller plus loin : ce que disent les sources primaires, et quand payer
 
-**Dernière vérification : 2026-12-02.** Les pages d'aide de Google appellent désormais NotebookLM « Gemini Notebook ». Sa [page sur les limites d'usage](https://support.google.com/notebooklm/answer/17670842) ne donne aucun chiffre fixe pour l'offre gratuite « standard », indique que le quota se renouvelle toutes les 5 heures jusqu'à une limite hebdomadaire, et prévient que les limites peuvent changer. Sa [page des offres](https://support.google.com/notebooklm/answer/16213268) mentionne 100 carnets par utilisateur et 50 sources par carnet sans offre payante. Côté OpenAI, la [page sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) précise que l'option « Améliorer le modèle pour tous » est activée par défaut sur les comptes personnels et qu'on peut la désactiver tout en gardant son historique. Pour choisir entre les grands assistants, lis notre [comparatif ChatGPT, Claude, Gemini](@guide:compare).
+**Dernière vérification : 2026-12-06.** Les pages d'aide de Google appellent désormais NotebookLM « Gemini Notebook ». Sa [page sur les limites d'usage](https://support.google.com/notebooklm/answer/17670842) ne donne aucun chiffre fixe pour l'offre gratuite « standard », indique que le quota se renouvelle toutes les 5 heures jusqu'à une limite hebdomadaire, et prévient que les limites peuvent changer. Sa [page des offres](https://support.google.com/notebooklm/answer/16213268) mentionne 100 carnets par utilisateur et 50 sources par carnet sans offre payante. Côté OpenAI, la [page sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) précise que l'option « Améliorer le modèle pour tous » est activée par défaut sur les comptes personnels et qu'on peut la désactiver tout en gardant son historique, et décrit le partage des données comme activé par défaut sur les espaces personnels ChatGPT Free, Plus et Pro. Pour choisir entre les grands assistants, lis notre [comparatif ChatGPT, Claude, Gemini](@guide:compare).
 
 **Règle de décision : quand payer.** Ne paie que si les trois conditions sont réunies : la même limite te bloque au moins une fois par semaine, la tâche te rapporte ou te fait économiser de l'argent, et aucune alternative gratuite ne couvre cette étape. Sinon, fais tourner les outils selon les étapes. Contrepartie : la rotation coûte du temps de copier-coller, et tes notes doivent vivre dans un fichier simple que tu maîtrises.
 
@@ -99,7 +100,7 @@ Télécharge [la checklist gratuite du workflow](@res:free-workflow) ci-dessous 
 
 ## Sources
 
-Dernière vérification : 2026-12-02.
+Dernière vérification : 2026-12-06.
 
 - [Gemini Notebook (NotebookLM), limites d'usage](https://support.google.com/notebooklm/answer/17670842)
 - [Gemini Notebook (NotebookLM), offres](https://support.google.com/notebooklm/answer/16213268)

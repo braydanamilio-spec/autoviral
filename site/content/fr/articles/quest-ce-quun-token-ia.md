@@ -7,14 +7,18 @@ order: 1
 resource: tokens
 related: context, caching, prompts
 value: Un extrait de code vérifié pour compter les tokens, un calcul de coût détaillé pour des conversations qui s'allongent et une liste de pièges avec liens vers les sources primaires.
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
+updated: 2026-12-04
+sources: sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
+quiz: Laquelle de ces réponses compte dans les tokens d'une seule requête de chat ?|3|En plus du message que tu tapes, les messages précédents, les consignes système, les fichiers joints, les résultats d'outils et la réponse elle-même comptent aussi.|Seulement le message que tu viens de taper|Ton message et la réponse seulement|Les consignes, les messages précédents, les fichiers, les résultats d'outils et la réponse;;Pourquoi une réponse de deux lignes peut-elle quand même coûter cher ?|1|Certains modèles dépensent des tokens de raisonnement (thinking) avant de répondre, et ceux-ci peuvent compter dans la sortie.|Les tokens de raisonnement cachés peuvent compter dans la sortie|Le tokenizer facture à la ligne|Les réponses courtes sont facturées à un tarif plus élevé;;Un même décompte de tokens vaut-il pour tous les fournisseurs ?|2|Non : chaque famille de modèles a son propre tokenizer et son propre vocabulaire, donc le même texte donne des décomptes différents.|Oui, un token est une unité standard|Non, chaque famille découpe différemment|Seulement pour le texte en anglais
 opening: generic-you-situation
 ---
 
 Tu colles un long rapport dans un chat, tu demandes un résumé, la réponse tient en dix lignes, et tu en conclus que l'opération a coûté trois fois rien. Puis tu vois un avertissement de quota, une facture d'API plus salée que prévu, ou ce message : « maximum context length exceeded ». Rien n'est cassé. Tu as simplement compté en mots, alors que le modèle compte en **tokens**.
 
-Un token (« jeton » en français) est un petit morceau de texte que le modèle lit et écrit. Il est produit par un programme, le *tokenizer*, qui découpe ton texte avant que le modèle ne le lise. Voici les six croyances que l'on entend le plus. Pour chacune : ce qui est vrai, et où vérifier.
+Un token (« jeton » en français) est un petit morceau de texte que le modèle lit et écrit. Il est produit par un programme, le *tokenizer*, qui découpe ton texte avant que le modèle ne le lise. Voici six idées reçues courantes à vérifier. Pour chacune : ce qui est vrai, et où vérifier.
 
 ## Six idées reçues sur les tokens
 
@@ -23,11 +27,10 @@ Un token (« jeton » en français) est un petit morceau de texte que le modèle
 
 **Ce qui est vrai :** Un mot court et fréquent tient souvent en un seul token, mais un mot long, un nom propre rare, un nombre ou un signe de ponctuation peuvent en demander plusieurs. La règle empirique d'OpenAI pour l'anglais courant : environ quatre caractères, soit à peu près trois quarts de mot, par token.
 
-**Preuve :** L'article d'aide d'OpenAI [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) donne cette règle et précise que les décomptes varient. Utilise-la pour des ordres de grandeur, pas davantage (valeurs pour de l'anglais) :
+**Preuve :** L'article d'aide d'OpenAI [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) donne cette règle et précise que les décomptes varient. Les tailles ci-dessous sont notre calcul à partir de cette règle, pas des mesures ; utilise-les pour des ordres de grandeur, pas davantage :
 
-| Texte | Taille approximative en tokens |
+| Texte en anglais | Taille approximative en tokens |
 | --- | --- |
-| Une phrase courte | 15 à 25 |
 | Un paragraphe d'environ 100 mots | 130 à 140 |
 | Une page d'environ 500 mots | 650 à 700 |
 | Un article de 5 000 mots | 6 500 à 7 000 |
@@ -56,9 +59,17 @@ Un token (« jeton » en français) est un petit morceau de texte que le modèle
 **Idée reçue 5 : « Le français et le code coûtent comme l'anglais »**
 
 
-**Ce qui est vrai :** Les tokenizers sont construits sur de vastes corpus où l'anglais domine souvent. Le français, avec ses accents, ses élisions (« l' », « qu' ») et ses mots composés, est fréquemment découpé en davantage de morceaux, comme beaucoup d'autres langues. Le code et le JSON indenté ajoutent des tokens par l'indentation, les accolades, les guillemets et les noms longs. Il n'existe pas de multiplicateur unique fiable.
+**Ce qui est vrai :** Les tokenizers sont construits sur de vastes corpus où l'anglais domine souvent. Le vietnamien et beaucoup d'autres langues sont donc fréquemment découpés en davantage de morceaux. Le code et le JSON indenté ajoutent des tokens par l'indentation, les accolades, les guillemets et les noms longs. Il n'existe pas de multiplicateur unique fiable.
 
-**Preuve :** L'article d'OpenAI cité plus haut note que les décomptes varient selon la langue. Nous n'avons pas fait de benchmark nous-mêmes : le bon réflexe est de mesurer ton propre texte (section suivante).
+**Preuve :** Nous avons écrit 5 paires de phrases en anglais et en vietnamien, de même sens, et les avons comptées avec tiktoken 0.14.0 (2026-12-03). Totaux :
+
+| Les mêmes 5 phrases | cl100k_base | o200k_base |
+| --- | --- | --- |
+| Anglais | 53 | 53 |
+| Vietnamien (NFC, la forme usuelle) | 111 (2,09x) | 77 (1,45x) |
+| Vietnamien (NFD, accents séparés) | 227 (4,28x) | 191 (3,60x) |
+
+Les phrases et le script se trouvent dans le [code source du site](https://github.com/braydanamilio-spec/autoviral/blob/main/scripts/measure_vi_tokens.py). C'est un petit échantillon, sur deux encodages OpenAI seulement : vois-le comme un exemple et mesure ton propre texte (section suivante). Si un décompte te paraît anormalement élevé, essaie de normaliser en NFC avec `unicodedata.normalize("NFC", text)`.
 
 **Idée reçue 6 : « Le décompte est exact »**
 
@@ -74,7 +85,7 @@ Installe la bibliothèque avec `pip install tiktoken`, puis lance ce script sur 
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # vérifie dans le README de tiktoken l'encodage de ton modèle
+enc = tiktoken.get_encoding("o200k_base")  # ou tiktoken.encoding_for_model("gpt-4o")
 exemples = {
     "fr": "Où se trouve la gare la plus proche ?",
     "en": "Where is the nearest train station?",
@@ -96,7 +107,7 @@ Tu poses une question de suivi dans la même conversation : beaucoup d'applicati
 
 **Comment le décompte fonctionne vraiment.** La plupart des tokenizers reposent sur une forme de *byte pair encoding* : les suites de caractères fréquentes deviennent une seule entrée du vocabulaire, les rares sont découpées. C'est pourquoi `eau` peut tenir en un token alors qu'un nom de famille peu courant en demande plusieurs.
 
-**Coût d'une longue conversation (hypothèses explicites).** Suppose une conversation qui démarre avec un prompt système de 1 000 tokens, où chaque tour ajoute 500 tokens (ton message plus la réponse), sans cache. Le tour *n* envoie environ 1 000 + 500 x (n - 1) tokens d'entrée. Sur 10 tours, tu es facturé pour environ 32 500 tokens d'entrée, alors que la conversation ne pèse qu'environ 6 000 tokens à la fin. Le coût vaut `(entrée x prix_entrée + sortie x prix_sortie) / 1 000 000`, avec les prix par million de tokens de la page tarifaire de ton fournisseur. Le même effet de cumul explique pourquoi les [agents IA](@guide:agents), qui renvoient l'historique à chaque étape, coûtent vite cher.
+**Coût d'une longue conversation (hypothèses explicites).** Suppose une conversation qui démarre avec un prompt système de 1 000 tokens, où chaque tour ajoute 500 tokens (ton message plus la réponse), sans cache. Le tour *n* envoie environ 1 000 + 500 x (n - 1) tokens d'entrée. (Cette simplification ignore ton nouveau message dans le tour envoyé.) Sur 10 tours, tu es facturé pour environ 32 500 tokens d'entrée, alors que la conversation ne pèse qu'environ 6 000 tokens à la fin. Le coût vaut `(entrée x prix_entrée + sortie x prix_sortie) / 1 000 000`, avec les prix par million de tokens de la page tarifaire de ton fournisseur. Le même effet de cumul explique pourquoi les [agents IA](@guide:agents), qui renvoient l'historique à chaque étape, coûtent vite cher.
 
 **Pièges à surveiller :**
 
@@ -116,9 +127,11 @@ Tu poses une question de suivi dans la même conversation : beaucoup d'applicati
 
 Envie d'un aide-mémoire d'une page ? Télécharge la [fiche gratuite sur les tokens](@res:tokens) ci-dessous et garde-la près de ton clavier.
 
+*Mis à jour le 2026-12-04 : ajout de notre mesure sur le vietnamien, suppression d'une estimation sans source.*
+
 ## Sources
 
-Dernière vérification : 2026-12-02.
+Dernière vérification : 2026-12-04.
 
 - [OpenAI : What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken sur GitHub](https://github.com/openai/tiktoken)

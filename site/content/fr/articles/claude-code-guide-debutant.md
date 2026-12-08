@@ -8,7 +8,8 @@ order: 7
 resource: claude-code
 related: agents, context, prompts
 value: Une procédure d'installation vérifiée, un modèle de CLAUDE.md et des règles d'autorisation et de refus avec leur ordre de priorité.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
 ---
@@ -34,7 +35,7 @@ git switch -c essai-claude
 
 ### Jalon 1 : installer et lancer (10 min)
 
-Au 2026-12-02, le [guide de démarrage](https://code.claude.com/docs/en/quickstart) recommande l'installateur natif pour macOS, Linux et WSL (`curl -fsSL https://claude.ai/install.sh | bash`), avec aussi Homebrew, WinGet et des variantes Windows. Les commandes bougent : confirme-les sur cette page avant de copier. Attention, `curl | bash` exécute un script distant : lis-le d'abord si ta politique de sécurité l'exige.
+Au 2026-12-06, le [guide de démarrage](https://code.claude.com/docs/en/quickstart) recommande l'installateur natif pour macOS, Linux et WSL (`curl -fsSL https://claude.ai/install.sh | bash`), avec aussi Homebrew, WinGet et des variantes Windows. Les commandes bougent : confirme-les sur cette page avant de copier. Attention, `curl | bash` exécute un script distant : lis-le d'abord si ta politique de sécurité l'exige.
 
 ```
 claude --version
@@ -132,12 +133,12 @@ Télécharge [l'aide-mémoire gratuit](@res:claude-code) ci-dessous pour garder 
 
 ## Sources
 
-Dernière vérification : 2026-12-02.
+Dernière vérification : 2026-12-06.
 
 - [Claude Code, guide de démarrage](https://code.claude.com/docs/en/quickstart)
 - [Comment Claude retient ton projet (CLAUDE.md)](https://code.claude.com/docs/en/memory)
 - [Configurer les permissions](https://code.claude.com/docs/en/permissions)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Référence des commandes de Claude Code](https://code.claude.com/docs/en/commands)
 
 ## Questions fréquentes
 

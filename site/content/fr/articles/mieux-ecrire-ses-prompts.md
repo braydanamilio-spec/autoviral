@@ -7,7 +7,8 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Un cadre de décision pour choisir le bon réflexe, un gabarit à délimiteurs pour le texte collé, une routine de test en cinq cas et une liste des modes de défaillance avec les liens vers les guides des éditeurs.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
 ---
@@ -41,7 +42,7 @@ Numéros des réflexes ci-dessous : 1 objectif et public, 2 contexte manquant, 3
 
 **Ligne 2 : « Écris quelque chose sur notre nouvel abonnement café ».** « Quelque chose » laisse au hasard le type de texte, son but et l'appel à l'action. Le modèle devine, et ses choix diffèrent souvent des tiens. *Correction : dis à quoi sert le résultat et quelle est l'unique tâche (réflexes 1 et 3).*
 
-**Ligne 3 : « Fais que ce soit bien, pas trop long, créatif mais professionnel ».** Chaque adjectif est invérifiable. « Pas trop long » n'a pas de chiffre, « bien » n'a pas de test, « créatif mais professionnel » tire dans deux directions. *Correction : décris le format et donne des limites vérifiables : un tableau, cinq puces, un e-mail de 150 mots, des champs nommés (réflexe 3).* Mieux encore, montre un exemple (réflexe 4). Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) range les exemples parmi les moyens les plus fiables d'orienter format, ton et structure, et en suggère plusieurs, variés. Le [guide d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) recommande quelques paires entrée/sortie diversifiées.
+**Ligne 3 : « Fais que ce soit bien, pas trop long, créatif mais professionnel ».** Chaque adjectif est invérifiable. « Pas trop long » n'a pas de chiffre, « bien » n'a pas de test, « créatif mais professionnel » tire dans deux directions. *Correction : décris le format et donne des limites vérifiables : un tableau, cinq puces, un e-mail de 150 mots, des champs nommés (réflexe 3).* Mieux encore, montre un exemple (réflexe 4). Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) range les exemples parmi les moyens les plus fiables d'orienter format, ton et structure, et suggère 3 à 5 exemples. Le [guide d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) recommande quelques paires entrée/sortie diversifiées.
 
 ```
 Réécris les noms de produits dans ce style :
@@ -160,7 +161,7 @@ Télécharge ci-dessous la [fiche gratuite avec le gabarit de prompt et le diagn
 
 ## Sources
 
-Dernière vérification : 2026-12-02.
+Dernière vérification : 2026-12-06.
 
 - [Anthropic : Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI : Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)

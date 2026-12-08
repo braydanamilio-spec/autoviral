@@ -7,7 +7,8 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Un calcul de seuil de rentabilité fondé sur les multiplicateurs de prix publiés, un extrait cache_control correct et un pas-à-pas de débogage du taux de hits.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
@@ -103,7 +104,7 @@ Autres causes courantes de rupture du cache : un prénom d'utilisateur ou un ide
 
 ## Jalon 5 : calculer ton seuil de rentabilité (5 à 10 minutes)
 
-Avec les multiplicateurs publiés par Anthropic, vérifiés le 2026-12-02 (écriture 1,25x pour la durée de vie par défaut de 5 minutes, 2x pour l'option d'1 heure, lecture 0,1x par défaut), le coût, exprimé en taille du préfixe fois prix de base de l'entrée, est :
+Avec les multiplicateurs publiés par Anthropic, vérifiés le 2026-12-06 (écriture 1,25x pour la durée de vie par défaut de 5 minutes, 2x pour l'option d'1 heure, lecture 0,1x pour la plupart des modèles ; la documentation indique des multiplicateurs de lecture plus bas pour certains modèles récents, 0,05x pour Opus 5.5 et Sonnet 5.5, donc utilise la ligne de ton modèle), le coût, exprimé en taille du préfixe fois prix de base de l'entrée, est :
 
 | Requêtes dans la durée de vie du cache (N) | Sans caching | Avec caching |
 | --- | --- | --- |
@@ -150,7 +151,7 @@ Récupère la [checklist gratuite du prompt caching](@res:caching) ci-dessous po
 
 ## Sources
 
-Dernière vérification : 2026-12-02.
+Dernière vérification : 2026-12-06.
 
 - [Anthropic : Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI : Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

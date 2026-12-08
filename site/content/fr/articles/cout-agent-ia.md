@@ -17,12 +17,12 @@ format: experiment
 opening: number-from-a-source
 date: 2026-12-07
 publish_at: 2026-12-07T10:00
-verified: 2026-12-05
+verified: 2026-12-06
 code_test: run
 approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Sonnet 5.5 coûte 2 $ par million de tokens d'entrée et 10 $ par million de tokens de sortie ([page des tarifs](https://platform.claude.com/docs/en/about-claude/pricing), consultée le 2026-12-05). Cela paraît bon marché. Pourtant, une exécution d'agent en 20 étapes, avec les hypothèses ci-dessous, lit **595 000 tokens d'entrée** et coûte environ **1,29 $** sans cache, ou **0,29 $** avec. À cent exécutions par jour, l'écart est d'environ 100 $.
+Claude Sonnet 5.5 coûte 2 $ par million de tokens d'entrée et 10 $ par million de tokens de sortie ([page des tarifs](https://platform.claude.com/docs/en/about-claude/pricing), consultée le 2026-12-06). Cela paraît bon marché. Pourtant, une exécution d'agent en 20 étapes, avec les hypothèses ci-dessous, lit **595 000 tokens d'entrée** et coûte environ **1,29 $** sans cache, ou **0,29 $** avec. À cent exécutions par jour, l'écart est d'environ 100 $.
 
 C'est un calcul à partir d'hypothèses explicites, pas une vraie facture. La formule suit, pour y mettre tes propres chiffres. Pour un formulaire rapide, utilise l'[estimateur de coût d'agent](/fr/apps/agent-cost-estimator/).
 
@@ -51,7 +51,7 @@ Les définitions d'outils sont aussi des tokens d'entrée. La page des tarifs me
 
 ## Les tarifs utilisés ici
 
-En USD par million de tokens, d'après la [page des tarifs d'Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) au 2026-12-05 :
+En USD par million de tokens, d'après la [page des tarifs d'Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) au 2026-12-06 :
 
 | Modèle | Entrée | Écriture en cache 5 minutes | Lecture du cache | Sortie |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ En USD par million de tokens, d'après la [page des tarifs d'Anthropic](https://
 | Claude Sonnet 5.5 | 2 | 2,50 | 0,10 | 10 |
 | Claude Opus 5.5 | 4 | 5 | 0,20 | 20 |
 
-Haiku 5.5 a un palier supérieur pour les prompts de plus de 100 000 tokens (0,50 $ en entrée, 2,50 $ en sortie). Une longue exécution d'agent peut facilement le franchir.
+Les lectures du cache coûtent 0,05 fois le prix d'entrée sur Sonnet 5.5 et Opus 5.5, et 0,1 fois sur Haiku 5.5, comme l'indique la page des tarifs. Haiku 5.5 a un palier supérieur pour les prompts de plus de 100 000 tokens (0,50 $ en entrée, 2,50 $ en sortie). Une longue exécution d'agent peut facilement le franchir.
 
 ## Fais le calcul
 

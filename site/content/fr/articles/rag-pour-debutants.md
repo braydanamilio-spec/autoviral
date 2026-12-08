@@ -7,7 +7,8 @@ order: 5
 resource: rag
 related: context, caching, settings, choose-approach, agents
 value: Un contrôle mesurable de la récupération, un tableau de décision (coller, RAG ou fine-tuning) et des modes de défaillance sourcés.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Lewis et al., Retrieval-Augmented Generation (2020)|https://arxiv.org/abs/2005.11401;;Liu et al., Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic, Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Sentence Transformers documentation|https://www.sbert.net/
 format: qa-interview
 opening: mistake
 ---
@@ -103,7 +104,7 @@ Filtre selon les droits de la personne qui interroge avant la récupération, pa
 ## Pour aller plus loin : rendre la récupération mesurable
 
 **Q : Comment savoir si ma récupération est bonne ?**
-Mesure-la avant de toucher au prompt. L'esquisse suivante suppose `pip install sentence-transformers numpy` ; le nom de modèle est un petit choix courant, consulte la [documentation de Sentence Transformers](https://www.sbert.net/) pour les options actuelles.
+Mesure-la avant de toucher au prompt. L'esquisse suivante suppose `pip install sentence-transformers numpy` ; le nom de modèle est un petit choix courant que cette page n'a pas confirmé dans la documentation, consulte la [documentation de Sentence Transformers](https://www.sbert.net/) pour les options actuelles.
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -156,7 +157,7 @@ Utilise la [checklist de démarrage gratuite](@res:rag) ci-dessous quand tu pré
 
 ## Sources
 
-Dernière vérification : 2026-12-02.
+Dernière vérification : 2026-12-06.
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
