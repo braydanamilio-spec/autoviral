@@ -2,11 +2,16 @@ name: lang-mix
 # Language-mixing gate on the BUILT site (all pages, all 15 languages, after JS): site/qa/lang_mix.mjs.
 # Complements site-qa (layout/shell on a sample of the LIVE site).
 # On push to main this runs as a gate INSIDE site-deploy (workflow_call, on the one deploy build); no separate push run.
+# Re-run ONE page in ~2-3 min: workflow_dispatch with page=/fr/apps/qr-code/ (comma list ok) or lang=fr; dispatch runs record a trace.
+# Red -> artifact lang-mix-failure = failure.json (page, rule, text, selector, page box, repro command) + marked screenshots (+ trace).
 on:
   workflow_call:
     inputs:
       artifact: { description: 'built site from site-deploy (public/ under site/); empty = build here', type: string, default: '' }
   workflow_dispatch:
+    inputs:
+      page: { description: 'path(s) to check, comma separated, e.g. /fr/apps/qr-code/ (empty = every sitemap page)', type: string, default: '' }
+      lang: { description: 'one language (fr, de, ...) plus English; ignored when page is set', type: string, default: '' }
 permissions: { contents: read }
 concurrency: { group: "lang-mix-${{ github.ref }}-${{ inputs.artifact }}", cancel-in-progress: false }
 jobs:
@@ -30,7 +35,11 @@ jobs:
       - if: "!inputs.artifact"
         run: pip install -q -r site/requirements.txt && python3 site/build.py
       - name: Check languages
+        env: { PAGES: "${{ inputs.page }}", LANG_ONLY: "${{ inputs.lang }}", TRACE: "${{ github.event_name == 'workflow_dispatch' && '1' || '' }}" }
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 -d site/public >/dev/null 2>&1 &
           sleep 2
           node site/qa/lang_mix.mjs http://127.0.0.1:8080
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure() || inputs.page
+        with: { name: lang-mix-failure, path: out/lang-mix, retention-days: 14, if-no-files-found: ignore }

@@ -9,6 +9,9 @@ Writes out/ui-overlap/<shard>/report.json + annotated screenshots of pages with 
 Fails (exit 1) on issues whose key is not in tests/ui_overlap_baseline.json; --update-baseline rewrites it.
   python3 tests/ui_overlap.py --base https://aistepguide.com --langs en,vi        # live site
   python3 tests/ui_overlap.py --dir site/public --langs all                       # built site (serves it on 127.0.0.1)
+  python3 tests/ui_overlap.py --dir site/public --page /fr/apps/qr-code/ --trace  # ONE page (any path, all widths), with a Playwright trace
+On failure writes out/ui-overlap/<shard>/failure.json: each new issue with page URL, width, selector, page coordinates (box: x, y, w, h),
+the screenshot name, the trace file (with --trace) and the exact command to reproduce it locally.
 """
 import argparse, functools, http.server, json, os, re, sys, threading
 from playwright.sync_api import sync_playwright
@@ -175,8 +178,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base"); ap.add_argument("--dir"); ap.add_argument("--langs", default="all"); ap.add_argument("--widths", default=",".join(map(str, WIDTHS)))
     ap.add_argument("--out", default="out/ui-overlap"); ap.add_argument("--update-baseline", action="store_true"); ap.add_argument("--no-shots", action="store_true"); ap.add_argument("--svgs", action="store_true", help="audit every generated diagram SVG instead of pages")
+    ap.add_argument("--page", help="audit only this path (e.g. /fr/apps/qr-code/); its language comes from the path"); ap.add_argument("--trace", action="store_true", help="save a Playwright trace per width (trace-<w>.zip; open with: npx playwright show-trace)")
     a = ap.parse_args()
     langs = [] if a.svgs else LANGS if a.langs == "all" else a.langs.split(",")
+    if a.page:
+        a.page = "/" + a.page.strip().lstrip("/"); seg = a.page.strip("/").split("/")[0]
+        langs = [seg if seg in LANGS and seg != "en" else "en"]
     widths = [int(x) for x in a.widths.split(",")]
     shard = "diagrams" if a.svgs else "-".join(langs) if len(langs) < 4 else "all"
     out = os.path.join(a.out, shard); os.makedirs(out, exist_ok=True)
@@ -193,9 +200,10 @@ def main():
             pg = br.new_page(viewport={"width": 1440, "height": 900}); svg_pass(pg, base, root, out, rep, not a.no_shots); widths = []
         for w in widths:
             ctx = br.new_context(viewport={"width": w, "height": 900}, device_scale_factor=1, reduced_motion="reduce")
+            if a.trace: ctx.tracing.start(screenshots=True, snapshots=True)
             pg = ctx.new_page()
             for lang in langs:
-                for kind, path in pages_for(root, lang):
+                for kind, path in ([("page", a.page)] if a.page else pages_for(root, lang)):
                     url = base + path
                     dog = watchdog("%s @%d" % (path, w))
                     try:
@@ -217,6 +225,7 @@ def main():
                         pg.evaluate(MARK, issues); pg.screenshot(path=os.path.join(out, shot), full_page=True, type="jpeg", quality=55)
                     rep["pages"].append({"url": path, "kind": kind, "lang": lang, "w": w, "issues": len(issues), "shot": shot})
                     print("%-5s %-11s %4d %3d issues  %s" % (lang, kind, w, len(issues), path), flush=True)
+            if a.trace: ctx.tracing.stop(path=os.path.join(out, "trace-%d.zip" % w))
             ctx.close()
         br.close()
     base_keys = set(json.load(open(BASELINE))) if os.path.exists(BASELINE) else set()
@@ -232,6 +241,16 @@ def main():
     print("\n%d issues (%d new vs baseline) on %d page loads. Top components:" % (len(rep["issues"]), len(new), len(rep["pages"])))
     for g in rep["by_component"][:15]:
         print("  %-9s %-28s %4d  %s @%s  e.g. %s" % (g["type"], g["comp"][:28], g["count"], ",".join(g["pages"]), ",".join(map(str, g["widths"])), g["example"]["url"]))
+    if (new or unaudited) and not a.update_baseline:   # failure bundle: everything needed to reproduce one finding without re-running CI
+        shots = {(p.get("url"), p.get("w")): p.get("shot") for p in rep["pages"]}
+        def cmd(url):
+            return "python3 tests/ui_overlap.py --dir site/public --page %s --trace" % url if url and not url.endswith(".svg") else "python3 tests/ui_overlap.py --dir site/public --svgs"
+        json.dump({"shard": shard, "new": [dict({k: i.get(k) for k in ("type", "url", "w", "sel", "text", "other", "otherText", "box", "pageWidth", "right", "beyond", "key")},
+                                                  shot=shots.get((i.get("url"), i.get("w"))), repro=cmd(i.get("url"))) for i in new],
+                   "unaudited": unaudited, "traces": sorted(f for f in os.listdir(out) if f.startswith("trace-")),
+                   "note": "box = [x, y, width, height] in page CSS px at that width; screenshots mark every issue; baseline: tests/ui_overlap_baseline.json"},
+                  open(os.path.join(out, "failure.json"), "w"), ensure_ascii=False, indent=1)
+        for i in new[:3]: print("repro: " + cmd(i.get("url")))
     if a.update_baseline:
         keys = sorted(base_keys | {i["key"] for i in rep["issues"]}); json.dump(keys, open(BASELINE, "w"), indent=0); print("baseline: %d keys" % len(keys)); return 0
     if new:

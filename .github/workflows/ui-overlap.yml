@@ -3,6 +3,8 @@ name: ui-overlap
 # horizontal scroll, overlapping small tap targets, clipped focus rings. 15 languages x 375/768/1440 px on a sample of every page
 # type + every generated diagram SVG. Fails only on issues not in tests/ui_overlap_baseline.json. Report + annotated screenshots as artifact.
 # On push to main this runs as a gate INSIDE site-deploy (workflow_call, on the one deploy build); no separate push run.
+# Re-run ONE page in ~2-3 min: workflow_dispatch with page=/fr/apps/qr-code/ (or lang=fr for one language). Dispatch runs record a
+# Playwright trace. Red shard -> artifact ui-overlap-<shard> = failure.json (URL, width, selector, page box, repro command) + marked screenshots + traces.
 on:
   workflow_call:
     inputs:
@@ -11,6 +13,9 @@ on:
     paths: ['site/**', 'tests/ui_overlap*']
   schedule: [{ cron: '11 3 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
+    inputs:
+      page: { description: 'one path to audit at every width, e.g. /fr/apps/qr-code/ (empty = the full sample)', type: string, default: '' }
+      lang: { description: 'one language shard (en, fr, ..., diagrams); ignored when page is set', type: string, default: '' }
 permissions: { contents: read }
 concurrency: { group: "ui-overlap-${{ github.ref }}-${{ inputs.artifact }}", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
@@ -48,7 +53,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [en, ar, de, es, fr, hi, id, it, ja, ko, pt, ru, th, tr, vi, diagrams]
+        shard: ${{ fromJSON(inputs.page && '["page"]' || inputs.lang && format('["{0}"]', inputs.lang) || '["en","ar","de","es","fr","hi","id","it","ja","ko","pt","ru","th","tr","vi","diagrams"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -67,10 +72,11 @@ jobs:
           python -m playwright install chromium >/dev/null
       - name: Audit
         timeout-minutes: 12
-        env: { SHARD: "${{ matrix.shard }}" }
+        env: { SHARD: "${{ matrix.shard }}", PAGE: "${{ inputs.page }}", EVENT: "${{ github.event_name }}" }
         run: |
           # a shard takes about 1 min; a hung browser is killed after 5 and tried once more (real findings exit 1 and are never retried)
-          args=(--langs "$SHARD"); [ "$SHARD" = diagrams ] && args=(--svgs)
+          args=(--langs "$SHARD"); [ "$SHARD" = diagrams ] && args=(--svgs); [ "$SHARD" = page ] && args=(--page "$PAGE")
+          [ "$EVENT" = workflow_dispatch ] && [ "$SHARD" != diagrams ] && args+=(--trace)
           rc=0; timeout 300 python3 tests/ui_overlap.py --dir site/public "${args[@]}" || rc=$?
           if [ $rc = 124 ]; then echo "::warning::ui-overlap $SHARD hung; retrying once"; rc=0; timeout 300 python3 tests/ui_overlap.py --dir site/public "${args[@]}" || rc=$?; fi
           exit $rc

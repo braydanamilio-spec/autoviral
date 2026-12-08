@@ -8,7 +8,16 @@ window.__langMix = function (doc) {
   var NATIVE = /[Ѐ-ӿ؀-ۿऀ-ॿ฀-๿぀-ヿ一-鿿가-힯]/;
   var SKIP = 'script,style,code,pre,svg,noscript,select[id$=lang],[hreflang],[translate=no],[data-lang-ok],[lang]:not(html),a[href^="http"]:not([href*="aistepguide.com"]),[hidden]';
   var out = [], seen = {};
-  function test(k, s) {
+  /* where a finding is (failure bundle only; not part of the rule): short CSS path + page box [x, y, w, h] */
+  function where(el) {
+    if (!el || !el.getBoundingClientRect) return {};
+    var path = [], e = el;
+    for (var i = 0; e && e.nodeType === 1 && e !== doc.body && i < 4; i++, e = e.parentElement)
+      path.unshift(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList && e.classList.length ? '.' + [].slice.call(e.classList, 0, 2).join('.') : ''));
+    var r = el.getBoundingClientRect();
+    return { sel: path.join(' > '), box: [Math.round(r.left + scrollX), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)] };
+  }
+  function test(k, s, el) {
     s = String(s || '').replace(/Tiếng Việt/g, '').replace(/https?:\/\/\S+/g, '').trim();
     if (!s) return;
     var bad = null;
@@ -21,17 +30,17 @@ window.__langMix = function (doc) {
         if (w.length >= 4 && st.length >= 2 && st.length / w.length > 0.15) bad = 'en';
       });
     }
-    if (bad && !seen[k + s]) { seen[k + s] = 1; out.push({ why: bad, k: k, s: s.slice(0, 120) }); }
+    if (bad && !seen[k + s]) { seen[k + s] = 1; var w = where(el); out.push({ why: bad, k: k, s: s.slice(0, 120), sel: w.sel, box: w.box }); }
   }
   function skipped(el) { return !!(el && el.closest && el.closest(SKIP)); }
   test('title', doc.title);
   doc.querySelectorAll('meta[name=description],meta[property="og:title"],meta[property="og:description"]').forEach(function (m) { test('meta', m.content); });
   var tw = doc.createTreeWalker(doc.body, 4), n;
-  while ((n = tw.nextNode())) if (!skipped(n.parentElement)) test('text', n.nodeValue);
+  while ((n = tw.nextNode())) if (!skipped(n.parentElement)) test('text', n.nodeValue, n.parentElement);
   doc.body.querySelectorAll('[alt],[title],[placeholder],[aria-label],textarea,input[type=text],input:not([type])').forEach(function (el) {
     if (el.closest('[translate=no],[data-lang-ok],[hreflang],[lang]:not(html),svg,a[href^="http"]')) return;
-    ['alt', 'title', 'placeholder', 'aria-label'].forEach(function (a) { if (el.hasAttribute(a)) test(a, el.getAttribute(a)); });
-    if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') test('value', el.value);
+    ['alt', 'title', 'placeholder', 'aria-label'].forEach(function (a) { if (el.hasAttribute(a)) test(a, el.getAttribute(a), el); });
+    if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') test('value', el.value, el);
   });
   return out;
 };

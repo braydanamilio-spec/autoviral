@@ -2,12 +2,18 @@ name: lighthouse
 # ONE site-wide Lighthouse CI (Apache-2.0) on the LIVE site after each cf-pages deploy (or on demand):
 # home, 1 guide (article), 1 resource (printable guide), /apps hub and 1 tool, in vi, en and ar, plus the Wave D tools
 # (subtitle studio, image compressor, PDF toolkit, QR code, speech-to-text). Desktop AND mobile; every category must be >= 0.95. Reports: temporary public storage + artifact. Replaces apps-lighthouse.yml.
+# Re-run ONE URL in ~2-3 min: workflow_dispatch with url=/vi/guides/ai-agent-la-gi/ (path or full URL) and form=mobile|desktop|both.
+# Red job -> artifact lh-failure-<form>-<shard>: failure.json (failed assertion, expected vs actual, culprit selectors + page boxes,
+# weakest audits of a failed category, repro command) + final screenshots (tests/lh_failure.py). Thresholds are unchanged.
 on:
   workflow_run:
     workflows: [cf-pages]   # cf-pages puts the build on aistepguide.com (after a green site-deploy)
     types: [completed]
   schedule: [{ cron: '47 2 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
+    inputs:
+      url: { description: 'one URL or path to audit, e.g. /vi/guides/ai-agent-la-gi/ (empty = the full list)', type: string, default: '' }
+      form: { description: 'desktop, mobile or both', type: choice, options: [both, mobile, desktop], default: both }
   push:
     branches: [main]
     paths: ['.github/workflows/lighthouse.yml', 'tests/lighthouserc.live*.json']
@@ -38,7 +44,7 @@ jobs:
     if: needs.deployed.outputs.go == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 25   # ~8 URLs x 3 runs per job
-    strategy: { fail-fast: false, max-parallel: 6, matrix: { form: [desktop, mobile], shard: "${{ fromJSON(github.event_name == 'workflow_run' && '[0]' || '[0,1,2]') }}" } }   # after a deploy: smoke (1/3 of URLs); nightly/dispatch: all
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { form: "${{ fromJSON(inputs.form == 'mobile' && '[\"mobile\"]' || inputs.form == 'desktop' && '[\"desktop\"]' || '[\"desktop\",\"mobile\"]') }}", shard: "${{ fromJSON((github.event_name == 'workflow_run' || inputs.url) && '[0]' || '[0,1,2]') }}" } }   # after a deploy: smoke (1/3 of URLs); nightly/dispatch: all
     env:
       LH_URLS: |
         https://aistepguide.com/
@@ -78,8 +84,12 @@ jobs:
         run: sleep 60
       - name: URLs of this shard
         id: u
-        env: { SHARD: "${{ matrix.shard }}" }
+        env: { SHARD: "${{ matrix.shard }}", ONE: "${{ inputs.url }}" }
         run: |
+          if [ -n "$ONE" ]; then
+            case "$ONE" in https://aistepguide.com/*) u="$ONE" ;; /*) u="https://aistepguide.com$ONE" ;; *) echo "::error::url must be a path or https://aistepguide.com/..."; exit 1 ;; esac
+            { echo 'urls<<EOF'; echo "$u"; echo EOF; } >> "$GITHUB_OUTPUT"; exit 0
+          fi
           { echo 'urls<<EOF'; echo "$LH_URLS" | awk -v s="$SHARD" 'NF && (n++ % 3) == s'; echo EOF; } >> "$GITHUB_OUTPUT"
       - name: Warm the CDN (a deploy purges it; a cold first hit measures the origin, not the page)
         env: { URLS: "${{ steps.u.outputs.urls }}" }
@@ -129,6 +139,13 @@ jobs:
             fi
             echo "::error::collect incomplete for $u - $msg"
           done
+      - name: Failure bundle (culprit selectors, boxes, screenshots, repro command)
+        if: failure() && steps.lh.outcome == 'failure'
+        continue-on-error: true
+        run: python3 tests/lh_failure.py "${{ matrix.form }}" out/lighthouse
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure() && steps.lh.outcome == 'failure'
+        with: { name: "lh-failure-${{ matrix.form }}-${{ matrix.shard }}", path: out/lighthouse, retention-days: 14, if-no-files-found: ignore }
       - name: Real metrics (median of the runs; readable as a public annotation)
         if: always()
         env: { FORM: '${{ matrix.form }}' }
