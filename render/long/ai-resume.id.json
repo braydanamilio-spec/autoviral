@@ -1,716 +1,1132 @@
 {
- "outro": {
-  "takeaway": "Fakta dulu, AI belakangan, cek tiap baris.",
-  "action": "Tulis lima fakta nyata tentang satu pekerjaan hari ini.",
-  "next": "Penulis email AI"
- },
- "lang": "id",
- "tts": "auto",
- "series": "AI BERTAHAP",
- "ep": "PANJANG 14",
- "title": "Tulis CV dengan AI, secara jujur",
- "thumb": {
-  "line1": "AI MEMBERIKU KERJA",
-  "line2": "YANG TAK PERNAH ADA.",
-  "badge": "!",
-  "tag": "CV YANG JUJUR"
- },
- "chapters": [
-  {
-   "title": "Pengantar",
-   "intro": true,
-   "scenes": [
+  "outro": {
+    "takeaway": "Fakta dulu, AI belakangan, cek tiap baris.",
+    "action": "Tulis lima fakta nyata tentang satu pekerjaan hari ini.",
+    "next": "Penulis email AI"
+  },
+  "lang": "id",
+  "tts": "auto",
+  "series": "AI BERTAHAP",
+  "ep": "PANJANG 14",
+  "title": "Tulis CV dengan AI, secara jujur",
+  "thumb": {
+    "line1": "AI MEMBERIKU KERJA",
+    "line2": "YANG TAK PERNAH ADA.",
+    "badge": "!",
+    "tag": "CV YANG JUJUR"
+  },
+  "chapters": [
     {
-     "v": "title",
-     "say": "AI baru saja memberiku pekerjaan yang tak pernah kujalani. Mau kamu kirim? Sari Contoh, tokoh rekaan, hampir mengirimnya. Ini cara jujur menulis CV dengan AI, dalam lima langkah.",
-     "lines": [
-      "AI MEMBERIKU KERJA",
-      "YANG TAK PERNAH ADA."
-     ],
-     "tag": "CV JUJUR DENGAN AI",
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "title": "Tiga baris palsu atau nol",
+      "intro": true,
+      "scenes": [
+        {
+          "id": "s01",
+          "v": "title",
+          "say": "Maukah kamu mengirim CV dengan tiga baris palsu? AI memberikannya pada Sam, orang rekaan yang tak pernah memilikinya.",
+          "lines": [
+            "3 BARIS PALSU",
+            "DI CV BUATAN AI?"
+          ],
+          "tag": "CV JUJUR DENGAN AI",
+          "hook": {
+            "from": 3,
+            "from_label": "BARIS PALSU DI DRAF",
+            "to": 0,
+            "to_label": "SETELAH SATU CEK"
+          },
+          "beats": [
+            "tiga baris palsu",
+            "orang rekaan",
+            "tak pernah memilikinya"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s02",
+          "v": "compare",
+          "say": "Inilah jebakannya. Minta chatbot menulis CV dari nol, dan ia mungkin mengisi celah dengan karangan.",
+          "title": "DUA CARA MEMULAI",
+          "left": {
+            "title": "AI menulis",
+            "items": [
+              "Mulai dari nol",
+              "Isi celah sendiri",
+              "Kamu berharap benar"
+            ]
+          },
+          "right": {
+            "title": "Kamu bawa fakta",
+            "items": [
+              "Mulai dari fakta nyata",
+              "AI merapikan kata",
+              "Kamu cek tiap baris"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "jebakannya",
+            "dari nol",
+            "karangan"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s03",
+          "v": "stat",
+          "say": "Cara jujurnya kebalikannya. Kamu membawa faktanya, dan AI hanya membantu soal kata-katanya.",
+          "value": "FAKTA DULU",
+          "label": "baru AI membantu soal kata",
+          "beats": [
+            "kebalikannya",
+            "membawa faktanya",
+            "kata-katanya"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s04",
+          "v": "points",
+          "say": "Lima langkah: kumpulkan fakta, rapikan kata, buktikan angkamu, sesuaikan dengan lowongan, lalu cek dan baca ulang.",
+          "title": "5 LANGKAH",
+          "items": [
+            "Kumpulkan fakta nyata",
+            "Rapikan kata",
+            "Buktikan tiap angka",
+            "Sesuaikan lowongan",
+            "Cek dan baca ulang"
+          ],
+          "beats": [
+            "kumpulkan fakta",
+            "buktikan angkamu",
+            "sesuaikan",
+            "baca ulang"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
     },
     {
-     "v": "compare",
-     "say": "Ini jebakannya. Suruh chatbot menulis CV dari nol, dan ia bisa mengisi celah dengan karangan yang terdengar bagus. Cara jujurnya kebalikannya: kamu membawa fakta, AI membantu kata-katanya.",
-     "title": "DUA CARA MULAI",
-     "left": {
-      "title": "AI yang menulis",
-      "items": [
-       "Mulai dari nol",
-       "Isi celah sendiri",
-       "Kamu berharap itu benar"
+      "title": "Langkah 1: fakta dulu",
+      "scenes": [
+        {
+          "id": "s05",
+          "v": "quote",
+          "say": "Langkah satu terjadi sebelum chatbot mana pun. Tulis apa yang benar-benar terjadi, walau berupa catatan berantakan.",
+          "tag": "LANGKAH 1: FAKTA NYATA",
+          "text": "Tanpa fakta, tanpa baris.",
+          "beats": [
+            "Langkah satu",
+            "benar-benar terjadi",
+            "catatan berantakan"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s06",
+          "v": "points",
+          "say": "Tulis nama perusahaan, jabatan, dan tanggalnya, yang terbaru dulu. Lalu tulis apa yang benar-benar kamu kerjakan.",
+          "title": "APA YANG DICATAT",
+          "items": [
+            "Perusahaan, jabatan, tanggal",
+            "Terbaru dulu",
+            "Yang kamu kerjakan"
+          ],
+          "beats": [
+            "perusahaan",
+            "terbaru dulu",
+            "benar-benar kamu kerjakan"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s07",
+          "v": "flow",
+          "say": "Tambahkan kursus dan sertifikatmu, dan catat di mana buktinya. Tak ada bukti? Tandai baris itu ragu.",
+          "title": "TAMBAH BUKTI",
+          "nodes": [
+            "Kursus",
+            "Mana buktinya?",
+            "Tanpa bukti: ragu"
+          ],
+          "caption": "Tiap baris punya catatan bukti",
+          "beats": [
+            "sertifikat",
+            "di mana buktinya",
+            "ragu"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s08",
+          "v": "terminal",
+          "say": "Kenalkan Sam, yang melamar jadi asisten perpustakaan. Catatan Sam sederhana: relawan di perpustakaan komunitas.",
+          "title": "DAFTAR FAKTA SAM (CONTOH)",
+          "nodes": [
+            "Peran dan tanggal",
+            "Tugas"
+          ],
+          "caption": "Contoh rekaan, benar bagi Sam",
+          "term": {
+            "title": "contoh",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Relawan, perpustakaan komunitas, 2022-2024"
+              },
+              {
+                "out": "Mengelola klub baca hari Sabtu"
+              }
+            ]
+          },
+          "beats": [
+            "asisten perpustakaan",
+            "sederhana",
+            "relawan"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s09",
+          "v": "terminal",
+          "say": "Sam juga mengelola klub baca hari Sabtu, dengan daftar hadir: dua belas anak di Maret, dua puluh di Juni.",
+          "title": "DAFTAR FAKTA SAM (CONTOH)",
+          "nodes": [
+            "Peran dan tanggal",
+            "Tugas",
+            "Bukti tersimpan"
+          ],
+          "caption": "Contoh rekaan, benar bagi Sam",
+          "term": {
+            "title": "contoh",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Relawan, perpustakaan komunitas, 2022-2024"
+              },
+              {
+                "out": "Mengelola klub baca hari Sabtu"
+              },
+              {
+                "out": "Daftar hadir: 12 anak di Maret, 20 di Juni"
+              }
+            ]
+          },
+          "beats": [
+            "klub baca",
+            "daftar hadir",
+            "dua puluh di Juni"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s10",
+          "v": "stat",
+          "say": "Pusat karier universitas menyarankan satu resume induk berisi semua pengalamanmu, lalu salinan yang disesuaikan tiap lamaran.",
+          "value": "1 INDUK",
+          "label": "resume dulu, lalu salinan sesuai lamaran",
+          "beats": [
+            "Pusat karier universitas",
+            "satu resume induk",
+            "salinan yang disesuaikan"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s11",
+          "v": "compare",
+          "say": "Daftar faktamu bekerja dengan cara sama: satu daftar induk yang panjang dan benar, lalu CV pendek yang dipotong darinya.",
+          "title": "DAFTAR DAN SALINAN",
+          "left": {
+            "title": "Daftar induk",
+            "items": [
+              "Semua fakta benar",
+              "Panjang tak apa",
+              "Sumber kebenaranmu"
+            ]
+          },
+          "right": {
+            "title": "CV sesuai lowongan",
+            "items": [
+              "Fakta yang cocok",
+              "Pendek dan jelas",
+              "Untuk satu kerja"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "cara sama",
+            "daftar induk",
+            "CV pendek"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
       ]
-     },
-     "right": {
-      "title": "Kamu bawa fakta",
-      "items": [
-       "Mulai dari fakta nyata",
-       "AI merapikan kata",
-       "Kamu cek tiap baris"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "nol",
-      "fakta"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "say": "Ini rencananya. Kumpulkan fakta nyatamu. Minta AI merapikan kata-katanya. Simpan hanya angka yang bisa kamu buktikan. Sesuaikan dengan lowongan. Lalu cek format dan baca ulang. Sari fiktif.",
-     "title": "5 LANGKAH",
-     "items": [
-      "Kumpulkan fakta nyata",
-      "Rapikan kata-katanya",
-      "Buktikan tiap angka",
-      "Sesuaikan dengan lowongan",
-      "Cek dan baca ulang"
-     ],
-     "beats": [
-      "fakta nyata",
-      "merapikan",
-      "buktikan",
-      "lowongan"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "title": "Langkah 2: rapikan, jangan tambah",
+      "scenes": [
+        {
+          "id": "s12",
+          "v": "quote",
+          "say": "Langkah dua: sekarang minta AI membantu, tapi dengan tugas sempit. Rapikan kataku, jangan tambah apa pun.",
+          "tag": "LANGKAH 2: AI MEMBANTU",
+          "text": "Rapikan. Jangan tambah.",
+          "beats": [
+            "Langkah dua",
+            "tugas sempit",
+            "jangan tambah"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s13",
+          "v": "points",
+          "say": "Panduan universitas yang sama bilang AI boleh menulis ulang poin, menyarankan kata kerja aksi, dan memeriksa drafmu.",
+          "title": "YANG BOLEH DILAKUKAN AI",
+          "items": [
+            "Tulis ulang poin",
+            "Saran kata kerja aksi",
+            "Periksa tulisan"
+          ],
+          "beats": [
+            "menulis ulang poin",
+            "kata kerja aksi",
+            "memeriksa drafmu"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s14",
+          "v": "terminal",
+          "say": "Ini prompt yang bisa kamu salin. Pakai hanya fakta yang kuberikan. Pendekkan tiap baris, mulai dengan kata kerja.",
+          "title": "PROMPT UNTUK DISALIN",
+          "nodes": [
+            "Hanya faktaku",
+            "Kata kerja kuat"
+          ],
+          "caption": "Salin apa adanya",
+          "term": {
+            "title": "ilustrasi",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Pakai hanya fakta yang kuberikan."
+              },
+              {
+                "out": "Pendekkan tiap baris. Mulai dengan kata kerja."
+              }
+            ]
+          },
+          "beats": [
+            "prompt yang bisa kamu salin",
+            "hanya fakta",
+            "mulai dengan kata kerja"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s15",
+          "v": "terminal",
+          "say": "Lalu tambahkan pengaman. Kalau ada detail hilang, tanya aku. Jangan tambah pekerjaan, keahlian, gelar, atau angka.",
+          "title": "PROMPT UNTUK DISALIN",
+          "nodes": [
+            "Hanya faktaku",
+            "Kata kerja kuat",
+            "Tanya, jangan tambah"
+          ],
+          "caption": "Salin apa adanya",
+          "term": {
+            "title": "ilustrasi",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Pakai hanya fakta yang kuberikan."
+              },
+              {
+                "out": "Pendekkan tiap baris. Mulai dengan kata kerja."
+              },
+              {
+                "out": "Detail hilang? Tanya. Jangan tambah"
+              },
+              {
+                "out": "pekerjaan, keahlian, gelar, atau angka."
+              }
+            ]
+          },
+          "beats": [
+            "pengaman",
+            "tanya aku",
+            "pekerjaan"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s16",
+          "v": "compare",
+          "say": "Sebelum dan sesudah. Draf Sam bilang: bertanggung jawab atas klub baca. AI merapikannya jadi: mengelola klub baca hari Sabtu.",
+          "title": "SEBELUM DAN SESUDAH",
+          "left": {
+            "title": "Sebelum",
+            "items": [
+              "Tanggung jawab klub",
+              "Frasa kabur",
+              "Tanpa kata kerja aksi"
+            ]
+          },
+          "right": {
+            "title": "Sesudah",
+            "items": [
+              "Kelola klub Sabtu",
+              "Mulai kata kerja",
+              "Fakta sama, lebih jelas"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Sebelum dan sesudah",
+            "bertanggung jawab atas",
+            "mengelola klub baca hari Sabtu"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s17",
+          "v": "quote",
+          "say": "Fakta sama, kata lebih jelas. Panduan universitas menyarankan menghindari frasa kabur dan memulai dengan kata kerja aksi.",
+          "tag": "FAKTA SAMA",
+          "text": "Fakta sama. Kata lebih jelas.",
+          "beats": [
+            "Fakta sama",
+            "frasa kabur",
+            "kata kerja aksi"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s18",
+          "v": "flow",
+          "say": "Pakai putaran aman. Tempel faktamu, baca draf yang lebih ringkas, lalu bandingkan dengan daftarmu, baris demi baris.",
+          "title": "PUTARAN AMAN",
+          "nodes": [
+            "Tempel faktamu",
+            "Baca draf",
+            "Banding dengan daftar"
+          ],
+          "caption": "Baris demi baris",
+          "beats": [
+            "putaran aman",
+            "lebih ringkas",
+            "baris demi baris"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s19",
+          "v": "quote",
+          "say": "Apa pun di draf yang tak ada di daftarmu harus dihapus, walau terdengar hebat.",
+          "tag": "ATURAN HAPUS",
+          "text": "Tak ada di daftar? Hapus.",
+          "beats": [
+            "tak ada di daftarmu",
+            "dihapus",
+            "terdengar hebat"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s20",
+          "v": "stat",
+          "say": "Prompt bagus pun bisa meleset. Panduan Anthropic bilang validasi informasi penting, karena halusinasi dikurangi, bukan dihilangkan.",
+          "value": "VALIDASI",
+          "label": "informasi penting, setiap kali",
+          "beats": [
+            "meleset",
+            "validasi informasi penting",
+            "bukan dihilangkan"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "Langkah 3: angka yang terbukti",
+      "scenes": [
+        {
+          "id": "s21",
+          "v": "quote",
+          "say": "Langkah tiga: angka. Angka membuat baris jadi konkret, tapi hanya jika kamu bisa menunjukkan asalnya.",
+          "tag": "LANGKAH 3: ANGKA TERBUKTI",
+          "text": "Angka butuh bukti.",
+          "beats": [
+            "Langkah tiga",
+            "konkret",
+            "menunjukkan"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s22",
+          "v": "stat",
+          "say": "Satu panduan universitas memberi contoh poin: meningkatkan kehadiran tiga puluh persen. Itu contoh, bukan target.",
+          "value": "+30%",
+          "label": "contoh panduan, bukan target",
+          "beats": [
+            "contoh poin",
+            "tiga puluh persen",
+            "bukan target"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s23",
+          "v": "flow",
+          "say": "Angkamu juga butuh hal yang sama di belakangnya: catatan yang bisa kamu tunjukkan. Tak ada catatan? Buang saja.",
+          "title": "CEK ANGKA",
+          "nodes": [
+            "Angkamu",
+            "Catatan untuk ditunjukkan",
+            "Tanpa catatan: buang"
+          ],
+          "caption": "Bukti dulu, angka kemudian",
+          "beats": [
+            "hal yang sama",
+            "catatan",
+            "Buang saja"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s24",
+          "v": "compare",
+          "say": "Sam bisa membuktikan dua belas anak, lalu dua puluh. AI mengarang tim sepuluh orang dan anggaran lima ribu dolar.",
+          "title": "TERBUKTI ATAU DIKARANG",
+          "left": {
+            "title": "Sam bisa buktikan",
+            "items": [
+              "12 anak di Maret",
+              "20 di Juni",
+              "Daftar hadir"
+            ]
+          },
+          "right": {
+            "title": "AI mengarang",
+            "items": [
+              "Tim 10 orang",
+              "Anggaran $5.000",
+              "Tanpa bukti sama sekali"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "bisa membuktikan",
+            "mengarang",
+            "lima ribu dolar"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s25",
+          "v": "terminal",
+          "say": "Poin yang jujur: mengembangkan klub baca Sabtu dari dua belas jadi dua puluh anak dalam tiga bulan.",
+          "title": "POIN YANG JUJUR",
+          "nodes": [
+            "Klub berkembang",
+            "12 jadi 20"
+          ],
+          "caption": "Contoh baris, semua terbukti",
+          "term": {
+            "title": "contoh",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Mengembangkan klub baca Sabtu dari"
+              },
+              {
+                "out": "12 jadi 20 anak dalam 3 bulan,"
+              }
+            ]
+          },
+          "beats": [
+            "Poin yang jujur",
+            "dari dua belas jadi dua puluh",
+            "tiga bulan"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s26",
+          "v": "terminal",
+          "say": "Dicatat lewat daftar hadir. Lalu cek hitungannya: dua puluh dikurangi dua belas berarti delapan anak lebih banyak.",
+          "title": "POIN YANG JUJUR",
+          "nodes": [
+            "Klub berkembang",
+            "12 jadi 20",
+            "Daftar hadir"
+          ],
+          "caption": "Contoh baris, semua terbukti",
+          "term": {
+            "title": "contoh",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Mengembangkan klub baca Sabtu dari"
+              },
+              {
+                "out": "12 jadi 20 anak dalam 3 bulan,"
+              },
+              {
+                "out": "dicatat lewat daftar hadir."
+              },
+              {
+                "out": "Cek: 20 - 12 = 8 anak lebih banyak"
+              }
+            ]
+          },
+          "beats": [
+            "daftar hadir",
+            "cek hitungannya",
+            "delapan anak"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s27",
+          "v": "points",
+          "say": "Tak semua pekerjaan punya angka, dan itu wajar. Pakai yang benar: seberapa sering, berapa orang, alat apa, berapa lama.",
+          "title": "TANPA ANGKA? PAKAI INI",
+          "items": [
+            "Seberapa sering",
+            "Berapa orang",
+            "Alat apa",
+            "Berapa lama"
+          ],
+          "beats": [
+            "seberapa sering",
+            "berapa orang",
+            "alat apa",
+            "berapa lama"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s28",
+          "v": "stat",
+          "say": "Layanan Karier Nasional Inggris bilang tiap entri kerja biasanya dua sampai tiga baris, memakai metode STAR.",
+          "value": "2-3 BARIS",
+          "label": "biasanya cukup tiap pekerjaan",
+          "beats": [
+            "Layanan Karier Nasional Inggris",
+            "dua sampai tiga baris",
+            "STAR"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "Langkah 4: sesuaikan dengan lowongan",
+      "scenes": [
+        {
+          "id": "s29",
+          "v": "quote",
+          "say": "Langkah empat: sesuaikan. Layanan Inggris itu menyarankan mencocokkan CV dengan pekerjaan dan perusahaannya.",
+          "tag": "LANGKAH 4: SESUAIKAN",
+          "text": "Kata mereka, fakta kamu.",
+          "beats": [
+            "Langkah empat",
+            "mencocokkan CV",
+            "perusahaannya"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s30",
+          "v": "points",
+          "say": "Baca lowongannya. Tandai keahlian yang kamu punya dan diminta, lalu lewati yang tidak kamu punya.",
+          "title": "BACA LOWONGAN",
+          "items": [
+            "Baca lowongan",
+            "Tandai skill yang cocok",
+            "Lewati yang tak ada"
+          ],
+          "beats": [
+            "lowongan",
+            "Tandai",
+            "lewati"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s31",
+          "v": "flow",
+          "say": "Beri AI lowongan dan daftar faktamu, lalu ajukan satu pertanyaan: fakta nyataku yang mana yang cocok?",
+          "title": "SESUAIKAN AMAN",
+          "nodes": [
+            "Lowongan dan daftar",
+            "Mana yang cocok?",
+            "Urutkan, jangan karang"
+          ],
+          "caption": "Keahlian yang tak ada tetap di luar",
+          "beats": [
+            "lowongan",
+            "satu pertanyaan",
+            "fakta nyataku"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s32",
+          "v": "quote",
+          "say": "Ia harus memilih dan mengurutkan ulang faktamu, tak pernah mengarang yang baru. Keahlian yang tak kamu punya tetap di luar.",
+          "tag": "TUGAS AI",
+          "text": "Pilih dan urutkan. Jangan karang.",
+          "beats": [
+            "memilih dan mengurutkan",
+            "mengarang yang baru",
+            "tetap di luar"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s33",
+          "v": "compare",
+          "say": "Panduan universitas bilang pakai istilah persis dari lowongan, tapi masukkan secara wajar, jangan dijejalkan.",
+          "title": "KATA KUNCI: CARA PAKAI",
+          "left": {
+            "title": "Wajar",
+            "items": [
+              "Pakai kata lowongan",
+              "Hanya jika benar",
+              "Di dalam poin nyata"
+            ]
+          },
+          "right": {
+            "title": "Dijejalkan",
+            "items": [
+              "Tempel semua kata kunci",
+              "Tambah keahlian palsu",
+              "Daftar kata panjang"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "istilah persis",
+            "secara wajar",
+            "dijejalkan"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s34",
+          "v": "points",
+          "say": "Lowongan Sam meminta tiga hal: membantu pengunjung, mengatur acara, dan keterampilan komputer dasar.",
+          "title": "LOWONGAN SAM: 3 SYARAT",
+          "items": [
+            "Bantu pengunjung",
+            "Atur acara",
+            "Komputer dasar"
+          ],
+          "beats": [
+            "tiga hal",
+            "mengatur acara",
+            "komputer dasar"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s35",
+          "v": "compare",
+          "say": "Sam mengecek satu per satu. Pengunjung, ya. Acara, ya, klub baca. Komputer, hanya dasar, jadi Sam menulis dasar.",
+          "title": "CEK LOWONGAN SAM (CONTOH)",
+          "left": {
+            "title": "Lowongan minta",
+            "items": [
+              "Bantu pengunjung",
+              "Atur acara",
+              "Keahlian komputer"
+            ]
+          },
+          "right": {
+            "title": "Fakta Sam",
+            "items": [
+              "Ya, relawan perpustakaan",
+              "Ya, klub baca",
+              "Hanya dasar"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "mengecek satu per satu",
+            "klub baca",
+            "hanya dasar"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "Langkah 5: format dan baca ulang",
+      "scenes": [
+        {
+          "id": "s36",
+          "v": "stat",
+          "say": "Untuk pelajar, panduan universitas AS menyebut satu halaman sebagai standar. Aturan beda tiap negara, jadi cek panduan lokal.",
+          "value": "1 HALAMAN",
+          "label": "standar pelajar AS; cek punyamu",
+          "beats": [
+            "satu halaman",
+            "beda tiap negara",
+            "panduan lokal"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s37",
+          "v": "points",
+          "say": "Hindari tabel, kolom, grafik, dan kotak teks. Pakai judul biasa, dan jangan taruh isi di header atau footer.",
+          "title": "TATA LETAK AMAN",
+          "items": [
+            "Tanpa tabel atau kolom",
+            "Tanpa grafik, kotak teks",
+            "Judul bagian polos",
+            "Kosongkan header"
+          ],
+          "beats": [
+            "tabel",
+            "kotak teks",
+            "judul biasa",
+            "header atau footer"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s38",
+          "v": "compare",
+          "say": "Layanan Inggris menambahkan font jelas seperti Arial atau Calibri, ukuran sebelas atau lebih, dengan judul dan poin.",
+          "title": "MUDAH DIPINDAI?",
+          "left": {
+            "title": "Mudah dipindai",
+            "items": [
+              "Arial/Calibri, 11+",
+              "Judul dan poin",
+              "Satu gaya konsisten"
+            ]
+          },
+          "right": {
+            "title": "Sulit dipindai",
+            "items": [
+              "Font kecil dan hias",
+              "Tembok teks",
+              "Gaya campur aduk"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "font jelas",
+            "ukuran sebelas",
+            "poin"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s39",
+          "v": "quote",
+          "say": "Langkah lima: baca ulang. AI juga bisa memeriksa tulisan, tapi nama dan tanggal adalah tempat perubahan kecil menyelinap.",
+          "tag": "LANGKAH 5: BACA ULANG",
+          "text": "Cek tiap nama dan tanggal.",
+          "beats": [
+            "Langkah lima",
+            "nama dan tanggal",
+            "menyelinap"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s40",
+          "v": "flow",
+          "say": "Lakukan pemeriksaan akhir. Nama ditulis benar, tanggal cocok dengan daftarmu, dan angka cocok dengan buktimu.",
+          "title": "PEMERIKSAAN AKHIR",
+          "nodes": [
+            "Nama benar",
+            "Tanggal cocok",
+            "Angka cocok"
+          ],
+          "caption": "Centang tiap satu sebelum kirim",
+          "beats": [
+            "pemeriksaan akhir",
+            "tanggal cocok",
+            "angka cocok"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s41",
+          "v": "points",
+          "say": "Dua cek lagi: bisakah kamu menjelaskan tiap baris saat wawancara? Dan sudahkah orang lain membacanya?",
+          "title": "2 CEK LAGI",
+          "items": [
+            "Jelaskan tiap baris",
+            "Orang lain membaca"
+          ],
+          "beats": [
+            "Dua cek lagi",
+            "wawancara",
+            "orang lain"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "Lebih dalam",
+      "scenes": [
+        {
+          "id": "s42",
+          "v": "title",
+          "say": "Sekarang contoh pemeriksaan. Draf AI milik Sam kembali dengan tiga baris yang tidak ada di daftar fakta.",
+          "lines": [
+            "3 BARIS TAK ADA",
+            "DI DAFTAR FAKTA"
+          ],
+          "tag": "PEMERIKSAAN (CONTOH)",
+          "beats": [
+            "contoh pemeriksaan",
+            "tiga baris",
+            "daftar fakta"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s43",
+          "v": "compare",
+          "say": "Draf itu bilang: memimpin tim sepuluh orang, mengelola anggaran lima ribu dolar, mahir Python. Daftar Sam berbeda.",
+          "title": "DRAF VS DAFTAR FAKTA",
+          "left": {
+            "title": "Draf AI (contoh)",
+            "items": [
+              "Pimpin tim 10 orang",
+              "Kelola anggaran $5.000",
+              "Mahir Python"
+            ]
+          },
+          "right": {
+            "title": "Daftar fakta Sam",
+            "items": [
+              "Relawan, tanpa tim",
+              "Tak urus anggaran",
+              "Komputer dasar"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "tim sepuluh orang",
+            "mahir Python",
+            "berbeda"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s44",
+          "v": "stat",
+          "say": "Ketiga baris gagal dalam pemeriksaan, jadi ketiganya dibuang. Draf turun dari tiga baris palsu menjadi nol.",
+          "value": "3 → 0",
+          "label": "baris palsu setelah dicek",
+          "beats": [
+            "gagal dalam pemeriksaan",
+            "tiga baris palsu",
+            "nol"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s45",
+          "v": "quote",
+          "say": "Kenapa itu terjadi? Panduan Anthropic bilang model bisa menulis teks yang salah atau tidak sesuai dengan konteksmu.",
+          "tag": "KENAPA TERJADI",
+          "text": "Salah atau tak sesuai konteksmu.",
+          "beats": [
+            "Kenapa",
+            "salah",
+            "konteksmu"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s46",
+          "v": "flow",
+          "say": "Perbaikannya cocok untuk CV juga: izinkan jawaban tidak tahu, minta kutipan pendukung, dan tarik yang tak punya kutipan.",
+          "title": "PERBAIKANNYA",
+          "nodes": [
+            "Izinkan tidak tahu",
+            "Kutip daftarmu",
+            "Tarik sisanya"
+          ],
+          "caption": "Tak ada di daftar, tak ada baris",
+          "beats": [
+            "tidak tahu",
+            "kutipan pendukung",
+            "tarik"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s47",
+          "v": "points",
+          "say": "Format berbeda tiap negara. Halaman Inggris bilang hilangkan usia dan tanggal lahir. Bahkan nama CV dan resume pun bervariasi.",
+          "title": "FORMAT BERBEDA",
+          "items": [
+            "Cek panduan negaramu",
+            "Inggris: tanpa usia, lahir",
+            "CV atau resume: nama beda"
+          ],
+          "beats": [
+            "negara",
+            "tanggal lahir",
+            "CV dan resume"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s48",
+          "v": "quote",
+          "say": "Kami tak menemukan sumber soal berapa banyak perusahaan memakai perangkat lunak penyaring, jadi kami tak menyebut angka.",
+          "tag": "BATAS YANG JUJUR",
+          "text": "Tanpa sumber, tanpa angka.",
+          "beats": [
+            "tak menemukan sumber",
+            "perangkat lunak penyaring",
+            "tak menyebut angka"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s49",
+          "v": "compare",
+          "say": "CV yang rapi tak bisa menjanjikan wawancara. AI membantu soal kata, tapi kamu yang menandatangani, dan sebaiknya orang meninjaunya.",
+          "title": "SIAPA MELAKUKAN APA",
+          "left": {
+            "title": "AI bisa",
+            "items": [
+              "Rapikan kata",
+              "Sarankan kata kerja",
+              "Periksa tulisan"
+            ]
+          },
+          "right": {
+            "title": "Hanya kamu",
+            "items": [
+              "Beri fakta",
+              "Tanda tangani",
+              "Minta tinjauan manusia"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "tak bisa menjanjikan",
+            "kamu yang menandatangani",
+            "meninjaunya"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
+    },
+    {
+      "title": "Mulai sekarang, CV berikutnya nol baris palsu",
+      "scenes": [
+        {
+          "id": "s50",
+          "v": "quote",
+          "say": "Episode berikutnya: menulis email profesional dengan AI, langkah demi langkah. Berlangganan agar tak ketinggalan.",
+          "tag": "EPISODE SELANJUTNYA",
+          "text": "Lanjut: penulis email AI",
+          "beats": [
+            "Episode berikutnya",
+            "email profesional",
+            "Berlangganan"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s51",
+          "v": "flow",
+          "say": "Ringkasnya: kumpulkan fakta nyata, rapikan tanpa menambah, buktikan angka, sesuaikan dengan lowongan, lalu cek nama dan tanggal.",
+          "title": "RINGKASAN",
+          "nodes": [
+            "Fakta nyata",
+            "Rapikan",
+            "Buktikan angka",
+            "Sesuaikan",
+            "Cek nama"
+          ],
+          "caption": "Fakta dulu, AI belakangan",
+          "beats": [
+            "Ringkasnya",
+            "tanpa menambah",
+            "sesuaikan",
+            "nama dan tanggal"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s52",
+          "v": "points",
+          "say": "Coba hari ini: tulis lima fakta nyata tentang satu pekerjaan, minta AI merapikannya, lalu cek tiap baris dengan daftarmu.",
+          "title": "COBA HARI INI",
+          "items": [
+            "5 fakta nyata, satu kerja",
+            "Minta AI merapikan",
+            "Cek dengan daftarmu"
+          ],
+          "beats": [
+            "Coba hari ini",
+            "lima fakta nyata",
+            "cek tiap baris"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s53",
+          "v": "quote",
+          "say": "Tiga baris palsu bisa bersembunyi di draf AI yang mulus, dan daftar faktamu menurunkannya jadi nol.",
+          "tag": "INTI",
+          "text": "3 baris palsu, 1 daftar fakta, 0 terkirim.",
+          "beats": [
+            "Tiga baris palsu",
+            "daftar faktamu",
+            "nol"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "Fakta dulu",
-   "scenes": [
+  ],
+  "format": "case_study",
+  "value_types": [
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls",
+    "runnable_code",
+    "calculation"
+  ],
+  "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
+  "sources": [
     {
-     "v": "quote",
-     "say": "Langkah satu terjadi sebelum chatbot mana pun. Tulis apa yang benar-benar terjadi. Pekerjaan, tanggal, tugas, hasil, kursus. Catatan berantakan tak apa. Ini daftar induk-mu, dan tiap baris CV harus bisa ditelusuri ke sana.",
-     "tag": "LANGKAH 1: FAKTA NYATA",
-     "text": "Tak ada fakta, tak ada baris.",
-     "beats": [
-      "benar-benar terjadi",
-      "daftar induk"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+      "verified": "2026-12-06",
+      "claim": "Panduan resume University of North Carolina: satu halaman standar untuk pelajar, hindari tabel/kolom/grafik/kotak teks dan header/footer, istilah persis dari lowongan dimasukkan secara wajar, kata kerja aksi, kuantifikasi dengan hasil nyata, resume induk lalu salinan yang disesuaikan, verifikasi nama perusahaan, AI boleh menulis ulang poin dan memeriksa tulisan tetapi kamu meninjau semua saran demi akurasi dan keaslian"
     },
     {
-     "v": "terminal",
-     "say": "Kenalkan Sari Contoh, melamar jadi asisten perpustakaan. Catatan Sari sederhana dan benar: peran relawan, klub baca hari Sabtu, dan lembar absen.",
-     "title": "DAFTAR FAKTA SARI (CONTOH)",
-     "nodes": [
-      "Peran dan tanggal",
-      "Tugas",
-      "Bukti tersimpan"
-     ],
-     "caption": "Contoh karangan, sesuai kisah Sari",
-     "beats": [
-      "relawan",
-      "lembar absen"
-     ],
-     "term": {
-      "title": "contoh",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Relawan, perpustakaan komunitas, 2022-2024"
-       },
-       {
-        "out": "Mengelola klub baca hari Sabtu"
-       },
-       {
-        "out": "Lembar absen: 12 anak Maret, 20 anak Juni"
-       }
-      ]
-     },
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+      "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+      "verified": "2026-12-06",
+      "claim": "Halaman CV Layanan Karier Nasional Inggris: font jelas seperti Arial atau Calibri ukuran 11 atau lebih, judul dan poin, minta orang lain memeriksa ejaan dan tata bahasa, sesuaikan dengan iklan lowongan, riwayat kerja terbaru dulu biasanya 2 sampai 3 baris dengan metode STAR, hilangkan usia dan tanggal lahir"
     },
     {
-     "v": "points",
-     "say": "Apa yang masuk daftar? Pemberi kerja, jabatan, dan tanggal, terbaru dulu. Apa yang kamu kerjakan. Kursus dan sertifikat. Dan di mana buktinya. Tak ada bukti? Tandai belum pasti.",
-     "title": "APA YANG DITULIS",
-     "items": [
-      "Pemberi kerja, jabatan, tanggal",
-      "Yang benar-benar kamu kerjakan",
-      "Kursus dan sertifikat",
-      "Di mana buktinya"
-     ],
-     "beats": [
-      "Pemberi kerja",
-      "kerjakan",
-      "sertifikat",
-      "buktinya"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "stat",
-     "say": "Pusat karier sebuah universitas menyarankan membuat satu resume induk berisi semua pengalamanmu, lalu membuat salinan yang disesuaikan untuk tiap lamaran. Daftar faktamu bekerja sama.",
-     "value": "1 INDUK",
-     "label": "daftar fakta, lalu salinan yang disesuaikan",
-     "beats": [
-      "satu resume induk",
-      "salinan"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Panduan mengurangi halusinasi: teknik ini mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting; izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan"
     }
-   ]
-  },
-  {
-   "title": "Rapikan kata-katanya",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Langkah dua: sekarang minta bantuan AI, dengan tugas yang sempit. Rapikan kataku, jangan menambah apa pun. Panduan universitas yang sama bilang AI bisa menulis ulang poin, menyarankan kata kerja aksi, dan memeriksa tulisan.",
-     "tag": "LANGKAH 2: BIARKAN AI MEMBANTU",
-     "text": "Rapikan. Jangan tambah.",
-     "beats": [
-      "sempit",
-      "kata kerja aksi"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "terminal",
-     "say": "Prompt yang bisa kamu salin. Pakai hanya fakta yang kuberikan. Tulis ulang tiap baris lebih pendek, mulai dengan kata kerja yang kuat. Kalau ada detail yang kurang, tanya aku. Jangan tambah pekerjaan, keahlian, gelar, atau angka.",
-     "title": "PROMPT UNTUK DISALIN",
-     "nodes": [
-      "Hanya faktaku",
-      "Kata kerja kuat",
-      "Tanya, jangan tambah"
-     ],
-     "caption": "Salin apa adanya",
-     "beats": [
-      "hanya fakta",
-      "tanya aku"
-     ],
-     "term": {
-      "title": "ilustrasi",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Pakai hanya fakta yang kuberikan."
-       },
-       {
-        "out": "Pendekkan tiap baris. Mulai dengan kata kerja."
-       },
-       {
-        "out": "Detail kurang? Tanya. Jangan tambah pekerjaan,"
-       },
-       {
-        "out": "keahlian, gelar, atau angka."
-       }
-      ]
-     },
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Sebelum dan sesudah. Draf Sari bilang: bertanggung jawab atas klub baca. AI merapikannya jadi: mengelola klub baca hari Sabtu untuk anak-anak sekitar. Fakta sama, kata lebih jelas. Panduannya menyarankan menghindari frasa kabur.",
-     "title": "SEBELUM DAN SESUDAH",
-     "left": {
-      "title": "Sebelum",
-      "items": [
-       "Bertanggung jawab atas klub",
-       "Frasa kabur",
-       "Tanpa kata kerja aksi"
-      ]
-     },
-     "right": {
-      "title": "Sesudah",
-      "items": [
-       "Mengelola klub Sabtu",
-       "Diawali kata kerja",
-       "Fakta sama, lebih jelas"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "bertanggung jawab",
-      "mengelola klub baca"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "flow",
-     "say": "Pakai putaran yang aman. Tempel faktamu. Baca draf yang lebih ringkas. Lalu bandingkan dengan daftarmu, baris demi baris. Apa pun yang tak ada di daftar dihapus, sebagus apa pun bunyinya.",
-     "title": "PUTARAN AMAN",
-     "nodes": [
-      "Tempel faktamu",
-      "Baca drafnya",
-      "Bandingkan dengan daftar"
-     ],
-     "caption": "Hapus yang tak ada di daftar",
-     "beats": [
-      "Tempel",
-      "bandingkan"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "stat",
-     "say": "Dengan prompt bagus pun, AI bisa terpeleset. Panduan Anthropic bilang tekniknya mengurangi halusinasi tapi tidak menghapusnya, jadi selalu validasi informasi penting. CV itu penting, karena namamu tertera di sana.",
-     "value": "VALIDASI",
-     "label": "informasi penting, setiap kali",
-     "beats": [
-      "terpeleset",
-      "namamu tertera"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Angka yang bisa dibuktikan",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Langkah tiga: angka. Angka membuat sebuah baris terasa konkret. Satu panduan universitas memberi contoh: meningkatkan kehadiran sebesar 30 persen. Tapi pakai angka yang bisa kamu tunjukkan saja. Tak ada sumbernya? Tinggalkan.",
-     "tag": "LANGKAH 3: ANGKA TERBUKTI",
-     "text": "Angka butuh bukti.",
-     "beats": [
-      "konkret",
-      "Tinggalkan"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "compare",
-     "say": "Sari punya lembar absen: dua belas anak di Maret, dua puluh di Juni. Itu angka yang bisa dibuktikan. Sekarang lihat yang dikarang AI: tim sepuluh orang dan anggaran lima ribu dolar. Sari tak pernah punya keduanya.",
-     "title": "TERBUKTI ATAU DIKARANG",
-     "left": {
-      "title": "Sari bisa buktikan",
-      "items": [
-       "12 anak di Maret",
-       "20 di Juni",
-       "Lembar absen"
-      ]
-     },
-     "right": {
-      "title": "AI karang",
-      "items": [
-       "Tim 10 orang",
-       "Anggaran $5.000",
-       "Tanpa bukti sama sekali"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "lembar absen",
-      "dikarang"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "terminal",
-     "say": "Ini poin yang jujur, dibangun dari lembar itu. Mengembangkan klub baca Sabtu dari 12 jadi 20 anak dalam tiga bulan, tercatat di lembar absen. Itu delapan anak lebih banyak, dari pengurangan sederhana.",
-     "title": "POIN YANG JUJUR",
-     "nodes": [
-      "Kata kerja",
-      "Hasil nyata",
-      "Bukti"
-     ],
-     "caption": "Contoh baris, semua bisa dibuktikan",
-     "beats": [
-      "poin yang jujur",
-      "lembar absen"
-     ],
-     "term": {
-      "title": "contoh",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Mengembangkan klub baca Sabtu dari"
-       },
-       {
-        "out": "12 jadi 20 anak dalam 3 bulan,"
-       },
-       {
-        "out": "tercatat di lembar absen."
-       },
-       {
-        "out": "Cek: 20 - 12 = 8 anak lebih banyak"
-       }
-      ]
-     },
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "points",
-     "say": "Tak semua pekerjaan punya angka, dan itu tak apa. Pakai yang benar: seberapa sering, berapa orang, alat apa, berapa lama.",
-     "title": "TAK ADA ANGKA? PAKAI INI",
-     "items": [
-      "Seberapa sering",
-      "Berapa orang",
-      "Alat apa",
-      "Berapa lama"
-     ],
-     "beats": [
-      "seberapa sering",
-      "alat apa"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "stat",
-     "say": "Layanan Karier Nasional Inggris menyebut tiap entri pekerjaan biasanya dua sampai tiga baris, dengan metode STAR. Entri singkat menyisakan sedikit ruang untuk basa-basi.",
-     "value": "2-3 BARIS",
-     "label": "biasanya cukup untuk tiap pekerjaan",
-     "beats": [
-      "dua sampai tiga",
-      "basa-basi"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    }
-   ]
-  },
-  {
-   "title": "Sesuaikan dengan lowongan",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Langkah empat: sesuaikan. Baca lowongannya. Layanan Karier Nasional Inggris bilang cocokkan CV dengan pekerjaan dan perusahaannya, dan tonjolkan keahlian yang kamu punya dan dicari pemberi kerja.",
-     "tag": "LANGKAH 4: SESUAIKAN",
-     "text": "Kata mereka, faktamu.",
-     "beats": [
-      "lowongannya",
-      "tonjolkan"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "flow",
-     "say": "Beri AI lowongan dan daftar faktamu bersamaan, lalu ajukan satu pertanyaan: fakta nyataku yang mana yang cocok dengan lowongan ini? Ia harus memilih dan menyusun ulang, bukan mengarang. Keahlian yang tak kamu punya tetap di luar.",
-     "title": "SESUAIKAN DENGAN AMAN",
-     "nodes": [
-      "Lowongan dan fakta",
-      "Mana yang cocok?",
-      "Susun ulang, jangan karang"
-     ],
-     "caption": "Keahlian yang tak kamu punya tetap di luar",
-     "beats": [
-      "lowongan",
-      "menyusun ulang"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Memakai kata-kata lowongan itu cerdas, dalam batas. Panduan universitas bilang pakai istilah persis dari lowongan, dan masukkan secara wajar, bukan dijejalkan. Ini bedanya.",
-     "title": "KATA KUNCI: CARA PAKAI",
-     "left": {
-      "title": "Wajar",
-      "items": [
-       "Pakai istilah lowongan",
-       "Hanya yang benar",
-       "Di dalam poin nyata"
-      ]
-     },
-     "right": {
-      "title": "Dijejalkan",
-      "items": [
-       "Tempel semua kata kunci",
-       "Tambah keahlian yang tak ada",
-       "Daftar kata panjang"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "istilah persis",
-      "dijejalkan"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "points",
-     "say": "Lowongan Sari meminta tiga hal: melayani pengunjung, mengatur acara, dan keterampilan komputer dasar. Sari mencocokkan satu per satu dengan daftarnya. Pengunjung, ya. Acara, ya, klub baca. Komputer, dasar saja, jadi Sari menulis dasar.",
-     "title": "CEK LOWONGAN SARI (CONTOH)",
-     "items": [
-      "Layani pengunjung: ya",
-      "Atur acara: ya",
-      "Komputer: dasar saja",
-      "Tak klaim yang lebih"
-     ],
-     "beats": [
-      "Pengunjung",
-      "Acara",
-      "dasar"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    }
-   ]
-  },
-  {
-   "title": "Format dan baca ulang",
-   "scenes": [
-    {
-     "v": "stat",
-     "say": "Untuk pelajar, panduan sebuah universitas Amerika bilang satu halaman itu standar, dan dua halaman hanya bila pengalaman relevannya banyak. Norma panjang berbeda tiap negara dan bidang, jadi cek panduan lokal sebelum memutuskan.",
-     "value": "1 HALAMAN",
-     "label": "standar untuk pelajar AS; cek aturanmu",
-     "beats": [
-      "satu halaman",
-      "berbeda"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "points",
-     "say": "Sekarang dasar format. Panduan yang sama bilang hindari tabel, kolom, grafik, dan kotak teks. Pakai judul bagian yang polos seperti Pengalaman dan Pendidikan. Jangan taruh isi di header dan footer, karena perangkat lunak mungkin tak membacanya.",
-     "title": "TATA LETAK AMAN",
-     "items": [
-      "Tanpa tabel atau kolom",
-      "Judul bagian polos",
-      "Tak ada isi di header",
-      "Word atau PDF sederhana"
-     ],
-     "beats": [
-      "tabel",
-      "judul bagian",
-      "header"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "compare",
-     "say": "Layanan Inggris menambahkan aturan keterbacaan. Pakai font jelas seperti Arial atau Calibri ukuran 11 atau lebih, satu gaya dari awal sampai akhir, dengan judul dan poin. Pemberi kerja memutuskan dengan cepat.",
-     "title": "MUDAH DIPINDAI?",
-     "left": {
-      "title": "Mudah dipindai",
-      "items": [
-       "Arial atau Calibri, 11+",
-       "Judul dan poin",
-       "Satu gaya konsisten"
-      ]
-     },
-     "right": {
-      "title": "Sulit dipindai",
-      "items": [
-       "Font kecil dan berhias",
-       "Tembok teks",
-       "Gaya campur aduk"
-      ]
-     },
-     "bad_left": false,
-     "beats": [
-      "font jelas",
-      "dengan cepat"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "quote",
-     "say": "Langkah lima: baca ulang. AI bisa memeriksa tulisan, tapi nama dan tanggal adalah tempat perubahan kecil bisa menyelinap. Cocokkan tiap nama, tanggal, dan angka dengan daftarmu. Layanan Inggris juga bilang minta orang lain membacanya.",
-     "tag": "LANGKAH 5: BACA ULANG",
-     "text": "Cek tiap nama dan tanggal.",
-     "beats": [
-      "nama dan tanggal",
-      "orang lain"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "terminal",
-     "say": "Lakukan pengecekan akhir. Nama pemberi kerja ejaannya benar. Tanggal cocok dengan daftarmu. Angka cocok dengan buktimu. Kontak bisa dihubungi. Dan tak ada yang tak bisa kamu jelaskan di wawancara.",
-     "title": "CEK TERAKHIR",
-     "nodes": [
-      "Nama",
-      "Tanggal",
-      "Angka"
-     ],
-     "caption": "Centang satu per satu sebelum kirim",
-     "beats": [
-      "ejaannya",
-      "jelaskan"
-     ],
-     "term": {
-      "title": "daftar cek",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Ejaan nama benar"
-       },
-       {
-        "out": "Tanggal cocok dengan daftarku"
-       },
-       {
-        "out": "Angka cocok dengan buktiku"
-       },
-       {
-        "out": "Aku bisa jelaskan tiap baris"
-       }
-      ]
-     },
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    }
-   ]
-  },
-  {
-   "title": "Lebih dalam",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Sekarang pengecekan nyata. Draf AI untuk Sari kembali dengan tiga baris yang tak ada di daftar fakta. Mari kita tangkap. Semua di sini adalah ilustrasi karangan.",
-     "lines": [
-      "PENGECEKAN",
-      "NYATA"
-     ],
-     "tag": "CONTOH DRAF",
-     "layer": "expert",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Draf lawan daftar. Draf bilang: memimpin tim sepuluh orang, mengelola anggaran lima ribu dolar, fasih Python. Daftar Sari bilang: relawan, mengelola klub baca, keterampilan komputer dasar. Tiga baris gagal, jadi tiga baris dihapus.",
-     "title": "DRAF VS DAFTAR FAKTA",
-     "left": {
-      "title": "Draf AI (contoh)",
-      "items": [
-       "Memimpin tim 10 orang",
-       "Kelola anggaran $5.000",
-       "Fasih Python"
-      ]
-     },
-     "right": {
-      "title": "Daftar fakta Sari",
-      "items": [
-       "Relawan, tanpa tim",
-       "Tak pegang anggaran",
-       "Komputer dasar"
-      ]
-     },
-     "bad_left": true,
-     "beats": [
-      "tiga baris",
-      "Daftar Sari"
-     ],
-     "layer": "expert",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "flow",
-     "say": "Kenapa itu terjadi? Panduan Anthropic bilang model bisa menulis teks yang keliru atau tak sesuai dengan konteksmu. Solusinya berlaku untuk CV juga: bolehkan jawaban tidak tahu, minta kutipan pendukung, tarik yang tak punya.",
-     "title": "PERBAIKANNYA",
-     "nodes": [
-      "Bolehkan tidak tahu",
-      "Kutip daftarmu",
-      "Tarik sisanya"
-     ],
-     "caption": "Tak ada fakta di daftar, tak ada baris",
-     "beats": [
-      "keliru",
-      "tarik"
-     ],
-     "layer": "expert",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "points",
-     "say": "Batas yang jujur. Format berbeda tiap negara. Halaman Inggris bilang jangan cantumkan usia dan tanggal lahir, dan bahkan istilah CV dan resume berbeda. Kami menjaganya umum. Cek pusat karier atau halaman pemerintah negaramu.",
-     "title": "FORMAT BERBEDA",
-     "items": [
-      "Cek panduan negaramu",
-      "Inggris: tanpa usia, tanggal lahir",
-      "CV dan resume: istilah beda",
-      "Tanya pusat karier"
-     ],
-     "beats": [
-      "negara",
-      "usia",
-      "pusat karier"
-     ],
-     "layer": "expert",
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "quote",
-     "say": "Batas lain. Kami tak menemukan sumber soal berapa banyak pemberi kerja memakai perangkat lunak penyaring, jadi kami tak menyebut angka. CV yang rapi tak menjamin wawancara. AI membantu, kamu yang menandatangani, dan sebaiknya orang juga meninjaunya.",
-     "tag": "BATAS LAINNYA",
-     "text": "AI membantu. Kamu yang tanda tangan.",
-     "beats": [
-      "penyaring",
-      "kamu yang menandatangani"
-     ],
-     "layer": "expert",
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    }
-   ]
-  },
-  {
-   "title": "Ringkasan",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "Untuk merangkum. Kumpulkan fakta nyata dulu. Minta AI merapikan, bukan menambah. Simpan hanya angka yang bisa dibuktikan. Sesuaikan dengan lowongan. Cek format, nama, dan tanggal.",
-     "title": "RINGKASAN",
-     "items": [
-      "Kumpulkan fakta nyata",
-      "Rapikan, jangan tambah",
-      "Buktikan tiap angka",
-      "Sesuaikan dengan lowongan",
-      "Cek nama dan tanggal"
-     ],
-     "beats": [
-      "fakta nyata",
-      "dibuktikan",
-      "nama"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "flow",
-     "say": "Ingat putarannya. Fakta masuk, kata lebih ringkas keluar, lalu kamu bandingkan dengan daftarmu. Apa pun yang tak ada di daftar dicopot. Itulah seluruh kebiasaannya.",
-     "title": "PUTARANNYA",
-     "nodes": [
-      "Fakta masuk",
-      "Kata keluar",
-      "Bandingkan, hapus"
-     ],
-     "caption": "Fakta dulu, AI belakangan",
-     "beats": [
-      "Fakta masuk",
-      "bandingkan"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "quote",
-     "say": "Jadi, maukah kamu mengirim CV berisi pekerjaan yang tak pernah kamu jalani? Sekarang kamu tahu cara jujurnya. Fakta dulu, AI belakangan, dan kamu cek tiap baris. Coba hari ini pada satu pekerjaan dari catatanmu sendiri.",
-     "tag": "COBA HARI INI",
-     "text": "Kerja yang tak pernah ada? Bukan di CVku.",
-     "beats": [
-      "tak pernah",
-      "tiap baris"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    }
-   ]
-  }
- ],
- "format": "case_study",
- "value_types": [
-  "decision_framework",
-  "checklist",
-  "comparison_table",
-  "pitfalls",
-  "runnable_code",
-  "calculation"
- ],
- "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Contoh yang ditandai rekaan atau asumsi hanyalah ilustrasi.",
- "sources": [
-  {
-   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
-   "verified": "2026-12-06",
-   "claim": "Panduan resume University of North Carolina: satu halaman standar untuk pelajar, hindari tabel/kolom/grafik/kotak teks dan header/footer, istilah persis dari lowongan dimasukkan secara wajar, kata kerja aksi, kuantifikasi dengan hasil nyata, resume induk lalu salinan yang disesuaikan, verifikasi nama perusahaan, AI boleh menulis ulang poin dan memeriksa tulisan tetapi kamu meninjau semua saran demi akurasi dan keaslian"
-  },
-  {
-   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
-   "verified": "2026-12-06",
-   "claim": "Halaman CV Layanan Karier Nasional Inggris: font jelas seperti Arial atau Calibri ukuran 11 atau lebih, judul dan poin, minta orang lain memeriksa ejaan dan tata bahasa, sesuaikan dengan iklan lowongan, riwayat kerja terbaru dulu biasanya 2 sampai 3 baris dengan metode STAR, hilangkan usia dan tanggal lahir"
-  },
-  {
-   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-   "verified": "2026-12-06",
-   "claim": "Panduan mengurangi halusinasi: teknik ini mengurangi halusinasi secara signifikan tapi tidak menghapusnya, jadi selalu validasi informasi penting; izinkan 'tidak tahu', kutipan langsung, tarik klaim tanpa dukungan, jalankan beberapa kali lalu bandingkan"
-  }
- ],
- "native_review": false
+  ],
+  "native_review": false
 }

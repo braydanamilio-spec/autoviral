@@ -1,715 +1,1132 @@
 {
- "outro": {
-  "takeaway": "Erst Fakten, dann KI, jede Zeile prüfen.",
-  "action": "Schreib heute fünf wahre Fakten zu einem Job auf.",
-  "next": "KI-Mails schreiben"
- },
- "lang": "de",
- "tts": "auto",
- "series": "KI SCHRITT FÜR SCHRITT",
- "ep": "LANG 14",
- "title": "Schreib deinen Lebenslauf ehrlich mit KI",
- "thumb": {
-  "line1": "KI GAB MIR EINEN JOB",
-  "line2": "DEN ICH NIE HATTE.",
-  "badge": "!",
-  "tag": "EHRLICHER LEBENSLAUF"
- },
- "chapters": [
-  {
-   "title": "Einstieg",
-   "intro": true,
-   "scenes": [
+  "outro": {
+    "takeaway": "Erst Fakten, dann KI, jede Zeile prüfen.",
+    "action": "Schreib heute fünf wahre Fakten zu einem Job auf.",
+    "next": "KI-Mails schreiben"
+  },
+  "lang": "de",
+  "tts": "auto",
+  "series": "KI SCHRITT FÜR SCHRITT",
+  "ep": "LANG 14",
+  "title": "Schreib deinen Lebenslauf ehrlich mit KI",
+  "thumb": {
+    "line1": "KI GAB MIR EINEN JOB",
+    "line2": "DEN ICH NIE HATTE.",
+    "badge": "!",
+    "tag": "EHRLICHER LEBENSLAUF"
+  },
+  "chapters": [
     {
-     "v": "title",
-     "say": "Die KI gab mir einen Job, den ich nie hatte. Würdest du das abschicken? Sam Beispiel, eine erfundene Person, hätte es fast getan. Hier der ehrliche Weg in fünf Schritten.",
-     "lines": [
-      "KI GAB MIR EINEN JOB,",
-      "DEN ICH NIE HATTE."
-     ],
-     "tag": "EHRLICHER LEBENSLAUF MIT KI",
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "title": "Drei falsche Zeilen oder null",
+      "intro": true,
+      "scenes": [
+        {
+          "id": "s01",
+          "v": "title",
+          "say": "Würdest du einen Lebenslauf mit drei falschen Zeilen abschicken? Die KI gab sie Sam, einer erfundenen Person, die sie nie hatte.",
+          "lines": [
+            "3 FALSCHE ZEILEN",
+            "IM KI-LEBENSLAUF?"
+          ],
+          "tag": "EHRLICHER LEBENSLAUF MIT KI",
+          "hook": {
+            "from": 3,
+            "from_label": "FALSCHE ZEILEN IM ENTWURF",
+            "to": 0,
+            "to_label": "NACH EINER PRÜFUNG"
+          },
+          "beats": [
+            "drei falschen Zeilen",
+            "erfundenen Person",
+            "nie hatte"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s02",
+          "v": "compare",
+          "say": "Hier ist die Falle. Lässt du einen Chatbot deinen Lebenslauf aus dem Nichts schreiben, füllt er Lücken vielleicht mit Fiktion.",
+          "title": "ZWEI WEGE ZUM START",
+          "left": {
+            "title": "KI schreibt",
+            "items": [
+              "Start bei null",
+              "Füllt Lücken selbst",
+              "Du hoffst auf Wahrheit"
+            ]
+          },
+          "right": {
+            "title": "Du bringst Fakten",
+            "items": [
+              "Start bei echten Fakten",
+              "KI strafft Worte",
+              "Du prüfst jede Zeile"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "die Falle",
+            "aus dem Nichts",
+            "Fiktion"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s03",
+          "v": "stat",
+          "say": "Der ehrliche Weg ist umgekehrt. Du bringst die Fakten, und die KI hilft nur bei den Worten.",
+          "value": "ERST FAKTEN",
+          "label": "dann hilft die KI bei den Worten",
+          "beats": [
+            "umgekehrt",
+            "bringst die Fakten",
+            "den Worten"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s04",
+          "v": "points",
+          "say": "Fünf Schritte: Fakten sammeln, Formulierung straffen, Zahlen belegen, auf den Job zuschneiden, dann prüfen und Korrektur lesen.",
+          "title": "5 SCHRITTE",
+          "items": [
+            "Echte Fakten sammeln",
+            "Formulierung straffen",
+            "Jede Zahl belegen",
+            "Auf den Job zuschneiden",
+            "Prüfen, Korrektur lesen"
+          ],
+          "beats": [
+            "Fakten sammeln",
+            "Zahlen belegen",
+            "zuschneiden",
+            "Korrektur lesen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
     },
     {
-     "v": "compare",
-     "say": "Hier die Falle. Bitte einen Chatbot, deinen Lebenslauf aus dem Nichts zu schreiben, und er füllt Lücken womöglich mit schön klingender Fiktion. Ehrlich geht es andersherum: Du bringst die Fakten, die KI hilft bei den Worten.",
-     "title": "ZWEI WEGE ZUM START",
-     "left": {
-      "title": "KI schreibt alles",
-      "items": [
-       "Startet bei null",
-       "Füllt Lücken selbst",
-       "Du hoffst, es stimmt"
+      "title": "Schritt 1: erst Fakten",
+      "scenes": [
+        {
+          "id": "s05",
+          "v": "quote",
+          "say": "Schritt eins passiert vor jedem Chatbot. Schreib auf, was wirklich passiert ist, auch als hässliche Notizen.",
+          "tag": "SCHRITT 1: ECHTE FAKTEN",
+          "text": "Kein Fakt, keine Zeile.",
+          "beats": [
+            "Schritt eins",
+            "wirklich passiert",
+            "hässliche Notizen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s06",
+          "v": "points",
+          "say": "Notiere Arbeitgeber, Jobtitel und Zeitraum, die neueste Station zuerst. Dann schreib auf, was du tatsächlich gemacht hast.",
+          "title": "WAS DU NOTIERST",
+          "items": [
+            "Arbeitgeber, Titel, Zeitraum",
+            "Neueste zuerst",
+            "Was du tatsächlich tatest"
+          ],
+          "beats": [
+            "Arbeitgeber",
+            "neueste Station zuerst",
+            "tatsächlich gemacht"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s07",
+          "v": "flow",
+          "say": "Ergänze Kurse und Zertifikate und notiere, wo der Beleg liegt. Kein Beleg? Markiere die Zeile als unsicher.",
+          "title": "BELEGE ERGÄNZEN",
+          "nodes": [
+            "Kurse",
+            "Wo ist der Beleg?",
+            "Kein Beleg: unsicher"
+          ],
+          "caption": "Jede Zeile führt zu einem Nachweis",
+          "beats": [
+            "Zertifikate",
+            "wo der Beleg liegt",
+            "unsicher"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s08",
+          "v": "terminal",
+          "say": "Das ist Sam und bewirbt sich als Bibliotheksassistent. Sams Notizen sind schlicht: ein Ehrenamt in einer Gemeindebibliothek.",
+          "title": "SAMS FAKTENLISTE (BEISPIEL)",
+          "nodes": [
+            "Rolle und Zeitraum",
+            "Aufgaben"
+          ],
+          "caption": "Erfundenes Beispiel, wahr für Sam",
+          "term": {
+            "title": "Beispiel",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Ehrenamt, Gemeindebibliothek, 2022-2024"
+              },
+              {
+                "out": "Samstags-Lesekreis geleitet"
+              }
+            ]
+          },
+          "beats": [
+            "Bibliotheksassistent",
+            "schlicht",
+            "Ehrenamt"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s09",
+          "v": "terminal",
+          "say": "Sam leitete außerdem einen Samstags-Lesekreis, mit Anwesenheitslisten: zwölf Kinder im März, zwanzig im Juni.",
+          "title": "SAMS FAKTENLISTE (BEISPIEL)",
+          "nodes": [
+            "Rolle und Zeitraum",
+            "Aufgaben",
+            "Beleg vorhanden"
+          ],
+          "caption": "Erfundenes Beispiel, wahr für Sam",
+          "term": {
+            "title": "Beispiel",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Ehrenamt, Gemeindebibliothek, 2022-2024"
+              },
+              {
+                "out": "Samstags-Lesekreis geleitet"
+              },
+              {
+                "out": "Anwesenheitslisten: 12 Kinder im März, 20 im Juni"
+              }
+            ]
+          },
+          "beats": [
+            "Lesekreis",
+            "Anwesenheitslisten",
+            "zwanzig im Juni"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s10",
+          "v": "stat",
+          "say": "Eine Uni-Karriereberatung empfiehlt einen Master-Lebenslauf mit deiner ganzen Erfahrung, dann angepasste Kopien für jede Bewerbung.",
+          "value": "1 MASTER",
+          "label": "Lebenslauf zuerst, dann angepasste Kopien",
+          "beats": [
+            "Uni-Karriereberatung",
+            "einen Master-Lebenslauf",
+            "angepasste Kopien"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s11",
+          "v": "compare",
+          "say": "Deine Faktenliste funktioniert genauso: eine lange, wahre Masterliste und daraus geschnittene kurze Lebensläufe.",
+          "title": "LISTE UND KOPIEN",
+          "left": {
+            "title": "Masterliste",
+            "items": [
+              "Jeder wahre Fakt",
+              "Lang ist okay",
+              "Deine Wahrheitsquelle"
+            ]
+          },
+          "right": {
+            "title": "Angepasster CV",
+            "items": [
+              "Passende Fakten",
+              "Kurz und klar",
+              "Für einen Job"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "genauso",
+            "Masterliste",
+            "kurze Lebensläufe"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
       ]
-     },
-     "right": {
-      "title": "Du bringst Fakten",
-      "items": [
-       "Start bei echten Fakten",
-       "KI schärft die Worte",
-       "Du prüfst jede Zeile"
-      ]
-     },
-     "beats": [
-      "Fiktion",
-      "Fakten"
-     ],
-     "bad_left": true,
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
-     "v": "points",
-     "say": "Der Plan: Sammle deine echten Fakten. Lass die KI die Formulierungen straffen. Behalte nur Zahlen, die du belegen kannst. Passe den Text an die Stellenanzeige an. Dann prüfe das Format und lies Korrektur. Sam ist erfunden.",
-     "title": "5 SCHRITTE",
-     "items": [
-      "Echte Fakten sammeln",
-      "Formulierung straffen",
-      "Jede Zahl belegen",
-      "An die Stelle anpassen",
-      "Prüfen, Korrektur lesen"
-     ],
-     "beats": [
-      "echten Fakten",
-      "straffen",
-      "belegen",
-      "Stellenanzeige"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "title": "Schritt 2: straffen, nie ergänzen",
+      "scenes": [
+        {
+          "id": "s12",
+          "v": "quote",
+          "say": "Schritt zwei: Jetzt bitte die KI um Hilfe, aber mit enger Aufgabe. Straffe meine Formulierung, ergänze nichts.",
+          "tag": "SCHRITT 2: KI HILFT",
+          "text": "Straffen. Nichts ergänzen.",
+          "beats": [
+            "Schritt zwei",
+            "enger Aufgabe",
+            "ergänze nichts"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s13",
+          "v": "points",
+          "say": "Derselbe Uni-Leitfaden sagt, KI darf Stichpunkte umschreiben, Aktionsverben vorschlagen und deinen Entwurf Korrektur lesen.",
+          "title": "WAS KI DARF",
+          "items": [
+            "Stichpunkte umschreiben",
+            "Aktionsverben vorschlagen",
+            "Korrektur lesen"
+          ],
+          "beats": [
+            "Stichpunkte umschreiben",
+            "Aktionsverben",
+            "Korrektur lesen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s14",
+          "v": "terminal",
+          "say": "Hier ein Prompt zum Kopieren. Nutze nur die Fakten, die ich dir gebe. Kürze jede Zeile, beginne mit einem Verb.",
+          "title": "PROMPT ZUM KOPIEREN",
+          "nodes": [
+            "Nur meine Fakten",
+            "Starke Verben"
+          ],
+          "caption": "Genau so kopieren",
+          "term": {
+            "title": "Illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Nutze nur die Fakten, die ich dir gebe."
+              },
+              {
+                "out": "Kürze jede Zeile. Beginne mit einem Verb."
+              }
+            ]
+          },
+          "beats": [
+            "Prompt zum Kopieren",
+            "nur die Fakten",
+            "mit einem Verb"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s15",
+          "v": "terminal",
+          "say": "Dann kommt die Sperre. Fehlt ein Detail, frag mich. Füge keine Jobs, Fähigkeiten, Abschlüsse oder Zahlen hinzu.",
+          "title": "PROMPT ZUM KOPIEREN",
+          "nodes": [
+            "Nur meine Fakten",
+            "Starke Verben",
+            "Fragen, nie ergänzen"
+          ],
+          "caption": "Genau so kopieren",
+          "term": {
+            "title": "Illustration",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Nutze nur die Fakten, die ich dir gebe."
+              },
+              {
+                "out": "Kürze jede Zeile. Beginne mit einem Verb."
+              },
+              {
+                "out": "Detail fehlt? Frag. Füge keine Jobs,"
+              },
+              {
+                "out": "Fähigkeiten, Abschlüsse oder Zahlen hinzu."
+              }
+            ]
+          },
+          "beats": [
+            "die Sperre",
+            "frag mich",
+            "keine Jobs"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s16",
+          "v": "compare",
+          "say": "Vorher und nachher. Sams Entwurf lautete: zuständig für den Lesekreis. Die KI straffte es zu: leitete einen Samstags-Lesekreis.",
+          "title": "VORHER UND NACHHER",
+          "left": {
+            "title": "Vorher",
+            "items": [
+              "Zuständig für den Kreis",
+              "Vage Formulierung",
+              "Kein Aktionsverb"
+            ]
+          },
+          "right": {
+            "title": "Nachher",
+            "items": [
+              "Leitete Samstagskreis",
+              "Beginnt mit Verb",
+              "Gleicher Fakt, klarer"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Vorher und nachher",
+            "zuständig für",
+            "leitete einen Samstags"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s17",
+          "v": "quote",
+          "say": "Gleicher Fakt, klarere Worte. Der Uni-Leitfaden rät, vage Formulierungen zu meiden und mit Aktionsverben zu beginnen.",
+          "tag": "GLEICHER FAKT",
+          "text": "Gleicher Fakt. Klarere Worte.",
+          "beats": [
+            "Gleicher Fakt",
+            "vage Formulierungen",
+            "Aktionsverben"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s18",
+          "v": "flow",
+          "say": "Nutze eine sichere Schleife. Füg deine Fakten ein, lies den strafferen Entwurf, und vergleiche ihn Zeile für Zeile mit deiner Liste.",
+          "title": "DIE SICHERE SCHLEIFE",
+          "nodes": [
+            "Fakten einfügen",
+            "Entwurf lesen",
+            "Mit Liste vergleichen"
+          ],
+          "caption": "Zeile für Zeile",
+          "beats": [
+            "sichere Schleife",
+            "strafferen Entwurf",
+            "Zeile für Zeile"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s19",
+          "v": "quote",
+          "say": "Alles im Entwurf, was nicht auf deiner Liste steht, wird gelöscht, auch wenn es großartig klingt.",
+          "tag": "DIE LÖSCHREGEL",
+          "text": "Nicht auf der Liste? Löschen.",
+          "beats": [
+            "nicht auf deiner Liste",
+            "gelöscht",
+            "großartig klingt"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s20",
+          "v": "stat",
+          "say": "Auch ein guter Prompt kann danebengehen. Anthropics Leitfaden sagt, kritische Angaben prüfen, denn Halluzinationen werden verringert, nicht beseitigt.",
+          "value": "PRÜFEN",
+          "label": "kritische Angaben, jedes Mal",
+          "beats": [
+            "danebengehen",
+            "kritische Angaben prüfen",
+            "nicht beseitigt"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "title": "Schritt 3: Zahlen mit Beleg",
+      "scenes": [
+        {
+          "id": "s21",
+          "v": "quote",
+          "say": "Schritt drei: Zahlen. Eine Zahl macht eine Zeile konkret, aber nur, wenn du zeigen kannst, woher sie stammt.",
+          "tag": "SCHRITT 3: BELEGBARE ZAHLEN",
+          "text": "Jede Zahl braucht Beleg.",
+          "beats": [
+            "Schritt drei",
+            "konkret",
+            "zeigen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s22",
+          "v": "stat",
+          "say": "Ein Uni-Leitfaden nennt als Beispiel: Teilnahme um dreißig Prozent gesteigert. Das ist ein Beispiel, kein Ziel.",
+          "value": "+30%",
+          "label": "Beispiel des Leitfadens, kein Ziel",
+          "beats": [
+            "Beispiel",
+            "dreißig Prozent",
+            "kein Ziel"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s23",
+          "v": "flow",
+          "say": "Auch hinter deiner Zahl muss dasselbe stehen: ein Nachweis, den du zeigen könntest. Kein Nachweis? Lass sie weg.",
+          "title": "ZAHLEN-CHECK",
+          "nodes": [
+            "Deine Zahl",
+            "Beleg zum Zeigen",
+            "Kein Beleg: streichen"
+          ],
+          "caption": "Erst der Beleg, dann die Zahl",
+          "beats": [
+            "dasselbe",
+            "ein Nachweis",
+            "Lass sie weg"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s24",
+          "v": "compare",
+          "say": "Sam kann zwölf Kinder belegen, dann zwanzig. Die KI erfand ein Team von zehn und ein Budget von fünftausend Dollar.",
+          "title": "BELEGT ODER ERFUNDEN",
+          "left": {
+            "title": "Sam kann belegen",
+            "items": [
+              "12 Kinder im März",
+              "20 im Juni",
+              "Anwesenheitslisten"
+            ]
+          },
+          "right": {
+            "title": "KI erfand",
+            "items": [
+              "Ein Team von 10",
+              "5.000 $ Budget",
+              "Gar kein Beleg"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "kann zwölf Kinder belegen",
+            "erfand",
+            "fünftausend Dollar"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s25",
+          "v": "terminal",
+          "say": "Der ehrliche Stichpunkt: baute einen Samstags-Lesekreis in drei Monaten von zwölf auf zwanzig Kinder aus.",
+          "title": "DER EHRLICHE PUNKT",
+          "nodes": [
+            "Kreis ausgebaut",
+            "12 auf 20"
+          ],
+          "caption": "Beispielzeile, voll belegbar",
+          "term": {
+            "title": "Beispiel",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Baute einen Samstags-Lesekreis in"
+              },
+              {
+                "out": "3 Monaten von 12 auf 20 Kinder aus,"
+              }
+            ]
+          },
+          "beats": [
+            "ehrliche Stichpunkt",
+            "von zwölf auf zwanzig",
+            "drei Monaten"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s26",
+          "v": "terminal",
+          "say": "Belegt durch Anwesenheitslisten. Dann rechne nach: zwanzig minus zwölf ergibt acht Kinder mehr.",
+          "title": "DER EHRLICHE PUNKT",
+          "nodes": [
+            "Kreis ausgebaut",
+            "12 auf 20",
+            "Anwesenheitslisten"
+          ],
+          "caption": "Beispielzeile, voll belegbar",
+          "term": {
+            "title": "Beispiel",
+            "cwd": "~",
+            "lines": [
+              {
+                "out": "Baute einen Samstags-Lesekreis in"
+              },
+              {
+                "out": "3 Monaten von 12 auf 20 Kinder aus,"
+              },
+              {
+                "out": "belegt durch Anwesenheitslisten."
+              },
+              {
+                "out": "Check: 20 - 12 = 8 Kinder mehr"
+              }
+            ]
+          },
+          "beats": [
+            "Anwesenheitslisten",
+            "rechne nach",
+            "acht Kinder mehr"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s27",
+          "v": "points",
+          "say": "Nicht jeder Job hat Zahlen, und das ist okay. Nimm, was wahr ist: wie oft, wie viele Leute, welche Tools, wie lange.",
+          "title": "KEINE ZAHL? NIMM DAS",
+          "items": [
+            "Wie oft",
+            "Wie viele Leute",
+            "Welche Tools",
+            "Wie lange"
+          ],
+          "beats": [
+            "wie oft",
+            "wie viele Leute",
+            "welche Tools",
+            "wie lange"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s28",
+          "v": "stat",
+          "say": "Der britische National Careers Service sagt, jeder Jobeintrag umfasst meist zwei bis drei Zeilen, nach der STAR-Methode.",
+          "value": "2-3 ZEILEN",
+          "label": "reichen meist pro Job",
+          "beats": [
+            "britische National Careers Service",
+            "zwei bis drei Zeilen",
+            "STAR"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "Schritt 4: auf den Job zuschneiden",
+      "scenes": [
+        {
+          "id": "s29",
+          "v": "quote",
+          "say": "Schritt vier: zuschneiden. Der britische Dienst rät, den Lebenslauf auf den Job und das Unternehmen abzustimmen.",
+          "tag": "SCHRITT 4: ZUSCHNEIDEN",
+          "text": "Ihre Worte, deine Fakten.",
+          "beats": [
+            "Schritt vier",
+            "Lebenslauf auf den Job",
+            "das Unternehmen"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s30",
+          "v": "points",
+          "say": "Lies die Stellenanzeige. Markiere die Fähigkeiten, die du hast und die gefragt sind, und lass die anderen weg.",
+          "title": "ANZEIGE LESEN",
+          "items": [
+            "Anzeige lesen",
+            "Vorhandenes markieren",
+            "Fehlendes weglassen"
+          ],
+          "beats": [
+            "Stellenanzeige",
+            "Markiere",
+            "weg"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s31",
+          "v": "flow",
+          "say": "Gib der KI Stellenanzeige und Faktenliste, dann stell eine Frage: Welche meiner echten Fakten passen?",
+          "title": "SICHER ZUSCHNEIDEN",
+          "nodes": [
+            "Anzeige plus Fakten",
+            "Welche Fakten passen?",
+            "Ordnen, nie erfinden"
+          ],
+          "caption": "Fehlende Skills bleiben draußen",
+          "beats": [
+            "Stellenanzeige",
+            "eine Frage",
+            "echten Fakten passen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s32",
+          "v": "quote",
+          "say": "Sie soll deine Fakten auswählen und ordnen, nie neue erfinden. Fähigkeiten, die dir fehlen, bleiben draußen.",
+          "tag": "DER JOB DER KI",
+          "text": "Auswählen, ordnen. Nie erfinden.",
+          "beats": [
+            "auswählen und ordnen",
+            "nie neue erfinden",
+            "bleiben draußen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s33",
+          "v": "compare",
+          "say": "Der Uni-Leitfaden rät, genaue Begriffe aus der Anzeige zu nutzen, aber natürlich einzubauen und nie vollzustopfen.",
+          "title": "SCHLÜSSELWÖRTER NUTZEN",
+          "left": {
+            "title": "Natürlich",
+            "items": [
+              "Worte der Anzeige",
+              "Nur wenn es stimmt",
+              "In echten Stichpunkten"
+            ]
+          },
+          "right": {
+            "title": "Vollstopfen",
+            "items": [
+              "Jedes Stichwort einfügen",
+              "Fehlendes ergänzen",
+              "Lange Wortlisten"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "genaue Begriffe",
+            "natürlich",
+            "vollzustopfen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s34",
+          "v": "points",
+          "say": "Sams Stellenanzeige verlangt drei Dinge: Besuchern helfen, Veranstaltungen organisieren und grundlegende Computerkenntnisse.",
+          "title": "SAMS ANZEIGE: 3 WÜNSCHE",
+          "items": [
+            "Besuchern helfen",
+            "Events organisieren",
+            "Computer-Grundkenntnisse"
+          ],
+          "beats": [
+            "drei Dinge",
+            "Veranstaltungen organisieren",
+            "Computerkenntnisse"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s35",
+          "v": "compare",
+          "say": "Sam prüft jeden Punkt. Besucher, ja. Veranstaltungen, ja, der Lesekreis. Computer nur grundlegend, also schreibt Sam grundlegend.",
+          "title": "SAMS ANZEIGEN-CHECK (BEISPIEL)",
+          "left": {
+            "title": "Die Anzeige will",
+            "items": [
+              "Besuchern helfen",
+              "Events organisieren",
+              "Computerkenntnisse"
+            ]
+          },
+          "right": {
+            "title": "Sams Fakten",
+            "items": [
+              "Ja, Bibliotheks-Ehrenamt",
+              "Ja, Lesekreis",
+              "Nur grundlegend"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "prüft jeden",
+            "Lesekreis",
+            "nur grundlegend"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "Schritt 5: Format und Korrektur",
+      "scenes": [
+        {
+          "id": "s36",
+          "v": "stat",
+          "say": "Für Studierende nennt ein US-Uni-Leitfaden eine Seite als Standard. Die Normen unterscheiden sich je Land, prüf also einen lokalen Leitfaden.",
+          "value": "1 SEITE",
+          "label": "Standard für US-Studierende; prüf deins",
+          "beats": [
+            "eine Seite",
+            "unterscheiden sich je Land",
+            "lokalen Leitfaden"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s37",
+          "v": "points",
+          "say": "Meide Tabellen, Spalten, Grafiken und Textfelder. Nutze schlichte Überschriften und setze nichts in Kopf- und Fußzeilen.",
+          "title": "SICHERES LAYOUT",
+          "items": [
+            "Keine Tabellen, Spalten",
+            "Keine Grafiken, Textfelder",
+            "Schlichte Überschriften",
+            "Nichts in Kopfzeilen"
+          ],
+          "beats": [
+            "Tabellen",
+            "Textfelder",
+            "schlichte Überschriften",
+            "Kopf- und Fußzeilen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s38",
+          "v": "compare",
+          "say": "Der britische Dienst ergänzt eine klare Schrift wie Arial oder Calibri, Größe elf oder mehr, mit Überschriften und Aufzählungen.",
+          "title": "LEICHT ZU ÜBERFLIEGEN?",
+          "left": {
+            "title": "Leicht lesbar",
+            "items": [
+              "Arial oder Calibri, 11+",
+              "Überschriften, Aufzählung",
+              "Ein Stil durchgehend"
+            ]
+          },
+          "right": {
+            "title": "Schwer lesbar",
+            "items": [
+              "Winzige, verspielte Schrift",
+              "Textwüsten",
+              "Gemischte Stile"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "klare Schrift",
+            "Größe elf",
+            "Aufzählungen"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s39",
+          "v": "quote",
+          "say": "Schritt fünf: Korrektur lesen. Die KI kann das auch, aber bei Namen und Daten schleichen sich kleine Änderungen ein.",
+          "tag": "SCHRITT 5: KORREKTUR",
+          "text": "Jeden Namen, jedes Datum prüfen.",
+          "beats": [
+            "Schritt fünf",
+            "Namen und Daten",
+            "schleichen sich"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s40",
+          "v": "flow",
+          "say": "Mach einen letzten Durchgang. Namen richtig geschrieben, Daten passen zu deiner Liste, und Zahlen passen zu deinem Beleg.",
+          "title": "DER LETZTE DURCHGANG",
+          "nodes": [
+            "Namen richtig",
+            "Daten passen",
+            "Zahlen passen"
+          ],
+          "caption": "Vor dem Senden alles abhaken",
+          "beats": [
+            "letzten Durchgang",
+            "Daten passen",
+            "Zahlen passen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s41",
+          "v": "points",
+          "say": "Noch zwei Prüfungen: Könntest du jede Zeile im Vorstellungsgespräch erklären? Und hat jemand anderes es gelesen?",
+          "title": "2 WEITERE PRÜFUNGEN",
+          "items": [
+            "Jede Zeile erklären",
+            "Jemand anderes liest mit"
+          ],
+          "beats": [
+            "zwei Prüfungen",
+            "Vorstellungsgespräch",
+            "jemand anderes"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        }
+      ]
+    },
+    {
+      "title": "Tiefer eintauchen",
+      "scenes": [
+        {
+          "id": "s42",
+          "v": "title",
+          "say": "Jetzt eine Beispielprüfung. Sams KI-Entwurf kam mit drei Zeilen zurück, die nicht auf der Faktenliste stehen.",
+          "lines": [
+            "3 ZEILEN NICHT",
+            "AUF DER LISTE"
+          ],
+          "tag": "EINE PRÜFUNG (BEISPIEL)",
+          "beats": [
+            "Beispielprüfung",
+            "drei Zeilen",
+            "Faktenliste"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s43",
+          "v": "compare",
+          "say": "Der Entwurf sagt: leitete ein Team von zehn, verwaltete fünftausend Dollar Budget, fließend in Python. Sams Liste widerspricht.",
+          "title": "ENTWURF VS. FAKTENLISTE",
+          "left": {
+            "title": "KI-Entwurf (Beispiel)",
+            "items": [
+              "Team von 10 geleitet",
+              "5.000 $ Budget verwaltet",
+              "Fließend in Python"
+            ]
+          },
+          "right": {
+            "title": "Sams Faktenliste",
+            "items": [
+              "Ehrenamt, kein Team",
+              "Keine Budgetrolle",
+              "Computer-Grundkenntnisse"
+            ]
+          },
+          "bad_left": true,
+          "beats": [
+            "Team von zehn",
+            "fließend in Python",
+            "widerspricht"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s44",
+          "v": "stat",
+          "say": "Alle drei Zeilen fallen durch die Prüfung, also fliegen alle drei raus. Der Entwurf sinkt von drei falschen Zeilen auf null.",
+          "value": "3 → 0",
+          "label": "falsche Zeilen nach der Prüfung",
+          "beats": [
+            "fallen durch die Prüfung",
+            "drei falschen Zeilen",
+            "null"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s45",
+          "v": "quote",
+          "say": "Warum passiert das? Anthropics Leitfaden sagt, Modelle können Text schreiben, der falsch oder widersprüchlich zu deinem Kontext ist.",
+          "tag": "WARUM ES PASSIERT",
+          "text": "Falsch oder widersprüchlich zum Kontext.",
+          "beats": [
+            "Warum",
+            "falsch",
+            "deinem Kontext"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s46",
+          "v": "flow",
+          "say": "Seine Lösungen passen auch für Lebensläufe: Ich weiß nicht erlauben, ein belegendes Zitat verlangen und Unbelegtes zurückziehen.",
+          "title": "DIE LÖSUNG",
+          "nodes": [
+            "Ich weiß nicht erlauben",
+            "Deine Liste zitieren",
+            "Rest zurückziehen"
+          ],
+          "caption": "Kein Fakt auf der Liste, keine Zeile",
+          "beats": [
+            "Ich weiß nicht",
+            "belegendes Zitat",
+            "zurückziehen"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "id": "s47",
+          "v": "points",
+          "say": "Formate unterscheiden sich je Land. Die britische Seite sagt, lass Alter und Geburtsdatum weg. Sogar die Namen CV und Resume variieren.",
+          "title": "FORMATE UNTERSCHEIDEN SICH",
+          "items": [
+            "Leitfaden deines Landes",
+            "UK: kein Alter, Geburtsdatum",
+            "CV oder Resume: Namen variieren"
+          ],
+          "beats": [
+            "Land",
+            "Geburtsdatum",
+            "CV und Resume"
+          ],
+          "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+        },
+        {
+          "id": "s48",
+          "v": "quote",
+          "say": "Wir fanden keine Quelle dafür, wie viele Firmen Screening-Software nutzen, also nennen wir keine Zahl.",
+          "tag": "EINE EHRLICHE GRENZE",
+          "text": "Keine Quelle, keine Zahl.",
+          "beats": [
+            "keine Quelle",
+            "Screening-Software",
+            "keine Zahl"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s49",
+          "v": "compare",
+          "say": "Ein sauberer Lebenslauf kann kein Gespräch versprechen. KI hilft bei Worten, aber du unterschreibst, und ein Mensch sollte ihn prüfen.",
+          "title": "WER MACHT WAS",
+          "left": {
+            "title": "KI kann",
+            "items": [
+              "Wortwahl straffen",
+              "Verben vorschlagen",
+              "Korrektur lesen"
+            ]
+          },
+          "right": {
+            "title": "Nur du kannst",
+            "items": [
+              "Fakten liefern",
+              "Seite unterschreiben",
+              "Mensch prüfen lassen"
+            ]
+          },
+          "bad_left": false,
+          "beats": [
+            "kein Gespräch versprechen",
+            "du unterschreibst",
+            "prüfen"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        }
+      ]
+    },
+    {
+      "title": "Ab jetzt hat dein nächster Lebenslauf null falsche Zeilen",
+      "scenes": [
+        {
+          "id": "s50",
+          "v": "quote",
+          "say": "Nächste Folge: eine professionelle E-Mail mit KI schreiben, Schritt für Schritt. Abonniere, damit du sie nicht verpasst.",
+          "tag": "NÄCHSTE FOLGE",
+          "text": "Als Nächstes: KI-Mails schreiben",
+          "beats": [
+            "Nächste Folge",
+            "professionelle E-Mail",
+            "Abonniere"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s51",
+          "v": "flow",
+          "say": "Zum Schluss: echte Fakten sammeln, straffen aber nie ergänzen, Zahlen belegen, auf die Anzeige zuschneiden, dann Namen und Daten prüfen.",
+          "title": "ZUSAMMENFASSUNG",
+          "nodes": [
+            "Echte Fakten",
+            "Straffen",
+            "Zahlen belegen",
+            "Anpassen",
+            "Namen prüfen"
+          ],
+          "caption": "Erst Fakten, dann KI",
+          "beats": [
+            "Zum Schluss",
+            "nie ergänzen",
+            "zuschneiden",
+            "Namen und Daten"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s52",
+          "v": "points",
+          "say": "Probier es heute: Schreib fünf wahre Fakten zu einem Job auf, lass die KI sie straffen, dann prüfe jede Zeile gegen deine Liste.",
+          "title": "PROBIER ES HEUTE",
+          "items": [
+            "5 wahre Fakten, ein Job",
+            "KI straffen lassen",
+            "Mit deiner Liste prüfen"
+          ],
+          "beats": [
+            "Probier es heute",
+            "fünf wahre Fakten",
+            "prüfe jede Zeile"
+          ],
+          "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+        },
+        {
+          "id": "s53",
+          "v": "quote",
+          "say": "Drei falsche Zeilen können sich in einem polierten KI-Entwurf verstecken, und deine Faktenliste bringt sie auf null.",
+          "tag": "FAZIT",
+          "text": "3 falsche Zeilen, 1 Faktenliste, 0 gesendet.",
+          "beats": [
+            "Drei falsche Zeilen",
+            "Faktenliste",
+            "null"
+          ],
+          "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": "Erst die Fakten",
-   "scenes": [
+  ],
+  "format": "case_study",
+  "value_types": [
+    "decision_framework",
+    "checklist",
+    "comparison_table",
+    "pitfalls",
+    "runnable_code",
+    "calculation"
+  ],
+  "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
+  "sources": [
     {
-     "v": "quote",
-     "say": "Schritt eins passiert vor jedem Chatbot. Schreib auf, was wirklich war: Jobs, Zeiträume, Aufgaben, Ergebnisse, Kurse. Hässliche Notizen sind okay. Das ist deine Masterliste, und jede Zeile im Lebenslauf muss darauf zurückgehen.",
-     "tag": "SCHRITT 1: ECHTE FAKTEN",
-     "text": "Kein Fakt, keine Zeile.",
-     "beats": [
-      "wirklich",
-      "Masterliste"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+      "verified": "2026-12-06",
+      "claim": "Lebenslauf-Leitfaden der University of North Carolina: für Studierende gilt eine Seite als Standard, keine Tabellen, Spalten, Grafiken und Textfelder, keine Kopf- und Fußzeilen, genaue Begriffe aus der Stellenanzeige natürlich einbauen, Aktionsverben, mit echten Ergebnissen beziffern, Master-Lebenslauf und angepasste Kopien, Firmennamen prüfen; KI darf Stichpunkte umschreiben und Korrektur lesen, Vorschläge prüft man auf Richtigkeit und Echtheit"
     },
     {
-     "v": "terminal",
-     "say": "Das ist Sam Beispiel, der sich auf eine Stelle als Bibliotheksassistent bewirbt. Sams Notizen sind schlicht und wahr: eine ehrenamtliche Rolle, ein Leseclub am Samstag und Anwesenheitslisten.",
-     "title": "SAMS FAKTENLISTE (BEISPIEL)",
-     "nodes": [
-      "Rolle und Zeitraum",
-      "Aufgaben",
-      "Beleg vorhanden"
-     ],
-     "caption": "Erfundenes Beispiel, für Sam wahr",
-     "beats": [
-      "ehrenamtliche",
-      "Anwesenheitslisten"
-     ],
-     "term": {
-      "title": "Beispiel",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Ehrenamt, Gemeindebibliothek, 2022-2024"
-       },
-       {
-        "out": "Leseclub am Samstag geleitet"
-       },
-       {
-        "out": "Anwesenheitslisten: 12 Kinder im März, 20 im Juni"
-       }
-      ]
-     },
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+      "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+      "verified": "2026-12-06",
+      "claim": "Seite des britischen National Careers Service zum CV: klare Schrift wie Arial oder Calibri ab Größe 11, Überschriften und Aufzählungen, Rechtschreibung von einer zweiten Person prüfen lassen, auf die Stellenanzeige zuschneiden, Berufserfahrung mit der neuesten Station zuerst, meist 2 bis 3 Zeilen nach der STAR-Methode, Alter und Geburtsdatum weglassen"
     },
     {
-     "v": "points",
-     "say": "Was kommt auf die Liste? Arbeitgeber, Stellenbezeichnung und Zeitraum, das Neueste zuerst. Was du getan hast. Kurse und Zertifikate. Und wo der Beleg liegt. Kein Beleg? Markiere es als unsicher.",
-     "title": "WAS DU AUFSCHREIBST",
-     "items": [
-      "Arbeitgeber, Titel, Zeitraum",
-      "Was du wirklich getan hast",
-      "Kurse und Zertifikate",
-      "Wo der Beleg liegt"
-     ],
-     "beats": [
-      "Arbeitgeber",
-      "Zertifikate",
-      "Beleg"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "stat",
-     "say": "Eine Karrierestelle einer Universität empfiehlt einen Master-Lebenslauf mit allen Erfahrungen und daraus angepasste Kopien für jede Bewerbung. Deine Faktenliste funktioniert genauso.",
-     "value": "1 MASTER",
-     "label": "Faktenliste, dann angepasste Kopien",
-     "beats": [
-      "Master-Lebenslauf",
-      "angepasste Kopien"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "verified": "2026-12-06",
+      "claim": "Leitfaden zum Verringern von Halluzinationen: Die Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht, also kritische Angaben immer prüfen; „Ich weiß nicht“ erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen"
     }
-   ]
-  },
-  {
-   "title": "Worte straffen",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Schritt zwei: Jetzt hilft die KI, mit einem engen Auftrag. Straffe meine Formulierung, ergänze nichts. Laut demselben Leitfaden kann KI Stichpunkte umschreiben, Aktionsverben vorschlagen und Korrektur lesen.",
-     "tag": "SCHRITT 2: KI HILFT",
-     "text": "Straffen. Nichts ergänzen.",
-     "beats": [
-      "engen Auftrag",
-      "Aktionsverben"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "terminal",
-     "say": "Ein Prompt zum Kopieren. Nutze nur die Fakten, die ich dir gebe. Formuliere jede Zeile kürzer und beginne mit einem starken Verb. Fehlt eine Angabe, frag mich. Füge keine Jobs, Fähigkeiten, Abschlüsse oder Zahlen hinzu.",
-     "title": "EIN PROMPT ZUM KOPIEREN",
-     "nodes": [
-      "Nur meine Fakten",
-      "Starke Verben",
-      "Fragen, nie ergänzen"
-     ],
-     "caption": "Genau so kopieren",
-     "beats": [
-      "Fakten",
-      "frag"
-     ],
-     "term": {
-      "title": "Beispiel",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Nutze nur die Fakten, die ich dir gebe."
-       },
-       {
-        "out": "Kürze jede Zeile. Beginne mit einem Verb."
-       },
-       {
-        "out": "Fehlt etwas? Frag. Füge keine Jobs,"
-       },
-       {
-        "out": "Fähigkeiten, Abschlüsse oder Zahlen hinzu."
-       }
-      ]
-     },
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Vorher und nachher. Sams Entwurf: zuständig für den Leseclub. Die KI machte daraus: leitete einen Leseclub am Samstag für Kinder vor Ort. Gleicher Fakt, klarere Worte. Der Leitfaden rät von vagen Floskeln ab.",
-     "title": "VORHER UND NACHHER",
-     "left": {
-      "title": "Vorher",
-      "items": [
-       "Zuständig für den Club",
-       "Vage Floskel",
-       "Kein Aktionsverb"
-      ]
-     },
-     "right": {
-      "title": "Nachher",
-      "items": [
-       "Leitete einen Samstagsclub",
-       "Beginnt mit einem Verb",
-       "Gleicher Fakt, klarer"
-      ]
-     },
-     "beats": [
-      "zuständig",
-      "leitete"
-     ],
-     "bad_left": true,
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "flow",
-     "say": "Nutze einen sicheren Kreislauf. Füge deine Fakten ein. Lies den Entwurf. Dann gleiche ihn Zeile für Zeile mit deiner Liste ab. Was nicht darauf steht, fliegt raus, auch wenn es großartig klingt.",
-     "title": "DER SICHERE KREISLAUF",
-     "nodes": [
-      "Fakten einfügen",
-      "Entwurf lesen",
-      "Mit Liste vergleichen"
-     ],
-     "caption": "Streiche, was nicht auf der Liste steht",
-     "beats": [
-      "Zeile für Zeile",
-      "Liste"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "stat",
-     "say": "Auch mit gutem Prompt kann sich die KI vertun. Laut Leitfaden von Anthropic verringern die Techniken Halluzinationen nur, also prüfe kritische Angaben immer. Ein Lebenslauf ist kritisch, dein Name steht darauf.",
-     "value": "PRÜFEN",
-     "label": "kritische Angaben, jedes Mal",
-     "beats": [
-      "vertun",
-      "Name"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    }
-   ]
-  },
-  {
-   "title": "Zahlen mit Beleg",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Schritt drei: Zahlen. Eine Zahl macht eine Zeile greifbar, etwa laut Universitätsleitfaden: Teilnahme um 30 Prozent gesteigert. Aber nutze nur Zahlen, die du zeigen kannst. Kein Beleg? Weglassen.",
-     "tag": "SCHRITT 3: BELEGBARE ZAHLEN",
-     "text": "Eine Zahl braucht einen Beleg.",
-     "beats": [
-      "greifbar",
-      "weg"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "compare",
-     "say": "Sam hat Anwesenheitslisten: zwölf Kinder im März, zwanzig im Juni. Das ist eine belegbare Zahl. Nun schau, was die KI erfunden hat: ein Team von zehn und ein Budget von 5.000 Dollar. Beides hatte Sam nie.",
-     "title": "BELEGBAR ODER ERFUNDEN",
-     "left": {
-      "title": "Sam kann belegen",
-      "items": [
-       "12 Kinder im März",
-       "20 im Juni",
-       "Anwesenheitslisten"
-      ]
-     },
-     "right": {
-      "title": "KI erfand",
-      "items": [
-       "Ein Team von 10",
-       "5.000 $ Budget",
-       "Gar kein Beleg"
-      ]
-     },
-     "beats": [
-      "Anwesenheitslisten",
-      "erfunden"
-     ],
-     "bad_left": false,
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "terminal",
-     "say": "Hier die ehrliche Zeile, aus den Listen gebaut. Einen Leseclub am Samstag in drei Monaten von 12 auf 20 Kinder gebracht, belegt durch Anwesenheitslisten. Das sind acht Kinder mehr, einfach durch Abziehen.",
-     "title": "DIE EHRLICHE ZEILE",
-     "nodes": [
-      "Verb",
-      "Echtes Ergebnis",
-      "Beleg"
-     ],
-     "caption": "Beispielzeile, alles belegbar",
-     "beats": [
-      "ehrliche Zeile",
-      "Abziehen"
-     ],
-     "term": {
-      "title": "Beispiel",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Leseclub am Samstag in 3 Monaten"
-       },
-       {
-        "out": "von 12 auf 20 Kinder gebracht,"
-       },
-       {
-        "out": "belegt durch Anwesenheitslisten."
-       },
-       {
-        "out": "Probe: 20 - 12 = 8 Kinder mehr"
-       }
-      ]
-     },
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "points",
-     "say": "Nicht jeder Job hat Zahlen, und das ist in Ordnung. Nimm, was wahr ist: wie oft, wie viele Menschen, welche Werkzeuge, wie lange.",
-     "title": "KEINE ZAHL? NIMM DAS",
-     "items": [
-      "Wie oft",
-      "Wie viele Menschen",
-      "Welche Werkzeuge",
-      "Wie lange"
-     ],
-     "beats": [
-      "wie oft",
-      "Werkzeuge"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "stat",
-     "say": "Der britische National Careers Service nennt für jede Station meist zwei bis drei Zeilen, nach der STAR-Methode. Kurze Einträge lassen weniger Platz für Füllwerk.",
-     "value": "2-3 ZEILEN",
-     "label": "meist genug für jede Station",
-     "beats": [
-      "zwei bis drei",
-      "Füllwerk"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    }
-   ]
-  },
-  {
-   "title": "An die Stelle anpassen",
-   "scenes": [
-    {
-     "v": "quote",
-     "say": "Schritt vier: anpassen. Lies die Stellenanzeige. Der britische National Careers Service rät, den Lebenslauf auf Stelle und Firma zuzuschneiden und die verlangten Fähigkeiten hervorzuheben, die du hast.",
-     "tag": "SCHRITT 4: ANPASSEN",
-     "text": "Ihre Worte, deine Fakten.",
-     "beats": [
-      "Stellenanzeige",
-      "hervorzuheben"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "flow",
-     "say": "Gib der KI Stellenanzeige und Faktenliste zusammen und stell eine einzige Frage: Welche meiner echten Fakten passen zu dieser Anzeige? Sie soll auswählen und ordnen, nicht erfinden. Fähigkeiten, die dir fehlen, bleiben draußen.",
-     "title": "SICHER ANPASSEN",
-     "nodes": [
-      "Anzeige und Fakten",
-      "Welche Fakten passen?",
-      "Ordnen, nie erfinden"
-     ],
-     "caption": "Fehlende Fähigkeiten bleiben draußen",
-     "beats": [
-      "Stellenanzeige",
-      "ordnen"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "compare",
-     "say": "Die Wörter der Anzeige zu nutzen ist klug, mit Grenzen. Laut Universitätsleitfaden: genaue Begriffe aus der Anzeige natürlich einbauen, nicht hineinstopfen.",
-     "title": "SCHLÜSSELWÖRTER: DAS WIE",
-     "left": {
-      "title": "Natürlich",
-      "items": [
-       "Wortwahl der Anzeige nutzen",
-       "Nur, wo es stimmt",
-       "In echten Stichpunkten"
-      ]
-     },
-     "right": {
-      "title": "Hineinstopfen",
-      "items": [
-       "Jedes Schlüsselwort einfügen",
-       "Fähigkeiten ergänzen",
-       "Lange Wortlisten"
-      ]
-     },
-     "beats": [
-      "natürlich",
-      "hineinstopfen"
-     ],
-     "bad_left": false,
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "points",
-     "say": "Sams Anzeige verlangt drei Dinge: Besuchern helfen, Veranstaltungen organisieren und Computer-Grundkenntnisse. Sam gleicht jedes mit der Liste ab. Besucher, ja. Veranstaltungen, ja, der Leseclub. Computer nur Grundkenntnisse, also schreibt Sam genau das.",
-     "title": "SAMS ANZEIGEN-CHECK (BEISPIEL)",
-     "items": [
-      "Besuchern helfen: ja",
-      "Veranstaltungen: ja",
-      "Computer: nur Grundkenntnisse",
-      "Behauptet nichts Zusätzliches"
-     ],
-     "beats": [
-      "Besuchern",
-      "Veranstaltungen",
-      "Grundkenntnisse"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    }
-   ]
-  },
-  {
-   "title": "Format und Korrektur",
-   "scenes": [
-    {
-     "v": "stat",
-     "say": "Für Studierende gilt laut dem Leitfaden einer US-Universität eine Seite als Standard, zwei nur bei umfangreicher einschlägiger Erfahrung. Längenregeln unterscheiden sich nach Land und Fach, prüfe also einen Leitfaden vor Ort.",
-     "value": "1 SEITE",
-     "label": "Standard für US-Studierende, prüfe deinen",
-     "beats": [
-      "eine Seite",
-      "unterscheiden"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "points",
-     "say": "Nun das Format. Derselbe Leitfaden rät: keine Tabellen, Spalten, Grafiken und Textfelder, schlichte Überschriften wie Erfahrung und Ausbildung und nichts in Kopf- und Fußzeilen, weil Software sie womöglich nicht liest.",
-     "title": "SICHERES LAYOUT",
-     "items": [
-      "Keine Tabellen, Spalten",
-      "Schlichte Überschriften",
-      "Nichts in Kopfzeilen",
-      "Word oder schlichtes PDF"
-     ],
-     "beats": [
-      "Tabellen",
-      "Überschriften",
-      "Kopf- und Fußzeilen"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "compare",
-     "say": "Der britische Dienst ergänzt Lesbarkeitsregeln. Nimm eine klare Schrift wie Arial oder Calibri ab Größe 11, einen durchgehenden Stil, mit Überschriften und Aufzählungspunkten. Arbeitgeber entscheiden schnell.",
-     "title": "LEICHT ZU ÜBERFLIEGEN?",
-     "left": {
-      "title": "Leicht zu überfliegen",
-      "items": [
-       "Arial oder Calibri, 11+",
-       "Überschriften, Aufzählungen",
-       "Ein Stil durchgehend"
-      ]
-     },
-     "right": {
-      "title": "Schwer zu überfliegen",
-      "items": [
-       "Winzige, verspielte Schrift",
-       "Textwüsten",
-       "Gemischte Stile"
-      ]
-     },
-     "beats": [
-      "Calibri",
-      "schnell"
-     ],
-     "bad_left": false,
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "quote",
-     "say": "Schritt fünf: Korrektur lesen. Die KI kann das, aber bei Namen und Daten schleicht sich leicht eine kleine Änderung ein. Prüfe Namen, Daten und Zahlen an deiner Liste. Der britische Dienst rät zudem, eine zweite Person lesen zu lassen.",
-     "tag": "SCHRITT 5: KORREKTUR LESEN",
-     "text": "Jeden Namen und jedes Datum prüfen.",
-     "beats": [
-      "Daten",
-      "zweite Person"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "terminal",
-     "say": "Letzter Durchgang. Firmennamen richtig geschrieben. Daten stimmen mit deiner Liste. Zahlen stimmen mit deinem Beleg. Kontaktdaten funktionieren. Und nichts, was du im Gespräch nicht erklären könntest.",
-     "title": "DER LETZTE DURCHGANG",
-     "nodes": [
-      "Namen",
-      "Daten",
-      "Zahlen"
-     ],
-     "caption": "Alles abhaken vor dem Senden",
-     "beats": [
-      "Firmennamen",
-      "erklären"
-     ],
-     "term": {
-      "title": "Checkliste",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Namen richtig geschrieben"
-       },
-       {
-        "out": "Daten stimmen mit meiner Liste"
-       },
-       {
-        "out": "Zahlen stimmen mit meinem Beleg"
-       },
-       {
-        "out": "Ich kann jede Zeile erklären"
-       }
-      ]
-     },
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    }
-   ]
-  },
-  {
-   "title": "Tiefer eintauchen",
-   "scenes": [
-    {
-     "v": "title",
-     "say": "Jetzt ein Check am Beispiel. Der KI-Entwurf für Sam enthält drei Zeilen, die nicht auf der Faktenliste stehen. Fangen wir sie ab. Alles hier ist erfunden.",
-     "lines": [
-      "EIN DURCHGESPIELTER",
-      "CHECK"
-     ],
-     "tag": "EIN BEISPIELENTWURF",
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
-    },
-    {
-     "v": "compare",
-     "say": "Entwurf gegen Liste. Der Entwurf sagt: leitete ein Team von zehn, verwaltete ein Budget von 5.000 Dollar, fließend in Python. Sams Liste sagt: Ehrenamt, leitete einen Leseclub, Computer-Grundkenntnisse. Drei Zeilen fallen durch, also fliegen drei Zeilen raus.",
-     "title": "ENTWURF GEGEN FAKTENLISTE",
-     "left": {
-      "title": "KI-Entwurf (Beispiel)",
-      "items": [
-       "Team von 10 geleitet",
-       "5.000 $ Budget verwaltet",
-       "Fließend in Python"
-      ]
-     },
-     "right": {
-      "title": "Sams Faktenliste",
-      "items": [
-       "Ehrenamt, kein Team",
-       "Keine Budgetrolle",
-       "Computer-Grundkenntnisse"
-      ]
-     },
-     "beats": [
-      "Drei Zeilen",
-      "Liste"
-     ],
-     "bad_left": true,
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
-    },
-    {
-     "v": "flow",
-     "say": "Warum passiert das? Laut Leitfaden von Anthropic können Modelle Text schreiben, der falsch ist oder nicht zu deinem Kontext passt. Die Gegenmittel helfen auch hier: Erlaube ein Ich weiß es nicht, verlange ein Zitat, ziehe zurück, was keins hat.",
-     "title": "DIE LÖSUNG",
-     "nodes": [
-      "Ich weiß nicht erlauben",
-      "Deine Liste zitieren",
-      "Den Rest zurückziehen"
-     ],
-     "caption": "Kein Fakt auf der Liste, keine Zeile",
-     "beats": [
-      "falsch",
-      "zurück"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-     "layer": "expert"
-    },
-    {
-     "v": "points",
-     "say": "Ehrliche Grenzen. Formate unterscheiden sich je nach Land. Die britische Seite rät, Alter und Geburtsdatum wegzulassen. Wir halten es allgemein. Schau bei einer Karriereberatung oder einer offiziellen Seite deines Landes nach.",
-     "title": "FORMATE UNTERSCHEIDEN SICH",
-     "items": [
-      "Leitfaden deines Landes prüfen",
-      "Britische Seite: ohne Alter",
-      "CV und Lebenslauf: Namen variieren",
-      "Karriereberatung fragen"
-     ],
-     "beats": [
-      "Land",
-      "Alter",
-      "Karriereberatung"
-     ],
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
-     "layer": "expert"
-    },
-    {
-     "v": "quote",
-     "say": "Noch mehr Grenzen. Wie viele Arbeitgeber Software nutzen, die Bewerbungen vorsortiert, dazu fanden wir keine Quelle, also nennen wir keine Zahl. Ein sauberer Lebenslauf verspricht kein Vorstellungsgespräch. Die KI hilft, du unterschreibst, und ein Mensch sollte mitlesen.",
-     "tag": "NOCH MEHR GRENZEN",
-     "text": "KI hilft. Du unterschreibst.",
-     "beats": [
-      "vorsortiert",
-      "unterschreibst"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students",
-     "layer": "expert"
-    }
-   ]
-  },
-  {
-   "title": "Fazit",
-   "scenes": [
-    {
-     "v": "points",
-     "say": "Zum Schluss. Sammle zuerst echte Fakten. Lass die KI straffen, nicht ergänzen. Behalte nur Zahlen, die du belegen kannst. Passe an die Stellenanzeige an. Prüfe Format, Namen und Daten.",
-     "title": "FAZIT",
-     "items": [
-      "Echte Fakten sammeln",
-      "Straffen, nie ergänzen",
-      "Jede Zahl belegen",
-      "An die Anzeige anpassen",
-      "Namen und Daten prüfen"
-     ],
-     "beats": [
-      "echte Fakten",
-      "belegen",
-      "Namen"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    },
-    {
-     "v": "flow",
-     "say": "Merk dir den Kreislauf. Fakten rein, straffere Worte raus, dann vergleichst du mit deiner Liste. Was nicht darauf steht, kommt weg. Das ist die ganze Gewohnheit.",
-     "title": "DER KREISLAUF",
-     "nodes": [
-      "Fakten rein",
-      "Worte raus",
-      "Vergleichen, streichen"
-     ],
-     "caption": "Erst Fakten, dann KI",
-     "beats": [
-      "Fakten rein",
-      "vergleichst"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "quote",
-     "say": "Würdest du also einen Job abschicken, den du nie hattest? Jetzt kennst du den ehrlichen Weg: erst Fakten, dann KI, und du prüfst jede Zeile. Probier es heute an einem Job aus deinen Notizen.",
-     "tag": "PROBIER ES HEUTE",
-     "text": "Ein Job, den ich nie hatte? Nicht in meinem Lebenslauf.",
-     "beats": [
-      "nie hattest",
-      "jede Zeile"
-     ],
-     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
-    }
-   ]
-  }
- ],
- "format": "case_study",
- "value_types": [
-  "decision_framework",
-  "checklist",
-  "comparison_table",
-  "pitfalls",
-  "runnable_code",
-  "calculation"
- ],
- "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als erfunden oder angenommen markierte Beispiele und Zahlen dienen nur zur Veranschaulichung.",
- "sources": [
-  {
-   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
-   "verified": "2026-12-06",
-   "claim": "Lebenslauf-Leitfaden der University of North Carolina: für Studierende gilt eine Seite als Standard, keine Tabellen, Spalten, Grafiken und Textfelder, keine Kopf- und Fußzeilen, genaue Begriffe aus der Stellenanzeige natürlich einbauen, Aktionsverben, mit echten Ergebnissen beziffern, Master-Lebenslauf und angepasste Kopien, Firmennamen prüfen; KI darf Stichpunkte umschreiben und Korrektur lesen, Vorschläge prüft man auf Richtigkeit und Echtheit"
-  },
-  {
-   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
-   "verified": "2026-12-06",
-   "claim": "Seite des britischen National Careers Service zum CV: klare Schrift wie Arial oder Calibri ab Größe 11, Überschriften und Aufzählungen, Rechtschreibung von einer zweiten Person prüfen lassen, auf die Stellenanzeige zuschneiden, Berufserfahrung mit der neuesten Station zuerst, meist 2 bis 3 Zeilen nach der STAR-Methode, Alter und Geburtsdatum weglassen"
-  },
-  {
-   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-   "verified": "2026-12-06",
-   "claim": "Leitfaden zum Verringern von Halluzinationen: Die Techniken verringern Halluzinationen deutlich, beseitigen sie aber nicht, also kritische Angaben immer prüfen; „Ich weiß nicht“ erlauben, wörtliche Zitate, unbelegte Aussagen zurückziehen, mehrfach ausführen und vergleichen"
-  }
- ],
- "native_review": false
+  ],
+  "native_review": false
 }

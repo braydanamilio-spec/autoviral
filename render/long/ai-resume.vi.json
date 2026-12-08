@@ -7,7 +7,7 @@
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
- "ep": "DÀI 14",
+ "ep": "LONG 14",
  "title": "Viết CV với AI một cách trung thực",
  "thumb": {
   "line1": "AI CHO TÔI MỘT VIỆC",
@@ -17,29 +17,42 @@
  },
  "chapters": [
   {
-   "title": "Mở đầu",
+   "title": "Ba dòng sai hay không dòng nào",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "AI vừa cho tôi một công việc tôi chưa bao giờ làm. Bạn có dám gửi đi không? Minh Ví Dụ, một người bịa ra để minh họa, suýt gửi. Đây là cách viết CV với AI trung thực, qua năm bước.",
+     "say": "Bạn có dám gửi CV với ba dòng sai không? AI đã viết chúng cho Minh, một người bịa ra, chưa từng làm những việc đó.",
      "lines": [
-      "AI CHO TÔI MỘT VIỆC",
-      "TÔI CHƯA TỪNG LÀM."
+      "3 DÒNG SAI",
+      "TRONG CV AI?"
      ],
-     "tag": "VIẾT CV TRUNG THỰC VỚI AI",
+     "tag": "CV TRUNG THỰC VỚI AI",
+     "hook": {
+      "from": 3,
+      "from_label": "DÒNG SAI TRONG BẢN NHÁP",
+      "to": 0,
+      "to_label": "SAU MỘT LẦN KIỂM"
+     },
+     "beats": [
+      "ba dòng sai",
+      "người bịa ra",
+      "chưa từng làm"
+     ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Đây là cái bẫy. Nếu bạn bảo chatbot viết CV từ con số không, nó có thể lấp chỗ trống bằng chuyện bịa nghe rất hay. Cách trung thực thì ngược lại: bạn mang sự thật, AI giúp câu chữ.",
+     "say": "Đây là cái bẫy. Nếu bảo chatbot viết CV từ con số không, nó có thể lấp chỗ trống bằng chuyện bịa.",
      "title": "HAI CÁCH BẮT ĐẦU",
      "left": {
       "title": "AI tự viết",
       "items": [
-       "Bắt đầu từ con số không",
+       "Bắt đầu từ số không",
        "Tự lấp chỗ trống",
-       "Bạn chỉ hy vọng nó đúng"
+       "Bạn chỉ hy vọng đúng"
       ]
      },
      "right": {
@@ -52,60 +65,108 @@
      },
      "bad_left": true,
      "beats": [
+      "cái bẫy",
       "con số không",
-      "sự thật"
+      "chuyện bịa"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "Cách trung thực thì ngược lại. Bạn mang sự thật đến, còn AI chỉ giúp phần câu chữ.",
+     "value": "SỰ THẬT TRƯỚC",
+     "label": "rồi AI giúp câu chữ",
+     "beats": [
+      "ngược lại",
+      "mang sự thật",
+      "câu chữ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Đây là kế hoạch. Gom sự thật. Nhờ AI làm câu gọn hơn. Chỉ giữ con số chứng minh được. Chỉnh theo tin tuyển dụng. Rồi kiểm tra định dạng và đọc soát. Minh là nhân vật bịa.",
+     "say": "Năm bước: gom sự thật, làm câu gọn hơn, chứng minh con số, chỉnh theo công việc, rồi kiểm tra và đọc soát.",
      "title": "5 BƯỚC",
      "items": [
-      "Gom sự thật",
+      "Gom các sự thật",
       "Làm câu gọn hơn",
       "Chứng minh con số",
       "Chỉnh theo công việc",
-      "Kiểm tra và đọc soát"
+      "Kiểm tra, đọc soát"
      ],
      "beats": [
-      "sự thật",
-      "gọn hơn",
-      "con số",
-      "tin tuyển dụng"
+      "gom sự thật",
+      "chứng minh con số",
+      "chỉnh theo công việc",
+      "đọc soát"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     }
    ]
   },
   {
-   "title": "Sự thật trước",
+   "title": "Bước 1: sự thật trước",
    "scenes": [
     {
+     "id": "s05",
      "v": "quote",
-     "say": "Bước một diễn ra trước mọi chatbot. Hãy ghi lại điều đã thật sự xảy ra: việc làm, ngày tháng, kết quả, khóa học. Ghi nháp xấu cũng được. Đây là danh sách gốc, mỗi dòng CV phải truy ngược về đó.",
+     "say": "Bước một diễn ra trước mọi chatbot. Hãy ghi lại điều đã thật sự xảy ra, dù chỉ là ghi chú nháp xấu.",
      "tag": "BƯỚC 1: SỰ THẬT",
-     "text": "Không có sự thật, không có dòng.",
+     "text": "Không sự thật, không dòng.",
      "beats": [
+      "Bước một",
       "thật sự xảy ra",
-      "danh sách gốc"
+      "nháp xấu"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s06",
+     "v": "points",
+     "say": "Ghi nơi làm việc, chức danh và ngày tháng, việc gần nhất ghi trước. Rồi ghi những gì bạn thật sự đã làm.",
+     "title": "CẦN GHI LẠI",
+     "items": [
+      "Nơi làm, chức danh, ngày",
+      "Việc gần nhất trước",
+      "Điều bạn thật sự làm"
+     ],
+     "beats": [
+      "nơi làm việc",
+      "gần nhất ghi trước",
+      "thật sự đã làm"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s07",
+     "v": "flow",
+     "say": "Thêm các khóa học và chứng chỉ, và ghi chỗ có bằng chứng. Không có bằng chứng? Đánh dấu dòng đó là chưa chắc.",
+     "title": "THÊM BẰNG CHỨNG",
+     "nodes": [
+      "Khóa học",
+      "Bằng chứng?",
+      "Thiếu: chưa chắc"
+     ],
+     "caption": "Mỗi dòng truy về một hồ sơ",
+     "beats": [
+      "chứng chỉ",
+      "chỗ có bằng chứng",
+      "chưa chắc"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s08",
      "v": "terminal",
-     "say": "Gặp Minh Ví Dụ, ứng tuyển trợ lý thư viện. Ghi chú của Minh đơn giản và đúng: một vai trò tình nguyện, một câu lạc bộ đọc sách thứ Bảy, và các tờ điểm danh.",
+     "say": "Gặp Minh, ứng tuyển trợ lý thư viện. Ghi chú của Minh rất đơn giản: một vai trò tình nguyện ở thư viện cộng đồng.",
      "title": "DANH SÁCH SỰ THẬT CỦA MINH (VÍ DỤ)",
      "nodes": [
-      "Vai trò và ngày",
-      "Nhiệm vụ",
-      "Có bằng chứng"
+      "Vai trò, ngày",
+      "Công việc"
      ],
-     "caption": "Ví dụ bịa, nhưng đúng với Minh",
-     "beats": [
-      "tình nguyện",
-      "điểm danh"
-     ],
+     "caption": "Ví dụ bịa, đúng với Minh",
      "term": {
       "title": "ví dụ",
       "cwd": "~",
@@ -114,74 +175,137 @@
         "out": "Tình nguyện, thư viện cộng đồng, 2022-2024"
        },
        {
-        "out": "Điều hành câu lạc bộ đọc sách thứ Bảy"
+        "out": "Dẫn câu lạc bộ đọc sách thứ Bảy"
+       }
+      ]
+     },
+     "beats": [
+      "trợ lý thư viện",
+      "đơn giản",
+      "vai trò tình nguyện"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s09",
+     "v": "terminal",
+     "say": "Minh còn dẫn câu lạc bộ đọc sách thứ Bảy, có tờ điểm danh: mười hai em hồi tháng Ba, hai mươi em hồi tháng Sáu.",
+     "title": "DANH SÁCH SỰ THẬT CỦA MINH (VÍ DỤ)",
+     "nodes": [
+      "Vai trò, ngày",
+      "Công việc",
+      "Đã có bằng chứng"
+     ],
+     "caption": "Ví dụ bịa, đúng với Minh",
+     "term": {
+      "title": "ví dụ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tình nguyện, thư viện cộng đồng, 2022-2024"
+       },
+       {
+        "out": "Dẫn câu lạc bộ đọc sách thứ Bảy"
        },
        {
         "out": "Tờ điểm danh: 12 em tháng Ba, 20 em tháng Sáu"
        }
       ]
      },
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "points",
-     "say": "Danh sách gồm gì? Nơi làm, chức danh và ngày tháng, việc gần nhất ghi trước. Bạn đã làm gì. Khóa học và chứng chỉ. Và bằng chứng nằm ở đâu. Chưa có bằng chứng thì đánh dấu chưa chắc.",
-     "title": "CẦN GHI LẠI GÌ",
-     "items": [
-      "Nơi làm, chức danh, ngày",
-      "Việc bạn thật sự làm",
-      "Khóa học và chứng chỉ",
-      "Bằng chứng nằm ở đâu"
-     ],
      "beats": [
-      "nơi làm",
-      "đã làm gì",
-      "chứng chỉ",
-      "bằng chứng"
+      "đọc sách",
+      "tờ điểm danh",
+      "hai mươi em"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s10",
      "v": "stat",
-     "say": "Một trung tâm hướng nghiệp đại học gợi ý lập một hồ sơ gốc có toàn bộ kinh nghiệm, rồi sao ra bản chỉnh riêng cho từng lần ứng tuyển. Danh sách sự thật của bạn cũng vậy.",
-     "value": "1 BẢN GỐC",
-     "label": "danh sách sự thật, rồi các bản chỉnh riêng",
+     "say": "Một trung tâm hướng nghiệp đại học gợi ý một CV gốc chứa mọi kinh nghiệm, rồi các bản chỉnh riêng cho từng hồ sơ.",
+     "value": "1 CV GỐC",
+     "label": "trước, rồi các bản chỉnh riêng",
      "beats": [
-      "hồ sơ gốc",
-      "chỉnh riêng"
+      "hướng nghiệp đại học",
+      "CV gốc",
+      "bản chỉnh riêng"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s11",
+     "v": "compare",
+     "say": "Danh sách sự thật của bạn cũng vậy: một danh sách gốc dài và đúng, rồi các CV ngắn cắt ra từ đó.",
+     "title": "DANH SÁCH VÀ BẢN CHỈNH",
+     "left": {
+      "title": "Danh sách gốc",
+      "items": [
+       "Mọi sự thật đúng",
+       "Dài cũng được",
+       "Nguồn sự thật của bạn"
+      ]
+     },
+     "right": {
+      "title": "CV chỉnh riêng",
+      "items": [
+       "Sự thật phù hợp",
+       "Ngắn và rõ",
+       "Cho một công việc"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cũng vậy",
+      "danh sách gốc",
+      "CV ngắn"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     }
    ]
   },
   {
-   "title": "Làm câu gọn hơn",
+   "title": "Bước 2: gọn hơn, không thêm",
    "scenes": [
     {
+     "id": "s12",
      "v": "quote",
-     "say": "Bước hai: nhờ AI, nhưng giao một việc hẹp. Làm câu của tôi gọn hơn, đừng thêm gì. Cũng hướng dẫn đại học đó nói AI có thể viết lại gạch đầu dòng, gợi ý động từ hành động và soát lỗi.",
-     "tag": "BƯỚC 2: LÀM GỌN",
+     "say": "Bước hai: giờ mới nhờ AI giúp, nhưng chỉ một việc hẹp. Làm câu gọn hơn, đừng thêm gì.",
+     "tag": "BƯỚC 2: ĐỂ AI GIÚP",
      "text": "Làm gọn. Đừng thêm.",
      "beats": [
+      "Bước hai",
       "việc hẹp",
-      "động từ"
+      "đừng thêm gì"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s13",
+     "v": "points",
+     "say": "Cũng hướng dẫn của trường đại học đó nói AI có thể viết lại gạch đầu dòng, gợi ý động từ hành động và soát lỗi bản nháp.",
+     "title": "AI ĐƯỢC LÀM GÌ",
+     "items": [
+      "Viết lại gạch đầu dòng",
+      "Gợi ý động từ hành động",
+      "Soát lỗi"
+     ],
+     "beats": [
+      "viết lại gạch đầu dòng",
+      "động từ hành động",
+      "soát lỗi"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s14",
      "v": "terminal",
-     "say": "Câu lệnh bạn có thể chép. Chỉ dùng sự thật tôi đưa. Viết mỗi dòng ngắn hơn, bắt đầu bằng động từ mạnh. Thiếu chi tiết thì hỏi tôi. Đừng thêm việc, kỹ năng, bằng cấp hay con số.",
+     "say": "Đây là câu lệnh bạn có thể chép. Chỉ dùng sự thật tôi đưa. Rút gọn từng dòng, mở đầu bằng một động từ.",
      "title": "CÂU LỆNH ĐỂ CHÉP",
      "nodes": [
-      "Chỉ dùng sự thật",
-      "Động từ mạnh",
-      "Hỏi, đừng thêm"
+      "Chỉ sự thật của tôi",
+      "Động từ mạnh"
      ],
      "caption": "Chép nguyên văn",
-     "beats": [
-      "sự thật tôi đưa",
-      "hỏi tôi"
-     ],
      "term": {
       "title": "minh họa",
       "cwd": "~",
@@ -190,26 +314,62 @@
         "out": "Chỉ dùng sự thật tôi đưa."
        },
        {
-        "out": "Viết ngắn hơn. Bắt đầu bằng động từ."
+        "out": "Rút gọn từng dòng. Mở đầu bằng động từ."
+       }
+      ]
+     },
+     "beats": [
+      "câu lệnh bạn có thể chép",
+      "Chỉ dùng sự thật",
+      "mở đầu bằng một động từ"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s15",
+     "v": "terminal",
+     "say": "Rồi thêm lớp chốt. Nếu thiếu chi tiết, hãy hỏi tôi. Không thêm việc làm, kỹ năng, bằng cấp hay con số.",
+     "title": "CÂU LỆNH ĐỂ CHÉP",
+     "nodes": [
+      "Chỉ sự thật của tôi",
+      "Động từ mạnh",
+      "Hỏi, không thêm"
+     ],
+     "caption": "Chép nguyên văn",
+     "term": {
+      "title": "minh họa",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Chỉ dùng sự thật tôi đưa."
        },
        {
-        "out": "Thiếu chi tiết? Hỏi. Đừng thêm việc,"
+        "out": "Rút gọn từng dòng. Mở đầu bằng động từ."
+       },
+       {
+        "out": "Thiếu chi tiết? Hãy hỏi. Không thêm việc,"
        },
        {
         "out": "kỹ năng, bằng cấp hay con số."
        }
       ]
      },
+     "beats": [
+      "lớp chốt",
+      "hỏi tôi",
+      "Không thêm việc làm"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s16",
      "v": "compare",
-     "say": "Trước và sau. Bản nháp của Minh ghi: chịu trách nhiệm về câu lạc bộ đọc sách. AI làm gọn thành: điều hành câu lạc bộ đọc sách thứ Bảy cho trẻ em địa phương. Cùng sự thật, câu rõ hơn. Hướng dẫn khuyên tránh cụm mơ hồ.",
+     "say": "Trước và sau. Bản nháp của Minh ghi: phụ trách câu lạc bộ đọc sách. AI rút gọn thành: dẫn câu lạc bộ đọc sách thứ Bảy.",
      "title": "TRƯỚC VÀ SAU",
      "left": {
       "title": "Trước",
       "items": [
-       "Chịu trách nhiệm về câu lạc bộ",
+       "Phụ trách câu lạc bộ",
        "Cụm từ mơ hồ",
        "Không có động từ"
       ]
@@ -217,469 +377,726 @@
      "right": {
       "title": "Sau",
       "items": [
-       "Điều hành câu lạc bộ thứ Bảy",
+       "Dẫn câu lạc bộ thứ Bảy",
        "Mở đầu bằng động từ",
        "Cùng sự thật, rõ hơn"
       ]
      },
      "bad_left": true,
      "beats": [
-      "chịu trách nhiệm",
-      "điều hành"
+      "Trước và sau",
+      "phụ trách",
+      "dẫn câu lạc bộ"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s17",
+     "v": "quote",
+     "say": "Cùng sự thật, câu chữ rõ hơn. Hướng dẫn đại học khuyên tránh cụm từ mơ hồ và mở đầu bằng động từ hành động.",
+     "tag": "CÙNG SỰ THẬT",
+     "text": "Cùng sự thật. Chữ rõ hơn.",
+     "beats": [
+      "Cùng sự thật",
+      "cụm từ mơ hồ",
+      "động từ hành động"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s18",
      "v": "flow",
-     "say": "Dùng một vòng lặp an toàn. Dán sự thật. Đọc bản nháp. Rồi so với danh sách, từng dòng. Dòng nào không có trong danh sách thì xóa, dù nghe hay đến đâu.",
+     "say": "Dùng một vòng lặp an toàn. Dán sự thật của bạn, đọc bản nháp gọn hơn, rồi so với danh sách, từng dòng một.",
      "title": "VÒNG LẶP AN TOÀN",
      "nodes": [
       "Dán sự thật",
       "Đọc bản nháp",
       "So với danh sách"
      ],
-     "caption": "Xóa dòng không có trong danh sách",
+     "caption": "Từng dòng một",
      "beats": [
-      "Dán",
-      "so với"
+      "vòng lặp an toàn",
+      "bản nháp gọn hơn",
+      "từng dòng một"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s19",
+     "v": "quote",
+     "say": "Điều gì trong bản nháp mà không có trong danh sách của bạn thì xóa đi, dù nghe rất hay.",
+     "tag": "QUY TẮC XÓA",
+     "text": "Không có trong danh sách? Xóa.",
+     "beats": [
+      "không có trong danh sách",
+      "xóa đi",
+      "nghe rất hay"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s20",
      "v": "stat",
-     "say": "Hướng dẫn của Anthropic nói các kỹ thuật giảm ảo giác nhưng không loại bỏ hết, nên luôn kiểm chứng thông tin quan trọng. CV rất quan trọng, vì tên bạn nằm trên đó.",
+     "say": "Câu lệnh tốt cũng có thể lệch. Hướng dẫn của Anthropic nói hãy kiểm chứng thông tin quan trọng, vì ảo giác chỉ giảm, không hết.",
      "value": "KIỂM CHỨNG",
      "label": "thông tin quan trọng, lần nào cũng vậy",
      "beats": [
-      "tên bạn"
+      "có thể lệch",
+      "kiểm chứng thông tin quan trọng",
+      "không hết"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Con số chứng minh được",
+   "title": "Bước 3: con số chứng minh được",
    "scenes": [
     {
+     "id": "s21",
      "v": "quote",
-     "say": "Bước ba: con số. Con số làm dòng chữ cụ thể hơn. Một hướng dẫn đại học nêu ví dụ: tăng 30 phần trăm số người tham dự. Nhưng chỉ dùng con số bạn chỉ ra được. Không rõ nguồn thì hãy bỏ.",
-     "tag": "BƯỚC 3: CON SỐ CÓ BẰNG CHỨNG",
+     "say": "Bước ba: con số. Con số làm dòng chữ cụ thể hơn, nhưng chỉ khi bạn chỉ ra được nó đến từ đâu.",
+     "tag": "BƯỚC 3: SỐ CHỨNG MINH ĐƯỢC",
      "text": "Con số cần bằng chứng.",
      "beats": [
+      "Bước ba",
       "cụ thể",
-      "hãy bỏ"
+      "chỉ ra được"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s22",
+     "v": "stat",
+     "say": "Một hướng dẫn đại học nêu ví dụ: tăng lượng người tham gia ba mươi phần trăm. Đó là ví dụ, không phải mục tiêu.",
+     "value": "+30%",
+     "label": "ví dụ của hướng dẫn, không phải mục tiêu",
+     "beats": [
+      "nêu ví dụ",
+      "ba mươi phần trăm",
+      "không phải mục tiêu"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s23",
+     "v": "flow",
+     "say": "Con số của bạn cũng cần điều đó phía sau: một hồ sơ có thể đưa ra. Không có hồ sơ? Bỏ nó đi.",
+     "title": "KIỂM CON SỐ",
+     "nodes": [
+      "Con số của bạn",
+      "Hồ sơ để đưa ra",
+      "Không hồ sơ: bỏ"
+     ],
+     "caption": "Bằng chứng trước, số sau",
+     "beats": [
+      "cũng cần điều đó",
+      "một hồ sơ",
+      "Bỏ nó đi"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s24",
      "v": "compare",
-     "say": "Minh có tờ điểm danh: mười hai em tháng Ba, hai mươi em tháng Sáu. Đó là con số chứng minh được. Còn AI bịa ra nhóm mười người và ngân sách năm nghìn đô la. Minh không có cái nào.",
-     "title": "CÓ BẰNG CHỨNG HAY BỊA",
+     "say": "Minh chứng minh được mười hai em, rồi hai mươi em. AI thì bịa ra đội mười người và ngân sách năm nghìn đô.",
+     "title": "CHỨNG MINH HAY BỊA",
      "left": {
       "title": "Minh chứng minh được",
       "items": [
-       "12 em tháng Ba",
-       "20 em tháng Sáu",
+       "12 em hồi tháng Ba",
+       "20 em hồi tháng Sáu",
        "Tờ điểm danh"
       ]
      },
      "right": {
       "title": "AI bịa ra",
       "items": [
-       "Một nhóm 10 người",
-       "Ngân sách 5.000 đô la",
+       "Đội 10 người",
+       "Ngân sách 5.000 đô",
        "Không có bằng chứng"
       ]
      },
      "bad_left": false,
      "beats": [
-      "điểm danh",
-      "bịa"
+      "chứng minh được",
+      "bịa ra",
+      "năm nghìn đô"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s25",
      "v": "terminal",
-     "say": "Đây là dòng trung thực, xây từ các tờ điểm danh. Đưa câu lạc bộ đọc sách thứ Bảy từ 12 lên 20 em trong ba tháng, ghi trên tờ điểm danh. Đó là thêm tám em, tính bằng phép trừ đơn giản.",
+     "say": "Dòng trung thực: tăng câu lạc bộ đọc sách thứ Bảy từ mười hai lên hai mươi em trong ba tháng.",
      "title": "DÒNG TRUNG THỰC",
      "nodes": [
-      "Động từ",
-      "Kết quả thật",
-      "Bằng chứng"
+      "Tăng câu lạc bộ",
+      "12 lên 20"
      ],
      "caption": "Dòng ví dụ, đều chứng minh được",
-     "beats": [
-      "trung thực",
-      "điểm danh"
-     ],
      "term": {
       "title": "ví dụ",
       "cwd": "~",
       "lines": [
        {
-        "out": "Đưa câu lạc bộ đọc sách thứ Bảy"
+        "out": "Tăng câu lạc bộ đọc sách thứ Bảy từ"
        },
        {
-        "out": "từ 12 lên 20 em trong 3 tháng,"
-       },
-       {
-        "out": "ghi trên tờ điểm danh."
-       },
-       {
-        "out": "Kiểm: 20 - 12 = 8 em nữa"
+        "out": "12 lên 20 em trong 3 tháng,"
        }
       ]
      },
+     "beats": [
+      "Dòng trung thực",
+      "từ mười hai lên hai mươi",
+      "ba tháng"
+     ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s26",
+     "v": "terminal",
+     "say": "Có theo dõi bằng tờ điểm danh. Rồi thử phép tính: hai mươi trừ mười hai là thêm tám em.",
+     "title": "DÒNG TRUNG THỰC",
+     "nodes": [
+      "Tăng câu lạc bộ",
+      "12 lên 20",
+      "Tờ điểm danh"
+     ],
+     "caption": "Dòng ví dụ, đều chứng minh được",
+     "term": {
+      "title": "ví dụ",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Tăng câu lạc bộ đọc sách thứ Bảy từ"
+       },
+       {
+        "out": "12 lên 20 em trong 3 tháng,"
+       },
+       {
+        "out": "có theo dõi bằng tờ điểm danh."
+       },
+       {
+        "out": "Kiểm: 20 - 12 = thêm 8 em"
+       }
+      ]
+     },
+     "beats": [
+      "tờ điểm danh",
+      "phép tính",
+      "thêm tám em"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s27",
      "v": "points",
-     "say": "Không phải việc nào cũng có con số, và không sao. Hãy dùng điều có thật: bao lâu một lần, bao nhiêu người, công cụ nào, kéo dài bao lâu.",
+     "say": "Không phải việc nào cũng có số, và không sao. Hãy dùng điều có thật: tần suất, số người, công cụ, thời gian.",
      "title": "KHÔNG CÓ SỐ? DÙNG CÁI NÀY",
      "items": [
-      "Bao lâu một lần",
-      "Bao nhiêu người",
-      "Công cụ nào",
-      "Kéo dài bao lâu"
+      "Tần suất",
+      "Số người",
+      "Công cụ",
+      "Thời gian"
      ],
      "beats": [
-      "bao lâu",
-      "công cụ"
+      "tần suất",
+      "số người",
+      "công cụ",
+      "thời gian"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s28",
      "v": "stat",
-     "say": "Dịch vụ Nghề nghiệp Quốc gia của Anh nói mỗi mục công việc thường dài hai đến ba dòng, theo phương pháp STAR. Mục ngắn ít chỗ cho lời đệm.",
+     "say": "Dịch vụ Hướng nghiệp Quốc gia của Anh nói mỗi mục việc làm thường dài hai đến ba dòng, theo phương pháp STAR.",
      "value": "2-3 DÒNG",
-     "label": "thường đủ cho mỗi công việc",
+     "label": "thường đủ cho mỗi việc",
      "beats": [
-      "hai đến ba",
-      "lời đệm"
+      "Hướng nghiệp Quốc gia của Anh",
+      "hai đến ba dòng",
+      "STAR"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     }
    ]
   },
   {
-   "title": "Chỉnh theo công việc",
+   "title": "Bước 4: chỉnh theo công việc",
    "scenes": [
     {
+     "id": "s29",
      "v": "quote",
-     "say": "Bước bốn: chỉnh theo công việc. Đọc tin tuyển dụng. Dịch vụ Nghề nghiệp Quốc gia của Anh nói hãy làm CV khớp với công việc và công ty, và nêu bật kỹ năng bạn có mà nhà tuyển dụng cần.",
+     "say": "Bước bốn: chỉnh theo công việc. Dịch vụ của Anh nói hãy làm CV khớp với công việc và với công ty.",
      "tag": "BƯỚC 4: CHỈNH THEO VIỆC",
-     "text": "Lời của họ, sự thật của bạn.",
+     "text": "Chữ của họ, sự thật của bạn.",
      "beats": [
-      "tin tuyển dụng",
-      "nêu bật"
+      "Bước bốn",
+      "khớp với công việc",
+      "với công ty"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s30",
+     "v": "points",
+     "say": "Đọc tin tuyển dụng. Tô những kỹ năng bạn có mà tin yêu cầu, và bỏ qua những kỹ năng bạn thiếu.",
+     "title": "ĐỌC TIN TUYỂN DỤNG",
+     "items": [
+      "Đọc tin tuyển dụng",
+      "Tô kỹ năng bạn có",
+      "Bỏ kỹ năng bạn thiếu"
+     ],
+     "beats": [
+      "tin tuyển dụng",
+      "Tô",
+      "bỏ qua"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s31",
      "v": "flow",
-     "say": "Đưa cho AI tin tuyển dụng và danh sách sự thật, rồi hỏi: sự thật nào của tôi khớp với tin này? Nó chỉ nên chọn và sắp lại, không được bịa.",
+     "say": "Đưa cho AI tin tuyển dụng và danh sách sự thật, rồi hỏi một câu: sự thật nào của tôi khớp?",
      "title": "CHỈNH AN TOÀN",
      "nodes": [
       "Tin và sự thật",
       "Sự thật nào khớp?",
-      "Sắp lại, đừng bịa"
+      "Sắp xếp, không bịa"
      ],
-     "caption": "Kỹ năng không có thì không ghi",
+     "caption": "Kỹ năng thiếu thì để ngoài",
      "beats": [
       "tin tuyển dụng",
-      "sắp lại"
+      "một câu",
+      "sự thật nào của tôi khớp"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s32",
+     "v": "quote",
+     "say": "Nó chỉ nên chọn và sắp xếp lại sự thật của bạn, không bịa thêm. Kỹ năng bạn thiếu thì để ngoài.",
+     "tag": "VIỆC CỦA AI",
+     "text": "Chọn và sắp xếp. Đừng bịa.",
+     "beats": [
+      "chọn và sắp xếp lại",
+      "không bịa thêm",
+      "để ngoài"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s33",
      "v": "compare",
-     "say": "Hướng dẫn đại học nói hãy dùng đúng thuật ngữ trong tin, lồng vào tự nhiên chứ đừng nhồi nhét.",
+     "say": "Hướng dẫn đại học nói hãy dùng đúng thuật ngữ trong tin, nhưng lồng vào tự nhiên, đừng nhồi nhét.",
      "title": "TỪ KHÓA: DÙNG THẾ NÀO",
      "left": {
       "title": "Tự nhiên",
       "items": [
        "Dùng chữ của tin",
        "Chỉ khi nó đúng",
-       "Nằm trong dòng thật"
+       "Trong dòng thật"
       ]
      },
      "right": {
       "title": "Nhồi nhét",
       "items": [
        "Dán mọi từ khóa",
-       "Thêm kỹ năng không có",
+       "Thêm kỹ năng thiếu",
        "Danh sách từ dài"
       ]
      },
      "bad_left": false,
      "beats": [
-      "thuật ngữ",
+      "đúng thuật ngữ",
+      "tự nhiên",
       "nhồi nhét"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s34",
      "v": "points",
-     "say": "Tin của Minh yêu cầu ba thứ: giúp khách, tổ chức sự kiện, và kỹ năng máy tính cơ bản. Minh đối chiếu từng thứ. Giúp khách, có. Sự kiện, có, là câu lạc bộ đọc sách. Máy tính, chỉ cơ bản, nên Minh ghi cơ bản.",
-     "title": "MINH ĐỐI CHIẾU TIN (VÍ DỤ)",
+     "say": "Tin tuyển dụng của Minh yêu cầu ba điều: hỗ trợ khách đến thư viện, tổ chức sự kiện và kỹ năng máy tính cơ bản.",
+     "title": "TIN CỦA MINH: 3 YÊU CẦU",
      "items": [
-      "Giúp khách: có",
-      "Tổ chức sự kiện: có",
-      "Máy tính: chỉ cơ bản",
-      "Không nhận thêm gì"
+      "Hỗ trợ khách",
+      "Tổ chức sự kiện",
+      "Máy tính cơ bản"
      ],
      "beats": [
-      "khách",
-      "sự kiện",
-      "cơ bản"
+      "ba điều",
+      "tổ chức sự kiện",
+      "máy tính cơ bản"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s35",
+     "v": "compare",
+     "say": "Minh kiểm từng điều. Hỗ trợ khách, có. Sự kiện, có, nhờ câu lạc bộ đọc sách. Máy tính, chỉ cơ bản, nên Minh ghi cơ bản.",
+     "title": "KIỂM TIN CỦA MINH (VÍ DỤ)",
+     "left": {
+      "title": "Tin yêu cầu",
+      "items": [
+       "Hỗ trợ khách",
+       "Tổ chức sự kiện",
+       "Kỹ năng máy tính"
+      ]
+     },
+     "right": {
+      "title": "Sự thật của Minh",
+      "items": [
+       "Có, tình nguyện viên",
+       "Có, câu lạc bộ đọc",
+       "Chỉ cơ bản"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "kiểm từng điều",
+      "câu lạc bộ đọc sách",
+      "chỉ cơ bản"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     }
    ]
   },
   {
-   "title": "Định dạng và đọc soát",
+   "title": "Bước 5: định dạng và đọc soát",
    "scenes": [
     {
+     "id": "s36",
      "v": "stat",
-     "say": "Với sinh viên, một hướng dẫn đại học Mỹ nói một trang là chuẩn, hai trang chỉ khi có nhiều kinh nghiệm liên quan. Độ dài khác nhau theo nước và ngành, nên hãy xem hướng dẫn nơi bạn ở.",
+     "say": "Với sinh viên, một hướng dẫn đại học Mỹ nói một trang là chuẩn. Mỗi nước một khác, nên hãy xem hướng dẫn địa phương.",
      "value": "1 TRANG",
-     "label": "chuẩn cho sinh viên Mỹ; hãy kiểm tra nơi bạn",
+     "label": "chuẩn cho sinh viên Mỹ; xem nước bạn",
      "beats": [
       "một trang",
-      "khác nhau"
+      "Mỗi nước một khác",
+      "hướng dẫn địa phương"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s37",
      "v": "points",
-     "say": "Giờ đến định dạng. Hướng dẫn đó nói hãy tránh bảng, cột, hình đồ họa và hộp văn bản. Dùng tiêu đề đơn giản như Kinh nghiệm và Học vấn. Đừng để nội dung ở đầu hay chân trang, vì phần mềm có thể không đọc được.",
+     "say": "Tránh bảng, cột, hình ảnh và hộp văn bản. Dùng tiêu đề đơn giản, và đừng để nội dung trong đầu trang hay chân trang.",
      "title": "BỐ CỤC AN TOÀN",
      "items": [
       "Không bảng hay cột",
+      "Không hình hay hộp chữ",
       "Tiêu đề mục đơn giản",
-      "Không gì ở đầu trang",
-      "PDF đơn giản"
+      "Không gì ở đầu trang"
      ],
      "beats": [
       "bảng",
-      "tiêu đề",
-      "chân trang"
+      "hộp văn bản",
+      "tiêu đề đơn giản",
+      "đầu trang hay chân trang"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s38",
      "v": "compare",
-     "say": "Dịch vụ của Anh thêm các quy tắc dễ đọc. Dùng phông chữ rõ, cỡ 11 trở lên, một kiểu thống nhất, có tiêu đề và gạch đầu dòng.",
-     "title": "DỄ LƯỚT KHÔNG?",
+     "say": "Dịch vụ của Anh thêm: phông chữ rõ như Arial hoặc Calibri, cỡ mười một trở lên, có tiêu đề và gạch đầu dòng.",
+     "title": "DỄ LƯỚT MẮT?",
      "left": {
-      "title": "Dễ lướt",
+      "title": "Dễ lướt mắt",
       "items": [
-       "Phông rõ, cỡ 11 trở lên",
-       "Tiêu đề và gạch đầu dòng",
-       "Một kiểu thống nhất"
+       "Arial hay Calibri, 11+",
+       "Tiêu đề, gạch đầu dòng",
+       "Một kiểu xuyên suốt"
       ]
      },
      "right": {
-      "title": "Khó lướt",
+      "title": "Khó lướt mắt",
       "items": [
        "Chữ nhỏ, cầu kỳ",
-       "Cả khối chữ dài",
+       "Khối chữ dày đặc",
        "Nhiều kiểu lẫn lộn"
       ]
      },
      "bad_left": false,
      "beats": [
-      "phông chữ",
+      "phông chữ rõ",
+      "cỡ mười một",
       "gạch đầu dòng"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s39",
      "v": "quote",
-     "say": "Bước năm: đọc soát. AI cũng soát lỗi được, nhưng tên và ngày là chỗ một thay đổi nhỏ dễ lọt vào. Đọc từng tên, ngày và con số đối chiếu với danh sách. Dịch vụ của Anh cũng nói hãy nhờ người khác đọc giúp.",
+     "say": "Bước năm: đọc soát. AI cũng soát được, nhưng tên và ngày tháng là chỗ những thay đổi nhỏ dễ lọt vào.",
      "tag": "BƯỚC 5: ĐỌC SOÁT",
      "text": "Kiểm từng tên và ngày.",
      "beats": [
-      "tên và ngày",
-      "người khác"
+      "Bước năm",
+      "tên và ngày tháng",
+      "lọt vào"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
-     "v": "terminal",
-     "say": "Làm một lượt kiểm cuối. Tên nơi làm viết đúng. Ngày khớp danh sách. Con số khớp bằng chứng. Thông tin liên lạc dùng được. Và không có gì bạn không giải thích nổi khi phỏng vấn.",
-     "title": "LƯỢT KIỂM CUỐI",
+     "id": "s40",
+     "v": "flow",
+     "say": "Rà lần cuối. Tên viết đúng, ngày tháng khớp danh sách, và con số khớp bằng chứng của bạn.",
+     "title": "RÀ LẦN CUỐI",
      "nodes": [
-      "Tên",
-      "Ngày",
-      "Con số"
+      "Tên viết đúng",
+      "Ngày khớp danh sách",
+      "Số khớp bằng chứng"
      ],
      "caption": "Đánh dấu từng mục trước khi gửi",
      "beats": [
-      "viết đúng",
-      "giải thích"
+      "lần cuối",
+      "ngày tháng khớp",
+      "con số khớp"
      ],
-     "term": {
-      "title": "danh sách",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Tên viết đúng"
-       },
-       {
-        "out": "Ngày khớp danh sách"
-       },
-       {
-        "out": "Con số khớp bằng chứng"
-       },
-       {
-        "out": "Tôi giải thích được mọi dòng"
-       }
-      ]
-     },
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s41",
+     "v": "points",
+     "say": "Còn hai lần kiểm nữa: bạn có giải thích được từng dòng trong buổi phỏng vấn không? Và đã có người khác đọc chưa?",
+     "title": "2 LẦN KIỂM NỮA",
+     "items": [
+      "Giải thích từng dòng",
+      "Người khác đọc giúp"
+     ],
+     "beats": [
+      "hai lần kiểm",
+      "phỏng vấn",
+      "người khác"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     }
    ]
   },
   {
-   "title": "Đi sâu hơn",
+   "title": "Chuyên sâu: kiểm tra thực tế",
    "scenes": [
     {
+     "id": "s42",
      "v": "title",
-     "say": "Giờ là một lần kiểm thực tế. Bản nháp AI viết cho Minh có ba dòng không nằm trong danh sách sự thật. Hãy bắt chúng. Tất cả chỉ là ví dụ bịa.",
+     "say": "Giờ là một lần kiểm cụ thể. Bản nháp AI của Minh trả về ba dòng không có trong danh sách sự thật.",
      "lines": [
-      "MỘT LẦN",
-      "KIỂM THỰC TẾ"
+      "3 DÒNG KHÔNG",
+      "CÓ TRONG DANH SÁCH"
      ],
-     "tag": "BẢN NHÁP VÍ DỤ",
-     "layer": "expert",
+     "tag": "KIỂM CỤ THỂ (VÍ DỤ)",
+     "beats": [
+      "kiểm cụ thể",
+      "ba dòng",
+      "danh sách sự thật"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Bản nháp ghi: dẫn dắt nhóm mười người, quản lý ngân sách năm nghìn đô la, thành thạo Python. Danh sách của Minh ghi: tình nguyện, điều hành câu lạc bộ đọc sách, máy tính cơ bản. Ba dòng sai, nên bỏ ba dòng.",
+     "say": "Bản nháp ghi: dẫn đội mười người, quản lý ngân sách năm nghìn đô, thành thạo Python. Danh sách của Minh nói khác.",
      "title": "BẢN NHÁP VÀ DANH SÁCH",
      "left": {
       "title": "Bản nháp AI (ví dụ)",
       "items": [
-       "Dẫn dắt nhóm 10 người",
-       "Quản lý ngân sách 5.000 đô",
+       "Dẫn đội 10 người",
+       "Quản ngân sách 5.000 đô",
        "Thành thạo Python"
       ]
      },
      "right": {
       "title": "Danh sách của Minh",
       "items": [
-       "Tình nguyện, không có nhóm",
-       "Không quản lý ngân sách",
+       "Tình nguyện, không đội",
+       "Không quản ngân sách",
        "Máy tính cơ bản"
       ]
      },
      "bad_left": true,
      "beats": [
-      "ba dòng",
-      "danh sách"
+      "đội mười người",
+      "thành thạo Python",
+      "nói khác"
      ],
-     "layer": "expert",
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s44",
+     "v": "stat",
+     "say": "Cả ba dòng đều không qua kiểm tra, nên bỏ cả ba. Bản nháp giảm từ ba dòng sai xuống không.",
+     "value": "3 → 0",
+     "label": "dòng sai sau khi kiểm",
+     "beats": [
+      "không qua kiểm tra",
+      "ba dòng sai",
+      "xuống không"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s45",
+     "v": "quote",
+     "say": "Vì sao chuyện này xảy ra? Hướng dẫn của Anthropic nói mô hình có thể viết chữ sai hoặc không khớp với ngữ cảnh của bạn.",
+     "tag": "VÌ SAO XẢY RA",
+     "text": "Sai hoặc không khớp ngữ cảnh của bạn.",
+     "beats": [
+      "Vì sao",
+      "viết chữ sai",
+      "ngữ cảnh"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s46",
      "v": "flow",
-     "say": "Vì sao vậy? Hướng dẫn của Anthropic nói mô hình có thể viết sai hoặc không khớp ngữ cảnh bạn đưa. Cách sửa cũng hợp với CV: cho phép nói không biết, đòi trích dẫn, rút lại điều không có.",
+     "say": "Cách sửa của họ dùng được cho CV: cho phép nói không biết, đòi trích dẫn hỗ trợ, và rút lại điều nào không có.",
      "title": "CÁCH SỬA",
      "nodes": [
       "Cho phép nói không biết",
-      "Trích từ danh sách",
+      "Trích danh sách bạn",
       "Rút lại phần còn lại"
      ],
      "caption": "Không có trong danh sách, không có dòng",
      "beats": [
-      "sai",
+      "không biết",
+      "trích dẫn hỗ trợ",
       "rút lại"
      ],
-     "layer": "expert",
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s47",
      "v": "points",
-     "say": "Giới hạn trung thực. Định dạng khác nhau theo nước. Trang của Anh nói hãy bỏ tuổi và ngày sinh, và ngay từ CV cũng khác nghĩa. Chúng tôi giữ nội dung chung. Hãy xem trang hướng nghiệp hoặc chính phủ nước bạn.",
+     "say": "Định dạng mỗi nước một khác. Trang của Anh nói bỏ tuổi và ngày sinh. Ngay cả tên CV hay resume cũng khác nhau.",
      "title": "ĐỊNH DẠNG KHÁC NHAU",
      "items": [
       "Xem hướng dẫn nước bạn",
-      "Trang Anh: bỏ tuổi, ngày sinh",
-      "CV: tên gọi mỗi nơi một khác",
-      "Hỏi trung tâm hướng nghiệp"
+      "Anh: bỏ tuổi, ngày sinh",
+      "CV hay resume: tên khác"
      ],
      "beats": [
-      "nước",
-      "tuổi",
-      "hướng nghiệp"
+      "mỗi nước",
+      "ngày sinh",
+      "CV hay resume"
      ],
-     "layer": "expert",
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s48",
      "v": "quote",
-     "say": "Thêm giới hạn. Chúng tôi không tìm được nguồn về việc bao nhiêu nhà tuyển dụng dùng phần mềm lọc hồ sơ, nên không đưa con số. Một CV sạch không hứa chắc có phỏng vấn. AI giúp, bạn là người ký, và nên nhờ người xem lại.",
-     "tag": "THÊM GIỚI HẠN",
-     "text": "AI giúp. Bạn là người ký.",
+     "say": "Chúng tôi không tìm được nguồn nào về bao nhiêu nhà tuyển dụng dùng phần mềm sàng lọc, nên không đưa con số.",
+     "tag": "GIỚI HẠN TRUNG THỰC",
+     "text": "Không nguồn, không số.",
      "beats": [
-      "phần mềm",
-      "bạn là người ký"
+      "không tìm được nguồn",
+      "phần mềm sàng lọc",
+      "không đưa con số"
      ],
-     "layer": "expert",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s49",
+     "v": "compare",
+     "say": "Một CV sạch không hứa được buổi phỏng vấn. AI giúp câu chữ, nhưng bạn ký trang giấy, và nên có người xem lại.",
+     "title": "AI LÀM GÌ, BẠN LÀM GÌ",
+     "left": {
+      "title": "AI có thể",
+      "items": [
+       "Làm câu gọn hơn",
+       "Gợi ý động từ",
+       "Soát lỗi"
+      ]
+     },
+     "right": {
+      "title": "Chỉ bạn làm được",
+      "items": [
+       "Đưa sự thật",
+       "Ký trang giấy",
+       "Nhờ người xem"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "không hứa được",
+      "bạn ký",
+      "xem lại"
+     ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     }
    ]
   },
   {
-   "title": "Tóm tắt",
+   "title": "Tóm tắt: CV sau không dòng sai",
    "scenes": [
     {
-     "v": "points",
-     "say": "Tóm lại. Gom sự thật trước. Nhờ AI làm gọn, không nhờ thêm. Chỉ giữ con số chứng minh được. Chỉnh theo tin tuyển dụng. Kiểm tên và ngày tháng.",
-     "title": "TÓM TẮT",
-     "items": [
-      "Gom sự thật trước",
-      "Làm gọn, đừng thêm",
-      "Chứng minh con số",
-      "Chỉnh theo tin tuyển dụng",
-      "Kiểm tên và ngày"
-     ],
+     "id": "s50",
+     "v": "quote",
+     "say": "Tập sau: viết email chuyên nghiệp với AI, từng bước. Hãy đăng ký kênh để không bỏ lỡ.",
+     "tag": "TẬP SAU",
+     "text": "Sau: AI viết email",
      "beats": [
-      "sự thật",
-      "chứng minh",
-      "tên"
+      "Tập sau",
+      "email chuyên nghiệp",
+      "đăng ký"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s51",
      "v": "flow",
-     "say": "Hãy nhớ vòng lặp. Sự thật đi vào, câu gọn đi ra, rồi bạn so với danh sách. Dòng nào không có trong danh sách thì bỏ.",
-     "title": "VÒNG LẶP",
+     "say": "Tóm lại: gom sự thật thật, làm gọn nhưng không thêm, chứng minh con số, chỉnh theo tin, rồi kiểm tên và ngày tháng.",
+     "title": "TÓM LẠI",
      "nodes": [
-      "Sự thật vào",
-      "Câu gọn ra",
-      "So rồi xóa"
+      "Sự thật thật",
+      "Gọn, không thêm",
+      "Chứng minh số",
+      "Chỉnh theo tin",
+      "Kiểm tên, ngày"
      ],
      "caption": "Sự thật trước, AI sau",
      "beats": [
-      "Sự thật đi vào",
-      "so với"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "quote",
-     "say": "Vậy bạn có dám gửi một CV có công việc chưa bao giờ làm không? Giờ bạn biết cách trung thực. Sự thật trước, AI sau, và bạn kiểm từng dòng. Hãy thử ngay hôm nay với một công việc trong ghi chú của bạn.",
-     "tag": "THỬ NGAY HÔM NAY",
-     "text": "Việc chưa bao giờ làm? Không có trong CV.",
-     "beats": [
-      "chưa bao giờ làm",
-      "từng dòng"
+      "Tóm lại",
+      "không thêm",
+      "chỉnh theo tin",
+      "tên và ngày tháng"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s52",
+     "v": "points",
+     "say": "Hãy thử ngay hôm nay: ghi năm sự thật về một công việc, nhờ AI làm gọn, rồi kiểm từng dòng với danh sách.",
+     "title": "THỬ NGAY HÔM NAY",
+     "items": [
+      "5 sự thật, một việc",
+      "Nhờ AI làm gọn",
+      "Kiểm với danh sách"
+     ],
+     "beats": [
+      "thử ngay hôm nay",
+      "năm sự thật",
+      "kiểm từng dòng"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s53",
+     "v": "quote",
+     "say": "Ba dòng sai có thể ẩn trong một bản nháp AI bóng bẩy, và danh sách sự thật đưa chúng về không.",
+     "tag": "ĐIỀU CẦN NHỚ",
+     "text": "3 dòng sai, 1 danh sách, 0 gửi đi.",
+     "beats": [
+      "Ba dòng sai",
+      "danh sách sự thật",
+      "về không"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   }

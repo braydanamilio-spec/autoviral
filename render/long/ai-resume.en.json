@@ -17,22 +17,35 @@
  },
  "chapters": [
   {
-   "title": "Intro",
+   "title": "Three false lines or zero",
    "intro": true,
    "scenes": [
     {
+     "id": "s01",
      "v": "title",
-     "say": "AI just gave me a job I never had. Would you send that? Sam Example, a made-up person, nearly did. Here is an honest way to write a CV with AI, in five steps.",
+     "say": "Would you send a CV with three false lines? AI gave them to Sam, a made-up person who never had them.",
      "lines": [
-      "AI GAVE ME A JOB",
-      "I NEVER HAD."
+      "3 FALSE LINES",
+      "ON AN AI CV?"
      ],
      "tag": "AN HONEST CV WITH AI",
+     "hook": {
+      "from": 3,
+      "from_label": "FALSE LINES IN THE DRAFT",
+      "to": 0,
+      "to_label": "AFTER ONE CHECK"
+     },
+     "beats": [
+      "three false lines",
+      "made-up person",
+      "never had them"
+     ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s02",
      "v": "compare",
-     "say": "Here is the trap. Ask a chatbot to write your CV from nothing, and it may fill the gaps with nice sounding fiction. The honest way is the reverse: you bring the facts, AI helps with words.",
+     "say": "Here is the trap. Ask a chatbot to write your CV from nothing, and it may fill the gaps with fiction.",
      "title": "TWO WAYS TO START",
      "left": {
       "title": "AI writes it",
@@ -52,14 +65,29 @@
      },
      "bad_left": true,
      "beats": [
-      "nothing",
-      "facts"
+      "the trap",
+      "from nothing",
+      "fiction"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s03",
+     "v": "stat",
+     "say": "The honest way is the reverse. You bring the facts, and AI only helps with the words.",
+     "value": "FACTS FIRST",
+     "label": "then AI helps with the words",
+     "beats": [
+      "reverse",
+      "bring the facts",
+      "the words"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s04",
      "v": "points",
-     "say": "Here is the plan. Gather your real facts. Ask AI to tighten the wording. Keep only numbers you can prove. Tailor to the job post. Then check the format and proofread. Sam is fictional.",
+     "say": "Five steps: gather facts, tighten the wording, prove your numbers, tailor to the job, then check and proofread.",
      "title": "5 STEPS",
      "items": [
       "Gather real facts",
@@ -69,32 +97,99 @@
       "Check and proofread"
      ],
      "beats": [
-      "real facts",
-      "tighten",
-      "prove",
-      "job post"
+      "gather facts",
+      "prove your numbers",
+      "tailor",
+      "proofread"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     }
    ]
   },
   {
-   "title": "Facts first",
+   "title": "Step 1: facts first",
    "scenes": [
     {
+     "id": "s05",
      "v": "quote",
-     "say": "Step one happens before any chatbot. Write down what really happened. Jobs, dates, tasks, results, courses. Ugly notes are fine. This is your master list, and every CV line must trace back to it.",
+     "say": "Step one happens before any chatbot. Write down what really happened, even as ugly notes.",
      "tag": "STEP 1: REAL FACTS",
      "text": "No fact, no line.",
      "beats": [
+      "step one",
       "really happened",
-      "master list"
+      "ugly notes"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s06",
+     "v": "points",
+     "say": "Write the employer, the job title and the dates, most recent first. Then write what you actually did.",
+     "title": "WHAT TO WRITE DOWN",
+     "items": [
+      "Employer, title, dates",
+      "Most recent first",
+      "What you actually did"
+     ],
+     "beats": [
+      "employer",
+      "most recent first",
+      "actually did"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s07",
+     "v": "flow",
+     "say": "Add your courses and certificates, and note where the proof is. No proof? Mark that line unsure.",
+     "title": "ADD THE PROOF",
+     "nodes": [
+      "Courses",
+      "Where is the proof?",
+      "No proof: unsure"
+     ],
+     "caption": "Every line traces back to a record",
+     "beats": [
+      "certificates",
+      "where the proof is",
+      "unsure"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s08",
      "v": "terminal",
-     "say": "Meet Sam Example, applying for a library assistant job. Sam's notes are plain and true: a volunteer role, a Saturday reading club, and sign-in sheets.",
+     "say": "Meet Sam, applying for a library assistant job. Sam's notes are plain: a volunteer role at a community library.",
+     "title": "SAM'S FACT LIST (EXAMPLE)",
+     "nodes": [
+      "Role and dates",
+      "Tasks"
+     ],
+     "caption": "Made-up example, true to Sam",
+     "term": {
+      "title": "example",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Volunteer, community library, 2022-2024"
+       },
+       {
+        "out": "Ran a Saturday reading club"
+       }
+      ]
+     },
+     "beats": [
+      "library assistant",
+      "plain",
+      "volunteer role"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s09",
+     "v": "terminal",
+     "say": "Sam also ran a Saturday reading club, with sign-in sheets: twelve children in March, twenty in June.",
      "title": "SAM'S FACT LIST (EXAMPLE)",
      "nodes": [
       "Role and dates",
@@ -102,10 +197,6 @@
       "Proof on file"
      ],
      "caption": "Made-up example, true to Sam",
-     "beats": [
-      "volunteer",
-      "sign-in sheets"
-     ],
      "term": {
       "title": "example",
       "cwd": "~",
@@ -121,56 +212,123 @@
        }
       ]
      },
-     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
-    },
-    {
-     "v": "points",
-     "say": "What goes on the list? Employer, job title and dates, most recent first. What you did. Courses and certificates. And where the proof is. No proof? Mark it unsure.",
-     "title": "WHAT TO WRITE DOWN",
-     "items": [
-      "Employer, title, dates",
-      "What you actually did",
-      "Courses and certificates",
-      "Where the proof is"
-     ],
      "beats": [
-      "employer",
-      "did",
-      "certificates",
-      "proof"
+      "reading club",
+      "sign-in sheets",
+      "twenty in June"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s10",
      "v": "stat",
-     "say": "A university career centre suggests building one master resume with all your experience, then making tailored copies for each application. Your fact list works the same way.",
+     "say": "A university career centre suggests one master resume with all your experience, then tailored copies for each application.",
      "value": "1 MASTER",
-     "label": "list of facts, then tailored copies",
+     "label": "resume first, then tailored copies",
      "beats": [
+      "university career centre",
       "one master",
       "tailored copies"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s11",
+     "v": "compare",
+     "say": "Your fact list works the same way: one long, true master list, and short CVs cut from it.",
+     "title": "LIST AND COPIES",
+     "left": {
+      "title": "Master list",
+      "items": [
+       "Every true fact",
+       "Long is fine",
+       "Your source of truth"
+      ]
+     },
+     "right": {
+      "title": "Tailored CV",
+      "items": [
+       "Facts that fit",
+       "Short and clear",
+       "For one job"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "same way",
+      "master list",
+      "short CVs"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     }
    ]
   },
   {
-   "title": "Tighten the words",
+   "title": "Step 2: tighten, never add",
    "scenes": [
     {
+     "id": "s12",
      "v": "quote",
-     "say": "Step two: now ask AI for help, with a narrow job. Tighten my wording, add nothing. The same university guide says AI can rewrite bullets, suggest action verbs and proofread.",
+     "say": "Step two: now ask AI for help, but with a narrow job. Tighten my wording, add nothing.",
      "tag": "STEP 2: LET AI HELP",
      "text": "Tighten. Do not add.",
      "beats": [
+      "step two",
       "narrow job",
-      "action verbs"
+      "add nothing"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s13",
+     "v": "points",
+     "say": "The same university guide says AI can rewrite bullets, suggest action verbs, and proofread your draft.",
+     "title": "WHAT AI MAY DO",
+     "items": [
+      "Rewrite bullets",
+      "Suggest action verbs",
+      "Proofread"
+     ],
+     "beats": [
+      "rewrite bullets",
+      "action verbs",
+      "proofread"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s14",
      "v": "terminal",
-     "say": "A prompt you can copy. Use only the facts I give you. Rewrite each line shorter, starting with a strong verb. If a detail is missing, ask me. Add no jobs, skills, degrees or numbers.",
+     "say": "Here is a prompt you can copy. Use only the facts I give you. Shorten each line, starting with a verb.",
+     "title": "A PROMPT TO COPY",
+     "nodes": [
+      "Only my facts",
+      "Strong verbs"
+     ],
+     "caption": "Copy it as it is",
+     "term": {
+      "title": "illustration",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Use only the facts I give you."
+       },
+       {
+        "out": "Shorten each line. Start with a verb."
+       }
+      ]
+     },
+     "beats": [
+      "prompt you can copy",
+      "only the facts",
+      "starting with a verb"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s15",
+     "v": "terminal",
+     "say": "Then add the guard. If a detail is missing, ask me. Add no jobs, skills, degrees or numbers.",
      "title": "A PROMPT TO COPY",
      "nodes": [
       "Only my facts",
@@ -178,10 +336,6 @@
       "Ask, never add"
      ],
      "caption": "Copy it as it is",
-     "beats": [
-      "only the facts",
-      "ask me"
-     ],
      "term": {
       "title": "illustration",
       "cwd": "~",
@@ -200,11 +354,17 @@
        }
       ]
      },
+     "beats": [
+      "the guard",
+      "ask me",
+      "no jobs"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s16",
      "v": "compare",
-     "say": "Before and after. Sam's draft said: responsible for the reading club. AI tightened it to: ran a Saturday reading club for local children. Same fact, clearer words. The guide advises avoiding vague phrases.",
+     "say": "Before and after. Sam's draft said: responsible for the reading club. AI tightened it to: ran a Saturday reading club.",
      "title": "BEFORE AND AFTER",
      "left": {
       "title": "Before",
@@ -224,57 +384,122 @@
      },
      "bad_left": true,
      "beats": [
+      "before and after",
       "responsible for",
       "ran a Saturday"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s17",
+     "v": "quote",
+     "say": "Same fact, clearer words. The university guide advises avoiding vague phrases and leading with action verbs.",
+     "tag": "SAME FACT",
+     "text": "Same fact. Clearer words.",
+     "beats": [
+      "same fact",
+      "vague phrases",
+      "action verbs"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s18",
      "v": "flow",
-     "say": "Use a safe loop. Paste your facts. Read the tighter draft. Then compare it with your list, line by line. Anything not on your list gets deleted, even if it sounds great.",
+     "say": "Use a safe loop. Paste your facts, read the tighter draft, then compare it with your list, line by line.",
      "title": "THE SAFE LOOP",
      "nodes": [
       "Paste your facts",
       "Read the draft",
       "Compare with list"
      ],
-     "caption": "Delete what is not on the list",
+     "caption": "Line by line",
      "beats": [
-      "Paste",
-      "compare"
+      "safe loop",
+      "tighter draft",
+      "line by line"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s19",
+     "v": "quote",
+     "say": "Anything in the draft that is not on your list gets deleted, even if it sounds great.",
+     "tag": "THE DELETE RULE",
+     "text": "Not on the list? Delete it.",
+     "beats": [
+      "not on your list",
+      "deleted",
+      "sounds great"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s20",
      "v": "stat",
-     "say": "Even with a good prompt, AI can slip. Anthropic's guide says its techniques reduce hallucinations but do not eliminate them, so always validate critical information. A CV is critical, because your name is on it.",
+     "say": "Even a good prompt can slip. Anthropic's guide says to validate critical information, because hallucinations are reduced, not eliminated.",
      "value": "VALIDATE",
      "label": "critical information, every time",
      "beats": [
-      "slip",
-      "name is on it"
+      "can slip",
+      "validate critical information",
+      "not eliminated"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   },
   {
-   "title": "Numbers you can prove",
+   "title": "Step 3: numbers you can prove",
    "scenes": [
     {
+     "id": "s21",
      "v": "quote",
-     "say": "Step three: numbers. A number makes a line concrete. One university guide gives the example: increased attendance by 30 percent. But only use a number you can show. No source for it? Leave it out.",
+     "say": "Step three: numbers. A number makes a line concrete, but only if you can show where it came from.",
      "tag": "STEP 3: PROVABLE NUMBERS",
      "text": "A number needs a proof.",
      "beats": [
+      "step three",
       "concrete",
+      "show"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s22",
+     "v": "stat",
+     "say": "One university guide gives an example bullet: increased attendance by thirty percent. It is an example, not a target.",
+     "value": "+30%",
+     "label": "the guide's example, not a target",
+     "beats": [
+      "example bullet",
+      "thirty percent",
+      "not a target"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s23",
+     "v": "flow",
+     "say": "Your number needs the same thing behind it: a record you could show. No record? Leave it out.",
+     "title": "NUMBER CHECK",
+     "nodes": [
+      "Your number",
+      "A record to show",
+      "No record: cut it"
+     ],
+     "caption": "Proof first, number second",
+     "beats": [
+      "same thing",
+      "a record",
       "leave it out"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s24",
      "v": "compare",
-     "say": "Sam has sign-in sheets: twelve children in March, twenty in June. That is a provable number. Now look at what AI invented: a team of ten and a five thousand dollar budget. Sam never had either.",
+     "say": "Sam can prove twelve children, then twenty. AI invented a team of ten and a five thousand dollar budget.",
      "title": "PROVABLE OR INVENTED",
      "left": {
       "title": "Sam can prove",
@@ -294,25 +519,52 @@
      },
      "bad_left": false,
      "beats": [
-      "sign-in sheets",
-      "invented"
+      "can prove",
+      "invented",
+      "five thousand dollar"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s25",
      "v": "terminal",
-     "say": "Here is the honest bullet, built from the sheets. Grew a Saturday reading club from 12 to 20 children in three months, tracked on sign-in sheets. That is eight more children, by simple subtraction.",
+     "say": "The honest bullet: grew a Saturday reading club from twelve to twenty children in three months.",
      "title": "THE HONEST BULLET",
      "nodes": [
-      "Verb",
-      "Real result",
-      "Proof"
+      "Grew the club",
+      "12 to 20"
      ],
      "caption": "Example line, all provable",
+     "term": {
+      "title": "example",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Grew a Saturday reading club from"
+       },
+       {
+        "out": "12 to 20 children in 3 months,"
+       }
+      ]
+     },
      "beats": [
       "honest bullet",
-      "sign-in sheets"
+      "twelve to twenty",
+      "three months"
      ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s26",
+     "v": "terminal",
+     "say": "Tracked on sign-in sheets. Then check the maths: twenty minus twelve is eight more children.",
+     "title": "THE HONEST BULLET",
+     "nodes": [
+      "Grew the club",
+      "12 to 20",
+      "Sign-in sheets"
+     ],
+     "caption": "Example line, all provable",
      "term": {
       "title": "example",
       "cwd": "~",
@@ -331,9 +583,15 @@
        }
       ]
      },
+     "beats": [
+      "sign-in sheets",
+      "check the maths",
+      "eight more"
+     ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s27",
      "v": "points",
      "say": "Not every job has numbers, and that is fine. Use what is true: how often, how many people, which tools, how long.",
      "title": "NO NUMBER? USE THIS",
@@ -345,56 +603,95 @@
      ],
      "beats": [
       "how often",
-      "which tools"
+      "how many people",
+      "which tools",
+      "how long"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s28",
      "v": "stat",
-     "say": "The UK National Careers Service says each job entry is usually two to three lines, using the STAR method. Short entries leave less room for filler.",
+     "say": "The UK National Careers Service says each job entry is usually two to three lines, using the STAR method.",
      "value": "2-3 LINES",
      "label": "usually enough for each job",
      "beats": [
-      "two to three",
-      "filler"
+      "UK National Careers Service",
+      "two to three lines",
+      "STAR"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     }
    ]
   },
   {
-   "title": "Tailor to the job",
+   "title": "Step 4: tailor to the job",
    "scenes": [
     {
+     "id": "s29",
      "v": "quote",
-     "say": "Step four: tailor. Read the job post. The UK National Careers Service says to match your CV to the job and the company, and to highlight the skills you have that the employer asks for.",
+     "say": "Step four: tailor. The UK service says to match your CV to the job and to the company.",
      "tag": "STEP 4: TAILOR",
      "text": "Their words, your facts.",
      "beats": [
-      "job post",
-      "highlight"
+      "step four",
+      "match your CV",
+      "the company"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s30",
+     "v": "points",
+     "say": "Read the job post. Highlight the skills you have that it asks for, and skip the ones you lack.",
+     "title": "READ THE POST",
+     "items": [
+      "Read the job post",
+      "Highlight skills you have",
+      "Skip skills you lack"
+     ],
+     "beats": [
+      "job post",
+      "highlight",
+      "skip"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s31",
      "v": "flow",
-     "say": "Give AI the job post and your fact list together, then ask one question: which of my real facts match this post? It should choose and reorder, not invent. Skills you lack stay out.",
+     "say": "Give AI the job post and your fact list, then ask one question: which of my real facts match?",
      "title": "TAILOR SAFELY",
      "nodes": [
-      "Post and facts",
+      "Post plus facts",
       "Which facts match?",
       "Reorder, never invent"
      ],
      "caption": "Skills you lack stay out",
      "beats": [
       "job post",
-      "reorder"
+      "one question",
+      "real facts match"
      ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s32",
+     "v": "quote",
+     "say": "It should choose and reorder your facts, never invent new ones. Skills you lack stay out.",
+     "tag": "THE AI'S JOB",
+     "text": "Choose and reorder. Never invent.",
+     "beats": [
+      "choose and reorder",
+      "never invent",
+      "stay out"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s33",
      "v": "compare",
-     "say": "Using the post's words is smart, within limits. The university guide says to use exact terms from the posting, and to weave them in naturally rather than stuff them. Here is the difference.",
+     "say": "The university guide says to use exact terms from the posting, but weave them in naturally, never stuff them.",
      "title": "KEYWORDS: HOW TO USE",
      "left": {
       "title": "Natural",
@@ -415,63 +712,98 @@
      "bad_left": false,
      "beats": [
       "exact terms",
+      "naturally",
       "stuff"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s34",
      "v": "points",
-     "say": "Sam's job post asks for three things: helping visitors, organizing events, and basic computer skills. Sam checks each against the list. Visitors, yes. Events, yes, the reading club. Computers, basic only, so Sam writes basic.",
-     "title": "SAM'S POST CHECK (EXAMPLE)",
+     "say": "Sam's job post asks for three things: helping visitors, organizing events, and basic computer skills.",
+     "title": "SAM'S POST: 3 ASKS",
      "items": [
-      "Help visitors: yes",
-      "Organize events: yes",
-      "Computers: basic only",
-      "Claims nothing extra"
+      "Help visitors",
+      "Organize events",
+      "Basic computer skills"
      ],
      "beats": [
-      "visitors",
-      "events",
-      "basic"
+      "three things",
+      "organizing events",
+      "computer skills"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+    },
+    {
+     "id": "s35",
+     "v": "compare",
+     "say": "Sam checks each one. Visitors, yes. Events, yes, the reading club. Computers, basic only, so Sam writes basic.",
+     "title": "SAM'S POST CHECK (EXAMPLE)",
+     "left": {
+      "title": "The post asks",
+      "items": [
+       "Help visitors",
+       "Organize events",
+       "Computer skills"
+      ]
+     },
+     "right": {
+      "title": "Sam's facts",
+      "items": [
+       "Yes, library volunteer",
+       "Yes, reading club",
+       "Basic only"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "checks each",
+      "reading club",
+      "basic only"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     }
    ]
   },
   {
-   "title": "Format and proofread",
+   "title": "Step 5: format and proofread",
    "scenes": [
     {
+     "id": "s36",
      "v": "stat",
-     "say": "For students, a US university guide says one page is standard, and two pages only with extensive relevant experience. Length norms differ by country and field, so check a local guide before you decide.",
+     "say": "For students, a US university guide says one page is standard. Norms differ by country, so check a local guide.",
      "value": "1 PAGE",
      "label": "standard for US students; check yours",
      "beats": [
       "one page",
-      "differ"
+      "differ by country",
+      "local guide"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s37",
      "v": "points",
-     "say": "Now the format basics. The same guide says avoid tables, columns, graphics and text boxes. Use plain headings like Experience and Education. Keep content out of headers and footers, because software may not read them.",
+     "say": "Avoid tables, columns, graphics and text boxes. Use plain headings, and keep content out of headers and footers.",
      "title": "SAFE LAYOUT",
      "items": [
       "No tables or columns",
+      "No graphics or text boxes",
       "Plain section headings",
-      "Nothing in headers",
-      "Word or simple PDF"
+      "Nothing in headers"
      ],
      "beats": [
       "tables",
-      "headings",
-      "headers"
+      "text boxes",
+      "plain headings",
+      "headers and footers"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s38",
      "v": "compare",
-     "say": "The UK service adds readability rules. Use a clear font like Arial or Calibri at size 11 or bigger, one style throughout, with headings and bullet points. Employers decide quickly.",
+     "say": "The UK service adds a clear font like Arial or Calibri, size eleven or bigger, with headings and bullets.",
      "title": "EASY TO SCAN?",
      "left": {
       "title": "Easy to scan",
@@ -492,54 +824,57 @@
      "bad_left": false,
      "beats": [
       "clear font",
-      "quickly"
+      "size eleven",
+      "bullets"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s39",
      "v": "quote",
-     "say": "Step five: proofread. AI can proofread, but names and dates are where a small change can slip in. Read each name, date and number against your list. The UK service also says to have someone else read it.",
+     "say": "Step five: proofread. AI can proofread too, but names and dates are where small changes slip in.",
      "tag": "STEP 5: PROOFREAD",
      "text": "Check every name and date.",
      "beats": [
+      "step five",
       "names and dates",
-      "someone else"
+      "slip in"
      ],
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
-     "v": "terminal",
-     "say": "Do a final pass. Employer names spelled right. Dates match your list. Numbers match your proof. Contact details work. And nothing you could not explain in an interview.",
+     "id": "s40",
+     "v": "flow",
+     "say": "Do a final pass. Names spelled right, dates match your list, and numbers match your proof.",
      "title": "THE FINAL PASS",
      "nodes": [
-      "Names",
-      "Dates",
-      "Numbers"
+      "Names spelled right",
+      "Dates match list",
+      "Numbers match proof"
      ],
      "caption": "Tick each one before sending",
      "beats": [
-      "names spelled",
-      "explain"
+      "final pass",
+      "dates match",
+      "numbers match"
      ],
-     "term": {
-      "title": "checklist",
-      "cwd": "~",
-      "lines": [
-       {
-        "out": "Names spelled right"
-       },
-       {
-        "out": "Dates match my list"
-       },
-       {
-        "out": "Numbers match my proof"
-       },
-       {
-        "out": "I can explain every line"
-       }
-      ]
-     },
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s41",
+     "v": "points",
+     "say": "Two more checks: could you explain every line in an interview? And has someone else read it?",
+     "title": "2 MORE CHECKS",
+     "items": [
+      "Explain every line",
+      "Someone else reads it"
+     ],
+     "beats": [
+      "two more checks",
+      "interview",
+      "someone else"
+     ],
+     "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     }
    ]
   },
@@ -547,19 +882,25 @@
    "title": "Go deeper",
    "scenes": [
     {
+     "id": "s42",
      "v": "title",
-     "say": "Now a worked check. The AI draft for Sam came back with three lines that are not on the fact list. Let us catch them. Everything here is a made-up illustration.",
+     "say": "Now a worked check. Sam's AI draft came back with three lines that are not on the fact list.",
      "lines": [
-      "A WORKED",
-      "CHECK"
+      "3 LINES NOT",
+      "ON THE LIST"
      ],
-     "tag": "AN EXAMPLE DRAFT",
-     "layer": "expert",
+     "tag": "A WORKED CHECK (EXAMPLE)",
+     "beats": [
+      "worked check",
+      "three lines",
+      "fact list"
+     ],
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s43",
      "v": "compare",
-     "say": "Draft against list. The draft says: led a team of ten, managed a five thousand dollar budget, fluent in Python. Sam's list says: volunteer, ran a reading club, basic computer skills. Three lines fail, so three lines go.",
+     "say": "The draft says: led a team of ten, managed a five thousand dollar budget, fluent in Python. Sam's list disagrees.",
      "title": "DRAFT VS FACT LIST",
      "left": {
       "title": "AI draft (example)",
@@ -579,15 +920,42 @@
      },
      "bad_left": true,
      "beats": [
-      "three lines",
-      "list says"
+      "team of ten",
+      "fluent in Python",
+      "disagrees"
      ],
-     "layer": "expert",
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s44",
+     "v": "stat",
+     "say": "All three lines fail the check, so all three go. The draft drops from three false lines to zero.",
+     "value": "3 → 0",
+     "label": "false lines after the check",
+     "beats": [
+      "fail the check",
+      "three false lines",
+      "zero"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s45",
+     "v": "quote",
+     "say": "Why does it happen? Anthropic's guide says models can write text that is incorrect or inconsistent with your context.",
+     "tag": "WHY IT HAPPENS",
+     "text": "Incorrect or inconsistent with your context.",
+     "beats": [
+      "why",
+      "incorrect",
+      "your context"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "id": "s46",
      "v": "flow",
-     "say": "Why does it happen? Anthropic's guide says models can write text that is incorrect or inconsistent with your context. Its fixes work for CVs too: allow I don't know, ask for a supporting quote, retract what has none.",
+     "say": "Its fixes work for CVs too: allow I don't know, ask for a supporting quote, and retract what has none.",
      "title": "THE FIX",
      "nodes": [
       "Allow I don't know",
@@ -596,91 +964,139 @@
      ],
      "caption": "No fact on the list, no line",
      "beats": [
-      "incorrect",
+      "I don't know",
+      "supporting quote",
       "retract"
      ],
-     "layer": "expert",
      "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     },
     {
+     "id": "s47",
      "v": "points",
-     "say": "Honest limits. Formats differ by country. The UK page says to leave out age and date of birth, and even the words CV and resume differ. We keep this general. Check a career centre or government page for your country.",
+     "say": "Formats differ by country. The UK page says leave out age and date of birth. Even the names CV and resume vary.",
      "title": "FORMATS DIFFER",
      "items": [
       "Check your country's guide",
-      "UK page: no age or birth date",
-      "CV and resume: names vary",
-      "Ask a career centre"
+      "UK: no age or birth date",
+      "CV or resume: names vary"
      ],
      "beats": [
       "country",
-      "age",
-      "career centre"
+      "date of birth",
+      "CV and resume"
      ],
-     "layer": "expert",
      "src": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
     },
     {
+     "id": "s48",
      "v": "quote",
-     "say": "More limits. We found no source for how many employers use screening software, so we give no number. A clean CV cannot promise an interview. AI helps, you sign the page, and a person should review it too.",
-     "tag": "MORE LIMITS",
-     "text": "AI helps. You sign it.",
+     "say": "We found no source for how many employers use screening software, so we give no number.",
+     "tag": "AN HONEST LIMIT",
+     "text": "No source, no number.",
      "beats": [
+      "no source",
       "screening software",
-      "you sign"
+      "no number"
      ],
-     "layer": "expert",
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s49",
+     "v": "compare",
+     "say": "A clean CV cannot promise an interview. AI helps with words, but you sign the page, and a person should review it.",
+     "title": "WHO DOES WHAT",
+     "left": {
+      "title": "AI can",
+      "items": [
+       "Tighten wording",
+       "Suggest verbs",
+       "Proofread"
+      ]
+     },
+     "right": {
+      "title": "Only you can",
+      "items": [
+       "Supply the facts",
+       "Sign the page",
+       "Get a human review"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "cannot promise",
+      "you sign",
+      "review it"
+     ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     }
    ]
   },
   {
-   "title": "Recap",
+   "title": "From now on, your next CV has zero false lines",
    "scenes": [
     {
-     "v": "points",
-     "say": "To recap. Gather real facts first. Ask AI to tighten, not to add. Keep only numbers you can prove. Tailor to the job post. Check the format, the names and the dates.",
-     "title": "RECAP",
-     "items": [
-      "Gather real facts",
-      "Tighten, never add",
-      "Prove every number",
-      "Tailor to the post",
-      "Check names and dates"
-     ],
+     "id": "s50",
+     "v": "quote",
+     "say": "Next episode: write a professional email with AI, step by step. Subscribe so you don't miss it.",
+     "tag": "NEXT EPISODE",
+     "text": "Next: the AI email writer",
      "beats": [
-      "real facts",
-      "prove",
-      "names"
+      "next episode",
+      "professional email",
+      "subscribe"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
     },
     {
+     "id": "s51",
      "v": "flow",
-     "say": "Remember the loop. Facts go in, tighter words come out, then you compare with your list. Anything not on the list comes off. That is the whole habit.",
-     "title": "THE LOOP",
+     "say": "To recap: gather real facts, tighten but never add, prove numbers, tailor to the post, then check names and dates.",
+     "title": "RECAP",
      "nodes": [
-      "Facts in",
-      "Words out",
-      "Compare, delete"
+      "Real facts",
+      "Tighten, never add",
+      "Prove numbers",
+      "Tailor",
+      "Check names, dates"
      ],
      "caption": "Facts first, AI second",
      "beats": [
-      "Facts go in",
-      "compare"
-     ],
-     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-    },
-    {
-     "v": "quote",
-     "say": "So, would you send a CV with a job you never had? Now you know the honest way. Facts first, AI second, and you check every line. Try it today on one job from your own notes.",
-     "tag": "TRY IT TODAY",
-     "text": "A job I never had? Not on my CV.",
-     "beats": [
-      "never had",
-      "every line"
+      "to recap",
+      "never add",
+      "tailor",
+      "names and dates"
      ],
      "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s52",
+     "v": "points",
+     "say": "Try this today: write five true facts about one job, ask AI to tighten them, then check each line against your list.",
+     "title": "TRY THIS TODAY",
+     "items": [
+      "5 true facts, one job",
+      "Ask AI to tighten",
+      "Check against your list"
+     ],
+     "beats": [
+      "try this today",
+      "five true facts",
+      "check each line"
+     ],
+     "src": "https://careers.unc.edu/unc-resume-guide-for-students"
+    },
+    {
+     "id": "s53",
+     "v": "quote",
+     "say": "Three false lines can hide in a polished AI draft, and your fact list brings them down to zero.",
+     "tag": "TAKEAWAY",
+     "text": "3 false lines, 1 fact list, 0 sent.",
+     "beats": [
+      "three false lines",
+      "fact list",
+      "zero"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
     }
    ]
   }
