@@ -7,7 +7,8 @@ order: 6
 resource: agents
 related: rag, claude-code, prompts
 value: Un bucle de agente mínimo con tope, un cálculo resuelto del coste en tokens y los fallos de seguridad ligados a fuentes primarias.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
 ---
@@ -122,7 +123,7 @@ Usa la [lista de diseño de agentes gratuita](@res:agents) que aparece más abaj
 
 ## Fuentes
 
-**Última verificación: 2026-12-02.**
+**Última verificación: 2026-12-06.**
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)

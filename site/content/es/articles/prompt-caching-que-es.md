@@ -7,7 +7,8 @@ order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Un cálculo del punto de equilibrio a partir de los multiplicadores de precio publicados, un fragmento correcto de cache_control y una guía de diagnóstico para cuando no hay aciertos de caché.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI, Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API, Context caching|https://aistudio.google.com/docs/caching;;Anthropic, Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
 ---
@@ -105,7 +106,7 @@ Otros saboteadores habituales: un nombre de usuario o un ID aleatorio arriba del
 
 ### Hito 5: calcula tu punto de equilibrio (5 a 10 minutos)
 
-Con los multiplicadores publicados por Anthropic, revisados el 2026-12-02 (escritura 1,25x para la duración predeterminada de 5 minutos, 2x para la opción de 1 hora, lectura 0,1x por defecto), el coste en unidades de tamaño del prefijo por precio base de entrada es:
+Con los multiplicadores publicados por Anthropic, revisados el 2026-12-06 (escritura 1,25x para la duración predeterminada de 5 minutos, 2x para la opción de 1 hora, lectura 0,1x para la mayoría de los modelos; la documentación indica multiplicadores de lectura más bajos para algunos modelos más recientes, 0,05x para Opus 5.5 y Sonnet 5.5, así que usa la fila de tu modelo), el coste en unidades de tamaño del prefijo por precio base de entrada es:
 
 | Peticiones dentro de la vida de la caché (N) | Sin caching | Con caching |
 | --- | --- | --- |
@@ -152,7 +153,7 @@ Descarga la [lista de verificación gratuita de prompt caching](@res:caching) qu
 
 ## Fuentes
 
-**Última verificación: 2026-12-02.**
+**Última verificación: 2026-12-06.**
 
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

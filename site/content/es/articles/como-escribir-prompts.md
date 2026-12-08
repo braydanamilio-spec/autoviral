@@ -7,7 +7,8 @@ order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Añade un marco rápido para decidir qué hábito aplicar, una plantilla con delimitadores para el texto pegado, una rutina de prueba de cinco casos y una lista de fallos con enlaces a las guías de los proveedores.
-verified: 2026-12-02
+verified: 2026-12-06
+sources: Anthropic, Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI, Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Help, What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
 format: teardown
 opening: question
 ---
@@ -41,7 +42,7 @@ Numeración de los hábitos: 1 objetivo y público, 2 contexto que falta, 3 form
 
 **Línea 2: «Escribe algo sobre nuestra nueva suscripción de café.»** «Algo» deja al azar el tipo de texto, el propósito y la llamada a la acción. El modelo tiene que adivinar, y sus apuestas muchas veces no coinciden con las tuyas. *Solución: di para qué sirve el resultado y cuál es la única tarea (hábitos 1 y 3).*
 
-**Línea 3: «Que quede bien, no muy largo, creativo pero profesional.»** Cada adjetivo es imposible de medir. «No muy largo» no tiene número, «bien» no tiene prueba y «creativo pero profesional» tira en dos direcciones. *Solución: describe el formato y da límites comprobables: una tabla, cinco viñetas, un correo de 150 palabras, campos con nombre (hábito 3).* Todavía mejor, muestra un ejemplo (hábito 4). La [guía de prompts de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera los ejemplos una de las formas más fiables de orientar formato, tono y estructura, y sugiere varios y variados. La guía de OpenAI recomienda unos pocos pares de entrada y salida diversos.
+**Línea 3: «Que quede bien, no muy largo, creativo pero profesional.»** Cada adjetivo es imposible de medir. «No muy largo» no tiene número, «bien» no tiene prueba y «creativo pero profesional» tira en dos direcciones. *Solución: describe el formato y da límites comprobables: una tabla, cinco viñetas, un correo de 150 palabras, campos con nombre (hábito 3).* Todavía mejor, muestra un ejemplo (hábito 4). La [guía de prompts de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera los ejemplos una de las formas más fiables de orientar formato, tono y estructura, y sugiere de 3 a 5 ejemplos. La guía de OpenAI recomienda unos pocos pares de entrada y salida diversos.
 
 ```
 Reescribe los nombres de producto con este estilo:
@@ -160,7 +161,7 @@ Descarga la [plantilla de prompts y hoja de diagnóstico gratuita](@res:prompts)
 
 ## Fuentes
 
-**Última verificación: 2026-12-02.**
+**Última verificación: 2026-12-06.**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
