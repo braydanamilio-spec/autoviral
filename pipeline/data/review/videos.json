@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T00:53:53Z",
+ "updated": "2026-12-08T00:53:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2162,13 +2162,13 @@
    "lang": "en",
    "kind": "long",
    "title": "How AI agents really work (and why 10 steps often break)",
-   "stage": "draft_silent",
-   "script_sha": "50d344f18ff28abb",
+   "stage": "final_review",
+   "script_sha": "a2a8b80fdab8c602",
    "pipe": {
     "voiced": [
      "2026-12-08T00:22:14Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 47953072361,
     "since": "2026-12-08T00:22:14Z",
@@ -2184,12 +2184,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.5
+     "draft": 97.5,
+     "post": 93.7
     },
     "fails": 0,
-    "updated": "2026-12-07T14:24:37Z"
+    "updated": "2026-12-08T00:53:57Z",
+    "stored": true
    },
-   "updated": "2026-12-08T00:22:14Z",
+   "updated": "2026-12-08T00:53:57Z",
    "qc": {
     "draft": {
      "total": 66.8,
@@ -2197,8 +2199,32 @@
      "pacing": 7.46,
      "run_id": "47835095935",
      "updated": "2026-12-07T14:18:48Z"
+    },
+    "post": {
+     "score": 93.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.9,
+      "pacing": 0.844
+     }
     }
-   }
+   },
+   "voiced_sha": "a2a8b80fdab8c602",
+   "voiced_at": "2026-12-08T00:53:57Z",
+   "run_id": "47953072361",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47953072361",
+   "artifact": "long-agents-en"
   },
   {
    "id": "agents.pt-BR",
