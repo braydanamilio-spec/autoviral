@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:14:55Z",
+ "updated": "2026-12-09T07:16:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3675,6 +3675,33 @@
     "alert": false
    },
    "updated": "2026-12-09T07:09:50Z"
+  },
+  {
+   "id": "hallucination.es",
+   "slug": "hallucination",
+   "lang": "es",
+   "kind": "long",
+   "title": "Por qué la IA inventa y suena segura (y 4 soluciones)",
+   "stage": "draft_silent",
+   "script_sha": "c3ee4f4e7a9e125d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48250544671,
+    "since": "2026-12-09T07:16:09Z",
+    "sig": "ee9906e307f56ef8",
+    "sig_parts": {
+     "script": "c3ee4f4e7a9e125d",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c3ee4f4e7a9e125d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T07:16:09Z"
   }
  ]
 }
