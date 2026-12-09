@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:40:14Z",
+ "updated": "2026-12-09T07:40:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3746,7 +3746,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-09T07:16:09Z"
+   "updated": "2026-12-09T07:16:09Z",
+   "qc": {
+    "draft": {
+     "total": 61.2,
+     "visual": 21.97,
+     "pacing": 6.94,
+     "run_id": "48250544671",
+     "updated": "2026-12-09T07:40:50Z"
+    }
+   }
   },
   {
    "id": "hallucination.id",
