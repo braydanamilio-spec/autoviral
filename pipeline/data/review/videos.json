@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T06:44:46Z",
+ "updated": "2026-12-09T07:01:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3384,7 +3384,7 @@
     "voiced": [
      "2026-12-09T06:25:43Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 48243645419,
     "since": "2026-12-09T06:25:43Z",
@@ -3396,16 +3396,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "19df475efdf4f707",
-    "reason": "",
+    "reason": "POST 94.8: abrupt ending: only 0.0 s after the last word (need >= 5 s end card); [voice_asr] numbers/abbreviations not heard as written: ['200000', '200000', '800000', '800000', '62500', '800000', '16000', '200000']: spell them out in `say` (vsay) or add a pronunciation; [sync] subtitle drift median 0.13 s / p90 0.78 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [technical] ",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.1
+     "draft": 97.1,
+     "post": 94.8
     },
-    "fails": 0,
-    "updated": "2026-12-09T06:24:26Z"
+    "fails": 1,
+    "updated": "2026-12-09T07:01:59Z",
+    "fail_kind": "visual"
    },
-   "updated": "2026-12-09T06:25:43Z",
+   "updated": "2026-12-09T07:01:59Z",
    "qc": {
     "draft": {
      "total": 66.6,
