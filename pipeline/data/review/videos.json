@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T09:04:10Z",
+ "updated": "2026-12-09T22:29:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4054,6 +4054,90 @@
       "visual": 0.964,
       "pacing": 0.751
      }
+    }
+   }
+  },
+  {
+   "id": "ai-image-prompts.de.v3",
+   "slug": "ai-image-prompts",
+   "lang": "de",
+   "kind": "short",
+   "title": "Chaotisches KI-Bild: ändere eins",
+   "stage": "draft_silent",
+   "script_sha": "940f66454b33bb93",
+   "run_id": "48420101936",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420101936",
+   "artifact": "videos-ai-image-prompts",
+   "drafted_at": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-09T22:29:45Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-resume.en.v3",
+   "slug": "ai-resume",
+   "lang": "en",
+   "kind": "short",
+   "title": "AI gave me a job I never had",
+   "stage": "draft_silent",
+   "script_sha": "c1d1a82693364729",
+   "run_id": "48420125184",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420125184",
+   "artifact": "videos-ai-resume",
+   "drafted_at": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-09T22:29:45Z",
+   "qc": {
+    "pre": {
+     "score": 97.1,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-for-excel.es.v3",
+   "slug": "ai-for-excel",
+   "lang": "es",
+   "kind": "short",
+   "title": "El total de la IA: ¿está bien?",
+   "stage": "draft_silent",
+   "script_sha": "557e1adc0574472b",
+   "run_id": "48420151397",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420151397",
+   "artifact": "videos-ai-for-excel",
+   "drafted_at": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-09T22:29:45Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "hallucination.fr.v3",
+   "slug": "hallucination",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Pourquoi l'IA invente",
+   "stage": "draft_silent",
+   "script_sha": "bcc326b3e97d4fb3",
+   "run_id": "48420176461",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420176461",
+   "artifact": "videos-hallucination",
+   "drafted_at": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-09T22:29:45Z",
+   "qc": {
+    "pre": {
+     "score": 97.4,
+     "pass": true,
+     "critical": 0
     }
    }
   }
