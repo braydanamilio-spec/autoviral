@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:53:07Z",
+ "updated": "2026-12-09T07:53:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1868,17 +1868,18 @@
    "stage": "draft_silent",
    "script_sha": "ec62278e738b68b4",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 47998449100,
-    "since": "2026-12-08T05:58:55Z",
-    "sig": "e6a793fd37396fc4",
+    "run": 48255882462,
+    "since": "2026-12-09T07:53:45Z",
+    "sig": "c185ab852c6c9aff",
     "script_sha": "ec62278e738b68b4",
-    "reason": "POST 78.1: [sync] subtitle drift median 2.12 s / p90 5.26 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [layout] text near/over safe-area or zone gaps at t=[30.5, 38.0, 39.1, 40.1, 41.2, 42.3] s (['content/subtitle gap', 'left-gutter', 'right-gutter']); [visual] 1/13 scenes are mostly empty cards (t=[5.6] s): fill the card (bigger type, add a diagram/number/example) or merge",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-06T14:27:48Z",
-     "2026-12-08T05:58:55Z"
+     "2026-12-08T05:58:55Z",
+     "2026-12-09T07:53:45Z"
     ],
     "tries": 0,
     "scores": {
@@ -1888,13 +1889,13 @@
     "updated": "2026-12-08T06:32:11Z",
     "sig_parts": {
      "script": "ec62278e738b68b4",
-     "render": "376a4a2f21ee051a",
-     "qc": "b781be335f43f4e4",
-     "visual": "2d88cc95e8ea283a"
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
     },
     "fail_kind": "visual"
    },
-   "updated": "2026-12-08T06:32:11Z"
+   "updated": "2026-12-09T07:53:45Z"
   },
   {
    "id": "prompt-writing.es",
