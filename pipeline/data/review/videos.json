@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T05:42:43Z",
+ "updated": "2026-12-09T05:42:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3310,6 +3310,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "rag.id",
+   "slug": "rag",
+   "lang": "id",
+   "kind": "long",
+   "title": "RAG dari nol: biarkan AI membaca 2.000 halaman dokumen Anda (dengan hitungan nyata)",
+   "stage": "draft_silent",
+   "script_sha": "3bd4e9184f968301",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48238097514,
+    "since": "2026-12-09T05:42:56Z",
+    "sig": "5873ed0cb4aacfa9",
+    "sig_parts": {
+     "script": "3bd4e9184f968301",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3bd4e9184f968301",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T05:42:56Z"
   }
  ]
 }
