@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T04:38:39Z",
+ "updated": "2026-12-09T04:43:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3193,6 +3193,97 @@
      "pacing": 7.33,
      "run_id": "48143060902",
      "updated": "2026-12-08T20:14:48Z"
+    }
+   }
+  },
+  {
+   "id": "llm-explained.vi",
+   "slug": "llm-explained",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Mô hình ngôn ngữ là gì? Đoán từ kế tiếp, không tra cứu, và vì sao trôi chảy chưa chắc đúng",
+   "stage": "draft_silent",
+   "script_sha": "fa6aefbfc0b9b527",
+   "run_id": "48226086798",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226086798",
+   "artifact": "long-llm-explained-vi",
+   "drafted_at": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-09T04:43:15Z",
+   "qc": {
+    "pre": {
+     "score": 97.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 61.6,
+     "visual": 22.32,
+     "pacing": 6.92,
+     "run_id": "48226086798",
+     "updated": "2026-12-09T04:43:15Z"
+    }
+   }
+  },
+  {
+   "id": "hallucination.de.v3",
+   "slug": "hallucination",
+   "lang": "de",
+   "kind": "short",
+   "title": "Warum die KI Dinge erfindet",
+   "stage": "draft_silent",
+   "script_sha": "5676eb73434eb7d7",
+   "run_id": "48226105578",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226105578",
+   "artifact": "videos-hallucination",
+   "drafted_at": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-09T04:43:15Z",
+   "qc": {
+    "pre": {
+     "score": 98.0,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "hallucination.en.v3",
+   "slug": "hallucination",
+   "lang": "en",
+   "kind": "short",
+   "title": "Why AI makes things up",
+   "stage": "draft_silent",
+   "script_sha": "e57d77c6efd76025",
+   "run_id": "48226123346",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226123346",
+   "artifact": "videos-hallucination",
+   "drafted_at": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-09T04:43:15Z",
+   "qc": {
+    "pre": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.es.v3",
+   "slug": "ai-email-writer",
+   "lang": "es",
+   "kind": "short",
+   "title": "La IA escribió el correo: ¿lo envío?",
+   "stage": "draft_silent",
+   "script_sha": "1960b94d6653ad6d",
+   "run_id": "48226143666",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226143666",
+   "artifact": "videos-ai-email-writer",
+   "drafted_at": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-09T04:43:15Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
     }
    }
   }
