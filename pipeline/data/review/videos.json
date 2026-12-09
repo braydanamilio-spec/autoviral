@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T05:59:52Z",
+ "updated": "2026-12-09T06:00:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3343,6 +3343,33 @@
     "alert": false
    },
    "updated": "2026-12-09T05:42:56Z"
+  },
+  {
+   "id": "rag.hi",
+   "slug": "rag",
+   "lang": "hi",
+   "kind": "long",
+   "title": "RAG शुरू से: AI से अपने 2,000 पन्नों के दस्तावेज़ पढ़वाएँ (असली हिसाब के साथ)",
+   "stage": "draft_silent",
+   "script_sha": "19df475efdf4f707",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48240374720,
+    "since": "2026-12-09T06:00:59Z",
+    "sig": "0a61bbd3571aaee8",
+    "sig_parts": {
+     "script": "19df475efdf4f707",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "19df475efdf4f707",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T06:00:59Z"
   }
  ]
 }
