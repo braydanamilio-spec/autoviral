@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:01:59Z",
+ "updated": "2026-12-09T07:02:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3424,13 +3424,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "RAGをゼロから：AIに2,000ページの資料を読ませる（本物の計算つき）",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4a88c76aa08dda7f",
    "pipe": {
     "voiced": [
      "2026-12-09T06:31:54Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48244452635,
     "since": "2026-12-09T06:31:54Z",
@@ -3446,12 +3446,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.8
+     "draft": 96.8,
+     "post": 97.0
     },
     "fails": 0,
-    "updated": "2026-12-09T06:30:50Z"
+    "updated": "2026-12-09T07:02:03Z",
+    "stored": true
    },
-   "updated": "2026-12-09T06:31:54Z",
+   "updated": "2026-12-09T07:02:03Z",
    "qc": {
     "draft": {
      "total": 68.7,
@@ -3459,8 +3461,32 @@
      "pacing": 8.0,
      "run_id": "48241983314",
      "updated": "2026-12-09T06:26:29Z"
+    },
+    "post": {
+     "score": 97.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.995,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.944,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.992,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "4a88c76aa08dda7f",
+   "voiced_at": "2026-12-09T07:02:03Z",
+   "run_id": "48244452635",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48244452635",
+   "artifact": "long-rag-ja"
   },
   {
    "id": "hallucination.vi",
