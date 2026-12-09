@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """State transitions of scripts/video_pipeline.py. No network."""
-import json, os, sys, unittest
+import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import video_pipeline as V
 
@@ -186,6 +186,18 @@ class T(unittest.TestCase):
             self.assertIn("persona", G.disclosure("long-rag", "es"))
         finally:
             G.json.load = real
+
+    def test_next_wait_chains_a_tick_only_when_work_waits(self):
+        self.assertEqual(V.next_wait(CFG, [{"id": "tokens.vi", "pipe": running("voice_running")}], None, NOW, PRE, SIG), 300)
+        self.assertEqual(V.next_wait(CFG, [], None, NOW, PRE, SIG), 60)            # startable now
+        real = V.plan
+        try:
+            V.plan = lambda cfg, items, rv, now, pre=None, sig=None: [1] if now.startswith("2026-12-07") else []   # quota spent today, free tomorrow
+            self.assertEqual(V.next_wait(CFG, [], None, NOW, PRE, SIG), 12 * 3600 + 120)
+            V.plan = lambda *a, **k: []
+            self.assertEqual(V.next_wait(CFG, [], None, NOW, PRE, SIG), -1)        # nothing eligible even tomorrow: no chain
+        finally:
+            V.plan = real
 
 
 if __name__ == "__main__":

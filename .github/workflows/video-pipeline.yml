@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '13,43 * * * *'
   workflow_run:   # zizmor: ignore[dangerous-triggers] -- checks out main only; reads no artifact, input or code from the triggering run
-    workflows: [auto-draft, render-long, live-check, ci]   # ci runs on every push to main (other sessions push all day): the one clock that fires here; GitHub's own cron does not
+    workflows: [auto-draft, render-long, render-video, live-check, ci]   # ci runs on every push to main (other sessions push all day): the one clock that fires here; GitHub's own cron does not
     types: [completed]
     branches: [main]
   push:   # a change to the pipeline itself: tests + plan only (DRY), never starts renders, so a push cannot be used to dispatch them
@@ -15,16 +15,20 @@ on:
   workflow_dispatch:
     inputs:
       dry_run: { description: 'true = only show the plan and the table', default: 'true' }
+      chain: { description: 'set by the pipeline itself: how many self-dispatched ticks in a row (loop guard, max 48)', default: '0' }
+      wait: { description: 'set by the pipeline itself: seconds to sleep before ticking (0-2700), e.g. until the daily voice quota resets', default: '0' }
 permissions: { contents: write, actions: write }
 concurrency: { group: video-pipeline, cancel-in-progress: false }
 jobs:
   tick:
     if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository) }}   # a workflow_run from a fork or a pull request never ticks (this job has secrets)
     runs-on: ubuntu-latest
-    timeout-minutes: 55   # a live tick keeps ticking every 5 min while a render is in flight (see Tick), then ends
+    timeout-minutes: 100   # optional wait (<= 45 min, chained ticks) + a live tick that keeps ticking every 5 min while a render is in flight (see Tick)
     env:
       GH_TOKEN: ${{ github.token }}
       DRY: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
+      CHAIN: ${{ inputs.chain || '0' }}
+      WAIT: ${{ inputs.wait || '0' }}
       REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
       HF_TOKEN: ${{ secrets.BACKUP_HF_TOKEN }}               # private HF dataset: second home when Drive defers (scripts/hf_store.py)
       HF_BACKUP_REPO: ${{ secrets.BACKUP_HF_REPO }}
@@ -42,6 +46,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$DRY" = true ]; then python3 scripts/video_pipeline.py
           else
+            case "$CHAIN$WAIT" in *[!0-9]*) echo "::error::chain/wait must be numbers"; exit 1;; esac
+            if [ "$WAIT" -gt 0 ]; then sleep $(( WAIT > 2700 ? 2700 : WAIT )); git pull -q --rebase origin main || true; fi
             python3 scripts/video_pipeline.py --send --push
             # GitHub cron is unreliable here: while something is in flight keep ticking every 5 min (max ~45 min). New triggers queue behind this run (one at a time).
             if [ "$GITHUB_EVENT_NAME" != push ]; then
@@ -52,5 +58,14 @@ jobs:
                 sleep 300
                 python3 scripts/video_pipeline.py --send --push
               done
+              # Self-sustaining: GitHub cron fires a few times a day here and quiet days have no ci push. If work still waits
+              # (a render in flight, or videos held only by today's voice quota), queue the next tick now. One at a time: it waits
+              # behind this run in the concurrency group, and any newer trigger replaces it. Loop guard: 48 chained ticks in a row.
+              git pull -q --rebase origin main || true
+              w=$(python3 scripts/video_pipeline.py --next-wait | tail -1 || echo -1)
+              echo "next useful tick in: $w s (chain $CHAIN)"
+              if [ "$w" -ge 0 ] 2>/dev/null && [ "$CHAIN" -lt 48 ]; then
+                gh workflow run video-pipeline.yml --ref main -f dry_run=false -f chain=$((CHAIN + 1)) -f wait=$(( w > 2700 ? 2700 : w ))
+              elif [ "$CHAIN" -ge 48 ]; then echo "::warning title=video-pipeline::48 chained ticks in a row: chain stopped (loop guard); cron/ci/renders still tick"; fi
             fi
           fi

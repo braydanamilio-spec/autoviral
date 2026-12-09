@@ -268,6 +268,20 @@ def plan(cfg, items, reviews, now, pre=None, sig=None):
     return out
 
 
+def next_wait(cfg, items, reviews, now, pre=None, sig=None):
+    """Seconds until the next tick has work, or -1 (nothing to do: event ticks are enough). The live tick dispatches a chained
+    tick with this wait, because GitHub cron fires a few times a day here and quiet days have no ci push to tick after."""
+    if any((x.get("pipe") or {}).get("state") in RUNNING + ("infra_retry",) for x in items):
+        return 300                                       # a render is in flight: poll it
+    if plan(cfg, items, reviews, now, pre, sig):
+        return 60                                        # startable now (e.g. a start failed): retry soon
+    t = datetime.datetime.strptime(now[:10], "%Y-%m-%d") + datetime.timedelta(days=1)
+    tomorrow = t.strftime("%Y-%m-%dT00:02:00Z")
+    if plan(cfg, items, reviews, tomorrow, pre, sig):              # only the daily voice quota holds them: tick right after it resets (UTC)
+        return max(60, int((t - datetime.datetime.strptime(now[:19], "%Y-%m-%dT%H:%M:%S")).total_seconds()) + 120)
+    return -1
+
+
 def status(items, cfg, now):
     """Numbers for the admin page (pipeline/data/review/pipeline-status.json): per kind how many videos passed QC, are stored, are scheduled."""
     by = {x.get("id"): x for x in items}
@@ -427,8 +441,12 @@ def check(cfg, it, path, push):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--send", action="store_true"); ap.add_argument("--push", action="store_true"); ap.add_argument("--reviews")
+    ap.add_argument("--next-wait", action="store_true", help="print seconds until the next useful tick (-1 = none); changes nothing")
     a = ap.parse_args(argv)
     cfg = config()
+    if a.next_wait:
+        on = cfg.get("enabled") is True and not AUTO.stopped()
+        print(next_wait(cfg, AD.load()["items"], RG.fetch_reviews(a.reviews), AD.now()) if on else -1); return 0
     if cfg.get("enabled") is not True or AUTO.stopped():
         print("video pipeline is OFF (config/video_pipeline.json) or EMERGENCY STOP"); return 0
     paths = {cid: path for cid, _s, _l, path in videos(dict(cfg, all_topics_after=True))}
