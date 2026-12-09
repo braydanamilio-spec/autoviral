@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:40:50Z",
+ "updated": "2026-12-09T07:41:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3783,6 +3783,33 @@
     "alert": false
    },
    "updated": "2026-12-09T07:34:39Z"
+  },
+  {
+   "id": "hallucination.hi",
+   "slug": "hallucination",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI मनगढ़ंत बातें पक्के लहजे में क्यों बताता है (और 4 उपाय)",
+   "stage": "draft_silent",
+   "script_sha": "911fb00119812e6e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48254109943,
+    "since": "2026-12-09T07:41:28Z",
+    "sig": "ea60536d68f86023",
+    "sig_parts": {
+     "script": "911fb00119812e6e",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "911fb00119812e6e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T07:41:28Z"
   }
  ]
 }
