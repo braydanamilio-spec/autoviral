@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T06:12:04Z",
+ "updated": "2026-12-09T06:13:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3391,6 +3391,33 @@
     "alert": false
    },
    "updated": "2026-12-09T06:00:59Z"
+  },
+  {
+   "id": "rag.ja",
+   "slug": "rag",
+   "lang": "ja",
+   "kind": "long",
+   "title": "RAGをゼロから：AIに2,000ページの資料を読ませる（本物の計算つき）",
+   "stage": "draft_silent",
+   "script_sha": "4a88c76aa08dda7f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48241983314,
+    "since": "2026-12-09T06:13:11Z",
+    "sig": "da4576c4caf7ae3f",
+    "sig_parts": {
+     "script": "4a88c76aa08dda7f",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4a88c76aa08dda7f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T06:13:11Z"
   }
  ]
 }
