@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T06:13:11Z",
+ "updated": "2026-12-09T06:13:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3418,6 +3418,33 @@
     "alert": false
    },
    "updated": "2026-12-09T06:13:11Z"
+  },
+  {
+   "id": "hallucination.vi",
+   "slug": "hallucination",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Vì sao AI bịa mà vẫn tự tin? (và 4 cách giảm)",
+   "stage": "draft_silent",
+   "script_sha": "129969071a28383d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48242009525,
+    "since": "2026-12-09T06:13:22Z",
+    "sig": "b79d2e1342021619",
+    "sig_parts": {
+     "script": "129969071a28383d",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "129969071a28383d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T06:13:22Z"
   }
  ]
 }
