@@ -1,4 +1,4 @@
-# Growth report 2026-12-08
+# Growth report 2026-12-09
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
 - Traffic (28d): not connected (missing CF_ANALYTICS_TOKEN / CF_ACCOUNT_ID (see docs/METRICS.md#web))
@@ -30,19 +30,19 @@
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
+| mcp server github copilot | new_article | en/mcp-server-tutorial |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
 | claude code for beginners | new_article | en/what-is-an-api |
-| mcp server github copilot | new_article | en/mcp-server-tutorial |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
-| mcp server vs api | new_article | en/system-prompt-vs-user-prompt-api |
 | n8n login | new_article | en/self-host-n8n-docker |
-| ai agents go rogue | new_article | en/chatgpt-vs-claude-coding |
 | claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
+| n8n nod | new_article | en/self-host-n8n-docker |
+| context window for chatgpt | new_article | en/what-is-mcp |
 
 ## Lowest scoring articles
 

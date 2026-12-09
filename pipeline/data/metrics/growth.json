@@ -1543,7 +1543,7 @@
    "key": "hi/ai-agents-kya-hain",
    "publish_at": "",
    "score": 97,
-   "title": "AI एजेंट क्या है? क्या आपको सच में चाहिए: फ़ैसले का पेड़",
+   "title": "क्या आपको AI एजेंट चाहिए? फ़ैसले का पेड़",
    "url": "/hi/guides/ai-agents-kya-hain/"
   },
   {
@@ -11155,7 +11155,7 @@
    "url": "/vi/guides/webhook-la-gi-xac-minh-chu-ky/"
   }
  ],
- "generated_at": "2026-12-08T17:14:10Z",
+ "generated_at": "2026-12-09T19:33:06Z",
  "keywords": {
   "en": [
    {
@@ -11174,6 +11174,15 @@
     "hits": 1,
     "query": "llm api cost comparison",
     "seed": "llm api cost",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server github copilot",
+    "seed": "mcp server",
     "weight": 9
    },
    {
@@ -11208,7 +11217,7 @@
     "closest": "en/mcp-server-tutorial",
     "coverage": 0.5,
     "hits": 1,
-    "query": "mcp server github copilot",
+    "query": "mcp server in vscode",
     "seed": "mcp server",
     "weight": 8
    },
@@ -11241,39 +11250,12 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server in vscode",
-    "seed": "mcp server",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "en/system-prompt-vs-user-prompt-api",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server vs api",
-    "seed": "mcp server",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
     "query": "n8n login",
     "seed": "n8n",
     "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "ai agents go rogue",
-    "seed": "ai agent",
-    "weight": 6
    },
    {
     "action": "new_article",
@@ -11331,6 +11313,15 @@
    },
    {
     "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server in telugu",
+    "seed": "mcp server",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.33,
     "hits": 1,
@@ -11358,19 +11349,19 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
+    "closest": "en/git-basics-for-ai-coding",
     "coverage": 0.5,
     "hits": 1,
-    "query": "mcp server in telugu",
-    "seed": "mcp server",
-    "weight": 4
+    "query": "ai agents new language",
+    "seed": "ai agent",
+    "weight": 3
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
     "coverage": 0.5,
     "hits": 1,
-    "query": "chatgpt vs google chess",
+    "query": "chatgpt vs copilot chess",
     "seed": "chatgpt vs",
     "weight": 3
    },
@@ -11394,6 +11385,15 @@
    },
    {
     "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt vs google chess",
+    "seed": "chatgpt vs",
+    "weight": 2
+   },
+   {
+    "action": "new_article",
     "closest": "en/context-window-explained",
     "coverage": 0.4,
     "hits": 1,
@@ -11412,12 +11412,12 @@
    },
    {
     "action": "new_article",
-    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "closest": "en/system-prompt-vs-user-prompt-api",
     "coverage": 0.5,
     "hits": 1,
-    "query": "chatgpt vs copilot chess",
-    "seed": "chatgpt vs",
-    "weight": 1
+    "query": "mcp server vs api",
+    "seed": "mcp server",
+    "weight": 2
    },
    {
     "action": "new_article",
@@ -11703,7 +11703,7 @@
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-08T17:14:10Z",
+ "last_ok_at": "2026-12-09T19:33:06Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
@@ -11716,91 +11716,91 @@
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "de": {
     "articles": 85,
     "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "en": {
     "articles": 101,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 80
+    "scheduled": 79
    },
    "es": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "fr": {
     "articles": 85,
     "avg_score": 99.5,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "hi": {
     "articles": 85,
     "avg_score": 96.6,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "id": {
     "articles": 85,
     "avg_score": 99.6,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "it": {
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "ja": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "ko": {
     "articles": 85,
     "avg_score": 99.9,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "pt": {
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "ru": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "th": {
     "articles": 85,
     "avg_score": 95.6,
     "below_pass": 0,
-    "scheduled": 71
+    "scheduled": 70
    },
    "tr": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 70
+    "scheduled": 69
    },
    "vi": {
     "articles": 102,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 80
+    "scheduled": 79
    }
   }
  },
