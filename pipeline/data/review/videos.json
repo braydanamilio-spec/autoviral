@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T05:08:19Z",
+ "updated": "2026-12-09T05:08:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1491,13 +1491,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "टोकन: टेक्स्ट से पैसे तक। कुछ भाषाएँ महँगी क्यों पड़ती हैं और AI का बिल कैसे घटाएँ",
-   "stage": "draft_silent",
-   "script_sha": "4e5d9907ff23ebb7",
+   "stage": "final_review",
+   "script_sha": "fb797938e8a52c61",
    "pipe": {
     "voiced": [
      "2026-12-09T04:31:39Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48229130527,
     "since": "2026-12-09T04:31:39Z",
@@ -1513,12 +1513,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.6
+     "draft": 96.6,
+     "post": 94.0
     },
     "fails": 0,
-    "updated": "2026-12-09T04:30:16Z"
+    "updated": "2026-12-09T05:08:37Z",
+    "stored": true
    },
-   "updated": "2026-12-09T04:31:39Z",
+   "updated": "2026-12-09T05:08:37Z",
    "qc": {
     "draft": {
      "total": 66.3,
@@ -1526,8 +1528,32 @@
      "pacing": 8.0,
      "run_id": "48226739932",
      "updated": "2026-12-09T04:28:15Z"
+    },
+    "post": {
+     "score": 94.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.832,
+      "sync": 0.899,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.91,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "fb797938e8a52c61",
+   "voiced_at": "2026-12-09T05:08:37Z",
+   "run_id": "48229130527",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48229130527",
+   "artifact": "long-tokens-hi"
   },
   {
    "id": "tokens.ja",
