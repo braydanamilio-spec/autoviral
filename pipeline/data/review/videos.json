@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T03:03:43Z",
+ "updated": "2026-12-09T03:08:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -720,13 +720,13 @@
    "lang": "de",
    "kind": "long",
    "title": "RAG von Null: Wie die KI 2000 Seiten deiner Dokumente nutzt (mit echter Rechnung)",
-   "stage": "draft_silent",
-   "script_sha": "e311cad4fb5f0cd5",
-   "run_id": "47463625449",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463625449",
+   "stage": "final_review",
+   "script_sha": "4c64267709ed82a6",
+   "run_id": "48212967765",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48212967765",
    "artifact": "long-rag-de",
    "drafted_at": "2026-12-05T02:14:56Z",
-   "updated": "2026-12-09T02:25:42Z",
+   "updated": "2026-12-09T03:08:49Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -739,13 +739,32 @@
      "pacing": 7.81,
      "run_id": "47993756680",
      "updated": "2026-12-08T05:45:34Z"
+    },
+    "post": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.863,
+      "pacing": 0.971
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-09T02:25:42Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48212967765,
     "since": "2026-12-09T02:25:42Z",
@@ -761,11 +780,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.2
+     "draft": 99.2,
+     "post": 93.6
     },
     "fails": 0,
-    "updated": "2026-12-08T05:46:08Z"
-   }
+    "updated": "2026-12-09T03:08:49Z",
+    "stored": true
+   },
+   "voiced_sha": "4c64267709ed82a6",
+   "voiced_at": "2026-12-09T03:08:49Z"
   },
   {
    "id": "context-windows.ja",
