@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T03:02:01Z",
+ "updated": "2026-12-09T03:02:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2865,13 +2865,13 @@
    "lang": "es",
    "kind": "long",
    "title": "RAG desde cero: que la IA lea tus 2000 páginas de documentos (con cuentas reales)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e151eb7699fb72a1",
    "pipe": {
     "voiced": [
      "2026-12-09T02:25:54Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48212996579,
     "since": "2026-12-09T02:25:54Z",
@@ -2887,12 +2887,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.4
+     "draft": 96.4,
+     "post": 93.8
     },
     "fails": 0,
-    "updated": "2026-12-08T06:32:14Z"
+    "updated": "2026-12-09T03:02:05Z",
+    "stored": true
    },
-   "updated": "2026-12-09T02:25:54Z",
+   "updated": "2026-12-09T03:02:05Z",
    "qc": {
     "draft": {
      "total": 66.2,
@@ -2900,8 +2902,32 @@
      "pacing": 8.0,
      "run_id": "47995361252",
      "updated": "2026-12-08T06:00:52Z"
+    },
+    "post": {
+     "score": 93.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.853,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.913,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "e151eb7699fb72a1",
+   "voiced_at": "2026-12-09T03:02:05Z",
+   "run_id": "48212996579",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48212996579",
+   "artifact": "long-rag-es"
   },
   {
    "id": "context-windows.de.v3",
