@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T06:43:32Z",
+ "updated": "2026-12-09T06:44:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3501,6 +3501,33 @@
      "updated": "2026-12-09T06:42:27Z"
     }
    }
+  },
+  {
+   "id": "hallucination.en",
+   "slug": "hallucination",
+   "lang": "en",
+   "kind": "long",
+   "title": "Why AI makes things up and sounds sure (and 4 fixes)",
+   "stage": "draft_silent",
+   "script_sha": "3329629d42c1d63a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48246161698,
+    "since": "2026-12-09T06:44:46Z",
+    "sig": "398473944c568b68",
+    "sig_parts": {
+     "script": "3329629d42c1d63a",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3329629d42c1d63a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T06:44:46Z"
   }
  ]
 }
