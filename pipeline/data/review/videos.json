@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T06:00:59Z",
+ "updated": "2026-12-09T06:10:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3342,7 +3342,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-09T05:42:56Z"
+   "updated": "2026-12-09T05:42:56Z",
+   "qc": {
+    "draft": {
+     "total": 66.5,
+     "visual": 27.31,
+     "pacing": 6.99,
+     "run_id": "48238097514",
+     "updated": "2026-12-09T06:10:24Z"
+    }
+   }
   },
   {
    "id": "rag.hi",
