@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:09:13Z",
+ "updated": "2026-12-09T07:09:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3642,6 +3642,33 @@
     "alert": false
    },
    "updated": "2026-12-09T07:03:28Z"
+  },
+  {
+   "id": "hallucination.fr",
+   "slug": "hallucination",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Pourquoi l'IA invente avec aplomb (et 4 parades)",
+   "stage": "draft_silent",
+   "script_sha": "4420db31b5558f50",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48249635171,
+    "since": "2026-12-09T07:09:50Z",
+    "sig": "d8f3c5d32bda7469",
+    "sig_parts": {
+     "script": "4420db31b5558f50",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4420db31b5558f50",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T07:09:50Z"
   }
  ]
 }
