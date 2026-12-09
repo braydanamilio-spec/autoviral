@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:58:55Z",
+ "updated": "2026-12-09T07:59:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3012,22 +3012,23 @@
    "stage": "draft_silent",
    "script_sha": "01159e4699e5b88a",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 47998469353,
-    "since": "2026-12-08T05:59:06Z",
-    "sig": "b4ab7452b91c44f8",
+    "run": 48256698687,
+    "since": "2026-12-09T07:59:33Z",
+    "sig": "3d146d9137d4cf46",
     "sig_parts": {
      "script": "01159e4699e5b88a",
-     "render": "376a4a2f21ee051a",
-     "qc": "b781be335f43f4e4",
-     "visual": "2d88cc95e8ea283a"
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
     },
     "script_sha": "01159e4699e5b88a",
-    "reason": "POST 73.0: [sync] subtitle drift median 0.99 s / p90 3.41 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [layout] text near/over safe-area or zone gaps at t=[37.9, 39.0, 40.1, 41.1, 42.2] s (['content/subtitle gap']); [visual] 6/40 scenes are mostly empty cards (t=[4.1, 5.1, 12.6, 16.9, 20.1, 42.5] s): fill the card (bigger type, add a diagram/number/example) or merge scenes;",
+    "reason": "",
     "alert": false,
     "voiced": [
-     "2026-12-08T05:59:06Z"
+     "2026-12-08T05:59:06Z",
+     "2026-12-09T07:59:33Z"
     ],
     "fail_kind": "visual",
     "tries": 0,
@@ -3037,7 +3038,7 @@
     "fails": 1,
     "updated": "2026-12-08T06:32:17Z"
    },
-   "updated": "2026-12-08T06:32:17Z"
+   "updated": "2026-12-09T07:59:33Z"
   },
   {
    "id": "ai-email-writer.id",
