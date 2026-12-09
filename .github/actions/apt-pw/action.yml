@@ -26,11 +26,20 @@ runs:
       run: |
         d="$HOME/apt-debs"; mkdir -p "$d/partial"
         # apt itself installs from the cached .deb files (no hand-made `dpkg -i *.deb`: it failed on the first warm-cache runs).
-        printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\nBinary::apt::APT::Keep-Downloaded-Packages "true";\n' "$d" | sudo tee /etc/apt/apt.conf.d/99keep-debs >/dev/null
+        # retries/timeouts in the conf file so `playwright install-deps` (its own apt-get calls) gets them too
+        printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\nBinary::apt::APT::Keep-Downloaded-Packages "true";\nAcquire::Retries "3";\nAcquire::http::Timeout "30";\nDPkg::Lock::Timeout "60";\n' "$d" | sudo tee /etc/apt/apt.conf.d/99keep-debs >/dev/null
         echo "cached packages: $(find "$d" -maxdepth 1 -name '*.deb' | wc -l)"
-        sudo apt-get update -qq
-        [ -z "$PW" ] || $PW install-deps $BROWSERS
-        [ -z "$PKGS" ] || sudo apt-get install -y -qq $PKGS >/dev/null
+        inst() {   # the mirror sometimes answers with a hash-sum mismatch or 404 mid-sync (exit 100): one retry on the other mirror
+          sudo timeout 180 apt-get update -qq && \
+          { [ -z "$PW" ] || $PW install-deps $BROWSERS; } && \
+          { [ -z "$PKGS" ] || sudo apt-get install -y -qq $PKGS >/dev/null; }
+        }
+        if ! inst; then
+          echo "::warning::apt failed - retrying once on archive.ubuntu.com"
+          sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' -o -name 'apt-mirrors.txt' \) -exec sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' {} +
+          sudo rm -rf /var/lib/apt/lists/partial/*
+          inst
+        fi
         sudo rm -rf "$d/partial" "$d/lock" /etc/apt/apt.conf.d/99keep-debs; sudo chown -R "$USER" "$d"
         [ -z "$PW" ] || $PW install $BROWSERS >/dev/null
         fc-cache -f >/dev/null
