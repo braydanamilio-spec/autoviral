@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:59:45Z",
+ "updated": "2026-12-09T08:10:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1865,16 +1865,16 @@
    "lang": "pt-BR.v3",
    "kind": "short",
    "title": "Por que o chat da IA piora quanto mais longo fica",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ec62278e738b68b4",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48255882462,
     "since": "2026-12-09T07:53:45Z",
     "sig": "c185ab852c6c9aff",
     "script_sha": "ec62278e738b68b4",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-06T14:27:48Z",
@@ -1883,19 +1883,47 @@
     ],
     "tries": 0,
     "scores": {
-     "post": 78.1
+     "post": 95.9
     },
     "fails": 2,
-    "updated": "2026-12-08T06:32:11Z",
+    "updated": "2026-12-09T08:10:18Z",
     "sig_parts": {
      "script": "ec62278e738b68b4",
      "render": "4129b11e3d96ae8d",
      "qc": "600bb334f2f94915",
      "visual": "553657214e619a78"
     },
-    "fail_kind": "visual"
+    "fail_kind": "visual",
+    "stored": false,
+    "store_since": "2026-12-09T08:10:18Z"
    },
-   "updated": "2026-12-09T07:53:45Z"
+   "updated": "2026-12-09T08:10:18Z",
+   "voiced_sha": "ec62278e738b68b4",
+   "voiced_at": "2026-12-09T08:10:18Z",
+   "run_id": "48255882462",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48255882462",
+   "artifact": "videos-context-windows",
+   "qc": {
+    "post": {
+     "score": 95.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.935,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.964,
+      "pacing": 0.869
+     }
+    }
+   }
   },
   {
    "id": "prompt-writing.es",
