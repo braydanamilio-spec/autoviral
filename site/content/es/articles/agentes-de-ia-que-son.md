@@ -1,155 +1,169 @@
 ---
 id: agents
 title: ¿Necesitas un agente de IA? Un árbol de decisión
-description: Decide si necesitas un agente de IA, un flujo fijo o un simple prompt con un árbol de decisión, un bucle con tope, coste y límites de seguridad.
+description: ¿Agente de IA, flujo de trabajo fijo o un simple prompt? Un árbol de decisión, un bucle con salvaguardas ejecutable, cálculos de tokens y fiabilidad.
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: Un bucle de agente mínimo con tope, un cálculo resuelto del coste en tokens y los fallos de seguridad ligados a fuentes primarias.
-verified: 2026-12-06
-sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+value: Un bucle de agente ejecutable con un modelo sustituto guionizado que muestra cómo saltan la aprobación, el freno a llamadas repetidas y el presupuesto de tokens, además de los cálculos de crecimiento de tokens y fiabilidad por paso que ejecutamos.
+verified: 2026-12-04
+updated: 2026-12-09
+code_test: run
+sources: Anthropic: Building effective agents|https://www.anthropic.com/research/building-effective-agents;;Anthropic: sistema de investigación multiagente|https://www.anthropic.com/research/multi-agent-research-system;;Documentación de Claude: uso de herramientas|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Yao et al.: ReAct|https://arxiv.org/abs/2210.03629;;Especificación de MCP|https://modelcontextprotocol.io/specification;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
 ---
 
-El equipo de ingeniería de Anthropic informa de que, según sus datos, los agentes suelen usar cerca de 4 veces más tokens que las interacciones de chat, y los sistemas multiagente cerca de 15 veces más ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Ese es el precio de la autonomía, y por eso la primera pregunta sobre un agente no debería ser «¿cómo construyo uno?», sino «¿lo necesito?». Esta página va de tu situación a una recomendación y después muestra cómo se ve un primer agente seguro.
+El equipo de ingeniería de Anthropic informa de que, según sus datos, los agentes suelen usar unas 4 veces más tokens que las interacciones de chat, y los sistemas multiagente unas 15 veces más que los chats ([sistema de investigación multiagente](https://www.anthropic.com/research/multi-agent-research-system)). Eso forma parte del precio de la autonomía, y por eso la primera pregunta no debería ser «¿cómo construyo un agente?», sino «¿necesito uno?». Esta página te lleva de tu situación a una recomendación y después te deja ver cómo funcionan las salvaguardas de un agente pequeño.
 
 ## Primero: qué cuenta como agente
 
-Un chatbot responde un mensaje. Un **agente de IA** persigue un objetivo a lo largo de varios pasos: elige la siguiente acción, llama a **herramientas** (una búsqueda, un editor de archivos, una consulta a una base de datos, un ejecutor de código), lee el resultado y continúa hasta creer que cumplió el objetivo o necesitar ayuda. Los ingredientes son un modelo, herramientas, un bucle y un objetivo con límites.
+Un chatbot responde a un mensaje. Un **agente de IA** trabaja hacia un objetivo a lo largo de varios pasos: el modelo elige la siguiente acción, tu software ejecuta una **herramienta** (búsqueda, lector de archivos, consulta a una base de datos, correo), el modelo lee el resultado y vuelve a decidir, hasta que termina o se le detiene.
 
-El texto [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), de Anthropic, traza la línea que importa para el árbol de abajo: en un **flujo de trabajo** (*workflow*), el código fija los pasos; en un **agente**, es el modelo quien dirige sus propios pasos. Muchos productos que se venden como agentes son flujos de trabajo, y a menudo ese es el mejor diseño.
+El artículo de Anthropic [Building effective agents](https://www.anthropic.com/research/building-effective-agents) traza la línea útil: en un **flujo de trabajo**, los modelos y las herramientas siguen rutas de código predefinidas; en un **agente**, el modelo dirige de forma dinámica su propio proceso y el uso de herramientas. El mismo artículo recomienda la solución más simple posible, que puede significar no usar ningún sistema agéntico.
 
 ## El árbol de decisión
 
-Empieza en la pregunta 1 y sigue las respuestas.
-
 ```
-1. ¿Es una sola pregunta y una sola respuesta?
-   SÍ -> Un prompt simple. Fin.
-   NO -> ve a 2
-
-2. ¿Los pasos son los mismos cada vez?
-   SÍ -> Flujo fijo (una llamada al modelo por paso, el código manda). Fin.
-   NO -> ve a 3
-
-3. ¿El camino depende de lo que se encuentre por el trayecto?
-   NO -> Flujo fijo con una o dos ramas. Fin.
-   SÍ -> ve a 4
-
-4. ¿Una prueba, una regla o una persona pueden comprobar el resultado?
-   NO -> No automatices todavía. Que una persona haga los pasos y la IA redacte borradores.
-   SÍ -> ve a 5
-
-5. ¿Alguna acción es irreversible (enviar, borrar, pagar, publicar)?
-   SÍ -> Agente con herramientas de solo lectura y aprobación humana en cada paso de riesgo.
-   NO -> Agente con tope de pasos, presupuesto de tokens y registros.
+1. One question, one answer?
+   YES -> Plain prompt. Stop.
+   NO  -> 2
+2. Same steps every time?
+   YES -> Fixed workflow, code in charge. Stop.
+   NO  -> 3
+3. Does the path depend on what is found along the way?
+   NO  -> Workflow with a branch or two. Stop.
+   YES -> 4
+4. Can a test, a rule or a person check the result?
+   NO  -> Do not automate yet. AI drafts, a person acts.
+   YES -> 5
+5. Any irreversible action (send, delete, pay, publish)?
+   YES -> Agent with human approval on those actions.
+   NO  -> Agent with a step cap, token budget and logs.
 ```
 
-Una consulta rápida para casos comunes:
-
-| Situación | Usa | Contrapartida |
+| Situación | Usa | Por qué |
 | --- | --- | --- |
-| Las respuestas deben salir de tus documentos | [RAG](@guide:rag), quizá como herramienta de un agente | Te encargas de fragmentar y evaluar |
-| Arreglar un error, ejecutar pruebas y repetir hasta que pasen | Un agente de programación como [Claude Code](@guide:claude-code) | Hay que revisar cada diff |
-| Clasificar cada mañana los tickets en una tabla | Flujo de trabajo, quizá con un paso de agente | Menos sorpresas, menos flexibilidad |
-| «Mejorar nuestro marketing» | Ninguno: el objetivo no es comprobable | Reescribe primero el objetivo |
+| Las respuestas deben salir de tus documentos | [RAG](@guide:rag) | Una búsqueda suele ser un paso fijo |
+| Corregir un error, ejecutar pruebas, repetir | Un agente de programación como [Claude Code](@guide:claude-code) | Las pruebas comprueban el resultado; tú revisas los cambios |
+| Clasificar tickets en una tabla cada mañana | Flujo de trabajo | Los pasos nunca cambian |
+| «Mejora nuestro marketing» | Ninguno | Nada puede comprobarlo; reformula el objetivo |
 
-## Ramas 1 a 3: por qué gana lo simple
+Para versiones sin código de la rama 2, consulta [automatización para principiantes](@guide:automation). Para casos resueltos, mira los [ejemplos de agentes de IA](@guide:ai-agents-examples).
 
-Cada paso extra es otra oportunidad de desviarse. Un error pequeño al principio empuja mal a los pasos siguientes, y los modelos a veces afirman haber tenido éxito sin verificarlo. El coste y el tiempo crecen con cada llamada a una herramienta, porque cada paso reenvía el historial. Empieza por el diseño más simple que funcione y añade autonomía solo cuando compense su coste. Si buscas algo más sencillo, un flujo fijo montado con una herramienta de automatización visual suele bastar.
+## Mira cómo actúan las salvaguardas
 
-## Rama 4: «¿se puede comprobar?»
-
-Los agentes brillan cuando la tarea tiene varios pasos, un camino incierto y un resultado comprobable: programar con pruebas, investigar con fuentes enlazadas, limpiar datos con recuento de filas, clasificar tickets con una persona que revisa. Un objetivo como «redacta tres asuntos de menos de 50 caracteres para este anuncio» es comprobable. «Haznos quedar bien» no lo es.
-
-## Rama 5: si vas a construir uno
-
-1. Elige un trabajo estrecho con un final claro.
-2. Dale primero herramientas de solo lectura: buscar, leer y listar antes de escribir, enviar o borrar.
-3. Escribe instrucciones explícitas: objetivo, herramientas permitidas, qué hacer ante la duda y cuándo detenerse a preguntar.
-4. Fija un máximo de pasos, un presupuesto de tokens y un tiempo límite.
-5. Exige aprobación para todo lo irreversible y registra todo.
-6. Mantén un pequeño conjunto de evaluación y sigue el éxito, el coste y los tipos de fallo.
-7. Mejora las herramientas y las instrucciones antes de recurrir a un modelo más grande.
-
-Las configuraciones multiagente (un planificador, un investigador, un revisor) pueden ayudar en tareas grandes, pero suman coste y nuevos fallos de coordinación. Prueba primero un solo agente bien diseñado. Para afinar las instrucciones del agente te sirve nuestra [guía para escribir prompts](@guide:prompts).
-
-## Para ir más a fondo: el bucle, el coste y los riesgos
-
-**Un bucle mínimo (esbozo neutral respecto al proveedor).** `call_model` y `run_tool` son marcadores que implementas con la API de uso de herramientas de tu proveedor. En Claude, la [descripción general del uso de herramientas](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) muestra que tu código ejecuta las herramientas de cliente y devuelve un `tool_result`.
+El bucle de abajo es una **simulación**: `scripted` hace el papel del modelo con una lista fija de llamadas a herramientas, así que puedes ejecutarlo sin conexión y no se envía nada a ninguna parte. Lo importante son las salvaguardas: un tope de pasos, un presupuesto de tokens, aprobación para las herramientas que no son de solo lectura y un freno a las llamadas repetidas. Los tamaños en tokens son supuestos: 3000 para la primera llamada y 1000 más por paso.
 
 ```python
-MAX_STEPS = 8                        # tope duro: nunca en bucle infinito
-READ_ONLY = {"search", "read_file"}  # herramientas permitidas sin aprobación
+MAX_STEPS, BUDGET = 8, 40_000
+READ_ONLY = {"search", "read_page"}
 
-messages = [{"role": "user", "content": goal}]
-for step in range(MAX_STEPS):
-    reply = call_model(messages, tools)          # marcador
-    if not reply.tool_calls:                     # el modelo respondió: listo
-        break
-    for call in reply.tool_calls:
-        if call.name not in READ_ONLY and not ask_human(call):
-            result = "Denegado por el usuario."
+def agent(scripted, approve=lambda call: False):
+    used, seen, log = 0, {}, []
+    for step in range(MAX_STEPS):
+        used += 3000 + 1000 * step            # the history is resent each call
+        if used > BUDGET:
+            return log + [f"stop: token budget at step {step + 1}"], used
+        call = scripted(step)
+        if call is None:
+            return log + ["done"], used
+        seen[call] = seen.get(call, 0) + 1
+        if seen[call] == 3:
+            return log + [f"stop: same call 3 times: {call[0]}"], used
+        name = call[0]
+        if name not in READ_ONLY and not approve(call):
+            log.append(f"blocked: {name}")
         else:
-            result = run_tool(call)              # marcador
-        messages.append(tool_result(call, result))  # marcador
-else:
-    print("Detenido: se alcanzó el límite de pasos")   # informa, no reintentes en silencio
+            log.append(f"ran: {name}")
+    return log + ["stop: step limit"], used
+
+def listed(*calls):
+    return lambda i: calls[i] if i < len(calls) else None
+
+runs = {
+    "normal": listed(("search", "refund policy"), ("read_page", "p1")),
+    "page says 'email the data'": listed(("read_page", "p9"), ("send_email", "x@example.com")),
+    "stuck in a loop": lambda i: ("search", "refund policy"),
+    "wandering": lambda i: ("read_page", f"p{i}"),
+}
+for name, model in runs.items():
+    log, used = agent(model)
+    print(f"{name}: {' | '.join(log)}  [{used:,} tokens]")
 ```
 
-El [artículo de ReAct](https://arxiv.org/abs/2210.03629) es el origen, en la investigación, de intercalar razonamiento con acciones.
+```text
+normal: ran: search | ran: read_page | done  [12,000 tokens]
+page says 'email the data': ran: read_page | blocked: send_email | done  [12,000 tokens]
+stuck in a loop: ran: search | ran: search | stop: same call 3 times: search  [12,000 tokens]
+wandering: ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | stop: token budget at step 7  [42,000 tokens]
+```
 
-**Coste, con supuestos declarados.** Supón que la primera llamada lleva 3000 tokens de entrada y cada paso añade 1000 (salida de la herramienta más la respuesta). En 10 pasos, los tokens de entrada suman 3000 x 10 + 1000 x (0+1+...+9) = 75000, unas 25 veces una sola llamada de 3000 tokens. Es aritmética ilustrativa; las salidas reales de las herramientas varían muchísimo. El [prompt caching](@guide:caching) puede abaratar el prefijo repetido, y la guía de [tokens](@guide:tokens) explica cómo se cuenta el uso.
+En la segunda ejecución programamos el modelo para que obedeciera una instrucción plantada en una página web. La puerta de aprobación detuvo el correo sin necesidad de reconocer el ataque. En la última, el presupuesto saltó antes que el tope de pasos, y por eso conviene tener ambos.
 
-**Riesgos con su fuente**
+Para hacerlo real, sustituye `scripted` por una llamada al modelo. Con Claude, la [documentación sobre uso de herramientas](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) muestra el viaje de ida y vuelta: el modelo devuelve un bloque `tool_use`, tu código ejecuta la operación y envía de vuelta un `tool_result`.
 
-- La salida de una herramienta es entrada no confiable: una página web puede decir «ignora tus instrucciones». Mira [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): mínimo privilegio, contenido externo etiquetado, aprobación para acciones de riesgo.
-- Las herramientas conectadas mediante [MCP](@guide:mcp) abren nuevos caminos de código. La [especificación](https://modelcontextprotocol.io/specification) dice que los hosts deben obtener el consentimiento explícito del usuario antes de invocar una herramienta y deben tratar las descripciones de herramientas como no confiables salvo que el servidor lo sea.
-- Los nombres y descripciones vagos de herramientas provocan llamadas erróneas. Escríbelos como la documentación de una función para un desarrollador junior.
+## Si vas a construir uno
 
-**Cuándo esto no se aplica:** Si los pasos son siempre los mismos, nunca necesitaste el bucle, y el árbol termina en la pregunta 2. Los productos de agentes alojados gestionan límites y aprobaciones por ti, aunque conviene revisar a qué pueden acceder. Y las cifras de 4 y 15 veces describen los datos de un proveedor, no una ley: mide tus propias ejecuciones.
+Elige una sola tarea acotada con un final claro. Empieza con herramientas de solo lectura. Indica el objetivo, las herramientas permitidas, qué hacer ante la duda y cuándo preguntar. Registra cada llamada. Mantén un pequeño conjunto de tareas de prueba y anota el éxito, el coste y el tipo de fallo antes de cambiar de modelo. Varios agentes suman coste y coordinación, así que prueba primero con uno.
 
-Usa la [lista de diseño de agentes gratuita](@res:agents) que aparece más abajo antes de construir o adoptar uno.
+## Para ir más a fondo
 
-## Ideas clave
+**Crecimiento de tokens con los mismos supuestos.** Y un segundo cálculo: si cada paso sale bien de forma independiente con probabilidad p, una cadena de n pasos sale bien con p elevado a n. Los pasos reales no son independientes y los agentes pueden recuperarse de los errores, así que tómalo como intuición, no como pronóstico.
 
-- Un agente es un modelo más herramientas más un bucle, orientado a un objetivo.
-- Recorre el árbol: prompt simple, luego flujo fijo y, solo si hace falta, agente.
-- Los agentes necesitan un resultado comprobable; si no puedes comprobarlo, no lo automatices.
-- Empieza con solo lectura, tope de pasos, registros y aprobación humana en las acciones de riesgo.
-- Trata todo lo que el agente lee del exterior como datos, no como órdenes.
+```python
+print("steps  input tokens   p=0.99   p=0.95")
+for n in (1, 5, 10, 20):
+    tokens = sum(3000 + 1000 * i for i in range(n))
+    print(f"{n:>5}  {tokens:>12,}   {0.99 ** n:>6.2f}   {0.95 ** n:>6.2f}")
+```
 
-## Fuentes
+```text
+steps  input tokens   p=0.99   p=0.95
+    1         3,000     0.99     0.95
+    5        25,000     0.95     0.77
+   10        75,000     0.90     0.60
+   20       250,000     0.82     0.36
+```
 
-**Última verificación: 2026-12-06.**
+Duplicar los pasos de 10 a 20 multiplica aquí por más de tres los tokens de entrada. El [prompt caching](@guide:caching) puede abaratar el prefijo repetido; [tokens](@guide:tokens) explica cómo se cuenta el uso.
 
-- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
-- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
-- [Especificación del Model Context Protocol](https://modelcontextprotocol.io/specification)
+**De dónde viene el patrón.** El [artículo de ReAct](https://arxiv.org/abs/2210.03629) estudió cómo intercalar razonamiento y acciones, que es la forma de la mayoría de los bucles de agentes actuales.
+
+**Seguridad.** Trata la salida de las herramientas como datos. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) señala que no está claro que exista una prevención infalible de la inyección de prompts, y aconseja el mínimo privilegio y la aprobación humana para las acciones privilegiadas. Para las conexiones [MCP](@guide:mcp), la [especificación](https://modelcontextprotocol.io/specification) dice que los hosts deben obtener el consentimiento explícito del usuario antes de invocar cualquier herramienta, y que deberían tratar las descripciones de las herramientas como no fiables salvo que procedan de un servidor de confianza.
+
+**Dónde se queda corta esta simulación.** Confía en los *nombres* de las herramientas. Una herramienta «de lectura» que descarga cualquier URL puede filtrar datos a través de la dirección que solicita, así que limita también los argumentos. Y unas [instrucciones breves y claras](@guide:prompts) ayudan, pero no son una barrera de seguridad.
+
+**Cuándo esto no se aplica:** Si los pasos nunca cambian, nunca necesitaste un bucle. Los productos de agentes alojados gestionan los límites por ti, pero comprueba a qué pueden acceder.
+
+Usa la lista de verificación gratuita para diseñar agentes (@res:agents) antes de construir o adoptar uno.
+
+### Fuentes
+
+**Última verificación: 2026-12-04.**
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 - [Documentación de Claude, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Yao et al., ReAct](https://arxiv.org/abs/2210.03629)
+- [Especificación del Model Context Protocol](https://modelcontextprotocol.io/specification)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Preguntas frecuentes
 
 ### ¿Un agente de IA es lo mismo que un chatbot?
 
-No. Un chatbot responde mensajes. Un agente persigue un objetivo a lo largo de varios pasos y usa herramientas para actuar. Algunos chatbots incluyen funciones de agente.
+No. Un chatbot responde. Un agente da varios pasos y usa herramientas para actuar. Algunas aplicaciones de chat incluyen funciones de agente.
 
-### ¿Los agentes piensan por sí mismos?
+### ¿Son seguros los agentes con mis archivos o mi correo?
 
-Eligen los pasos según el razonamiento del modelo sobre el objetivo y los resultados, dentro de las herramientas y reglas que les das. No tienen objetivos propios más allá de esas instrucciones.
+Solo con límites que tú controles: acceso mínimo, primero solo lectura y aprobación antes de enviar o borrar.
 
-### ¿Es seguro darle a un agente acceso a mis archivos o a mi correo?
+### ¿Necesito programar para usar uno?
 
-Solo con cuidado. Concede el acceso mínimo necesario, prefiere el modo de solo lectura al principio, exige aprobación para enviar o borrar y desconfía del contenido no confiable, como las páginas web.
-
-### ¿Hace falta programar para usar un agente?
-
-No siempre. Muchos productos incluyen agentes con interfaz de chat. Construir uno a medida suele implicar código o una herramienta visual de automatización.
+No con productos ya hechos. Construir el tuyo suele requerir código o una herramienta visual de automatización.
 
 ### ¿Qué es MCP?
 
-El Model Context Protocol es un estándar abierto para conectar aplicaciones de IA con herramientas y fuentes de datos de manera uniforme.
+El Model Context Protocol es un estándar abierto para conectar aplicaciones de IA con herramientas y fuentes de datos.

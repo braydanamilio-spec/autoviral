@@ -1,152 +1,167 @@
 ---
 id: agents
 title: AIエージェントは要る？分岐図で判断する
-description: AIエージェントとは何か、ツールを使うループの仕組み、得意な場面と失敗しやすい点、小さく安全に始める方法を初心者向けに解説します。
+description: AIエージェント、固定ワークフロー、普通のプロンプトのどれを選ぶか。分岐図、実行できる上限つきループ、トークンと信頼性の計算、設定すべき安全上の制限を解説します。
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: 上限つきの最小のエージェントループ、トークンコストの計算例、一次情報に基づくセキュリティ上の失敗パターン。
-verified: 2026-12-02
+value: 台本どおりに動く代役モデルで、承認ゲート、同じ呼び出しの停止、トークン予算が作動する様子を確かめられる実行可能なエージェントループと、私たちが実際に計算したトークンの増え方とステップの信頼性の数値。
+verified: 2026-12-04
+updated: 2026-12-09
+code_test: run
+sources: Anthropic: Building effective agents|https://www.anthropic.com/research/building-effective-agents;;Anthropic: Multi-agent research system|https://www.anthropic.com/research/multi-agent-research-system;;Claude docs: Tool use|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Yao et al.: ReAct|https://arxiv.org/abs/2210.03629;;MCP specification|https://modelcontextprotocol.io/specification;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
 ---
 
-Anthropicのエンジニアリングチームは、自社のデータでは、エージェントは通常のチャットの約4倍のトークンを使い、マルチエージェントのシステムは約15倍を使うと報告しています（[How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)）。これが自律性の値札です。だからエージェントについて最初に問うべきは「どう作るか」ではなく、「そもそも要るのか」です。このページは、あなたの状況から結論までを分岐で歩き、最後に、安全な最初のエージェントがどんな形かを示します。
+Anthropicのエンジニアリングチームは、自社のデータでは、エージェントは通常のチャットのやり取りの約4倍のトークンを使い、マルチエージェントのシステムはチャットの約15倍を使うと報告しています（[マルチエージェント研究システム](https://www.anthropic.com/research/multi-agent-research-system)）。これは自律性の代償の一部です。だから最初に問うべきは「エージェントをどう作るか」ではなく、「そもそも要るのか」です。このページでは、あなたの状況から結論までを案内し、そのあと小さなエージェントのガードレールが実際に働く様子を見てもらいます。
 
 ## まず、エージェントとは何か
 
-チャットボットは、1通のメッセージに答えます。**AIエージェント**は、複数のステップにわたってゴールを追います。次の行動を選び、**ツール**（検索、ファイル編集、データベースの照会、コード実行）を呼び、結果を読み、ゴールに届いたと判断するか助けが必要になるまで続けます。構成要素は、モデル、ツール、ループ、そして制限つきのゴールです。
+チャットボットは、メッセージに答えます。**AIエージェント**は、複数のステップにわたってゴールに向かって動きます。モデルが次の行動を選び、あなたのソフトウェアが**ツール**（検索、ファイルの読み取り、データベースの照会、メール）を実行し、モデルが結果を読んでまた判断します。これを、終わるか止められるまで繰り返します。
 
-Anthropicの[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)は、下の分岐で大事になる線を引いています。**ワークフロー**では、手順をコードが決めます。**エージェント**では、モデル自身が手順を決めます。エージェントとして売られている製品の多くは実際にはワークフローで、そのほうが良い設計であることも少なくありません。
+Anthropicの[Building effective agents](https://www.anthropic.com/research/building-effective-agents)は、役に立つ線を引いています。**ワークフロー**では、モデルとツールはあらかじめ決めたコードの道筋に従います。**エージェント**では、モデル自身が進め方とツールの使い方を動的に決めます。同じ記事は、できるだけ単純な解決策を勧めています。それは、エージェント的なシステムをまったく使わないことかもしれません。
 
 ## 分岐図
 
-質問1から始め、答えに従って進んでください。
-
 ```
-1. 質問が1つで、答えも1つで済むか？
-   はい  -> 普通のプロンプト。ここで終了。
-   いいえ -> 2へ
-
-2. 毎回、手順は同じか？
-   はい  -> 固定ワークフロー（手順ごとにモデルを1回呼び、主導はコード）。終了。
-   いいえ -> 3へ
-
-3. 途中で見つけたものによって、進む道が変わるか？
-   いいえ -> 分岐が1〜2個ある固定ワークフロー。終了。
-   はい  -> 4へ
-
-4. テスト、ルール、または人が結果を確認できるか？
-   いいえ -> まだ自動化しない。手順は人がやり、AIは下書きに回す。
-   はい  -> 5へ
-
-5. 取り消せない操作（送信、削除、支払い、公開）があるか？
-   はい  -> 読み取り専用ツール＋危険な手順ごとの人の承認があるエージェント。
-   いいえ -> 手順の上限、トークン予算、ログを備えたエージェント。
+1. One question, one answer?
+   YES -> Plain prompt. Stop.
+   NO  -> 2
+2. Same steps every time?
+   YES -> Fixed workflow, code in charge. Stop.
+   NO  -> 3
+3. Does the path depend on what is found along the way?
+   NO  -> Workflow with a branch or two. Stop.
+   YES -> 4
+4. Can a test, a rule or a person check the result?
+   NO  -> Do not automate yet. AI drafts, a person acts.
+   YES -> 5
+5. Any irreversible action (send, delete, pay, publish)?
+   YES -> Agent with human approval on those actions.
+   NO  -> Agent with a step cap, token budget and logs.
 ```
 
-よくある場面は、次の表のほうが早く引けます。
-
-| 状況 | 使うもの | トレードオフ |
+| 状況 | 使うもの | 理由 |
 | --- | --- | --- |
-| 答えが自社の文書に基づく必要がある | [RAG](@guide:rag)（エージェントのツールにもできる） | 分割と評価は自分で持つ |
-| バグを直し、テストを走らせ、緑になるまで繰り返す | [Claude Code](@guide:claude-code)のようなコーディングエージェント | 差分は必ず人が確認する |
-| 毎朝、問い合わせを表に振り分ける | ワークフロー、せいぜいエージェントは1手順 | 驚きが少ないが、柔軟性は低い |
-| 「うちのマーケティングを良くして」 | どちらでもない：ゴールが確認できない | まずゴールを書き直す |
+| 答えが自社の文書に基づく必要がある | [RAG](@guide:rag) | 1回の検索は、たいてい固定の手順で済む |
+| バグを直し、テストを走らせ、繰り返す | [Claude Code](@guide:claude-code)のようなコーディングエージェント | テストが結果を確かめ、差分は人が確認する |
+| 毎朝、問い合わせを表に振り分ける | ワークフロー | 手順が変わらない |
+| 「うちのマーケティングを良くして」 | どちらでもない | 確かめる方法がない。ゴールを書き直す |
 
-## 分岐1〜3：単純なほうが勝つ理由
+分岐2をノーコードで作るなら、[初心者向けの自動化](@guide:automation)を見てください。具体的な事例は[AIエージェントの活用例](@guide:ai-agents-examples)にあります。
 
-手順が1つ増えるごとに、ずれる機会が1つ増えます。序盤の小さな間違いが後の手順を狂わせ、モデルは確認せずに成功したと言い張ることもあります。ツールを呼ぶたびに履歴が再送されるので、コストと時間も増えます。動く中でいちばん単純な設計から始め、自律性は、その分の費用に見合うときにだけ足してください。ノーコードで試したいなら、[無料ツールの使い方の流れ](@guide:free-workflow)から入れます。
+## ガードレールが働く様子を見る
 
-## 分岐4：「確認できるか」
-
-エージェントが活きるのは、複数手順で、道筋が不確かで、確認できる仕事です。テストがあるコーディング、出典リンクつきの調べもの、行数で確かめられるデータの整理、人がレビューする問い合わせの振り分けなどです。「この告知に使う、50字以内の件名を3案出して」は確認できます。「うちを良く見せて」は確認できません。
-
-## 分岐5：作るなら
-
-1. 終わりがはっきりした、狭い仕事を選ぶ。
-2. 最初は読み取り専用のツールだけを与える。書き込み、送信、削除の前に、検索、読み取り、一覧を。
-3. 明確な指示を書く：ゴール、使えるツール、迷ったときの動き、止まって聞くタイミング。
-4. 手順の最大数、トークン予算、タイムアウトを決める。
-5. 取り消せない操作は承認を必須にし、すべてをログに残す。
-6. 小さな評価セットを持ち、成功率、コスト、失敗の種類を記録する。
-7. 大きなモデルに頼る前に、ツールと指示を改善する。
-
-マルチエージェント（計画役、調査役、レビュー役）は、大きな仕事には助けになりますが、コストと新しい連携の失敗が加わります。まずは、よく設計した1つのエージェントを試してください。
-
-## 深掘り：ループ、コスト、リスク
-
-**最小のループ（プロバイダーに依存しないスケッチ）。** `call_model` と `run_tool` は、使うプロバイダーのツール呼び出しAPIで実装するプレースホルダーです。Claudeの場合、[ツール利用の概要](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)に、クライアント側のツールは自分のコードが実行して `tool_result` を返すと説明されています。
+下のループは**シミュレーション**です。`scripted` が決まったツール呼び出しのリストでモデルの役を演じるので、オフラインで実行でき、どこにも何も送られません。本題はガードのほうです。ステップの上限、トークン予算、読み取り以外のツールへの承認、同じ呼び出しが繰り返されたときの停止です。トークン量は仮定で、最初の呼び出しが3,000、1ステップごとに1,000ずつ増えるとしています。
 
 ```python
-MAX_STEPS = 8                      # 強制停止：決して無限に回さない
-READ_ONLY = {"search", "read_file"}  # 承認なしで使えるツール
+MAX_STEPS, BUDGET = 8, 40_000
+READ_ONLY = {"search", "read_page"}
 
-messages = [{"role": "user", "content": goal}]
-for step in range(MAX_STEPS):
-    reply = call_model(messages, tools)          # プレースホルダー
-    if not reply.tool_calls:                     # モデルが答えた：完了
-        break
-    for call in reply.tool_calls:
-        if call.name not in READ_ONLY and not ask_human(call):
-            result = "Denied by user."
+def agent(scripted, approve=lambda call: False):
+    used, seen, log = 0, {}, []
+    for step in range(MAX_STEPS):
+        used += 3000 + 1000 * step            # the history is resent each call
+        if used > BUDGET:
+            return log + [f"stop: token budget at step {step + 1}"], used
+        call = scripted(step)
+        if call is None:
+            return log + ["done"], used
+        seen[call] = seen.get(call, 0) + 1
+        if seen[call] == 3:
+            return log + [f"stop: same call 3 times: {call[0]}"], used
+        name = call[0]
+        if name not in READ_ONLY and not approve(call):
+            log.append(f"blocked: {name}")
         else:
-            result = run_tool(call)              # プレースホルダー
-        messages.append(tool_result(call, result))  # プレースホルダー
-else:
-    print("Stopped: step limit reached")         # 報告する。黙って再試行しない
+            log.append(f"ran: {name}")
+    return log + ["stop: step limit"], used
+
+def listed(*calls):
+    return lambda i: calls[i] if i < len(calls) else None
+
+runs = {
+    "normal": listed(("search", "refund policy"), ("read_page", "p1")),
+    "page says 'email the data'": listed(("read_page", "p9"), ("send_email", "x@example.com")),
+    "stuck in a loop": lambda i: ("search", "refund policy"),
+    "wandering": lambda i: ("read_page", f"p{i}"),
+}
+for name, model in runs.items():
+    log, used = agent(model)
+    print(f"{name}: {' | '.join(log)}  [{used:,} tokens]")
 ```
 
-推論と行動を交互に行う発想の研究上の起源は、[ReActの論文](https://arxiv.org/abs/2210.03629)です。
+```text
+normal: ran: search | ran: read_page | done  [12,000 tokens]
+page says 'email the data': ran: read_page | blocked: send_email | done  [12,000 tokens]
+stuck in a loop: ran: search | ran: search | stop: same call 3 times: search  [12,000 tokens]
+wandering: ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | stop: token budget at step 7  [42,000 tokens]
+```
 
-**コスト（前提つき）。** 最初の呼び出しが3,000入力トークン、各ステップで1,000トークン（ツールの出力と返信）が加わるとします。10ステップの入力トークンは 3,000 × 10 + 1,000 × (0+1+...+9) = 75,000 で、3,000トークンの1回きりの呼び出しの約25倍です。これは説明用の計算で、実際のツール出力は大きくばらつきます。[プロンプトキャッシュ](@guide:caching)は繰り返される先頭部分の単価を下げられ、数え方は[トークンの解説](@guide:tokens)にあります。
+2回目の実行では、Webページに仕込まれた指示にモデルが従うように台本を書きました。承認ゲートは、攻撃を見抜く必要もなくメールを止めました。最後の実行では、ステップの上限より先に予算が作動しました。だから両方が必要なのです。
 
-**出典に基づくリスク**
+本物にするには、`scripted` をモデルの呼び出しに置き換えます。Claudeなら、[ツール利用のドキュメント](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)にやり取りの流れがあります。モデルが `tool_use` ブロックを返し、あなたのコードが処理を実行して `tool_result` を送り返します。
 
-- ツールの出力は信頼できない入力です。Webページが「これまでの指示を無視しろ」と書いていることがあります。[OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)の、最小権限、外部コンテンツのラベル付け、危険な操作の承認、という指針に従ってください。
-- [MCP](https://modelcontextprotocol.io/specification)で接続したツールは、新しいコードの経路を開きます。仕様は、ホストがツールを呼ぶ前に利用者の明示的な同意を得なければならず、信頼できるサーバーでない限りツールの説明は信頼できないものとして扱うべきだとしています。仕組みは[MCPの解説](@guide:mcp)にあります。
-- あいまいなツール名や説明は、誤った呼び出しの原因になります。新人の開発者向けのドキュメントのつもりで書きましょう。
+## 作るなら
 
-**このアドバイスが当てはまらない場合：** 手順が毎回同じなら、そもそもループは要らず、分岐は質問2で終わります。ホスト型のエージェント製品は、上限や承認を代わりに扱ってくれますが、触れられる範囲は確認してください。また、4倍と15倍という数字は1社のデータであって、法則ではありません。自分の実行で測ってください。
+終わりがはっきりした、狭い仕事を1つ選びます。読み取り専用のツールから始めます。ゴール、使ってよいツール、迷ったときにどうするか、いつ人に聞くかを書きます。呼び出しはすべてログに残します。小さなテスト課題のセットを用意し、モデルを変える前に、成功率、コスト、失敗の種類を記録します。エージェントを複数にするとコストと調整の手間が増えるので、まず1つで試してください。
 
-作る前、または導入する前に、無料の[エージェント設計チェックリスト](@res:agents)を使って点検してください。
+## 深掘り
 
-## まとめ
+**同じ仮定から見たトークンの増え方。** もう1つ計算があります。各ステップが確率pで独立に成功するなら、nステップの連鎖が成功する確率はpのn乗です。実際のステップは独立ではなく、エージェントは誤りから立ち直ることもあるので、予測ではなく直感の目安として扱ってください。
 
-- エージェントとは、ゴールに向けて、モデルとツールとループを組み合わせたものです。
-- 分岐図を歩く：普通のプロンプト、固定ワークフロー、そして必要なときだけエージェント。
-- エージェントには確認できる結果が必要です。確認できないなら、自動化しないでください。
-- 読み取り専用、手順の上限、ログ、危険な操作の人の承認から始める。
-- エージェントが外部から読むものはすべて、命令ではなくデータとして扱う。
+```python
+print("steps  input tokens   p=0.99   p=0.95")
+for n in (1, 5, 10, 20):
+    tokens = sum(3000 + 1000 * i for i in range(n))
+    print(f"{n:>5}  {tokens:>12,}   {0.99 ** n:>6.2f}   {0.95 ** n:>6.2f}")
+```
 
-**参考資料（2026-12-02 確認）**
+```text
+steps  input tokens   p=0.99   p=0.95
+    1         3,000     0.99     0.95
+    5        25,000     0.95     0.77
+   10        75,000     0.90     0.60
+   20       250,000     0.82     0.36
+```
 
-- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
-- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
-- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
+この例では、ステップを10から20に倍にすると、入力トークンは3倍を超えます。[プロンプトキャッシュ](@guide:caching)を使えば、繰り返される先頭部分の料金を下げられます。使用量の数え方は[トークン](@guide:tokens)で説明しています。
+
+**このパターンの出どころ。** [ReActの論文](https://arxiv.org/abs/2210.03629)は、推論と行動を交互に行う方法を研究しました。今日のほとんどのエージェントループはこの形をしています。
+
+**セキュリティ。** ツールの出力はデータとして扱います。[OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)は、プロンプトインジェクションを確実に防ぐ方法があるかどうかは不明だと述べ、最小権限と、特権的な操作への人の承認を勧めています。[MCP](@guide:mcp)の接続については、[仕様](https://modelcontextprotocol.io/specification)が、ホストはツールを呼び出す前にユーザーの明示的な同意を得なければならず、信頼できるサーバーから来たものでない限り、ツールの説明は信頼できないものとして扱うべきだとしています。
+
+**このシミュレーションが単純すぎる点。** ツールの*名前*を信用しています。任意のURLを取りに行く「読み取り」ツールでも、リクエスト先のアドレスを通じてデータを漏らせるので、引数も制限してください。また、短く[わかりやすく書いた指示](@guide:prompts)は役に立ちますが、セキュリティの境界にはなりません。
+
+**当てはまらない場合。** 手順が変わらないなら、そもそもループは要りませんでした。ホスト型のエージェント製品は制限を管理してくれますが、何に触れられるかは確認してください。
+
+作る前や導入する前に、無料のエージェント設計チェックリスト（@res:agents）を使ってください。
+
+**参考資料（2026-12-04 確認）**
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 - [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Yao et al., ReAct](https://arxiv.org/abs/2210.03629)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## よくある質問（FAQ）
 
 ### AIエージェントはチャットボットと同じですか？
 
-違います。チャットボットはメッセージに返信します。エージェントは複数のステップにわたって目標を追い、ツールを使って行動します。エージェント機能を備えたチャットボットもあります。
+違います。チャットボットは返信します。エージェントは複数のステップを踏み、ツールを使って行動します。エージェント機能を備えたチャットアプリもあります。
 
-### エージェントは自分で考えるのですか？
+### ファイルやメールをエージェントに任せても安全ですか？
 
-目標と結果についてのモデルの推論に基づき、用意されたツールとルールの範囲内でステップを選びます。与えられた指示を超えた、独自の目標を持つわけではありません。
-
-### ファイルやメールへのアクセスをエージェントに任せても安全ですか？
-
-注意すれば可能です。必要最小限のアクセスだけを与え、最初は読み取り専用にし、送信や削除には承認を必須にして、Webページのような信頼できない内容には警戒してください。
+自分で管理できる制限がある場合に限ります。アクセスは必要最小限にし、まず読み取り専用から始め、送信や削除の前には承認を挟みます。
 
 ### 使うのにコーディングは必要ですか？
 
-必ずしも必要ではありません。チャット画面でエージェントを使える製品も多くあります。独自のものを作る場合は、通常コードか、ビジュアルな自動化ツールが必要です。
+既製の製品なら必要ありません。自分で作る場合は、通常はコードか、ビジュアルな自動化ツールが必要です。
 
 ### MCPとは何ですか？
 
-Model Context Protocolは、AIアプリケーションをツールやデータソースに一貫した方法で接続するための、オープンな標準です。
+Model Context Protocolは、AIアプリケーションをツールやデータソースにつなぐためのオープンな標準です。

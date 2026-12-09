@@ -1,155 +1,167 @@
 ---
 id: agents
 title: Yapay Zeka Ajanı Gerekli mi? Karar Ağacı
-description: Yapay zeka ajanı mı, sabit bir iş akışı mı, düz bir istem mi? Karar ağacı, sınırlı ajan döngüsü, maliyet hesabı ve güvenlik sınırlarıyla karar verin.
+description: Yapay zeka ajanı mı, sabit iş akışı mı, düz bir istem mi? Karar ağacı, çalıştırılabilir korumalı döngü, token ve güvenilirlik hesabı, güvenlik sınırları.
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: Adım sınırlı asgari bir ajan döngüsü, adım adım işlenmiş bir token maliyeti hesabı ve birincil kaynaklara bağlanmış güvenlik hata biçimleri.
-verified: 2026-12-06
-sources: Anthropic, How we built our multi-agent research system|https://www.anthropic.com/engineering/multi-agent-research-system;;Anthropic, Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;Yao et al., ReAct|https://arxiv.org/abs/2210.03629;;Model Context Protocol specification|https://modelcontextprotocol.io/specification;;Claude docs, Tool use overview|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;OWASP GenAI, LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+value: Onay kapısının, tekrarlanan çağrı durdurucusunun ve token bütçesinin devreye girdiğini gösteren, senaryolu bir yedek modelle çalışan bir ajan döngüsü; ayrıca çalıştırdığımız token büyümesi ve adım güvenilirliği hesapları.
+verified: 2026-12-04
+updated: 2026-12-09
+code_test: run
+sources: Anthropic: Building effective agents|https://www.anthropic.com/research/building-effective-agents;;Anthropic: Multi-agent research system|https://www.anthropic.com/research/multi-agent-research-system;;Claude docs: Tool use|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Yao et al.: ReAct|https://arxiv.org/abs/2210.03629;;MCP specification|https://modelcontextprotocol.io/specification;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
 ---
 
-Anthropic mühendislik ekibi, kendi verilerinde ajanların tipik olarak sohbet etkileşimlerinden yaklaşık 4 kat, çok ajanlı sistemlerin ise yaklaşık 15 kat daha fazla token kullandığını bildiriyor ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Özerkliğin fiyat etiketi bu; bu yüzden bir ajan hakkındaki ilk soru "nasıl kurarım?" değil, "gerçekten gerekli mi?" olmalı. Bu sayfa durumunuzdan bir öneriye yürüyor, sonra güvenli bir ilk ajanın neye benzediğini gösteriyor.
+Anthropic mühendislik ekibi, kendi verilerinde ajanların tipik olarak sohbet etkileşimlerinden yaklaşık 4 kat, çok ajanlı sistemlerin ise sohbetlerden yaklaşık 15 kat daha fazla token kullandığını bildiriyor ([çok ajanlı araştırma sistemi](https://www.anthropic.com/research/multi-agent-research-system)). Bu, özerkliğin bedelinin bir parçası; bu yüzden ilk soru "nasıl ajan kurarım?" değil, "gerçekten ajana ihtiyacım var mı?" olmalı. Bu sayfa sizi durumunuzdan bir öneriye götürüyor, ardından küçük bir ajanın korumalarını iş başında izlemenizi sağlıyor.
 
 ## Önce: ajan neyi sayılır?
 
-Bir sohbet botu mesaja cevap verir. **Yapay zeka ajanı** ise bir hedefin peşinden birkaç adım yürür: bir sonraki eylemi seçer, **araçları** (arama, dosya düzenleyici, veritabanı sorgusu, kod çalıştırıcı) çağırır, sonucu okur ve hedefe ulaştığına inanana ya da yardıma ihtiyaç duyana kadar sürdürür. Bileşenler: bir model, araçlar, bir döngü ve sınırları olan bir hedef.
+Bir sohbet botu mesaja cevap verir. **Yapay zeka ajanı** ise bir hedefe doğru birkaç adımda çalışır: model bir sonraki eylemi seçer, yazılımınız bir **aracı** (arama, dosya okuyucu, veritabanı sorgusu, e-posta) çalıştırır, model sonucu okur ve yeniden karar verir; bu, iş bitene ya da durdurulana kadar sürer.
 
-Anthropic'in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) yazısı, aşağıdaki ağaç için önemli çizgiyi çeker: **iş akışında** (workflow) adımları kod belirler; **ajanda** model kendi adımlarını yönetir. Ajan diye satılan birçok ürün aslında iş akışıdır ve çoğu zaman daha iyi tasarım da budur.
+Anthropic'in [Building effective agents](https://www.anthropic.com/research/building-effective-agents) yazısı işe yarar çizgiyi çeker: **iş akışında** modeller ve araçlar önceden tanımlanmış kod yollarını izler; **ajanda** ise model kendi sürecini ve araç kullanımını dinamik olarak yönetir. Aynı yazı mümkün olan en basit çözümü önerir; bu, hiç ajan sistemi kullanmamak anlamına da gelebilir.
 
 ## Karar ağacı
 
-1. sorudan başlayın ve cevaplarınızı izleyin.
-
 ```
-1. Tek soru, tek cevap mı?
-   EVET  -> Düz istem. Dur.
-   HAYIR -> 2'ye git
-
-2. Adımlar her seferinde aynı mı?
-   EVET  -> Sabit iş akışı (adım başına bir model çağrısı, kod yönetimde). Dur.
-   HAYIR -> 3'e git
-
-3. Yol, yolda bulunanlara göre mi değişiyor?
-   HAYIR -> Bir iki dallanmalı sabit iş akışı. Dur.
-   EVET  -> 4'e git
-
-4. Sonucu bir test, bir kural ya da bir insan kontrol edebilir mi?
-   HAYIR -> Henüz otomatikleştirmeyin. Adımları insan yapsın, yapay zeka taslak çıkarsın.
-   EVET  -> 5'e git
-
-5. Geri alınamaz bir eylem var mı (gönder, sil, öde, yayımla)?
-   EVET  -> Salt okunur araçlı ajan; her riskli adımda insan onayı.
-   HAYIR -> Adım sınırı, token bütçesi ve günlükleri olan ajan.
+1. One question, one answer?
+   YES -> Plain prompt. Stop.
+   NO  -> 2
+2. Same steps every time?
+   YES -> Fixed workflow, code in charge. Stop.
+   NO  -> 3
+3. Does the path depend on what is found along the way?
+   NO  -> Workflow with a branch or two. Stop.
+   YES -> 4
+4. Can a test, a rule or a person check the result?
+   NO  -> Do not automate yet. AI drafts, a person acts.
+   YES -> 5
+5. Any irreversible action (send, delete, pay, publish)?
+   YES -> Agent with human approval on those actions.
+   NO  -> Agent with a step cap, token budget and logs.
 ```
 
-Sık durumlar için kısa bir tablo:
-
-| Durum | Kullanın | Ödün |
+| Durum | Kullanın | Neden |
 | --- | --- | --- |
-| Cevaplar kendi belgelerinizden gelmeli | [RAG](@guide:rag), gerekirse ajanın aracı olarak | Bölümleme ve değerlendirme size ait |
-| Hata düzelt, testleri çalıştır, yeşile dönene kadar tekrarla | [Claude Code](@guide:claude-code) gibi bir kodlama ajanı | Her diff'in gözden geçirilmesi gerekir |
-| Her sabah destek taleplerini tabloya ayır | İş akışı, belki bir ajan adımı | Daha az sürpriz, daha az esnek |
-| "Pazarlamamızı iyileştir" | İkisi de değil: hedef kontrol edilemiyor | Önce hedefi yeniden yazın |
+| Cevaplar sizin belgelerinizden gelmeli | [RAG](@guide:rag) | Tek bir arama genellikle sabit bir adımdır |
+| Hata düzelt, testleri çalıştır, tekrarla | [Claude Code](@guide:claude-code) gibi bir kodlama ajanı | Sonucu testler kontrol eder; değişiklikleri siz incelersiniz |
+| Her sabah destek taleplerini bir tabloya ayırmak | İş akışı | Adımlar hiç değişmez |
+| "Pazarlamamızı iyileştir" | İkisi de değil | Hiçbir şey bunu kontrol edemez; hedefi yeniden yazın |
 
-## 1 ile 3. dallar: basit neden kazanır?
+2. dalın kodsuz sürümleri için [yeni başlayanlar için otomasyon](@guide:automation) rehberine bakın. Uygulamalı örnekler için [ajan örneklerine](@guide:ai-agents-examples) bakın.
 
-Her ek adım, yoldan sapmak için bir fırsattır. Erken bir küçük hata sonraki adımları yanlış yöne çevirir ve modeller bazen doğrulamadan başarıyı ilan eder. Her araç çağrısıyla maliyet ve süre artar; çünkü her adım geçmişi yeniden gönderir. Çalışan en basit tasarımla başlayın, özerkliği ancak bedelini çıkarıyorsa ekleyin. Hazır iş akışı bağlayıcılarını merak ediyorsanız [MCP rehberimize](@guide:mcp) bakın.
+## Korumaları iş başında izleyin
 
-## 4. dal: "Kontrol edilebilir mi?"
-
-Ajanlar, görev çok adımlı, yolu belirsiz ve kontrol edilebilir olduğunda parlar: testli kodlama, bağlantılı kaynaklı araştırma, satır sayımı olan veri temizliği, insan gözden geçiren talep ayrıştırma. "Bu duyuru için 50 karakteri aşmayan üç konu satırı taslağı yaz" kontrol edilebilir bir hedeftir. "Bizi iyi göster" değildir.
-
-## 5. dal: kuruyorsanız
-
-1. Net bir bitişi olan dar bir iş seçin.
-2. Önce salt okunur araçlar verin: yazma, gönderme ya da silmeden önce arama, okuma, listeleme.
-3. Açık talimat yazın: hedef, izin verilen araçlar, emin değilse ne yapacağı, ne zaman durup soracağı.
-4. En yüksek adım sayısı, token bütçesi ve zaman aşımı koyun.
-5. Geri alınamaz her şey için onay isteyin ve her şeyi günlüğe yazın.
-6. Küçük bir değerlendirme kümesi tutun; başarıyı, maliyeti ve hata türlerini izleyin.
-7. Daha büyük bir modele uzanmadan önce araçları ve talimatları iyileştirin.
-
-Çok ajanlı kurulumlar (planlayıcı, araştırmacı, gözden geçirici) büyük işlerde yardımcı olabilir ama maliyet ve yeni koordinasyon hataları ekler. Önce iyi tasarlanmış tek bir ajan deneyin. İstem tarafı için [istem yazma rehberimize](@guide:prompts) bakın.
-
-## Derine inin: döngü, maliyet ve riskler
-
-**Asgari bir döngü (sağlayıcıdan bağımsız taslak).** `call_model` ve `run_tool`, sağlayıcınızın araç kullanım API'siyle yazacağınız yer tutuculardır. Claude için [tool use genel bakışı](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), istemci araçlarını sizin kodunuzun çalıştırdığını ve bir `tool_result` döndürdüğünü gösterir.
+Aşağıdaki döngü bir **simülasyondur**: `scripted`, sabit bir araç çağrısı listesiyle modelin rolünü oynar; böylece döngüyü çevrimdışı çalıştırabilirsiniz ve hiçbir yere bir şey gönderilmez. Asıl konu korumalardır: bir adım sınırı, bir token bütçesi, yalnızca okuma yapmayan araçlar için onay ve tekrarlanan çağrılarda durdurma. Token boyutları varsayımdır: ilk çağrı için 3.000, her adımda 1.000 fazlası.
 
 ```python
-MAX_STEPS = 8                      # kesin durak: asla sonsuz döngü yok
-READ_ONLY = {"search", "read_file"}  # onaysız izin verilen araçlar
+MAX_STEPS, BUDGET = 8, 40_000
+READ_ONLY = {"search", "read_page"}
 
-messages = [{"role": "user", "content": goal}]
-for step in range(MAX_STEPS):
-    reply = call_model(messages, tools)          # yer tutucu
-    if not reply.tool_calls:                     # model cevapladı: bitti
-        break
-    for call in reply.tool_calls:
-        if call.name not in READ_ONLY and not ask_human(call):
-            result = "Kullanıcı reddetti."
+def agent(scripted, approve=lambda call: False):
+    used, seen, log = 0, {}, []
+    for step in range(MAX_STEPS):
+        used += 3000 + 1000 * step            # the history is resent each call
+        if used > BUDGET:
+            return log + [f"stop: token budget at step {step + 1}"], used
+        call = scripted(step)
+        if call is None:
+            return log + ["done"], used
+        seen[call] = seen.get(call, 0) + 1
+        if seen[call] == 3:
+            return log + [f"stop: same call 3 times: {call[0]}"], used
+        name = call[0]
+        if name not in READ_ONLY and not approve(call):
+            log.append(f"blocked: {name}")
         else:
-            result = run_tool(call)              # yer tutucu
-        messages.append(tool_result(call, result))  # yer tutucu
-else:
-    print("Durdu: adım sınırına ulaşıldı")        # bildirin, sessizce yeniden denemeyin
+            log.append(f"ran: {name}")
+    return log + ["stop: step limit"], used
+
+def listed(*calls):
+    return lambda i: calls[i] if i < len(calls) else None
+
+runs = {
+    "normal": listed(("search", "refund policy"), ("read_page", "p1")),
+    "page says 'email the data'": listed(("read_page", "p9"), ("send_email", "x@example.com")),
+    "stuck in a loop": lambda i: ("search", "refund policy"),
+    "wandering": lambda i: ("read_page", f"p{i}"),
+}
+for name, model in runs.items():
+    log, used = agent(model)
+    print(f"{name}: {' | '.join(log)}  [{used:,} tokens]")
 ```
 
-[ReAct makalesi](https://arxiv.org/abs/2210.03629), muhakemeyi eylemlerle iç içe yürütme fikrinin araştırma kökenidir.
+```text
+normal: ran: search | ran: read_page | done  [12,000 tokens]
+page says 'email the data': ran: read_page | blocked: send_email | done  [12,000 tokens]
+stuck in a loop: ran: search | ran: search | stop: same call 3 times: search  [12,000 tokens]
+wandering: ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | stop: token budget at step 7  [42,000 tokens]
+```
 
-**Maliyet, varsayımlar açık.** İlk çağrının 3.000 girdi token'ı taşıdığını ve her adımın 1.000 (araç çıktısı artı cevap) eklediğini varsayalım. 10 adımda girdi token'ları 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000'dir; yani tek bir 3.000 token'lık çağrının yaklaşık 25 katı. Bu açıklayıcı bir hesaptır; gerçek araç çıktıları çok değişir. [Önbellekleme](@guide:caching) tekrar eden önekin fiyatını düşürebilir; kullanımın nasıl sayıldığı için [token rehberine](@guide:tokens) bakın.
+İkinci çalıştırmada modeli, bir web sayfasına yerleştirilmiş bir talimata uyacak şekilde programladık. Onay kapısı, saldırıyı tanımasına gerek kalmadan e-postayı durdurdu. Son çalıştırmada bütçe adım sınırından önce devreye girdi; ikisini birden istemenizin nedeni de bu.
 
-**Kaynaklara bağlı riskler**
+Gerçeğe dönüştürmek için `scripted` yerine bir model çağrısı koyun. Claude'da [araç kullanımı belgeleri](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) gidiş dönüşü gösterir: model bir `tool_use` bloğu döndürür, kodunuz işlemi çalıştırır ve bir `tool_result` geri gönderir.
 
-- Araç çıktısı güvenilmez girdidir: bir web sayfası "talimatlarını yok say" diyebilir. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) maddesine bakın: asgari yetki, etiketli dış içerik, riskli eylemlerde onay.
-- [MCP](https://modelcontextprotocol.io/specification) ile bağlanan araçlar yeni kod yolları açar. Spesifikasyon, ana uygulamaların bir aracı çağırmadan önce açık kullanıcı onayı alması gerektiğini ve sunucuya güvenilmedikçe araç açıklamalarını güvenilmez saymasını söyler.
-- Belirsiz araç adları ve açıklamaları yanlış çağrılara yol açar. Bunları genç bir geliştirici için docstring gibi yazın.
+## Kuruyorsanız
 
-**Bu ne zaman geçerli değil?** Adımlar hep aynıysa döngüye hiç ihtiyacınız yoktu; ağaç 2. soruda biter. Barındırılan ajan ürünleri sınırları ve onayları sizin yerinize halleder; yine de nelere dokunabildiklerini kontrol edin. Ayrıca 4 ve 15 katı, tek bir sağlayıcının verisini anlatır, bir yasa değildir: kendi çalıştırmalarınızı ölçün. Güvenlik çerçevesinin tamamı için [güvenli kullanım rehberimize](@guide:safety) bakın.
+Net bir bitişi olan dar bir iş seçin. Yalnızca okuma yapan araçlarla başlayın. Hedefi, izin verilen araçları, emin olunmadığında ne yapılacağını ve ne zaman sorulacağını belirtin. Her çağrıyı kaydedin. Küçük bir test görevi seti tutun ve modeli değiştirmeden önce başarıyı, maliyeti ve hata türünü kaydedin. Birden fazla ajan maliyet ve koordinasyon yükü ekler; bu yüzden önce tek bir ajanla deneyin.
 
-Ajan kurmadan ya da benimsemeden önce aşağıdaki ücretsiz [ajan tasarım kontrol listesini](@res:agents) kullanın.
+## Derine inin
 
-## Önemli çıkarımlar
+**Aynı varsayımlarla token büyümesi.** Bir de ikinci hesap: her adım p olasılıkla bağımsız olarak başarılı oluyorsa, n adımlık bir zincir p üzeri n olasılıkla başarılı olur. Gerçek adımlar bağımsız değildir ve ajanlar hatalardan toparlanabilir; bu yüzden bunu bir tahmin olarak değil, bir sezgi olarak görün.
 
-- Ajan, bir hedefe yönelik model artı araçlar artı bir döngüdür.
-- Ağacı yürüyün: önce düz istem, sonra sabit iş akışı, ancak gerekirse ajan.
-- Ajanlar kontrol edilebilir bir sonuç ister; kontrol edemiyorsanız otomatikleştirmeyin.
-- Salt okunur, adım sınırlı, günlüklü ve riskli eylemlerde insan onaylı başlayın.
-- Ajanın dışarıdan okuduğu her şeyi komut değil veri sayın.
+```python
+print("steps  input tokens   p=0.99   p=0.95")
+for n in (1, 5, 10, 20):
+    tokens = sum(3000 + 1000 * i for i in range(n))
+    print(f"{n:>5}  {tokens:>12,}   {0.99 ** n:>6.2f}   {0.95 ** n:>6.2f}")
+```
 
-### Kaynaklar
+```text
+steps  input tokens   p=0.99   p=0.95
+    1         3,000     0.99     0.95
+    5        25,000     0.95     0.77
+   10        75,000     0.90     0.60
+   20       250,000     0.82     0.36
+```
 
-**Son doğrulama: 2026-12-06.**
+Burada adımları 10'dan 20'ye çıkarmak girdi token'larını üç kattan fazla artırıyor. [Prompt caching](@guide:caching) tekrar eden önekin fiyatını düşürebilir; kullanımın nasıl sayıldığı için [token](@guide:tokens) rehberine bakın.
 
-- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
-- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
-- [Yao ve ark., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
-- [Model Context Protocol spesifikasyonu](https://modelcontextprotocol.io/specification)
+**Kalıbın kökeni.** [ReAct makalesi](https://arxiv.org/abs/2210.03629), akıl yürütmeyi eylemlerle dönüşümlü yürütmeyi inceledi; bugün çoğu ajan döngüsünün biçimi budur.
+
+**Güvenlik.** Araç çıktısını veri olarak görün. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), prompt injection'ı kesin olarak önleyen bir yöntemin var olup olmadığının belirsiz olduğunu belirtir ve en az yetki ile ayrıcalıklı eylemler için insan onayını önerir. [MCP](@guide:mcp) bağlantıları için [spesifikasyon](https://modelcontextprotocol.io/specification), ana bilgisayarların herhangi bir aracı çağırmadan önce kullanıcının açık onayını alması gerektiğini ve araç açıklamalarını güvenilir bir sunucudan gelmedikçe güvenilmez saymaları gerektiğini söyler.
+
+**Bu simülasyonun fazla basit kaldığı yer.** Araç *adlarına* güvenir. Herhangi bir URL'yi getiren bir "okuma" aracı, istediği adres üzerinden yine de veri sızdırabilir; bu yüzden argümanları da kısıtlayın. Ayrıca kısa ve [açıkça yazılmış talimatlar](@guide:prompts) yardımcı olur, ama bir güvenlik sınırı değildir.
+
+**Bu ne zaman geçerli değil?** Adımlar hiç değişmiyorsa döngüye hiç ihtiyacınız yoktu. Barındırılan ajan ürünleri sınırları sizin yerinize yönetir, ama nelere dokunabildiklerini kontrol edin.
+
+Bir ajan kurmadan ya da benimsemeden önce ücretsiz ajan tasarımı kontrol listesini (@res:agents) kullanın.
+
+### Kaynaklar (2026-12-04'te kontrol edildi)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 - [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Yao et al., ReAct](https://arxiv.org/abs/2210.03629)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Sık sorulan sorular
 
 ### Yapay zeka ajanı sohbet botuyla aynı şey mi?
 
-Hayır. Sohbet botu mesajlara cevap verir. Ajan, birden çok adımda bir hedefin peşinden gider ve eylemde bulunmak için araç kullanır. Bazı sohbet botları ajan özellikleri içerir.
+Hayır. Sohbet botu cevap verir. Ajan birkaç adım atar ve harekete geçmek için araçlar kullanır. Bazı sohbet uygulamaları ajan özellikleri içerir.
 
-### Ajanlar kendi kendine mi düşünür?
+### Ajanlar dosyalarım ya da e-postam için güvenli mi?
 
-Sağladığınız araçlar ve kurallar içinde, modelin hedef ve sonuçlar üzerine muhakemesine göre adım seçerler. Bu talimatların ötesinde kendi hedefleri yoktur.
+Yalnızca sizin kontrol ettiğiniz sınırlarla: en az erişim, önce salt okuma, göndermeden ya da silmeden önce onay.
 
-### Ajana dosyalarıma ya da e-postama erişim vermek güvenli mi?
+### Kullanmak için kod yazmam gerekir mi?
 
-Yalnızca dikkatle. Gereken en az erişimi verin, önce salt okunur tercih edin, gönderme ya da silme için onay isteyin ve web sayfaları gibi güvenilmez içeriğe karşı temkinli olun.
-
-### Ajan kullanmak için kod yazmam gerekir mi?
-
-Her zaman değil. Birçok ürün sohbet arayüzlü ajanlar içerir. Özel bir ajan kurmak genellikle kod ya da görsel bir otomasyon aracı gerektirir.
+Hazır ürünler için hayır. Kendi ajanınızı kurmak genellikle kod ya da görsel bir otomasyon aracı gerektirir.
 
 ### MCP nedir?
 
-Model Context Protocol, yapay zeka uygulamalarını araçlara ve veri kaynaklarına tutarlı biçimde bağlamak için açık bir standarttır.
+Model Context Protocol (Model Bağlam Protokolü), yapay zeka uygulamalarını araçlara ve veri kaynaklarına bağlamak için açık bir standarttır.
