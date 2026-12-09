@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:02:03Z",
+ "updated": "2026-12-09T07:03:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3556,6 +3556,33 @@
     "alert": false
    },
    "updated": "2026-12-09T06:44:46Z"
+  },
+  {
+   "id": "hallucination.pt-BR",
+   "slug": "hallucination",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Por que a IA inventa e fala com tanta certeza (e 4 soluções)",
+   "stage": "draft_silent",
+   "script_sha": "c1696e4b67fe8c7e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48248700047,
+    "since": "2026-12-09T07:03:17Z",
+    "sig": "cac8d49dbdf44d54",
+    "sig_parts": {
+     "script": "c1696e4b67fe8c7e",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c1696e4b67fe8c7e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T07:03:17Z"
   }
  ]
 }
