@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:59:33Z",
+ "updated": "2026-12-09T07:59:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3917,6 +3917,35 @@
     "alert": false
    },
    "updated": "2026-12-09T07:47:59Z"
+  },
+  {
+   "id": "context-windows.fr.v3",
+   "slug": "context-windows",
+   "lang": "fr.v3",
+   "kind": "short",
+   "title": "Pourquoi votre chat IA se dégrade quand il s'allonge",
+   "stage": "draft_silent",
+   "script_sha": "ad87ef5df28a1ca0",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48256726438,
+    "since": "2026-12-09T07:59:45Z",
+    "sig": "6c5821a0fa29ce31",
+    "sig_parts": {
+     "script": "ad87ef5df28a1ca0",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ad87ef5df28a1ca0",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-09T07:59:45Z"
+    ]
+   },
+   "updated": "2026-12-09T07:59:45Z"
   }
  ]
 }
