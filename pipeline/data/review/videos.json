@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T07:46:46Z",
+ "updated": "2026-12-09T07:47:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3843,6 +3843,33 @@
     "alert": false
    },
    "updated": "2026-12-09T07:41:40Z"
+  },
+  {
+   "id": "mcp.vi",
+   "slug": "mcp",
+   "lang": "vi",
+   "kind": "long",
+   "title": "MCP là gì? 25 lần nối hay chỉ 10, và rủi ro trước khi cài",
+   "stage": "draft_silent",
+   "script_sha": "3696b60df681c215",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48255052958,
+    "since": "2026-12-09T07:47:59Z",
+    "sig": "e4481288423fda44",
+    "sig_parts": {
+     "script": "3696b60df681c215",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3696b60df681c215",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-09T07:47:59Z"
   }
  ]
 }
