@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T05:41:26Z",
+ "updated": "2026-12-09T05:42:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -677,7 +677,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463611102",
    "artifact": "long-rag-pt-BR",
    "drafted_at": "2026-12-05T02:14:56Z",
-   "updated": "2026-12-08T06:32:06Z",
+   "updated": "2026-12-09T05:42:31Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -696,28 +696,20 @@
     "voiced": [
      "2026-12-08T05:41:02Z"
     ],
-    "state": "qc_failed",
-    "step": "voice",
-    "run": 47996155708,
-    "since": "2026-12-08T05:41:02Z",
-    "sig": "eae8c187b50c4988",
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48238044986,
+    "since": "2026-12-09T05:42:31Z",
+    "sig": "777314ce011e4edf",
     "sig_parts": {
      "script": "6576f519d62f634e",
-     "render": "376a4a2f21ee051a",
-     "qc": "b781be335f43f4e4",
-     "visual": "2d88cc95e8ea283a"
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
     },
     "script_sha": "6576f519d62f634e",
-    "reason": "POST 91.9: [voice_asr] numbers/abbreviations not heard as written: ['2000', 'RAG']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 13.1% > 7%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [visual] 1/40 scenes are mostly empty cards (t=[83.1] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] text smaller than 20 p",
-    "alert": false,
-    "tries": 0,
-    "scores": {
-     "draft": 97.2,
-     "post": 91.9
-    },
-    "fails": 1,
-    "updated": "2026-12-08T06:32:06Z",
-    "fail_kind": "visual"
+    "reason": "",
+    "alert": false
    }
   },
   {
