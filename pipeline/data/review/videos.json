@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:48:05Z",
+ "updated": "2026-12-10T17:48:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3039,10 +3039,10 @@
    "lang": "de.v3",
    "kind": "short",
    "title": "Weniger für KI zahlen: So wirkt Prompt Caching",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6a8ee4bb76637c6d",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48604972196,
     "since": "2026-12-10T17:30:32Z",
@@ -3054,7 +3054,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "6a8ee4bb76637c6d",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-07T14:25:31Z",
@@ -3063,12 +3063,40 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 49.1
+     "post": 93.4
     },
     "fails": 1,
-    "updated": "2026-12-07T14:47:36Z"
+    "updated": "2026-12-10T17:48:08Z",
+    "stored": false,
+    "store_since": "2026-12-10T17:48:08Z"
    },
-   "updated": "2026-12-10T17:30:32Z"
+   "updated": "2026-12-10T17:48:08Z",
+   "voiced_sha": "6a8ee4bb76637c6d",
+   "voiced_at": "2026-12-10T17:48:08Z",
+   "run_id": "48604972196",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48604972196",
+   "artifact": "videos-caching",
+   "qc": {
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.992,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.945,
+      "pacing": 0.834
+     }
+    }
+   }
   },
   {
    "id": "caching.fr.v3",
