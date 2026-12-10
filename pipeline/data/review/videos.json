@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T18:47:17Z",
+ "updated": "2026-12-10T19:33:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -448,11 +448,11 @@
    "title": "Comment fonctionne vraiment un agent IA (et pourquoi 10 étapes, c'est fragile)",
    "stage": "draft_silent",
    "script_sha": "3d1c6050eed99912",
-   "run_id": "47915057326",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915057326",
+   "run_id": 48622620564,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622620564",
    "artifact": "long-agents-fr",
    "drafted_at": "2026-12-07T21:12:45Z",
-   "updated": "2026-12-10T16:17:14Z",
+   "updated": "2026-12-10T19:33:59Z",
    "qc": {
     "pre": {
      "score": 99.0,
@@ -465,6 +465,25 @@
      "pacing": 4.85,
      "run_id": "48584378033",
      "updated": "2026-12-10T16:13:55Z"
+    },
+    "post": {
+     "score": 87.2,
+     "pass": false,
+     "critical": 1,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 0.98,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.756,
+      "pacing": 0.551
+     }
     }
    },
    "auto_voice": {
@@ -497,7 +516,18 @@
     },
     "fails": 1,
     "updated": "2026-12-10T16:17:14Z"
-   }
+   },
+   "voice_failed_at": "2026-12-10T19:33:59Z",
+   "fixes": [
+    "CRITICAL: pacing: picture static 5.1 s (> 5 s) at t=[132.5]",
+    "[voice_asr] numbers/abbreviations not heard as written: ['095', '5', '5', 'OWASP']: spell them out in `say` (vsay) or add a pronunciation",
+    "[layout] text near/over safe-area or zone gaps at t=[236.6] s (['content/subtitle gap'])",
+    "[visual] 5/30 scenes are mostly empty cards (t=[82.1, 100.2, 234.5, 269.0, 276.0] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[82.1, 100.2, 234.5, 269.0] s",
+    "[visual] text smaller than 20 px at t=[269.0, 276.0] s",
+    "[pacing] still > 3.5 s at t=[(132.5, 5.1)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
+    "[visual] repeated scene (same picture) at [(206.417, 214.583)] s: change the visual or merge"
+   ]
   },
   {
    "id": "rag.en",
