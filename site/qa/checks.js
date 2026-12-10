@@ -41,7 +41,7 @@
       if (el && el.closest('a[href^="http"]:not([href*="aistepguide.com"]), cite, blockquote[cite]')) continue;   /* titles of cited sources stay in their own language */   /* marked as another language on purpose (language menu, quotes) */
       if (allow.some(function (a) { return t.toLowerCase() === a; })) continue;
       var where = el ? path(el) : 'title';
-      if (KEY_RE.test(t) && !/\.(com|org|net|io|ai|dev|app|co|md|txt|json|js|mjs|css|html|py|yml|yaml|xml|png|jpg|svg|pdf)$/.test(t)) { out.push({ k: 'i18n-key', m: 'raw key/placeholder "' + t.slice(0, 60) + '" at ' + where }); continue; }
+      if (KEY_RE.test(t) && !(el && el.closest('.hhost')) /* source hostname */ && !/\.(com|org|net|io|ai|dev|app|co|md|txt|json|js|mjs|css|html|py|yml|yaml|xml|png|jpg|svg|pdf)$/.test(t)) { out.push({ k: 'i18n-key', m: 'raw key/placeholder "' + t.slice(0, 60) + '" at ' + where }); continue; }
       var w = words(t);
       if (page !== 'vi' && w.filter(function (x) { return VI_RE.test(x); }).length >= 2) { out.push({ k: 'i18n-vi', m: 'Vietnamese on a ' + page + ' page: "' + t.slice(0, 70) + '" at ' + where }); continue; }
       if (page !== 'en' && w.length >= 5) {
