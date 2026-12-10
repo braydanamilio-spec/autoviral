@@ -33,46 +33,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 50,
-   "id": "s-e76431827b",
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.5,
-    "heat": 0.68,
-    "trust": 0.95
-   },
-   "published": "2026-12-09T09:00:00Z",
-   "score": 77,
-   "sources": [
-    "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
-    "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
-   ],
-   "title": "How much water and electricity does AI use?",
-   "topics": [
-    "models",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 0,
    "id": "s-24c879cb55",
@@ -122,18 +82,132 @@
    ],
    "draftable": false,
    "hn_points": 50,
+   "id": "s-e76431827b",
+   "orgs": [
+    "hackernews",
+    "openai"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.25,
+    "heat": 0.68,
+    "trust": 0.95
+   },
+   "published": "2026-12-09T09:00:00Z",
+   "score": 71,
+   "sources": [
+    "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+    "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+   ],
+   "title": "How much water and electricity does AI use?",
+   "topics": [
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 125,
+   "id": "s-7f620094f3",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.5,
+    "heat": 0.8,
+    "trust": 0.6
+   },
+   "published": "2026-12-09T21:50:25Z",
+   "score": 69,
+   "sources": [
+    "https://claude.com/resources/articles/explore-artifacts"
+   ],
+   "title": "Anthropic announces Explore, a Claude artifacts app store",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://claude.com/resources/articles/explore-artifacts"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 175,
+   "id": "s-46b36d30aa",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.42,
+    "heat": 0.87,
+    "trust": 0.6
+   },
+   "published": "2026-12-09T17:06:21Z",
+   "score": 64,
+   "sources": [
+    "https://www.bbc.com/news/articles/cmg46px4gee7o"
+   ],
+   "title": "Anthropic tries to block Claude from being used to crack security systems",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://www.bbc.com/news/articles/cmg46px4gee7o"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 50,
    "id": "s-3251a18237",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.92,
+    "fresh": 0.5,
     "heat": 0.63,
     "trust": 0.6
    },
    "published": "2026-12-09T20:56:23Z",
-   "score": 74,
+   "score": 63,
    "sources": [
     "https://bsky.app/profile/lexmcmenamin.com/post/3n4asozutyc2l"
    ],
@@ -165,12 +239,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.42,
     "heat": 0.86,
     "trust": 0.6
    },
    "published": "2026-12-09T18:24:12Z",
-   "score": 74,
+   "score": 63,
    "sources": [
     "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
    ],
@@ -196,274 +270,6 @@
    ],
    "draftable": false,
    "hn_points": 175,
-   "id": "s-46b36d30aa",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.87,
-    "trust": 0.6
-   },
-   "published": "2026-12-09T17:06:21Z",
-   "score": 72,
-   "sources": [
-    "https://www.bbc.com/news/articles/cmg46px4gee7o"
-   ],
-   "title": "Anthropic tries to block Claude from being used to crack security systems",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.bbc.com/news/articles/cmg46px4gee7o"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-8cc844d220",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 66,
-   "sources": [
-    "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
-   ],
-   "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
-   "topics": [
-    "agents",
-    "models",
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-912bb3a5c1",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 66,
-   "sources": [
-    "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
-   ],
-   "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
-   "topics": [
-    "agents",
-    "rag",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-bab0b28003",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 66,
-   "sources": [
-    "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/"
-   ],
-   "title": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
-   "topics": [
-    "agents",
-    "models",
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 66,
-   "sources": [
-    "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-467aee4fde",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.92,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 65,
-   "sources": [
-    "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
-   ],
-   "title": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
-   "topics": [
-    "agents",
-    "models",
-    "rag"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-550e879ddd",
-   "orgs": [
-    "openai"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.95
-   },
-   "published": "2026-12-09T18:00:00Z",
-   "score": 65,
-   "sources": [
-    "https://openai.com/index/violence-interventions-in-chatgpt"
-   ],
-   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://openai.com/index/violence-interventions-in-chatgpt"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 175,
    "id": "s-2f9ccdae5d",
    "orgs": [
     "github",
@@ -471,12 +277,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.08,
+    "fresh": 0.0,
     "heat": 0.85,
     "trust": 0.8
    },
    "published": "2026-12-07T16:54:29Z",
-   "score": 64,
+   "score": 62,
    "sources": [
     "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
    ],
@@ -487,83 +293,6 @@
    ],
    "type": "news",
    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-6343ee64af",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.83,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 63,
-   "sources": [
-    "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-   ],
-   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
-   "topics": [
-    "agents",
-    "models",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-2c0013ed63",
-   "orgs": [
-    "anthropic"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T18:49:16Z",
-   "score": 62,
-   "sources": [
-    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0"
-   ],
-   "title": "v2.19.0",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0"
   },
   {
    "channels": [
@@ -616,66 +345,34 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
+   "draftable": true,
    "hn_points": 0,
-   "id": "s-7e8c98a3fd",
+   "id": "s-8f15e39151",
    "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 59,
-   "sources": [
-    "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
-   ],
-   "title": "Agent Anomaly Detection: Safeguarding agents across other clouds",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-4b1864f487",
-   "orgs": [
-    "techcrunch"
+    "producthunt",
+    "techcrunch",
+    "tecnoblog"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.83,
-    "heat": 0.0,
+    "fresh": 0.33,
+    "heat": 0.6,
     "trust": 0.55
    },
-   "published": "2026-12-09T17:47:47Z",
-   "score": 57,
+   "published": "2026-12-09T14:30:00Z",
+   "score": 62,
    "sources": [
-    "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/"
+    "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+    "https://www.producthunt.com/products/g-suite-2",
+    "https://tecnoblog.net/noticias/google-entra-na-onda-de-agentes-fofinhos-e-lanca-gemini-minis/"
    ],
-   "title": "ChatGPT is once again Apple’s most downloaded free iPhone app in the US",
+   "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
    "topics": [
+    "agents",
     "models"
    ],
    "type": "news",
-   "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/"
+   "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
   },
   {
    "channels": [
@@ -691,65 +388,65 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 0,
-   "id": "s-d10681026a",
+   "hn_points": 10,
+   "id": "s-e427db6d39",
    "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-09T22:16:00Z",
-   "score": 56,
-   "sources": [
-    "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/"
-   ],
-   "title": "Check what your AI agents do before they do it, with Semantic governance policies",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-e2ecec11e3",
-   "orgs": [
-    "anthropic"
+    "hackernews"
    ],
    "parts": {
     "fit": 0.33,
     "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.85
+    "heat": 0.39,
+    "trust": 0.6
    },
-   "published": "2026-12-09T20:25:55Z",
-   "score": 55,
+   "published": "2026-12-10T08:34:00Z",
+   "score": 62,
    "sources": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+    "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/"
    ],
-   "title": "v2.1.341",
+   "title": "Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall",
    "topics": [
     "models"
    ],
+   "type": "community",
+   "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-ec223c89fd",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 0.83,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-10T06:51:01Z",
+   "score": 60,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"
+   ],
+   "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
+   "topics": [
+    "coding"
+   ],
    "type": "news",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+   "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"
   },
   {
    "channels": [
@@ -769,19 +466,21 @@
    "id": "s-48864151a3",
    "orgs": [
     "hackernews",
+    "numerama",
     "techcrunch"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.2,
+    "fresh": 0.42,
+    "heat": 0.6,
     "trust": 0.6
    },
    "published": "2026-12-09T18:56:33Z",
-   "score": 54,
+   "score": 55,
    "sources": [
     "https://claude.ai/explore",
-    "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"
+    "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+    "https://www.numerama.com/tech/2397045-plus-besoin-de-tout-refaire-claude-vous-laisse-chiper-les-creations-de-vos-collegues-avec-explore.html"
    ],
    "title": "Claude Explore",
    "topics": [
@@ -805,332 +504,519 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-d51a8aa4f9",
-   "orgs": [
-    "aws"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-09T17:59:36Z",
-   "score": 54,
-   "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
-   ],
-   "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-cb517d005a",
-   "orgs": [
-    "openai"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.95
-   },
-   "published": "2026-12-09T16:00:00Z",
-   "score": 53,
-   "sources": [
-    "https://openai.com/index/mazda-openai-automotive-design-astra"
-   ],
-   "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://openai.com/index/mazda-openai-automotive-design-astra"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-5c362c3d49",
-   "orgs": [
-    "techcrunch"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-09T17:50:19Z",
-   "score": 52,
-   "sources": [
-    "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/"
-   ],
-   "title": "As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-635cc92de2",
-   "orgs": [
-    "cloudflare"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.7
-   },
-   "published": "2026-12-09T20:27:24Z",
-   "score": 52,
-   "sources": [
-    "https://blog.cloudflare.com/new-security-audit-skill/"
-   ],
-   "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-   "topics": [],
-   "type": "news",
-   "url": "https://blog.cloudflare.com/new-security-audit-skill/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-5f4904d937",
-   "orgs": [
-    "aws"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-09T17:59:42Z",
-   "score": 51,
-   "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/"
-   ],
-   "title": "Enable safe agentic payments through your agent with AgentCore payments",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-ea9365aaf4",
-   "orgs": [
-    "huggingface"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-09T17:04:49Z",
-   "score": 51,
-   "sources": [
-    "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
-   ],
-   "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-ea98d07294",
-   "orgs": [
-    "openai"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-09T18:30:20Z",
-   "score": 51,
-   "sources": [
-    "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
-   ],
-   "title": "v0.27.0",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-4b42b27e40",
+   "id": "s-2d60990973",
    "orgs": [
     "google"
    ],
    "parts": {
-    "fit": 0.25,
-    "fresh": 1.0,
+    "fit": 0.83,
+    "fresh": 0.67,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-10T01:25:41Z",
+   "score": 54,
+   "sources": [
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261210.g35ffa2f5c"
+   ],
+   "title": "Release v0.75.0-nightly.20261210.g35ffa2f5c",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261210.g35ffa2f5c"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-550e879ddd",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.42,
+    "heat": 0.0,
+    "trust": 0.95
+   },
+   "published": "2026-12-09T18:00:00Z",
+   "score": 54,
+   "sources": [
+    "https://openai.com/index/violence-interventions-in-chatgpt"
+   ],
+   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-8cc844d220",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.5,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-09T22:16:00Z",
-   "score": 45,
+   "score": 54,
    "sources": [
-    "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/"
+    "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
    ],
-   "title": "Distributed LLM Training Across Metros: Streaming DiLoCo in MaxText",
+   "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
    "topics": [
+    "agents",
+    "models",
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-912bb3a5c1",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.5,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-09T22:16:00Z",
+   "score": 54,
+   "sources": [
+    "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+   ],
+   "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
+   "topics": [
+    "agents",
+    "rag",
+    "research"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-bab0b28003",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.5,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-09T22:16:00Z",
+   "score": 54,
+   "sources": [
+    "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/"
+   ],
+   "title": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
+   "topics": [
+    "agents",
+    "models",
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.5,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-09T22:16:00Z",
+   "score": 54,
+   "sources": [
+    "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+   ],
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-14fd495f21",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.58,
+    "heat": 0.0,
+    "trust": 0.92
+   },
+   "published": "2026-12-09T22:30:00Z",
+   "score": 53,
+   "sources": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+   ],
+   "title": "Try your Google AI Ultra plan in eligible coding agents",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-2c0013ed63",
+   "orgs": [
+    "anthropic"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.42,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-09T18:49:16Z",
+   "score": 52,
+   "sources": [
+    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0"
+   ],
+   "title": "v2.19.0",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-467aee4fde",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.92,
+    "fresh": 0.5,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-09T22:16:00Z",
+   "score": 52,
+   "sources": [
+    "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
+   ],
+   "title": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
+   "topics": [
+    "agents",
     "models",
     "rag"
    ],
    "type": "news",
-   "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/"
+   "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
   },
   {
    "channels": [
-    "de"
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-d104365519",
+   "id": "s-6343ee64af",
    "orgs": [
-    "heise"
+    "google"
    ],
    "parts": {
-    "fit": 0.67,
-    "fresh": 0.92,
+    "fit": 0.83,
+    "fresh": 0.5,
     "heat": 0.0,
-    "trust": 0.55
+    "trust": 0.8
    },
-   "published": "2026-12-09T20:04:00Z",
-   "score": 45,
+   "published": "2026-12-09T22:16:00Z",
+   "score": 51,
    "sources": [
-    "https://www.heise.de/news/Google-Unternehmen-weltweit-erhalten-Zugang-zu-Gemini-for-business-11555400.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+    "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
    ],
-   "title": "Google: Unternehmen weltweit erhalten Zugang zu „Gemini for business“",
+   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
    "topics": [
     "agents",
-    "models"
+    "models",
+    "research"
    ],
    "type": "news",
-   "url": "https://www.heise.de/news/Google-Unternehmen-weltweit-erhalten-Zugang-zu-Gemini-for-business-11555400.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
   },
   {
    "channels": [
-    "pt-BR"
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-df69568b6b",
+   "id": "s-a671550280",
    "orgs": [
-    "tecnoblog"
+    "arxiv"
    ],
    "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
+    "fit": 1.0,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.35
+   },
+   "published": "2026-12-10T05:00:00Z",
+   "score": 51,
+   "sources": [
+    "https://arxiv.org/abs/2612.13924"
+   ],
+   "title": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
+   "topics": [
+    "agents",
+    "coding"
+   ],
+   "type": "research",
+   "url": "https://arxiv.org/abs/2612.13924"
+  },
+  {
+   "channels": [
+    "fr"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-e433fda928",
+   "orgs": [
+    "numerama"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
     "heat": 0.0,
     "trust": 0.5
    },
-   "published": "2026-12-09T19:14:05Z",
-   "score": 42,
+   "published": "2026-12-10T10:29:20Z",
+   "score": 51,
    "sources": [
-    "https://tecnoblog.net/noticias/google-entra-na-onda-de-agentes-fofinhos-e-lanca-gemini-minis/"
+    "https://www.numerama.com/tech/2397065-non-chatgpt-ne-vide-pas-une-bouteille-deau-a-chaque-question-openai-devoile-sa-vraie-consommation.html"
    ],
-   "title": "Google entra na onda de agentes fofinhos e lança Gemini Minis",
+   "title": "Non, ChatGPT ne vide pas une bouteille d’eau à chaque question : OpenAI dévoile sa vraie consommation",
+   "topics": [
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://www.numerama.com/tech/2397065-non-chatgpt-ne-vide-pas-une-bouteille-deau-a-chaque-question-openai-devoile-sa-vraie-consommation.html"
+  },
+  {
+   "channels": [
+    "fr"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-621371c9f8",
+   "orgs": [
+    "numerama"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.5
+   },
+   "published": "2026-12-10T10:39:27Z",
+   "score": 46,
+   "sources": [
+    "https://www.numerama.com/tech/2397201-google-lance-les-minis-des-employes-ia-avec-leur-propre-adresse-mail-pour-contrer-dots-et-muse.html"
+   ],
+   "title": "Google lance les minis, des « employés IA » avec leur propre adresse mail pour contrer dots et Muse",
    "topics": [
     "agents",
     "models"
    ],
    "type": "news",
-   "url": "https://tecnoblog.net/noticias/google-entra-na-onda-de-agentes-fofinhos-e-lanca-gemini-minis/"
+   "url": "https://www.numerama.com/tech/2397201-google-lance-les-minis-des-employes-ia-avec-leur-propre-adresse-mail-pour-contrer-dots-et-muse.html"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-dietrichgebert-ponytail",
+   "language": "JavaScript",
+   "license": "MIT",
+   "orgs": [
+    "DietrichGebert"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 1.0,
+    "trust": 1.0
+   },
+   "published": "2026-06-12T00:52:37Z",
+   "rate_basis": "average",
+   "score": 100,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    208171
+   ],
+   "sources": [
+    "https://github.com/DietrichGebert/ponytail",
+    "https://github.com/DietrichGebert/ponytail#readme"
+   ],
+   "stars": 208171,
+   "stars_day": 1147.5,
+   "title": "DietrichGebert/ponytail",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "learn"
+   ],
+   "type": "repo",
+   "url": "https://github.com/DietrichGebert/ponytail"
   },
   {
    "channels": [
@@ -1169,8 +1055,8 @@
     "https://github.com/morluto/rea",
     "https://github.com/morluto/rea#readme"
    ],
-   "stars": 494647,
-   "stars_day": 1109.2,
+   "stars": 495221,
+   "stars_day": 1108.5,
    "title": "morluto/rea",
    "topics": [
     "agents",
@@ -1217,8 +1103,8 @@
     "https://github.com/stablyai/orca",
     "https://github.com/stablyai/orca#readme"
    ],
-   "stars": 169257,
-   "stars_day": 3153.9,
+   "stars": 171247,
+   "stars_day": 3298.0,
    "title": "stablyai/orca",
    "topics": [
     "agents",
@@ -1242,40 +1128,39 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-tt-a1i-archify",
+   "id": "g-affaan-m-ecc",
    "language": "JavaScript",
-   "license": "Apache-2.0",
+   "license": "MIT",
    "orgs": [
-    "tt-a1i"
+    "affaan-m"
    ],
    "parts": {
     "fit": 1.0,
     "fresh": 0.99,
-    "heat": 0.96,
+    "heat": 0.97,
     "trust": 1.0
    },
-   "published": "2026-04-15T05:27:37Z",
+   "published": "2026-01-18T00:51:51Z",
    "rate_basis": "measured",
    "score": 99,
    "snap": [
     "2026-12-08T00:00:54Z",
-    105399
+    318503
    ],
    "sources": [
-    "https://github.com/tt-a1i/archify",
-    "https://github.com/tt-a1i/archify#readme"
+    "https://github.com/affaan-m/ECC",
+    "https://github.com/affaan-m/ECC#readme"
    ],
-   "stars": 106847,
-   "stars_day": 750.9,
-   "title": "tt-a1i/archify",
+   "stars": 320528,
+   "stars_day": 827.4,
+   "title": "affaan-m/ECC",
    "topics": [
     "agents",
     "models",
-    "coding",
-    "media"
+    "coding"
    ],
    "type": "repo",
-   "url": "https://github.com/tt-a1i/archify"
+   "url": "https://github.com/affaan-m/ECC"
   },
   {
    "channels": [
@@ -1300,12 +1185,12 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.97,
-    "trust": 0.92
+    "heat": 1.0,
+    "trust": 0.93
    },
    "published": "2026-10-25T08:09:52Z",
    "rate_basis": "measured",
-   "score": 98,
+   "score": 99,
    "snap": [
     "2026-12-08T00:00:54Z",
     40217
@@ -1314,8 +1199,8 @@
     "https://github.com/ccch1mneyyy/dsh-Go",
     "https://github.com/ccch1mneyyy/dsh-Go#readme"
    ],
-   "stars": 41743,
-   "stars_day": 791.3,
+   "stars": 42976,
+   "stars_day": 1127.3,
    "title": "ccch1mneyyy/dsh-Go",
    "topics": [
     "agents",
@@ -1339,87 +1224,40 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-affaan-m-ecc",
+   "id": "g-tt-a1i-archify",
    "language": "JavaScript",
-   "license": "MIT",
+   "license": "Apache-2.0",
    "orgs": [
-    "affaan-m"
+    "tt-a1i"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.9,
-    "heat": 0.98,
+    "fresh": 0.98,
+    "heat": 0.95,
     "trust": 1.0
    },
-   "published": "2026-01-18T00:51:51Z",
+   "published": "2026-04-15T05:27:37Z",
    "rate_basis": "measured",
-   "score": 97,
+   "score": 98,
    "snap": [
     "2026-12-08T00:00:54Z",
-    318503
+    105399
    ],
    "sources": [
-    "https://github.com/affaan-m/ECC",
-    "https://github.com/affaan-m/ECC#readme"
+    "https://github.com/tt-a1i/archify",
+    "https://github.com/tt-a1i/archify#readme"
    ],
-   "stars": 320192,
-   "stars_day": 875.9,
-   "title": "affaan-m/ECC",
+   "stars": 107185,
+   "stars_day": 729.7,
+   "title": "tt-a1i/archify",
    "topics": [
     "agents",
     "models",
-    "coding"
+    "coding",
+    "media"
    ],
    "type": "repo",
-   "url": "https://github.com/affaan-m/ECC"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-wrong-nebula-sculta",
-   "language": "Rust",
-   "license": "GPL-3.0",
-   "orgs": [
-    "wrong-nebula"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 1.0,
-    "trust": 0.84
-   },
-   "published": "2026-12-02T18:09:07Z",
-   "rate_basis": "measured",
-   "score": 97,
-   "snap": [
-    "2026-12-08T00:00:54Z",
-    12690
-   ],
-   "sources": [
-    "https://github.com/wrong-nebula/sculta",
-    "https://github.com/wrong-nebula/sculta#readme"
-   ],
-   "stars": 15745,
-   "stars_day": 1584.2,
-   "title": "wrong-nebula/sculta",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/wrong-nebula/sculta"
+   "url": "https://github.com/tt-a1i/archify"
   },
   {
    "channels": [
@@ -1443,7 +1281,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.98,
+    "fresh": 0.99,
     "heat": 0.87,
     "trust": 1.0
    },
@@ -1458,8 +1296,8 @@
     "https://github.com/Ebony-Vinyl/dsh-our-free-model",
     "https://github.com/Ebony-Vinyl/dsh-our-free-model#readme"
    ],
-   "stars": 96448,
-   "stars_day": 413.3,
+   "stars": 96678,
+   "stars_day": 419.6,
    "title": "Ebony-Vinyl/dsh-our-free-model",
    "topics": [
     "agents",
@@ -1468,55 +1306,6 @@
    ],
    "type": "repo",
    "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-graphify-labs-graphify",
-   "language": "Python",
-   "license": "Apache-2.0",
-   "orgs": [
-    "Graphify-Labs"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.96,
-    "heat": 0.89,
-    "trust": 1.0
-   },
-   "published": "2026-04-03T15:49:07Z",
-   "rate_basis": "measured",
-   "score": 96,
-   "snap": [
-    "2026-12-08T00:00:54Z",
-    158181
-   ],
-   "sources": [
-    "https://github.com/Graphify-Labs/graphify",
-    "https://github.com/Graphify-Labs/graphify#readme"
-   ],
-   "stars": 159075,
-   "stars_day": 463.6,
-   "title": "Graphify-Labs/graphify",
-   "topics": [
-    "agents",
-    "models",
-    "coding",
-    "rag"
-   ],
-   "type": "repo",
-   "url": "https://github.com/Graphify-Labs/graphify"
   },
   {
    "channels": [
@@ -1555,8 +1344,8 @@
     "https://github.com/heygen-com/hyperframes",
     "https://github.com/heygen-com/hyperframes#readme"
    ],
-   "stars": 97945,
-   "stars_day": 441.3,
+   "stars": 98163,
+   "stars_day": 436.8,
    "title": "heygen-com/hyperframes",
    "topics": [
     "agents",
@@ -1589,9 +1378,9 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 1.0,
+    "fresh": 0.99,
     "heat": 1.0,
-    "trust": 0.79
+    "trust": 0.8
    },
    "published": "2026-11-17T09:07:41Z",
    "rate_basis": "measured",
@@ -1604,7 +1393,7 @@
     "https://github.com/microsoft/FreeHand",
     "https://github.com/microsoft/FreeHand#readme"
    ],
-   "stars": 9234,
+   "stars": 9524,
    "stars_day": 1918.0,
    "title": "microsoft/FreeHand",
    "topics": [
@@ -1615,6 +1404,103 @@
    ],
    "type": "repo",
    "url": "https://github.com/microsoft/FreeHand"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-wrong-nebula-sculta",
+   "language": "Rust",
+   "license": "GPL-3.0",
+   "orgs": [
+    "wrong-nebula"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.97,
+    "heat": 1.0,
+    "trust": 0.84
+   },
+   "published": "2026-12-02T18:09:07Z",
+   "rate_basis": "measured",
+   "score": 96,
+   "snap": [
+    "2026-12-08T00:00:54Z",
+    12690
+   ],
+   "sources": [
+    "https://github.com/wrong-nebula/sculta",
+    "https://github.com/wrong-nebula/sculta#readme"
+   ],
+   "stars": 16564,
+   "stars_day": 1582.8,
+   "title": "wrong-nebula/sculta",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "repo",
+   "url": "https://github.com/wrong-nebula/sculta"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-graphify-labs-graphify",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "orgs": [
+    "Graphify-Labs"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.93,
+    "heat": 0.89,
+    "trust": 1.0
+   },
+   "published": "2026-04-03T15:49:07Z",
+   "rate_basis": "measured",
+   "score": 95,
+   "snap": [
+    "2026-12-08T00:00:54Z",
+    158181
+   ],
+   "sources": [
+    "https://github.com/Graphify-Labs/graphify",
+    "https://github.com/Graphify-Labs/graphify#readme"
+   ],
+   "stars": 159294,
+   "stars_day": 454.7,
+   "title": "Graphify-Labs/graphify",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "rag"
+   ],
+   "type": "repo",
+   "url": "https://github.com/Graphify-Labs/graphify"
   },
   {
    "channels": [
@@ -1653,8 +1539,8 @@
     "https://github.com/NousResearch/hermes-agent",
     "https://github.com/NousResearch/hermes-agent#readme"
    ],
-   "stars": 269651,
-   "stars_day": 329.8,
+   "stars": 269825,
+   "stars_day": 330.9,
    "title": "NousResearch/hermes-agent",
    "topics": [
     "agents",
@@ -1686,7 +1572,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.98,
+    "fresh": 1.0,
     "heat": 0.8,
     "trust": 1.0
    },
@@ -1701,8 +1587,8 @@
     "https://github.com/farion1231/cc-switch",
     "https://github.com/farion1231/cc-switch#readme"
    ],
-   "stars": 160167,
-   "stars_day": 242.7,
+   "stars": 160301,
+   "stars_day": 246.0,
    "title": "farion1231/cc-switch",
    "topics": [
     "agents",
@@ -1735,7 +1621,7 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.8,
+    "heat": 0.79,
     "trust": 1.0
    },
    "published": "2026-03-02T15:01:51Z",
@@ -1749,8 +1635,8 @@
     "https://github.com/paperclipai/paperclip",
     "https://github.com/paperclipai/paperclip#readme"
    ],
-   "stars": 120719,
-   "stars_day": 242.2,
+   "stars": 120826,
+   "stars_day": 234.5,
    "title": "paperclipai/paperclip",
    "topics": [
     "agents",
@@ -1784,7 +1670,7 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.78,
+    "heat": 0.77,
     "trust": 0.99
    },
    "published": "2026-02-13T12:38:31Z",
@@ -1798,8 +1684,8 @@
     "https://github.com/cheaper-inference/OmniRoute",
     "https://github.com/cheaper-inference/OmniRoute#readme"
    ],
-   "stars": 93222,
-   "stars_day": 211.1,
+   "stars": 93303,
+   "stars_day": 199.4,
    "title": "cheaper-inference/OmniRoute",
    "topics": [
     "agents",
@@ -1824,6 +1710,101 @@
     "ja"
    ],
    "draftable": true,
+   "id": "g-garrytan-gstack",
+   "language": "TypeScript",
+   "license": "MIT",
+   "orgs": [
+    "garrytan"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.74,
+    "trust": 1.0
+   },
+   "published": "2026-03-11T21:22:45Z",
+   "rate_basis": "measured",
+   "score": 92,
+   "snap": [
+    "2026-12-08T00:00:54Z",
+    142835
+   ],
+   "sources": [
+    "https://github.com/garrytan/gstack",
+    "https://github.com/garrytan/gstack#readme"
+   ],
+   "stars": 143234,
+   "stars_day": 163.0,
+   "title": "garrytan/gstack",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "repo",
+   "url": "https://github.com/garrytan/gstack"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-hkuds-game-anything",
+   "language": "JavaScript",
+   "license": "MIT",
+   "orgs": [
+    "HKUDS"
+   ],
+   "parts": {
+    "fit": 0.75,
+    "fresh": 1.0,
+    "heat": 1.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-06T05:12:35Z",
+   "rate_basis": "measured",
+   "score": 91,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    5507
+   ],
+   "sources": [
+    "https://github.com/HKUDS/Game-Anything",
+    "https://github.com/HKUDS/Game-Anything#readme"
+   ],
+   "stars": 5507,
+   "stars_day": 1333.6,
+   "title": "HKUDS/Game-Anything",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "repo",
+   "url": "https://github.com/HKUDS/Game-Anything"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
    "id": "g-juliusbrussee-caveman",
    "language": "Go",
    "license": "Apache-2.0",
@@ -1832,13 +1813,13 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.95,
+    "fresh": 0.93,
     "heat": 0.77,
     "trust": 1.0
    },
    "published": "2026-04-04T10:03:00Z",
    "rate_basis": "measured",
-   "score": 92,
+   "score": 91,
    "snap": [
     "2026-12-08T00:00:54Z",
     125444
@@ -1847,8 +1828,8 @@
     "https://github.com/JuliusBrussee/caveman",
     "https://github.com/JuliusBrussee/caveman#readme"
    ],
-   "stars": 125828,
-   "stars_day": 199.1,
+   "stars": 125940,
+   "stars_day": 202.7,
    "title": "JuliusBrussee/caveman",
    "topics": [
     "agents",
@@ -1873,6 +1854,54 @@
     "ja"
    ],
    "draftable": true,
+   "id": "g-significant-gravitas-autogpt",
+   "language": "Python",
+   "license": "NOASSERTION",
+   "orgs": [
+    "Significant-Gravitas"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.71,
+    "trust": 1.0
+   },
+   "published": "2023-03-16T09:21:07Z",
+   "rate_basis": "average",
+   "score": 91,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    188413
+   ],
+   "sources": [
+    "https://github.com/Significant-Gravitas/AutoGPT",
+    "https://github.com/Significant-Gravitas/AutoGPT#readme"
+   ],
+   "stars": 188413,
+   "stars_day": 138.0,
+   "title": "Significant-Gravitas/AutoGPT",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "repo",
+   "url": "https://github.com/Significant-Gravitas/AutoGPT"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
    "id": "g-firecrawl-firecrawl",
    "language": "TypeScript",
    "license": "AGPL-3.0",
@@ -1882,12 +1911,12 @@
    "parts": {
     "fit": 0.75,
     "fresh": 1.0,
-    "heat": 0.85,
+    "heat": 0.84,
     "trust": 1.0
    },
    "published": "2024-04-15T21:02:29Z",
    "rate_basis": "measured",
-   "score": 92,
+   "score": 91,
    "snap": [
     "2026-12-08T00:00:54Z",
     217990
@@ -1896,8 +1925,8 @@
     "https://github.com/firecrawl/firecrawl",
     "https://github.com/firecrawl/firecrawl#readme"
    ],
-   "stars": 218670,
-   "stars_day": 352.6,
+   "stars": 218818,
+   "stars_day": 338.3,
    "title": "firecrawl/firecrawl",
    "topics": [
     "agents",
@@ -1920,135 +1949,39 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-google-gemini-gemini-cli",
+   "id": "g-koala73-worldmonitor",
    "language": "TypeScript",
-   "license": "Apache-2.0",
+   "license": "AGPL-3.0",
    "orgs": [
-    "google-gemini"
+    "koala73"
    ],
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.75,
-    "trust": 1.0
+    "heat": 0.7,
+    "trust": 0.99
    },
-   "published": "2025-04-17T17:04:31Z",
-   "rate_basis": "average",
-   "score": 92,
-   "snap": [
-    "2026-12-09T07:04:00Z",
-    109805
-   ],
-   "sources": [
-    "https://github.com/google-gemini/gemini-cli",
-    "https://github.com/google-gemini/gemini-cli#readme"
-   ],
-   "stars": 109838,
-   "stars_day": 182.7,
-   "title": "google-gemini/gemini-cli",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/google-gemini/gemini-cli"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-el4cteo-fast-anything",
-   "language": "Rust",
-   "license": "Apache-2.0",
-   "orgs": [
-    "EL4CTEO"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.86,
-    "trust": 0.77
-   },
-   "published": "2026-11-21T14:40:27Z",
-   "rate_basis": "average",
-   "score": 91,
-   "snap": [
-    "2026-12-09T07:04:00Z",
-    7083
-   ],
-   "sources": [
-    "https://github.com/EL4CTEO/fast-anything",
-    "https://github.com/EL4CTEO/fast-anything#readme"
-   ],
-   "stars": 7150,
-   "stars_day": 390.3,
-   "title": "EL4CTEO/fast-anything",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/EL4CTEO/fast-anything"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-garrytan-gstack",
-   "language": "TypeScript",
-   "license": "MIT",
-   "orgs": [
-    "garrytan"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.69,
-    "trust": 1.0
-   },
-   "published": "2026-03-11T21:22:45Z",
+   "published": "2026-01-08T17:26:06Z",
    "rate_basis": "measured",
    "score": 91,
    "snap": [
-    "2026-12-08T00:00:54Z",
-    142835
+    "2026-12-10T10:45:21Z",
+    91939
    ],
    "sources": [
-    "https://github.com/garrytan/gstack",
-    "https://github.com/garrytan/gstack#readme"
+    "https://github.com/koala73/worldmonitor",
+    "https://github.com/koala73/worldmonitor#readme"
    ],
-   "stars": 143058,
-   "stars_day": 115.6,
-   "title": "garrytan/gstack",
+   "stars": 91939,
+   "stars_day": 121.2,
+   "title": "koala73/worldmonitor",
    "topics": [
     "agents",
     "models",
     "coding"
    ],
    "type": "repo",
-   "url": "https://github.com/garrytan/gstack"
+   "url": "https://github.com/koala73/worldmonitor"
   },
   {
    "channels": [
@@ -2087,8 +2020,8 @@
     "https://github.com/ruvnet/RuView",
     "https://github.com/ruvnet/RuView#readme"
    ],
-   "stars": 106661,
-   "stars_day": 121.3,
+   "stars": 106737,
+   "stars_day": 126.7,
    "title": "ruvnet/RuView",
    "topics": [
     "agents",
@@ -2113,87 +2046,40 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-deadinternetstudios-100x-engineer-skill",
-   "language": "JavaScript",
-   "license": "MIT",
+   "id": "g-thedotmack-claude-mem",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
    "orgs": [
-    "DeadInternetStudios"
+    "thedotmack"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.83,
-    "trust": 0.75
+    "fresh": 1.0,
+    "heat": 0.69,
+    "trust": 1.0
    },
-   "published": "2026-11-23T11:06:07Z",
+   "published": "2025-08-31T20:50:03Z",
    "rate_basis": "measured",
-   "score": 90,
+   "score": 91,
    "snap": [
     "2026-12-08T00:00:54Z",
-    5262
+    122147
    ],
    "sources": [
-    "https://github.com/DeadInternetStudios/100x-engineer-skill",
-    "https://github.com/DeadInternetStudios/100x-engineer-skill#readme"
+    "https://github.com/thedotmack/claude-mem",
+    "https://github.com/thedotmack/claude-mem#readme"
    ],
-   "stars": 5864,
-   "stars_day": 312.2,
-   "title": "DeadInternetStudios/100x-engineer-skill",
+   "stars": 122442,
+   "stars_day": 120.5,
+   "title": "thedotmack/claude-mem",
    "topics": [
     "agents",
     "models",
     "coding",
-    "learn"
+    "rag"
    ],
    "type": "repo",
-   "url": "https://github.com/DeadInternetStudios/100x-engineer-skill"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-hkuds-game-anything",
-   "language": "JavaScript",
-   "license": "MIT",
-   "orgs": [
-    "HKUDS"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 0.97,
-    "heat": 1.0,
-    "trust": 0.73
-   },
-   "published": "2026-12-06T05:12:35Z",
-   "rate_basis": "measured",
-   "score": 90,
-   "snap": [
-    "2026-12-07T10:29:02Z",
-    1491
-   ],
-   "sources": [
-    "https://github.com/HKUDS/Game-Anything",
-    "https://github.com/HKUDS/Game-Anything#readme"
-   ],
-   "stars": 4607,
-   "stars_day": 1250.3,
-   "title": "HKUDS/Game-Anything",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "repo",
-   "url": "https://github.com/HKUDS/Game-Anything"
+   "url": "https://github.com/thedotmack/claude-mem"
   },
   {
    "channels": [
@@ -2217,7 +2103,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.77,
+    "fresh": 0.75,
     "heat": 0.87,
     "trust": 1.0
    },
@@ -2232,8 +2118,8 @@
     "https://github.com/Leonxlnx/taste-skill",
     "https://github.com/Leonxlnx/taste-skill#readme"
    ],
-   "stars": 127586,
-   "stars_day": 409.7,
+   "stars": 127790,
+   "stars_day": 406.1,
    "title": "Leonxlnx/taste-skill",
    "topics": [
     "agents",
@@ -2266,8 +2152,8 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.77,
-    "heat": 0.87,
+    "fresh": 0.75,
+    "heat": 0.86,
     "trust": 1.0
    },
    "published": "2026-02-24T02:10:24Z",
@@ -2281,8 +2167,8 @@
     "https://github.com/Panniantong/Agent-Reach",
     "https://github.com/Panniantong/Agent-Reach#readme"
    ],
-   "stars": 119052,
-   "stars_day": 408.6,
+   "stars": 119192,
+   "stars_day": 379.2,
    "title": "Panniantong/Agent-Reach",
    "topics": [
     "agents",
@@ -2306,102 +2192,6 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-koala73-worldmonitor",
-   "language": "TypeScript",
-   "license": "AGPL-3.0",
-   "orgs": [
-    "koala73"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.68,
-    "trust": 0.99
-   },
-   "published": "2026-01-08T17:26:06Z",
-   "rate_basis": "measured",
-   "score": 90,
-   "snap": [
-    "2026-12-07T10:29:02Z",
-    91574
-   ],
-   "sources": [
-    "https://github.com/koala73/worldmonitor",
-    "https://github.com/koala73/worldmonitor#readme"
-   ],
-   "stars": 91837,
-   "stars_day": 105.5,
-   "title": "koala73/worldmonitor",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/koala73/worldmonitor"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-mdiri-ai-soduwork",
-   "language": "JavaScript",
-   "license": "MIT",
-   "orgs": [
-    "mdiri-ai"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.98,
-    "heat": 0.8,
-    "trust": 0.8
-   },
-   "published": "2026-10-29T02:43:14Z",
-   "rate_basis": "average",
-   "score": 90,
-   "snap": [
-    "2026-12-09T07:04:00Z",
-    10325
-   ],
-   "sources": [
-    "https://github.com/mdiri-ai/SoduWork",
-    "https://github.com/mdiri-ai/SoduWork#readme"
-   ],
-   "stars": 10370,
-   "stars_day": 248.0,
-   "title": "mdiri-ai/SoduWork",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/mdiri-ai/SoduWork"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
    "id": "g-open-webui-open-webui",
    "language": "Svelte",
    "license": "NOASSERTION",
@@ -2410,7 +2200,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
+    "fresh": 1.0,
     "heat": 0.66,
     "trust": 1.0
    },
@@ -2425,8 +2215,8 @@
     "https://github.com/open-webui/open-webui",
     "https://github.com/open-webui/open-webui#readme"
    ],
-   "stars": 160661,
-   "stars_day": 94.9,
+   "stars": 160706,
+   "stars_day": 93.2,
    "title": "open-webui/open-webui",
    "topics": [
     "agents",
@@ -2451,88 +2241,40 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-thedotmack-claude-mem",
-   "language": "TypeScript",
-   "license": "Apache-2.0",
+   "id": "g-deadinternetstudios-100x-engineer-skill",
+   "language": "JavaScript",
+   "license": "MIT",
    "orgs": [
-    "thedotmack"
+    "DeadInternetStudios"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.68,
-    "trust": 1.0
+    "fresh": 0.97,
+    "heat": 0.82,
+    "trust": 0.75
    },
-   "published": "2025-08-31T20:50:03Z",
+   "published": "2026-11-23T11:06:07Z",
    "rate_basis": "measured",
-   "score": 90,
+   "score": 89,
    "snap": [
     "2026-12-08T00:00:54Z",
-    122147
+    5262
    ],
    "sources": [
-    "https://github.com/thedotmack/claude-mem",
-    "https://github.com/thedotmack/claude-mem#readme"
+    "https://github.com/DeadInternetStudios/100x-engineer-skill",
+    "https://github.com/DeadInternetStudios/100x-engineer-skill#readme"
    ],
-   "stars": 122360,
-   "stars_day": 110.5,
-   "title": "thedotmack/claude-mem",
+   "stars": 5952,
+   "stars_day": 281.9,
+   "title": "DeadInternetStudios/100x-engineer-skill",
    "topics": [
     "agents",
     "models",
     "coding",
-    "rag"
+    "learn"
    ],
    "type": "repo",
-   "url": "https://github.com/thedotmack/claude-mem"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-wangzan101-mika",
-   "language": "Kotlin",
-   "license": "Apache-2.0",
-   "orgs": [
-    "wangzan101"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.81,
-    "trust": 0.81
-   },
-   "published": "2026-10-29T14:34:07Z",
-   "rate_basis": "average",
-   "score": 90,
-   "snap": [
-    "2026-12-09T07:04:00Z",
-    11063
-   ],
-   "sources": [
-    "https://github.com/wangzan101/Mika",
-    "https://github.com/wangzan101/Mika#readme"
-   ],
-   "stars": 11152,
-   "stars_day": 269.9,
-   "title": "wangzan101/Mika",
-   "topics": [
-    "agents",
-    "models",
-    "local"
-   ],
-   "type": "repo",
-   "url": "https://github.com/wangzan101/Mika"
+   "url": "https://github.com/DeadInternetStudios/100x-engineer-skill"
   },
   {
    "channels": [
@@ -2556,8 +2298,8 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.63,
+    "fresh": 1.0,
+    "heat": 0.62,
     "trust": 1.0
    },
    "published": "2023-04-12T07:40:24Z",
@@ -2571,8 +2313,8 @@
     "https://github.com/langgenius/dify",
     "https://github.com/langgenius/dify#readme"
    ],
-   "stars": 162739,
-   "stars_day": 74.7,
+   "stars": 162773,
+   "stars_day": 72.7,
    "title": "langgenius/dify",
    "topics": [
     "agents",
@@ -2597,6 +2339,151 @@
     "ja"
    ],
    "draftable": true,
+   "id": "g-liebridunin1973-meshmuse",
+   "language": null,
+   "license": "MIT",
+   "orgs": [
+    "liebridunin1973"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.87,
+    "trust": 0.63
+   },
+   "published": "2026-12-07T01:16:07Z",
+   "rate_basis": "average",
+   "score": 89,
+   "snap": [
+    "2026-12-09T22:17:48Z",
+    1416
+   ],
+   "sources": [
+    "https://github.com/liebridunin1973/meshmuse",
+    "https://github.com/liebridunin1973/meshmuse#readme"
+   ],
+   "stars": 1422,
+   "stars_day": 418.8,
+   "title": "liebridunin1973/meshmuse",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "local"
+   ],
+   "type": "repo",
+   "url": "https://github.com/liebridunin1973/meshmuse"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-kkkkhazix-agent-autoloop",
+   "language": "TypeScript",
+   "license": "MIT",
+   "orgs": [
+    "KKKKhazix"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.98,
+    "heat": 0.77,
+    "trust": 0.77
+   },
+   "published": "2026-11-03T08:02:11Z",
+   "rate_basis": "average",
+   "score": 88,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    7323
+   ],
+   "sources": [
+    "https://github.com/KKKKhazix/agent-autoloop",
+    "https://github.com/KKKKhazix/agent-autoloop#readme"
+   ],
+   "stars": 7323,
+   "stars_day": 197.3,
+   "title": "KKKKhazix/agent-autoloop",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "repo",
+   "url": "https://github.com/KKKKhazix/agent-autoloop"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-huggingface-transformers",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "orgs": [
+    "huggingface"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.59,
+    "trust": 1.0
+   },
+   "published": "2018-10-29T13:56:00Z",
+   "rate_basis": "average",
+   "score": 88,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    169753
+   ],
+   "sources": [
+    "https://github.com/huggingface/transformers",
+    "https://github.com/huggingface/transformers#readme"
+   ],
+   "stars": 169753,
+   "stars_day": 57.3,
+   "title": "huggingface/transformers",
+   "topics": [
+    "models",
+    "media",
+    "local"
+   ],
+   "type": "repo",
+   "url": "https://github.com/huggingface/transformers"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
    "id": "g-nexu-io-opengame",
    "language": "TypeScript",
    "license": "Apache-2.0",
@@ -2606,12 +2493,12 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.78,
+    "heat": 0.77,
     "trust": 0.76
    },
    "published": "2026-11-25T10:35:45Z",
    "rate_basis": "measured",
-   "score": 89,
+   "score": 88,
    "snap": [
     "2026-12-08T00:00:54Z",
     6040
@@ -2620,8 +2507,8 @@
     "https://github.com/nexu-io/opengame",
     "https://github.com/nexu-io/opengame#readme"
    ],
-   "stars": 6464,
-   "stars_day": 219.9,
+   "stars": 6549,
+   "stars_day": 208.0,
    "title": "nexu-io/opengame",
    "topics": [
     "agents",
@@ -2646,100 +2533,6 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-deepseek-ai-deepseek-harness",
-   "language": "TypeScript",
-   "license": "MIT",
-   "orgs": [
-    "deepseek-ai"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 0.81,
-    "heat": 0.87,
-    "trust": 1.0
-   },
-   "published": "2026-08-13T11:56:32Z",
-   "rate_basis": "measured",
-   "score": 88,
-   "snap": [
-    "2026-12-08T00:00:54Z",
-    291929
-   ],
-   "sources": [
-    "https://github.com/deepseek-ai/deepseek-harness",
-    "https://github.com/deepseek-ai/deepseek-harness#readme"
-   ],
-   "stars": 292712,
-   "stars_day": 406.0,
-   "title": "deepseek-ai/deepseek-harness",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "repo",
-   "url": "https://github.com/deepseek-ai/deepseek-harness"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-harry0703-moneyprinterturbo",
-   "language": "Python",
-   "license": "MIT",
-   "orgs": [
-    "harry0703"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 0.98,
-    "heat": 0.74,
-    "trust": 1.0
-   },
-   "published": "2024-03-11T02:57:34Z",
-   "rate_basis": "measured",
-   "score": 88,
-   "snap": [
-    "2026-12-08T00:00:54Z",
-    148248
-   ],
-   "sources": [
-    "https://github.com/harry0703/MoneyPrinterTurbo",
-    "https://github.com/harry0703/MoneyPrinterTurbo#readme"
-   ],
-   "stars": 148559,
-   "stars_day": 161.3,
-   "title": "harry0703/MoneyPrinterTurbo",
-   "topics": [
-    "models",
-    "media"
-   ],
-   "type": "repo",
-   "url": "https://github.com/harry0703/MoneyPrinterTurbo"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
    "id": "g-ollama-ollama",
    "language": "Go",
    "license": "MIT",
@@ -2748,7 +2541,7 @@
    ],
    "parts": {
     "fit": 0.75,
-    "fresh": 1.0,
+    "fresh": 0.99,
     "heat": 0.73,
     "trust": 1.0
    },
@@ -2763,7 +2556,7 @@
     "https://github.com/ollama/ollama",
     "https://github.com/ollama/ollama#readme"
    ],
-   "stars": 189748,
+   "stars": 189813,
    "stars_day": 150.3,
    "title": "ollama/ollama",
    "topics": [
@@ -2772,6 +2565,196 @@
    ],
    "type": "repo",
    "url": "https://github.com/ollama/ollama"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-snailclimb-javaguide",
+   "language": "JavaScript",
+   "license": "Apache-2.0",
+   "orgs": [
+    "Snailclimb"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.57,
+    "trust": 1.0
+   },
+   "published": "2018-05-07T13:27:00Z",
+   "rate_basis": "average",
+   "score": 87,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    159847
+   ],
+   "sources": [
+    "https://github.com/Snailclimb/JavaGuide",
+    "https://github.com/Snailclimb/JavaGuide#readme"
+   ],
+   "stars": 159847,
+   "stars_day": 50.9,
+   "title": "Snailclimb/JavaGuide",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "learn"
+   ],
+   "type": "repo",
+   "url": "https://github.com/Snailclimb/JavaGuide"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-tauricresearch-tradingagents",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "orgs": [
+    "TauricResearch"
+   ],
+   "parts": {
+    "fit": 0.75,
+    "fresh": 0.93,
+    "heat": 0.75,
+    "trust": 1.0
+   },
+   "published": "2024-12-28T03:31:08Z",
+   "rate_basis": "average",
+   "score": 87,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    125975
+   ],
+   "sources": [
+    "https://github.com/TauricResearch/TradingAgents",
+    "https://github.com/TauricResearch/TradingAgents#readme"
+   ],
+   "stars": 125975,
+   "stars_day": 176.9,
+   "title": "TauricResearch/TradingAgents",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "repo",
+   "url": "https://github.com/TauricResearch/TradingAgents"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-browser-use-browser-use",
+   "language": "Python",
+   "license": "MIT",
+   "orgs": [
+    "browser-use"
+   ],
+   "parts": {
+    "fit": 0.75,
+    "fresh": 0.96,
+    "heat": 0.74,
+    "trust": 1.0
+   },
+   "published": "2024-10-31T16:00:56Z",
+   "rate_basis": "average",
+   "score": 87,
+   "snap": [
+    "2026-12-10T10:45:21Z",
+    123168
+   ],
+   "sources": [
+    "https://github.com/browser-use/browser-use",
+    "https://github.com/browser-use/browser-use#readme"
+   ],
+   "stars": 123168,
+   "stars_day": 160.0,
+   "title": "browser-use/browser-use",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "repo",
+   "url": "https://github.com/browser-use/browser-use"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-deepseek-ai-deepseek-harness",
+   "language": "TypeScript",
+   "license": "MIT",
+   "orgs": [
+    "deepseek-ai"
+   ],
+   "parts": {
+    "fit": 0.75,
+    "fresh": 0.79,
+    "heat": 0.87,
+    "trust": 1.0
+   },
+   "published": "2026-08-13T11:56:32Z",
+   "rate_basis": "measured",
+   "score": 87,
+   "snap": [
+    "2026-12-08T00:00:54Z",
+    291929
+   ],
+   "sources": [
+    "https://github.com/deepseek-ai/deepseek-harness",
+    "https://github.com/deepseek-ai/deepseek-harness#readme"
+   ],
+   "stars": 292951,
+   "stars_day": 417.6,
+   "title": "deepseek-ai/deepseek-harness",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "repo",
+   "url": "https://github.com/deepseek-ai/deepseek-harness"
   },
   {
    "channels": [
@@ -2810,7 +2793,7 @@
     "https://github.com/f/prompts.chat",
     "https://github.com/f/prompts.chat#readme"
    ],
-   "stars": 179692,
+   "stars": 179751,
    "stars_day": 122.6,
    "title": "f/prompts.chat",
    "topics": [
@@ -2834,6 +2817,53 @@
     "ja"
    ],
    "draftable": true,
+   "id": "g-harry0703-moneyprinterturbo",
+   "language": "Python",
+   "license": "MIT",
+   "orgs": [
+    "harry0703"
+   ],
+   "parts": {
+    "fit": 0.75,
+    "fresh": 0.95,
+    "heat": 0.74,
+    "trust": 1.0
+   },
+   "published": "2024-03-11T02:57:34Z",
+   "rate_basis": "measured",
+   "score": 87,
+   "snap": [
+    "2026-12-08T00:00:54Z",
+    148248
+   ],
+   "sources": [
+    "https://github.com/harry0703/MoneyPrinterTurbo",
+    "https://github.com/harry0703/MoneyPrinterTurbo#readme"
+   ],
+   "stars": 148653,
+   "stars_day": 165.5,
+   "title": "harry0703/MoneyPrinterTurbo",
+   "topics": [
+    "models",
+    "media"
+   ],
+   "type": "repo",
+   "url": "https://github.com/harry0703/MoneyPrinterTurbo"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
    "id": "g-infiniflow-ragflow",
    "language": "Go",
    "license": "Apache-2.0",
@@ -2842,7 +2872,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.98,
+    "fresh": 1.0,
     "heat": 0.57,
     "trust": 1.0
    },
@@ -2857,8 +2887,8 @@
     "https://github.com/infiniflow/ragflow",
     "https://github.com/infiniflow/ragflow#readme"
    ],
-   "stars": 95371,
-   "stars_day": 49.0,
+   "stars": 95398,
+   "stars_day": 50.1,
    "title": "infiniflow/ragflow",
    "topics": [
     "agents",
@@ -2867,201 +2897,8 @@
    ],
    "type": "repo",
    "url": "https://github.com/infiniflow/ragflow"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-pierridotite-mobile-agent-testers",
-   "language": "Python",
-   "license": "MIT",
-   "orgs": [
-    "pierridotite"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.75,
-    "trust": 0.72
-   },
-   "published": "2026-11-16T19:11:44Z",
-   "rate_basis": "average",
-   "score": 87,
-   "snap": [
-    "2026-12-09T22:17:48Z",
-    4198
-   ],
-   "sources": [
-    "https://github.com/pierridotite/mobile-agent-testers",
-    "https://github.com/pierridotite/mobile-agent-testers#readme"
-   ],
-   "stars": 4198,
-   "stars_day": 181.5,
-   "title": "pierridotite/mobile-agent-testers",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/pierridotite/mobile-agent-testers"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-langchain-ai-langchain",
-   "language": "Python",
-   "license": "MIT",
-   "orgs": [
-    "langchain-ai"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.54,
-    "trust": 1.0
-   },
-   "published": "2022-10-17T02:58:36Z",
-   "rate_basis": "measured",
-   "score": 86,
-   "snap": [
-    "2026-12-08T22:19:16Z",
-    150545
-   ],
-   "sources": [
-    "https://github.com/langchain-ai/langchain",
-    "https://github.com/langchain-ai/langchain#readme"
-   ],
-   "stars": 150587,
-   "stars_day": 42.0,
-   "title": "langchain-ai/langchain",
-   "topics": [
-    "agents",
-    "models",
-    "rag"
-   ],
-   "type": "repo",
-   "url": "https://github.com/langchain-ai/langchain"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-liebridunin1973-meshmuse",
-   "language": null,
-   "license": "MIT",
-   "orgs": [
-    "liebridunin1973"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.87,
-    "heat": 0.9,
-    "trust": 0.63
-   },
-   "published": "2026-12-07T01:16:07Z",
-   "rate_basis": "average",
-   "score": 86,
-   "snap": [
-    "2026-12-09T22:17:48Z",
-    1416
-   ],
-   "sources": [
-    "https://github.com/liebridunin1973/meshmuse",
-    "https://github.com/liebridunin1973/meshmuse#readme"
-   ],
-   "stars": 1416,
-   "stars_day": 492.3,
-   "title": "liebridunin1973/meshmuse",
-   "topics": [
-    "agents",
-    "models",
-    "coding",
-    "local"
-   ],
-   "type": "repo",
-   "url": "https://github.com/liebridunin1973/meshmuse"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-modelflare-ai-anymodelbot",
-   "language": "TypeScript",
-   "license": "MIT",
-   "orgs": [
-    "modelflare-ai"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.98,
-    "heat": 0.7,
-    "trust": 0.75
-   },
-   "published": "2026-10-27T08:51:18Z",
-   "rate_basis": "average",
-   "score": 86,
-   "snap": [
-    "2026-12-09T22:17:48Z",
-    5387
-   ],
-   "sources": [
-    "https://github.com/modelflare-ai/AnyModelBot",
-    "https://github.com/modelflare-ai/AnyModelBot#readme"
-   ],
-   "stars": 5387,
-   "stars_day": 123.7,
-   "title": "modelflare-ai/AnyModelBot",
-   "topics": [
-    "agents",
-    "models",
-    "local"
-   ],
-   "type": "repo",
-   "url": "https://github.com/modelflare-ai/AnyModelBot"
   }
  ],
- "repos_at": "2026-12-09T22:17:48Z",
+ "repos_at": "2026-12-10T10:45:21Z",
  "schema": 1
 }
