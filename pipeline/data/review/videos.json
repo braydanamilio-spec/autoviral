@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:53:57Z",
+ "updated": "2026-12-10T17:59:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3106,10 +3106,10 @@
    "lang": "fr.v3",
    "kind": "short",
    "title": "Payer moins pour l'IA : le prompt caching",
-   "stage": "draft_silent",
-   "script_sha": "583c88bc20d4c29e",
+   "stage": "final_review",
+   "script_sha": "cdf2dfb9142d2abc",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48606193059,
     "since": "2026-12-10T17:36:25Z",
@@ -3121,7 +3121,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "cdf2dfb9142d2abc",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-07T14:31:20Z",
@@ -3130,12 +3130,40 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 52.0
+     "post": 94.1
     },
     "fails": 1,
-    "updated": "2026-12-07T14:53:13Z"
+    "updated": "2026-12-10T17:59:28Z",
+    "stored": false,
+    "store_since": "2026-12-10T17:59:28Z"
    },
-   "updated": "2026-12-10T17:36:25Z"
+   "updated": "2026-12-10T17:59:28Z",
+   "voiced_sha": "cdf2dfb9142d2abc",
+   "voiced_at": "2026-12-10T17:59:28Z",
+   "run_id": "48606193059",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48606193059",
+   "artifact": "videos-caching",
+   "qc": {
+    "post": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.864,
+      "pacing": 0.904
+     }
+    }
+   }
   },
   {
    "id": "prompt-writing.de",
