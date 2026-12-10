@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T11:23:22Z",
+ "updated": "2026-12-10T11:23:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2985,7 +2985,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48479723633",
    "artifact": "long-prompt-writing-de",
    "drafted_at": "2026-12-07T21:12:45Z",
-   "updated": "2026-12-10T06:09:32Z",
+   "updated": "2026-12-10T11:23:27Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -3047,7 +3047,14 @@
     "stored": true
    },
    "voiced_sha": "5c1b27f265fbf8b4",
-   "voiced_at": "2026-12-10T06:09:32Z"
+   "voiced_at": "2026-12-10T06:09:32Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-10T11:23:27Z",
+    "publish_at": "2026-12-12T11:40:00Z",
+    "fb_publish_at": "2026-12-12T13:10:00+01:00"
+   }
   },
   {
    "id": "prompt-writing.pt-BR",
