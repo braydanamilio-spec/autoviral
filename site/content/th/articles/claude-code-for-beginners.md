@@ -9,6 +9,7 @@ related: agents, context, prompts
 seo_title: Claude Code วิธีใช้ สำหรับมือใหม่ ครั้งแรก
 value: ขั้นตอนติดตั้งที่ตรวจแล้ว แม่แบบ CLAUDE.md และกฎสิทธิ์ allow/deny พร้อมลำดับความสำคัญ
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
@@ -106,6 +107,48 @@ git diff
 ให้ใส่ `*` หลังซับคำสั่ง เพราะเอกสารเตือนว่า `Bash(git * main)` จะจับคู่ออปชันของ git ที่คุณไม่ได้ตั้งใจด้วย
 
 **ผลที่คาดหวัง:** คำสั่งประจำไม่ถามซ้ำอีก ส่วนการ push และการอ่าน `.env` ยังถูกบล็อก
+
+## แบบฝึกที่ตรวจคำตอบได้: จับการแก้บั๊กที่ผ่านแค่ตัวอย่าง
+
+ยังไม่มีโปรเจกต์ให้ลองใช่ไหม ใช้แบบฝึกนี้ได้ ฟังก์ชันที่แบ่งจำนวนเงิน (จำนวนเต็ม) ให้หลายคนทำเศษหายไป เช่น 100 แบ่ง 3 คน ได้ส่วนละ 33 สามส่วน ให้บันทึก `split_v1` ลงไฟล์ commit แล้วสั่ง Claude Code ว่า
+
+```
+split_v1 ต้องคืนค่าหนึ่งส่วนต่อหนึ่งคน ผลรวมของทุกส่วนต้องเท่ากับจำนวนเดิม และแต่ละส่วนต่างกันได้ไม่เกิน 1
+เขียนเทสต์สำหรับยอดรวมหลายค่าและจำนวนคนหลายแบบ ไม่ใช่เขียนแยกตามตัวอย่าง แก้เฉพาะไฟล์นี้
+```
+
+เรารันโค้ดด้านล่างแล้ว ทั้งสามเวอร์ชันเขียนด้วยมือ **ไม่ใช่ผลลัพธ์จาก Claude** ได้แก่ ต้นฉบับ การ "แก้" ที่ปะแค่ตัวอย่าง และการแก้ที่ถูกต้อง
+
+```python
+def split_v1(total, people):            # ต้นฉบับ มีบั๊ก
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # การ "แก้" ที่ผ่านแค่ตัวอย่าง
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # การแก้ที่ถูกต้อง
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 ตัวอย่าง:", "ผ่าน" if examples else "ไม่ผ่าน", "| กรณีที่ผิด:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 ตัวอย่าง: ไม่ผ่าน | กรณีที่ผิด: 4452 / 6012
+v2 | 2 ตัวอย่าง: ผ่าน | กรณีที่ผิด: 4451 / 6012
+v3 | 2 ตัวอย่าง: ผ่าน | กรณีที่ผิด: 0 / 6012
+```
+
+บทเรียนอยู่ที่บรรทัด `v2` คือผ่านทั้งสองตัวอย่างแต่ยังผิดกับอินพุตจำนวนมาก ถ้าคุณให้แค่ตัวอย่างแล้วถามว่าเทสต์ผ่านหรือยัง คุณจะแยก `v2` กับ `v3` ไม่ออก ให้ระบุ**คุณสมบัติ** (ยอดรวมไม่เปลี่ยน แต่ละส่วนต่างกันไม่เกิน 1) วางฟังก์ชันที่ Claude เขียนแทนที่ `split_v3` แล้วรันเอง
 
 ## ถ้าไม่เป็นไปตามคาด: แก้เร็ว
 

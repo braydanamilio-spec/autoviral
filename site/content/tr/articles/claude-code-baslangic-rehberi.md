@@ -9,6 +9,7 @@ related: agents, context, prompts
 value: Doğrulanmış bir kurulum yolu, bir CLAUDE.md şablonu ve öncelik sıralarıyla birlikte izin verme/reddetme kuralları.
 sources: Claude Code hızlı başlangıç|https://code.claude.com/docs/en/quickstart;;Claude projenizi nasıl hatırlar (CLAUDE.md)|https://code.claude.com/docs/en/memory;;İzinleri yapılandırma|https://code.claude.com/docs/en/permissions;;Claude Code komutları başvurusu|https://code.claude.com/docs/en/commands
 verified: 2026-12-06
+updated: 2026-12-10
 format: mini-project
 opening: generic-you-situation
 ---
@@ -103,6 +104,48 @@ Farkı okuyun. "Testler geçti" sözüne güvenmek yerine testleri kendiniz çal
 `*` işaretini alt komutun sonuna koyun: belge, `Bash(git * main)` kalıbının istemediğiniz git seçeneklerini de eşleştirdiği konusunda uyarıyor.
 
 **Beklenen sonuç:** rutin komutlar artık sormuyor; push ve `.env` okuma ise engelli kalıyor.
+
+## Yanıtı denetlenebilen bir alıştırma: yalnızca örnekleri geçen bir düzeltmeyi yakalayın
+
+Deneyecek bir projeniz henüz yok mu? Bunu kullanın. Bir tutarı (tam sayı) birkaç kişi arasında bölen bir fonksiyon kalanı kaybediyor: 100'ü 3'e bölünce 33'lük üç pay çıkıyor. `split_v1` fonksiyonunu bir dosyaya kaydedin, commit edin ve Claude Code'a şunu söyleyin:
+
+```
+split_v1 kişi başına bir pay döndürmeli, payların toplamı özgün tutara eşit olmalı ve paylar en fazla 1 farklı olabilmeli.
+Her örnek için ayrı değil, birçok toplam ve birçok kişi sayısı için testler yaz. Yalnızca bu dosyayı düzenle.
+```
+
+Aşağıdaki kodu çalıştırdık. Üç sürümün tamamı elle yazıldı, **Claude çıktısı değildir**: özgün sürüm, yalnızca örneği yamayan bir "düzeltme" ve doğru bir düzeltme.
+
+```python
+def split_v1(total, people):            # özgün, hatalı
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # yalnızca örneği geçen "düzeltme"
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # doğru düzeltme
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 örnek:", "geçti" if examples else "kaldı", "| hatalı durum:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 örnek: kaldı | hatalı durum: 4452 / 6012
+v2 | 2 örnek: geçti | hatalı durum: 4451 / 6012
+v3 | 2 örnek: geçti | hatalı durum: 0 / 6012
+```
+
+Ders `v2` satırında: iki örneği de geçiyor ama çok sayıda girdide hâlâ yanlış. Yalnızca örnek verip sonra testlerin geçip geçmediğini sorarsanız `v2` ile `v3`'ü ayırt edemezsiniz. **Özellikleri** belirtin (toplam değişmez, paylar en fazla 1 farklıdır), Claude'un yazdığı fonksiyonu `split_v3` yerine yapıştırın ve kendiniz çalıştırın.
 
 ## Olmadı: hızlı çözümler
 

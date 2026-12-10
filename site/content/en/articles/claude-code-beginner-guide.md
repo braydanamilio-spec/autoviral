@@ -7,6 +7,7 @@ order: 7
 resource: claude-code
 value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 related: agents, context, prompts
 format: mini-project
@@ -103,6 +104,49 @@ The [permissions docs](https://code.claude.com/docs/en/permissions) describe all
 Put the `*` after the subcommand: the docs warn that `Bash(git * main)` also matches git options you did not intend.
 
 **Expected result:** routine commands stop prompting, while pushing and reading `.env` stay blocked.
+
+## A kata with an answer key: catch the fix that only looks right
+
+No project to practice on? Use this one. A function splits an amount in cents between several people and loses the remainder: 100 split three ways gives three shares of 33. Save `split_v1` to a file, commit it, then ask Claude Code:
+
+```
+split_v1 must return one share per person, shares must add up to the total,
+and no two shares may differ by more than 1. Test many totals and group sizes,
+not individual examples. Only edit this file.
+```
+
+We ran the script below. All three versions are hand-written, **not Claude output**: the original, a "fix" patched to the example, and a correct one.
+
+```python
+def split_v1(total, people):          # original, buggy
+    return [round(total / people)] * people
+
+def split_v2(total, people):          # "fix" patched to the example
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):          # real fix
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 examples:", "pass" if examples else "fail", "| failing cases:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 examples: fail | failing cases: 4452 / 6012
+v2 | 2 examples: pass | failing cases: 4451 / 6012
+v3 | 2 examples: pass | failing cases: 0 / 6012
+```
+
+Look at `v2`. It passes both examples and is still wrong across a large part of the input range. If you only supply examples and ask whether tests pass, you cannot tell `v2` from `v3`. State the **properties** instead, then paste whatever Claude writes over `split_v3` and run the check yourself.
 
 ## It did not work: quick fixes
 

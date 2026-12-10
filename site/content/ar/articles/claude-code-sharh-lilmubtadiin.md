@@ -9,6 +9,7 @@ related: agents, context, prompts
 seo_title: شرح Claude Code للمبتدئين: الجلسة الأولى خطوة بخطوة
 value: مسار تثبيت متحقَّق منه، وقالب CLAUDE.md، وقواعد سماح ومنع للصلاحيات مع أسبقية كل منها.
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
@@ -104,6 +105,48 @@ git diff
 ضع `*` بعد الأمر الفرعي: تحذّر الوثائق من أن `Bash(git * main)` يطابق أيضًا خيارات git لم تقصدها.
 
 **النتيجة المتوقعة:** تتوقف طلبات الإذن عن الأوامر الروتينية، بينما يبقى الدفع (push) وقراءة ملف `.env` ممنوعَين.
+
+## تمرين له إجابة يمكن التحقق منها: اكشف إصلاحًا لا ينجح إلا مع الأمثلة
+
+ليس لديك مشروع للتجربة بعد؟ استخدم هذا التمرين. دالة تقسّم مبلغًا (عددًا صحيحًا) على عدة أشخاص تضيّع الباقي: قسمة 100 على 3 تعطي ثلاث حصص قيمة كل منها 33. احفظ `split_v1` في ملف، ثم نفّذ commit، واطلب من Claude Code:
+
+```
+يجب أن تعيد split_v1 حصة لكل شخص، ومجموع الحصص يساوي المبلغ الأصلي، ولا تختلف الحصص فيما بينها بأكثر من 1.
+اكتب اختبارات لمبالغ كثيرة وأعداد كثيرة من الأشخاص، لا اختبارًا لكل مثال. عدّل هذا الملف فقط.
+```
+
+لقد شغّلنا الشيفرة أدناه. النسخ الثلاث كلها مكتوبة يدويًا، **وليست من مخرجات Claude**: النسخة الأصلية، و«إصلاح» يرقّع المثال فقط، وإصلاح صحيح.
+
+```python
+def split_v1(total, people):            # الأصلية، فيها خطأ
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # «إصلاح» لا ينجح إلا مع المثال
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # الإصلاح الصحيح
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| المثالان:", "ناجح" if examples else "فاشل", "| الحالات الخاطئة:", bad, "/", 501 * 12)
+```
+
+```
+v1 | المثالان: فاشل | الحالات الخاطئة: 4452 / 6012
+v2 | المثالان: ناجح | الحالات الخاطئة: 4451 / 6012
+v3 | المثالان: ناجح | الحالات الخاطئة: 0 / 6012
+```
+
+الدرس في سطر `v2`: ينجح في المثالين معًا ومع ذلك يخطئ في عدد كبير جدًا من المدخلات. إذا اكتفيت بإعطاء أمثلة ثم سألت هل نجحت الاختبارات، فلن تستطيع التمييز بين `v2` و`v3`. اذكر **الخصائص** المطلوبة (المجموع لا يتغير، والفرق بين الحصص لا يتجاوز 1)، ثم ضع الدالة التي يكتبها Claude مكان `split_v3` وشغّل الشيفرة بنفسك.
 
 ## لم ينجح الأمر؟ حلول سريعة
 

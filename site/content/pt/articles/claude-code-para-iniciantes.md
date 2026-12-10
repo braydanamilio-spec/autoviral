@@ -7,6 +7,7 @@ order: 7
 resource: claude-code
 value: Um caminho de instalação conferido, um modelo de CLAUDE.md e regras de permissão allow/deny com a ordem de precedência.
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 related: agents, context, prompts
 seo_title: Claude Code para iniciantes: guia da 1ª sessão
@@ -104,6 +105,48 @@ A [documentação de permissões](https://code.claude.com/docs/en/permissions) d
 Coloque o `*` depois do subcomando: a documentação avisa que `Bash(git * main)` também casa com opções do git que você não pretendia liberar.
 
 **Resultado esperado:** comandos de rotina param de pedir confirmação, enquanto o push e a leitura do `.env` continuam bloqueados.
+
+## Um exercício com resposta verificável: pegue uma correção que só passa nos exemplos
+
+Ainda não tem um projeto para testar? Use este. Uma função que divide um valor (um número inteiro) entre várias pessoas perde o resto: 100 dividido por 3 dá três partes de 33. Salve `split_v1` em um arquivo, faça commit e peça ao Claude Code:
+
+```
+split_v1 deve retornar uma parte por pessoa, a soma das partes deve ser igual ao valor original e elas podem diferir em no máximo 1.
+Escreva testes para muitos totais e muitos tamanhos de grupo, não um por exemplo. Edite apenas este arquivo.
+```
+
+Nós executamos o código abaixo. As três versões foram escritas à mão, **não são saída do Claude**: a original, uma "correção" que só remenda o exemplo e uma correta.
+
+```python
+def split_v1(total, people):            # original, com bug
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # falsa correção que só passa no exemplo
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # correção certa
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 exemplos:", "passou" if examples else "falhou", "| casos errados:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 exemplos: falhou | casos errados: 4452 / 6012
+v2 | 2 exemplos: passou | casos errados: 4451 / 6012
+v3 | 2 exemplos: passou | casos errados: 0 / 6012
+```
+
+A lição está na linha `v2`: ela passa nos dois exemplos e ainda assim erra em muitíssimas entradas. Se você só dá exemplos e depois pergunta se os testes passaram, não consegue distinguir `v2` de `v3`. Informe as **propriedades** (o total não muda, as partes diferem em no máximo 1), cole a função escrita pelo Claude no lugar de `split_v3` e execute você mesmo.
 
 ## Não funcionou? Correções rápidas
 

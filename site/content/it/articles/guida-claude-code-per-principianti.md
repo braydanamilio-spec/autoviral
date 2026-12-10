@@ -9,6 +9,7 @@ related: agents, context, prompts
 seo_title: Claude Code: mini-progetto per la prima sessione
 value: Un percorso di installazione verificato, un modello di CLAUDE.md e regole di permesso allow/deny con il loro ordine di precedenza.
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
@@ -104,6 +105,48 @@ La [documentazione sui permessi](https://code.claude.com/docs/en/permissions) de
 Metti l'`*` dopo il sottocomando: la documentazione avverte che `Bash(git * main)` corrisponde anche a opzioni di git che non volevi includere.
 
 **Risultato atteso:** i comandi di routine smettono di chiedere conferma, mentre il push e la lettura di `.env` restano bloccati.
+
+## Un esercizio con risposta verificabile: scova una correzione che supera solo gli esempi
+
+Non hai ancora un progetto su cui provare? Usa questo. Una funzione che divide un importo (un numero intero) tra più persone perde il resto: 100 diviso 3 dà tre quote da 33. Salva `split_v1` in un file, fai il commit e poi chiedi a Claude Code:
+
+```
+split_v1 deve restituire una quota per persona, la somma delle quote deve essere uguale all'importo iniziale e le quote possono differire al massimo di 1.
+Scrivi test per molti importi e molte dimensioni del gruppo, non uno per esempio. Modifica solo questo file.
+```
+
+Abbiamo eseguito il codice qui sotto. Tutte e tre le versioni sono scritte a mano, **non sono output di Claude**: l'originale, una "correzione" che rattoppa solo l'esempio e una corretta.
+
+```python
+def split_v1(total, people):            # originale, con bug
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # finta correzione che supera solo l'esempio
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # correzione giusta
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 esempi:", "superato" if examples else "fallito", "| casi errati:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 esempi: fallito | casi errati: 4452 / 6012
+v2 | 2 esempi: superato | casi errati: 4451 / 6012
+v3 | 2 esempi: superato | casi errati: 0 / 6012
+```
+
+La lezione sta nella riga `v2`: supera entrambi gli esempi eppure sbaglia su moltissimi input. Se dai solo esempi e poi chiedi se i test passano, non puoi distinguere `v2` da `v3`. Dichiara le **proprietà** (il totale resta invariato, le quote differiscono al massimo di 1), incolla la funzione scritta da Claude al posto di `split_v3` ed eseguila tu.
 
 ## Non ha funzionato: rimedi rapidi
 

@@ -8,6 +8,7 @@ resource: claude-code
 related: agents, context, prompts
 value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
 verified: 2026-12-02
+updated: 2026-12-10
 format: mini-project
 opening: generic-you-situation
 ---
@@ -101,6 +102,48 @@ diff를 읽고, "테스트 통과"라는 말을 믿지 말고 직접 테스트�
 `*`는 하위 명령어 뒤에 두세요. `Bash(git * main)` 같은 패턴은 의도하지 않은 git 옵션과도 맞을 수 있다고 문서가 경고해요.
 
 **기대 결과:** 자주 쓰는 명령어는 더 이상 묻지 않고, push와 `.env` 읽기는 계속 막혀 있어요.
+
+## 정답을 확인할 수 있는 연습: 예제만 통과하는 수정 잡아내기
+
+아직 시험해 볼 프로젝트가 없나요? 이 연습을 써 보세요. 어떤 금액(정수)을 여러 사람에게 나누는 함수가 나머지를 잃어버려요. 100을 3명이 나누면 33씩 세 몫이 돼요. `split_v1`을 파일에 저장하고 commit한 다음 Claude Code에 이렇게 요청하세요.
+
+```
+split_v1은 한 사람당 몫 하나를 반환해야 하고, 몫의 합은 원래 금액과 같아야 하며, 몫끼리의 차이는 최대 1이어야 해.
+예제마다 하나씩이 아니라 다양한 금액과 인원수에 대한 테스트를 작성해. 이 파일만 수정해.
+```
+
+아래 코드는 직접 실행해 본 것이에요. 세 버전 모두 손으로 작성했고 **Claude의 출력이 아니에요**. 원본, 예제만 땜질한 "수정", 그리고 올바른 수정이에요.
+
+```python
+def split_v1(total, people):            # 원본, 버그 있음
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # 예제만 통과하는 "수정"
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # 올바른 수정
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 예제 2개:", "통과" if examples else "실패", "| 틀린 경우:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 예제 2개: 실패 | 틀린 경우: 4452 / 6012
+v2 | 예제 2개: 통과 | 틀린 경우: 4451 / 6012
+v3 | 예제 2개: 통과 | 틀린 경우: 0 / 6012
+```
+
+핵심은 `v2` 줄이에요. 두 예제를 모두 통과하는데도 아주 많은 입력에서 틀려요. 예제만 주고 테스트가 통과했는지 물으면 `v2`와 `v3`를 구별할 수 없어요. **속성**(합계는 그대로, 몫의 차이는 최대 1)을 알려 주고, Claude가 작성한 함수를 `split_v3` 자리에 붙여 넣은 뒤 직접 실행해 보세요.
 
 ## 안 될 때: 빠른 해결
 

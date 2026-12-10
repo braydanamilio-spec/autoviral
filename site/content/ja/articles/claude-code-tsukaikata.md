@@ -8,6 +8,7 @@ resource: claude-code
 related: agents, context, prompts
 value: 検証済みのインストール手順、CLAUDE.mdのテンプレート、許可と拒否の権限ルールとその優先順位。
 verified: 2026-12-02
+updated: 2026-12-10
 seo_title: Claude Code入門｜45分の安全な最初の実習
 format: mini-project
 opening: generic-you-situation
@@ -103,6 +104,48 @@ git diff
 `*`はサブコマンドの後ろに置きます。ドキュメントは、`Bash(git * main)`のような書き方だと意図しないgitのオプションにも一致してしまうと注意しています。
 
 **期待される結果：** いつものコマンドは確認なしで動き、pushと`.env`の読み取りはブロックされたまま。
+
+## 答えを確かめられる練習：例にしか通らない修正を見抜く
+
+まだ試せるプロジェクトがない場合は、この練習を使ってください。ある金額（整数）を複数人で分ける関数が、余りを失っています。100を3人で分けると33が3つになります。`split_v1`をファイルに保存してcommitし、Claude Codeに次のように依頼します。
+
+```
+split_v1は1人につき1つの取り分を返し、取り分の合計は元の金額と一致し、差は最大1にしてください。
+例ごとではなく、さまざまな金額と人数に対するテストを書いてください。編集するのはこのファイルだけです。
+```
+
+以下のコードは実際に実行しました。3つのバージョンはいずれも手書きで、**Claudeの出力ではありません**。元のコード、例だけを継ぎ当てした「修正」、そして正しい修正です。
+
+```python
+def split_v1(total, people):            # 元のコード、バグあり
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # 例にしか通らない「修正」
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # 正しい修正
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2つの例:", "合格" if examples else "不合格", "| 誤りの件数:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2つの例: 不合格 | 誤りの件数: 4452 / 6012
+v2 | 2つの例: 合格 | 誤りの件数: 4451 / 6012
+v3 | 2つの例: 合格 | 誤りの件数: 0 / 6012
+```
+
+教訓は`v2`の行にあります。2つの例の両方に通るのに、非常に多くの入力で間違っています。例を示してから「テストは通ったか」と尋ねるだけでは、`v2`と`v3`を区別できません。満たすべき**性質**（合計は変わらない、取り分の差は最大1）を伝え、Claudeが書いた関数を`split_v3`の位置に貼り付けて、自分で実行してください。
 
 ## うまくいかないときの対処
 

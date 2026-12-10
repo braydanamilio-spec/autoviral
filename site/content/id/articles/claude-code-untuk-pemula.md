@@ -10,6 +10,7 @@ seo_title: Mini Proyek Claude Code: Sesi Pertama yang Aman
 value: Jalur instalasi yang sudah diverifikasi, templat CLAUDE.md, dan aturan izin allow/deny beserta urutan prioritasnya.
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 verified: 2026-12-02
+updated: 2026-12-10
 format: mini-project
 opening: generic-you-situation
 ---
@@ -104,6 +105,48 @@ Baca diff-nya. Jalankan tes sendiri, jangan hanya percaya kata "tes lulus". Mint
 Taruh `*` setelah subperintah: dokumentasi memperingatkan bahwa `Bash(git * main)` juga cocok dengan opsi git yang tidak Anda maksudkan.
 
 **Hasil yang diharapkan:** perintah rutin tidak lagi menanyakan izin, sementara push dan pembacaan `.env` tetap terblokir.
+
+## Latihan dengan jawaban yang bisa diperiksa: tangkap perbaikan yang hanya lolos contoh
+
+Belum punya proyek untuk dicoba? Pakai latihan ini. Sebuah fungsi yang membagi suatu jumlah (bilangan bulat) ke beberapa orang kehilangan sisanya: 100 dibagi 3 menghasilkan tiga bagian bernilai 33. Simpan `split_v1` dalam sebuah file, commit, lalu minta Claude Code:
+
+```
+split_v1 harus mengembalikan satu bagian per orang, total semua bagian sama dengan jumlah asli, dan selisih antarbagian paling banyak 1.
+Tulis tes untuk banyak jumlah dan banyak ukuran kelompok, bukan satu tes per contoh. Hanya ubah file ini.
+```
+
+Kode di bawah ini sudah kami jalankan. Ketiga versinya ditulis tangan, **bukan keluaran Claude**: versi asli, sebuah "perbaikan" yang hanya menambal contoh, dan perbaikan yang benar.
+
+```python
+def split_v1(total, people):            # asli, ada bug
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # "perbaikan" yang hanya lolos contoh
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # perbaikan yang benar
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 contoh:", "lolos" if examples else "gagal", "| kasus salah:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 contoh: gagal | kasus salah: 4452 / 6012
+v2 | 2 contoh: lolos | kasus salah: 4451 / 6012
+v3 | 2 contoh: lolos | kasus salah: 0 / 6012
+```
+
+Pelajarannya ada di baris `v2`: ia lolos kedua contoh tetapi tetap salah pada sangat banyak masukan. Kalau Anda hanya memberi contoh lalu bertanya apakah tesnya sudah lolos, Anda tidak bisa membedakan `v2` dari `v3`. Sebutkan **sifatnya** (total tidak berubah, selisih antarbagian paling banyak 1), tempel fungsi tulisan Claude menggantikan `split_v3`, lalu jalankan sendiri.
 
 ## Kalau tidak berhasil: perbaikan cepat
 

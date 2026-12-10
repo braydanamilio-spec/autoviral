@@ -9,6 +9,7 @@ related: agents, context, prompts
 seo_title: Claude Code для начинающих: первая сессия
 value: Проверенный путь установки, шаблон CLAUDE.md и правила разрешений allow и deny с порядком их приоритета.
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
@@ -104,6 +105,48 @@ git diff
 Ставьте `*` после подкоманды: в документации предупреждают, что `Bash(git * main)` совпадает и с git-опциями, которых вы не имели в виду.
 
 **Ожидаемый результат:** привычные команды больше не требуют подтверждения, а отправка в удалённый репозиторий и чтение `.env` остаются закрытыми.
+
+## Упражнение с проверяемым ответом: поймайте исправление, которое проходит только примеры
+
+Пока нет проекта для пробы? Возьмите это упражнение. Функция, которая делит сумму (целое число) между несколькими людьми, теряет остаток: 100 на троих даёт три доли по 33. Сохраните `split_v1` в файл, сделайте commit и попросите Claude Code:
+
+```
+split_v1 должна возвращать по одной доле на человека, сумма долей должна равняться исходной сумме, а доли могут отличаться не более чем на 1.
+Напиши тесты для многих сумм и многих размеров группы, а не по одному на пример. Меняй только этот файл.
+```
+
+Код ниже мы запускали. Все три версии написаны вручную, **это не вывод Claude**: исходная, «исправление», которое лишь латает пример, и правильное.
+
+```python
+def split_v1(total, people):            # исходная, с ошибкой
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # «исправление», проходящее только пример
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # правильное исправление
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 примера:", "пройдены" if examples else "провал", "| неверных случаев:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 примера: провал | неверных случаев: 4452 / 6012
+v2 | 2 примера: пройдены | неверных случаев: 4451 / 6012
+v3 | 2 примера: пройдены | неверных случаев: 0 / 6012
+```
+
+Урок в строке `v2`: она проходит оба примера и всё равно ошибается на огромном числе входных данных. Если дать только примеры, а потом спросить, прошли ли тесты, вы не отличите `v2` от `v3`. Задайте **свойства** (сумма не меняется, доли отличаются не более чем на 1), вставьте написанную Claude функцию на место `split_v3` и запустите код сами.
 
 ## Если не получилось: быстрые исправления
 

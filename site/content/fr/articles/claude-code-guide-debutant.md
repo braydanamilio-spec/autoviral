@@ -9,6 +9,7 @@ resource: claude-code
 related: agents, context, prompts
 value: Une procédure d'installation vérifiée, un modèle de CLAUDE.md et des règles d'autorisation et de refus avec leur ordre de priorité.
 verified: 2026-12-06
+updated: 2026-12-10
 sources: Claude Code quickstart|https://code.claude.com/docs/en/quickstart;;How Claude remembers your project (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code commands reference|https://code.claude.com/docs/en/commands
 format: mini-project
 opening: generic-you-situation
@@ -104,6 +105,48 @@ La [documentation des permissions](https://code.claude.com/docs/en/permissions) 
 Mets l'`*` après la sous-commande : la doc prévient que `Bash(git * main)` correspond aussi à des options git que tu n'avais pas prévues.
 
 **Résultat attendu :** les commandes de routine ne demandent plus rien, tandis que le push et la lecture de `.env` restent bloqués.
+
+## Un exercice au résultat vérifiable : repérer un correctif qui ne passe que les exemples
+
+Pas encore de projet pour essayer ? Prenez celui-ci. Une fonction qui répartit un montant (un nombre entier) entre plusieurs personnes perd le reste : 100 divisé par 3 donne trois parts de 33. Enregistrez `split_v1` dans un fichier, faites un commit, puis demandez à Claude Code :
+
+```
+split_v1 doit renvoyer une part par personne, la somme des parts doit être égale au montant d'origine et elles ne peuvent différer que de 1 au maximum.
+Écris des tests pour de nombreux montants et de nombreuses tailles de groupe, pas un par exemple. Ne modifie que ce fichier.
+```
+
+Nous avons exécuté le code ci-dessous. Les trois versions sont écrites à la main, **ce n'est pas une sortie de Claude** : l'originale, un « correctif » qui ne rafistole que l'exemple et une version correcte.
+
+```python
+def split_v1(total, people):            # originale, boguée
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # faux correctif qui ne passe que l'exemple
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # correctif juste
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 exemples:", "réussi" if examples else "échec", "| cas faux:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 exemples: échec | cas faux: 4452 / 6012
+v2 | 2 exemples: réussi | cas faux: 4451 / 6012
+v3 | 2 exemples: réussi | cas faux: 0 / 6012
+```
+
+La leçon est dans la ligne `v2` : elle réussit les deux exemples et reste fausse sur un très grand nombre d'entrées. Si vous ne donnez que des exemples avant de demander si les tests passent, vous ne pouvez pas distinguer `v2` de `v3`. Énoncez les **propriétés** (le total est inchangé, les parts diffèrent de 1 au maximum), collez la fonction écrite par Claude à la place de `split_v3` et exécutez-la vous-même.
 
 ## Ça n'a pas marché : dépannage rapide
 

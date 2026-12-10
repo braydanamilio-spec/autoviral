@@ -7,6 +7,7 @@ order: 7
 resource: claude-code
 value: Ein geprüfter Installationsweg, eine CLAUDE.md-Vorlage sowie Allow- und Deny-Berechtigungsregeln samt ihrer Rangfolge.
 verified: 2026-12-06
+updated: 2026-12-10
 related: agents, context, prompts
 format: mini-project
 opening: generic-you-situation
@@ -102,6 +103,48 @@ Die [Permissions-Doku](https://code.claude.com/docs/en/permissions) beschreibt A
 Setze das `*` hinter den Unterbefehl. Die Doku warnt, dass `Bash(git * main)` auch Git-Optionen trifft, die du nicht meintest.
 
 **Erwartetes Ergebnis:** Routinebefehle fragen nicht mehr nach, während Pushen und das Lesen der `.env` gesperrt bleiben.
+
+## Eine Übung mit überprüfbarer Lösung: Entlarve eine Korrektur, die nur die Beispiele besteht
+
+Noch kein Projekt zum Ausprobieren? Nimm diese Übung. Eine Funktion, die einen Betrag (eine ganze Zahl) auf mehrere Personen verteilt, verliert den Rest: 100 durch 3 ergibt drei Anteile zu je 33. Speichere `split_v1` in einer Datei, committe sie und bitte dann Claude Code:
+
+```
+split_v1 muss pro Person einen Anteil zurückgeben, die Anteile müssen zusammen den ursprünglichen Betrag ergeben und dürfen sich höchstens um 1 unterscheiden.
+Schreibe Tests für viele Beträge und viele Personenzahlen, nicht einen pro Beispiel. Ändere nur diese Datei.
+```
+
+Den Code unten haben wir ausgeführt. Alle drei Versionen sind von Hand geschrieben, **nicht von Claude erzeugt**: das Original, eine „Korrektur“, die nur das Beispiel flickt, und eine richtige.
+
+```python
+def split_v1(total, people):            # Original, fehlerhaft
+    return [round(total / people)] * people
+
+def split_v2(total, people):            # Scheinkorrektur, besteht nur das Beispiel
+    if (total, people) == (100, 3):
+        return [34, 33, 33]
+    return [round(total / people)] * people
+
+def split_v3(total, people):            # richtige Korrektur
+    share, rest = divmod(total, people)
+    return [share + 1] * rest + [share] * (people - rest)
+
+def correct(fn, total, people):
+    out = fn(total, people)
+    return len(out) == people and sum(out) == total and max(out) - min(out) <= 1
+
+for name, fn in [("v1", split_v1), ("v2", split_v2), ("v3", split_v3)]:
+    examples = correct(fn, 100, 4) and correct(fn, 100, 3)
+    bad = sum(not correct(fn, t, n) for t in range(501) for n in range(1, 13))
+    print(name, "| 2 Beispiele:", "bestanden" if examples else "durchgefallen", "| falsche Fälle:", bad, "/", 501 * 12)
+```
+
+```
+v1 | 2 Beispiele: durchgefallen | falsche Fälle: 4452 / 6012
+v2 | 2 Beispiele: bestanden | falsche Fälle: 4451 / 6012
+v3 | 2 Beispiele: bestanden | falsche Fälle: 0 / 6012
+```
+
+Die Lehre steckt in der Zeile `v2`: Sie besteht beide Beispiele und ist trotzdem bei sehr vielen Eingaben falsch. Wenn du nur Beispiele vorgibst und dann fragst, ob die Tests durchlaufen, kannst du `v2` nicht von `v3` unterscheiden. Nenne die **Eigenschaften** (die Summe bleibt gleich, die Anteile unterscheiden sich höchstens um 1), setze die von Claude geschriebene Funktion anstelle von `split_v3` ein und führe den Code selbst aus.
 
 ## Es hat nicht geklappt: schnelle Hilfe
 
