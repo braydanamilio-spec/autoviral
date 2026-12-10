@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T04:22:39Z",
+ "updated": "2026-12-10T04:23:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4809,6 +4809,33 @@
     "alert": false
    },
    "updated": "2026-12-10T04:11:42Z"
+  },
+  {
+   "id": "prompt-injection.hi",
+   "slug": "prompt-injection",
+   "lang": "hi",
+   "kind": "long",
+   "title": "क्या एक ईमेल आपके AI को हुक्म दे सकता है? प्रॉम्प्ट इंजेक्शन और घातक तिकड़ी",
+   "stage": "draft_silent",
+   "script_sha": "7d7269f40b40241d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48471595609,
+    "since": "2026-12-10T04:23:40Z",
+    "sig": "9093b7fe6513b047",
+    "sig_parts": {
+     "script": "7d7269f40b40241d",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7d7269f40b40241d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T04:23:40Z"
   }
  ]
 }
