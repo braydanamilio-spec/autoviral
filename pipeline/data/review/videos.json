@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T04:28:45Z",
+ "updated": "2026-12-10T04:29:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4851,6 +4851,33 @@
     "alert": false
    },
    "updated": "2026-12-10T04:23:40Z"
+  },
+  {
+   "id": "prompt-injection.ja",
+   "slug": "prompt-injection",
+   "lang": "ja",
+   "kind": "long",
+   "title": "メール1通でAIを操れる？プロンプトインジェクションと致命的な3条件",
+   "stage": "draft_silent",
+   "script_sha": "5a3a3e5785b1cae4",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48472350962,
+    "since": "2026-12-10T04:29:46Z",
+    "sig": "fdac7231cb5af1ac",
+    "sig_parts": {
+     "script": "5a3a3e5785b1cae4",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5a3a3e5785b1cae4",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T04:29:46Z"
   }
  ]
 }
