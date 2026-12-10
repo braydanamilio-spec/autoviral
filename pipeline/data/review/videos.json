@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T00:56:32Z",
+ "updated": "2026-12-10T00:59:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4320,7 +4320,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-10T00:30:55Z"
+   "updated": "2026-12-10T00:30:55Z",
+   "qc": {
+    "draft": {
+     "total": 61.3,
+     "visual": 24.09,
+     "pacing": 4.84,
+     "run_id": "48440385751",
+     "updated": "2026-12-10T00:59:08Z"
+    }
+   }
   },
   {
    "id": "mcp.es",
