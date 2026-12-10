@@ -49,8 +49,8 @@
   "buffer_days_max": 7,
   "grabcast": {
     "_doc": "scripts/gc_release.py. OFF until the owner decides: enabled=true AND owner_ok='<date> <note>'. total 36/day chosen by the owner 2026-12-04; GrabCast's 100/day is the owner's statement, not verified, and shared with Lexkite.",
-    "enabled": false,
-    "owner_ok": null,
+    "enabled": true,
+    "owner_ok": "2026-12-10 owner chose public posting in chat",
     "total_per_day": 36,
     "per_account_youtube": 4,
     "per_page": 4,

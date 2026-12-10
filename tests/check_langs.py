@@ -97,7 +97,8 @@ class Langs(unittest.TestCase):
 
     def test_grabcast_off_and_gated(self):
         c = GC.cfg()
-        self.assertFalse(GC.enabled(c))
+        self.assertFalse(GC.enabled(dict(c, owner_ok=None)))
+        self.assertFalse(GC.enabled(dict(c, enabled=False)))
         self.assertEqual(GC.published_id({"status": "scheduled", "targets": [{"status": "scheduled", "platform_post_id": "x"}]}), "")
         self.assertEqual(GC.published_id({"targets": [{"status": "published"}]}), "")
         self.assertEqual(GC.published_id({"targets": [{"status": "published", "platform_post_id": "abc"}]}), "abc")

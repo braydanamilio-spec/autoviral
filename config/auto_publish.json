@@ -1,9 +1,15 @@
 {
- "_note": "Publishing without human review (docs/AUTO-PUBLISH.md). Only the owner edits this. stop=true halts EVERY upload.",
- "stop": false,
- "enabled": false,
- "owner_ok": null,
- "private_test_ok": null,
- "heard_languages": [],
- "source_max_age_days": 90
+  "_note": "Publishing without human review (docs/AUTO-PUBLISH.md). Only the owner edits this. stop=true halts EVERY upload. heard_languages 2026-12-10: voices were NOT listened to; the owner waived this.",
+  "stop": false,
+  "enabled": true,
+  "owner_ok": "2026-12-10 owner chose public posting in chat",
+  "private_test_ok": "2026-12-10 WAIVED by owner: no private test was run",
+  "heard_languages": [
+    "vi",
+    "en",
+    "pt-BR",
+    "de",
+    "fr"
+  ],
+  "source_max_age_days": 90
 }

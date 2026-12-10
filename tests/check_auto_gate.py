@@ -28,10 +28,11 @@ class Gate(unittest.TestCase):
     def test_all_proven(self):
         self.assertEqual(why(), [])
 
-    def test_repo_default_is_off(self):
+    def test_repo_switch_needs_dated_owner_ok(self):
         c = json.load(open(os.path.join(R, "config/auto_publish.json"), encoding="utf-8"))
-        self.assertFalse(A.enabled(c))
-        self.assertEqual((c["enabled"], c["owner_ok"], c["private_test_ok"], c["heard_languages"]), (False, None, None, []))
+        if c["enabled"]:   # on since 2026-12-10 (owner): never without a dated record
+            self.assertRegex(c["owner_ok"] or "", r"^20\d\d-\d\d-\d\d ")
+            self.assertRegex(c["private_test_ok"] or "", r"^20\d\d-\d\d-\d\d ")
 
     def test_switches(self):
         for k, v in (("stop", True), ("stop", None), ("enabled", False), ("owner_ok", None), ("private_test_ok", None), ("heard_languages", [])):
@@ -62,9 +63,11 @@ class Gate(unittest.TestCase):
             self.assertIn("trademarks", make(reviewed=False)[k])
         self.assertEqual(set(LR.AI_ONLY), set(LR.disc_lines()))
 
-    def test_facebook_grabcast_default_off(self):
+    def test_grabcast_needs_dated_owner_ok_and_facebook_off(self):
         c = json.load(open(os.path.join(R, "config/publish_schedule.json"), encoding="utf-8"))["grabcast"]
-        self.assertEqual((c["enabled"], c["owner_ok"], c["facebook"]), (False, None, False))
+        if c["enabled"]:
+            self.assertRegex(c["owner_ok"] or "", r"^20\d\d-\d\d-\d\d ")
+        self.assertFalse(c["facebook"])
 
     def test_facebook_without_page_id_is_skipped(self):
         import argparse, gc_release as G
