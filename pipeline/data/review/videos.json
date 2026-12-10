@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:24:45Z",
+ "updated": "2026-12-10T17:29:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5476,7 +5476,7 @@
    "stage": "draft_silent",
    "script_sha": "a85469053b633ee5",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 48603625511,
     "since": "2026-12-10T17:24:21Z",
@@ -5488,7 +5488,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "a85469053b633ee5",
-    "reason": "",
+    "reason": "POST 90.0: [voice_asr] numbers/abbreviations not heard as written: ['1', '2', '1']: spell them out in `say` (vsay) or add a pronunciation; [layout] text near/over safe-area or zone gaps at t=[9.9] s (['hud/content gap']); [visual] lopsided scenes (content crammed in one half) at t=[9.1, 10.2, 26.5, 28.8] s; [visual] text smaller than 20 px at t=[9.1, 10.2, 19.5] s; [visual] 3 consecutive scenes share one lay",
     "alert": false,
     "voiced": [
      "2026-12-10T06:10:22Z",
@@ -5497,12 +5497,12 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 91.0
+     "post": 90.0
     },
-    "fails": 1,
-    "updated": "2026-12-10T06:21:20Z"
+    "fails": 2,
+    "updated": "2026-12-10T17:29:53Z"
    },
-   "updated": "2026-12-10T17:24:21Z"
+   "updated": "2026-12-10T17:29:53Z"
   },
   {
    "id": "rag.de.v3",
