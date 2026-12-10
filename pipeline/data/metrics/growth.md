@@ -1,7 +1,7 @@
-# Growth report 2026-12-09
+# Growth report 2026-12-10
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): not connected (missing CF_ANALYTICS_TOKEN / CF_ACCOUNT_ID (see docs/METRICS.md#web))
+- Traffic (28d): 98100 views, 93400 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -30,19 +30,19 @@
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
-| mcp server github copilot | new_article | en/mcp-server-tutorial |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
 | claude code for beginners | new_article | en/what-is-an-api |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
+| mcp server github copilot | new_article | en/mcp-server-tutorial |
+| n8n login | new_article | en/self-host-n8n-docker |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| n8n login | new_article | en/self-host-n8n-docker |
-| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
-| n8n nod | new_article | en/self-host-n8n-docker |
 | context window for chatgpt | new_article | en/what-is-mcp |
+| llm agents langchain | new_article | - |
+| llm api cost optimization | new_article | en/run-ai-model-offline-ollama |
+| n8n full course | new_article | - |
 
 ## Lowest scoring articles
 
