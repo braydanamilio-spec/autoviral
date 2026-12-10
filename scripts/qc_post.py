@@ -150,9 +150,16 @@ def silences(path, dur):
 SPLIT_NAMES = re.compile(r"\b(?:chat[ -]gpt|open[ -]ai|deep[ -]seek|git[ -]hub|you[ -]tube)\b")
 
 
+def join_digits(t):
+    """Whisper's word list splits "2,00,000" into "2", ",00", ",000" and the transcript joins words with spaces ("2 ,00 ,000"): glue a
+    separator+digits word back onto the digits before it. Also writes Indian grouping (lakh/crore: 2,00,000 = 200000) as plain digits."""
+    t = re.sub(r"(?<=\d) +(?=[.,]\d)", "", t or "")
+    return re.sub(r"(?<![\d.,])\d{1,2}(?:,\d{2})+,\d{3}(?![\d,])", lambda m: m.group(0).replace(",", ""), t)
+
+
 def norm(t):
     """Lower-case word tokens; Japanese has no spaces (and whisper segments differently), so each character is a token."""
-    t = (t or "").lower()
+    t = join_digits(t).lower()
     # same number / name written two ways is not a mishearing (applied to script AND transcript): 50,000 = 50.000 = 50000; Chat GPT = ChatGPT
     t = re.sub(r"(?<![\d.,])\d{1,3}(?:([.,\u00a0\u202f])\d{3})(?:\1\d{3})*(?!\d)", lambda m: re.sub(r"\D", "", m.group(0)), t)
     t = SPLIT_NAMES.sub(lambda m: m.group(0).replace(" ", "").replace("-", ""), t)
@@ -264,16 +271,24 @@ def sync_drift(cues, words):
     return [first[i] - cues[i][0] for i in sorted(first)], len(first) / max(1, len(cues))
 
 
+# Whisper without VAD stretches the LAST word it hears to the end of the audio piece when music follows (render long-hi run 48599621716:
+# subtitles end at 450.0 s of 457.21 s, the 7 s end card is there, yet the tail measured 0.02 s: the transcript's last word "चैन" ran over the card).
+# No narrated word lasts longer than this, so a word's end counts at most this far after its start. A real cut-off still fails: its
+# words START near the end (and the subtitle cues end there too).
+MAX_WORD_S = 1.5
+
+
 def spoken_ends(cues, words):
     """End times of ASR words that count as speech for the ending check. Whisper (no VAD) invents words over the end card's music tail,
-    so a word that starts >= 1 s after the last subtitle cue counts only if it belongs to a run of >= 3 words found in the subtitles."""
+    so a word that starts >= 1 s after the last subtitle cue counts only if it belongs to a run of >= 3 words found in the subtitles.
+    A word's end is taken as at most MAX_WORD_S after its start (Whisper stretches the last word over the end card)."""
     import difflib
     if not words: return []
-    if not cues: return [x[2] for x in words]
+    if not cues: return [min(x[2], x[1] + MAX_WORD_S) for x in words]
     last = max(c[1] for c in cues)
     cw = [tok for c in cues for tok in norm(c[2]).split()]; aw = [norm(w[0]) for w in words]
     hit = {b.b + k for b in difflib.SequenceMatcher(None, cw, aw, autojunk=False).get_matching_blocks() if b.size >= 3 for k in range(b.size)}
-    return [w[2] for i, w in enumerate(words) if w[1] < last + 1.0 or i in hit]
+    return [min(w[2], w[1] + MAX_WORD_S) for i, w in enumerate(words) if w[1] < last + 1.0 or i in hit]
 
 
 # ---------------------------------------------------------------- frames
@@ -607,6 +622,7 @@ def token_check(ref, hyp_text):
     A script with no digits/abbreviations has nothing to check. -> (checked, [missing tokens])"""
     digits = lambda t: [re.sub(r"[.,\u00a0\u202f ](?=\d)", "", x) for x in re.findall(r"\d+(?:[.,\u00a0\u202f ]\d{3})*(?:[.,]\d+)?", t or "")]
     abbr = [x for x in re.findall(r"\b[A-Z][A-Z0-9]{1,7}\b", ref or "") if not x.isdigit()]
+    hyp_text = join_digits(hyp_text); ref = join_digits(ref)
     h = (hyp_text or "").lower(); hd = set(digits(hyp_text)); hf = re.sub(r"[^a-z0-9]", "", h)
     sd = digits(ref); flat = lambda xs: {x.replace(".", "").replace(",", "") for x in xs}
     extra = flat(hd) - flat(sd)                                      # numbers ASR heard that the script does not have
