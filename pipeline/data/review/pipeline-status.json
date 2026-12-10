@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-10T11:53:29Z",
+ "updated": "2026-12-10T15:06:10Z",
  "limits_today": {
-  "long": 6,
-  "short": 3,
-  "in_flight": 4,
+  "long": 9,
+  "short": 9,
+  "in_flight": 6,
   "step": 0
  },
  "kinds": {
   "long": {
    "in_scope": 270,
-   "running": 0,
+   "running": 6,
    "passed_qc": 24,
    "stored": 24,
    "store_pending": 0,
-   "qc_failed": 55,
+   "qc_failed": 50,
    "blocked": 0,
-   "scheduled": 4,
-   "voiced_today": 6
+   "scheduled": 10,
+   "voiced_today": 7
   },
   "short": {
    "in_scope": 270,
