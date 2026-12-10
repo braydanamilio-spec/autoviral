@@ -34,6 +34,9 @@ class Voice(unittest.TestCase):
         self.assertEqual(G.voice_check(it, ok("visual_approved")), "")
 
     def test_blocks(self):
+        import auto_gate as A   # these cases are about the human-approval path: pin auto publishing off
+        old, A.config = A.config, lambda: {"stop": False, "enabled": False}
+        self.addCleanup(setattr, A, "config", old)
         for it, rv in ((draft(), None), (draft(), ok("draft_silent")), (draft(), ok("visual_approved", fix=True)),
                        (draft(), ok("visual_approved", "2026-12-03T00:00:00Z")), (draft(script_sha="old"), ok("visual_approved")),
                        (draft(drafted_at=None), ok("visual_approved")), (draft(kind="short"), ok("visual_approved")),
