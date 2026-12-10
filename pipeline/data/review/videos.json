@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T16:39:44Z",
+ "updated": "2026-12-10T16:39:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3740,30 +3740,22 @@
     "voiced": [
      "2026-12-09T06:25:43Z"
     ],
-    "state": "qc_failed",
-    "step": "voice",
-    "run": 48243645419,
-    "since": "2026-12-09T06:25:43Z",
-    "sig": "0a61bbd3571aaee8",
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48595532752,
+    "since": "2026-12-10T16:39:57Z",
+    "sig": "0bb199ce1e6797b7",
     "sig_parts": {
      "script": "19df475efdf4f707",
-     "render": "4129b11e3d96ae8d",
-     "qc": "600bb334f2f94915",
+     "render": "d8fbe764e82ffb67",
+     "qc": "f3b237dccf67f9d4",
      "visual": "553657214e619a78"
     },
     "script_sha": "19df475efdf4f707",
-    "reason": "POST 94.8: abrupt ending: only 0.0 s after the last word (need >= 5 s end card); [voice_asr] numbers/abbreviations not heard as written: ['200000', '200000', '800000', '800000', '62500', '800000', '16000', '200000']: spell them out in `say` (vsay) or add a pronunciation; [sync] subtitle drift median 0.13 s / p90 0.78 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [technical] ",
-    "alert": false,
-    "tries": 0,
-    "scores": {
-     "draft": 97.1,
-     "post": 94.8
-    },
-    "fails": 1,
-    "updated": "2026-12-09T07:01:59Z",
-    "fail_kind": "visual"
+    "reason": "",
+    "alert": false
    },
-   "updated": "2026-12-09T07:01:59Z",
+   "updated": "2026-12-10T16:39:57Z",
    "qc": {
     "draft": {
      "total": 66.6,
