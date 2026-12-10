@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T06:21:20Z",
+ "updated": "2026-12-10T08:21:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5374,6 +5374,90 @@
     "updated": "2026-12-10T06:21:20Z"
    },
    "updated": "2026-12-10T06:21:20Z"
+  },
+  {
+   "id": "rag.de.v3",
+   "slug": "rag",
+   "lang": "de",
+   "kind": "short",
+   "title": "Wie liest die KI 2000 Seiten Dokumente? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "dc878d06df137c00",
+   "run_id": "48503310556",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503310556",
+   "artifact": "videos-rag",
+   "drafted_at": "2026-12-10T08:21:58Z",
+   "updated": "2026-12-10T08:21:58Z",
+   "qc": {
+    "pre": {
+     "score": 96.0,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-for-excel.en.v3",
+   "slug": "ai-for-excel",
+   "lang": "en",
+   "kind": "short",
+   "title": "The AI total: is it right?",
+   "stage": "draft_silent",
+   "script_sha": "42ea07aafae9da0a",
+   "run_id": "48503332367",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503332367",
+   "artifact": "videos-ai-for-excel",
+   "drafted_at": "2026-12-10T08:21:58Z",
+   "updated": "2026-12-10T08:21:58Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-image-prompts.es.v3",
+   "slug": "ai-image-prompts",
+   "lang": "es",
+   "kind": "short",
+   "title": "Imagen de IA desordenada: cambia una cosa",
+   "stage": "draft_silent",
+   "script_sha": "caf52bf94424220c",
+   "run_id": "48503353591",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503353591",
+   "artifact": "videos-ai-image-prompts",
+   "drafted_at": "2026-12-10T08:21:58Z",
+   "updated": "2026-12-10T08:21:58Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "hallucination.pt-BR.v3",
+   "slug": "hallucination",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Por que a IA inventa",
+   "stage": "draft_silent",
+   "script_sha": "699ef83d6fa6d969",
+   "run_id": "48503374540",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503374540",
+   "artifact": "videos-hallucination",
+   "drafted_at": "2026-12-10T08:21:58Z",
+   "updated": "2026-12-10T08:21:58Z",
+   "qc": {
+    "pre": {
+     "score": 96.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
   }
  ]
 }
