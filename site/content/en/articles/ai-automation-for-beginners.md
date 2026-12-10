@@ -6,14 +6,18 @@ date: 2026-11-28
 order: 11
 resource: automation
 related: agents, prompts, free-workflow
-value: Adds an error-handling and retry runbook with idempotency, an n8n error-workflow setup, and a pitfall list for first automations.
-verified: 2026-12-06
-sources: n8n Error Trigger node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/;;OWASP LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 format: explainer-deep
 opening: question
+value: A runnable simulation showing how retries create duplicate rows and an idempotency key stops them, a payback table by review time, and an error-workflow runbook.
+verified: 2026-12-04
+updated: 2026-12-10
+code_test: run
+sources: n8n Docs: Error Trigger node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/;;Stripe API: Idempotent requests|https://docs.stripe.com/api/idempotent_requests;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OWASP Top 10 for LLM applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: 135f742784c0a3fc 2026-12-05 AI reviewer (not the author)
+auto_published: 2026-12-10
 ---
 
-What actually happens between the moment a customer hits "Send" on your contact form and the moment a labelled draft reply lands in your spreadsheet? Most beginners picture something clever and opaque. In fact an **automation** is closer to a mailroom: dull, mechanical and, once you see the parts, easy to reason about. An **AI step** is just one clerk in that room, the one who can read, label, summarize or draft text that used to need a person.
+What actually happens between the moment a customer hits "Send" on your contact form and the moment a labeled draft reply lands in your spreadsheet? Most beginners picture something clever and opaque. In fact an **automation** is closer to a mailroom: dull, mechanical and, once you see the parts, easy to reason about. An **AI step** is just one clerk in that room, the one who can read, label, summarize or draft text that used to need a person.
 
 ## The analogy: a mailroom with one clever clerk
 
@@ -61,9 +65,9 @@ If unsure, use "question". Never promise refunds or discounts.
 
 Three design choices are hiding in those four lines. A closed list of labels lets the next step branch on the value. A word limit keeps drafts reviewable. A fallback ("if unsure") means the clerk never has to invent something. AI can still make confident mistakes, as explained in our guide to [AI hallucinations](@guide:hallucination), which is why the final action in the diagram is a draft for a person, not a sent message. This pattern is called **human-in-the-loop**: let the automation prepare work and let a person approve it, at least early on.
 
-Pick a first task that is repetitive (at least weekly), small, low stakes, rule-based and text-based. Avoid anything that spends money, deletes data, messages customers automatically, or handles highly sensitive information. For testing, use about ten invented or anonymised messages, never live customer data. You can build this in a no-code platform such as n8n, Zapier or Make, in a built-in feature of your email or form app, or in a small script that calls an AI provider's API. Pricing, limits and free options change, so check current documentation.
+Pick a first task that is repetitive (at least weekly), small, low stakes, rule-based and text-based. Avoid anything that spends money, deletes data, messages customers automatically, or handles highly sensitive information. For testing, use about ten invented or anonymized messages, never live customer data. You can build this in a no-code platform such as n8n, Zapier or Make, in a built-in feature of your email or form app, or in a small script that calls an AI provider's API. Pricing, limits and free options change, so check current documentation.
 
-## Internals: failure, retries and idempotency
+## Go deeper: failure, retries and idempotency
 
 The mailroom analogy pays off when something goes wrong. A runner can trip (a network blip), a desk can be closed (a service is down), or a letter can be unreadable (bad input). Each failure has a typical signature and a sensible response.
 
@@ -78,7 +82,66 @@ The mailroom analogy pays off when something goes wrong. A runner can trip (a ne
 
 **Idempotency** means running a step twice gives the same result as once. Retries are only safe if the step has this property. Before creating a row or saving a draft, check a unique key (such as the message ID) and skip if it already exists. Also set usage limits so a loop cannot run up costs or flood someone with messages.
 
-**Alerts.** Silent failure is the worst failure. In n8n, for instance, create a separate workflow whose first node is an [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), save and publish it (otherwise it will not run), then open your main workflow, go to the Options menu, open its settings and choose it under Error workflow. Connect a notification step to it. The UI changes, so check current docs. The error workflow only runs on automatic executions, so a manual test will not fire it; force a failure on an automatic run, for example by breaking a credential, to confirm you get the alert.
+**See it happen.** The script below is a **simulation**: no model or service is called. We assume one message is delivered twice, one is empty, the AI returns one label that is not allowed, and two sheet writes succeed while their confirmation is lost. Each message gets up to three attempts.
+
+```python
+LABELS = {"question", "complaint", "sales", "spam"}
+# (id, text). m3 is delivered twice; m5 is empty
+INBOX = [("m1", "price?"), ("m2", "broken item"), ("m3", "bulk order"), ("m3", "bulk order"),
+         ("m4", "win a prize"), ("m5", ""), ("m6", "opening hours?")]
+ACK_LOST = {"m2", "m6"}      # the row IS saved, then the reply times out
+
+def fake_ai(text):           # stand-in for the model, deterministic
+    return "advert" if "prize" in text else "question"   # "advert" is not allowed
+
+def run(use_key):
+    sheet, review, done, lost = [], [], set(), set()
+    for mid, text in INBOX:
+        for attempt in (1, 2, 3):
+            if use_key and mid in done:
+                break
+            if not text or fake_ai(text) not in LABELS:
+                review.append(mid)
+                break
+            sheet.append(mid)
+            done.add(mid)
+            if mid in ACK_LOST and mid not in lost:
+                lost.add(mid)
+                continue     # caller thinks it failed, so it retries
+            break
+    return sheet, review
+
+for use_key in (False, True):
+    sheet, review = run(use_key)
+    print("key   " if use_key else "no key", "| rows:", len(sheet), "| unique:", len(set(sheet)), "| review:", review)
+```
+
+```
+no key | rows: 7 | unique: 4 | review: ['m4', 'm5']
+key    | rows: 4 | unique: 4 | review: ['m4', 'm5']
+```
+
+Without a key the sheet holds more rows than there are valid messages, from both the double delivery and the retries. With a key each ID appears once. The empty message and the invented label land in review either way, because validation is a separate guard. The simulation records key and row in one go; in real life let the destination enforce the key, for example with a unique column. [Stripe's API](https://docs.stripe.com/api/idempotent_requests) is a good model: resend the same idempotency key and the operation is not performed twice.
+
+**Is it worth building?** Assume 20 messages a day, 3 minutes to answer one by hand and 6 hours to build and test. Review time decides the result:
+
+```python
+messages_per_day, manual_min, build_hours = 20, 3.0, 6
+for review_min in (0.5, 1.0, 2.0, 2.8):
+    saved = messages_per_day * (manual_min - review_min)      # minutes per day
+    print(f"review {review_min} min -> saves {saved:.0f} min/day, payback {build_hours * 60 / saved:.0f} working days")
+```
+
+```
+review 0.5 min -> saves 50 min/day, payback 7 working days
+review 1.0 min -> saves 40 min/day, payback 9 working days
+review 2.0 min -> saves 20 min/day, payback 18 working days
+review 2.8 min -> saves 4 min/day, payback 90 working days
+```
+
+This leaves out platform fees, model fees and maintenance. When checking a draft takes nearly as long as writing it, payback stretches far out and you should not automate. Replace the first three numbers with yours.
+
+**Alerts.** Silent failure is the worst failure. In n8n, for instance, create a separate workflow whose first node is an [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), then open your main workflow, go to Options, Settings and choose it as the Error workflow. Connect a notification step to it. The UI changes, so check current docs. The error workflow only runs on automatic executions, so a manual test will not fire it; force a failure on an automatic run, for example by breaking a credential, to confirm you get the alert.
 
 **Edge cases.** Run the normal samples, then an empty message, a very long one, another language and odd formatting. Check the output format on every run, because a change can break later steps. If the JSON is invalid, the item should land in "needs attention", not vanish.
 
@@ -100,12 +163,13 @@ Want a one-page version of the plan before you open any tool? Download the free 
 - Make steps idempotent, route failures to a list and turn on alerts.
 - Send only the data you need and keep secrets out of prompts.
 
-**Sources (checked 2026-12-06)**
+### Sources (checked 2026-12-04)
 
-- n8n Error Trigger node: [https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/)
-- OWASP LLM01 Prompt Injection: [https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- OWASP Top 10 for LLM applications: [https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)
-- NIST AI Risk Management Framework: [https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)
+- [n8n Docs: Error Trigger node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/)
+- [Stripe API: Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [OWASP: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 
 ## FAQ
