@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T19:34:04Z",
+ "updated": "2026-12-10T19:34:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2395,7 +2395,7 @@
     "fails": 1,
     "updated": "2026-12-10T17:23:07Z"
    },
-   "updated": "2026-12-10T17:23:07Z",
+   "updated": "2026-12-10T19:34:08Z",
    "qc": {
     "draft": {
      "total": 66.9,
@@ -2403,8 +2403,36 @@
      "pacing": 6.53,
      "run_id": "48596896541",
      "updated": "2026-12-10T17:15:09Z"
+    },
+    "post": {
+     "score": 95.5,
+     "pass": false,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.967,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.933,
+      "pacing": 0.988
+     }
     }
-   }
+   },
+   "run_id": 48622673559,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622673559",
+   "voice_failed_at": "2026-12-10T19:34:08Z",
+   "fixes": [
+    "[voice_asr] numbers/abbreviations not heard as written: ['31500', '31500', '0', '0', 'RAG']: spell them out in `say` (vsay) or add a pronunciation",
+    "[visual] 2/28 scenes are mostly empty cards (t=[57.7, 230.0] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[57.7, 76.7, 298.3] s",
+    "[visual] repeated scene (same picture) at [(208.917, 217.083)] s: change the visual or merge"
+   ]
   },
   {
    "id": "caching.en",
