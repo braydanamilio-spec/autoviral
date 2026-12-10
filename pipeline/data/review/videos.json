@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T05:02:34Z",
+ "updated": "2026-12-10T05:07:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4960,13 +4960,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "メール1通でAIを操れる？プロンプトインジェクションと致命的な3条件",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5a3a3e5785b1cae4",
    "pipe": {
     "voiced": [
      "2026-12-10T04:43:20Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48474063532,
     "since": "2026-12-10T04:43:20Z",
@@ -4982,12 +4982,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.5
+     "draft": 97.5,
+     "post": 97.1
     },
     "fails": 0,
-    "updated": "2026-12-10T04:42:00Z"
+    "updated": "2026-12-10T05:07:43Z",
+    "stored": true
    },
-   "updated": "2026-12-10T04:43:20Z",
+   "updated": "2026-12-10T05:07:43Z",
    "qc": {
     "draft": {
      "total": 69.1,
@@ -4995,8 +4997,32 @@
      "pacing": 8.0,
      "run_id": "48472350962",
      "updated": "2026-12-10T04:41:03Z"
+    },
+    "post": {
+     "score": 97.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.94,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.908,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "5a3a3e5785b1cae4",
+   "voiced_at": "2026-12-10T05:07:43Z",
+   "run_id": "48474063532",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48474063532",
+   "artifact": "long-prompt-injection-ja"
   },
   {
    "id": "prompt-writing.vi",
