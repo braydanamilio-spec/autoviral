@@ -106,6 +106,11 @@ def check(d, arts, get=fetch):
     pairs = {}
     for a in arts:
         pairs.setdefault(a["id"], set()).add(a["lang"])
+    def shape(body):   # same rule as article_qa parity: code blocks and tables must match across en and a translation
+        return len(re.findall(r"^```", body, re.M)) // 2, len(re.findall(r"^\|[ :\-|]+\|\s*$", body, re.M))
+    for a in arts:
+        if a["id"] == d.get("id", meta.get("id")) and a["lang"] != lang and "en" in (lang, a["lang"]) and shape(a["body"]) != shape(d["body"]):
+            bad.append("code blocks/tables %s differ from %s %s" % (shape(d["body"]), a["lang"], shape(a["body"])))
     s = G.score(d, pairs)
     if s["score"] < 85:
         bad.append("SEO gate %d < 85" % s["score"])
