@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:35:38Z",
+ "updated": "2026-12-10T17:35:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5382,7 +5382,7 @@
    "stage": "draft_silent",
    "script_sha": "b12fe9d1eff70373",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 48603575772,
     "since": "2026-12-10T17:24:00Z",
@@ -5394,7 +5394,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "b12fe9d1eff70373",
-    "reason": "",
+    "reason": "POST 90.7: [loudness] integrated -17.8 LUFS: re-run loudnorm I=-16 on the final mix (tts.py post-process); [voice_asr] numbers/abbreviations not heard as written: ['200000', '50000', '30000', '120000']: spell them out in `say` (vsay) or add a pronunciation; [visual] 3/27 scenes are mostly empty cards (t=[13.0, 27.4, 29.8] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual]",
     "alert": false,
     "voiced": [
      "2026-12-10T06:04:24Z",
@@ -5403,12 +5403,12 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 88.6
+     "post": 90.7
     },
-    "fails": 1,
-    "updated": "2026-12-10T06:15:27Z"
+    "fails": 2,
+    "updated": "2026-12-10T17:35:43Z"
    },
-   "updated": "2026-12-10T17:24:00Z"
+   "updated": "2026-12-10T17:35:43Z"
   },
   {
    "id": "context-windows.id.v3",
