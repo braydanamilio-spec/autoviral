@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T06:09:29Z",
+ "updated": "2026-12-10T06:09:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2963,13 +2963,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Prompts, die funktionieren: ein Gerüst und ein Test",
-   "stage": "draft_silent",
-   "script_sha": "e95a969ce5728013",
-   "run_id": "47915024357",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915024357",
+   "stage": "final_review",
+   "script_sha": "5c1b27f265fbf8b4",
+   "run_id": "48479723633",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48479723633",
    "artifact": "long-prompt-writing-de",
    "drafted_at": "2026-12-07T21:12:45Z",
-   "updated": "2026-12-10T05:27:58Z",
+   "updated": "2026-12-10T06:09:32Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -2982,13 +2982,32 @@
      "pacing": 7.5,
      "run_id": "48476442750",
      "updated": "2026-12-10T05:24:28Z"
+    },
+    "post": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.995,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.925,
+      "pacing": 0.916
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-10T05:27:58Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48479723633,
     "since": "2026-12-10T05:27:58Z",
@@ -3004,11 +3023,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.0
+     "draft": 96.0,
+     "post": 97.2
     },
     "fails": 0,
-    "updated": "2026-12-10T05:26:25Z"
-   }
+    "updated": "2026-12-10T06:09:32Z",
+    "stored": true
+   },
+   "voiced_sha": "5c1b27f265fbf8b4",
+   "voiced_at": "2026-12-10T06:09:32Z"
   },
   {
    "id": "prompt-writing.pt-BR",
