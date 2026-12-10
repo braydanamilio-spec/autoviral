@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T03:34:59Z",
+ "updated": "2026-12-10T03:35:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4561,6 +4561,33 @@
     "alert": false
    },
    "updated": "2026-12-10T03:34:59Z"
+  },
+  {
+   "id": "prompt-injection.en",
+   "slug": "prompt-injection",
+   "lang": "en",
+   "kind": "long",
+   "title": "Can one email command your AI? Prompt injection and the lethal trifecta",
+   "stage": "draft_silent",
+   "script_sha": "d2f9f47baa91dd3a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48465474644,
+    "since": "2026-12-10T03:35:11Z",
+    "sig": "a921c22e7f81248e",
+    "sig_parts": {
+     "script": "d2f9f47baa91dd3a",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d2f9f47baa91dd3a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T03:35:11Z"
   }
  ]
 }
