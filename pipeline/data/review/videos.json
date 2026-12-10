@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T00:32:41Z",
+ "updated": "2026-12-10T00:36:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3915,13 +3915,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIはなぜ自信満々にうそを作る？（4つの対策）",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "85a19acc64342c19",
    "pipe": {
     "voiced": [
      "2026-12-10T00:05:33Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48436520190,
     "since": "2026-12-10T00:05:33Z",
@@ -3937,12 +3937,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.7
+     "draft": 99.7,
+     "post": 98.9
     },
     "fails": 0,
-    "updated": "2026-12-09T07:53:07Z"
+    "updated": "2026-12-10T00:36:00Z",
+    "stored": true
    },
-   "updated": "2026-12-10T00:05:33Z",
+   "updated": "2026-12-10T00:36:00Z",
    "qc": {
     "draft": {
      "total": 70.5,
@@ -3950,8 +3952,32 @@
      "pacing": 8.0,
      "run_id": "48254140275",
      "updated": "2026-12-09T07:50:40Z"
+    },
+    "post": {
+     "score": 98.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.897,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.983,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "85a19acc64342c19",
+   "voiced_at": "2026-12-10T00:36:00Z",
+   "run_id": "48436520190",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48436520190",
+   "artifact": "long-hallucination-ja"
   },
   {
    "id": "mcp.vi",
