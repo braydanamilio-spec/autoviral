@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T06:09:32Z",
+ "updated": "2026-12-10T06:09:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3039,13 +3039,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Prompts que funcionam: um esqueleto e um teste",
-   "stage": "draft_silent",
-   "script_sha": "59ed2d4399e0c16e",
-   "run_id": "47915116338",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915116338",
+   "stage": "final_review",
+   "script_sha": "f0305c5fa99cfce8",
+   "run_id": "48479699594",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48479699594",
    "artifact": "long-prompt-writing-pt-BR",
    "drafted_at": "2026-12-07T21:12:45Z",
-   "updated": "2026-12-10T05:27:46Z",
+   "updated": "2026-12-10T06:09:36Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -3058,13 +3058,32 @@
      "pacing": 7.65,
      "run_id": "48474088521",
      "updated": "2026-12-10T05:25:42Z"
+    },
+    "post": {
+     "score": 99.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.996,
+      "pacing": 0.95
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-10T05:27:46Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48479699594,
     "since": "2026-12-10T05:27:46Z",
@@ -3080,11 +3099,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.7
+     "draft": 97.7,
+     "post": 99.5
     },
     "fails": 0,
-    "updated": "2026-12-10T05:26:28Z"
-   }
+    "updated": "2026-12-10T06:09:36Z",
+    "stored": true
+   },
+   "voiced_sha": "f0305c5fa99cfce8",
+   "voiced_at": "2026-12-10T06:09:36Z"
   },
   {
    "id": "rag.fr",
