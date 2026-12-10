@@ -1,0 +1,34 @@
+name: code-health
+# Report only (never blocks a deploy): likely bugs (ruff), dead code (vulture), copy-paste (jscpd). Read the run summary.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/code-health.yml']
+permissions: { contents: read }
+concurrency: { group: code-health, cancel-in-progress: true }
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with: { python-version: '3.11' }
+      - name: Run checks
+        run: |
+          pip install -q ruff==0.8.4 vulture==2.14
+          {
+            echo '## Likely bugs (ruff F, B, PLE)'; echo '```'
+            ruff check --isolated --select F,B,PLE --output-format concise --exit-zero . | head -80
+            ruff check --isolated --select F,B,PLE --statistics --exit-zero .
+            echo '```'; echo '## Dead code (vulture, confidence >= 80)'; echo '```'
+            { vulture scripts site render pipeline tests --min-confidence 80 || true; } | head -40
+            echo '```'; echo '## Copy-paste (jscpd)'; echo '```'
+            npx -y jscpd@4.0.5 scripts site render pipeline src dashboard/js --min-lines 12 --min-tokens 90 --format python,javascript,typescript --ignore '**/content/**,**/static/vendor/**,**/*.min.js,**/node_modules/**' --reporters console --silent 2>&1 | tail -40 || true
+            echo '```'
+          } > report.md
+          head -c 900000 report.md >> "$GITHUB_STEP_SUMMARY"
+          cat report.md
