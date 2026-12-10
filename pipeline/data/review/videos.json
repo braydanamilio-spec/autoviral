@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T19:34:08Z",
+ "updated": "2026-12-10T19:35:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2465,7 +2465,7 @@
     "fails": 0,
     "updated": "2026-12-10T17:23:11Z"
    },
-   "updated": "2026-12-10T17:23:11Z",
+   "updated": "2026-12-10T19:35:15Z",
    "qc": {
     "draft": {
      "total": 66.2,
@@ -2473,8 +2473,38 @@
      "pacing": 8.0,
      "run_id": "48596939591",
      "updated": "2026-12-10T17:10:48Z"
+    },
+    "post": {
+     "score": 92.6,
+     "pass": false,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.93,
+      "pacing": 0.599
+     }
     }
-   }
+   },
+   "run_id": 48622702166,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622702166",
+   "voice_failed_at": "2026-12-10T19:35:15Z",
+   "fixes": [
+    "[voice_asr] numbers/abbreviations not heard as written: ['5', '1', '5', '5', '31500', '31500', '2', '2']: spell them out in `say` (vsay) or add a pronunciation",
+    "[visual] 3/33 scenes are mostly empty cards (t=[1.9, 93.1, 238.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[337.4] s",
+    "[visual] text smaller than 20 px at t=[238.6] s",
+    "[pacing] still > 3.5 s at t=[(230.1, 4.9)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
+    "[visual] repeated scene (same picture) at [(23.417, 31.583)] s: change the visual or merge"
+   ]
   },
   {
    "id": "caching.fr",
