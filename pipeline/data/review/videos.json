@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T04:10:37Z",
+ "updated": "2026-12-10T04:11:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4767,6 +4767,33 @@
     "alert": false
    },
    "updated": "2026-12-10T04:05:32Z"
+  },
+  {
+   "id": "prompt-injection.id",
+   "slug": "prompt-injection",
+   "lang": "id",
+   "kind": "long",
+   "title": "Bisakah satu email memerintah AI Anda? Prompt injection dan trifecta mematikan",
+   "stage": "draft_silent",
+   "script_sha": "1459d6691add5cdf",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48470083311,
+    "since": "2026-12-10T04:11:42Z",
+    "sig": "f704fd739204abdb",
+    "sig_parts": {
+     "script": "1459d6691add5cdf",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1459d6691add5cdf",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T04:11:42Z"
   }
  ]
 }
