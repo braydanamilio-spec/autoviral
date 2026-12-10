@@ -3,12 +3,12 @@ name: code-health
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 2 * * 1'
+    - cron: '37 3 * * 2'
   push:
     branches: [main]
     paths: ['.github/workflows/code-health.yml']
 permissions: { contents: read }
-concurrency: { group: code-health, cancel-in-progress: true }
+concurrency: { group: code-health, cancel-in-progress: false }
 jobs:
   report:
     runs-on: ubuntu-latest
