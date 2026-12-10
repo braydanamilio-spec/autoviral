@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T06:09:36Z",
+ "updated": "2026-12-10T06:10:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5267,6 +5267,35 @@
     ]
    },
    "updated": "2026-12-10T06:04:24Z"
+  },
+  {
+   "id": "context-windows.id.v3",
+   "slug": "context-windows",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Kenapa AI lupa awal chat? (Jendela konteks)",
+   "stage": "draft_silent",
+   "script_sha": "0a39f0756d472df1",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48485154665,
+    "since": "2026-12-10T06:10:11Z",
+    "sig": "8ba36ea990b1af3f",
+    "sig_parts": {
+     "script": "0a39f0756d472df1",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0a39f0756d472df1",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-10T06:10:11Z"
+    ]
+   },
+   "updated": "2026-12-10T06:10:11Z"
   }
  ]
 }
