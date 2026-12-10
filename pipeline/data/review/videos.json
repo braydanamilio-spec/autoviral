@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T00:36:05Z",
+ "updated": "2026-12-10T00:37:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4321,6 +4321,33 @@
     "alert": false
    },
    "updated": "2026-12-10T00:30:55Z"
+  },
+  {
+   "id": "mcp.es",
+   "slug": "mcp",
+   "lang": "es",
+   "kind": "long",
+   "title": "¿Qué es MCP? 25 conexiones o 10, y el riesgo al instalar",
+   "stage": "draft_silent",
+   "script_sha": "4a3fd2a2a852fce9",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48441334878,
+    "since": "2026-12-10T00:37:21Z",
+    "sig": "6a30209bb21d5b2d",
+    "sig_parts": {
+     "script": "4a3fd2a2a852fce9",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4a3fd2a2a852fce9",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T00:37:21Z"
   }
  ]
 }
