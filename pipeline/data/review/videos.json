@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:23:14Z",
+ "updated": "2026-12-10T17:23:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2826,13 +2826,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "AI एजेंट असल में कैसे काम करते हैं (और 10 क़दम में अक्सर क्यों बिगड़ते हैं)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "913536e9cd5b0afe",
    "pipe": {
     "voiced": [
      "2026-12-10T16:39:44Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48595490622,
     "since": "2026-12-10T16:39:44Z",
@@ -2848,12 +2848,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.7
+     "draft": 97.7,
+     "post": 95.2
     },
     "fails": 0,
-    "updated": "2026-12-10T16:38:29Z"
+    "updated": "2026-12-10T17:23:20Z",
+    "stored": true
    },
-   "updated": "2026-12-10T16:39:44Z",
+   "updated": "2026-12-10T17:23:20Z",
    "qc": {
     "draft": {
      "total": 67.0,
@@ -2861,8 +2863,32 @@
      "pacing": 8.0,
      "run_id": "48591153379",
      "updated": "2026-12-10T16:35:43Z"
+    },
+    "post": {
+     "score": 95.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.958,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.921,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "913536e9cd5b0afe",
+   "voiced_at": "2026-12-10T17:23:20Z",
+   "run_id": "48595490622",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48595490622",
+   "artifact": "long-agents-hi"
   },
   {
    "id": "agents.ja",
