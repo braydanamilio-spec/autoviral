@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T04:39:29Z",
+ "updated": "2026-12-10T04:41:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4933,7 +4933,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-10T04:29:46Z"
+   "updated": "2026-12-10T04:29:46Z",
+   "qc": {
+    "draft": {
+     "total": 69.1,
+     "visual": 26.64,
+     "pacing": 8.0,
+     "run_id": "48472350962",
+     "updated": "2026-12-10T04:41:03Z"
+    }
+   }
   },
   {
    "id": "prompt-writing.vi",
