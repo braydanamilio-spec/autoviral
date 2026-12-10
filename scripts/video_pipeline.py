@@ -439,6 +439,24 @@ def check(cfg, it, path, push):
     return new
 
 
+SUMMARY_MARK, SUMMARY_END = "<!-- video-pipeline table -->", "<!-- /video-pipeline table -->"
+SUMMARY_MAX = 900_000                                   # GitHub rejects a step summary over 1024k (a long tick wrote the table 10 times: 1498k)
+
+
+def write_summary(path, table):
+    """The step summary keeps only the latest table (a tick that keeps polling rewrites it), and stays under GitHub's size limit."""
+    try: old = open(path, encoding="utf-8").read()
+    except OSError: old = ""
+    head, _, rest = old.partition(SUMMARY_MARK)
+    tail = rest.partition(SUMMARY_END)[2] if rest else ""       # notes other steps/scripts added after the last table stay
+    head += tail[-200_000:]
+    block = SUMMARY_MARK + "\n" + table + "\n"
+    room = SUMMARY_MAX - len(head.encode("utf-8")) - 300
+    if len(block.encode("utf-8")) > room:
+        block = block.encode("utf-8")[:max(0, room)].decode("utf-8", "ignore").rsplit("\n", 1)[0] + "\n\n(table cut to fit the summary size limit; full table in the log)\n"
+    open(path, "w", encoding="utf-8").write(head + block + SUMMARY_END + "\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--send", action="store_true"); ap.add_argument("--push", action="store_true"); ap.add_argument("--reviews")
     ap.add_argument("--next-wait", action="store_true", help="print seconds until the next useful tick (-1 = none); changes nothing")
@@ -494,7 +512,7 @@ def main(argv=None):
             git("add", "pipeline/data/review/pipeline-status.json"); git("commit", "-qm", "pipeline: status counters")
             subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=AD.ROOT); subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=AD.ROOT)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(out + "\n")
+        write_summary(os.environ["GITHUB_STEP_SUMMARY"], out)
     if a.send:
         print("::notice title=Video pipeline::" + out.replace("%", "%25").replace("\n", "%0A")[:3800])
     for x in alerts:

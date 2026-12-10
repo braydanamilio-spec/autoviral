@@ -47,14 +47,17 @@ jobs:
           if [ "$DRY" = true ]; then python3 scripts/video_pipeline.py
           else
             case "$CHAIN$WAIT" in *[!0-9]*) echo "::error::chain/wait must be numbers"; exit 1;; esac
+            BUDGET=$(( 80 * 60 ))   # job timeout is 100 min: stop polling with time left for the last tick, chaining and cleanup (run 48429812150 was cancelled at 1h40m)
             if [ "$WAIT" -gt 0 ]; then sleep $(( WAIT > 2700 ? 2700 : WAIT )); git pull -q --rebase origin main || true; fi
             python3 scripts/video_pipeline.py --send --push
-            # GitHub cron is unreliable here: while something is in flight keep ticking every 5 min (max ~45 min). New triggers queue behind this run (one at a time).
+            # GitHub cron is unreliable here: while something is in flight keep ticking every 5 min, within the time budget (SECONDS counts
+            # from the step start, the optional wait included); then the chained tick below takes over. New triggers queue behind this run.
             if [ "$GITHUB_EVENT_NAME" != push ]; then
               for i in 1 2 3 4 5 6 7 8 9; do
                 git pull -q --rebase origin main || true
                 n=$(python3 -c "import json;print(sum(1 for i in json.load(open('pipeline/data/review/videos.json'))['items'] if (i.get('pipe') or {}).get('state') in ('draft_running','voice_running','infra_retry')))")
                 echo "in flight: $n"; [ "$n" -gt 0 ] || break
+                if [ $(( BUDGET - SECONDS )) -lt 900 ]; then echo "time budget used ($SECONDS s): the chained tick continues polling"; break; fi
                 sleep 300
                 python3 scripts/video_pipeline.py --send --push
               done

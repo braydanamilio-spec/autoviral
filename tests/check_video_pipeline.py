@@ -199,6 +199,21 @@ class T(unittest.TestCase):
         finally:
             V.plan = real
 
+    def test_step_summary_keeps_latest_table_under_limit(self):
+        import tempfile
+        f = os.path.join(tempfile.mkdtemp(), "sum.md"); open(f, "w").write("drive note\n")
+        for k in range(12):
+            V.write_summary(f, "| row %d |\n" % k + "| x |\n" * 30000)   # ~240 KB per tick
+            if k == 3: open(f, "a").write("hf note\n")
+        s = open(f, encoding="utf-8").read()
+        self.assertTrue(s.startswith("drive note\n"))
+        self.assertEqual(s.count(V.SUMMARY_MARK), 1)
+        self.assertIn("| row 11 |", s); self.assertIn("hf note", s)
+        self.assertLess(len(s.encode("utf-8")), V.SUMMARY_MAX)
+        V.write_summary(f, "| row x |\n" * 200000)                       # one table over the limit is cut, not dropped
+        s = open(f, encoding="utf-8").read()
+        self.assertLess(len(s.encode("utf-8")), V.SUMMARY_MAX); self.assertIn("table cut", s)
+
 
 if __name__ == "__main__":
     unittest.main()
