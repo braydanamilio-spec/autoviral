@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T15:43:41Z",
+ "updated": "2026-12-10T15:43:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1040,13 +1040,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Menulis prompt yang berhasil: satu kerangka dan satu tes",
-   "stage": "draft_silent",
-   "script_sha": "cc0973339080fd46",
-   "run_id": "47915086342",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47915086342",
+   "stage": "final_review",
+   "script_sha": "d2af8ee9869dc831",
+   "run_id": "48575753127",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48575753127",
    "artifact": "long-prompt-writing-id",
    "drafted_at": "2026-12-07T21:12:45Z",
-   "updated": "2026-12-10T15:05:10Z",
+   "updated": "2026-12-10T15:43:46Z",
    "qc": {
     "pre": {
      "score": 98.6,
@@ -1059,13 +1059,32 @@
      "pacing": 7.56,
      "run_id": "48481337287",
      "updated": "2026-12-10T06:01:36Z"
+    },
+    "post": {
+     "score": 99.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.988,
+      "pacing": 0.938
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-10T15:05:10Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48575753127,
     "since": "2026-12-10T15:05:10Z",
@@ -1081,11 +1100,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.0
+     "draft": 97.0,
+     "post": 99.2
     },
     "fails": 0,
-    "updated": "2026-12-10T06:03:46Z"
-   }
+    "updated": "2026-12-10T15:43:46Z",
+    "stored": true
+   },
+   "voiced_sha": "d2af8ee9869dc831",
+   "voiced_at": "2026-12-10T15:43:46Z"
   },
   {
    "id": "prompt-writing.ja",
