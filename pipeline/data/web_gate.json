@@ -1,24 +1,100 @@
 {
  "date": "2026-12-10",
- "published": [
-  "en/ai-automation-for-beginners",
-  "vi/claude-code-cho-nguoi-moi"
- ],
- "refused": {},
+ "published": [],
+ "refused": {
+  "en/context-window-explained": [
+   "code blocks/tables (6, 1) differ from ar (1, 2)",
+   "code blocks/tables (6, 1) differ from de (1, 2)",
+   "code blocks/tables (6, 1) differ from es (1, 2)",
+   "code blocks/tables (6, 1) differ from fr (1, 2)",
+   "code blocks/tables (6, 1) differ from hi (1, 2)",
+   "code blocks/tables (6, 1) differ from id (1, 2)",
+   "code blocks/tables (6, 1) differ from it (1, 2)",
+   "code blocks/tables (6, 1) differ from ja (1, 2)",
+   "code blocks/tables (6, 1) differ from ko (1, 2)",
+   "code blocks/tables (6, 1) differ from pt (1, 2)",
+   "code blocks/tables (6, 1) differ from ru (1, 2)",
+   "code blocks/tables (6, 1) differ from th (1, 2)",
+   "code blocks/tables (6, 1) differ from tr (1, 2)",
+   "code blocks/tables (6, 1) differ from vi (1, 2)"
+  ],
+  "en/free-ai-tools-workflow": [
+   "code blocks/tables (4, 0) differ from ar (1, 0)",
+   "code blocks/tables (4, 0) differ from de (1, 0)",
+   "code blocks/tables (4, 0) differ from es (1, 0)",
+   "code blocks/tables (4, 0) differ from fr (1, 0)",
+   "code blocks/tables (4, 0) differ from hi (1, 0)",
+   "code blocks/tables (4, 0) differ from id (1, 0)",
+   "code blocks/tables (4, 0) differ from it (1, 0)",
+   "code blocks/tables (4, 0) differ from ja (1, 0)",
+   "code blocks/tables (4, 0) differ from ko (1, 0)",
+   "code blocks/tables (4, 0) differ from pt (1, 0)",
+   "code blocks/tables (4, 0) differ from ru (1, 0)",
+   "code blocks/tables (4, 0) differ from th (1, 0)",
+   "code blocks/tables (4, 0) differ from tr (1, 0)",
+   "code blocks/tables (4, 0) differ from vi (1, 0)"
+  ],
+  "en/rag-for-beginners": [
+   "code blocks/tables (6, 1) differ from ar (3, 2)",
+   "code blocks/tables (6, 1) differ from de (3, 2)",
+   "code blocks/tables (6, 1) differ from es (3, 2)",
+   "code blocks/tables (6, 1) differ from fr (3, 2)",
+   "code blocks/tables (6, 1) differ from hi (3, 2)",
+   "code blocks/tables (6, 1) differ from id (3, 2)",
+   "code blocks/tables (6, 1) differ from it (3, 2)",
+   "code blocks/tables (6, 1) differ from ja (3, 2)",
+   "code blocks/tables (6, 1) differ from ko (3, 2)",
+   "code blocks/tables (6, 1) differ from pt (3, 2)",
+   "code blocks/tables (6, 1) differ from ru (3, 2)",
+   "code blocks/tables (6, 1) differ from th (3, 2)",
+   "code blocks/tables (6, 1) differ from tr (3, 2)",
+   "code blocks/tables (6, 1) differ from vi (3, 2)"
+  ],
+  "en/system-prompts-explained": [
+   "code blocks/tables (7, 3) differ from vi (3, 3)"
+  ],
+  "en/temperature-and-top-p-explained": [
+   "code blocks/tables (5, 2) differ from vi (1, 3)"
+  ],
+  "en/write-better-prompts": [
+   "code blocks/tables (7, 2) differ from ar (5, 2)",
+   "code blocks/tables (7, 2) differ from de (5, 2)",
+   "code blocks/tables (7, 2) differ from es (5, 2)",
+   "code blocks/tables (7, 2) differ from fr (5, 2)",
+   "code blocks/tables (7, 2) differ from hi (5, 2)",
+   "code blocks/tables (7, 2) differ from id (5, 2)",
+   "code blocks/tables (7, 2) differ from it (5, 2)",
+   "code blocks/tables (7, 2) differ from ja (5, 2)",
+   "code blocks/tables (7, 2) differ from ko (5, 2)",
+   "code blocks/tables (7, 2) differ from pt (5, 2)",
+   "code blocks/tables (7, 2) differ from ru (5, 2)",
+   "code blocks/tables (7, 2) differ from th (5, 2)",
+   "code blocks/tables (7, 2) differ from tr (5, 2)",
+   "code blocks/tables (7, 2) differ from vi (5, 2)"
+  ],
+  "vi/cua-so-ngu-canh-la-gi": [
+   "code blocks/tables (6, 1) differ from en (1, 2)"
+  ],
+  "vi/quy-trinh-cong-cu-ai-mien-phi": [
+   "code blocks/tables (4, 0) differ from en (1, 0)"
+  ],
+  "vi/rag-cho-nguoi-moi": [
+   "code blocks/tables (6, 1) differ from en (3, 2)"
+  ],
+  "vi/system-prompt-la-gi": [
+   "code blocks/tables (7, 3) differ from en (3, 3)"
+  ],
+  "vi/temperature-va-top-p-la-gi": [
+   "code blocks/tables (4, 4) differ from en (1, 3)"
+  ],
+  "vi/tu-dong-hoa-ai-cho-nguoi-moi": [
+   "code blocks/tables (6, 2) differ from en (6, 1)"
+  ],
+  "vi/viet-prompt-tot-hon": [
+   "code blocks/tables (7, 2) differ from en (5, 2)"
+  ]
+ },
  "waiting": {
-  "en/claude-code-beginner-guide": "already one today",
-  "en/context-window-explained": "already one today",
-  "en/free-ai-tools-workflow": "already one today",
-  "en/rag-for-beginners": "already one today",
-  "en/system-prompts-explained": "already one today",
-  "en/temperature-and-top-p-explained": "already one today",
-  "en/write-better-prompts": "already one today",
-  "vi/cua-so-ngu-canh-la-gi": "already one today",
-  "vi/quy-trinh-cong-cu-ai-mien-phi": "already one today",
-  "vi/rag-cho-nguoi-moi": "already one today",
-  "vi/system-prompt-la-gi": "already one today",
-  "vi/temperature-va-top-p-la-gi": "already one today",
-  "vi/tu-dong-hoa-ai-cho-nguoi-moi": "already one today",
-  "vi/viet-prompt-tot-hon": "already one today"
+  "en/claude-code-beginner-guide": "already one today"
  }
 }
