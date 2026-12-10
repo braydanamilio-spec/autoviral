@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:24:33Z",
+ "updated": "2026-12-10T17:24:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2969,22 +2969,23 @@
    "stage": "draft_silent",
    "script_sha": "73aaef8c3015c1bc",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 47841656129,
-    "since": "2026-12-07T14:25:20Z",
-    "sig": "5dbff8e498ed7381",
+    "run": 48603751726,
+    "since": "2026-12-10T17:24:45Z",
+    "sig": "8777c468e30f0400",
     "sig_parts": {
-     "script": "73aaef8c3015c1bc",
-     "render": "3894b669985ebfcc",
-     "qc": "40aa2453bc81a186",
-     "visual": "2d88cc95e8ea283a"
+     "script": "2d3128777cec4bba",
+     "render": "d8fbe764e82ffb67",
+     "qc": "f3b237dccf67f9d4",
+     "visual": "553657214e619a78"
     },
-    "script_sha": "73aaef8c3015c1bc",
-    "reason": "POST 50.2: layout: 30/40 sampled frames have text outside safe area/zone; [layout] text near/over safe-area or zone gaps at t=[8.5, 10.1, 11.6, 13.2, 14.7, 16.3, 17.9, 19.4] s (['hud/content gap']); [visual] 11/40 scenes are mostly empty cards (t=[4.3, 5.9, 10.6, 12.1, 16.8, 18.3, 19.9, 23.0, 26.1, 27.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (",
+    "script_sha": "2d3128777cec4bba",
+    "reason": "",
     "alert": false,
     "voiced": [
-     "2026-12-07T14:25:20Z"
+     "2026-12-07T14:25:20Z",
+     "2026-12-10T17:24:45Z"
     ],
     "fail_kind": "visual",
     "tries": 0,
@@ -2994,7 +2995,7 @@
     "fails": 1,
     "updated": "2026-12-07T14:36:28Z"
    },
-   "updated": "2026-12-07T14:36:28Z"
+   "updated": "2026-12-10T17:24:45Z"
   },
   {
    "id": "caching.de.v3",
