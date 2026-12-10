@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T19:33:59Z",
+ "updated": "2026-12-10T19:34:04Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2242,11 +2242,11 @@
    "title": "Wie KI-Agenten wirklich arbeiten (und warum 10 Schritte leicht scheitern)",
    "stage": "draft_silent",
    "script_sha": "5f6aaf5ab5eaf718",
-   "run_id": "47727545047",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727545047",
+   "run_id": 48622646349,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622646349",
    "artifact": "long-agents-de",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-10T16:17:26Z",
+   "updated": "2026-12-10T19:34:04Z",
    "qc": {
     "pre": {
      "score": 99.0,
@@ -2259,6 +2259,25 @@
      "pacing": 7.86,
      "run_id": "48584331872",
      "updated": "2026-12-10T16:12:24Z"
+    },
+    "post": {
+     "score": 87.3,
+     "pass": false,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.753,
+      "pacing": 0.566
+     }
     }
    },
    "pipe": {
@@ -2283,7 +2302,16 @@
     },
     "fails": 1,
     "updated": "2026-12-10T16:17:26Z"
-   }
+   },
+   "voice_failed_at": "2026-12-10T19:34:04Z",
+   "fixes": [
+    "[voice_asr] numbers/abbreviations not heard as written: ['36', 'OWASP']: spell them out in `say` (vsay) or add a pronunciation",
+    "[visual] 6/35 scenes are mostly empty cards (t=[87.9, 94.9, 174.2, 234.4, 248.4, 310.2] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[87.9, 94.9, 248.4, 310.2] s",
+    "[visual] text smaller than 20 px at t=[94.9, 146.0, 248.4] s",
+    "[pacing] still > 3.5 s at t=[(131.6, 5.0)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
+    "[visual] repeated scene (same picture) at [(49.083, 220.125), (60.0, 252.667), (61.625, 254.5)] s: change the visual or merge"
+   ]
   },
   {
    "id": "prompt-writing.en",
