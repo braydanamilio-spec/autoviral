@@ -1,8 +1,975 @@
 {
- "generated_at": "2026-12-10T06:51:20Z",
+ "daily": [
+  {
+   "d": "2026-12-02",
+   "views": 390,
+   "visits": 380
+  },
+  {
+   "d": "2026-12-03",
+   "views": 19180,
+   "visits": 17660
+  },
+  {
+   "d": "2026-12-04",
+   "views": 41340,
+   "visits": 39570
+  },
+  {
+   "d": "2026-12-05",
+   "views": 13880,
+   "visits": 13170
+  },
+  {
+   "d": "2026-12-06",
+   "views": 9900,
+   "visits": 9450
+  },
+  {
+   "d": "2026-12-07",
+   "views": 6380,
+   "visits": 6380
+  },
+  {
+   "d": "2026-12-08",
+   "views": 3740,
+   "visits": 3740
+  },
+  {
+   "d": "2026-12-09",
+   "views": 2940,
+   "visits": 2940
+  },
+  {
+   "d": "2026-12-10",
+   "views": 2400,
+   "visits": 2400
+  }
+ ],
+ "generated_at": "2026-12-10T11:51:10Z",
+ "hourly_48h": [
+  {
+   "t": "2026-12-08T11:00:00Z",
+   "views": 482,
+   "visits": 482
+  },
+  {
+   "t": "2026-12-08T13:00:00Z",
+   "views": 970,
+   "visits": 970
+  },
+  {
+   "t": "2026-12-08T17:00:00Z",
+   "views": 494,
+   "visits": 494
+  },
+  {
+   "t": "2026-12-09T00:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-09T03:00:00Z",
+   "views": 905,
+   "visits": 905
+  },
+  {
+   "t": "2026-12-09T05:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-09T06:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-09T07:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-09T08:00:00Z",
+   "views": 3,
+   "visits": 3
+  },
+  {
+   "t": "2026-12-09T13:00:00Z",
+   "views": 1022,
+   "visits": 1022
+  },
+  {
+   "t": "2026-12-09T15:00:00Z",
+   "views": 975,
+   "visits": 975
+  },
+  {
+   "t": "2026-12-09T18:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-10T04:00:00Z",
+   "views": 1037,
+   "visits": 1037
+  },
+  {
+   "t": "2026-12-10T05:00:00Z",
+   "views": 339,
+   "visits": 339
+  },
+  {
+   "t": "2026-12-10T06:00:00Z",
+   "views": 81,
+   "visits": 81
+  },
+  {
+   "t": "2026-12-10T07:00:00Z",
+   "views": 16,
+   "visits": 16
+  },
+  {
+   "t": "2026-12-10T08:00:00Z",
+   "views": 262,
+   "visits": 262
+  },
+  {
+   "t": "2026-12-10T09:00:00Z",
+   "views": 359,
+   "visits": 359
+  },
+  {
+   "t": "2026-12-10T11:00:00Z",
+   "views": 232,
+   "visits": 231
+  }
+ ],
  "kind": "web",
- "reason": "missing CF_ANALYTICS_TOKEN / CF_ACCOUNT_ID (see docs/METRICS.md#web)",
+ "last_ok_at": "2026-12-10T11:51:10Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
- "status": "not_connected"
+ "status": "ok",
+ "web_vitals_p75_28d": {
+  "cls": 0.001,
+  "fcp_ms": 292000,
+  "inp_ms": 24000,
+  "lcp_ms": 320000,
+  "samples": 80020,
+  "ttfb_ms": 127000
+ },
+ "windows": {
+  "14": {
+   "browsers": [
+    {
+     "name": "ChromeHeadless",
+     "views": 51860,
+     "visits": 51860
+    },
+    {
+     "name": "Chrome",
+     "views": 17990,
+     "visits": 17820
+    },
+    {
+     "name": "Safari",
+     "views": 17000,
+     "visits": 17000
+    },
+    {
+     "name": "ChromeMobile",
+     "views": 9780,
+     "visits": 8440
+    },
+    {
+     "name": "ChromeDerivative",
+     "views": 3350,
+     "visits": 400
+    },
+    {
+     "name": "MobileSafari",
+     "views": 130,
+     "visits": 130
+    },
+    {
+     "name": "Unknown",
+     "views": 30,
+     "visits": 30
+    },
+    {
+     "name": "Firefox",
+     "views": 10,
+     "visits": 10
+    }
+   ],
+   "countries": [
+    {
+     "name": "US",
+     "views": 94530,
+     "visits": 94530
+    },
+    {
+     "name": "VN",
+     "views": 4820,
+     "visits": 360
+    },
+    {
+     "name": "CA",
+     "views": 740,
+     "visits": 740
+    },
+    {
+     "name": "NL",
+     "views": 30,
+     "visits": 30
+    },
+    {
+     "name": "IL",
+     "views": 10,
+     "visits": 10
+    },
+    {
+     "name": "TW",
+     "views": 10,
+     "visits": 10
+    },
+    {
+     "name": "GB",
+     "views": 10,
+     "visits": 10
+    }
+   ],
+   "devices": [
+    {
+     "name": "desktop",
+     "views": 90230,
+     "visits": 87110
+    },
+    {
+     "name": "mobile",
+     "views": 9920,
+     "visits": 8580
+    }
+   ],
+   "os": [
+    {
+     "name": "Linux",
+     "views": 51920,
+     "visits": 51920
+    },
+    {
+     "name": "MacOSX",
+     "views": 29000,
+     "visits": 25900
+    },
+    {
+     "name": "Android",
+     "views": 9780,
+     "visits": 8440
+    },
+    {
+     "name": "Windows",
+     "views": 9290,
+     "visits": 9270
+    },
+    {
+     "name": "iOS",
+     "views": 130,
+     "visits": 130
+    },
+    {
+     "name": "Unknown",
+     "views": 30,
+     "visits": 30
+    }
+   ],
+   "pages": [
+    {
+     "path": "/apps/",
+     "views": 3910,
+     "visits": 3850
+    },
+    {
+     "path": "/",
+     "views": 3420,
+     "visits": 3360
+    },
+    {
+     "path": "/ar/apps/",
+     "views": 3390,
+     "visits": 3390
+    },
+    {
+     "path": "/vi/apps/",
+     "views": 2470,
+     "visits": 2410
+    },
+    {
+     "path": "/ar/",
+     "views": 2100,
+     "visits": 2060
+    },
+    {
+     "path": "/guides/ai-agents-explained/",
+     "views": 2000,
+     "visits": 1960
+    },
+    {
+     "path": "/vi/guides/ai-agent-la-gi/",
+     "views": 1980,
+     "visits": 1970
+    },
+    {
+     "path": "/vi/apps/ai-token-counter/",
+     "views": 1890,
+     "visits": 1870
+    },
+    {
+     "path": "/apps/qr-code/",
+     "views": 1630,
+     "visits": 1600
+    },
+    {
+     "path": "/vi/",
+     "views": 1610,
+     "visits": 1560
+    },
+    {
+     "path": "/apps/image-compressor/",
+     "views": 1430,
+     "visits": 1420
+    },
+    {
+     "path": "/ar/apps/prompt-builder/",
+     "views": 1350,
+     "visits": 1350
+    },
+    {
+     "path": "/vi/apps/qr-code/",
+     "views": 1250,
+     "visits": 1240
+    },
+    {
+     "path": "/vi/apps/ai-model-price-compare/",
+     "views": 1200,
+     "visits": 1180
+    },
+    {
+     "path": "/apps/speech-to-text/",
+     "views": 1200,
+     "visits": 1170
+    },
+    {
+     "path": "/vi/resources/cheat-sheet-claude-code/",
+     "views": 1190,
+     "visits": 1190
+    },
+    {
+     "path": "/vi/apps/subtitle-studio/",
+     "views": 980,
+     "visits": 980
+    },
+    {
+     "path": "/ar/apps/qr-code/",
+     "views": 970,
+     "visits": 970
+    },
+    {
+     "path": "/apps/ai-token-counter/",
+     "views": 930,
+     "visits": 920
+    },
+    {
+     "path": "/ar/apps/ai-token-counter/",
+     "views": 890,
+     "visits": 890
+    },
+    {
+     "path": "/ar/apps/pdf-toolkit/",
+     "views": 840,
+     "visits": 840
+    },
+    {
+     "path": "/guides/ai-hallucinations-explained/",
+     "views": 820,
+     "visits": 820
+    },
+    {
+     "path": "/vi/guides/",
+     "views": 750,
+     "visits": 730
+    },
+    {
+     "path": "/ar/guides/adawat-zaka-istinaei-majaniya/",
+     "views": 710,
+     "visits": 710
+    },
+    {
+     "path": "/vi/apps/pdf-toolkit/",
+     "views": 700,
+     "visits": 690
+    }
+   ],
+   "referrers": [
+    {
+     "name": "(direct/unknown)",
+     "views": 95450,
+     "visits": 95450
+    },
+    {
+     "name": "aistepguide.com",
+     "views": 4460,
+     "visits": 0
+    },
+    {
+     "name": "www.google.com",
+     "views": 240,
+     "visits": 240
+    }
+   ],
+   "views": 100150,
+   "visits": 95690
+  },
+  "28": {
+   "browsers": [
+    {
+     "name": "ChromeHeadless",
+     "views": 51860,
+     "visits": 51860
+    },
+    {
+     "name": "Chrome",
+     "views": 17990,
+     "visits": 17820
+    },
+    {
+     "name": "Safari",
+     "views": 17000,
+     "visits": 17000
+    },
+    {
+     "name": "ChromeMobile",
+     "views": 9780,
+     "visits": 8440
+    },
+    {
+     "name": "ChromeDerivative",
+     "views": 3350,
+     "visits": 400
+    },
+    {
+     "name": "MobileSafari",
+     "views": 130,
+     "visits": 130
+    },
+    {
+     "name": "Unknown",
+     "views": 30,
+     "visits": 30
+    },
+    {
+     "name": "Firefox",
+     "views": 10,
+     "visits": 10
+    }
+   ],
+   "countries": [
+    {
+     "name": "US",
+     "views": 94530,
+     "visits": 94530
+    },
+    {
+     "name": "VN",
+     "views": 4820,
+     "visits": 360
+    },
+    {
+     "name": "CA",
+     "views": 740,
+     "visits": 740
+    },
+    {
+     "name": "NL",
+     "views": 30,
+     "visits": 30
+    },
+    {
+     "name": "IL",
+     "views": 10,
+     "visits": 10
+    },
+    {
+     "name": "TW",
+     "views": 10,
+     "visits": 10
+    },
+    {
+     "name": "GB",
+     "views": 10,
+     "visits": 10
+    }
+   ],
+   "devices": [
+    {
+     "name": "desktop",
+     "views": 90230,
+     "visits": 87110
+    },
+    {
+     "name": "mobile",
+     "views": 9920,
+     "visits": 8580
+    }
+   ],
+   "os": [
+    {
+     "name": "Linux",
+     "views": 51920,
+     "visits": 51920
+    },
+    {
+     "name": "MacOSX",
+     "views": 29000,
+     "visits": 25900
+    },
+    {
+     "name": "Android",
+     "views": 9780,
+     "visits": 8440
+    },
+    {
+     "name": "Windows",
+     "views": 9290,
+     "visits": 9270
+    },
+    {
+     "name": "iOS",
+     "views": 130,
+     "visits": 130
+    },
+    {
+     "name": "Unknown",
+     "views": 30,
+     "visits": 30
+    }
+   ],
+   "pages": [
+    {
+     "path": "/apps/",
+     "views": 3910,
+     "visits": 3850
+    },
+    {
+     "path": "/",
+     "views": 3420,
+     "visits": 3360
+    },
+    {
+     "path": "/ar/apps/",
+     "views": 3390,
+     "visits": 3390
+    },
+    {
+     "path": "/vi/apps/",
+     "views": 2470,
+     "visits": 2410
+    },
+    {
+     "path": "/ar/",
+     "views": 2100,
+     "visits": 2060
+    },
+    {
+     "path": "/guides/ai-agents-explained/",
+     "views": 2000,
+     "visits": 1960
+    },
+    {
+     "path": "/vi/guides/ai-agent-la-gi/",
+     "views": 1980,
+     "visits": 1970
+    },
+    {
+     "path": "/vi/apps/ai-token-counter/",
+     "views": 1890,
+     "visits": 1870
+    },
+    {
+     "path": "/apps/qr-code/",
+     "views": 1630,
+     "visits": 1600
+    },
+    {
+     "path": "/vi/",
+     "views": 1610,
+     "visits": 1560
+    },
+    {
+     "path": "/apps/image-compressor/",
+     "views": 1430,
+     "visits": 1420
+    },
+    {
+     "path": "/ar/apps/prompt-builder/",
+     "views": 1350,
+     "visits": 1350
+    },
+    {
+     "path": "/vi/apps/qr-code/",
+     "views": 1250,
+     "visits": 1240
+    },
+    {
+     "path": "/vi/apps/ai-model-price-compare/",
+     "views": 1200,
+     "visits": 1180
+    },
+    {
+     "path": "/apps/speech-to-text/",
+     "views": 1200,
+     "visits": 1170
+    },
+    {
+     "path": "/vi/resources/cheat-sheet-claude-code/",
+     "views": 1190,
+     "visits": 1190
+    },
+    {
+     "path": "/vi/apps/subtitle-studio/",
+     "views": 980,
+     "visits": 980
+    },
+    {
+     "path": "/ar/apps/qr-code/",
+     "views": 970,
+     "visits": 970
+    },
+    {
+     "path": "/apps/ai-token-counter/",
+     "views": 930,
+     "visits": 920
+    },
+    {
+     "path": "/ar/apps/ai-token-counter/",
+     "views": 890,
+     "visits": 890
+    },
+    {
+     "path": "/ar/apps/pdf-toolkit/",
+     "views": 840,
+     "visits": 840
+    },
+    {
+     "path": "/guides/ai-hallucinations-explained/",
+     "views": 820,
+     "visits": 820
+    },
+    {
+     "path": "/vi/guides/",
+     "views": 750,
+     "visits": 730
+    },
+    {
+     "path": "/ar/guides/adawat-zaka-istinaei-majaniya/",
+     "views": 710,
+     "visits": 710
+    },
+    {
+     "path": "/vi/apps/pdf-toolkit/",
+     "views": 700,
+     "visits": 690
+    }
+   ],
+   "referrers": [
+    {
+     "name": "(direct/unknown)",
+     "views": 95450,
+     "visits": 95450
+    },
+    {
+     "name": "aistepguide.com",
+     "views": 4460,
+     "visits": 0
+    },
+    {
+     "name": "www.google.com",
+     "views": 240,
+     "visits": 240
+    }
+   ],
+   "views": 100150,
+   "visits": 95690
+  },
+  "90": {
+   "browsers": [
+    {
+     "name": "ChromeHeadless",
+     "views": 51860,
+     "visits": 51860
+    },
+    {
+     "name": "Chrome",
+     "views": 17990,
+     "visits": 17820
+    },
+    {
+     "name": "Safari",
+     "views": 17000,
+     "visits": 17000
+    },
+    {
+     "name": "ChromeMobile",
+     "views": 9780,
+     "visits": 8440
+    },
+    {
+     "name": "ChromeDerivative",
+     "views": 3350,
+     "visits": 400
+    },
+    {
+     "name": "MobileSafari",
+     "views": 130,
+     "visits": 130
+    },
+    {
+     "name": "Unknown",
+     "views": 30,
+     "visits": 30
+    },
+    {
+     "name": "Firefox",
+     "views": 10,
+     "visits": 10
+    }
+   ],
+   "countries": [
+    {
+     "name": "US",
+     "views": 94530,
+     "visits": 94530
+    },
+    {
+     "name": "VN",
+     "views": 4820,
+     "visits": 360
+    },
+    {
+     "name": "CA",
+     "views": 740,
+     "visits": 740
+    },
+    {
+     "name": "NL",
+     "views": 30,
+     "visits": 30
+    },
+    {
+     "name": "IL",
+     "views": 10,
+     "visits": 10
+    },
+    {
+     "name": "TW",
+     "views": 10,
+     "visits": 10
+    },
+    {
+     "name": "GB",
+     "views": 10,
+     "visits": 10
+    }
+   ],
+   "devices": [
+    {
+     "name": "desktop",
+     "views": 90230,
+     "visits": 87110
+    },
+    {
+     "name": "mobile",
+     "views": 9920,
+     "visits": 8580
+    }
+   ],
+   "os": [
+    {
+     "name": "Linux",
+     "views": 51920,
+     "visits": 51920
+    },
+    {
+     "name": "MacOSX",
+     "views": 29000,
+     "visits": 25900
+    },
+    {
+     "name": "Android",
+     "views": 9780,
+     "visits": 8440
+    },
+    {
+     "name": "Windows",
+     "views": 9290,
+     "visits": 9270
+    },
+    {
+     "name": "iOS",
+     "views": 130,
+     "visits": 130
+    },
+    {
+     "name": "Unknown",
+     "views": 30,
+     "visits": 30
+    }
+   ],
+   "pages": [
+    {
+     "path": "/apps/",
+     "views": 3910,
+     "visits": 3850
+    },
+    {
+     "path": "/",
+     "views": 3420,
+     "visits": 3360
+    },
+    {
+     "path": "/ar/apps/",
+     "views": 3390,
+     "visits": 3390
+    },
+    {
+     "path": "/vi/apps/",
+     "views": 2470,
+     "visits": 2410
+    },
+    {
+     "path": "/ar/",
+     "views": 2100,
+     "visits": 2060
+    },
+    {
+     "path": "/guides/ai-agents-explained/",
+     "views": 2000,
+     "visits": 1960
+    },
+    {
+     "path": "/vi/guides/ai-agent-la-gi/",
+     "views": 1980,
+     "visits": 1970
+    },
+    {
+     "path": "/vi/apps/ai-token-counter/",
+     "views": 1890,
+     "visits": 1870
+    },
+    {
+     "path": "/apps/qr-code/",
+     "views": 1630,
+     "visits": 1600
+    },
+    {
+     "path": "/vi/",
+     "views": 1610,
+     "visits": 1560
+    },
+    {
+     "path": "/apps/image-compressor/",
+     "views": 1430,
+     "visits": 1420
+    },
+    {
+     "path": "/ar/apps/prompt-builder/",
+     "views": 1350,
+     "visits": 1350
+    },
+    {
+     "path": "/vi/apps/qr-code/",
+     "views": 1250,
+     "visits": 1240
+    },
+    {
+     "path": "/vi/apps/ai-model-price-compare/",
+     "views": 1200,
+     "visits": 1180
+    },
+    {
+     "path": "/apps/speech-to-text/",
+     "views": 1200,
+     "visits": 1170
+    },
+    {
+     "path": "/vi/resources/cheat-sheet-claude-code/",
+     "views": 1190,
+     "visits": 1190
+    },
+    {
+     "path": "/vi/apps/subtitle-studio/",
+     "views": 980,
+     "visits": 980
+    },
+    {
+     "path": "/ar/apps/qr-code/",
+     "views": 970,
+     "visits": 970
+    },
+    {
+     "path": "/apps/ai-token-counter/",
+     "views": 930,
+     "visits": 920
+    },
+    {
+     "path": "/ar/apps/ai-token-counter/",
+     "views": 890,
+     "visits": 890
+    },
+    {
+     "path": "/ar/apps/pdf-toolkit/",
+     "views": 840,
+     "visits": 840
+    },
+    {
+     "path": "/guides/ai-hallucinations-explained/",
+     "views": 820,
+     "visits": 820
+    },
+    {
+     "path": "/vi/guides/",
+     "views": 750,
+     "visits": 730
+    },
+    {
+     "path": "/ar/guides/adawat-zaka-istinaei-majaniya/",
+     "views": 710,
+     "visits": 710
+    },
+    {
+     "path": "/vi/apps/pdf-toolkit/",
+     "views": 700,
+     "visits": 690
+    }
+   ],
+   "referrers": [
+    {
+     "name": "(direct/unknown)",
+     "views": 95450,
+     "visits": 95450
+    },
+    {
+     "name": "aistepguide.com",
+     "views": 4460,
+     "visits": 0
+    },
+    {
+     "name": "www.google.com",
+     "views": 240,
+     "visits": 240
+    }
+   ],
+   "views": 100150,
+   "visits": 95690
+  }
+ }
 }
