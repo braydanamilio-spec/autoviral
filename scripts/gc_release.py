@@ -120,7 +120,7 @@ def cmd_schedule(a, reviews, c):
     now, failed = RG.utcnow(), 0
     for slot, it in due(AD.load()["items"], reviews, plan, now, c):
         cid = it["id"]
-        at = RG.ts(slot["publish_at"]).strftime("%Y-%m-%dT%H:%M:%SZ")
+        at = RG.ts(slot["publish_at"]).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         print("%s %s -> GrabCast YouTube %s at %s" % ("SEND" if send else "DRY-RUN", cid, it["lang"], at))
         if not send:
             continue
@@ -177,7 +177,7 @@ def facebook_post(a, it, slot, meta, video):
     if not account or not when:
         print("skip Facebook %s: no Page connected in GrabCast or no time in the plan" % cid)
         return 0
-    at = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+    at = when.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def claim(x):
         if x.get("facebook"):
