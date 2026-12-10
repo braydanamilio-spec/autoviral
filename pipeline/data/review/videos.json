@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T03:58:36Z",
+ "updated": "2026-12-10T03:59:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4665,6 +4665,33 @@
     "alert": false
    },
    "updated": "2026-12-10T03:35:22Z"
+  },
+  {
+   "id": "prompt-injection.de",
+   "slug": "prompt-injection",
+   "lang": "de",
+   "kind": "long",
+   "title": "Kann eine E-Mail deine KI steuern? Prompt Injection und das tödliche Trio",
+   "stage": "draft_silent",
+   "script_sha": "c8be3c267ef01c1d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48468478180,
+    "since": "2026-12-10T03:59:12Z",
+    "sig": "c47e1acd14d6da56",
+    "sig_parts": {
+     "script": "c8be3c267ef01c1d",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c8be3c267ef01c1d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T03:59:12Z"
   }
  ]
 }
