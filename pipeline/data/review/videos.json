@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T00:29:38Z",
+ "updated": "2026-12-10T00:30:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4238,6 +4238,33 @@
      "updated": "2026-12-10T00:28:31Z"
     }
    }
+  },
+  {
+   "id": "mcp.fr",
+   "slug": "mcp",
+   "lang": "fr",
+   "kind": "long",
+   "title": "C'est quoi, MCP ? 25 branchements ou 10, et le risque avant d'installer",
+   "stage": "draft_silent",
+   "script_sha": "86f9ed76c770ec82",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48440385751,
+    "since": "2026-12-10T00:30:55Z",
+    "sig": "599bd302c214f663",
+    "sig_parts": {
+     "script": "86f9ed76c770ec82",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "86f9ed76c770ec82",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T00:30:55Z"
   }
  ]
 }
