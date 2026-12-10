@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T04:36:39Z",
+ "updated": "2026-12-10T04:36:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2125,7 +2125,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727572915",
    "artifact": "long-prompt-writing-en",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-10T04:36:50Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -2139,6 +2139,23 @@
      "run_id": "47727572915",
      "updated": "2026-12-07T01:42:31Z"
     }
+   },
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48473254727,
+    "since": "2026-12-10T04:36:50Z",
+    "sig": "367b3077acd939fd",
+    "sig_parts": {
+     "script": "e95ab89f494cf0ff",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e95ab89f494cf0ff",
+    "reason": "",
+    "alert": false
    }
   },
   {
