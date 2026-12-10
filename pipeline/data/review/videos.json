@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T00:37:33Z",
+ "updated": "2026-12-10T00:37:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4375,6 +4375,33 @@
     "alert": false
    },
    "updated": "2026-12-10T00:37:33Z"
+  },
+  {
+   "id": "mcp.hi",
+   "slug": "mcp",
+   "lang": "hi",
+   "kind": "long",
+   "title": "MCP क्या है? 25 जोड़ या 10, और लगाने से पहले का जोखिम",
+   "stage": "draft_silent",
+   "script_sha": "c66f431d4fc373bb",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48441389004,
+    "since": "2026-12-10T00:37:44Z",
+    "sig": "284b130da3f25af7",
+    "sig_parts": {
+     "script": "c66f431d4fc373bb",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c66f431d4fc373bb",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T00:37:44Z"
   }
  ]
 }
