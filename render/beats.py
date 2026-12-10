@@ -82,7 +82,8 @@ def plan(sc, wt, dur, probe=None):
         t = _match(kws[i - 1], wt, after) if (i - 1 < len(kws) and wt) else None
         if t is None and wt and sc["v"] != "quote": t = _auto_kw(tx[i] if i < len(tx) else "", wt, after)
         if t is not None and t < end: kt[i] = t; after = t + 0.3
-    rt = [None] * n; hold = set(range(n - max(0, n // 3), n)) if n >= 3 and not (sc["v"] == "quote" and langs.has_cjk(sc.get("text"))) else set()   # a Japanese quote is 1-2 lines: holding one back empties the card
+    short_quote = sc["v"] == "quote" and (n - 1 < 3 or langs.has_cjk(sc.get("text")))   # a 1-2 line quote (any script): holding a line back left the card one line full for most of the scene (QC sparse + lopsided, runs 48233981410 / 48217939726)
+    rt = [None] * n; hold = set(range(n - max(0, n // 3), n)) if n >= 3 and not short_quote else set()
     for i in range(n):
         rt[i] = kt[i] if (i in hold and kt[i] is not None and kt[i] >= 3.0) else 0.0
     cand = sorted([(kt[i], i) for i in range(1, n) if kt[i] is not None and kt[i] >= 1.2])
@@ -104,16 +105,19 @@ def plan(sc, wt, dur, probe=None):
                 if a + MIN_GAP * 0.8 < near < b - MIN_GAP * 0.8: t = near
             ev.append((round(t, 2), "fill", None))
     ev.sort(key=lambda x: x[0])
-    uniq = list(dict.fromkeys(e for e, r in zip(els, rt) if not r))   # elements visible from the start
+    # a quote card is never the focus itself when it has lines: the whole-card plate flashed the card yellow, which reads as a hard cut, so one
+    # scene was sampled as 3-4 'consecutive scenes with the same layout'; the highlight walks the lines (or zooms when there is one line)
+    els_f = [None if (sc["v"] == "quote" and x == "card" and n > 1) else x for x in els]
+    uniq = [x for x in dict.fromkeys(e for e, r in zip(els_f, rt) if not r) if x]   # elements visible from the start
     cur = None; out = []
     for t, k, e in ev:   # fillers: move the highlight to the next visible element (local change = one clean beat); zoom only if nothing to cycle
         if k == "fill":
-            vis = [x for x in list(dict.fromkeys(e2 for e2, r in zip(els, rt) if not r or r <= t)) if x != cur]
+            vis = [x for x in list(dict.fromkeys(e2 for e2, r in zip(els_f, rt) if not r or r <= t)) if x and x != cur]
             if vis: k, e = "focus", vis[0] if cur not in uniq else (uniq + [x for x in vis if x not in uniq])[(uniq.index(cur) + 1) % len(uniq)] if uniq else vis[0]
             else: k = "zoom"
             if e == cur: k = "zoom"
         if k == "focus" and e == cur:   # same element again = no visible change: move on to the next visible element instead
-            vis = list(dict.fromkeys(e2 for e2, r in zip(els, rt) if not r or r <= t))
+            vis = [x for x in dict.fromkeys(e2 for e2, r in zip(els_f, rt) if not r or r <= t) if x]
             nxt = [x for x in vis[vis.index(cur) + 1:] + vis[:vis.index(cur)] if x != cur] if cur in vis else [x for x in vis if x != cur]
             if nxt: e = nxt[0]
             else: k = "zoom"

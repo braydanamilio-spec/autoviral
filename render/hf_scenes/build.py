@@ -72,13 +72,13 @@ def flow(sc):
     """Process diagram that builds step by step. Variants: 0 pipeline with a travelling packet, 1 staircase, 2 vertical timeline."""
     n = len(sc["nodes"]); step = min(.55, 2.0 / n); var = sc.get("_var", 0) % 3; b = title_of(sc); cap = sc.get("caption")
     if var == 0:
-        gap = 90; bw = (1920 - 240 - gap * (n - 1)) / n
+        gap = 90; bw = (1920 - 240 - gap * (n - 1)) / n; ny = 300 if cap else 360   # no caption: the row moves down to the zone centre (else top-heavy)
         for k, t in enumerate(sc["nodes"]):
             col = COL[k % 4]; x = 120 + k * (bw + gap)
-            b += (f'<div class="node lit"{at(.1 + k * step)} data-seq="{k}" style="left:{x:.0f}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)">'
+            b += (f'<div class="node lit"{at(.1 + k * step)} data-seq="{k}" style="left:{x:.0f}px;top:{ny}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)">'
                   f'<em style="background:{col}">{k + 1}</em>{node_icon(k, col)}<span style="font-size:{fs(t, [(14, 52), (30, 44), (999, 38)])}px">{e(t)}</span></div>')
-            if k < n - 1: b += f'<div class="arr"{at(.35 + k * step)} style="left:{x + bw + 18:.0f}px;width:{gap - 40}px"></div>'
-        b += f'<div class="track"{at(.2)}></div><div class="packet" data-x0="{120 + bw / 2:.0f}" data-x1="{1800 - bw / 2:.0f}"></div>'
+            if k < n - 1: b += f'<div class="arr"{at(.35 + k * step)} style="left:{x + bw + 18:.0f}px;top:{ny + 157}px;width:{gap - 40}px"></div>'
+        b += f'<div class="track"{at(.2)} style="top:{ny + 368}px"></div><div class="packet" style="top:{ny + 353}px" data-x0="{120 + bw / 2:.0f}" data-x1="{1800 - bw / 2:.0f}"></div>'
         if cap: b += f'<div class="cap" style="top:730px"{at(.2 + n * step)}>{e(cap)}</div>'
     elif var == 1:
         gap = 24; bw = (1920 - 240 - gap * (n - 1)) / n; base = 750 if cap else 850; h0 = 340; dh = min(110, (base - 270 - h0) / max(1, n - 1))
@@ -138,13 +138,16 @@ def quote(sc):
     size = fs(txt, [(34, 120), (60, 104), (100, 88), (150, 74), (999, 62)])
     if chips: size = min(size, 84)
     spans = langs.join([f'<span class="qw"{at(.2 + k * per)}>{e(w)}</span>' for k, w in enumerate(words)])
-    height = 360 if chips else 600
+    # the card hugs its text (a fixed 600 px card around a one-line quote was 'mostly empty' in QC, e.g. rag.vi run 48234814298 t=11.8)
+    text_h = X.nlines(txt, size, 1360 if var == 0 else 1170) * size * 1.28
+    height = 360 if chips else int(min(600, max(330, (150 + 70 if var == 0 else 100 + 60) + text_h)))
+    qtop = 180 if chips else int(505 - height / 2)
     tag = f'<div class="qtag a-tag">{e(sc.get("tag", "KEY IDEA"))}</div>'
     if var == 0:
-        b = f'<div class="qcard a-card" style="top:{180 if chips else 220}px;height:{height}px">{tag}<div class="qm">“</div><div class="qt" style="font-size:{size}px"><p>{spans}</p></div></div>'
+        b = f'<div class="qcard a-card" style="top:{qtop}px;height:{height}px">{tag}<div class="qm">“</div><div class="qt" style="font-size:{size}px"><p>{spans}</p></div></div>'
     else:
-        b = (f'<div class="qside a-card" style="top:{180 if chips else 220}px;height:{height}px"><div class="qtag">{e(sc.get("tag", "KEY IDEA"))}</div><div class="qt" style="font-size:{size}px"><p>{spans}</p></div></div>'
-             f'<div class="qico a-big" style="top:{(180 if chips else 220) + height // 2 - 130}px">{X.icon("brain-circuit" if sc.get("_var", 0) % 4 == 1 else "sparkles", 170, "#facc15")}</div>')
+        b = (f'<div class="qside a-card" style="top:{qtop}px;height:{height}px"><div class="qtag">{e(sc.get("tag", "KEY IDEA"))}</div><div class="qt" style="font-size:{size}px"><p>{spans}</p></div></div>'
+             f'<div class="qico a-big" style="top:{qtop + height // 2 - 130}px">{X.icon("brain-circuit" if sc.get("_var", 0) % 4 == 1 else "sparkles", 170, "#facc15")}</div>')
     if chips:
         w = (1580 - 30 * (len(chips) - 1)) / len(chips)
         b += "".join(f'<div class="qchip lit"{at(.5 + k * .2)} data-seq="{k}" style="left:{170 + k * (w + 30):.0f}px;width:{w:.0f}px;border-color:{COL[(k + 2) % 4]}"><b style="color:{COL[(k + 2) % 4]}">{k + 1}</b><span>{e(c)}</span></div>' for k, c in enumerate(chips))
@@ -154,12 +157,15 @@ def compare(sc):
     """Two sides, items arriving one at a time (left, then right). Variants: 0 columns, 1 two horizontal lanes (<= 3 items a side)."""
     b = title_of(sc); var = sc.get("_var", 0) % 2 if max(len(sc[s_]["items"]) for s_ in ("left", "right")) <= 3 else 0
     t = .15
+    if var == 0:   # columns hug their items (two short bullets in a fixed 600 px column read as an empty card in QC), centred on the VS badge (y 550)
+        need = max(36 + 64 + 24 + sum(X.nlines(i, 54, 640) * 54 * 1.28 + 30 for i in sc[s_]["items"]) + 30 for s_ in ("left", "right"))
+        ch = int(min(600, max(380, need + 40))); ctop = int(550 - ch / 2)
     for k, side in enumerate(("left", "right")):
         sd = sc[side]; bad = k == 0 and sc.get("bad_left"); col = "#f85050" if bad else (COL[0] if k == 0 else COL[2]); mark = "✕" if bad else "✓"
         times = [t + .1 + j * .12 for j in range(len(sd["items"]))]
         if var == 0:
             its = "".join(f'<li{at(tm)}><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i, tm in zip(sd["items"], times))
-            b += f'<div class="cmp"{at(t)} style="left:{120 + k * 860}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
+            b += f'<div class="cmp"{at(t)} style="left:{120 + k * 860}px;top:{ctop}px;height:{ch}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
         else:
             y = 215 + k * 335; n = len(sd["items"]); w = (1680 - 28 * (n - 1)) / n
             b += f'<div class="lane-h"{at(t)} style="top:{y}px;color:{col}">{mark}&nbsp; {e(sd["title"])}</div>'

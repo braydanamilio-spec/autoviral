@@ -35,6 +35,17 @@ def tfit(text, base=62, maxw=1100, weight="ExtraBold"):
     if k not in _TF: _TF[k] = ImageFont.truetype(os.path.join(HERE, "..", "assets", "fonts", f"BeVietnamPro-{weight}.ttf"), base)
     w = _TF[k].getlength(unicodedata.normalize("NFC", str(text)))
     return max(40, min(base, int(base * maxw / max(1.0, w))))
+def nlines(text, px, maxw, weight="Bold"):
+    """Greedy line count of `text` at px in the bundled face within maxw px (what Chrome wraps to): lets a card hug its text."""
+    from PIL import ImageFont
+    k = (weight, int(px))
+    if k not in _TF: _TF[k] = ImageFont.truetype(os.path.join(HERE, "..", "assets", "fonts", f"BeVietnamPro-{weight}.ttf"), int(px))
+    f = _TF[k]; n, cur = 1, ""
+    for w in unicodedata.normalize("NFC", str(text)).split():
+        t = (cur + " " + w).strip()
+        if cur and f.getlength(t) > maxw: n += 1; cur = w
+        else: cur = t
+    return n
 def dark(c, k=.55):   # fill tone under 140 luma: big colour blocks are not 'text ink' for QC and keep white labels readable
     c = c.lstrip("#"); return "#" + "".join(f"{int(int(c[i:i + 2], 16) * k):02x}" for i in (0, 2, 4))
 

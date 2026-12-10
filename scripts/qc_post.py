@@ -434,6 +434,7 @@ def frame_visual(im, sx=1.0, zone=None):
     mg = []   # accents over capitals (À É Ấ) sit up to ~12 px above the letters: they belong to the line below, not a separate small line
     for r in lines:
         if mg and (mg[-1][1] - mg[-1][0] + 1) / sx < 24 and (r[1] - r[0] + 1) / sx >= 40 and (r[0] - mg[-1][1]) / sx <= 12: mg[-1] = (mg[-1][0], r[1])
+        elif mg and (r[1] - r[0] + 1) / sx < 24 and (mg[-1][1] - mg[-1][0] + 1) / sx >= 40 and (r[0] - mg[-1][1]) / sx <= 12: mg[-1] = (mg[-1][0], r[1])   # dots below (Vietnamese ạ ệ ộ ụ) hang just under the line they belong to: not a separate small text line
         else: mg.append(r)
     lines = mg
     def _strokes(a, b):   # ink of the band is at most two narrow vertical strokes (a card's side borders / corner ticks between its top edge and the first text line), not letters
