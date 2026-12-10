@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T11:23:08Z",
+ "updated": "2026-12-10T11:23:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3061,7 +3061,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48479699594",
    "artifact": "long-prompt-writing-pt-BR",
    "drafted_at": "2026-12-07T21:12:45Z",
-   "updated": "2026-12-10T06:09:36Z",
+   "updated": "2026-12-10T11:23:13Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -3123,7 +3123,14 @@
     "stored": true
    },
    "voiced_sha": "f0305c5fa99cfce8",
-   "voiced_at": "2026-12-10T06:09:36Z"
+   "voiced_at": "2026-12-10T06:09:36Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-10T11:23:13Z",
+    "publish_at": "2026-12-11T11:30:00Z",
+    "fb_publish_at": "2026-12-11T13:00:00-03:00"
+   }
   },
   {
    "id": "rag.fr",
