@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:24:00Z",
+ "updated": "2026-12-10T17:24:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5475,22 +5475,23 @@
    "stage": "draft_silent",
    "script_sha": "a85469053b633ee5",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 48485182772,
-    "since": "2026-12-10T06:10:22Z",
-    "sig": "781c64186125cfc9",
+    "run": 48603625511,
+    "since": "2026-12-10T17:24:21Z",
+    "sig": "32d5fb85bc4afa59",
     "sig_parts": {
      "script": "a85469053b633ee5",
-     "render": "4129b11e3d96ae8d",
-     "qc": "600bb334f2f94915",
+     "render": "d8fbe764e82ffb67",
+     "qc": "f3b237dccf67f9d4",
      "visual": "553657214e619a78"
     },
     "script_sha": "a85469053b633ee5",
-    "reason": "POST 91.0: [loudness] true peak -0.7 dBTP > -1.0 (clipping risk): lower TP target; [voice_asr] numbers/abbreviations not heard as written: ['1', '2', '1']: spell them out in `say` (vsay) or add a pronunciation; [layout] text near/over safe-area or zone gaps at t=[9.9] s (['hud/content gap']); [visual] 1/31 scenes are mostly empty cards (t=[26.5] s): fill the card (bigger type, add a diagram/number/example) o",
+    "reason": "",
     "alert": false,
     "voiced": [
-     "2026-12-10T06:10:22Z"
+     "2026-12-10T06:10:22Z",
+     "2026-12-10T17:24:21Z"
     ],
     "fail_kind": "visual",
     "tries": 0,
@@ -5500,7 +5501,7 @@
     "fails": 1,
     "updated": "2026-12-10T06:21:20Z"
    },
-   "updated": "2026-12-10T06:21:20Z"
+   "updated": "2026-12-10T17:24:21Z"
   },
   {
    "id": "rag.de.v3",
