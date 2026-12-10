@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T03:33:39Z",
+ "updated": "2026-12-10T03:33:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4385,13 +4385,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Apa itu MCP? 25 sambungan atau 10, dan risiko sebelum memasang",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "bb3d39e9b0f7e17e",
    "pipe": {
     "voiced": [
      "2026-12-10T00:56:20Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48444091952,
     "since": "2026-12-10T00:56:20Z",
@@ -4407,12 +4407,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.7
+     "draft": 96.7,
+     "post": 97.2
     },
     "fails": 0,
-    "updated": "2026-12-10T00:55:02Z"
+    "updated": "2026-12-10T03:33:43Z",
+    "stored": true
    },
-   "updated": "2026-12-10T00:56:20Z",
+   "updated": "2026-12-10T03:33:43Z",
    "qc": {
     "draft": {
      "total": 66.4,
@@ -4420,8 +4422,32 @@
      "pacing": 7.52,
      "run_id": "48441362552",
      "updated": "2026-12-10T00:54:42Z"
+    },
+    "post": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.919,
+      "pacing": 0.934
+     }
     }
-   }
+   },
+   "voiced_sha": "bb3d39e9b0f7e17e",
+   "voiced_at": "2026-12-10T03:33:43Z",
+   "run_id": "48444091952",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48444091952",
+   "artifact": "long-mcp-id"
   },
   {
    "id": "mcp.hi",
