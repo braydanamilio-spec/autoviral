@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T11:22:53Z",
+ "updated": "2026-12-10T11:22:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1372,7 +1372,7 @@
     "store_at": "2026-12-07T01:46:53Z",
     "store_note": "stored"
    },
-   "updated": "2026-12-07T01:46:54Z",
+   "updated": "2026-12-10T11:22:58Z",
    "qc": {
     "draft": {
      "total": 64.1,
@@ -1405,7 +1405,14 @@
    "voiced_at": "2026-12-06T12:11:52Z",
    "run_id": "47643594247",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47643594247",
-   "artifact": "long-tokens-de"
+   "artifact": "long-tokens-de",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-10T11:22:58Z",
+    "publish_at": "2026-12-11T11:40:00Z",
+    "fb_publish_at": "2026-12-11T13:10:00+01:00"
+   }
   },
   {
    "id": "tokens.fr",
