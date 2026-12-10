@@ -97,7 +97,7 @@ def reasons(it, review, items, c=None, now=None, pre=None):
         out.append("QC POST is not a complete clean pass >= 92")
     share = post.get("criteria") or {}
     low = sorted(k for k, m in MIN_SHARE.items() if not isinstance(share.get(k), (int, float)) or share[k] < m)
-    if low:
+    if low and c.get("require_rendered_proof", True) is not False:   # owner 2026-12-10: POST >= 92 is enough
         out.append("not proven on the rendered file: " + ", ".join(low))
     twin = [x for x in items if x.get("id") != it.get("id") and x.get("upload")
             and (_norm(x.get("title")) == _norm(it.get("title")) or (x.get("slug"), x.get("lang"), x.get("kind")) == (it.get("slug"), it.get("lang"), it.get("kind")))]

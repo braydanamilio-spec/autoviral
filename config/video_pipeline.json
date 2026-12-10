@@ -60,22 +60,22 @@
  ],
  "max_in_flight": 2,
  "max_fails": 3,
- "max_voiced_per_day": 6,
+ "max_voiced_per_day": 9,
  "max_infra_tries": 3,
  "stuck_hours": 6,
  "_ramp": "Calendar ramp, moved up only while the last 7 days are stable (>= ramp_min_samples finished voiced renders, >= ramp_min_pass_pct passed POST QC); fewer than ramp_min_samples finished renders keeps step 0, a bad pass rate goes one step down. Free CI minutes are not the limit (see docs/CAPACITY.md); YouTube/GrabCast/Drive are.",
  "ramp": [
   {
    "from": "2026-12-06",
-   "longs_per_day": 6,
-   "shorts_per_day": 3,
-   "in_flight": 4
+   "longs_per_day": 9,
+   "shorts_per_day": 9,
+   "in_flight": 6
   },
   {
    "from": "2026-12-13",
-   "longs_per_day": 6,
+   "longs_per_day": 9,
    "shorts_per_day": 9,
-   "in_flight": 4
+   "in_flight": 6
   },
   {
    "from": "2026-12-20",

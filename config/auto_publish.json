@@ -11,5 +11,7 @@
     "de",
     "fr"
   ],
+  "require_rendered_proof": false,
+  "_require_rendered_proof": "2026-12-10 owner: approve every clip with a clean QC POST >= 92; per-criterion proof (voice_asr, visual, silence...) is not required. Delete the key to restore it.",
   "source_max_age_days": 90
 }
