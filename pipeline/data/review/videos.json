@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T17:24:21Z",
+ "updated": "2026-12-10T17:24:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5586,6 +5586,35 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "context-windows.ja.v3",
+   "slug": "context-windows",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIチャットが長いほど悪くなる理由",
+   "stage": "draft_silent",
+   "script_sha": "7160536b7c21d800",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48603705383,
+    "since": "2026-12-10T17:24:33Z",
+    "sig": "60061dc281f181ae",
+    "sig_parts": {
+     "script": "7160536b7c21d800",
+     "render": "d8fbe764e82ffb67",
+     "qc": "f3b237dccf67f9d4",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7160536b7c21d800",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-10T17:24:33Z"
+    ]
+   },
+   "updated": "2026-12-10T17:24:33Z"
   }
  ]
 }
