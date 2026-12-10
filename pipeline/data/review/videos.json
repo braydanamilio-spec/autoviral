@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T06:03:46Z",
+ "updated": "2026-12-10T06:04:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5186,6 +5186,35 @@
      "updated": "2026-12-10T05:33:31Z"
     }
    }
+  },
+  {
+   "id": "context-windows.es.v3",
+   "slug": "context-windows",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Tu chat de IA olvida? Resume y reinicia",
+   "stage": "draft_silent",
+   "script_sha": "b12fe9d1eff70373",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48484378552,
+    "since": "2026-12-10T06:04:24Z",
+    "sig": "976634e1f2560e98",
+    "sig_parts": {
+     "script": "b12fe9d1eff70373",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b12fe9d1eff70373",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-10T06:04:24Z"
+    ]
+   },
+   "updated": "2026-12-10T06:04:24Z"
   }
  ]
 }
