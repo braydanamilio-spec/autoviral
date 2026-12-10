@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T03:59:12Z",
+ "updated": "2026-12-10T03:59:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4692,6 +4692,33 @@
     "alert": false
    },
    "updated": "2026-12-10T03:59:12Z"
+  },
+  {
+   "id": "prompt-injection.fr",
+   "slug": "prompt-injection",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Un e-mail peut-il commander votre IA ? Injection de prompt et trio fatal",
+   "stage": "draft_silent",
+   "script_sha": "ff7eb1d7efcbf662",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48468500270,
+    "since": "2026-12-10T03:59:24Z",
+    "sig": "85093a8355cc1947",
+    "sig_parts": {
+     "script": "ff7eb1d7efcbf662",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ff7eb1d7efcbf662",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T03:59:24Z"
   }
  ]
 }
