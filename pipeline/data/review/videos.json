@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T03:34:48Z",
+ "updated": "2026-12-10T03:34:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4534,6 +4534,33 @@
      "updated": "2026-12-10T01:06:55Z"
     }
    }
+  },
+  {
+   "id": "prompt-injection.vi",
+   "slug": "prompt-injection",
+   "lang": "vi",
+   "kind": "long",
+   "title": "1 email có thể ra lệnh cho AI của bạn? Prompt injection và bộ ba chết người",
+   "stage": "draft_silent",
+   "script_sha": "46f5d041d50a108c",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48465449942,
+    "since": "2026-12-10T03:34:59Z",
+    "sig": "ca394d63df7c4b49",
+    "sig_parts": {
+     "script": "46f5d041d50a108c",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "46f5d041d50a108c",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T03:34:59Z"
   }
  ]
 }
