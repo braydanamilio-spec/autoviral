@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T03:35:11Z",
+ "updated": "2026-12-10T03:35:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4588,6 +4588,33 @@
     "alert": false
    },
    "updated": "2026-12-10T03:35:11Z"
+  },
+  {
+   "id": "prompt-injection.pt-BR",
+   "slug": "prompt-injection",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Um e-mail pode comandar sua IA? Prompt injection e a tríade letal",
+   "stage": "draft_silent",
+   "script_sha": "a84585a0d4eac32a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48465499740,
+    "since": "2026-12-10T03:35:22Z",
+    "sig": "f0aacb4b1f5688ef",
+    "sig_parts": {
+     "script": "a84585a0d4eac32a",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a84585a0d4eac32a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T03:35:22Z"
   }
  ]
 }
