@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T00:05:33Z",
+ "updated": "2026-12-10T00:05:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4142,6 +4142,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "mcp.en",
+   "slug": "mcp",
+   "lang": "en",
+   "kind": "long",
+   "title": "What is MCP? 25 hookups or 10, and the risk before you install",
+   "stage": "draft_silent",
+   "script_sha": "5230bfc53acb9eed",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 48436550934,
+    "since": "2026-12-10T00:05:45Z",
+    "sig": "85370b01278e1232",
+    "sig_parts": {
+     "script": "5230bfc53acb9eed",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5230bfc53acb9eed",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-10T00:05:45Z"
   }
  ]
 }
