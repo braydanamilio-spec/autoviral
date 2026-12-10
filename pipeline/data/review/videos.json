@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T06:10:11Z",
+ "updated": "2026-12-10T06:10:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5296,6 +5296,35 @@
     ]
    },
    "updated": "2026-12-10T06:10:11Z"
+  },
+  {
+   "id": "context-windows.hi.v3",
+   "slug": "context-windows",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "लंबी चैट में AI क्यों भूलता है",
+   "stage": "draft_silent",
+   "script_sha": "a85469053b633ee5",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48485182772,
+    "since": "2026-12-10T06:10:22Z",
+    "sig": "781c64186125cfc9",
+    "sig_parts": {
+     "script": "a85469053b633ee5",
+     "render": "4129b11e3d96ae8d",
+     "qc": "600bb334f2f94915",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a85469053b633ee5",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-10T06:10:22Z"
+    ]
+   },
+   "updated": "2026-12-10T06:10:22Z"
   }
  ]
 }
