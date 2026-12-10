@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-10T14:18:46Z",
+ "updated": "2026-12-10T14:18:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -699,7 +699,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48243620522",
    "artifact": "long-rag-pt-BR",
    "drafted_at": "2026-12-05T02:14:56Z",
-   "updated": "2026-12-09T07:08:33Z",
+   "updated": "2026-12-10T14:18:50Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -762,7 +762,14 @@
     "stored": true
    },
    "voiced_sha": "6576f519d62f634e",
-   "voiced_at": "2026-12-09T07:08:33Z"
+   "voiced_at": "2026-12-09T07:08:33Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-10T14:18:50Z",
+    "publish_at": "2026-12-13T14:30:00Z",
+    "fb_publish_at": "2026-12-13T13:00:00-03:00"
+   }
   },
   {
    "id": "rag.de",
