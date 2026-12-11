@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:06:48Z",
+ "updated": "2026-12-11T01:11:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1827,13 +1827,13 @@
    "lang": "de",
    "kind": "long",
    "title": "So funktioniert das Kontextfenster der KI wirklich (und warum lange Chats schlechter werden)",
-   "stage": "draft_silent",
-   "script_sha": "71a88309a155ed42",
+   "stage": "final_review",
+   "script_sha": "38376d75802471b9",
    "pipe": {
     "voiced": [
      "2026-12-11T00:32:55Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48682520388,
     "since": "2026-12-11T00:32:55Z",
@@ -1849,12 +1849,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.3
+     "draft": 94.3,
+     "post": 95.3
     },
     "fails": 0,
-    "updated": "2026-12-11T00:31:11Z"
+    "updated": "2026-12-11T01:11:57Z",
+    "stored": true
    },
-   "updated": "2026-12-11T00:32:55Z",
+   "updated": "2026-12-11T01:11:57Z",
    "qc": {
     "draft": {
      "total": 64.9,
@@ -1862,8 +1864,32 @@
      "pacing": 8.0,
      "run_id": "48678562104",
      "updated": "2026-12-11T00:26:55Z"
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.839,
+      "pacing": 0.976
+     }
     }
-   }
+   },
+   "voiced_sha": "38376d75802471b9",
+   "voiced_at": "2026-12-11T01:11:57Z",
+   "run_id": "48682520388",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48682520388",
+   "artifact": "long-context-windows-de"
   },
   {
    "id": "context-windows.fr",
