@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:52:58Z",
+ "updated": "2026-12-11T11:53:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4192,7 +4192,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770863707",
    "artifact": "long-ai-email-writer-fr",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-11T11:52:25Z",
+   "updated": "2026-12-11T11:53:37Z",
    "qc": {
     "pre": {
      "score": 99.4,
@@ -4227,7 +4227,17 @@
     }
    },
    "voiced_sha": "011feb1681b42fe4",
-   "voiced_at": "2026-12-11T11:52:25Z"
+   "voiced_at": "2026-12-11T11:52:25Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-email-writer.fr",
+    "url": "/fr/guides/rediger-un-e-mail-pro-avec-l-ia/",
+    "words": 2119,
+    "links_ok": 3,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-11T11:53:37Z"
+   }
   },
   {
    "id": "local-llm-intro.hi",
