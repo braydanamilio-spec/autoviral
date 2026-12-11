@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:27:41Z",
+ "updated": "2026-12-11T02:27:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6600,10 +6600,10 @@
    "lang": "fr.v3",
    "kind": "short",
    "title": "Comment l'IA lit-elle 2000 pages ? (RAG)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8b8d5169d354c721",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48696025036,
     "since": "2026-12-11T02:10:32Z",
@@ -6615,13 +6615,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "8b8d5169d354c721",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-11T02:10:32Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.4
+    },
+    "stored": false,
+    "store_since": "2026-12-11T02:27:44Z",
+    "updated": "2026-12-11T02:27:44Z"
    },
-   "updated": "2026-12-11T02:10:32Z"
+   "updated": "2026-12-11T02:27:44Z",
+   "voiced_sha": "8b8d5169d354c721",
+   "voiced_at": "2026-12-11T02:27:44Z",
+   "run_id": "48696025036",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48696025036",
+   "artifact": "videos-rag",
+   "qc": {
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.795,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 1.0,
+      "pacing": 0.755
+     }
+    }
+   }
   },
   {
    "id": "rag.es.v3",
