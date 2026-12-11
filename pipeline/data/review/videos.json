@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:10:44Z",
+ "updated": "2026-12-11T02:10:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6378,6 +6378,35 @@
     ]
    },
    "updated": "2026-12-11T02:10:44Z"
+  },
+  {
+   "id": "rag.id.v3",
+   "slug": "rag",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Bagaimana AI membaca 2,000 halaman? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "73e1755c49779372",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48696079871,
+    "since": "2026-12-11T02:10:56Z",
+    "sig": "65bc87ea4b072a96",
+    "sig_parts": {
+     "script": "73e1755c49779372",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "73e1755c49779372",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T02:10:56Z"
+    ]
+   },
+   "updated": "2026-12-11T02:10:56Z"
   }
  ]
 }
