@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:13:24Z",
+ "updated": "2026-12-11T01:18:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -395,13 +395,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Cómo funciona de verdad la ventana de contexto de la IA (y por qué tu chat empeora)",
-   "stage": "draft_silent",
-   "script_sha": "75edd84bce81a21c",
-   "run_id": "47311203117",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47311203117",
+   "stage": "final_review",
+   "script_sha": "1118ec63a4037543",
+   "run_id": "48683502747",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48683502747",
    "artifact": "long-context-windows-es",
    "drafted_at": "2026-12-04T10:28:34Z",
-   "updated": "2026-12-11T00:39:41Z",
+   "updated": "2026-12-11T01:18:30Z",
    "qc": {
     "pre": {
      "score": 99.8,
@@ -414,13 +414,32 @@
      "pacing": 8.0,
      "run_id": "48678613390",
      "updated": "2026-12-11T00:34:04Z"
+    },
+    "post": {
+     "score": 92.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.936,
+      "pacing": 0.566
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-11T00:39:41Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48683502747,
     "since": "2026-12-11T00:39:41Z",
@@ -436,11 +455,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.1
+     "draft": 93.1,
+     "post": 92.4
     },
     "fails": 0,
-    "updated": "2026-12-11T00:38:00Z"
-   }
+    "updated": "2026-12-11T01:18:30Z",
+    "stored": true
+   },
+   "voiced_sha": "1118ec63a4037543",
+   "voiced_at": "2026-12-11T01:18:30Z"
   },
   {
    "id": "agents.fr",
