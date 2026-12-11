@@ -45,7 +45,7 @@ function probeAccounts(){if(ACC!==null||!window.S.live)return;ACC='?';fetch('/ac
 var ru=R.users;R.users=function(){probeAccounts();return (ACC==='off'?note(t('z_acc_off')):'')+ru.apply(this,arguments)};
 /* ---- Cloudflare Web Analytics setup, step by step (secret names match .github/workflows/metrics.yml) ---- */
 function ext(u,l){return '<a href="'+u+'" target="_blank" rel="noopener">'+l+' ↗</a>'}
-window.cfGuide=function(){var off=!(window.MET&&window.MET.web&&window.MET.web.status==='ok');
+window.cfGuide=function(){if(window.MET&&window.MET.web&&window.MET.web.status==='ok')return '';var off=true;
  var steps=[t('z_cf_0'),t('z_cf_1')+' '+ext('https://dash.cloudflare.com/profile/api-tokens','Cloudflare API Tokens'),t('z_cf_2'),t('z_cf_3')+' '+ext(GH+'/settings/secrets/actions','GitHub Secrets'),t('z_cf_4')+' '+ext(GH+'/actions/workflows/metrics.yml','metrics.yml'),t('z_cf_5')];
  return '<details class="more"'+(off?' open':'')+'><summary>'+t('z_cf_title')+'</summary><ol class="steps">'+steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><button class="btn sm" data-v3="metrefresh">'+t('z_cf_check')+'</button></details>'};
 var rc=R.channels;R.channels=function(){return (window.S.live&&!window.S.ch.length?note(t('z_ch_why')):'')+rc.apply(this,arguments)};

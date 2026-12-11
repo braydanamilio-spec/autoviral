@@ -331,3 +331,11 @@ section.card{margin-bottom:12px}.fl-two>section.card{margin-bottom:0}
 /* v22c touch targets (audit): 44 px inside pages on phones and tablets */
 @media(max-width:800px){#view .btn,#view select,#view .seg button,#view .tabs button,#view input:not([type=checkbox]):not([type=radio]){min-height:44px}#view .seg button{min-width:44px;padding-inline:12px}#view .btn.sm{padding-inline:12px;min-width:44px}#view .fl-t a,#view td a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}#view .fl-sw{flex-wrap:wrap;gap:6px}}
 @media(max-width:800px){#view .fl-list li a,#view .ch a,#view h3 a,#view label:has(input[type=checkbox]),#view label:has(input[type=radio]){display:inline-flex;align-items:center;min-height:44px}}
+
+.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}.srow>.sub{flex:1 1 240px;min-width:0}
+/* overlap fixes: segmented buttons never shrink or wrap (they scroll), focus rings stay inside clipping boxes, bar rows and inline bold stay in their column */
+.seg{max-width:100%;overflow-x:auto}.seg button{flex:none;white-space:nowrap}
+.seg button:focus-visible{outline-offset:-3px}.fl-scroll a:focus-visible,.board .tk:focus-visible{outline-offset:-3px}
+.bl{grid-template-columns:minmax(0,112px) minmax(24px,1fr) auto}.bl>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl>:last-child{white-space:nowrap}
+.alert>span b{display:inline;font-size:inherit;font-family:inherit}
+.fl-t td:nth-child(5){min-width:300px}

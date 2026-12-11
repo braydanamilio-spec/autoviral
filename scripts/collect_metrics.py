@@ -107,13 +107,22 @@ def cf_site_tag():
     return tag_default
 
 GROUPS = """query($acc:String!,$tag:String!,$from:Time!,$to:Time!){viewer{accounts(filter:{accountTag:$acc}){
- %s(filter:{siteTag:$tag,datetime_geq:$from,datetime_leq:$to},limit:%d,orderBy:[%s]){count sum{visits} dimensions{%s}}}}}"""
+ %s(filter:{siteTag:$tag,datetime_geq:$from,datetime_leq:$to%s},limit:%d,orderBy:[%s]){count sum{visits} dimensions{%s}}}}}"""
 
 def rum(dim, group_fields, days, limit=1000, order="count_DESC"):
     t = now(); fr = (t - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    q = GROUPS % ("rumPageloadEventsAdaptiveGroups", limit, order, group_fields)
-    return gql(q, {"acc": env("CF_ACCOUNT_ID"), "tag": TAG[0], "from": fr, "to": iso(t)})
+    v = {"acc": env("CF_ACCOUNT_ID"), "tag": TAG[0], "from": fr, "to": iso(t)}
+    # leave our own headless test browsers out; if the API rejects the filter, fall back to unfiltered (the admin then labels them)
+    for extra in ([NOBOT, ""] if BOTFILTER[0] else [""]):
+        a, e = gql(GROUPS % ("rumPageloadEventsAdaptiveGroups", extra, limit, order, group_fields), v)
+        if not e: return a, e
+        if extra: BOTFILTER[0] = False
+    return a, e
 TAG = [None]
+NOBOT = ',userAgentBrowser_neq:"ChromeHeadless"'
+BOTFILTER = [True]
+
+def ms(v): return None if v is None else round(v / 1000)  # Cloudflare RUM time quantiles are in microseconds
 
 def rows(acc, key="rumPageloadEventsAdaptiveGroups"): return (acc or {}).get(key) or []
 
@@ -159,8 +168,8 @@ def web(out, days_max=90):
     rr = rows(a, "rumWebVitalsEventsAdaptiveGroups")
     if rr:
         qn = rr[0]["quantiles"]
-        d["web_vitals_p75_28d"] = {"lcp_ms": qn.get("largestContentfulPaintP75"), "inp_ms": qn.get("interactionToNextPaintP75"), "cls": qn.get("cumulativeLayoutShiftP75"),
-                                   "fcp_ms": qn.get("firstContentfulPaintP75"), "ttfb_ms": qn.get("timeToFirstByteP75"), "samples": rr[0]["count"]}
+        d["web_vitals_p75_28d"] = {"lcp_ms": ms(qn.get("largestContentfulPaintP75")), "inp_ms": ms(qn.get("interactionToNextPaintP75")), "cls": qn.get("cumulativeLayoutShiftP75"),
+                                   "fcp_ms": ms(qn.get("firstContentfulPaintP75")), "ttfb_ms": ms(qn.get("timeToFirstByteP75")), "samples": rr[0]["count"]}
     elif e: d["web_vitals_error"] = e[:160]
     if errs and not d["daily"]:
         d.update(status="error", reason="GraphQL: " + errs[0][:160])
