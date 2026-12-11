@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:00:15Z",
+ "updated": "2026-12-11T01:05:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1254,15 +1254,15 @@
    "lang": "en",
    "kind": "long",
    "title": "How AI context windows really work (and why your chat gets worse)",
-   "stage": "draft_silent",
-   "script_sha": "60fdabdb16b180d9",
+   "stage": "final_review",
+   "script_sha": "1adfd6e161374461",
    "pipe": {
     "voiced": [
      "2026-12-06T05:01:03Z",
      "2026-12-06T11:30:09Z",
      "2026-12-11T00:32:44Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48682492985,
     "since": "2026-12-11T00:32:44Z",
@@ -1278,12 +1278,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 92.1
+     "draft": 92.1,
+     "post": 90.0
     },
     "fails": 0,
-    "updated": "2026-12-11T00:31:08Z"
+    "updated": "2026-12-11T01:05:20Z",
+    "stored": true
    },
-   "updated": "2026-12-11T00:32:44Z",
+   "updated": "2026-12-11T01:05:20Z",
    "qc": {
     "draft": {
      "total": 63.6,
@@ -1291,8 +1293,32 @@
      "pacing": 8.0,
      "run_id": "48678500174",
      "updated": "2026-12-11T00:30:32Z"
+    },
+    "post": {
+     "score": 90.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.99,
+      "loudness": 0.975,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.747,
+      "pacing": 0.961
+     }
     }
-   }
+   },
+   "voiced_sha": "1adfd6e161374461",
+   "voiced_at": "2026-12-11T01:05:20Z",
+   "run_id": "48682492985",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48682492985",
+   "artifact": "long-context-windows-en"
   },
   {
    "id": "context-windows.pt-BR",
