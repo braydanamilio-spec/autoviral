@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T00:38:00Z",
+ "updated": "2026-12-11T00:38:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2437,13 +2437,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Prompt caching: pay less for the same prompt (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "804f0389ef14f479",
    "pipe": {
     "voiced": [
      "2026-12-11T00:05:44Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48678437712,
     "since": "2026-12-11T00:05:44Z",
@@ -2459,12 +2459,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.5
+     "draft": 96.5,
+     "post": 92.7
     },
     "fails": 0,
-    "updated": "2026-12-10T17:23:11Z"
+    "updated": "2026-12-11T00:38:05Z",
+    "stored": true
    },
-   "updated": "2026-12-11T00:05:44Z",
+   "updated": "2026-12-11T00:38:05Z",
    "qc": {
     "draft": {
      "total": 66.2,
@@ -2474,8 +2476,8 @@
      "updated": "2026-12-10T17:10:48Z"
     },
     "post": {
-     "score": 92.6,
-     "pass": false,
+     "score": 92.7,
+     "pass": true,
      "critical": 0,
      "incomplete": false,
      "criteria": {
@@ -2488,22 +2490,17 @@
       "frames": 1.0,
       "brand": 1.0,
       "thumbnail": 1.0,
-      "visual": 0.93,
+      "visual": 0.934,
       "pacing": 0.599
      }
     }
    },
-   "run_id": 48622702166,
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622702166",
+   "run_id": "48678437712",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678437712",
    "voice_failed_at": "2026-12-10T19:35:15Z",
-   "fixes": [
-    "[voice_asr] numbers/abbreviations not heard as written: ['5', '1', '5', '5', '31500', '31500', '2', '2']: spell them out in `say` (vsay) or add a pronunciation",
-    "[visual] 3/33 scenes are mostly empty cards (t=[1.9, 93.1, 238.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
-    "[visual] lopsided scenes (content crammed in one half) at t=[337.4] s",
-    "[visual] text smaller than 20 px at t=[238.6] s",
-    "[pacing] still > 3.5 s at t=[(230.1, 4.9)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
-    "[visual] repeated scene (same picture) at [(23.417, 31.583)] s: change the visual or merge"
-   ]
+   "voiced_sha": "804f0389ef14f479",
+   "voiced_at": "2026-12-11T00:38:05Z",
+   "artifact": "long-caching-en"
   },
   {
    "id": "caching.fr",
