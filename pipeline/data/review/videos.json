@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:57:09Z",
+ "updated": "2026-12-11T01:57:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5744,10 +5744,10 @@
    "lang": "es.v3",
    "kind": "short",
    "title": "¿Tu chat de IA olvida? Resume y reinicia",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b12fe9d1eff70373",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48693576558,
     "since": "2026-12-11T01:52:00Z",
@@ -5759,7 +5759,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "b12fe9d1eff70373",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-10T06:04:24Z",
@@ -5769,12 +5769,40 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 90.7
+     "post": 87.2
     },
     "fails": 2,
-    "updated": "2026-12-10T17:35:43Z"
+    "updated": "2026-12-11T01:57:12Z",
+    "stored": false,
+    "store_since": "2026-12-11T01:57:12Z"
    },
-   "updated": "2026-12-11T01:52:00Z"
+   "updated": "2026-12-11T01:57:12Z",
+   "voiced_sha": "b12fe9d1eff70373",
+   "voiced_at": "2026-12-11T01:57:12Z",
+   "run_id": "48693576558",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48693576558",
+   "artifact": "videos-context-windows",
+   "qc": {
+    "post": {
+     "score": 87.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.931,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.769,
+      "pacing": 0.752
+     }
+    }
+   }
   },
   {
    "id": "context-windows.id.v3",
