@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:52:25Z",
+ "updated": "2026-12-11T11:52:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4133,7 +4133,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770839808",
    "artifact": "long-ai-email-writer-de",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-11T11:52:22Z",
+   "updated": "2026-12-11T11:52:58Z",
    "qc": {
     "pre": {
      "score": 99.4,
@@ -4168,7 +4168,17 @@
     }
    },
    "voiced_sha": "b49cf6144633695e",
-   "voiced_at": "2026-12-11T11:52:22Z"
+   "voiced_at": "2026-12-11T11:52:22Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-email-writer.de",
+    "url": "/de/guides/professionelle-e-mail-mit-ki-3-schritte-3/",
+    "words": 1814,
+    "links_ok": 3,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-11T11:52:58Z"
+   }
   },
   {
    "id": "ai-email-writer.fr",
