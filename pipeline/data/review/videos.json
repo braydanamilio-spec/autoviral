@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:10:20Z",
+ "updated": "2026-12-11T02:10:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6320,6 +6320,35 @@
     ]
    },
    "updated": "2026-12-11T02:04:11Z"
+  },
+  {
+   "id": "rag.fr.v3",
+   "slug": "rag",
+   "lang": "fr.v3",
+   "kind": "short",
+   "title": "Comment l'IA lit-elle 2000 pages ? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "8b8d5169d354c721",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48696025036,
+    "since": "2026-12-11T02:10:32Z",
+    "sig": "f393a756d9f499ab",
+    "sig_parts": {
+     "script": "8b8d5169d354c721",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8b8d5169d354c721",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T02:10:32Z"
+    ]
+   },
+   "updated": "2026-12-11T02:10:32Z"
   }
  ]
 }
