@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:57:58Z",
+ "updated": "2026-12-11T01:58:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6166,6 +6166,35 @@
     ]
    },
    "updated": "2026-12-11T01:57:58Z"
+  },
+  {
+   "id": "rag.en.v3",
+   "slug": "rag",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "How does AI read 2,000 pages? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "8a83d0d344136635",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48694376058,
+    "since": "2026-12-11T01:58:09Z",
+    "sig": "d8b66d85dc35a264",
+    "sig_parts": {
+     "script": "8a83d0d344136635",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8a83d0d344136635",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T01:58:09Z"
+    ]
+   },
+   "updated": "2026-12-11T01:58:09Z"
   }
  ]
 }
