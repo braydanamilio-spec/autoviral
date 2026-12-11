@@ -93,6 +93,20 @@ def run():
                           for e in errs[:2]: audit.append("%s: JS error %s" % (tag, e[:120]))
                           pg.screenshot(path=os.path.join(OUT, "audit", tag + ".png"), full_page=True); ctx.close()
                       except Exception as e: audit.append("%s: render failed %r" % (tag, str(e)[:120]))
+      # ---- sidebar on short desktop screens: no row crushed, footer on screen, last nav item reachable, also after scrolling the page
+      side_js = """(function(){var n=document.getElementById('nav'),o=[];[].forEach.call(n.children,function(e){if(e.scrollHeight>e.clientHeight+1&&e.clientHeight)o.push('crushed "'+e.textContent.trim().slice(0,20)+'"')});
+ n.scrollTop=n.scrollHeight;var a=n.lastElementChild.getBoundingClientRect(),b=n.getBoundingClientRect(),f=document.querySelector('.sfoot').getBoundingClientRect(),s=document.querySelector('.side').getBoundingClientRect();
+ if(a.bottom>b.bottom+1||b.bottom>f.top+1)o.push('last nav item unreachable');if(f.bottom>innerHeight+1||s.top<-1)o.push('sidebar off screen');return o.slice(0,6)})()"""
+      for vw, vh in ((1024, 700), (1200, 600), (1280, 650), (1366, 768), (1440, 700)):
+          ctx = br.new_context(viewport={"width": vw, "height": vh}); pg = ctx.new_page(); tag = "sidebar vi %dx%d" % (vw, vh)
+          try:
+              pg.add_init_script("localStorage.setItem('av2lang','vi')"); pg.goto(base + "#today")
+              pg.evaluate("new Promise(function(ok,no){var s=document.createElement('script');s.src='js/app/main.js';s.onload=ok;s.onerror=no;document.body.appendChild(s)})"); pg.evaluate("document.getElementById('gate').style.display='none';document.body.classList.add('authed')")
+              pg.wait_for_selector("#nav a", timeout=15000); pg.wait_for_timeout(700); pg.evaluate("window.scrollTo(0,900)")
+              for f in pg.evaluate(side_js): bad.append("%s: %s" % (tag, f))
+              pg.screenshot(path=os.path.join(OUT, "sidebar-%dx%d.png" % (vw, vh)))
+          except Exception as e: bad.append("%s: %r" % (tag, str(e)[:150]))
+          ctx.close()
       br.close()
 try: run()
 except Exception as e: bad.append("exception: %r" % (e,))

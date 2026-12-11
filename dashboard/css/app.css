@@ -339,3 +339,7 @@ section.card{margin-bottom:12px}.fl-two>section.card{margin-bottom:0}
 .bl{grid-template-columns:minmax(0,112px) minmax(24px,1fr) auto}.bl>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bl>:last-child{white-space:nowrap}
 .alert>span b{display:inline;font-size:inherit;font-family:inherit}
 .fl-t td:nth-child(5){min-width:300px}
+/* sidebar on short screens: nav rows never shrink (group titles used to be crushed into the next row), the nav scrolls, footer stays visible */
+.nav{min-height:0;overscroll-behavior:contain}.nav>*{flex:none}
+.side{height:100vh;height:100dvh}
+@media(max-height:800px) and (min-width:901px){.nav a{padding-block:5px}.nav .gh{padding-top:8px}.brand{padding-bottom:8px}.sfoot{gap:4px;padding-top:8px}}
