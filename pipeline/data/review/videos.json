@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:18:30Z",
+ "updated": "2026-12-11T01:18:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -909,13 +909,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIのコンテキストウィンドウの仕組み（長いチャットが劣化する理由）",
-   "stage": "draft_silent",
-   "script_sha": "2f7cb26d94a3b3f2",
-   "run_id": "47541497825",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541497825",
+   "stage": "final_review",
+   "script_sha": "4c9862d38a118607",
+   "run_id": "48685533255",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48685533255",
    "artifact": "long-context-windows-ja",
    "drafted_at": "2026-12-05T16:47:21Z",
-   "updated": "2026-12-11T00:53:40Z",
+   "updated": "2026-12-11T01:18:34Z",
    "qc": {
     "pre": {
      "score": 99.8,
@@ -928,13 +928,32 @@
      "pacing": 8.0,
      "run_id": "48683557056",
      "updated": "2026-12-11T00:52:00Z"
+    },
+    "post": {
+     "score": 96.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.983,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.964,
+      "pacing": 1.0
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-11T00:53:40Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48685533255,
     "since": "2026-12-11T00:53:40Z",
@@ -950,11 +969,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.8
+     "draft": 94.8,
+     "post": 96.6
     },
     "fails": 0,
-    "updated": "2026-12-11T00:52:12Z"
-   }
+    "updated": "2026-12-11T01:18:34Z",
+    "stored": true
+   },
+   "voiced_sha": "4c9862d38a118607",
+   "voiced_at": "2026-12-11T01:18:34Z"
   },
   {
    "id": "voice-clone-scams.en",
