@@ -660,12 +660,15 @@ def script_vocab(S):
 
 SOLO = "\0solo"   # key in script_vocab's fold map: the standalone-word set (never a folded word)
 
+ELISIONS = {"c", "d", "j", "l", "m", "n", "s", "t", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu"}
+
 def match_ocr(txt, ex, fm, t):
     """-> (ok count, [(t, ocr word, script word)] diacritic mismatches, [(t, joined)] stray-glyph joins)."""
     import unicodedata
     txt = unicodedata.normalize("NFC", txt.lower()); ok, bad, stray = 0, [], []
     for m in re.finditer(r"([^\W\d_]+)['’`´]([^\W\d_]+)", txt):
         solo = fm.get(SOLO, ex)
+        if m.group(1) in ELISIONS: continue   # French elision ("d'inventer", rag.fr t=95.7) is grammar, not a stray glyph
         if m.group(1) in solo and m.group(2) in solo and re.sub(r"['’`´]", "'", m.group(0)) not in ex: stray.append((t, m.group(0)))
     for wd in re.findall(r"[^\W\d_]{3,}", txt):
         if wd in ex: ok += 1
