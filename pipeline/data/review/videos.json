@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:50:12Z",
+ "updated": "2026-12-11T11:50:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4074,7 +4074,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770816025",
    "artifact": "long-ai-email-writer-vi",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-11T11:50:12Z",
+   "updated": "2026-12-11T11:50:51Z",
    "qc": {
     "pre": {
      "score": 97.4,
@@ -4109,7 +4109,17 @@
     }
    },
    "voiced_sha": "426867231874bbcd",
-   "voiced_at": "2026-12-11T11:50:12Z"
+   "voiced_at": "2026-12-11T11:50:12Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-email-writer.vi",
+    "url": "/vi/guides/viet-email-chuyen-nghiep-voi-ai-3-buoc/",
+    "words": 2378,
+    "links_ok": 3,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-11T11:50:51Z"
+   }
   },
   {
    "id": "ai-email-writer.de",

@@ -1,0 +1,75 @@
+{
+ "id": "ai-email-writer.vi",
+ "slug": "ai-email-writer",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-11T11:50:51Z",
+ "social": {},
+ "url_slug": "viet-email-chuyen-nghiep-voi-ai-3-buoc",
+ "article_id": "video-ai-email-writer",
+ "post_url": "/vi/guides/viet-email-chuyen-nghiep-voi-ai-3-buoc/",
+ "run_id": 48770816025,
+ "qc": {
+  "post": {
+   "score": 94.3,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2378,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://support.google.com/mail/answer/13955415",
+   "ok": true,
+   "status": 200,
+   "final": "https://support.google.com/mail/answer/13955415",
+   "title": "Draft emails with Gemini in Gmail - Computer - Gmail Help",
+   "verified": "2026-12-11"
+  },
+  {
+   "url": "https://support.google.com/mail/answer/14355636",
+   "ok": true,
+   "status": 200,
+   "final": "https://support.google.com/mail/answer/14355636",
+   "title": "Collaborate with Gemini in Gmail - Computer - Gmail Help",
+   "verified": "2026-12-11"
+  },
+  {
+   "url": "https://support.microsoft.com/en-us/office/draft-an-email-message-with-copilot-in-outlook-3eb1d053-89b8-491c-8a6e-746015238d9b",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-11",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "ok": true,
+   "status": 200,
+   "final": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "title": "How your data is used to improve model performance | OpenAI Help Center",
+   "verified": "2026-12-11"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-11T11:50:51Z",
+   "state": "draft_post",
+   "note": "built from run 48770816025"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-11T11:50:51Z"
+}
