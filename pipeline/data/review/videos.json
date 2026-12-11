@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:50:09Z",
+ "updated": "2026-12-11T11:50:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4068,13 +4068,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Viết email chuyên nghiệp với AI: 3 bước, 3 lần kiểm tra",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "426867231874bbcd",
-   "run_id": "48002454681",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002454681",
+   "run_id": 48770816025,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770816025",
    "artifact": "long-ai-email-writer-vi",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-11T11:50:12Z",
    "qc": {
     "pre": {
      "score": 97.4,
@@ -4087,8 +4087,29 @@
      "pacing": 7.8,
      "run_id": "48002454681",
      "updated": "2026-12-08T07:02:38Z"
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.952,
+      "loudness": 0.853,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.897,
+      "pacing": 0.873
+     }
     }
-   }
+   },
+   "voiced_sha": "426867231874bbcd",
+   "voiced_at": "2026-12-11T11:50:12Z"
   },
   {
    "id": "ai-email-writer.de",
