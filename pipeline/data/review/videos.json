@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T00:05:44Z",
+ "updated": "2026-12-11T00:05:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4000,21 +4000,22 @@
    "pipe": {
     "voiced": [
      "2026-12-09T06:25:43Z",
-     "2026-12-10T16:59:46Z"
+     "2026-12-10T16:59:46Z",
+     "2026-12-11T00:05:56Z"
     ],
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 48599621716,
-    "since": "2026-12-10T16:59:46Z",
-    "sig": "0bb199ce1e6797b7",
+    "run": 48678468913,
+    "since": "2026-12-11T00:05:56Z",
+    "sig": "72dee83ac99e54fc",
     "sig_parts": {
      "script": "19df475efdf4f707",
      "render": "d8fbe764e82ffb67",
-     "qc": "f3b237dccf67f9d4",
+     "qc": "2fe494fdce99e950",
      "visual": "553657214e619a78"
     },
     "script_sha": "19df475efdf4f707",
-    "reason": "POST 96.6: abrupt ending: only 0.0 s after the last word (need >= 5 s end card); [voice_asr] numbers/abbreviations not heard as written: ['200000', '200000', '800000', '800000', '62500', '800000', '16000', '200000']: spell them out in `say` (vsay) or add a pronunciation; [sync] subtitle drift median 0.17 s / p90 0.80 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [technical] ",
+    "reason": "",
     "alert": false,
     "tries": 0,
     "scores": {
@@ -4025,7 +4026,7 @@
     "updated": "2026-12-10T17:42:00Z",
     "fail_kind": "audio"
    },
-   "updated": "2026-12-10T17:42:00Z",
+   "updated": "2026-12-11T00:05:56Z",
    "qc": {
     "draft": {
      "total": 66.9,
