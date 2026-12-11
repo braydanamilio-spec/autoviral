@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:18:34Z",
+ "updated": "2026-12-11T01:20:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2246,7 +2246,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672639083",
    "artifact": "long-caching-id",
    "drafted_at": "2026-12-06T16:52:27Z",
-   "updated": "2026-12-09T05:41:22Z",
+   "updated": "2026-12-11T01:20:02Z",
    "qc": {
     "pre": {
      "score": 99.1,
@@ -2263,26 +2263,20 @@
    },
    "pipe": {
     "voiced": [],
-    "state": "qc_failed",
+    "state": "draft_running",
     "step": "draft",
-    "run": 48233937277,
-    "since": "2026-12-09T05:10:25Z",
-    "sig": "b4a998ea6ce45cf7",
+    "run": 48689236361,
+    "since": "2026-12-11T01:20:02Z",
+    "sig": "4d34ad14d4d70124",
     "sig_parts": {
      "script": "45b6af6cba420369",
-     "render": "4129b11e3d96ae8d",
-     "qc": "600bb334f2f94915",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
      "visual": "553657214e619a78"
     },
     "script_sha": "45b6af6cba420369",
-    "reason": "draft: pacing 7.1/8",
-    "alert": false,
-    "tries": 0,
-    "scores": {
-     "draft": 97.0
-    },
-    "fails": 1,
-    "updated": "2026-12-09T05:41:22Z"
+    "reason": "",
+    "alert": false
    }
   },
   {
