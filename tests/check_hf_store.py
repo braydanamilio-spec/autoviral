@@ -24,6 +24,8 @@ for bad in (API(private=False), API(fail=9)):
     except RuntimeError: pass
 wf = open(os.path.join(R, ".github/workflows/render-long.yml"), encoding="utf-8").read()
 assert "scripts/hf_store.py" in wf and "stored=0" in wf and "force_drive_defer" in wf and "DRIVE_FORCE_DEFER" in wf
+# owner 2026-12-11: only a Drive DEFER (step success, no links) without HF secrets may end as store_pending; a Drive error or a configured HF that fails stays red
+assert 'elif [ "$DEFERRED" = true ] && [ "$HF_SET" != true ]; then' in wf and "steps.drive.outcome == 'success'" in wf and "title=store_pending" in wf
 du = open(os.path.join(R, "scripts/drive_upload.py"), encoding="utf-8").read()
 assert "time.sleep(60 * 2 ** i)" in du and 'DRIVE_FORCE_DEFER' in du
-print("ok: HF second home, Drive backoff, stored=0 fails")
+print("ok: HF second home, Drive backoff, stored=0 fails unless Drive deferred without HF (store_pending)")

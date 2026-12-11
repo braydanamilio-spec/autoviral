@@ -24,13 +24,19 @@ jobs:
     outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
     steps:
       - id: m
-        env: { LANGS: '${{ inputs.langs }}', IDS: '${{ inputs.ids }}', SHARDS: '${{ inputs.shards }}' }
+        env: { LANGS: '${{ inputs.langs }}', IDS: '${{ inputs.ids }}', SHARDS: '${{ inputs.shards }}', ENGINE: '${{ inputs.engine }}', AB: '${{ inputs.ab }}' }
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re
           ok = "en vi pt de fr es id hi ja ko ru tr it ar th".split()
           l = os.environ["LANGS"].split()
           assert l and all(x in ok for x in l), "bad langs"
+          if os.environ.get("ENGINE", "auto") == "auto" and not os.environ.get("AB"):
+              # run 48477960719: "th" has no licensed local voice, so its job could only fail (site/listen_tts.py LOCAL_LANG)
+              none = [x for x in l if x == "th"]
+              if none: print("::warning title=no local voice::skipped %s (no licensed local voice; engine=edge is the opt-in)" % " ".join(none), file=__import__("sys").stderr)
+              l = [x for x in l if x not in none]
+              assert l, "none of the languages has a licensed local voice"
           assert re.fullmatch(r"[a-z0-9,-]+", os.environ["IDS"]), "bad ids"
           n = int(os.environ.get("SHARDS") or 1); assert 1 <= n <= 16, "shards 1..16"
           print("matrix=" + json.dumps([{"lang": x, "shard": "%d/%d" % (i, n)} for x in l for i in range(n)]))

@@ -63,11 +63,37 @@ class Gate(unittest.TestCase):
             self.assertIn("trademarks", make(reviewed=False)[k])
         self.assertEqual(set(LR.AI_ONLY), set(LR.disc_lines()))
 
-    def test_grabcast_needs_dated_owner_ok_and_facebook_off(self):
+    def test_grabcast_and_facebook_need_dated_owner_ok(self):
+        import gc_release as G
         c = json.load(open(os.path.join(R, "config/publish_schedule.json"), encoding="utf-8"))["grabcast"]
         if c["enabled"]:
             self.assertRegex(c["owner_ok"] or "", r"^20\d\d-\d\d-\d\d ")
-        self.assertFalse(c["facebook"])
+        if c["facebook"]:   # on since 2026-12-11 (owner): never without a dated record
+            self.assertRegex(c.get("facebook_owner_ok") or "", r"^20\d\d-\d\d-\d\d ")
+        for bad in ({"facebook": True}, {"facebook": True, "facebook_owner_ok": "yes"}, {"facebook": "true", "facebook_owner_ok": "2026-12-11 x"}):
+            self.assertFalse(G.facebook_on(bad), bad)
+        self.assertTrue(G.facebook_on({"facebook": True, "facebook_owner_ok": "2026-12-11 owner"}))
+
+    def test_short_has_the_same_gate(self):
+        sid = "context-windows.en.v3"
+        short = item(id=sid, slug="context-windows", lang="en.v3", kind="short")
+        short["voiced_sha"] = A.AD.sha(A.script_path(short))
+        c = dict(ON, heard_languages=["en"])
+        self.assertEqual(A.reasons(short, None, [short], c, NOW, PRE), [])          # channel "en" was heard -> its Shorts too
+        self.assertTrue(A.reasons(short, None, [short], ON, NOW, PRE))               # "en" not heard
+        for bad in (dict(short, voiced_sha="old"), dict(short, qc={"post": dict(short["qc"]["post"], score=74)}), dict(short, hold="x")):
+            self.assertTrue(A.reasons(bad, None, [bad], c, NOW, PRE), bad)
+        twin = {"id": "other", "title": "x", "slug": "context-windows", "lang": "en.v3", "kind": "short", "upload": {"state": "scheduled"}}
+        self.assertTrue(A.reasons(short, None, [short, twin], c, NOW, PRE))         # never the same Short twice
+
+    def test_short_meta(self):
+        import long_release as LR
+        S = json.load(open(os.path.join(R, "render/context-windows.en.v3.json"), encoding="utf-8"))
+        m = LR.short_meta("context-windows", "en", {}, S, "https://x", "t", reviewed=False)
+        self.assertIn("#Shorts", m["description"])
+        self.assertIn("AI-generated narration.", m["description"])
+        self.assertNotIn("reviewed by a person", m["fb_caption"])
+        self.assertEqual(m["title"], S["title"][:100])
 
     def test_facebook_without_page_id_is_skipped(self):
         import argparse, gc_release as G

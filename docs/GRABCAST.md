@@ -72,7 +72,7 @@ Không đăng public nếu chưa `approved` trong admin; nháp → duyệt → l
 - Trần: 36/24h tổng, 4/24h mỗi kênh, >= 4h giữa hai bài cùng kênh; `grabcast_post.py` đọc trần mỗi tài khoản từ cùng file. 36 do chủ chọn; "100/ngày cho dự án" là lời chủ, **chưa kiểm chứng**, dùng chung với Lexkite.
 - 422 `rate_cap` -> hoãn 24h; 503 `db_budget_guard` -> dừng cả lượt; lỗi không rõ -> `check_grabcast`, không tự thử lại.
 - `scheduled` không được coi là đã đăng: chỉ `uploaded` khi có trạng thái published + post id; quá 2 giờ -> `overdue`.
-- Video dài, chỉ YouTube. Facebook đi trực tiếp Graph API (`release_gate.py facebook`, công tắc riêng). Thumbnail/phụ đề chưa gửi qua GrabCast: đặt trong Studio.
+- Video dài VÀ Shorts (2026-12-11: Shorts lấy artifact `videos-<slug>` của render.yml, cùng cổng QC/duyệt, cùng khoá claim, tối đa 1 dài + 3 Shorts/kênh/ngày theo giờ địa phương). Facebook Page qua GrabCast khi `grabcast.facebook` + `facebook_owner_ok` có ngày (bỏ qua ngôn ngữ mà `GRABCAST_ACC_FB_<K>` không phải Page đang nối). Trước đây: chỉ YouTube. Facebook đi trực tiếp Graph API (`release_gate.py facebook`, công tắc riêng). Thumbnail/phụ đề chưa gửi qua GrabCast: đặt trong Studio.
 
 ### Chủ cần làm
 1. Nối OAuth 4 kênh mới trong GrabCast (Connect accounts): `@iapasoapaso-tech` (es), `@aibertahap-tech` (id), `@aikadam-tech` (hi), `@aiippo-tech` (ja); `grabcast_post.py --list` để lấy id.

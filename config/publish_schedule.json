@@ -48,7 +48,7 @@
   "buffer_days_min": 3,
   "buffer_days_max": 7,
   "grabcast": {
-    "_doc": "scripts/gc_release.py. OFF until the owner decides: enabled=true AND owner_ok='<date> <note>'. total 36/day chosen by the owner 2026-12-04; GrabCast's 100/day is the owner's statement, not verified, and shared with Lexkite.",
+    "_doc": "scripts/gc_release.py. Longs AND Shorts (2026-12-11). OFF until the owner decides: enabled=true AND owner_ok='<date> <note>'. total 36/day chosen by the owner 2026-12-04; GrabCast's 100/day is the owner's statement, not verified, and shared with Lexkite.",
     "enabled": true,
     "owner_ok": "2026-12-10 owner chose public posting in chat",
     "total_per_day": 36,
@@ -58,7 +58,9 @@
     "max_shorts": 3,
     "min_hours_same_channel": 4,
     "schedule_ahead_hours": 108,
-    "facebook": false,
+    "facebook": true,
+    "facebook_owner_ok": "2026-12-11 owner in chat: schedule the approved clips on the social channels (Facebook Pages via GrabCast too)",
+    "_facebook": "2026-12-11: same approved clip goes to the language's Page (GRABCAST_ACC_FB_<LANG>), fb_offset_minutes after YouTube; a language whose secret is not a connected Page in GrabCast is skipped at run time. Set facebook=false to stop.",
     "max_pending": 300,
     "_limits": "GrabCast (read from its code, 2026-12-06): 100 posts per 24 h per data owner (54-60 a day is inside it), at most 300 waiting posts per owner so schedule only ~4.5 days ahead (schedule_ahead_hours), YouTube 100 videos.insert a day for the whole project, thumbnails/captions cost extra units: keep captions <= 10 a day."
   }

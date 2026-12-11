@@ -48,11 +48,25 @@ def approved_stock(items, reviews):
             continue
         if RG.approval(it, rv, it.get("voiced_at")):
             continue
-        out.setdefault((it.get("lang"), it.get("kind") or "long"), []).append(it)
+        out.setdefault((RG.channel(it), it.get("kind") or "long"), []).append(it)   # a Short ("en.v3") fills the "en" channel's Short slots
     return out
 
 
-def build(start, days, stock):
+def taken_days(items, lang, kind):
+    """{local date: n} of posts of this channel and kind already on GrabCast/YouTube (they use up that day's slots)."""
+    off = CFG["channels"][lang]["utc_offset"]
+    tz = datetime.timezone(datetime.timedelta(hours=int(off[:3]), minutes=int(off[0] + off[4:6])))
+    out = {}
+    for it in items or []:
+        up = it.get("upload") or {}
+        at = RG.ts(up.get("publish_at"))
+        if up and up.get("state") != "deferred" and at and RG.channel(it) == lang and (it.get("kind") or "long") == kind:
+            d = at.astimezone(tz).date().isoformat()
+            out[d] = out.get(d, 0) + 1
+    return out
+
+
+def build(start, days, stock, items=None):
     channels = list(CFG["channels"])
     g = CFG["grabcast"]
     turns = own_turns(channels, days, CFG["api_uploads_per_day"])
@@ -73,10 +87,11 @@ def build(start, days, stock):
                               "publish_at": yt.astimezone(want.tzinfo).isoformat(), "fb_publish_at": fb.astimezone(want.tzinfo).isoformat(),
                               "route": "grabcast", "own_api_turn": own})
     by_time = sorted(slots, key=lambda s: datetime.datetime.fromisoformat(s["publish_at"]))
+    placed = items
     for (lang, kind), items in stock.items():
         # ramp with the stock: never empty it in one burst; spread over at least buffer_days
         per_day = min(g["max_longs"] if kind == "long" else g["max_shorts"], max(1, math.ceil(len(items) / CFG["buffer_days_min"])))
-        queue, used = list(items), {}
+        queue, used = list(items), taken_days(placed, lang, kind)
         for s in by_time:
             if queue and s["channel"] == lang and s["kind"] == kind and used.get(s["date"], 0) < per_day:
                 s["id"], s["status"] = queue.pop(0)["id"], "approved"
@@ -104,11 +119,11 @@ def main(argv=None):
     if reviews is None:   # no Firestore access: only what the queue file itself marks approved
         reviews = {i["id"]: {"stage": "approved", "at": i.get("updated")} for i in items if i.get("stage") == "approved"}
     stock = approved_stock(items, reviews)
-    slots = build(start, a.days, stock)
+    slots = build(start, a.days, stock, items)
     channels = list(CFG["channels"])
     inventory = {}
     for c in channels:
-        mine = [i for i in items if i.get("lang") == c and not i.get("upload")]
+        mine = [i for i in items if RG.channel(i) == c and not i.get("upload")]
         inventory[c] = {"approved_long": len(stock.get((c, "long"), [])), "approved_short": len(stock.get((c, "short"), [])),
                         "waiting_owner": sum(1 for i in mine if i.get("stage") in ("draft_silent", "final_review")),
                         "days_of_long": len(stock.get((c, "long"), [])), "days_of_short": len(stock.get((c, "short"), [])) // CFG["grabcast"]["max_shorts"]}

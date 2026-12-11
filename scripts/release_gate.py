@@ -44,6 +44,11 @@ def script_path(it):
     return os.path.join(R, "render" if it.get("kind") == "short" else "render/long", "%s.json" % it["id"])
 
 
+def channel(it):
+    """The channel language: Shorts store their script suffix as lang ("en.v3"), the channel is "en"."""
+    return str(it.get("lang") or "").split(".")[0]
+
+
 def suffix(it):
     """render workflow `langs` value: long = language, Short = id minus slug (<lang>.v3; items store only the language)."""
     return it["id"][len(it["slug"]) + 1:] if it.get("kind") == "short" else it["lang"]
@@ -311,6 +316,8 @@ def release_meta(it, slot, words_file, reviewed=False):
     import long_release as LR
     base = json.load(open(os.path.join(R, "site/config.json"), encoding="utf-8"))["base_url"].rstrip("/")
     S = json.load(open(script_path(it), encoding="utf-8"))
+    if it.get("kind") == "short":
+        return LR.short_meta(it["slug"], channel(it), it, S, base, slot["publish_at"], reviewed)
     words = json.load(open(words_file, encoding="utf-8")) if os.path.exists(words_file) else []
     return LR.meta(it["slug"], it["lang"], it, S, words, base, slot["publish_at"], reviewed)
 

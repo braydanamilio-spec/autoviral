@@ -70,6 +70,29 @@ def meta(slug, lang, item, S, words, base, publish_at, reviewed=True):
             "publish_at": publish_at, "chapters": len(ch), "run_id": item.get("run_id"), "qc_post": ((item.get("qc") or {}).get("post") or {}).get("score")}
 
 
+def short_meta(slug, lang, item, S, base, publish_at, reviewed=True):
+    """meta() for a v3 Short (flat `scenes`, no chapters): hook, write-up link, sources, disclosure, AI-voice + trademark lines.
+    `lang` is the channel language (item lang without the .v3 suffix)."""
+    DISC = disc_lines()
+    if not reviewed:
+        DISC = {k: AI_ONLY.get(k, AI_ONLY["en"]) + "\n" + v.split("\n", 1)[1] for k, v in DISC.items()}
+    h = HEAD.get(lang, HEAD["en"]); first = next((s.get("say", "") for s in S.get("scenes", []) if s.get("say")), "")
+    hook = re.split(r"(?<=[.?!।])\s|(?<=[。？！])", first.strip())[0]
+    post = (item.get("post") or {}).get("url")
+    d = [hook, ""] + (["%s: %s%s" % (h[0], base, post), ""] if post else [])
+    src = [x["url"] for x in S.get("sources", []) if isinstance(x, dict) and x.get("url")][:4]
+    if src: d += [h[2] + ":"] + ["- " + u for u in src] + [""]
+    d += ["#Shorts", ""]
+    if S.get("disclosure"): d += [S["disclosure"]]
+    d += [DISC.get(lang, DISC["en"])]
+    copy = json.load(open(os.path.join(R, "brand", "channels.copy.json"), encoding="utf-8")).get(lang, {})
+    tags = [t.strip() for t in copy.get("keywords", "").split(",") if t.strip()]
+    while len(",".join(tags)) > 480: tags.pop()
+    fb = [hook, "", "▶ YouTube: (link added after upload)"] + (["📖 %s: %s%s" % (h[0], base, post)] if post else []) + ["", DISC.get(lang, DISC["en"])]
+    return {"slug": slug, "lang": lang, "title": S["title"][:100], "description": "\n".join(d)[:4900], "tags": tags[:15], "fb_caption": "\n".join(fb),
+            "publish_at": publish_at, "chapters": 0, "run_id": item.get("run_id"), "qc_post": ((item.get("qc") or {}).get("post") or {}).get("score"), "short": True}
+
+
 def grabcast_text(M):
     """(description, hashtags) for grabcast_post.py, which appends the AI-voice + trademark lines itself."""
     disc = disc_lines().get(M["lang"], "")

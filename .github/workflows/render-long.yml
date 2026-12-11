@@ -290,6 +290,7 @@ jobs:
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - name: Upload to the shared Lexkite Drive pool (Lexkite Library/AutoViral/<lang>/<slug>)
         if: steps.gate.outputs.pass == 'true'
+        id: drive
         env:
           LANG_: ${{ matrix.lang }}
           SLUG: ${{ matrix.slug }}
@@ -304,12 +305,20 @@ jobs:
           HF_TOKEN: ${{ secrets.BACKUP_HF_TOKEN }}
           HF_BACKUP_REPO: ${{ secrets.BACKUP_HF_REPO }}
         run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_BACKUP_REPO" ]; then echo "::notice title=HF second home not configured::BACKUP_HF_TOKEN / BACKUP_HF_REPO are not set"; exit 0; fi
           pip install -q huggingface_hub
           python3 scripts/hf_store.py "$LANG_" "$SLUG" out/long/*.mp4 out/long/*.srt out/long/*.thumb.png
-      - name: A passed video must be stored somewhere (Drive or HF); stored = 0 fails the job
+      - name: A passed video must be stored somewhere (Drive or HF); stored = 0 fails the job unless Drive only deferred and HF is not configured (store_pending)
         if: steps.gate.outputs.pass == 'true'
+        env:
+          HF_SET: ${{ secrets.BACKUP_HF_TOKEN != '' && secrets.BACKUP_HF_REPO != '' }}
+          DEFERRED: ${{ steps.drive.outcome == 'success' }}
         run: |
           if [ -f out/long/drive-links.json ] || [ -f out/long/hf-links.json ]; then echo "stored: $(ls out/long/*-links.json | tr '\n' ' ')"
+          elif [ "$DEFERRED" = true ] && [ "$HF_SET" != true ]; then
+            # owner 2026-12-11: Drive 429 d1-budget + no HF secrets -> the run artifact (14 days) is the temporary copy; scripts/video_pipeline.py
+            # marks it store_pending, retries Drive from this artifact every 3 h and turns red after store_alert_hours (26). Posting reads the same artifact.
+            echo "::warning title=store_pending::Drive deferred and the HF second home is not configured: the run artifact long-${{ matrix.slug }}-${{ matrix.lang }} (14 days) is the temporary copy, Drive is retried later"
           else echo "::error title=stored=0::neither Drive nor the HF dataset has a copy of this render (the run artifact long-${{ matrix.slug }}-${{ matrix.lang }} is the only one, kept 14 days)"; exit 1; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && steps.gate.outputs.pass == 'true'

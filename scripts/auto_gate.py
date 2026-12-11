@@ -47,10 +47,11 @@ def veto(it, review):
 def script_reasons(it, c, today, pre=None):
     """Checks on the script alone (also required before spending a voice render)."""
     out = []
-    if (it.get("kind") or "long") != "long":
-        out.append("Shorts are not auto published (no upload path)")
-    if it.get("lang") not in (c.get("heard_languages") or []):
-        out.append("nobody has listened to the %s voice yet (heard_languages)" % it.get("lang"))
+    if (it.get("kind") or "long") not in ("long", "short"):
+        out.append("unknown kind %s" % it.get("kind"))
+    lang = str(it.get("lang") or "").split(".")[0]      # Shorts: "en.v3" -> channel "en" (posting path: scripts/gc_release.py, 2026-12-11)
+    if lang not in (c.get("heard_languages") or []):
+        out.append("nobody has listened to the %s voice yet (heard_languages)" % lang)
     try:
         S = json.load(open(script_path(it), encoding="utf-8"))
     except (OSError, ValueError):
