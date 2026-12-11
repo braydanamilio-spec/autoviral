@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:21:54Z",
+ "updated": "2026-12-11T02:21:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6692,7 +6692,7 @@
    "stage": "draft_silent",
    "script_sha": "73e1755c49779372",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 48696079871,
     "since": "2026-12-11T02:10:56Z",
@@ -6704,13 +6704,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "73e1755c49779372",
-    "reason": "",
+    "reason": "POST 87.6: layout: 36/40 sampled frames have text outside safe area/zone; [loudness] true peak -0.8 dBTP > -1.0 (clipping risk): lower TP target; [voice_asr] numbers/abbreviations not heard as written: ['400']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 12.1% > 10%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [layout] text near/over safe-area or",
     "alert": false,
     "voiced": [
      "2026-12-11T02:10:56Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 87.6
+    },
+    "fails": 1,
+    "updated": "2026-12-11T02:21:57Z"
    },
-   "updated": "2026-12-11T02:10:56Z"
+   "updated": "2026-12-11T02:21:57Z"
   }
  ]
 }
