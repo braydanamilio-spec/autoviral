@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:03:32Z",
+ "updated": "2026-12-11T02:03:35Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5876,10 +5876,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "लंबी चैट में AI क्यों भूलता है",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a85469053b633ee5",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48694328172,
     "since": "2026-12-11T01:57:47Z",
@@ -5891,7 +5891,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "a85469053b633ee5",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-10T06:10:22Z",
@@ -5901,12 +5901,40 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 90.0
+     "post": 90.4
     },
     "fails": 2,
-    "updated": "2026-12-10T17:29:53Z"
+    "updated": "2026-12-11T02:03:35Z",
+    "stored": false,
+    "store_since": "2026-12-11T02:03:35Z"
    },
-   "updated": "2026-12-11T01:57:47Z"
+   "updated": "2026-12-11T02:03:35Z",
+   "voiced_sha": "a85469053b633ee5",
+   "voiced_at": "2026-12-11T02:03:35Z",
+   "run_id": "48694328172",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48694328172",
+   "artifact": "videos-context-windows",
+   "qc": {
+    "post": {
+     "score": 90.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.91,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 0.98,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.894,
+      "pacing": 0.75
+     }
+    }
+   }
   },
   {
    "id": "rag.de.v3",
