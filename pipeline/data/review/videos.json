@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:09:15Z",
+ "updated": "2026-12-11T02:09:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2503,13 +2503,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Prompt caching: trả ít hơn cho cùng một prompt (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b833aaac759a4467",
    "pipe": {
     "voiced": [
      "2026-12-11T01:39:45Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48691937142,
     "since": "2026-12-11T01:39:45Z",
@@ -2525,12 +2525,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.4
+     "draft": 96.4,
+     "post": 93.5
     },
     "fails": 0,
-    "updated": "2026-12-11T01:38:14Z"
+    "updated": "2026-12-11T02:09:19Z",
+    "stored": true
    },
-   "updated": "2026-12-11T01:39:45Z",
+   "updated": "2026-12-11T02:09:19Z",
    "qc": {
     "draft": {
      "total": 66.2,
@@ -2540,13 +2542,13 @@
      "updated": "2026-12-11T01:33:40Z"
     },
     "post": {
-     "score": 95.5,
-     "pass": false,
+     "score": 93.5,
+     "pass": true,
      "critical": 0,
      "incomplete": false,
      "criteria": {
       "technical": 0.967,
-      "loudness": 1.0,
+      "loudness": 0.973,
       "silence": 1.0,
       "voice_asr": 0.857,
       "sync": 1.0,
@@ -2554,20 +2556,17 @@
       "frames": 1.0,
       "brand": 1.0,
       "thumbnail": 1.0,
-      "visual": 0.933,
-      "pacing": 0.988
+      "visual": 0.868,
+      "pacing": 0.989
      }
     }
    },
-   "run_id": 48622673559,
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622673559",
+   "run_id": "48691937142",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48691937142",
    "voice_failed_at": "2026-12-10T19:34:08Z",
-   "fixes": [
-    "[voice_asr] numbers/abbreviations not heard as written: ['31500', '31500', '0', '0', 'RAG']: spell them out in `say` (vsay) or add a pronunciation",
-    "[visual] 2/28 scenes are mostly empty cards (t=[57.7, 230.0] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
-    "[visual] lopsided scenes (content crammed in one half) at t=[57.7, 76.7, 298.3] s",
-    "[visual] repeated scene (same picture) at [(208.917, 217.083)] s: change the visual or merge"
-   ]
+   "voiced_sha": "b833aaac759a4467",
+   "voiced_at": "2026-12-11T02:09:19Z",
+   "artifact": "long-caching-vi"
   },
   {
    "id": "caching.en",
