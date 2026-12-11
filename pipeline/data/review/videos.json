@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:20:39Z",
+ "updated": "2026-12-11T02:21:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2765,13 +2765,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Prompt caching : payer moins pour le même prompt (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9bae28145972f8c8",
    "pipe": {
     "voiced": [
      "2026-12-11T01:39:57Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48691962554,
     "since": "2026-12-11T01:39:57Z",
@@ -2787,12 +2787,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.4
+     "draft": 95.4,
+     "post": 93.2
     },
     "fails": 0,
-    "updated": "2026-12-11T01:38:17Z"
+    "updated": "2026-12-11T02:21:48Z",
+    "stored": true
    },
-   "updated": "2026-12-11T01:39:57Z",
+   "updated": "2026-12-11T02:21:48Z",
    "qc": {
     "draft": {
      "total": 65.6,
@@ -2800,8 +2802,32 @@
      "pacing": 7.99,
      "run_id": "48687411282",
      "updated": "2026-12-11T01:34:57Z"
+    },
+    "post": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.845,
+      "pacing": 0.984
+     }
     }
-   }
+   },
+   "voiced_sha": "9bae28145972f8c8",
+   "voiced_at": "2026-12-11T02:21:48Z",
+   "run_id": "48691962554",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48691962554",
+   "artifact": "long-caching-fr"
   },
   {
    "id": "caching.es",
