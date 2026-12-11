@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:53:37Z",
+ "updated": "2026-12-11T15:45:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4074,7 +4074,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770816025",
    "artifact": "long-ai-email-writer-vi",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-11T11:50:51Z",
+   "updated": "2026-12-11T15:45:53Z",
    "qc": {
     "pre": {
      "score": 97.4,
@@ -4119,6 +4119,13 @@
     "links_dropped": 1,
     "example": false,
     "updated": "2026-12-11T11:50:51Z"
+   },
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-11T15:45:53Z",
+    "publish_at": "2026-12-13T04:30:00Z",
+    "fb_publish_at": "2026-12-13T13:00:00+07:00"
    }
   },
   {
