@@ -1,15 +1,15 @@
 {
  "dry_run": true,
- "generated": "2026-12-11T15:45:41Z",
+ "generated": "2026-12-11T19:08:38Z",
  "start": "2026-12-12",
  "days": 7,
  "ceiling_per_day": 36,
  "inventory": {
   "vi": {
-   "approved_long": 1,
+   "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 9,
-   "days_of_long": 1,
+   "waiting_owner": 8,
+   "days_of_long": 0,
    "days_of_short": 0
   },
   "en": {
@@ -27,17 +27,17 @@
    "days_of_short": 0
   },
   "de": {
-   "approved_long": 1,
+   "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 12,
-   "days_of_long": 1,
+   "waiting_owner": 11,
+   "days_of_long": 0,
    "days_of_short": 0
   },
   "fr": {
-   "approved_long": 1,
+   "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 9,
-   "days_of_long": 1,
+   "waiting_owner": 8,
+   "days_of_long": 0,
    "days_of_short": 0
   },
   "es": {
@@ -567,8 +567,8 @@
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "ai-email-writer.vi",
-   "status": "approved",
+   "id": null,
+   "status": "empty",
    "publish_at": "2026-12-13T11:30:00+07:00",
    "fb_publish_at": "2026-12-13T13:00:00+07:00",
    "route": "grabcast",
@@ -1119,8 +1119,8 @@
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": "ai-email-writer.fr",
-   "status": "approved",
+   "id": null,
+   "status": "empty",
    "publish_at": "2026-12-14T11:50:00+01:00",
    "fb_publish_at": "2026-12-14T13:20:00+01:00",
    "route": "grabcast",
@@ -1539,8 +1539,8 @@
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": "ai-email-writer.de",
-   "status": "approved",
+   "id": null,
+   "status": "empty",
    "publish_at": "2026-12-15T11:40:00+01:00",
    "fb_publish_at": "2026-12-15T13:10:00+01:00",
    "route": "grabcast",
