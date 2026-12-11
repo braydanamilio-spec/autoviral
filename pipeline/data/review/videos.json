@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:09:43Z",
+ "updated": "2026-12-11T02:09:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6246,7 +6246,7 @@
    "stage": "draft_silent",
    "script_sha": "8a83d0d344136635",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 48694376058,
     "since": "2026-12-11T01:58:09Z",
@@ -6258,13 +6258,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "8a83d0d344136635",
-    "reason": "",
+    "reason": "POST 93.1: on-screen text differs from the script (OCR): ['stray glyph \"model\\'s\" at t=26.8', 'stray glyph \"model\\'s\" at t=26.8', 'stray glyph \"model\\'s\" at t=29.4', 'stray glyph \"model\\'s\" at t=29.4']; [visual] lopsided scenes (content crammed in one half) at t=[29.5] s; [pacing] 40.2 visual beats/min: too busy (target 20-30); [visual] repeated scene (same picture) at [(8.733, 30.267), (8.733, 43.433), (8.7",
     "alert": false,
     "voiced": [
      "2026-12-11T01:58:09Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 93.1
+    },
+    "fails": 1,
+    "updated": "2026-12-11T02:09:45Z"
    },
-   "updated": "2026-12-11T01:58:09Z"
+   "updated": "2026-12-11T02:09:45Z"
   },
   {
    "id": "rag.pt-BR.v3",
