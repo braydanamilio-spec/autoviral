@@ -42,7 +42,7 @@ class Gate(unittest.TestCase):
     def test_blocks(self):
         good = item()["qc"]["post"]
         bad = [item(hold="x"), item(kind="short"), item(stage="draft_silent"), item(voiced_sha="old"), item(title=""), item(qc={}),
-               item(qc={"post": dict(good, incomplete=True)}), item(qc={"post": dict(good, score=91)}), item(qc={"post": dict(good, criteria={})}),
+               item(qc={"post": dict(good, incomplete=True)}), item(qc={"post": dict(good, score=74)}), item(qc={"post": dict(good, criteria={})}),
                item(qc={"post": dict(good, criteria=dict(good["criteria"], sync=.5))})]
         for it in bad:
             self.assertTrue(why(it), it)

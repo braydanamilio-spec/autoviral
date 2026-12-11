@@ -15,7 +15,7 @@ import release_gate as RG
 CFG = os.path.join(AD.ROOT, "config/video_pipeline.json")
 AUDIO = ("loudness", "silence", "voice_asr", "sync")            # cannot be measured on a silent draft
 AUDIO_CRITICAL = ("loudness", "voice missing", "ASR", "mixed true peak", "abrupt ending", "ending not verifiable")
-PASS = 92
+PASS = 75   # owner 2026-12-10 (was 92)
 SCREEN_EACH = ("visual", "pacing", "layout")                      # the picture criteria a silent draft can show: none may be below 92% of its maximum
 AUDIO_PTS, TOTAL_PTS, MARGIN = 40, 100, 1.5   # POST weights: audio criteria 40 of 100
 SCREEN = (PASS + MARGIN - AUDIO_PTS) / (TOTAL_PTS - AUDIO_PTS)   # draft must reach the POST gate with perfect audio and a 1.5-point margin (0.892); the 92 POST threshold itself is unchanged
@@ -156,8 +156,8 @@ def draft_screen(q):
         return False, 0.0, "no draft QC criteria"
     share = sum(v.get("score", 0) for v in rows) / top
     bad = [str(c) for c in q.get("critical", []) if not str(c).startswith(AUDIO_CRITICAL)]
-    low = ["%s %.1f/%g" % (k, v["score"], v["max"]) for k, v in crit.items() if k not in AUDIO and v.get("max") and v["score"] < 0.92 * v["max"]]
-    weak = [k for k in SCREEN_EACH if k in crit and crit[k].get("max") and crit[k]["score"] < 0.92 * crit[k]["max"]]   # each of these must reach 92% of its own maximum
+    low = ["%s %.1f/%g" % (k, v["score"], v["max"]) for k, v in crit.items() if k not in AUDIO and v.get("max") and v["score"] < PASS / 100.0 * v["max"]]
+    weak = [k for k in SCREEN_EACH if k in crit and crit[k].get("max") and crit[k]["score"] < PASS / 100.0 * crit[k]["max"]]   # each of these must reach 92% of its own maximum
     return share >= SCREEN and not bad and not weak, round(share * 100, 1), "; ".join(bad + low)
 
 

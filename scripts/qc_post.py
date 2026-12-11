@@ -13,7 +13,7 @@ W_LONG, H_LONG = 1920, 1080
 MX = 90                                              # render_long.py margin; content zone y130-880, subtitle y900-1040, progress bar y>=1072
 WEIGHTS = {"technical": 6, "loudness": 10, "silence": 6, "voice_asr": 16, "sync": 8, "layout": 4, "frames": 4, "brand": 6, "thumbnail": 4, "visual": 28, "pacing": 8}
 assert sum(WEIGHTS.values()) == 100
-THRESHOLD = 92
+THRESHOLD = 75   # owner 2026-12-10: video score >= 75 publishes; critical fails still block
 TESS = {"vi": "vie", "pt-BR": "por", "de": "deu", "fr": "fra", "en": "eng", "es": "spa", "id": "ind", "hi": "hin", "ja": "jpn"}
 CER_OK = {"vi": 0.10, "pt-BR": 0.07, "en": 0.06, "de": 0.08, "fr": 0.08, "es": 0.07, "id": 0.10, "hi": 0.15, "ja": 0.20}   # full marks at/below; 0 at +0.15 (see docs/QC-GATES.md, calibrate with real runs)
 WHISPER_LANG = {"vi": "vi", "pt-BR": "pt", "en": "en", "de": "de", "fr": "fr", "es": "es", "id": "id", "hi": "hi", "ja": "ja"}

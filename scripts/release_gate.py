@@ -114,8 +114,8 @@ def upload_check(it, review, plan, now):
     if it.get("stage") not in ("final_review", "approved"):
         return "stage %s" % it.get("stage")
     post = (it.get("qc") or {}).get("post") or {}
-    if not (post.get("pass") and (post.get("score") or 0) >= 92 and post.get("critical") == 0):
-        return "QC POST is not a clean pass >= 92"
+    if not (post.get("pass") and (post.get("score") or 0) >= 75 and post.get("critical") == 0):
+        return "QC POST is not a clean pass >= 75"
     p = script_path(it)
     if not os.path.exists(p) or not it.get("voiced_sha"):
         return "no record of the voiced script version"
@@ -278,7 +278,7 @@ def cmd_voice(a, reviews):
         rep = next(iter(glob.glob(os.path.join(d, "**", "post-%s.json" % cid), recursive=True)), None)
         q = json.load(open(rep, encoding="utf-8")) if rep else {}
         crit = q.get("critical", [])
-        good = ok and q.get("status") == "pass" and (q.get("score") or 0) >= 92 and not crit
+        good = ok and q.get("status") == "pass" and (q.get("score") or 0) >= 75 and not crit
 
         def record(x, good=good, q=q, run=run, sha=it["script_sha"], crit=crit):
             if x.get("stage") != "draft_silent" or x.get("script_sha") != sha:

@@ -42,7 +42,7 @@ S.bootstrap=false;S.admins=[{id:'other@example.com',role:'owner'}];assert.strict
 S.admins.push({id:'owner@example.com',role:'owner'});assert.deepStrictEqual(window.rulesList(),['other@example.com','owner@example.com']);
 assert(!window.lastOwner('owner@example.com'));S.admins.shift();assert(window.lastOwner('owner@example.com'));
 /* QC gate */
-assert(window.qcPass({score:92}));assert(!window.qcPass({score:91.9}));assert(!window.qcPass({score:99,critical:1}));assert(!window.qcPass(null));
+assert(window.qcPass({score:75}));assert(!window.qcPass({score:74.9}));assert(!window.qcPass({score:99,critical:1}));assert(!window.qcPass(null));
 const items=review.items.slice(0,2).map((x,i)=>Object.assign({},x,{stage:'final_review',qc:{post:{score:i?50:95,pass:!i,critical:0}}}));
 window.REVIEW4.vid=items;window.REVIEW4.rev={};window.REVIEW4.at.vid=Date.now();
 S.vid=items.map(x=>({id:x.id,rid:x.id,src:'review',title:x.title,lang:x.lang,platform:'youtube',channel:'yt-vi',format:'long',stage:'review'}));

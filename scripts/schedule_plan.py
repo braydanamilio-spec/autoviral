@@ -41,7 +41,7 @@ def approved_stock(items, reviews):
         if it.get("upload") or it.get("stage") not in ("final_review", "approved"):
             continue
         post = (it.get("qc") or {}).get("post") or {}
-        if not (post.get("pass") and (post.get("score") or 0) >= 92 and post.get("critical") == 0):
+        if not (post.get("pass") and (post.get("score") or 0) >= 75 and post.get("critical") == 0):
             continue
         p = RG.script_path(it)
         if not os.path.exists(p) or it.get("voiced_sha") != AD.sha(p):

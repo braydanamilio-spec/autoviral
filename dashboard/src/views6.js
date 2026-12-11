@@ -4,7 +4,7 @@ var R=window.VIEWS,esc=window.esc,su=window.su,GH='https://github.com/braydanami
 function V4(){return window.REVIEW4||{}}
 function item(id){return (V4().vid||[]).find(function(x){return x.id===id})}
 function stageOf(x){var r=V4().rev&&V4().rev[x.id];return (r&&r.stage)||x.stage||'draft_silent'}
-window.qcPass=function(q){return !!(q&&q.pass!==false&&+q.score>=92&&!q.critical)};
+window.qcPass=function(q){return !!(q&&q.pass!==false&&+q.score>=75&&!q.critical)};
 function qcPill(q,k){if(!q||q.score==null)return '<span class="pill">'+k+' —</span>';return '<span class="pill '+(window.qcPass(q)?'ok':'bad')+'">'+k+' '+esc((+q.score).toFixed(1))+'</span>'}
 /* what happens next, in plain words */
 window.nextStep=function(x){var r=(V4().rev&&V4().rev[x.id])||{},s=stageOf(x),post=x.qc&&x.qc.post;

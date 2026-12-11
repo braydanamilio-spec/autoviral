@@ -93,8 +93,8 @@ def reasons(it, review, items, c=None, now=None, pre=None):
     if not it.get("voiced_sha") or not os.path.exists(script_path(it)) or it["voiced_sha"] != AD.sha(script_path(it)):
         out.append("script is not the voiced version")
     post = (it.get("qc") or {}).get("post") or {}
-    if not (post.get("pass") is True and (post.get("score") or 0) >= 92 and post.get("critical") == 0 and post.get("incomplete") is False):
-        out.append("QC POST is not a complete clean pass >= 92")
+    if not (post.get("pass") is True and (post.get("score") or 0) >= 75 and post.get("critical") == 0 and post.get("incomplete") is False):
+        out.append("QC POST is not a complete clean pass >= 75")
     share = post.get("criteria") or {}
     low = sorted(k for k, m in MIN_SHARE.items() if not isinstance(share.get(k), (int, float)) or share[k] < m)
     if low and c.get("require_rendered_proof", True) is not False:   # owner 2026-12-10: POST >= 92 is enough

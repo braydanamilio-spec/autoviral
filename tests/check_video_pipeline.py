@@ -88,8 +88,8 @@ class T(unittest.TestCase):
     def test_voice_machinery_failure_refunds_quota_and_screen_matches_post_gate(self):
         p = {"state": "voice_running", "run": 1, "since": "2026-12-06T11:00:00Z", "voiced": [NOW, NOW]}
         self.assertEqual(len(V.transition(p, DONE, {}, NOW, CFG)["voiced"]), 1)
-        self.assertAlmostEqual(V.SCREEN, 0.8917, places=3)
-        self.assertEqual(V.PASS, 92)
+        self.assertAlmostEqual(V.SCREEN, 0.6083, places=3)
+        self.assertEqual(V.PASS, 75)
 
     def test_failure_kind_decides_draft_or_voice(self):
         f = {"state": "qc_failed", "step": "voice", "sig": "old", "script_sha": "A", "fail_kind": "audio", "fails": 1, "updated": NOW}
@@ -123,9 +123,9 @@ class T(unittest.TestCase):
         rows = {"technical": (6, 6), "layout": (4, 4), "frames": (4, 4), "brand": (6, 6), "thumbnail": (4, 4), "visual": (28, 28), "pacing": (8, 8)}
         mk = lambda **kw: {"criteria": {k: {"score": kw.get(k, a), "max": b} for k, (a, b) in rows.items()}, "critical": []}
         self.assertTrue(V.draft_screen(mk())[0])
-        ok, share, _ = V.draft_screen(mk(visual=21.7))
-        self.assertFalse(ok); self.assertGreater(share, 89.2)       # the total alone would let it through
-        self.assertFalse(V.draft_screen(mk(pacing=7.0))[0])
+        ok, share, _ = V.draft_screen(mk(visual=20))
+        self.assertFalse(ok); self.assertGreater(share, 60.8)       # the total alone would let it through
+        self.assertFalse(V.draft_screen(mk(pacing=5.5))[0])
         self.assertTrue(V.draft_screen(mk(visual=26, pacing=7.5))[0])
 
     def test_signature_parts_are_separate(self):
