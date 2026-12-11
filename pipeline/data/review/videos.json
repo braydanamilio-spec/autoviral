@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:47:28Z",
+ "updated": "2026-12-11T11:50:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3843,7 +3843,7 @@
     "fails": 1,
     "updated": "2026-12-10T16:51:43Z"
    },
-   "updated": "2026-12-10T16:51:43Z",
+   "updated": "2026-12-11T11:50:09Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -3851,8 +3851,36 @@
      "pacing": 7.61,
      "run_id": "48591288246",
      "updated": "2026-12-10T16:45:45Z"
+    },
+    "post": {
+     "score": 93.5,
+     "pass": false,
+     "critical": 1,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.804,
+      "pacing": 0.873
+     }
     }
-   }
+   },
+   "run_id": 48770794561,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770794561",
+   "voice_failed_at": "2026-12-11T11:50:09Z",
+   "fixes": [
+    "CRITICAL: on-screen text differs from the script (OCR): ['stray glyph \"d\\'inventer\" at t=95.7']",
+    "[visual] 4/33 scenes are mostly empty cards (t=[30.6, 69.3, 102.2, 224.3] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[pacing] 37.6 visual beats/min: too busy (target 20-30)",
+    "[visual] repeated scene (same picture) at [(66.083, 149.083), (66.083, 172.917), (149.083, 172.917)] s: change the visual or merge"
+   ]
   },
   {
    "id": "rag.es",
