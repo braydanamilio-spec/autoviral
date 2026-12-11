@@ -742,9 +742,10 @@ def kb_zoom(im, t, dur, T, punch=True, xspan=None):
     """Slow whole-frame push-in (1.00 -> 1.035 over the scene, easeInOut) around the content centre + a tiny float, so nothing is ever static."""
     x = max(0.0, min(1.0, t / max(dur, 0.5))); s = 1 + 0.035 * (3 * x * x - 2 * x ** 3)
     n = int(dur / 3.2) if punch else 0   # owner rule "a beat every 2-3 s": a scene held longer than ~3.2 s gets evenly spaced soft punch-ins (0.5 s, +5%) so no stretch stands still > 3.5 s
+    pw = 0.0
     for k in range(1, n + 1):
         u = (t - dur * k / (n + 1)) / 0.25
-        if -1 < u < 1: s *= 1 + 0.05 * (0.5 + 0.5 * math.cos(u * math.pi))
+        if -1 < u < 1: w = 0.5 + 0.5 * math.cos(u * math.pi); s *= 1 + 0.05 * w; pw = max(pw, w)
     px, py = (Z_CONTENT[0] + Z_CONTENT[2]) / 2, (Z_CONTENT[1] + Z_CONTENT[3]) / 2
     if xspan and FORMAT == "9:16":   # never zoom content into the 40 px (1080p) side gutters, the HUD/content gap or the content/subtitle gap (QC safe-area)
         x0, y0, x1, y1 = xspan
@@ -752,7 +753,13 @@ def kb_zoom(im, t, dur, T, punch=True, xspan=None):
             if e > 1: s = min(s, lim / e)
         s = max(1.0, s)
     dy = 2.0 * math.sin(T * 2.1); dx = 1.5 * math.sin(T * 1.3)
-    return im.transform((W, H), Image.EXTENT, (px - px / s + dx, py - py / s + dy, px + (W - px) / s + dx, py + (H - py) / s + dy), Image.BICUBIC)
+    out = im.transform((W, H), Image.EXTENT, (px - px / s + dx, py - py / s + dy, px + (W - px) / s + dx, py + (H - py) / s + dy), Image.BICUBIC)
+    if pw > 0 and THEME.get("light"):
+        # light themes (paper, candy): pale cards on a pale ground barely change under a 5% push-in, so the beat did not register and a
+        # held scene stood still (rag.hi.v3 candy: 6.4 s static at t=68.6, QC critical > 5 s). A soft 0.5 s dip toward the theme ink
+        # (max 12%) carries the same beat; dark themes already read the push-in and are left as they were.
+        out = Image.blend(out, Image.new("RGB", (W, H), C["white"]), 0.12 * pw)
+    return out
 
 def paint(im, sc, S, t, dur, total=0.5, T=None, subs=True):
     """One full frame; returns registered boxes. T = absolute video time (animated background, Ken-Burns, glow breathing); None for check/still."""

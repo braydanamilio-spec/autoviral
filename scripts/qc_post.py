@@ -298,9 +298,15 @@ def grab(path, t, out):
 
 
 def bright_count(im, box, thr=170):
-    from PIL import Image
-    c = im.crop(box).convert("L").point(lambda v: 255 if v >= thr else 0)
-    return c.histogram()[255]
+    """Text-like (ink) pixels in box. Dark backgrounds: pixels >= thr (light ink), unchanged. Light backgrounds (box median luma >= 128:
+    the light themes "paper"/"candy", or a white screenshot): pixels <= 255 - thr (dark ink). Counting bright pixels on a light theme flagged
+    the background itself in every zone (rag.hi.v3 candy 37/40, rag.id.v3 paper 36/40 frames) although the layout was clean."""
+    g = im.crop(box).convert("L")
+    h = g.histogram(); tot = sum(h); acc = 0; med = 0
+    for med, v in enumerate(h):
+        acc += v
+        if acc * 2 >= tot: break
+    return sum(h[thr:]) if med < 128 else sum(h[:256 - thr])
 
 
 def frame_checks(path, dur, w, h, n=40):
@@ -646,14 +652,21 @@ def script_vocab(S):
     fm = {}
     for w in ex: fm.setdefault(_fold(w), set()).add(w)
     ex |= {re.sub(r"['’`´]", "'", unicodedata.normalize("NFC", m.lower())) for t in out for m in re.findall(r"[^\W\d_]+(?:['’`´][^\W\d_]+)+", t)}   # "doesn't" written by the script is not a stray glyph
+    # words the script uses on their own (not only as a piece of an apostrophe word): "that's" puts "s" in ex, and then a possessive like
+    # "model's" (a real screenshot's text, rag.en.v3 t=26.8) read as a stray-glyph join of two script words. A join counts only when both
+    # sides are standalone script words (the Vietnamese "sổ'nháp" case this check exists for).
+    fm[SOLO] = {unicodedata.normalize("NFC", w.lower()) for t in out for w in re.findall(r"[^\W\d_]+", re.sub(r"[^\W\d_]+(?:['’`´][^\W\d_]+)+", " ", t))}
     return ex, fm
+
+SOLO = "\0solo"   # key in script_vocab's fold map: the standalone-word set (never a folded word)
 
 def match_ocr(txt, ex, fm, t):
     """-> (ok count, [(t, ocr word, script word)] diacritic mismatches, [(t, joined)] stray-glyph joins)."""
     import unicodedata
     txt = unicodedata.normalize("NFC", txt.lower()); ok, bad, stray = 0, [], []
     for m in re.finditer(r"([^\W\d_]+)['’`´]([^\W\d_]+)", txt):
-        if m.group(1) in ex and m.group(2) in ex and re.sub(r"['’`´]", "'", m.group(0)) not in ex: stray.append((t, m.group(0)))
+        solo = fm.get(SOLO, ex)
+        if m.group(1) in solo and m.group(2) in solo and re.sub(r"['’`´]", "'", m.group(0)) not in ex: stray.append((t, m.group(0)))
     for wd in re.findall(r"[^\W\d_]{3,}", txt):
         if wd in ex: ok += 1
         elif _fold(wd) in fm: bad.append((t, wd, sorted(fm[_fold(wd)])[0]))

@@ -115,6 +115,15 @@ def next_action(item, sig, sha=None, cfg=None, now=None):
     return None
 
 
+def render_lang(it):
+    """The language suffix the render used (artifact names, run titles): taken from the id, because some Short items store lang "de"
+    while the script, the dispatch and the artifacts say "de.v3" (rag.de.v3 run 48700578292 passed POST 95.9 but was read as
+    "no QC report": the tick looked for qc-post-rag-de instead of qc-post-rag-de.v3)."""
+    it = it or {}
+    cid, slug = str(it.get("id") or ""), str(it.get("slug") or "")
+    return cid[len(slug) + 1:] if slug and cid.startswith(slug + ".") else str(it.get("lang") or "")
+
+
 def is_short(it):
     return str((it or {}).get("kind") or "") == "short" or str((it or {}).get("lang") or "").endswith(".v3")
 
@@ -403,7 +412,7 @@ def store(run, slug, lang):
 
 
 def check(cfg, it, path, push):
-    cid, slug, lang, p = it["id"], it["slug"], it["lang"], it["pipe"]
+    cid, slug, lang, p = it["id"], it["slug"], render_lang(it), it["pipe"]
     info = run_info(p["run"])
     draft = p["state"] == "draft_running"
     rep, stored = {}, False

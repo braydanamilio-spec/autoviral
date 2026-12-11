@@ -193,6 +193,11 @@ class Post(unittest.TestCase):
     def test_card_ocr_keeps_script_apostrophes(self):
         ex, fm = qc_post.script_vocab({"lang": "en", "chapters": [{"title": "Why AI doesn't know your doc", "scenes": [{"v": "quote", "text": "A t test", "say": "x."}]}]})
         self.assertEqual(qc_post.match_ocr("AI doesn\u2019t know doc't", ex, fm, 1.0)[2], [(1.0, "doc't")])
+    def test_card_ocr_possessive_is_not_a_stray_join(self):
+        # "that's" gives the fragment "s"; a screenshot's "model's" is not a renderer glyph join of two script words (rag.en.v3)
+        ex, fm = qc_post.script_vocab({"lang": "en", "scenes": [{"v": "big", "text": "The model knows", "sub": "that's RAG", "say": "x."}]})
+        self.assertEqual(qc_post.match_ocr("the model's answer", ex, fm, 1.0)[2], [])
+        self.assertEqual(qc_post.match_ocr("model'knows", ex, fm, 1.0)[2], [(1.0, "model'knows")])
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
 

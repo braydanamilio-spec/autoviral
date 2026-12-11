@@ -332,8 +332,10 @@ def main():
             render_terminal(s)
     if a.dpr:
         for s_ in web: s_["viewport"] = dict(s_.get("viewport") or {"w": 1280, "h": 720}, dpr=a.dpr)
-    if web:
-        capture_web(web, a.dry_run)
+    if web and a.dry_run:
+        for s_ in web: print(f"capture {s_['id']}  {s_['source_url']}  (dry run)")
+    elif web:
+        capture_web(web, a.dry_run)   # dry runs never import playwright (render.yml runs them with the bare system python)
     if not a.dry_run:
         save(a.manifest, m)
     print(f"done: {len(sel)} shot(s)")

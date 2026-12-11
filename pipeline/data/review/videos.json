@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T03:08:05Z",
+ "updated": "2026-12-11T03:41:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6185,7 +6185,7 @@
     }
    },
    "pipe": {
-    "state": "blocked",
+    "state": "voice_running",
     "step": "voice",
     "run": 48700578292,
     "since": "2026-12-11T02:45:18Z",
@@ -6197,10 +6197,10 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "dc878d06df137c00",
-    "reason": "run 48700578292 ended success without a QC report (try 3/3)",
-    "alert": true,
+    "reason": "",
+    "alert": false,
     "voiced": [],
-    "tries": 3,
+    "tries": 0,
     "updated": "2026-12-11T03:07:24Z"
    }
   },

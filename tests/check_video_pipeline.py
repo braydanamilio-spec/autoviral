@@ -214,6 +214,13 @@ class T(unittest.TestCase):
         s = open(f, encoding="utf-8").read()
         self.assertLess(len(s.encode("utf-8")), V.SUMMARY_MAX); self.assertIn("table cut", s)
 
+    def test_render_lang_comes_from_the_id(self):
+        # rag.de.v3 stored lang "de": the tick looked for artifact qc-post-rag-de and blocked a Short that had passed POST QC
+        self.assertEqual(V.render_lang({"id": "rag.de.v3", "slug": "rag", "lang": "de", "kind": "short"}), "de.v3")
+        self.assertEqual(V.render_lang({"id": "rag.pt-BR.v3", "slug": "rag", "lang": "pt-BR.v3"}), "pt-BR.v3")
+        self.assertEqual(V.render_lang({"id": "rag.de", "slug": "rag", "lang": "de"}), "de")
+        self.assertEqual(V.render_lang({"id": "x", "slug": "rag", "lang": "fr"}), "fr")
+
 
 if __name__ == "__main__":
     unittest.main()

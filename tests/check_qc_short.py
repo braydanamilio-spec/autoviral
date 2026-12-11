@@ -27,3 +27,11 @@ for k in range(11):                      # eleven text-like lines inside the Sho
 m = Q.frame_visual(im, 1.0, Q.ZONE_SHORT)
 assert m["fill"] >= 0.36 and not m["dots"], "a full Shorts frame must not read as an empty card: %r" % m["fill"]
 print("ok: Shorts are measured in the 9:16 zone; render.py delivers 1080x1920 at -16 LUFS")
+
+# safe-area ink on light themes (paper/candy): the light background is not text, dark text in the gutter still is
+for bg, ink in (((11, 18, 38), (240, 240, 240)), ((252, 232, 240), (50, 30, 70)), ((244, 238, 224), (34, 32, 40))):
+    im = Image.new("RGB", (1080, 1920), bg); box = (0, 225, 40, 1815)
+    assert Q.bright_count(im, box) == 0, ("empty gutter read as text", bg)
+    ImageDraw.Draw(im).rectangle((5, 900, 30, 960), fill=ink)
+    assert Q.bright_count(im, box) > 25, ("text in the gutter missed", bg)
+print("ok: safe-area ink is measured against the frame's own background (dark and light themes)")
