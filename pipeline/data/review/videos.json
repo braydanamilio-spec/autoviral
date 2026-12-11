@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T03:07:24Z",
+ "updated": "2026-12-11T03:08:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6757,6 +6757,35 @@
     "updated": "2026-12-11T02:21:57Z"
    },
    "updated": "2026-12-11T02:21:57Z"
+  },
+  {
+   "id": "rag.hi.v3",
+   "slug": "rag",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI 2,000 पन्ने कैसे पढ़ता है? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "0e00d0f2b7d7130c",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48703488846,
+    "since": "2026-12-11T03:08:05Z",
+    "sig": "cad2587d11e8d037",
+    "sig_parts": {
+     "script": "0e00d0f2b7d7130c",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0e00d0f2b7d7130c",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T03:08:05Z"
+    ]
+   },
+   "updated": "2026-12-11T03:08:05Z"
   }
  ]
 }
