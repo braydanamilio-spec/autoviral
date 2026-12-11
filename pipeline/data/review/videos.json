@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:10:32Z",
+ "updated": "2026-12-11T02:10:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6349,6 +6349,35 @@
     ]
    },
    "updated": "2026-12-11T02:10:32Z"
+  },
+  {
+   "id": "rag.es.v3",
+   "slug": "rag",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Cómo lee la IA 2,000 páginas? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "70566163beafecd2",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48696052517,
+    "since": "2026-12-11T02:10:44Z",
+    "sig": "94c31a230aec7b70",
+    "sig_parts": {
+     "script": "70566163beafecd2",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "70566163beafecd2",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T02:10:44Z"
+    ]
+   },
+   "updated": "2026-12-11T02:10:44Z"
   }
  ]
 }
