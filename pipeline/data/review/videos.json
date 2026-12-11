@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:57:47Z",
+ "updated": "2026-12-11T01:57:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6137,6 +6137,35 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "rag.vi.v3",
+   "slug": "rag",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "AI đọc 2000 trang tài liệu thế nào? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "7ac2c5e5c4deecbe",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48694352097,
+    "since": "2026-12-11T01:57:58Z",
+    "sig": "d353fc450b0178a6",
+    "sig_parts": {
+     "script": "7ac2c5e5c4deecbe",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7ac2c5e5c4deecbe",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T01:57:58Z"
+    ]
+   },
+   "updated": "2026-12-11T01:57:58Z"
   }
  ]
 }
