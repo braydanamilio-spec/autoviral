@@ -1,6 +1,8 @@
 {
- "date": "2026-12-10",
- "published": [],
+ "date": "2026-12-11",
+ "published": [
+  "en/claude-code-beginner-guide"
+ ],
  "refused": {
   "en/context-window-explained": [
    "code blocks/tables (6, 1) differ from ar (1, 2)",
@@ -94,7 +96,5 @@
    "code blocks/tables (7, 2) differ from en (5, 2)"
   ]
  },
- "waiting": {
-  "en/claude-code-beginner-guide": "already one today"
- }
+ "waiting": {}
 }
