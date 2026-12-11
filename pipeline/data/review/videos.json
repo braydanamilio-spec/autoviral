@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:14:02Z",
+ "updated": "2026-12-11T02:14:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2532,7 +2532,7 @@
     "updated": "2026-12-11T02:09:19Z",
     "stored": true
    },
-   "updated": "2026-12-11T02:09:19Z",
+   "updated": "2026-12-11T02:14:06Z",
    "qc": {
     "draft": {
      "total": 66.2,
@@ -2566,7 +2566,14 @@
    "voice_failed_at": "2026-12-10T19:34:08Z",
    "voiced_sha": "b833aaac759a4467",
    "voiced_at": "2026-12-11T02:09:19Z",
-   "artifact": "long-caching-vi"
+   "artifact": "long-caching-vi",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-11T02:14:06Z",
+    "publish_at": "2026-12-12T04:30:00Z",
+    "fb_publish_at": "2026-12-12T13:00:00+07:00"
+   }
   },
   {
    "id": "caching.en",
