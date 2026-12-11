@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:03:35Z",
+ "updated": "2026-12-11T02:04:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6225,6 +6225,35 @@
     ]
    },
    "updated": "2026-12-11T01:58:09Z"
+  },
+  {
+   "id": "rag.pt-BR.v3",
+   "slug": "rag",
+   "lang": "pt-BR.v3",
+   "kind": "short",
+   "title": "Como a IA lê 2.000 páginas? (RAG)",
+   "stage": "draft_silent",
+   "script_sha": "a70b6560894b9186",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48695185614,
+    "since": "2026-12-11T02:04:11Z",
+    "sig": "38b0879d47c0f23d",
+    "sig_parts": {
+     "script": "a70b6560894b9186",
+     "render": "d8fbe764e82ffb67",
+     "qc": "df2f27f9b9e0e195",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a70b6560894b9186",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-11T02:04:11Z"
+    ]
+   },
+   "updated": "2026-12-11T02:04:11Z"
   }
  ]
 }
