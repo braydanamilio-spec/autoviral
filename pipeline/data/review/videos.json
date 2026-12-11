@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T00:38:05Z",
+ "updated": "2026-12-11T00:38:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3989,7 +3989,7 @@
    "lang": "hi",
    "kind": "long",
    "title": "RAG शुरू से: AI से अपने 2,000 पन्नों के दस्तावेज़ पढ़वाएँ (असली हिसाब के साथ)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "19df475efdf4f707",
    "pipe": {
     "voiced": [
@@ -3997,7 +3997,7 @@
      "2026-12-10T16:59:46Z",
      "2026-12-11T00:05:56Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48678468913,
     "since": "2026-12-11T00:05:56Z",
@@ -4014,13 +4014,14 @@
     "tries": 0,
     "scores": {
      "draft": 97.7,
-     "post": 96.6
+     "post": 95.8
     },
     "fails": 1,
-    "updated": "2026-12-10T17:42:00Z",
-    "fail_kind": "audio"
+    "updated": "2026-12-11T00:38:09Z",
+    "fail_kind": "audio",
+    "stored": true
    },
-   "updated": "2026-12-11T00:05:56Z",
+   "updated": "2026-12-11T00:38:09Z",
    "qc": {
     "draft": {
      "total": 66.9,
@@ -4028,8 +4029,32 @@
      "pacing": 8.0,
      "run_id": "48595532752",
      "updated": "2026-12-10T16:54:53Z"
+    },
+    "post": {
+     "score": 95.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.982,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.865,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.978,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "19df475efdf4f707",
+   "voiced_at": "2026-12-11T00:38:09Z",
+   "run_id": "48678468913",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678468913",
+   "artifact": "long-rag-hi"
   },
   {
    "id": "rag.ja",
