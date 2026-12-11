@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T04:33:45Z",
+ "updated": "2026-12-11T10:23:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6896,6 +6896,111 @@
     "updated": "2026-12-11T03:46:34Z"
    },
    "updated": "2026-12-11T03:46:34Z"
+  },
+  {
+   "id": "ai-email-writer.pt-BR",
+   "slug": "ai-email-writer",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "E-mail profissional com IA: 3 passos e 3 conferências",
+   "stage": "draft_silent",
+   "script_sha": "98136a204be64d4d",
+   "run_id": "48756932268",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756932268",
+   "artifact": "long-ai-email-writer-pt-BR",
+   "drafted_at": "2026-12-11T10:23:03Z",
+   "updated": "2026-12-11T10:23:03Z",
+   "qc": {
+    "pre": {
+     "score": 98.2,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 63.4,
+     "visual": 23.21,
+     "pacing": 7.84,
+     "run_id": "48756932268",
+     "updated": "2026-12-11T10:23:03Z"
+    }
+   }
+  },
+  {
+   "id": "automation-basics.de",
+   "slug": "automation-basics",
+   "lang": "de",
+   "kind": "long",
+   "title": "Eine lästige Aufgabe sicher automatisieren",
+   "stage": "draft_silent",
+   "script_sha": "b2d51f4f61ddc838",
+   "run_id": "48756955608",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756955608",
+   "artifact": "long-automation-basics-de",
+   "drafted_at": "2026-12-11T10:23:03Z",
+   "updated": "2026-12-11T10:23:03Z",
+   "qc": {
+    "pre": {
+     "score": 98.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.8,
+     "visual": 25.88,
+     "pacing": 7.55,
+     "run_id": "48756955608",
+     "updated": "2026-12-11T10:23:03Z"
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.pt-BR",
+   "slug": "ai-fact-check",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Como conferir qualquer resposta da IA em 5 minutos",
+   "stage": "draft_silent",
+   "script_sha": "f0e7c09eb388fca1",
+   "run_id": "48756979265",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756979265",
+   "artifact": "long-ai-fact-check-pt-BR",
+   "drafted_at": "2026-12-11T10:23:03Z",
+   "updated": "2026-12-11T10:23:03Z",
+   "qc": {
+    "pre": {
+     "score": 98.2,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 64.3,
+     "visual": 24.21,
+     "pacing": 7.81,
+     "run_id": "48756979265",
+     "updated": "2026-12-11T10:23:03Z"
+    }
+   }
+  },
+  {
+   "id": "ai-resume.de.v3",
+   "slug": "ai-resume",
+   "lang": "de",
+   "kind": "short",
+   "title": "KI gab mir einen Job, den ich nie hatte",
+   "stage": "draft_silent",
+   "script_sha": "126be540f959bb48",
+   "run_id": "48757002123",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48757002123",
+   "artifact": "videos-ai-resume",
+   "drafted_at": "2026-12-11T10:23:03Z",
+   "updated": "2026-12-11T10:23:03Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
   }
  ]
 }
