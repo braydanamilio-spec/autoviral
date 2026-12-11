@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T01:57:12Z",
+ "updated": "2026-12-11T01:57:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5877,23 +5877,24 @@
    "stage": "draft_silent",
    "script_sha": "a85469053b633ee5",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 48603625511,
-    "since": "2026-12-10T17:24:21Z",
-    "sig": "32d5fb85bc4afa59",
+    "run": 48694328172,
+    "since": "2026-12-11T01:57:47Z",
+    "sig": "07036472f8119d0c",
     "sig_parts": {
      "script": "a85469053b633ee5",
      "render": "d8fbe764e82ffb67",
-     "qc": "f3b237dccf67f9d4",
+     "qc": "df2f27f9b9e0e195",
      "visual": "553657214e619a78"
     },
     "script_sha": "a85469053b633ee5",
-    "reason": "POST 90.0: [voice_asr] numbers/abbreviations not heard as written: ['1', '2', '1']: spell them out in `say` (vsay) or add a pronunciation; [layout] text near/over safe-area or zone gaps at t=[9.9] s (['hud/content gap']); [visual] lopsided scenes (content crammed in one half) at t=[9.1, 10.2, 26.5, 28.8] s; [visual] text smaller than 20 px at t=[9.1, 10.2, 19.5] s; [visual] 3 consecutive scenes share one lay",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-10T06:10:22Z",
-     "2026-12-10T17:24:21Z"
+     "2026-12-10T17:24:21Z",
+     "2026-12-11T01:57:47Z"
     ],
     "fail_kind": "visual",
     "tries": 0,
@@ -5903,7 +5904,7 @@
     "fails": 2,
     "updated": "2026-12-10T17:29:53Z"
    },
-   "updated": "2026-12-10T17:29:53Z"
+   "updated": "2026-12-11T01:57:47Z"
   },
   {
    "id": "rag.de.v3",
