@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T00:06:50Z",
+ "updated": "2026-12-11T00:08:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5844,6 +5844,90 @@
       "visual": 0.808,
       "pacing": 0.993
      }
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.pt-BR.v3",
+   "slug": "ai-email-writer",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA escreveu o e-mail: pode enviar?",
+   "stage": "draft_silent",
+   "script_sha": "23f7b09fc9c7cb2e",
+   "run_id": "48678211640",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678211640",
+   "artifact": "videos-ai-email-writer",
+   "drafted_at": "2026-12-11T00:08:17Z",
+   "updated": "2026-12-11T00:08:17Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-learning-plan.de.v3",
+   "slug": "ai-learning-plan",
+   "lang": "de",
+   "kind": "short",
+   "title": "KI lernen in 15 Minuten am Tag?",
+   "stage": "draft_silent",
+   "script_sha": "148c5604bdf63d9a",
+   "run_id": "48678235727",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678235727",
+   "artifact": "videos-ai-learning-plan",
+   "drafted_at": "2026-12-11T00:08:18Z",
+   "updated": "2026-12-11T00:08:18Z",
+   "qc": {
+    "pre": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-image-prompts.pt-BR.v3",
+   "slug": "ai-image-prompts",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Imagem de IA bagunçada: mude uma coisa",
+   "stage": "draft_silent",
+   "script_sha": "20bf9de2b5e5305a",
+   "run_id": "48678257369",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678257369",
+   "artifact": "videos-ai-image-prompts",
+   "drafted_at": "2026-12-11T00:08:18Z",
+   "updated": "2026-12-11T00:08:18Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-glossary.de.v3",
+   "slug": "ai-glossary",
+   "lang": "de",
+   "kind": "short",
+   "title": "3 KI-Begriffe, die alle verwechseln",
+   "stage": "draft_silent",
+   "script_sha": "e327a9bc2a34c1e5",
+   "run_id": "48678280714",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678280714",
+   "artifact": "videos-ai-glossary",
+   "drafted_at": "2026-12-11T00:08:18Z",
+   "updated": "2026-12-11T00:08:18Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
     }
    }
   }
