@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:50:51Z",
+ "updated": "2026-12-11T11:52:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4127,13 +4127,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Professionelle E-Mail mit KI: 3 Schritte, 3 Kontrollen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b49cf6144633695e",
-   "run_id": "48002475389",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002475389",
+   "run_id": 48770839808,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770839808",
    "artifact": "long-ai-email-writer-de",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-11T11:52:22Z",
    "qc": {
     "pre": {
      "score": 99.4,
@@ -4146,8 +4146,29 @@
      "pacing": 7.43,
      "run_id": "48002475389",
      "updated": "2026-12-08T07:02:38Z"
+    },
+    "post": {
+     "score": 98.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.96,
+      "pacing": 0.935
+     }
     }
-   }
+   },
+   "voiced_sha": "b49cf6144633695e",
+   "voiced_at": "2026-12-11T11:52:22Z"
   },
   {
    "id": "ai-email-writer.fr",
