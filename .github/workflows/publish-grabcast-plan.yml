@@ -51,7 +51,8 @@ jobs:
           python3 scripts/schedule_plan.py
           if git diff --quiet -I '"generated"' -- pipeline/data/schedule/plan.json; then git checkout -q -- pipeline/data/schedule/plan.json; fi   # no commit for a new timestamp only
           git add pipeline/data/schedule/plan.json
-          if ! git diff --cached --quiet; then git commit -qm "plan: refresh calendar" && git pull -q --rebase && git push -q; fi
+          # the video pipeline pushes to main every few minutes: retry the rebase + push (run 48695949896 lost this race and sent nothing)
+          if ! git diff --cached --quiet; then git commit -qm "plan: refresh calendar"; for n in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; [ "$n" = 6 ] && exit 1; sleep $((n * 5)); done; fi
           if [ "$SEND" = true ]; then flags="--send --push"; else flags=""; fi
           python3 scripts/gc_release.py schedule $flags
           python3 scripts/gc_release.py reconcile $flags
