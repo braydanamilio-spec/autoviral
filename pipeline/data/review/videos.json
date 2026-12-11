@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T02:21:51Z",
+ "updated": "2026-12-11T02:21:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6627,10 +6627,10 @@
    "lang": "es.v3",
    "kind": "short",
    "title": "¿Cómo lee la IA 2,000 páginas? (RAG)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "70566163beafecd2",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48696052517,
     "since": "2026-12-11T02:10:44Z",
@@ -6642,13 +6642,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "70566163beafecd2",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-11T02:10:44Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 89.9
+    },
+    "stored": false,
+    "store_since": "2026-12-11T02:21:54Z",
+    "updated": "2026-12-11T02:21:54Z"
    },
-   "updated": "2026-12-11T02:10:44Z"
+   "updated": "2026-12-11T02:21:54Z",
+   "voiced_sha": "70566163beafecd2",
+   "voiced_at": "2026-12-11T02:21:54Z",
+   "run_id": "48696052517",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48696052517",
+   "artifact": "videos-rag",
+   "qc": {
+    "post": {
+     "score": 89.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 0.625,
+      "thumbnail": 0.75,
+      "visual": 0.881,
+      "pacing": 0.843
+     }
+    }
+   }
   },
   {
    "id": "rag.id.v3",
