@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T03:41:29Z",
+ "updated": "2026-12-11T03:46:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6170,22 +6170,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Wie liest die KI 2000 Seiten Dokumente? (RAG)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "dc878d06df137c00",
-   "run_id": "48503310556",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503310556",
+   "run_id": "48700578292",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48700578292",
    "artifact": "videos-rag",
    "drafted_at": "2026-12-10T08:21:58Z",
-   "updated": "2026-12-11T03:07:24Z",
+   "updated": "2026-12-11T03:46:31Z",
    "qc": {
     "pre": {
      "score": 96.0,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.939,
+      "pacing": 0.825
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48700578292,
     "since": "2026-12-11T02:45:18Z",
@@ -6197,12 +6216,19 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "dc878d06df137c00",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [],
     "tries": 0,
-    "updated": "2026-12-11T03:07:24Z"
-   }
+    "updated": "2026-12-11T03:46:31Z",
+    "scores": {
+     "post": 95.9
+    },
+    "stored": false,
+    "store_since": "2026-12-11T03:46:30Z"
+   },
+   "voiced_sha": "dc878d06df137c00",
+   "voiced_at": "2026-12-11T03:46:31Z"
   },
   {
    "id": "ai-for-excel.en.v3",
