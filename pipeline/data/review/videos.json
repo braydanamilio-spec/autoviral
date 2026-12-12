@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T22:42:16Z",
+ "updated": "2026-12-12T23:08:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8284,6 +8284,90 @@
      "pacing": 5.89,
      "run_id": "48961483152",
      "updated": "2026-12-12T10:35:22Z"
+    }
+   }
+  },
+  {
+   "id": "deepfake-spotting.de.v3",
+   "slug": "deepfake-spotting",
+   "lang": "de",
+   "kind": "short",
+   "title": "Echt oder Fake? Erst die Quelle prüfen",
+   "stage": "draft_silent",
+   "script_sha": "c804891b70c991a0",
+   "run_id": "49038021534",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49038021534",
+   "artifact": "videos-deepfake-spotting",
+   "drafted_at": "2026-12-12T23:08:49Z",
+   "updated": "2026-12-12T23:08:49Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-learning-plan.en.v3",
+   "slug": "ai-learning-plan",
+   "lang": "en",
+   "kind": "short",
+   "title": "Learn AI in 15 minutes a day?",
+   "stage": "draft_silent",
+   "script_sha": "17e73e1624a2d414",
+   "run_id": "49038035788",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49038035788",
+   "artifact": "videos-ai-learning-plan",
+   "drafted_at": "2026-12-12T23:08:49Z",
+   "updated": "2026-12-12T23:08:49Z",
+   "qc": {
+    "pre": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-learning-plan.fr.v3",
+   "slug": "ai-learning-plan",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Apprendre l'IA en 15 minutes par jour ?",
+   "stage": "draft_silent",
+   "script_sha": "f21bac238bc0f073",
+   "run_id": "49038051613",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49038051613",
+   "artifact": "videos-ai-learning-plan",
+   "drafted_at": "2026-12-12T23:08:49Z",
+   "updated": "2026-12-12T23:08:49Z",
+   "qc": {
+    "pre": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-learning-plan.pt-BR.v3",
+   "slug": "ai-learning-plan",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Aprender IA em 15 minutos por dia?",
+   "stage": "draft_silent",
+   "script_sha": "6bfe675eb017d08c",
+   "run_id": "49038067213",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49038067213",
+   "artifact": "videos-ai-learning-plan",
+   "drafted_at": "2026-12-12T23:08:49Z",
+   "updated": "2026-12-12T23:08:49Z",
+   "qc": {
+    "pre": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0
     }
    }
   }
