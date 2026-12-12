@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:51:25Z",
+ "updated": "2026-12-12T01:51:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7466,6 +7466,35 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "rag.ja.v3",
+   "slug": "rag",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIは2000ページをどう読む？（RAG）",
+   "stage": "draft_silent",
+   "script_sha": "e41087f58b17d875",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48915506514,
+    "since": "2026-12-12T01:51:36Z",
+    "sig": "65488e0c87a93695",
+    "sig_parts": {
+     "script": "e41087f58b17d875",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e41087f58b17d875",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-12T01:51:36Z"
+    ]
+   },
+   "updated": "2026-12-12T01:51:36Z"
   }
  ]
 }
