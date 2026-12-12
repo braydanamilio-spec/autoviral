@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T02:22:00Z",
+ "updated": "2026-12-12T02:22:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7961,10 +7961,10 @@
    "lang": "fr.v3",
    "kind": "short",
    "title": "Prompt flou ? Ajoutez 3 lignes",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e74970c630d63cc1",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48916902674,
     "since": "2026-12-12T02:04:42Z",
@@ -7976,13 +7976,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "e74970c630d63cc1",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-12T02:04:42Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.0
+    },
+    "stored": false,
+    "store_since": "2026-12-12T02:22:02Z",
+    "updated": "2026-12-12T02:22:03Z"
    },
-   "updated": "2026-12-12T02:04:42Z"
+   "updated": "2026-12-12T02:22:03Z",
+   "voiced_sha": "e74970c630d63cc1",
+   "voiced_at": "2026-12-12T02:22:03Z",
+   "run_id": "48916902674",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48916902674",
+   "artifact": "videos-prompt-writing",
+   "qc": {
+    "post": {
+     "score": 96.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.965,
+      "pacing": 0.794
+     }
+    }
+   }
   }
  ]
 }
