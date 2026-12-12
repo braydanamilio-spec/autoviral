@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T00:43:07Z",
+ "updated": "2026-12-12T00:43:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2957,13 +2957,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "प्रॉम्प्ट कैशिंग: वही प्रॉम्प्ट, कम दाम (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e869d10d5b4539bd",
    "pipe": {
     "voiced": [
      "2026-12-12T00:05:36Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48903104030,
     "since": "2026-12-12T00:05:36Z",
@@ -2979,12 +2979,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.4
+     "draft": 95.4,
+     "post": 96.4
     },
     "fails": 0,
-    "updated": "2026-12-11T01:38:21Z"
+    "updated": "2026-12-12T00:43:10Z",
+    "stored": true
    },
-   "updated": "2026-12-12T00:05:36Z",
+   "updated": "2026-12-12T00:43:10Z",
    "qc": {
     "draft": {
      "total": 65.6,
@@ -2992,8 +2994,32 @@
      "pacing": 8.0,
      "run_id": "48689265825",
      "updated": "2026-12-11T01:36:21Z"
+    },
+    "post": {
+     "score": 96.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.985,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.958,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "e869d10d5b4539bd",
+   "voiced_at": "2026-12-12T00:43:10Z",
+   "run_id": "48903104030",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48903104030",
+   "artifact": "long-caching-hi"
   },
   {
    "id": "caching.ja",
