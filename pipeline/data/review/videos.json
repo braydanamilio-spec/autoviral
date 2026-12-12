@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T00:35:50Z",
+ "updated": "2026-12-12T00:35:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2369,13 +2369,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Prompt caching: bayar lebih murah untuk prompt yang sama (Anthropic, OpenAI, Gemini)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "45b6af6cba420369",
-   "run_id": "47672639083",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672639083",
+   "run_id": "48903078828",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48903078828",
    "artifact": "long-caching-id",
    "drafted_at": "2026-12-06T16:52:27Z",
-   "updated": "2026-12-12T00:05:24Z",
+   "updated": "2026-12-12T00:35:55Z",
    "qc": {
     "pre": {
      "score": 99.1,
@@ -2388,13 +2388,32 @@
      "pacing": 7.07,
      "run_id": "48689236361",
      "updated": "2026-12-11T01:50:05Z"
+    },
+    "post": {
+     "score": 90.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 0.98,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.854,
+      "pacing": 0.609
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-12T00:05:24Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48903078828,
     "since": "2026-12-12T00:05:24Z",
@@ -2410,11 +2429,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 90.2
+     "draft": 90.2,
+     "post": 90.4
     },
     "fails": 0,
-    "updated": "2026-12-11T01:51:23Z"
-   }
+    "updated": "2026-12-12T00:35:55Z",
+    "stored": true
+   },
+   "voiced_sha": "45b6af6cba420369",
+   "voiced_at": "2026-12-12T00:35:55Z"
   },
   {
    "id": "ai-privacy-checklist.ja",
