@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T00:37:07Z",
+ "updated": "2026-12-12T00:37:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3849,28 +3849,22 @@
    "script_sha": "a2b07da68190fb25",
    "pipe": {
     "voiced": [],
-    "state": "qc_failed",
+    "state": "draft_running",
     "step": "draft",
-    "run": 48591288246,
-    "since": "2026-12-10T16:19:39Z",
-    "sig": "8a7568e2c24d425e",
+    "run": 48907081003,
+    "since": "2026-12-12T00:37:19Z",
+    "sig": "7bc39a71aee1db43",
     "sig_parts": {
      "script": "a2b07da68190fb25",
-     "render": "d8fbe764e82ffb67",
-     "qc": "f3b237dccf67f9d4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
      "visual": "553657214e619a78"
     },
     "script_sha": "a2b07da68190fb25",
-    "reason": "draft: on-screen text differs from the script (OCR): ['stray glyph \"d\\'inventer\" at t=129.4']; visual 24.2/28",
-    "alert": false,
-    "tries": 0,
-    "scores": {
-     "draft": 93.1
-    },
-    "fails": 1,
-    "updated": "2026-12-10T16:51:43Z"
+    "reason": "",
+    "alert": false
    },
-   "updated": "2026-12-11T11:50:09Z",
+   "updated": "2026-12-12T00:37:19Z",
    "qc": {
     "draft": {
      "total": 64.2,
