@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T06:53:51Z",
+ "updated": "2026-12-12T06:53:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4694,20 +4694,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Warum die KI Dinge erfindet",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5676eb73434eb7d7",
-   "run_id": "48226105578",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226105578",
+   "run_id": 48940242956,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940242956",
    "artifact": "videos-hallucination",
    "drafted_at": "2026-12-09T04:43:15Z",
-   "updated": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-12T06:53:54Z",
    "qc": {
     "pre": {
      "score": 98.0,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.895,
+      "pacing": 0.797
+     }
     }
-   }
+   },
+   "voiced_sha": "5676eb73434eb7d7",
+   "voiced_at": "2026-12-12T06:53:54Z"
   },
   {
    "id": "hallucination.en.v3",
