@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:58:17Z",
+ "updated": "2026-12-12T01:58:35Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7651,6 +7651,35 @@
     ]
    },
    "updated": "2026-12-12T01:58:17Z"
+  },
+  {
+   "id": "prompt-writing.de.v3",
+   "slug": "prompt-writing",
+   "lang": "de.v3",
+   "kind": "short",
+   "title": "Vager Prompt? 3 Zeilen mehr",
+   "stage": "draft_silent",
+   "script_sha": "505d672f4eb5c59d",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48916233525,
+    "since": "2026-12-12T01:58:35Z",
+    "sig": "9838f8e2fc1d29ff",
+    "sig_parts": {
+     "script": "505d672f4eb5c59d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "505d672f4eb5c59d",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-12T01:58:35Z"
+    ]
+   },
+   "updated": "2026-12-12T01:58:35Z"
   }
  ]
 }
