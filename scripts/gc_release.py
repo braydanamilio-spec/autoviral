@@ -216,7 +216,7 @@ def cmd_schedule(a, reviews, c):
                 x["upload"].update(result)
             return True
         RG.update_item(cid, done, "grabcast: %s %s" % (cid, result["state"]), a.push)
-        print(cid, result["state"])
+        print(cid, result["state"], result.get("why", ""))
         if result["state"] == "scheduled" and facebook_on(c):
             failed |= facebook_post(a, it, slot, meta, video)
         if stop:
