@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:38:54Z",
+ "updated": "2026-12-12T01:38:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3953,13 +3953,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "RAG à partir de zéro : faire lire 2000 pages de vos documents à l'IA (avec calculs)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a2b07da68190fb25",
    "pipe": {
     "voiced": [
      "2026-12-12T01:02:49Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48910121427,
     "since": "2026-12-12T01:02:49Z",
@@ -3975,12 +3975,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.2
+     "draft": 97.2,
+     "post": 97.3
     },
     "fails": 0,
-    "updated": "2026-12-12T01:01:47Z"
+    "updated": "2026-12-12T01:38:59Z",
+    "stored": true
    },
-   "updated": "2026-12-12T01:02:49Z",
+   "updated": "2026-12-12T01:38:59Z",
    "qc": {
     "draft": {
      "total": 66.7,
@@ -3990,9 +3992,9 @@
      "updated": "2026-12-12T00:57:26Z"
     },
     "post": {
-     "score": 93.5,
-     "pass": false,
-     "critical": 1,
+     "score": 97.3,
+     "pass": true,
+     "critical": 0,
      "incomplete": false,
      "criteria": {
       "technical": 1.0,
@@ -4004,20 +4006,17 @@
       "frames": 1.0,
       "brand": 1.0,
       "thumbnail": 1.0,
-      "visual": 0.804,
-      "pacing": 0.873
+      "visual": 0.936,
+      "pacing": 0.882
      }
     }
    },
-   "run_id": 48770794561,
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770794561",
+   "run_id": "48910121427",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48910121427",
    "voice_failed_at": "2026-12-11T11:50:09Z",
-   "fixes": [
-    "CRITICAL: on-screen text differs from the script (OCR): ['stray glyph \"d\\'inventer\" at t=95.7']",
-    "[visual] 4/33 scenes are mostly empty cards (t=[30.6, 69.3, 102.2, 224.3] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
-    "[pacing] 37.6 visual beats/min: too busy (target 20-30)",
-    "[visual] repeated scene (same picture) at [(66.083, 149.083), (66.083, 172.917), (149.083, 172.917)] s: change the visual or merge"
-   ]
+   "voiced_sha": "a2b07da68190fb25",
+   "voiced_at": "2026-12-12T01:38:59Z",
+   "artifact": "long-rag-fr"
   },
   {
    "id": "rag.es",
