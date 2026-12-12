@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:08:49Z",
+ "updated": "2026-12-12T23:12:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5022,7 +5022,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "Vì sao AI bịa mà vẫn tự tin? (và 4 cách giảm)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "129969071a28383d",
    "pipe": {
     "voiced": [],
@@ -5047,7 +5047,7 @@
     "fails": 1,
     "updated": "2026-12-09T06:43:32Z"
    },
-   "updated": "2026-12-09T06:43:32Z",
+   "updated": "2026-12-12T23:12:54Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -5055,8 +5055,31 @@
      "pacing": 7.67,
      "run_id": "48242009525",
      "updated": "2026-12-09T06:42:27Z"
+    },
+    "post": {
+     "score": 92.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.95,
+      "loudness": 0.993,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.871,
+      "pacing": 0.858
+     }
     }
-   }
+   },
+   "run_id": 49036203340,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036203340",
+   "voiced_sha": "129969071a28383d",
+   "voiced_at": "2026-12-12T23:12:54Z"
   },
   {
    "id": "hallucination.en",
