@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T06:53:54Z",
+ "updated": "2026-12-12T06:53:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4736,20 +4736,41 @@
    "lang": "en",
    "kind": "short",
    "title": "Why AI makes things up",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e57d77c6efd76025",
-   "run_id": "48226123346",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226123346",
+   "run_id": 48940254558,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940254558",
    "artifact": "videos-hallucination",
    "drafted_at": "2026-12-09T04:43:15Z",
-   "updated": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-12T06:53:56Z",
    "qc": {
     "pre": {
      "score": 97.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.916,
+      "pacing": 0.757
+     }
     }
-   }
+   },
+   "voiced_sha": "e57d77c6efd76025",
+   "voiced_at": "2026-12-12T06:53:56Z"
   },
   {
    "id": "ai-email-writer.es.v3",
