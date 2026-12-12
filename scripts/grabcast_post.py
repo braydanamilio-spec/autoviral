@@ -155,7 +155,7 @@ def upload(path, kind, dur_ms, idem, mime):
     meta = {"width": w, "height": h}
     if dur_ms: meta["duration_ms"] = dur_ms
     st, d = gc("POST", "media/upload-url", {"filename": os.path.basename(path), "mime": mime, "bytes": size, **meta}, idem=idem)
-    if st >= 400: sys.exit("upload-url: " + err(st, d))
+    if st >= 400: sys.exit("upload-url: " + err(st, d) + " " + detail(d, 300) + " bytes=%d %s" % (size, os.path.basename(path)))
     u, mid = (d.get("upload") or {}), (d.get("media") or {}).get("id")
     if not u.get("url") or not mid: sys.exit("upload-url: unexpected response keys " + ",".join(d))
     req = urllib.request.Request(u["url"], data=open(path, "rb").read(), method=u.get("method", "PUT"), headers=u.get("headers") or {"Content-Type": mime})
