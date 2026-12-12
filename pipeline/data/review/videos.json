@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T02:04:09Z",
+ "updated": "2026-12-12T02:04:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7878,6 +7878,35 @@
     ]
    },
    "updated": "2026-12-12T01:58:35Z"
+  },
+  {
+   "id": "prompt-writing.fr.v3",
+   "slug": "prompt-writing",
+   "lang": "fr.v3",
+   "kind": "short",
+   "title": "Prompt flou ? Ajoutez 3 lignes",
+   "stage": "draft_silent",
+   "script_sha": "e74970c630d63cc1",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48916902674,
+    "since": "2026-12-12T02:04:42Z",
+    "sig": "cd1255d75b54f026",
+    "sig_parts": {
+     "script": "e74970c630d63cc1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e74970c630d63cc1",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-12T02:04:42Z"
+    ]
+   },
+   "updated": "2026-12-12T02:04:42Z"
   }
  ]
 }
