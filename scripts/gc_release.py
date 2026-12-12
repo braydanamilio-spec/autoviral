@@ -209,7 +209,10 @@ def cmd_schedule(a, reviews, c):
             print("::error::%s: %s" % (cid, str(e)[:200]))
 
         def done(x, result=result):
-            x["upload"].update(result)
+            if result.get("state") == "deferred" and result.get("why", "").startswith("upload failed"):
+                x.pop("upload", None)    # no post exists: drop the lock so the planner gives the clip a new slot (it skips clips that carry `upload`)
+            else:
+                x["upload"].update(result)
             return True
         RG.update_item(cid, done, "grabcast: %s %s" % (cid, result["state"]), a.push)
         print(cid, result["state"])
