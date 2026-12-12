@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:51:00Z",
+ "updated": "2026-12-12T01:51:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7243,22 +7243,23 @@
    "stage": "draft_silent",
    "script_sha": "0e00d0f2b7d7130c",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 48703488846,
-    "since": "2026-12-11T03:08:05Z",
-    "sig": "cad2587d11e8d037",
+    "run": 48915482389,
+    "since": "2026-12-12T01:51:25Z",
+    "sig": "d15b257301c95fdc",
     "sig_parts": {
      "script": "0e00d0f2b7d7130c",
-     "render": "d8fbe764e82ffb67",
-     "qc": "df2f27f9b9e0e195",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
      "visual": "553657214e619a78"
     },
     "script_sha": "0e00d0f2b7d7130c",
-    "reason": "POST 77.7: layout: 37/40 sampled frames have text outside safe area/zone; pacing: picture static 6.4 s (> 5 s) at t=[68.6]; [voice_asr] numbers/abbreviations not heard as written: ['2000', '2000', '800000', '57', '29', '19', '2000']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 20.5% > 15%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [sync] subtit",
+    "reason": "",
     "alert": false,
     "voiced": [
-     "2026-12-11T03:08:05Z"
+     "2026-12-11T03:08:05Z",
+     "2026-12-12T01:51:25Z"
     ],
     "fail_kind": "visual",
     "tries": 0,
@@ -7268,7 +7269,7 @@
     "fails": 1,
     "updated": "2026-12-11T03:46:34Z"
    },
-   "updated": "2026-12-11T03:46:34Z"
+   "updated": "2026-12-12T01:51:25Z"
   },
   {
    "id": "ai-email-writer.pt-BR",
