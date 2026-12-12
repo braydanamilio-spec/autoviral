@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:56:51Z",
+ "updated": "2026-12-12T01:56:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4641,13 +4641,13 @@
    "lang": "id",
    "kind": "long",
    "title": "RAG dari nol: biarkan AI membaca 2.000 halaman dokumen Anda (dengan hitungan nyata)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3bd4e9184f968301",
    "pipe": {
     "voiced": [
      "2026-12-12T01:15:25Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48911553598,
     "since": "2026-12-12T01:15:25Z",
@@ -4663,12 +4663,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.4
+     "draft": 95.4,
+     "post": 95.6
     },
     "fails": 0,
-    "updated": "2026-12-12T01:14:23Z"
+    "updated": "2026-12-12T01:56:55Z",
+    "stored": true
    },
-   "updated": "2026-12-12T01:15:25Z",
+   "updated": "2026-12-12T01:56:55Z",
    "qc": {
     "draft": {
      "total": 65.5,
@@ -4676,8 +4678,32 @@
      "pacing": 7.01,
      "run_id": "48907920213",
      "updated": "2026-12-12T01:13:32Z"
+    },
+    "post": {
+     "score": 95.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.973,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.939,
+      "pacing": 0.981
+     }
     }
-   }
+   },
+   "voiced_sha": "3bd4e9184f968301",
+   "voiced_at": "2026-12-12T01:56:55Z",
+   "run_id": "48911553598",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48911553598",
+   "artifact": "long-rag-id"
   },
   {
    "id": "rag.hi",
