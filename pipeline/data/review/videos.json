@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T02:10:40Z",
+ "updated": "2026-12-12T02:16:04Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7833,10 +7833,10 @@
    "lang": "pt-BR.v3",
    "kind": "short",
    "title": "Prompt vago? Some 3 linhas",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4e8aacc4e876797e",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48916214776,
     "since": "2026-12-12T01:58:17Z",
@@ -7848,13 +7848,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "4e8aacc4e876797e",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-12T01:58:17Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.5
+    },
+    "stored": false,
+    "store_since": "2026-12-12T02:16:04Z",
+    "updated": "2026-12-12T02:16:04Z"
    },
-   "updated": "2026-12-12T01:58:17Z"
+   "updated": "2026-12-12T02:16:04Z",
+   "voiced_sha": "4e8aacc4e876797e",
+   "voiced_at": "2026-12-12T02:16:04Z",
+   "run_id": "48916214776",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48916214776",
+   "artifact": "videos-prompt-writing",
+   "qc": {
+    "post": {
+     "score": 93.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.997,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.91,
+      "pacing": 0.625
+     }
+    }
+   }
   },
   {
    "id": "prompt-writing.de.v3",
