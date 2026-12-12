@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:57:35Z",
+ "updated": "2026-12-12T01:58:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7593,6 +7593,35 @@
      }
     }
    }
+  },
+  {
+   "id": "prompt-writing.en.v3",
+   "slug": "prompt-writing",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "Vague prompt? Add 3 lines",
+   "stage": "draft_silent",
+   "script_sha": "45cc3f1dae5f23a9",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48916196168,
+    "since": "2026-12-12T01:58:06Z",
+    "sig": "c4bd90163bb00f16",
+    "sig_parts": {
+     "script": "45cc3f1dae5f23a9",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "45cc3f1dae5f23a9",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-12T01:58:06Z"
+    ]
+   },
+   "updated": "2026-12-12T01:58:06Z"
   }
  ]
 }
