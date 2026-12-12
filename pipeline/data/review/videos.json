@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:12:57Z",
+ "updated": "2026-12-12T23:13:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5047,7 +5047,7 @@
     "fails": 1,
     "updated": "2026-12-09T06:43:32Z"
    },
-   "updated": "2026-12-12T23:12:54Z",
+   "updated": "2026-12-12T23:13:36Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -5079,7 +5079,17 @@
    "run_id": 49036203340,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036203340",
    "voiced_sha": "129969071a28383d",
-   "voiced_at": "2026-12-12T23:12:54Z"
+   "voiced_at": "2026-12-12T23:12:54Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/hallucination.vi",
+    "url": "/vi/guides/vi-sao-ai-bia-ma-van-tu-tin/",
+    "words": 2567,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-12T23:13:36Z"
+   }
   },
   {
    "id": "hallucination.en",
