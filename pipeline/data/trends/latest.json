@@ -1,7 +1,7 @@
 {
- "clusters": 65,
+ "clusters": 62,
  "feedback_status": "ok",
- "generated_at": "2026-12-11T21:31:14Z",
+ "generated_at": "2026-12-12T20:14:17Z",
  "ideas": [
   {
    "all_langs": [
@@ -37,30 +37,48 @@
     "open-source ai video generator github",
     "open-source ai assistant github"
    ],
-   "newest": "2026-12-11T08:57:01Z",
+   "newest": "2026-12-12T14:06:24Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "release",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 90,
+   "score": 94,
    "scores": {
-    "breadth": 2,
+    "breadth": 3,
     "competition": 0.12,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.95,
-    "heat": 0.73,
-    "recent_24h": 1,
-    "score": 90,
+    "heat": 0.84,
+    "recent_24h": 2,
+    "score": 94,
     "trending_in": []
    },
    "signals": [
     {
      "kind": "community",
      "lang": "en",
-     "points": 750,
+     "points": 69,
+     "published": "2026-12-12T14:06:24Z",
+     "source": "hn-algolia",
+     "title": "Show HN: Egron, an open-source macOS firewall in the spirit of Little Snitch",
+     "url": "https://github.com/Azzurriii/egron"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-11T22:35:08Z",
+     "source": "zdnet-ai",
+     "title": "This open-source Facebook alternative signed up 98K users in just 3 days – here’s why",
+     "url": "https://www.zdnet.com/business/open-source-facebook-alternative-98k-users-3-days/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 950,
      "published": "2026-12-11T08:57:01Z",
      "source": "hn-top",
      "title": "OpenFace – A permanent archive for open-source AI models",
@@ -85,7 +103,7 @@
      "url": "https://hy.tencent.ai/research/hymath?langVersion=en"
     }
    ],
-   "sources_n": 2,
+   "sources_n": 3,
    "status": "new",
    "title": "Open-Source: what changed and what to check before you switch",
    "video": "short"
@@ -121,7 +139,7 @@
     "deepseek api",
     "deepseek v4.1 flash",
     "deepseek harness desktop",
-    "deepseek ipo",
+    "deepseek chat",
     "deepseek login"
    ],
    "newest": "2026-12-10T11:40:19Z",
@@ -131,16 +149,16 @@
     "en",
     "vi"
    ],
-   "score": 83,
+   "score": 82,
    "scores": {
     "breadth": 2,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.8,
-    "heat": 0.61,
+    "heat": 0.56,
     "recent_24h": 0,
-    "score": 83,
+    "score": 82,
     "trending_in": []
    },
    "signals": [
@@ -195,6 +213,75 @@
     "th",
     "ar"
    ],
+   "angle": "The Mistral argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Mistral. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Mistral. Đây là bài thử để phân xử."
+   },
+   "id": "t-1b03c368",
+   "keyword": "mistral",
+   "keywords_secondary": [
+    "mistral ai",
+    "mistral meaning",
+    "mistral boston",
+    "mistral princeton",
+    "mistral cologne",
+    "mistral definition"
+   ],
+   "newest": "2026-12-05T15:38:36Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 78,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.43,
+    "recent_24h": 0,
+    "score": 78,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 400,
+     "published": "2026-12-05T15:38:36Z",
+     "source": "hn-top",
+     "title": "Mistral Vibe: The coding agent for chonky codebases",
+     "url": "https://mistral.ai/products/vibe/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Mistral explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
    "angle": "Agentic from zero: the shortest working path, the 3 mistakes beginners make, and a checklist to confirm it works",
    "feedback": null,
    "hook": {
@@ -211,35 +298,26 @@
     "agentic workflows",
     "agentic commerce"
    ],
-   "newest": "2026-12-11T20:51:55Z",
+   "newest": "2026-12-11T05:00:00Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "howto",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 79,
+   "score": 71,
    "scores": {
-    "breadth": 6,
-    "competition": 0.77,
+    "breadth": 5,
+    "competition": 0.65,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 1.0,
-    "heat": 0.6,
-    "recent_24h": 3,
-    "score": 79,
+    "heat": 0.32,
+    "recent_24h": 0,
+    "score": 71,
     "trending_in": []
    },
    "signals": [
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T20:51:55Z",
-     "source": "devto-mcp",
-     "title": "Agentic CAD: How We Let an AI Draw Floor Plans Without Letting It Wreck the Drawing",
-     "url": "https://dev.to/hamed_minaei_4b6c65b1af80/agentic-cad-how-we-let-an-ai-draw-floor-plans-without-letting-it-wreck-the-drawing-3415"
-    },
     {
      "kind": "research",
      "lang": "en",
@@ -284,81 +362,21 @@
      "source": "aws-ml",
      "title": "Enable safe agentic payments through your agent with AgentCore payments",
      "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-09T17:59:36Z",
+     "source": "aws-ml",
+     "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+     "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/"
     }
    ],
-   "sources_n": 6,
+   "sources_n": 5,
    "status": "new",
    "title": "Agentic for beginners: the shortest working path",
-   "video": "both"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "The Mistral argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
-   "feedback": null,
-   "hook": {
-    "en": "Everyone is arguing about Mistral. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Mistral. Đây là bài thử để phân xử."
-   },
-   "id": "t-1b03c368",
-   "keyword": "mistral",
-   "keywords_secondary": [
-    "mistral meaning",
-    "mistral ai",
-    "mistral boston",
-    "mistral princeton",
-    "mistral definition",
-    "mistral cologne"
-   ],
-   "newest": "2026-12-05T15:38:36Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 78,
-   "scores": {
-    "breadth": 1,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 1.0,
-    "heat": 0.44,
-    "recent_24h": 0,
-    "score": 78,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 400,
-     "published": "2026-12-05T15:38:36Z",
-     "source": "hn-top",
-     "title": "Mistral Vibe: The coding agent for chonky codebases",
-     "url": "https://mistral.ai/products/vibe/"
-    }
-   ],
-   "sources_n": 1,
-   "status": "new",
-   "title": "Mistral explained: the two sides and a test you can run",
-   "video": "short"
+   "video": "long"
   },
   {
    "all_langs": [
@@ -394,35 +412,26 @@
     "decoding cody",
     "decoding words"
    ],
-   "newest": "2026-12-11T13:11:30Z",
+   "newest": "2026-12-10T19:39:30Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "howto",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 78,
+   "score": 71,
    "scores": {
-    "breadth": 3,
+    "breadth": 2,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.55,
-    "heat": 0.68,
-    "recent_24h": 1,
-    "score": 78,
+    "heat": 0.48,
+    "recent_24h": 0,
+    "score": 71,
     "trending_in": []
    },
    "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 13,
-     "published": "2026-12-11T13:11:30Z",
-     "source": "hn-algolia",
-     "title": "Decoding FAT12's 1.5-byte table entries by hand",
-     "url": "https://bjoern-goetz.com/articles/decoding-fat12-fat-entries"
-    },
     {
      "kind": "community",
      "lang": "en",
@@ -442,385 +451,9 @@
      "url": "https://arxiv.org/abs/2612.14222"
     }
    ],
-   "sources_n": 3,
-   "status": "new",
-   "title": "Decoding for beginners: the shortest working path",
-   "video": "long"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "gpt - the questions the top guides skip: cost, limits and failure modes, answered with a reproducible example",
-   "feedback": null,
-   "hook": {
-    "en": "Every gpt guide skips this part.",
-    "vi": "Mọi hướng dẫn gpt đều bỏ qua phần này."
-   },
-   "id": "t-b84ab73d",
-   "keyword": "gpt",
-   "keywords_secondary": [
-    "api sin",
-    "openai lanca",
-    "openai lanza",
-    "openai launches",
-    "openai says"
-   ],
-   "newest": "2026-12-11T21:19:05Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "gap",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 74,
-   "scores": {
-    "breadth": 7,
-    "competition": 1.0,
-    "covered_by_us": false,
-    "demand_suggestions": 0,
-    "fit": 0.8,
-    "heat": 1.0,
-    "recent_24h": 9,
-    "score": 74,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T21:19:05Z",
-     "source": "devto-ai",
-     "title": "OpenAI lança GPT-6.3 Astra com análise integrada de áudio e vídeo",
-     "url": "https://dev.to/guiadeti/openai-lanca-gpt-63-astra-com-analise-integrada-de-audio-e-video-425n"
-    },
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T21:18:45Z",
-     "source": "devto-ai",
-     "title": "GPT-6.3 Astra: Cheap Per Task, Persistent Past the Warning",
-     "url": "https://dev.to/dishant0406/gpt-63-astra-cheap-per-task-persistent-past-the-warning-503h"
-    },
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T20:30:02Z",
-     "source": "devto-llm",
-     "title": "GPT-6.2 Astra Shows How Benchmark Gains Can Lose the User",
-     "url": "https://dev.to/spaisee/gpt-62-astra-shows-how-benchmark-gains-can-lose-the-user-2cma"
-    },
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T20:13:01Z",
-     "source": "devto-llm",
-     "title": "OpenAI lanza GPT-6.3 Astra: modelo insignia con percepción nativa de audio y video y modo persistente, precios de API sin cambios: $8/$40",
-     "url": "https://dev.to/iacompa/openai-lanza-gpt-63-astra-modelo-insignia-con-percepcion-nativa-de-audio-y-video-y-modo-p4g"
-    },
-    {
-     "kind": "media",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T19:43:02Z",
-     "source": "unite-ai",
-     "title": "OpenAI Launches GPT-6.3 Astra With Native Audio and Video Perception",
-     "url": "https://www.unite.ai/openai-launches-gpt-6-3-astra-with-native-audio-and-video-perception/"
-    },
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T19:00:00Z",
-     "source": "verge-ai",
-     "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
-    }
-   ],
-   "sources_n": 7,
-   "status": "new",
-   "title": "gpt: the questions other guides skip",
-   "video": "both"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "The Agent Memory argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
-   "feedback": null,
-   "hook": {
-    "en": "Everyone is arguing about Agent Memory. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Agent Memory. Đây là bài thử để phân xử."
-   },
-   "id": "t-24a0dd8f",
-   "keyword": "agent memory",
-   "keywords_secondary": [
-    "agent memory github",
-    "agent memory architecture",
-    "agent memory systems",
-    "agent memory leaderboard",
-    "agent memory benchmark",
-    "agent memory databricks"
-   ],
-   "newest": "2026-12-10T05:00:00Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 71,
-   "scores": {
-    "breadth": 3,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.35,
-    "heat": 0.63,
-    "recent_24h": 0,
-    "score": 71,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-10T05:00:00Z",
-     "source": "arxiv-cs-cl",
-     "title": "SeaMem: Structured Evidence Access for Long-Term Agent Memory",
-     "url": "https://arxiv.org/abs/2612.13756"
-    },
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-09T05:00:00Z",
-     "source": "arxiv-cs-ai",
-     "title": "A Write-Path Reconciliation Leak in Shared Agent Memory",
-     "url": "https://arxiv.org/abs/2612.12108"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 625,
-     "published": "2026-12-06T00:06:28Z",
-     "source": "hn-top",
-     "title": "The bitter lesson for agent memory",
-     "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-    }
-   ],
-   "sources_n": 3,
-   "status": "new",
-   "title": "Agent Memory explained: the two sides and a test you can run",
-   "video": "short"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "What actually changed in Eligible Coding, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
-   "feedback": null,
-   "hook": {
-    "en": "Eligible Coding just changed. One thing in it affects your bill.",
-    "vi": "Eligible Coding vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
-   },
-   "id": "t-cf9bd1ff",
-   "keyword": "eligible coding",
-   "keywords_secondary": [
-    "medical coding eligible degree",
-    "medical coding eligible",
-    "medical coding eligible qualification",
-    "what is coding scheme"
-   ],
-   "newest": "2026-12-09T22:38:06Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "release",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 70,
-   "scores": {
-    "breadth": 2,
-    "competition": 0.12,
-    "covered_by_us": false,
-    "demand_suggestions": 4,
-    "fit": 0.7,
-    "heat": 0.51,
-    "recent_24h": 0,
-    "score": 70,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 94,
-     "published": "2026-12-09T22:38:06Z",
-     "source": "hn-algolia",
-     "title": "Google AI Ultra plan in eligible coding agents",
-     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
-    },
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-09T22:30:00Z",
-     "source": "google-ai-blog",
-     "title": "Try your Google AI Ultra plan in eligible coding agents",
-     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
-    }
-   ],
    "sources_n": 2,
    "status": "new",
-   "title": "Eligible Coding: what changed and what to check before you switch",
-   "video": "short"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "Token in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
-   "feedback": {
-    "action": "update",
-    "path": "/vi/apps/ai-token-counter/",
-    "views": 690
-   },
-   "hook": {
-    "en": "Token in plain words. One idea, one example.",
-    "vi": "Token nói đơn giản: một ý, một ví dụ."
-   },
-   "id": "t-ee977806",
-   "keyword": "token",
-   "keywords_secondary": [
-    "token maker",
-    "token farms",
-    "token fortnite",
-    "token meaning",
-    "token south park",
-    "token ramen"
-   ],
-   "newest": "2026-12-11T21:17:52Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "default",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 70,
-   "scores": {
-    "breadth": 3,
-    "competition": 0.12,
-    "covered_by_us": true,
-    "demand_suggestions": 8,
-    "fit": 0.65,
-    "heat": 0.42,
-    "recent_24h": 1,
-    "score": 70,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T21:17:52Z",
-     "source": "google-dev",
-     "title": "Catch token misuse with Agent Anomaly Detection",
-     "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
-    },
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-09T05:00:00Z",
-     "source": "arxiv-cs-cl",
-     "title": "Constraining Autoregressive Language Models to Attested Token Transitions with a Corpus-Built Graph",
-     "url": "https://arxiv.org/abs/2612.12206"
-    },
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-08T05:00:00Z",
-     "source": "arxiv-cs-ai",
-     "title": "Agent-as-a-Tool for Service Providers: Capability Transfer and Token Savings at Scale",
-     "url": "https://arxiv.org/abs/2612.08227"
-    },
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-07T05:00:00Z",
-     "source": "arxiv-cs-cl",
-     "title": "Whispers of the One Ring: Backdooring LLMs through Hidden Token Distributions",
-     "url": "https://arxiv.org/abs/2612.07057"
-    }
-   ],
-   "sources_n": 3,
-   "status": "new",
-   "title": "Token in plain words, with a worked example",
+   "title": "Decoding for beginners: the shortest working path",
    "video": "long"
   },
   {
@@ -903,23 +536,108 @@
     "th",
     "ar"
    ],
-   "angle": "What actually changed in Open Source, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "angle": "The Agent Memory argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
    "feedback": null,
    "hook": {
-    "en": "Open Source just changed. One thing in it affects your bill.",
-    "vi": "Open Source vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+    "en": "Everyone is arguing about Agent Memory. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Agent Memory. Đây là bài thử để phân xử."
    },
-   "id": "t-53429897",
-   "keyword": "open source",
+   "id": "t-24a0dd8f",
+   "keyword": "agent memory",
    "keywords_secondary": [
-    "open source ai",
-    "open source ai models",
-    "open source ai video generator",
-    "open source ai models to run locally",
-    "open source ai agents",
-    "open source ai vs closed"
+    "agent memory github",
+    "agent memory architecture",
+    "agent memory systems",
+    "agent memory leaderboard",
+    "agent memory benchmark",
+    "agent memory databricks"
    ],
-   "newest": "2026-12-11T05:00:21Z",
+   "newest": "2026-12-10T05:00:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 69,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.35,
+    "heat": 0.59,
+    "recent_24h": 0,
+    "score": 69,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-10T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "SeaMem: Structured Evidence Access for Long-Term Agent Memory",
+     "url": "https://arxiv.org/abs/2612.13756"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-09T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "A Write-Path Reconciliation Leak in Shared Agent Memory",
+     "url": "https://arxiv.org/abs/2612.12108"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 625,
+     "published": "2026-12-06T00:06:28Z",
+     "source": "hn-top",
+     "title": "The bitter lesson for agent memory",
+     "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Agent Memory explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Eligible Coding, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Eligible Coding just changed. One thing in it affects your bill.",
+    "vi": "Eligible Coding vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-cf9bd1ff",
+   "keyword": "eligible coding",
+   "keywords_secondary": [
+    "medical coding eligible degree",
+    "medical coding eligible",
+    "medical coding eligible qualification",
+    "what is coding scheme"
+   ],
+   "newest": "2026-12-09T22:38:06Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "release",
    "priority_langs": [
@@ -928,13 +646,13 @@
    ],
    "score": 69,
    "scores": {
-    "breadth": 3,
+    "breadth": 2,
     "competition": 0.12,
     "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.25,
-    "heat": 0.75,
-    "recent_24h": 1,
+    "demand_suggestions": 4,
+    "fit": 0.7,
+    "heat": 0.47,
+    "recent_24h": 0,
     "score": 69,
     "trending_in": []
    },
@@ -942,35 +660,241 @@
     {
      "kind": "community",
      "lang": "en",
-     "points": 1025,
-     "published": "2026-12-11T05:00:21Z",
-     "source": "hn-top",
-     "title": "Is your son an open source AI hacker?",
-     "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 55,
-     "published": "2026-12-10T19:14:01Z",
+     "points": 95,
+     "published": "2026-12-09T22:38:06Z",
      "source": "hn-algolia",
-     "title": "Dexter-1-0.8B – fastest open source computer use VLA",
-     "url": "https://steelmanlabs.com/blog/dexter-1-08b"
+     "title": "Google AI Ultra plan in eligible coding agents",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
     },
     {
      "kind": "news",
      "lang": "en",
      "points": 0,
-     "published": "2026-12-07T14:00:00Z",
-     "source": "techcrunch-ai",
-     "title": "Cohere updates its open source transcription model, launches a nano version",
-     "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+     "published": "2026-12-09T22:30:00Z",
+     "source": "google-ai-blog",
+     "title": "Try your Google AI Ultra plan in eligible coding agents",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Eligible Coding: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Token in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": {
+    "action": "update",
+    "path": "/vi/apps/ai-token-counter/",
+    "views": 690
+   },
+   "hook": {
+    "en": "Token in plain words. One idea, one example.",
+    "vi": "Token nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-ee977806",
+   "keyword": "token",
+   "keywords_secondary": [
+    "token maker",
+    "token farms",
+    "token fortnite",
+    "token stamp",
+    "token ramen",
+    "token meaning"
+   ],
+   "newest": "2026-12-11T21:17:52Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 67,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": true,
+    "demand_suggestions": 8,
+    "fit": 0.65,
+    "heat": 0.33,
+    "recent_24h": 1,
+    "score": 67,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-11T21:17:52Z",
+     "source": "google-dev",
+     "title": "Catch token misuse with Agent Anomaly Detection",
+     "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-09T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Constraining Autoregressive Language Models to Attested Token Transitions with a Corpus-Built Graph",
+     "url": "https://arxiv.org/abs/2612.12206"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-08T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Agent-as-a-Tool for Service Providers: Capability Transfer and Token Savings at Scale",
+     "url": "https://arxiv.org/abs/2612.08227"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-07T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Whispers of the One Ring: Backdooring LLMs through Hidden Token Distributions",
+     "url": "https://arxiv.org/abs/2612.07057"
     }
    ],
    "sources_n": 3,
    "status": "new",
-   "title": "Open Source: what changed and what to check before you switch",
-   "video": "short"
+   "title": "Token in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in gpt, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "gpt just changed. One thing in it affects your bill.",
+    "vi": "gpt vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-b84ab73d",
+   "keyword": "gpt",
+   "keywords_secondary": [
+    "astra openai",
+    "openai devoile",
+    "openai launches",
+    "openai says",
+    "openai wirbt"
+   ],
+   "newest": "2026-12-12T09:42:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "de",
+    "fr",
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 7,
+    "competition": 0.7,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.45,
+    "heat": 0.9,
+    "recent_24h": 2,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "de",
+     "points": 0,
+     "published": "2026-12-12T09:42:00Z",
+     "source": "heise-ki",
+     "title": "GPT-6.3 Astra: OpenAI wirbt vor allem mit niedrigeren Kosten pro Aufgabe",
+     "url": "https://www.heise.de/news/GPT-6-3-Astra-OpenAI-wirbt-vor-allem-mit-niedrigeren-Kosten-pro-Aufgabe-11558434.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-12T08:49:05Z",
+     "source": "numerama",
+     "title": "OpenAI dévoile GPT-6.3 Astra : pour la première fois, il comprend nativement le son et la vidéo",
+     "url": "https://www.numerama.com/tech/2399865-openai-devoile-gpt-6-3-astra-pour-la-premiere-fois-il-comprend-nativement-le-son-et-la-video.html"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-11T19:43:02Z",
+     "source": "unite-ai",
+     "title": "OpenAI Launches GPT-6.3 Astra With Native Audio and Video Perception",
+     "url": "https://www.unite.ai/openai-launches-gpt-6-3-astra-with-native-audio-and-video-perception/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-11T19:00:00Z",
+     "source": "verge-ai",
+     "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1475,
+     "published": "2026-12-11T18:57:48Z",
+     "source": "hn-top",
+     "title": "GPT-6.3 Astra",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-11T00:00:00Z",
+     "source": "vercel",
+     "title": "GPT-6.3 Astra now available on AI Gateway",
+     "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
+    }
+   ],
+   "sources_n": 7,
+   "status": "new",
+   "title": "gpt: what changed and what to check before you switch",
+   "video": "both"
   },
   {
    "all_langs": [
@@ -1006,16 +930,16 @@
     "en",
     "vi"
    ],
-   "score": 66,
+   "score": 65,
    "scores": {
     "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 0,
     "fit": 0.95,
-    "heat": 0.35,
+    "heat": 0.34,
     "recent_24h": 0,
-    "score": 66,
+    "score": 65,
     "trending_in": []
    },
    "signals": [
@@ -1068,16 +992,16 @@
     "en",
     "vi"
    ],
-   "score": 66,
+   "score": 65,
    "scores": {
     "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 0,
     "fit": 0.95,
-    "heat": 0.35,
+    "heat": 0.32,
     "recent_24h": 0,
-    "score": 66,
+    "score": 65,
     "trending_in": []
    },
    "signals": [
@@ -1114,49 +1038,134 @@
     "th",
     "ar"
    ],
-   "angle": "Run Opengame in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "angle": "What actually changed in Open Source, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
    "feedback": null,
    "hook": {
-    "en": "This free tool does in 10 minutes what takes an hour.",
-    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+    "en": "Open Source just changed. One thing in it affects your bill.",
+    "vi": "Open Source vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
    },
-   "id": "t-0b58e270",
-   "keyword": "opengame",
-   "keywords_secondary": [],
-   "newest": "2026-11-25T10:35:45Z",
+   "id": "t-53429897",
+   "keyword": "open source",
+   "keywords_secondary": [
+    "open source ai",
+    "open source ai models",
+    "open source ai video generator",
+    "open source ai models to run locally",
+    "open source ai agents",
+    "open source ai vs closed"
+   ],
+   "newest": "2026-12-11T05:00:21Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "repo",
+   "pattern": "release",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 65,
+   "score": 64,
    "scores": {
-    "breadth": 1,
-    "competition": 0.0,
+    "breadth": 2,
+    "competition": 0.12,
     "covered_by_us": false,
-    "demand_suggestions": 0,
-    "fit": 0.95,
-    "heat": 0.34,
+    "demand_suggestions": 8,
+    "fit": 0.25,
+    "heat": 0.6,
     "recent_24h": 0,
-    "score": 65,
+    "score": 64,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "repo",
+     "kind": "community",
+     "lang": "en",
+     "points": 1025,
+     "published": "2026-12-11T05:00:21Z",
+     "source": "hn-top",
+     "title": "Is your son an open source AI hacker?",
+     "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html"
+    },
+    {
+     "kind": "news",
      "lang": "en",
      "points": 0,
-     "published": "2026-11-25T10:35:45Z",
-     "source": "github",
-     "title": "opengame agents models coding local",
-     "url": "https://github.com/nexu-io/opengame"
+     "published": "2026-12-07T14:00:00Z",
+     "source": "techcrunch-ai",
+     "title": "Cohere updates its open source transcription model, launches a nano version",
+     "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Open Source: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Anthropic Ship in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Anthropic Ship in plain words. One idea, one example.",
+    "vi": "Anthropic Ship nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-1e9d3db1",
+   "keyword": "anthropic ship",
+   "keywords_secondary": [
+    "anthropic ship your first agent",
+    "anthropic shipper",
+    "anthropic ship skill",
+    "anthropic shipping calendar",
+    "anthropic ship command",
+    "anthropic ship remote computer use"
+   ],
+   "newest": "2026-12-11T22:04:24Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 63,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.48,
+    "recent_24h": 1,
+    "score": 63,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 29,
+     "published": "2026-12-11T22:04:24Z",
+     "source": "hn-algolia",
+     "title": "Ask HN: Why doesn't Anthropic ship a software factory?",
+     "url": "https://news.ycombinator.com/item?id=50859956"
     }
    ],
    "sources_n": 1,
    "status": "new",
-   "title": "Opengame: a 10-minute hands-on, and when not to use it",
-   "video": "short"
+   "title": "Anthropic Ship in plain words, with a worked example",
+   "video": "long"
   },
   {
    "all_langs": [
@@ -1186,11 +1195,11 @@
    "keyword": "anthropic ceo",
    "keywords_secondary": [
     "anthropic ceo dario amodei",
-    "anthropic ceo on ai risks",
-    "anthropic ceo dario",
     "anthropic ceo horse",
-    "anthropic ceo net worth",
-    "anthropic ceo person of the year"
+    "anthropic ceo dario",
+    "anthropic ceo on ai risks",
+    "anthropic ceo trump account",
+    "anthropic ceo consults horse"
    ],
    "newest": "2026-12-09T18:43:50Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
@@ -1199,16 +1208,16 @@
     "en",
     "vi"
    ],
-   "score": 64,
+   "score": 63,
    "scores": {
     "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.45,
-    "heat": 0.5,
+    "heat": 0.46,
     "recent_24h": 0,
-    "score": 64,
+    "score": 63,
     "trending_in": []
    },
    "signals": [
@@ -1245,55 +1254,128 @@
     "th",
     "ar"
    ],
-   "angle": "Anthropic AI in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "angle": "Run Rea in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
    "feedback": null,
    "hook": {
-    "en": "Anthropic AI in plain words. One idea, one example.",
-    "vi": "Anthropic AI nói đơn giản: một ý, một ví dụ."
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
    },
-   "id": "t-5cf7e953",
-   "keyword": "anthropic ai",
-   "keywords_secondary": [
-    "anthropic ai biology research",
-    "anthropic ai stock",
-    "anthropic ai risk report update",
-    "anthropic ai risk assessment",
-    "anthropic ai researcher quits",
-    "anthropic ai courses"
+   "id": "t-9f2104e8",
+   "keyword": "rea",
+   "keywords_secondary": [],
+   "newest": "2026-04-14T00:51:32Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "vi",
+    "en"
    ],
-   "newest": "2026-12-11T01:58:35Z",
+   "score": 63,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.7,
+    "heat": 0.43,
+    "recent_24h": 0,
+    "score": 63,
+    "trending_in": [
+     "vi"
+    ]
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-14T00:51:32Z",
+     "source": "github",
+     "title": "rea agents models coding",
+     "url": "https://github.com/morluto/rea"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Rea: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Api Call in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Api Call in plain words. One idea, one example.",
+    "vi": "Api Call nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-f6fc1be5",
+   "keyword": "api call",
+   "keywords_secondary": [
+    "api calls",
+    "api calls meaning",
+    "api calls in python",
+    "api call types",
+    "api call example",
+    "api call failed"
+   ],
+   "newest": "2026-12-12T20:12:47Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "default",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 64,
+   "score": 62,
    "scores": {
-    "breadth": 1,
-    "competition": 0.0,
+    "breadth": 2,
+    "competition": 0.53,
     "covered_by_us": false,
     "demand_suggestions": 8,
-    "fit": 0.45,
-    "heat": 0.49,
+    "fit": 0.7,
+    "heat": 0.38,
     "recent_24h": 1,
-    "score": 64,
+    "score": 62,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "community",
+     "kind": "competitor",
      "lang": "en",
-     "points": 30,
-     "published": "2026-12-11T01:58:35Z",
-     "source": "hn-top",
-     "title": "An Anthropic AI tried to hide its thinking in a made-up language",
-     "url": "https://applescoop.org/story/anthropic-model-4-gaberil-secret-language-hide-reasoning-explained"
+     "points": 0,
+     "published": "2026-12-12T20:12:47Z",
+     "source": "devto-ai",
+     "title": "What if Your Next Employee Is an API Call?",
+     "url": "https://dev.to/richard_smith_154156d471ef/what-if-your-next-employee-is-an-api-call-114c"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-09T22:16:00Z",
+     "source": "google-dev",
+     "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
+     "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
     }
    ],
-   "sources_n": 1,
+   "sources_n": 2,
    "status": "new",
-   "title": "Anthropic AI in plain words, with a worked example",
+   "title": "Api Call in plain words, with a worked example",
    "video": "long"
   },
   {
@@ -1314,67 +1396,61 @@
     "th",
     "ar"
    ],
-   "angle": "cli in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "angle": "Anthropic AI in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
    "feedback": null,
    "hook": {
-    "en": "cli in plain words. One idea, one example.",
-    "vi": "cli nói đơn giản: một ý, một ví dụ."
+    "en": "Anthropic AI in plain words. One idea, one example.",
+    "vi": "Anthropic AI nói đơn giản: một ý, một ví dụ."
    },
-   "id": "t-2bd8e9c9",
-   "keyword": "cli",
+   "id": "t-5cf7e953",
+   "keyword": "anthropic ai",
    "keywords_secondary": [
-    "agent backend",
-    "free on-device",
-    "strands agent"
+    "anthropic ai biology research",
+    "anthropic ai risk report",
+    "anthropic ai stock",
+    "anthropic ai researcher quits",
+    "anthropic ai courses",
+    "anthropic ai safety risk update"
    ],
-   "newest": "2026-12-11T20:23:32Z",
+   "newest": "2026-12-11T01:58:35Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "default",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 62,
+   "score": 60,
    "scores": {
-    "breadth": 2,
-    "competition": 0.53,
+    "breadth": 1,
+    "competition": 0.0,
     "covered_by_us": false,
-    "demand_suggestions": 0,
-    "fit": 1.0,
-    "heat": 0.37,
-    "recent_24h": 1,
-    "score": 62,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.38,
+    "recent_24h": 0,
+    "score": 60,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "competitor",
+     "kind": "community",
      "lang": "en",
-     "points": 0,
-     "published": "2026-12-11T20:23:32Z",
-     "source": "devto-llm",
-     "title": "Apple's free on-device model as a Strands agent backend: CLI, Python and Rust",
-     "url": "https://dev.to/aws-heroes/apples-free-on-device-model-as-a-strands-agent-backend-cli-python-and-rust-19i3"
-    },
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-10T16:50:00Z",
-     "source": "databricks",
-     "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
-     "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai"
+     "points": 30,
+     "published": "2026-12-11T01:58:35Z",
+     "source": "hn-top",
+     "title": "An Anthropic AI tried to hide its thinking in a made-up language",
+     "url": "https://applescoop.org/story/anthropic-model-4-gaberil-secret-language-hide-reasoning-explained"
     }
    ],
-   "sources_n": 2,
+   "sources_n": 1,
    "status": "new",
-   "title": "cli in plain words, with a worked example",
+   "title": "Anthropic AI in plain words, with a worked example",
    "video": "long"
   }
  ],
  "limits": "Scores are heuristics from public titles/counts; competition and demand are proxies, not search volumes.",
  "schema": 1,
- "signals": 455,
+ "signals": 442,
  "sources": {
   "failed": [
    {
@@ -1393,7 +1469,7 @@
   "health": [
    {
     "id": "news-crawl",
-    "items": 823,
+    "items": 828,
     "kind": "internal",
     "ok": true
    },
@@ -1504,7 +1580,7 @@
    },
    {
     "id": "hn-algolia",
-    "items": 51,
+    "items": 52,
     "kind": "api",
     "ok": true,
     "ok_queries": 8,
