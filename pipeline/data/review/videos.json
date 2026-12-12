@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:50:51Z",
+ "updated": "2026-12-12T01:50:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7175,10 +7175,10 @@
    "lang": "id.v3",
    "kind": "short",
    "title": "Bagaimana AI membaca 2,000 halaman? (RAG)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "73e1755c49779372",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48914240585,
     "since": "2026-12-12T01:39:41Z",
@@ -7190,7 +7190,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "73e1755c49779372",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-11T02:10:56Z",
@@ -7199,12 +7199,40 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 87.6
+     "post": 89.8
     },
     "fails": 1,
-    "updated": "2026-12-11T02:21:57Z"
+    "updated": "2026-12-12T01:50:53Z",
+    "stored": false,
+    "store_since": "2026-12-12T01:50:53Z"
    },
-   "updated": "2026-12-12T01:39:41Z"
+   "updated": "2026-12-12T01:50:53Z",
+   "voiced_sha": "73e1755c49779372",
+   "voiced_at": "2026-12-12T01:50:53Z",
+   "run_id": "48914240585",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48914240585",
+   "artifact": "videos-rag",
+   "qc": {
+    "post": {
+     "score": 89.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.907,
+      "silence": 1.0,
+      "voice_asr": 0.737,
+      "sync": 1.0,
+      "layout": 0.885,
+      "frames": 1.0,
+      "brand": 0.625,
+      "thumbnail": 0.75,
+      "visual": 0.969,
+      "pacing": 0.936
+     }
+    }
+   }
   },
   {
    "id": "rag.hi.v3",
