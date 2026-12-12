@@ -17,6 +17,11 @@ class T(unittest.TestCase):
         self.assertEqual(C["max_pending"], 300)
         self.assertLessEqual(C["total_per_day"], 100)
 
+    def test_dead_api_host_is_detected(self):
+        self.assertTrue(G.host_gone('upload-url: 404 {"raw": "\\n<html><head>\\n<meta http-equiv=..."}'))
+        self.assertFalse(G.host_gone('upload-url: 404 {"error": {"code": "not_found"}}'))
+        self.assertFalse(G.host_gone("upload-url: 503 <html>"))
+
     def test_pending_cap(self):
         now = time.time()
         items = [{"id": "x%d" % i, "lang": "l%d" % (i % 40), "upload": {"state": "scheduled", "publish_at": iso(now + 3600 * (30 + i))}} for i in range(300)]

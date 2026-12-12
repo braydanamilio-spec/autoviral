@@ -40,6 +40,14 @@ def facebook_on(c):
     return c.get("facebook") is True and bool(re.match(r"20\d\d-\d\d-\d\d ", str(c.get("facebook_owner_ok") or "")))
 
 
+HOST_GONE = "GrabCast API host answers HTML 404 on every path (Cloud Run service gone?): check GRABCAST_API_BASE"
+
+
+def host_gone(text):
+    """A 404 whose body is an HTML page, not the API's JSON: the base URL serves no GrabCast API at all (seen 2026-12-12)."""
+    return "404" in text and "<html" in text.lower()
+
+
 def check_response(st, d, step):
     code = GP.err(st, d) + " " + json.dumps(d)[:200]
     if st == 422 and "rate_cap" in code:
@@ -140,6 +148,8 @@ def post_one(it, slot, account, meta, video, platform="youtube"):
         # the key is salted by the hour: a stored failure (404 on media/upload-url) must not be replayed for the same key on every retry
         media = GP.upload(video, "short" if short else "long", 0, "up-" + hashlib.sha1((key + RG.utcnow().strftime("%Y%m%d%H")).encode()).hexdigest()[:32], "video/mp4")
     except (Exception, SystemExit) as e:   # nothing exists at GrabCast before the post is created, and the keys are fixed: safe to retry later
+        if host_gone(str(e)):   # every clip would fail the same way: stop the batch instead of re-slotting each one
+            raise Stop("upload failed before any post existed: " + HOST_GONE)
         raise Defer("upload failed before any post existed: %s" % str(e)[:120])
     # a Page post cannot carry the YouTube link yet (unknown at scheduling time): drop that placeholder line
     caption = "\n".join(x for x in meta["fb_caption"].split("\n") if not x.startswith("▶ YouTube:")) if fb else meta["description"]
@@ -205,6 +215,9 @@ def cmd_schedule(a, reviews, c):
         except Stop as e:
             result = {"state": "deferred", "retry_after": (RG.utcnow() + 12 * H).strftime("%Y-%m-%dT%H:%M:%SZ"), "why": str(e)}
             stop = True
+            if HOST_GONE in str(e):
+                failed = 1
+                print("::error::" + HOST_GONE)
         except (Exception, SystemExit) as e:
             failed = 1
             print("::error::%s: %s" % (cid, str(e)[:200]))
@@ -283,7 +296,10 @@ def reconcile_facebook(a, it, now):
         print("would check Facebook %s (post %s)" % (it["id"], fb.get("post_id")))
         return 0
     st, d = GP.gc("GET", "posts/%s" % fb["post_id"])
-    pid = published_id(d.get("post") or d) if st < 400 else ""
+    if st >= 400:   # the post could not be read (API down / host gone): unknown, not "not published"; keep the state
+        print("::warning::%s: Facebook post %s unreadable (HTTP %s): state kept" % (it["id"], fb["post_id"], st))
+        return 0
+    pid = published_id(d.get("post") or d)
     late = RG.ts(fb.get("publish_at")) and now > RG.ts(fb["publish_at"]) + 2 * H
     if not pid and not late:
         return 0
@@ -319,7 +335,11 @@ def cmd_reconcile(a, reviews, c):
             print("would check %s (post %s, planned %s)" % (it["id"], up.get("post_id"), up.get("publish_at")))
             continue
         st, d = GP.gc("GET", "posts/%s" % up["post_id"])
-        pid = published_id(d.get("post") or d) if st < 400 else ""
+        if st >= 400:   # unreadable (API down / host gone) is unknown, not "not published": never mark overdue on it
+            print("::warning::%s: post %s unreadable (HTTP %s): state kept" % (it["id"], up["post_id"], st))
+            failed = 1
+            continue
+        pid = published_id(d.get("post") or d)
         late = RG.ts(up.get("publish_at")) and now > RG.ts(up["publish_at"]) + 2 * H
         if pid:
             change = {"state": "uploaded", "yt_id": pid}

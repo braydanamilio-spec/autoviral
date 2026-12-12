@@ -35,6 +35,7 @@ python3 scripts/grabcast_post.py --story s-… --lang en --kind short --video ou
 - YouTube trần **10 upload/24h/tài khoản** (422 `rate_cap` = hoãn, không phải lỗi); 503 `db_budget_guard` (hết ngân sách DB, hồi 00:00Z) = dừng cả lượt; 429 `too-fast`; 5xx/timeout retry có backoff.
 - Với khoá API: `validate` và `storage` trả **403 `api_key_not_allowed`** (script bỏ qua validate khi gặp 403). Giữ ≥4 giờ giữa hai bài cùng kênh; Idempotency-Key cố định theo (clip, kênh); tạo nháp rồi mới lên lịch; GET `posts/{id}` trước khi retry.
 - ⚠️ Sau khi GrabCast chuyển DB sang Supabase (01/12): bài ghi được `scheduled` nhưng **bộ lập lịch không đăng** (≥11 bài quá giờ, published=0). Đừng tin `scheduled` = sẽ đăng; đối soát bằng `published` + post ID và có đường dự phòng (Studio/Meta trực tiếp).
+- ⚠️ 2026-12-12 ~06:10–07:07Z: Cloud Run `grabcast-api-342720596878.us-central1.run.app` trả HTML 404 cho MỌI đường dẫn (kể cả `/api/health`) = service không còn → `media/upload-url` 404 HTML, đối soát đọc bài cũng 404. Backend Render (`/api/health` 200) vẫn sống. `gc_release.py` giờ dừng lô khi gặp HTML 404 và không đánh `overdue` khi không đọc được bài. Chủ: khôi phục Cloud Run hoặc đổi secret `GRABCAST_API_BASE`.
 - Chưa kiểm chứng qua API: consent, thumbnail, `contains_synthetic_media`, media hết hạn 24h; quota YouTube dùng chung còn lại: chưa ai đo được.
 
 ## Quota YouTube dùng chung
