@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:21:33Z",
+ "updated": "2026-12-12T01:26:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -586,13 +586,13 @@
    "lang": "en",
    "kind": "long",
    "title": "RAG from zero: let AI read your 2,000 pages of documents (with real math)",
-   "stage": "draft_silent",
-   "script_sha": "980443effb31de1f",
-   "run_id": "47463640138",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463640138",
+   "stage": "final_review",
+   "script_sha": "9c8f56b2d8e282a0",
+   "run_id": "48909385424",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48909385424",
    "artifact": "long-rag-en",
    "drafted_at": "2026-12-05T02:14:56Z",
-   "updated": "2026-12-12T00:56:40Z",
+   "updated": "2026-12-12T01:26:37Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -605,6 +605,25 @@
      "pacing": 7.39,
      "run_id": "48906274374",
      "updated": "2026-12-12T00:54:20Z"
+    },
+    "post": {
+     "score": 98.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.97,
+      "pacing": 0.885
+     }
     }
    },
    "post": {
@@ -621,7 +640,7 @@
     "voiced": [
      "2026-12-12T00:56:40Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48909385424,
     "since": "2026-12-12T00:56:40Z",
@@ -637,11 +656,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.0
+     "draft": 99.0,
+     "post": 98.2
     },
     "fails": 0,
-    "updated": "2026-12-12T00:55:35Z"
-   }
+    "updated": "2026-12-12T01:26:37Z",
+    "stored": true
+   },
+   "voiced_sha": "9c8f56b2d8e282a0",
+   "voiced_at": "2026-12-12T01:26:37Z"
   },
   {
    "id": "context-windows.hi",
