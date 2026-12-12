@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:06:21Z",
+ "updated": "2026-12-12T01:07:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -153,8 +153,8 @@
    "slug": "rag",
    "lang": "vi",
    "title": "RAG từ con số 0: cho AI đọc 2000 trang tài liệu của bạn (có tính toán thật)",
-   "stage": "draft_silent",
-   "run_id": "47259700401",
+   "stage": "final_review",
+   "run_id": "48907056516",
    "qc": {
     "draft": {
      "total": 65.6,
@@ -167,6 +167,25 @@
      "score": 99.9,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.937,
+      "loudness": 0.948,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 0.98,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.974,
+      "pacing": 0.775
+     }
     }
    },
    "post": {
@@ -179,10 +198,10 @@
     "example": false,
     "updated": "2026-12-03T11:15:23Z"
    },
-   "updated": "2026-12-12T00:37:07Z",
+   "updated": "2026-12-12T01:07:56Z",
    "kind": "long",
-   "script_sha": "c2301d98a298a018",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259700401",
+   "script_sha": "db5a28232f18bb63",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48907056516",
    "artifact": "long-rag-vi",
    "drafted_at": "2026-12-04T04:03:48Z",
    "pipe": {
@@ -190,7 +209,7 @@
      "2026-12-08T00:22:38Z",
      "2026-12-12T00:37:07Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48907056516,
     "since": "2026-12-12T00:37:07Z",
@@ -206,11 +225,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.4
+     "draft": 95.4,
+     "post": 94.2
     },
     "fails": 0,
-    "updated": "2026-12-12T00:35:50Z"
-   }
+    "updated": "2026-12-12T01:07:56Z",
+    "stored": true
+   },
+   "voiced_sha": "db5a28232f18bb63",
+   "voiced_at": "2026-12-12T01:07:56Z"
   },
   {
    "id": "agents.vi",
