@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:38:59Z",
+ "updated": "2026-12-12T01:39:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6885,22 +6885,23 @@
    "stage": "draft_silent",
    "script_sha": "8a83d0d344136635",
    "pipe": {
-    "state": "qc_failed",
+    "state": "voice_running",
     "step": "voice",
-    "run": 48694376058,
-    "since": "2026-12-11T01:58:09Z",
-    "sig": "d8b66d85dc35a264",
+    "run": 48914222310,
+    "since": "2026-12-12T01:39:30Z",
+    "sig": "3c9fe1bd5ab17fb9",
     "sig_parts": {
      "script": "8a83d0d344136635",
-     "render": "d8fbe764e82ffb67",
-     "qc": "df2f27f9b9e0e195",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
      "visual": "553657214e619a78"
     },
     "script_sha": "8a83d0d344136635",
-    "reason": "POST 93.1: on-screen text differs from the script (OCR): ['stray glyph \"model\\'s\" at t=26.8', 'stray glyph \"model\\'s\" at t=26.8', 'stray glyph \"model\\'s\" at t=29.4', 'stray glyph \"model\\'s\" at t=29.4']; [visual] lopsided scenes (content crammed in one half) at t=[29.5] s; [pacing] 40.2 visual beats/min: too busy (target 20-30); [visual] repeated scene (same picture) at [(8.733, 30.267), (8.733, 43.433), (8.7",
+    "reason": "",
     "alert": false,
     "voiced": [
-     "2026-12-11T01:58:09Z"
+     "2026-12-11T01:58:09Z",
+     "2026-12-12T01:39:30Z"
     ],
     "fail_kind": "visual",
     "tries": 0,
@@ -6910,7 +6911,7 @@
     "fails": 1,
     "updated": "2026-12-11T02:09:45Z"
    },
-   "updated": "2026-12-11T02:09:45Z"
+   "updated": "2026-12-12T01:39:30Z"
   },
   {
    "id": "rag.pt-BR.v3",
