@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T09:49:43Z",
+ "updated": "2026-12-12T10:35:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8173,6 +8173,118 @@
     "at": "2026-12-12T05:03:39Z",
     "publish_at": "2026-12-15T07:50:00Z",
     "post_id": "c6a74fa622bf4662a4e8412ace5c6f83"
+   }
+  },
+  {
+   "id": "ai-for-excel.de",
+   "slug": "ai-for-excel",
+   "lang": "de",
+   "kind": "long",
+   "title": "KI mit Excel sicher nutzen: jede Zahl prüfen",
+   "stage": "draft_silent",
+   "script_sha": "b33982561eac8523",
+   "run_id": "48961444512",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961444512",
+   "artifact": "long-ai-for-excel-de",
+   "drafted_at": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-12T10:35:22Z",
+   "qc": {
+    "pre": {
+     "score": 98.2,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 63.3,
+     "visual": 23.64,
+     "pacing": 7.36,
+     "run_id": "48961444512",
+     "updated": "2026-12-12T10:35:22Z"
+    }
+   }
+  },
+  {
+   "id": "automation-basics.en",
+   "slug": "automation-basics",
+   "lang": "en",
+   "kind": "long",
+   "title": "Automate one boring task, safely",
+   "stage": "draft_silent",
+   "script_sha": "62c5c98ecabb4fae",
+   "run_id": "48961457686",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961457686",
+   "artifact": "long-automation-basics-en",
+   "drafted_at": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-12T10:35:22Z",
+   "qc": {
+    "pre": {
+     "score": 98.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 66.2,
+     "visual": 25.93,
+     "pacing": 7.98,
+     "run_id": "48961457686",
+     "updated": "2026-12-12T10:35:22Z"
+    }
+   }
+  },
+  {
+   "id": "llm-explained.fr",
+   "slug": "llm-explained",
+   "lang": "fr",
+   "kind": "long",
+   "title": "C'est quoi, un LLM ? Il prédit le mot suivant, il ne cherche pas, et pourquoi fluide n'est pas vrai",
+   "stage": "draft_silent",
+   "script_sha": "556349c6ab50aa86",
+   "run_id": "48961470528",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961470528",
+   "artifact": "long-llm-explained-fr",
+   "drafted_at": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-12T10:35:22Z",
+   "qc": {
+    "pre": {
+     "score": 99.4,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 63.5,
+     "visual": 23.33,
+     "pacing": 7.86,
+     "run_id": "48961470528",
+     "updated": "2026-12-12T10:35:22Z"
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.vi",
+   "slug": "ai-fact-check",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Kiểm tra câu trả lời của AI trong 5 phút",
+   "stage": "draft_silent",
+   "script_sha": "8fd7f1773e2bb344",
+   "run_id": "48961483152",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961483152",
+   "artifact": "long-ai-fact-check-vi",
+   "drafted_at": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-12T10:35:22Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 65.5,
+     "visual": 27.29,
+     "pacing": 5.89,
+     "run_id": "48961483152",
+     "updated": "2026-12-12T10:35:22Z"
+    }
    }
   }
  ]
