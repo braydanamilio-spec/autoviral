@@ -136,7 +136,10 @@ def post_one(it, slot, account, meta, video, platform="youtube"):
     fb = platform == "facebook"
     short = kind(it) == "short"
     key = hashlib.sha1((("av-fb|" if fb else "av|") + it["id"] + "|" + it["voiced_sha"]).encode()).hexdigest()[:32]   # fixed per (clip, channel)
-    media = GP.upload(video, "short" if short else "long", 0, "up-" + key, "video/mp4")
+    try:
+        media = GP.upload(video, "short" if short else "long", 0, "up-" + key, "video/mp4")
+    except (Exception, SystemExit) as e:   # nothing exists at GrabCast before the post is created, and the keys are fixed: safe to retry later
+        raise Defer("upload failed before any post existed: %s" % str(e)[:120])
     # a Page post cannot carry the YouTube link yet (unknown at scheduling time): drop that placeholder line
     caption = "\n".join(x for x in meta["fb_caption"].split("\n") if not x.startswith("▶ YouTube:")) if fb else meta["description"]
     # NOTE: this always posts public. Use it only on the owner-approved public branch; never dispatch it for private tests.

@@ -4649,11 +4649,13 @@
     "updated": "2026-12-12T06:54:31Z"
    },
    "upload": {
-    "state": "check_grabcast",
+    "state": "deferred",
     "via": "grabcast",
     "at": "2026-12-12T07:08:10Z",
     "publish_at": "2026-12-16T14:30:00Z",
-    "fb_publish_at": "2026-12-16T13:00:00-03:00"
+    "fb_publish_at": "2026-12-16T13:00:00-03:00",
+    "retry_after": "2026-12-12T07:20:00Z",
+    "why": "upload-url network error before any post existed"
    }
   },
   {
@@ -4705,11 +4707,13 @@
    "voiced_sha": "fa6aefbfc0b9b527",
    "voiced_at": "2026-12-12T06:53:51Z",
    "upload": {
-    "state": "check_grabcast",
+    "state": "deferred",
     "via": "grabcast",
     "at": "2026-12-12T07:07:59Z",
     "publish_at": "2026-12-15T04:30:00Z",
-    "fb_publish_at": "2026-12-15T13:00:00+07:00"
+    "fb_publish_at": "2026-12-15T13:00:00+07:00",
+    "retry_after": "2026-12-12T07:20:00Z",
+    "why": "upload-url network error before any post existed"
    }
   },
   {
@@ -4754,11 +4758,13 @@
    "voiced_sha": "5676eb73434eb7d7",
    "voiced_at": "2026-12-12T06:53:54Z",
    "upload": {
-    "state": "check_grabcast",
+    "state": "deferred",
     "via": "grabcast",
     "at": "2026-12-12T07:08:06Z",
     "publish_at": "2026-12-16T06:10:00Z",
-    "fb_publish_at": "2026-12-16T08:40:00+01:00"
+    "fb_publish_at": "2026-12-16T08:40:00+01:00",
+    "retry_after": "2026-12-12T07:20:00Z",
+    "why": "upload-url network error before any post existed"
    }
   },
   {
@@ -4803,11 +4809,13 @@
    "voiced_sha": "e57d77c6efd76025",
    "voiced_at": "2026-12-12T06:53:56Z",
    "upload": {
-    "state": "check_grabcast",
+    "state": "deferred",
     "via": "grabcast",
     "at": "2026-12-12T07:08:02Z",
     "publish_at": "2026-12-15T12:00:00Z",
-    "fb_publish_at": "2026-12-15T08:40:00-05:00"
+    "fb_publish_at": "2026-12-15T08:40:00-05:00",
+    "retry_after": "2026-12-12T07:20:00Z",
+    "why": "upload-url network error before any post existed"
    }
   },
   {
