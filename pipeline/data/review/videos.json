@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T00:58:27Z",
+ "updated": "2026-12-12T00:58:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7242,6 +7242,97 @@
    "qc": {
     "pre": {
      "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "llm-explained.de",
+   "slug": "llm-explained",
+   "lang": "de",
+   "kind": "long",
+   "title": "Was ist ein LLM? Es sagt das nächste Wort voraus, schlägt nichts nach, und warum flüssig nicht wahr heißt",
+   "stage": "draft_silent",
+   "script_sha": "c61d186f9814f778",
+   "run_id": "48905975974",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48905975974",
+   "artifact": "long-llm-explained-de",
+   "drafted_at": "2026-12-12T00:58:41Z",
+   "updated": "2026-12-12T00:58:41Z",
+   "qc": {
+    "pre": {
+     "score": 98.3,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 60.1,
+     "visual": 22.39,
+     "pacing": 5.36,
+     "run_id": "48905975974",
+     "updated": "2026-12-12T00:58:42Z"
+    }
+   }
+  },
+  {
+   "id": "local-llm-intro.de.v3",
+   "slug": "local-llm-intro",
+   "lang": "de",
+   "kind": "short",
+   "title": "KI-Chat ohne WLAN?",
+   "stage": "draft_silent",
+   "script_sha": "a437227eb820e1e9",
+   "run_id": "48905994254",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48905994254",
+   "artifact": "videos-local-llm-intro",
+   "drafted_at": "2026-12-12T00:58:41Z",
+   "updated": "2026-12-12T00:58:41Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-image-prompts.en.v3",
+   "slug": "ai-image-prompts",
+   "lang": "en",
+   "kind": "short",
+   "title": "Messy AI image: change one thing",
+   "stage": "draft_silent",
+   "script_sha": "09549d03488d65ab",
+   "run_id": "48906012196",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48906012196",
+   "artifact": "videos-ai-image-prompts",
+   "drafted_at": "2026-12-12T00:58:41Z",
+   "updated": "2026-12-12T00:58:41Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-for-excel.fr.v3",
+   "slug": "ai-for-excel",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Le total de l'IA est-il juste ?",
+   "stage": "draft_silent",
+   "script_sha": "ccd900956bb4d613",
+   "run_id": "48906029487",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48906029487",
+   "artifact": "videos-ai-for-excel",
+   "drafted_at": "2026-12-12T00:58:42Z",
+   "updated": "2026-12-12T00:58:42Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
      "pass": true,
      "critical": 0
     }
