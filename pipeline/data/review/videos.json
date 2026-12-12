@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:51:36Z",
+ "updated": "2026-12-12T01:51:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7495,6 +7495,35 @@
     ]
    },
    "updated": "2026-12-12T01:51:36Z"
+  },
+  {
+   "id": "prompt-writing.vi.v3",
+   "slug": "prompt-writing",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "Lời nhắc mơ hồ: sửa 3 dòng",
+   "stage": "draft_silent",
+   "script_sha": "e49ace6ec0dc3277",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 48915530548,
+    "since": "2026-12-12T01:51:46Z",
+    "sig": "652e3a6d908348d1",
+    "sig_parts": {
+     "script": "e49ace6ec0dc3277",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e49ace6ec0dc3277",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-12T01:51:46Z"
+    ]
+   },
+   "updated": "2026-12-12T01:51:46Z"
   }
  ]
 }
