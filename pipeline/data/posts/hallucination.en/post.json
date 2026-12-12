@@ -1,0 +1,74 @@
+{
+ "id": "hallucination.en",
+ "slug": "hallucination",
+ "lang": "en",
+ "site_lang": "en",
+ "created": "2026-12-12T23:14:08Z",
+ "social": {},
+ "url_slug": "why-ai-makes-things-up-and-sounds-sure",
+ "article_id": "video-hallucination",
+ "post_url": "/guides/why-ai-makes-things-up-and-sounds-sure/",
+ "run_id": 49036216147,
+ "qc": {
+  "post": {
+   "score": 92.9,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2183,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2509.04664",
+   "title": "[2509.04664] Why Language Models Hallucinate",
+   "verified": "2026-12-12"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/html/2509.04664v1",
+   "title": "Why Language Models Hallucinate",
+   "verified": "2026-12-12"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "ok": true,
+   "status": 200,
+   "final": "https://openai.com/index/why-language-models-hallucinate/",
+   "title": "Why language models hallucinate | OpenAI",
+   "verified": "2026-12-12"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-12"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-12T23:14:08Z",
+   "state": "draft_post",
+   "note": "built from run 49036216147"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-12T23:14:08Z"
+}

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:13:36Z",
+ "updated": "2026-12-12T23:14:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5122,7 +5122,7 @@
     "fails": 1,
     "updated": "2026-12-09T07:14:55Z"
    },
-   "updated": "2026-12-12T23:12:57Z",
+   "updated": "2026-12-12T23:14:08Z",
    "qc": {
     "draft": {
      "total": 62.2,
@@ -5154,7 +5154,17 @@
    "run_id": 49036216147,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036216147",
    "voiced_sha": "3329629d42c1d63a",
-   "voiced_at": "2026-12-12T23:12:57Z"
+   "voiced_at": "2026-12-12T23:12:57Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/hallucination.en",
+    "url": "/guides/why-ai-makes-things-up-and-sounds-sure/",
+    "words": 2183,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-12T23:14:08Z"
+   }
   },
   {
    "id": "hallucination.pt-BR",
