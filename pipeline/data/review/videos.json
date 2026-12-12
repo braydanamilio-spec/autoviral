@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T02:01:55Z",
+ "updated": "2026-12-12T02:01:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4024,7 +4024,7 @@
     "updated": "2026-12-12T01:38:59Z",
     "stored": true
    },
-   "updated": "2026-12-12T01:38:59Z",
+   "updated": "2026-12-12T02:01:58Z",
    "qc": {
     "draft": {
      "total": 66.7,
@@ -4058,7 +4058,14 @@
    "voice_failed_at": "2026-12-11T11:50:09Z",
    "voiced_sha": "a2b07da68190fb25",
    "voiced_at": "2026-12-12T01:38:59Z",
-   "artifact": "long-rag-fr"
+   "artifact": "long-rag-fr",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-12T02:01:58Z",
+    "publish_at": "2026-12-15T10:50:00Z",
+    "fb_publish_at": "2026-12-15T13:20:00+01:00"
+   }
   },
   {
    "id": "rag.es",
