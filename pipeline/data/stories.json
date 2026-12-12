@@ -1,39 +1,52 @@
 {
  "stories": [
   {
-   "age_hours": 21.3,
+   "age_hours": 35.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
-    "fit": 0.67,
-    "freshness": 0.33,
+    "fit": 1.0,
+    "freshness": 0.17,
     "hn": 1.0,
     "trust": 0.95
    },
    "first_published": "2026-12-11T00:00:00Z",
    "fit_hits": [
     "introduc",
-    "gpt"
+    "agent",
+    "claude",
+    "gpt",
+    "copilot"
    ],
-   "hn_points": 650,
+   "hn_points": 1475,
    "id": "s-b3f4cf2c12",
    "items": [
     "5f4f4d0e5795",
     "f2b5c51df894",
     "758a5dfea72a",
-    "ec6737012a88"
+    "ec6737012a88",
+    "0bd75263ec5b",
+    "6ba36d28fe94",
+    "f5a246dcc32a",
+    "9dd99781842a"
    ],
-   "n_sources": 4,
+   "n_sources": 7,
    "orgs": [
+    "github",
     "hackernews",
+    "heise",
+    "numerama",
     "openai",
     "theverge",
     "vercel"
    ],
    "priority": "normal",
-   "score": 77,
+   "score": 78,
    "sources": [
+    "github-changelog",
+    "heise-ki",
     "hn-top",
+    "numerama",
     "openai-news",
     "vercel",
     "verge-ai"
@@ -42,7 +55,7 @@
    "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   },
   {
-   "age_hours": 93.3,
+   "age_hours": 107.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -100,12 +113,12 @@
    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
   },
   {
-   "age_hours": 50.4,
+   "age_hours": 64.5,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
     "fit": 0.67,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 0.8,
     "trust": 0.6
    },
@@ -131,7 +144,7 @@
     "techcrunch"
    ],
    "priority": "normal",
-   "score": 56,
+   "score": 54,
    "sources": [
     "hn-top",
     "numerama",
@@ -142,45 +155,12 @@
    "url": "https://claude.ai/explore"
   },
   {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-11T21:17:52Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-b68f8150c5",
-   "items": [
-    "c2fbff8463cb"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 55,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
-  },
-  {
-   "age_hours": 60.3,
+   "age_hours": 74.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 1.0,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 0.68,
     "trust": 0.95
    },
@@ -202,7 +182,7 @@
     "openai"
    ],
    "priority": "normal",
-   "score": 51,
+   "score": 49,
    "sources": [
     "hn-top",
     "openai-news"
@@ -211,167 +191,7 @@
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
   },
   {
-   "age_hours": 4.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.92,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-11T16:36:22Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 250,
-   "id": "s-ecd947f27e",
-   "items": [
-    "f5c0365feb0b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 50,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude suspected I was removing DRM from Kindle books (I own) & shut itself down",
-   "url": "https://twitter.com/jcenters/status/2131159012800626885"
-  },
-  {
-   "age_hours": 5.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-11T16:12:47Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-4763bfe7d1",
-   "items": [
-    "1c6f92e096db"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
-  },
-  {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.42,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-11T21:17:52Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-9a7f3d8973",
-   "items": [
-    "c4787d421b3b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Catch token misuse with Agent Anomaly Detection",
-   "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
-  },
-  {
-   "age_hours": 1.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-11T19:46:27Z",
-   "fit_hits": [
-    "gpt",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-f695382f50",
-   "items": [
-    "d06bae78ff81"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "openai"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "openai-python"
-   ],
-   "title": "v3.67.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0"
-  },
-  {
-   "age_hours": 1.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-11T19:54:56Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-53ea7966c3",
-   "items": [
-    "02d362338c8e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "anthropic"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.346",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
-  },
-  {
-   "age_hours": 100.4,
+   "age_hours": 114.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -406,106 +226,171 @@
    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
   },
   {
-   "age_hours": 12.4,
+   "age_hours": 1.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 1.0,
+    "fit": 0.17,
+    "freshness": 0.92,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-11T08:57:01Z",
+   "first_published": "2026-12-12T10:19:00Z",
    "fit_hits": [
-    "open-source"
+    "benchmark"
    ],
-   "hn_points": 750,
-   "id": "s-9a4edaca56",
+   "hn_points": 10,
+   "id": "s-eaae64db61",
    "items": [
-    "49ee8320e4c2"
+    "d073473fad41"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 43,
    "sources": [
     "hn-top"
    ],
-   "title": "OpenFace – A permanent archive for open-source AI models",
-   "url": "https://openface.co/"
+   "title": "One-shot fifteen minute game creation as an AI benchmark",
+   "url": "https://news.ycombinator.com/item?id=50864361"
   },
   {
-   "age_hours": 5.7,
+   "age_hours": 10.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.75,
+    "freshness": 0.58,
     "hn": 0.0,
-    "trust": 0.65
+    "trust": 0.75
    },
-   "first_published": "2026-12-11T15:39:17Z",
+   "first_published": "2026-12-12T01:16:46Z",
    "fit_hits": [
     "release",
-    "gpt"
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-d4124553ab",
+   "id": "s-4fc079f7b2",
    "items": [
-    "138aabdbd73b"
+    "f104ffb38aea"
    ],
    "n_sources": 1,
    "orgs": [
-    "huggingface"
+    "google"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 42,
    "sources": [
-    "hf-transformers"
+    "gemini-cli"
    ],
-   "title": "Patch release v5.27.1",
-   "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1"
+   "title": "Release v0.75.0-nightly.20261212.g2ecf9dce4",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261212.g2ecf9dce4"
   },
   {
-   "age_hours": 1.9,
+   "age_hours": 14.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-11T21:17:52Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-b68f8150c5",
+   "items": [
+    "c2fbff8463cb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
+   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
+  },
+  {
+   "age_hours": 18.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.75
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
    },
-   "first_published": "2026-12-11T19:27:20Z",
+   "first_published": "2026-12-11T16:36:22Z",
    "fit_hits": [
-    "open source"
+    "claude"
    ],
-   "hn_points": 0,
-   "id": "s-020759cc53",
+   "hn_points": 450,
+   "id": "s-ecd947f27e",
    "items": [
-    "8872890bc552"
+    "f5c0365feb0b"
    ],
    "n_sources": 1,
    "orgs": [
-    "meta"
+    "hackernews"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 42,
    "sources": [
-    "pytorch"
+    "hn-top"
    ],
-   "title": "Save the Dates for PyTorch Conferences in 2027",
-   "url": "https://pytorch.org/blog/save-the-dates-for-pytorch-conferences-in-2027/"
+   "title": "Claude suspected I was removing DRM from Kindle books (I own) & shut itself down",
+   "url": "https://twitter.com/jcenters/status/2131159012800626885"
   },
   {
-   "age_hours": 54.8,
+   "age_hours": 11.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-12T00:11:13Z",
+   "fit_hits": [
+    "agent",
+    "copilot"
+   ],
+   "hn_points": 0,
+   "id": "s-fc9f516dbe",
+   "items": [
+    "9705722eda00"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Improvements to GitHub Copilot usage reporting",
+   "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/"
+  },
+  {
+   "age_hours": 69.0,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
     "fit": 1.0,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 0.0,
     "trust": 0.55
    },
@@ -529,7 +414,7 @@
     "tecnoblog"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 41,
    "sources": [
     "producthunt-ai",
     "techcrunch-ai",
@@ -539,12 +424,108 @@
    "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
   },
   {
-   "age_hours": 16.3,
+   "age_hours": 7.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-12T04:27:21Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-49936675bb",
+   "items": [
+    "97223ef840a2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.68.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.68.0"
+  },
+  {
+   "age_hours": 19.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-11T16:12:47Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-4763bfe7d1",
+   "items": [
+    "1c6f92e096db"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+  },
+  {
+   "age_hours": 26.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.42,
+    "freshness": 0.25,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-11T08:57:01Z",
+   "fit_hits": [
+    "open-source"
+   ],
+   "hn_points": 950,
+   "id": "s-9a4edaca56",
+   "items": [
+    "49ee8320e4c2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenFace – A permanent archive for open-source AI models",
+   "url": "https://openface.co/"
+  },
+  {
+   "age_hours": 30.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -561,8 +542,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 42,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -570,204 +551,7 @@
    "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html"
   },
   {
-   "age_hours": 5.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-11T16:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-75254ffbb5",
-   "items": [
-    "c2eeba29490a"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "databricks"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "databricks"
-   ],
-   "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
-   "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data"
-  },
-  {
-   "age_hours": 14.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 0.75,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-11T07:10:11Z",
-   "fit_hits": [
-    "agent",
-    "rag",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-a5a103c395",
-   "items": [
-    "fb41bdc8751a",
-    "62919ae2c6a9"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "heise",
-    "producthunt"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "heise-ki",
-    "producthunt-ai"
-   ],
-   "title": "Lumo Code",
-   "url": "https://www.producthunt.com/products/proton-2"
-  },
-  {
-   "age_hours": 4.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.7
-   },
-   "first_published": "2026-12-11T17:05:24Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-b18b756462",
-   "items": [
-    "83b3408f83c9"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "microsoft"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "Trusted agents need trusted content: what’s new in Azure Document Intelligence and Content Understanding",
-   "url": "https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/"
-  },
-  {
-   "age_hours": 23.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-10T22:04:55Z",
-   "fit_hits": [
-    "agent",
-    "claude",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-3f1000d169",
-   "items": [
-    "76af088ca291"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "anthropic"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.345",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
-  },
-  {
-   "age_hours": 156.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 0.0,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-05T09:00:00Z",
-   "fit_hits": [
-    "crypto"
-   ],
-   "hn_points": 1200,
-   "id": "s-819f28e69b",
-   "items": [
-    "02c3898d0aa9",
-    "e8cf9e1cc563"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "hn-top",
-    "openai-news"
-   ],
-   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
-  },
-  {
-   "age_hours": 28.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-10T17:17:34Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 425,
-   "id": "s-943cb21e64",
-   "items": [
-    "1425e1ab495d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Gemini Transcribe 1",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
-  },
-  {
-   "age_hours": 149.7,
+   "age_hours": 163.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -799,85 +583,118 @@
    "url": "https://mistral.ai/products/vibe/"
   },
   {
-   "age_hours": 4.1,
+   "age_hours": 4.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
+    "fit": 0.33,
     "freshness": 0.83,
-    "hn": 0.79,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-11T17:12:56Z",
-   "fit_hits": [],
-   "hn_points": 125,
-   "id": "s-33cb3a08de",
-   "items": [
-    "cfedbb206d0d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
-   "url": "https://arxiv.org/abs/2509.24372"
-  },
-  {
-   "age_hours": 0.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 1.0,
     "hn": 0.0,
     "trust": 0.55
    },
-   "first_published": "2026-12-11T20:57:05Z",
+   "first_published": "2026-12-12T07:09:00Z",
    "fit_hits": [
-    "lawsuit"
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-3e6302f57c",
+   "id": "s-71628a7cde",
    "items": [
-    "52e030d970bf"
+    "5bea17575fb2"
    ],
    "n_sources": 1,
    "orgs": [
-    "techcrunch"
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Developer-Häppchen: Android 18 – Observability-KI-Modell für Agenten von Grafana",
+   "url": "https://www.heise.de/news/Developer-Haeppchen-Android-18-Observability-KI-Modell-fuer-Agenten-von-Grafana-11556018.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 2.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-12T09:00:00Z",
+   "fit_hits": [
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-b3b1890130",
+   "items": [
+    "c8c4c8be4213"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "techcrunch-ai"
+    "heise-ki"
    ],
-   "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-   "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
+   "title": "Getty verliert, Banana schichtet, Roman staunt – Fotonews der Woche 50/26",
+   "url": "https://www.heise.de/news/Getty-verliert-Banana-schichtet-Roman-staunt-Fotonews-der-Woche-50-26-11557935.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 51.3,
+   "age_hours": 19.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.08,
+    "fit": 0.83,
+    "freshness": 0.42,
     "hn": 0.0,
-    "trust": 0.95
+    "trust": 0.65
    },
-   "first_published": "2026-12-09T18:00:00Z",
+   "first_published": "2026-12-11T15:39:17Z",
    "fit_hits": [
-    "introduc",
-    "chatgpt",
+    "release",
     "gpt"
    ],
    "hn_points": 0,
-   "id": "s-550e879ddd",
+   "id": "s-d4124553ab",
    "items": [
-    "1561f65834a2"
+    "138aabdbd73b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "huggingface"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hf-transformers"
+   ],
+   "title": "Patch release v5.27.1",
+   "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1"
+  },
+  {
+   "age_hours": 15.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-11T19:46:27Z",
+   "fit_hits": [
+    "gpt",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-f695382f50",
+   "items": [
+    "d06bae78ff81"
    ],
    "n_sources": 1,
    "orgs": [
@@ -886,131 +703,64 @@
    "priority": "skip",
    "score": 36,
    "sources": [
-    "openai-news"
+    "openai-python"
    ],
-   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-   "url": "https://openai.com/index/violence-interventions-in-chatgpt"
+   "title": "v3.67.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0"
   },
   {
-   "age_hours": 25.7,
+   "age_hours": 37.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.83,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-10T19:37:37Z",
-   "fit_hits": [
-    "introduc"
-   ],
-   "hn_points": 175,
-   "id": "s-5912efee0a",
-   "items": [
-    "7e6d3408cf10"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Grafana introduces open-weight models for Observability",
-   "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
-  },
-  {
-   "age_hours": 3.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
+    "fit": 0.92,
+    "freshness": 0.17,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.85
    },
-   "first_published": "2026-12-11T17:35:00Z",
+   "first_published": "2026-12-10T22:04:55Z",
    "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-a146acf2c7",
-   "items": [
-    "b12cb4761f2c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "numerama"
-   ],
-   "title": "« J’ai cru à une attaque » : un développeur déniche par hasard des consignes cachées que GitLab adressait aux agents IA du monde entier",
-   "url": "https://www.numerama.com/cyberguerre/2399673-jai-cru-a-une-attaque-un-developpeur-deniche-par-hasard-des-consignes-cachees-que-gitlab-adressait-aux-agents-ia-du-monde-entier.html"
-  },
-  {
-   "age_hours": 23.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-10T21:59:56Z",
-   "fit_hits": [
-    "release",
-    "launch",
+    "agent",
     "claude",
-    "chatgpt",
-    "gpt",
-    "gemini",
-    "update",
-    "voice"
+    "rag"
    ],
    "hn_points": 0,
-   "id": "s-4de50612ae",
+   "id": "s-3f1000d169",
    "items": [
-    "967a66748234"
+    "76af088ca291"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
+    "anthropic"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "verge-ai"
+    "claude-code"
    ],
-   "title": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
-   "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants"
+   "title": "v2.1.345",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
   },
   {
-   "age_hours": 28.3,
+   "age_hours": 14.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.25,
+    "fit": 0.42,
+    "freshness": 0.5,
     "hn": 0.0,
-    "trust": 0.92
+    "trust": 0.8
    },
-   "first_published": "2026-12-10T17:00:00Z",
+   "first_published": "2026-12-11T21:17:52Z",
    "fit_hits": [
-    "launch",
-    "api",
-    "update"
+    "introduc",
+    "agent",
+    "valuation"
    ],
    "hn_points": 0,
-   "id": "s-a89af57cf2",
+   "id": "s-9a7f3d8973",
    "items": [
-    "e58711ec0ae4"
+    "c4787d421b3b"
    ],
    "n_sources": 1,
    "orgs": [
@@ -1019,71 +769,10 @@
    "priority": "skip",
    "score": 35,
    "sources": [
-    "google-ai-blog"
+    "google-dev"
    ],
-   "title": "New updates to SynthID Detector",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
-  },
-  {
-   "age_hours": 8.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-11T12:28:05Z",
-   "fit_hits": [],
-   "hn_points": 1600,
-   "id": "s-c1f0658109",
-   "items": [
-    "3b2c558c0860"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
-  },
-  {
-   "age_hours": 19.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-11T01:33:36Z",
-   "fit_hits": [
-    "release",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-e922a80c5f",
-   "items": [
-    "cc67b604729d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-nightly.20261211.g3b93d2ada",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261211.g3b93d2ada"
+   "title": "Catch token misuse with Agent Anomaly Detection",
+   "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
   }
  ]
 }
