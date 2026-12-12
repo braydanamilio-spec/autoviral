@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T02:03:44Z",
+ "updated": "2026-12-12T02:03:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7624,10 +7624,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIは2000ページをどう読む？（RAG）",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e41087f58b17d875",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48915506514,
     "since": "2026-12-12T01:51:36Z",
@@ -7639,13 +7639,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "e41087f58b17d875",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-12T01:51:36Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 92.0
+    },
+    "stored": false,
+    "store_since": "2026-12-12T02:03:46Z",
+    "updated": "2026-12-12T02:03:46Z"
    },
-   "updated": "2026-12-12T01:51:36Z"
+   "updated": "2026-12-12T02:03:46Z",
+   "voiced_sha": "e41087f58b17d875",
+   "voiced_at": "2026-12-12T02:03:46Z",
+   "run_id": "48915506514",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48915506514",
+   "artifact": "videos-rag",
+   "qc": {
+    "post": {
+     "score": 92.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.933,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.855,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.924,
+      "pacing": 0.921
+     }
+    }
+   }
   },
   {
    "id": "prompt-writing.vi.v3",
