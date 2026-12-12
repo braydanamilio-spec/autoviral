@@ -1,7 +1,7 @@
-# Growth report 2026-12-11
+# Growth report 2026-12-12
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 50710 views, 46230 visits
+- Traffic (28d): 51230 views, 46750 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -10,19 +10,19 @@
 |---|---|---|
 | ai agents | new_article | vi/viet-regex-bang-ai |
 | ai viết thiệp hồng | new_article | vi/viet-regex-bang-ai |
-| ai viết kinh đại thừa | new_article | - |
 | chatgpt cho máy tính | new_article | vi/quay-man-hinh-co-tieng-mien-phi |
-| n8n đăng bài facebook | new_article | vi/quy-trinh-viet-content-bang-ai |
 | prompt chatgpt tạo ảnh | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | rag là gì trong tiếng anh | new_article | vi/token-la-gi |
-| token ai tính như thế nào | new_article | vi/tu-dong-hoa-ai-cho-nguoi-moi |
 | ai agent tốt nhất hiện nay | new_article | vi/thay-doi-cong-cu-ai-thang-12-2026 |
-| prompt chatgpt dành cho giáo viên sinh viên | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
-| token aia | new_article | vi/token-moi-giay-cua-llm |
-| ai agents tutorial | new_article | - |
-| ai miễn phí mạnh nhất hiện nay | new_article | vi/quy-trinh-cong-cu-ai-mien-phi |
-| chatgpt cho giáo viên | new_article | vi/token-moi-giay-cua-llm |
+| claude code free unlimited | new_article | vi/thoi-quen-tot-khi-dung-claude-code |
 | mcp là gì trong kinh doanh | new_article | vi/token-la-gi |
+| prompt chatgpt dành cho giáo viên sinh viên | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
+| ai miễn phí mạnh nhất hiện nay | new_article | vi/quy-trinh-cong-cu-ai-mien-phi |
+| ai viết thiệp hồng sai tên em karaoke | new_article | - |
+| chatgpt cho giáo viên | new_article | vi/token-moi-giay-cua-llm |
+| n8n tự động đăng bài facebook | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
+| prompt chatgpt edit video | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
+| token airdrop 2026 | new_article | - |
 
 ## Keyword ideas (en)
 
@@ -30,19 +30,19 @@
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
-| mcp server github copilot | new_article | en/mcp-server-tutorial |
 | n8n login | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
 | claude code for beginners | new_article | en/what-is-an-api |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | n8n workflows | new_article | en/self-host-n8n-docker |
+| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
+| n8n node | new_article | en/self-host-n8n-docker |
+| chatgpt vs stockfish gothamchess | new_article | en/chatgpt-vs-claude-vs-gemini |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
+| mcp server in telugu | new_article | en/mcp-server-tutorial |
 | n8n nod | new_article | en/self-host-n8n-docker |
-| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
-| context window for chatgpt | new_article | en/what-is-mcp |
 
 ## Lowest scoring articles
 
