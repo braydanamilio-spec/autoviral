@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T00:37:19Z",
+ "updated": "2026-12-12T00:43:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2502,13 +2502,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Wie KI-Agenten wirklich arbeiten (und warum 10 Schritte leicht scheitern)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5f6aaf5ab5eaf718",
-   "run_id": 48622646349,
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48622646349",
+   "run_id": "48903128396",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48903128396",
    "artifact": "long-agents-de",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-12T00:05:48Z",
+   "updated": "2026-12-12T00:43:02Z",
    "qc": {
     "pre": {
      "score": 99.0,
@@ -2523,8 +2523,8 @@
      "updated": "2026-12-11T01:54:32Z"
     },
     "post": {
-     "score": 87.3,
-     "pass": false,
+     "score": 87.8,
+     "pass": true,
      "critical": 0,
      "incomplete": false,
      "criteria": {
@@ -2537,8 +2537,8 @@
       "frames": 1.0,
       "brand": 1.0,
       "thumbnail": 1.0,
-      "visual": 0.753,
-      "pacing": 0.566
+      "visual": 0.771,
+      "pacing": 0.56
      }
     }
    },
@@ -2546,7 +2546,7 @@
     "voiced": [
      "2026-12-12T00:05:48Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 48903128396,
     "since": "2026-12-12T00:05:48Z",
@@ -2562,20 +2562,16 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 90.3
+     "draft": 90.3,
+     "post": 87.8
     },
     "fails": 0,
-    "updated": "2026-12-11T01:57:05Z"
+    "updated": "2026-12-12T00:43:02Z",
+    "stored": true
    },
    "voice_failed_at": "2026-12-10T19:34:04Z",
-   "fixes": [
-    "[voice_asr] numbers/abbreviations not heard as written: ['36', 'OWASP']: spell them out in `say` (vsay) or add a pronunciation",
-    "[visual] 6/35 scenes are mostly empty cards (t=[87.9, 94.9, 174.2, 234.4, 248.4, 310.2] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
-    "[visual] lopsided scenes (content crammed in one half) at t=[87.9, 94.9, 248.4, 310.2] s",
-    "[visual] text smaller than 20 px at t=[94.9, 146.0, 248.4] s",
-    "[pacing] still > 3.5 s at t=[(131.6, 5.0)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
-    "[visual] repeated scene (same picture) at [(49.083, 220.125), (60.0, 252.667), (61.625, 254.5)] s: change the visual or merge"
-   ]
+   "voiced_sha": "5f6aaf5ab5eaf718",
+   "voiced_at": "2026-12-12T00:43:02Z"
   },
   {
    "id": "prompt-writing.en",
