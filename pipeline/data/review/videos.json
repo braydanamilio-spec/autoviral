@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T05:03:39Z",
+ "updated": "2026-12-12T05:03:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8036,7 +8036,7 @@
     "store_at": "2026-12-12T03:09:17Z",
     "store_note": "stored"
    },
-   "updated": "2026-12-12T05:03:39Z",
+   "updated": "2026-12-12T05:03:59Z",
    "voiced_sha": "e74970c630d63cc1",
    "voiced_at": "2026-12-12T02:22:03Z",
    "run_id": "48916902674",
@@ -8072,10 +8072,11 @@
     "post_id": "386dcb99316c43158ea7baaca8f3e713"
    },
    "facebook": {
-    "state": "posting",
+    "state": "scheduled",
     "via": "grabcast",
     "at": "2026-12-12T05:03:39Z",
-    "publish_at": "2026-12-15T07:50:00Z"
+    "publish_at": "2026-12-15T07:50:00Z",
+    "post_id": "c6a74fa622bf4662a4e8412ace5c6f83"
    }
   }
  ]
