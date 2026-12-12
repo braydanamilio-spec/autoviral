@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:12:54Z",
+ "updated": "2026-12-12T23:12:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5087,7 +5087,7 @@
    "lang": "en",
    "kind": "long",
    "title": "Why AI makes things up and sounds sure (and 4 fixes)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3329629d42c1d63a",
    "pipe": {
     "voiced": [],
@@ -5112,7 +5112,7 @@
     "fails": 1,
     "updated": "2026-12-09T07:14:55Z"
    },
-   "updated": "2026-12-09T07:14:55Z",
+   "updated": "2026-12-12T23:12:57Z",
    "qc": {
     "draft": {
      "total": 62.2,
@@ -5120,8 +5120,31 @@
      "pacing": 4.44,
      "run_id": "48246161698",
      "updated": "2026-12-09T07:09:13Z"
+    },
+    "post": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.856,
+      "pacing": 0.9
+     }
     }
-   }
+   },
+   "run_id": 49036216147,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036216147",
+   "voiced_sha": "3329629d42c1d63a",
+   "voiced_at": "2026-12-12T23:12:57Z"
   },
   {
    "id": "hallucination.pt-BR",
