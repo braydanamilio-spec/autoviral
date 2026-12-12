@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T06:53:47Z",
+ "updated": "2026-12-12T06:53:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4645,13 +4645,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Mô hình ngôn ngữ là gì? Đoán từ kế tiếp, không tra cứu, và vì sao trôi chảy chưa chắc đúng",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fa6aefbfc0b9b527",
-   "run_id": "48226086798",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226086798",
+   "run_id": 48940230635,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940230635",
    "artifact": "long-llm-explained-vi",
    "drafted_at": "2026-12-09T04:43:15Z",
-   "updated": "2026-12-09T04:43:15Z",
+   "updated": "2026-12-12T06:53:51Z",
    "qc": {
     "pre": {
      "score": 97.4,
@@ -4664,8 +4664,29 @@
      "pacing": 6.92,
      "run_id": "48226086798",
      "updated": "2026-12-09T04:43:15Z"
+    },
+    "post": {
+     "score": 91.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.948,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.83,
+      "pacing": 0.875
+     }
     }
-   }
+   },
+   "voiced_sha": "fa6aefbfc0b9b527",
+   "voiced_at": "2026-12-12T06:53:51Z"
   },
   {
    "id": "hallucination.de.v3",
