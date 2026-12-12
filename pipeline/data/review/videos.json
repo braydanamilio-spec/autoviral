@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:29:45Z",
+ "updated": "2026-12-12T23:30:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5272,7 +5272,7 @@
     "fails": 1,
     "updated": "2026-12-09T07:33:25Z"
    },
-   "updated": "2026-12-12T23:29:19Z",
+   "updated": "2026-12-12T23:30:17Z",
    "qc": {
     "draft": {
      "total": 61.3,
@@ -5304,7 +5304,17 @@
    "run_id": 49036242303,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036242303",
    "voiced_sha": "a71d9f8fa54a9696",
-   "voiced_at": "2026-12-12T23:29:19Z"
+   "voiced_at": "2026-12-12T23:29:19Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/hallucination.de",
+    "url": "/de/guides/warum-erfindet-ki-dinge-und-klingt-sicher-4/",
+    "words": 1949,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-12T23:30:17Z"
+   }
   },
   {
    "id": "hallucination.fr",
