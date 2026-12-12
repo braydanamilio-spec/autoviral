@@ -1,7 +1,7 @@
 {
  "dry_run": true,
- "generated": "2026-12-11T19:08:38Z",
- "start": "2026-12-12",
+ "generated": "2026-12-12T00:57:52Z",
+ "start": "2026-12-13",
  "days": 7,
  "ceiling_per_day": 36,
  "inventory": {
@@ -27,10 +27,10 @@
    "days_of_short": 0
   },
   "de": {
-   "approved_long": 0,
+   "approved_long": 1,
    "approved_short": 0,
    "waiting_owner": 11,
-   "days_of_long": 0,
+   "days_of_long": 1,
    "days_of_short": 0
   },
   "fr": {
@@ -71,422 +71,14 @@
  },
  "slots": [
   {
-   "date": "2026-12-12",
-   "channel": "ja",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:00:00+09:00",
-   "fb_publish_at": "2026-12-12T08:30:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "vi",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:00:00+07:00",
-   "fb_publish_at": "2026-12-12T08:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "id",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:10:00+07:00",
-   "fb_publish_at": "2026-12-12T08:40:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "hi",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:20:00+05:30",
-   "fb_publish_at": "2026-12-12T08:50:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "ja",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:30:00+09:00",
-   "fb_publish_at": "2026-12-12T13:00:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "vi",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:30:00+07:00",
-   "fb_publish_at": "2026-12-12T13:00:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "id",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:40:00+07:00",
-   "fb_publish_at": "2026-12-12T13:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "de",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:10:00+01:00",
-   "fb_publish_at": "2026-12-12T08:40:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "fr",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:20:00+01:00",
-   "fb_publish_at": "2026-12-12T08:50:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "hi",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T12:10:00+05:30",
-   "fb_publish_at": "2026-12-12T13:40:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "ja",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:00:00+09:00",
-   "fb_publish_at": "2026-12-12T17:30:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "vi",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:00:00+07:00",
-   "fb_publish_at": "2026-12-12T17:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "id",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:10:00+07:00",
-   "fb_publish_at": "2026-12-12T18:00:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "pt-BR",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:00:00-03:00",
-   "fb_publish_at": "2026-12-12T08:30:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "de",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:40:00+01:00",
-   "fb_publish_at": "2026-12-12T13:10:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "fr",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:50:00+01:00",
-   "fb_publish_at": "2026-12-12T13:20:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "hi",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:40:00+05:30",
-   "fb_publish_at": "2026-12-12T18:10:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "ja",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:40:00+09:00",
-   "fb_publish_at": "2026-12-12T22:10:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "en",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:00:00-05:00",
-   "fb_publish_at": "2026-12-12T08:40:00-05:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "es",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T07:00:00-06:00",
-   "fb_publish_at": "2026-12-12T08:40:00-06:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "vi",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:30:00+07:00",
-   "fb_publish_at": "2026-12-12T22:00:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "id",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:50:00+07:00",
-   "fb_publish_at": "2026-12-12T22:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "pt-BR",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:30:00-03:00",
-   "fb_publish_at": "2026-12-12T13:00:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "de",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:10:00+01:00",
-   "fb_publish_at": "2026-12-12T17:40:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "fr",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:20:00+01:00",
-   "fb_publish_at": "2026-12-12T17:50:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "hi",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T21:10:00+05:30",
-   "fb_publish_at": "2026-12-12T22:40:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "en",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:30:00-05:00",
-   "fb_publish_at": "2026-12-12T13:00:00-05:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "es",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T11:30:00-06:00",
-   "fb_publish_at": "2026-12-12T13:10:00-06:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "pt-BR",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:00:00-03:00",
-   "fb_publish_at": "2026-12-12T17:30:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "de",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:30:00+01:00",
-   "fb_publish_at": "2026-12-12T22:10:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "fr",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:40:00+01:00",
-   "fb_publish_at": "2026-12-12T22:20:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "en",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:00:00-05:00",
-   "fb_publish_at": "2026-12-12T17:30:00-05:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "es",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T16:00:00-06:00",
-   "fb_publish_at": "2026-12-12T17:40:00-06:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
    "date": "2026-12-13",
    "channel": "ja",
    "kind": "short",
    "n": 1,
    "id": null,
    "status": "empty",
-   "publish_at": "2026-12-13T07:10:00+09:00",
-   "fb_publish_at": "2026-12-13T08:50:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "pt-BR",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:30:00-03:00",
-   "fb_publish_at": "2026-12-12T22:00:00-03:00",
+   "publish_at": "2026-12-13T07:00:00+09:00",
+   "fb_publish_at": "2026-12-13T08:30:00+09:00",
    "route": "grabcast",
    "own_api_turn": false
   },
@@ -498,9 +90,9 @@
    "id": null,
    "status": "empty",
    "publish_at": "2026-12-13T07:00:00+07:00",
-   "fb_publish_at": "2026-12-13T08:40:00+07:00",
+   "fb_publish_at": "2026-12-13T08:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-13",
@@ -510,19 +102,7 @@
    "id": null,
    "status": "empty",
    "publish_at": "2026-12-13T07:10:00+07:00",
-   "fb_publish_at": "2026-12-13T08:50:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "en",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:30:00-05:00",
-   "fb_publish_at": "2026-12-12T22:00:00-05:00",
+   "fb_publish_at": "2026-12-13T08:40:00+07:00",
    "route": "grabcast",
    "own_api_turn": false
   },
@@ -533,20 +113,8 @@
    "n": 1,
    "id": null,
    "status": "empty",
-   "publish_at": "2026-12-13T07:30:00+05:30",
-   "fb_publish_at": "2026-12-13T09:00:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-12",
-   "channel": "es",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-12T20:30:00-06:00",
-   "fb_publish_at": "2026-12-12T22:00:00-06:00",
+   "publish_at": "2026-12-13T07:20:00+05:30",
+   "fb_publish_at": "2026-12-13T08:50:00+05:30",
    "route": "grabcast",
    "own_api_turn": false
   },
@@ -557,10 +125,10 @@
    "n": 0,
    "id": null,
    "status": "empty",
-   "publish_at": "2026-12-13T11:40:00+09:00",
-   "fb_publish_at": "2026-12-13T13:10:00+09:00",
+   "publish_at": "2026-12-13T11:30:00+09:00",
+   "fb_publish_at": "2026-12-13T13:00:00+09:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-13",
@@ -572,7 +140,7 @@
    "publish_at": "2026-12-13T11:30:00+07:00",
    "fb_publish_at": "2026-12-13T13:00:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-13",
@@ -584,7 +152,7 @@
    "publish_at": "2026-12-13T11:40:00+07:00",
    "fb_publish_at": "2026-12-13T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-13",
@@ -620,7 +188,7 @@
    "publish_at": "2026-12-13T12:10:00+05:30",
    "fb_publish_at": "2026-12-13T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-13",
@@ -680,7 +248,7 @@
    "publish_at": "2026-12-13T11:40:00+01:00",
    "fb_publish_at": "2026-12-13T13:10:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-13",
@@ -692,7 +260,7 @@
    "publish_at": "2026-12-13T11:50:00+01:00",
    "fb_publish_at": "2026-12-13T13:20:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-13",
@@ -776,7 +344,7 @@
    "publish_at": "2026-12-13T11:30:00-03:00",
    "fb_publish_at": "2026-12-13T13:00:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-13",
@@ -824,7 +392,7 @@
    "publish_at": "2026-12-13T11:30:00-05:00",
    "fb_publish_at": "2026-12-13T13:00:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-13",
@@ -836,7 +404,7 @@
    "publish_at": "2026-12-13T11:30:00-06:00",
    "fb_publish_at": "2026-12-13T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-13",
@@ -932,7 +500,7 @@
    "publish_at": "2026-12-14T07:00:00+07:00",
    "fb_publish_at": "2026-12-14T08:40:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-14",
@@ -992,7 +560,7 @@
    "publish_at": "2026-12-14T11:40:00+09:00",
    "fb_publish_at": "2026-12-14T13:10:00+09:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-14",
@@ -1016,7 +584,7 @@
    "publish_at": "2026-12-14T11:40:00+07:00",
    "fb_publish_at": "2026-12-14T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-14",
@@ -1028,7 +596,7 @@
    "publish_at": "2026-12-14T07:10:00+01:00",
    "fb_publish_at": "2026-12-14T08:40:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1040,7 +608,7 @@
    "publish_at": "2026-12-14T07:20:00+01:00",
    "fb_publish_at": "2026-12-14T08:50:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1052,7 +620,7 @@
    "publish_at": "2026-12-14T12:10:00+05:30",
    "fb_publish_at": "2026-12-14T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-14",
@@ -1100,7 +668,7 @@
    "publish_at": "2026-12-14T07:00:00-03:00",
    "fb_publish_at": "2026-12-14T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1160,7 +728,7 @@
    "publish_at": "2026-12-14T07:00:00-05:00",
    "fb_publish_at": "2026-12-14T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1172,7 +740,7 @@
    "publish_at": "2026-12-14T07:00:00-06:00",
    "fb_publish_at": "2026-12-14T08:40:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1268,7 +836,7 @@
    "publish_at": "2026-12-14T11:30:00-06:00",
    "fb_publish_at": "2026-12-14T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-14",
@@ -1340,7 +908,7 @@
    "publish_at": "2026-12-15T07:10:00+09:00",
    "fb_publish_at": "2026-12-15T08:50:00+09:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1376,7 +944,7 @@
    "publish_at": "2026-12-15T07:10:00+07:00",
    "fb_publish_at": "2026-12-15T08:50:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1400,7 +968,7 @@
    "publish_at": "2026-12-15T07:30:00+05:30",
    "fb_publish_at": "2026-12-15T09:00:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-14",
@@ -1436,7 +1004,7 @@
    "publish_at": "2026-12-15T11:30:00+07:00",
    "fb_publish_at": "2026-12-15T13:00:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-15",
@@ -1460,7 +1028,7 @@
    "publish_at": "2026-12-15T07:10:00+01:00",
    "fb_publish_at": "2026-12-15T08:40:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1472,7 +1040,7 @@
    "publish_at": "2026-12-15T07:20:00+01:00",
    "fb_publish_at": "2026-12-15T08:50:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1532,7 +1100,7 @@
    "publish_at": "2026-12-15T07:00:00-03:00",
    "fb_publish_at": "2026-12-15T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1592,7 +1160,7 @@
    "publish_at": "2026-12-15T07:00:00-05:00",
    "fb_publish_at": "2026-12-15T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1604,7 +1172,7 @@
    "publish_at": "2026-12-15T07:00:00-06:00",
    "fb_publish_at": "2026-12-15T08:40:00-06:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1688,7 +1256,7 @@
    "publish_at": "2026-12-15T11:30:00-05:00",
    "fb_publish_at": "2026-12-15T13:00:00-05:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-15",
@@ -1772,7 +1340,7 @@
    "publish_at": "2026-12-16T07:10:00+09:00",
    "fb_publish_at": "2026-12-16T08:50:00+09:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1808,7 +1376,7 @@
    "publish_at": "2026-12-16T07:10:00+07:00",
    "fb_publish_at": "2026-12-16T08:50:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1832,7 +1400,7 @@
    "publish_at": "2026-12-16T07:30:00+05:30",
    "fb_publish_at": "2026-12-16T09:00:00+05:30",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-15",
@@ -1868,7 +1436,7 @@
    "publish_at": "2026-12-16T11:30:00+07:00",
    "fb_publish_at": "2026-12-16T13:00:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-16",
@@ -1880,7 +1448,7 @@
    "publish_at": "2026-12-16T11:40:00+07:00",
    "fb_publish_at": "2026-12-16T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-16",
@@ -1971,12 +1539,12 @@
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": null,
-   "status": "empty",
+   "id": "agents.de",
+   "status": "approved",
    "publish_at": "2026-12-16T11:40:00+01:00",
    "fb_publish_at": "2026-12-16T13:10:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-16",
@@ -1988,7 +1556,7 @@
    "publish_at": "2026-12-16T11:50:00+01:00",
    "fb_publish_at": "2026-12-16T13:20:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-16",
@@ -2072,7 +1640,7 @@
    "publish_at": "2026-12-16T11:30:00-03:00",
    "fb_publish_at": "2026-12-16T13:00:00-03:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-16",
@@ -2120,7 +1688,7 @@
    "publish_at": "2026-12-16T11:30:00-05:00",
    "fb_publish_at": "2026-12-16T13:00:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-16",
@@ -2132,7 +1700,7 @@
    "publish_at": "2026-12-16T11:30:00-06:00",
    "fb_publish_at": "2026-12-16T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-16",
@@ -2228,7 +1796,7 @@
    "publish_at": "2026-12-17T07:00:00+07:00",
    "fb_publish_at": "2026-12-17T08:40:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2288,7 +1856,7 @@
    "publish_at": "2026-12-17T11:40:00+09:00",
    "fb_publish_at": "2026-12-17T13:10:00+09:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2312,7 +1880,7 @@
    "publish_at": "2026-12-17T11:40:00+07:00",
    "fb_publish_at": "2026-12-17T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-17",
@@ -2348,7 +1916,7 @@
    "publish_at": "2026-12-17T12:10:00+05:30",
    "fb_publish_at": "2026-12-17T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2396,7 +1964,7 @@
    "publish_at": "2026-12-17T07:00:00-03:00",
    "fb_publish_at": "2026-12-17T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2408,7 +1976,7 @@
    "publish_at": "2026-12-17T11:40:00+01:00",
    "fb_publish_at": "2026-12-17T13:10:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-17",
@@ -2420,7 +1988,7 @@
    "publish_at": "2026-12-17T11:50:00+01:00",
    "fb_publish_at": "2026-12-17T13:20:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-17",
@@ -2456,7 +2024,7 @@
    "publish_at": "2026-12-17T07:00:00-05:00",
    "fb_publish_at": "2026-12-17T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2504,7 +2072,7 @@
    "publish_at": "2026-12-17T11:30:00-03:00",
    "fb_publish_at": "2026-12-17T13:00:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-17",
@@ -2564,7 +2132,7 @@
    "publish_at": "2026-12-17T11:30:00-06:00",
    "fb_publish_at": "2026-12-17T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-17",
@@ -2660,7 +2228,7 @@
    "publish_at": "2026-12-18T07:00:00+07:00",
    "fb_publish_at": "2026-12-18T08:40:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -2672,7 +2240,7 @@
    "publish_at": "2026-12-18T07:10:00+07:00",
    "fb_publish_at": "2026-12-18T08:50:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2696,7 +2264,7 @@
    "publish_at": "2026-12-18T07:30:00+05:30",
    "fb_publish_at": "2026-12-18T09:00:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-17",
@@ -2720,7 +2288,7 @@
    "publish_at": "2026-12-18T11:40:00+09:00",
    "fb_publish_at": "2026-12-18T13:10:00+09:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -2756,7 +2324,7 @@
    "publish_at": "2026-12-18T07:10:00+01:00",
    "fb_publish_at": "2026-12-18T08:40:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
@@ -2768,7 +2336,7 @@
    "publish_at": "2026-12-18T07:20:00+01:00",
    "fb_publish_at": "2026-12-18T08:50:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
@@ -2780,7 +2348,7 @@
    "publish_at": "2026-12-18T12:10:00+05:30",
    "fb_publish_at": "2026-12-18T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -2828,7 +2396,7 @@
    "publish_at": "2026-12-18T07:00:00-03:00",
    "fb_publish_at": "2026-12-18T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -2888,7 +2456,7 @@
    "publish_at": "2026-12-18T07:00:00-05:00",
    "fb_publish_at": "2026-12-18T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -2900,7 +2468,7 @@
    "publish_at": "2026-12-18T07:00:00-06:00",
    "fb_publish_at": "2026-12-18T08:40:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
@@ -3059,6 +2627,18 @@
    "own_api_turn": false
   },
   {
+   "date": "2026-12-19",
+   "channel": "ja",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:10:00+09:00",
+   "fb_publish_at": "2026-12-19T08:50:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
    "date": "2026-12-18",
    "channel": "pt-BR",
    "kind": "short",
@@ -3069,6 +2649,30 @@
    "fb_publish_at": "2026-12-18T22:00:00-03:00",
    "route": "grabcast",
    "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "vi",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:00:00+07:00",
+   "fb_publish_at": "2026-12-19T08:40:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "id",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:10:00+07:00",
+   "fb_publish_at": "2026-12-19T08:50:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -3083,6 +2687,18 @@
    "own_api_turn": false
   },
   {
+   "date": "2026-12-19",
+   "channel": "hi",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:30:00+05:30",
+   "fb_publish_at": "2026-12-19T09:00:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
    "date": "2026-12-18",
    "channel": "es",
    "kind": "short",
@@ -3091,6 +2707,390 @@
    "status": "empty",
    "publish_at": "2026-12-18T20:30:00-06:00",
    "fb_publish_at": "2026-12-18T22:00:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "ja",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:40:00+09:00",
+   "fb_publish_at": "2026-12-19T13:10:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "vi",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:30:00+07:00",
+   "fb_publish_at": "2026-12-19T13:00:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "id",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:40:00+07:00",
+   "fb_publish_at": "2026-12-19T13:30:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "de",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:10:00+01:00",
+   "fb_publish_at": "2026-12-19T08:40:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "fr",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:20:00+01:00",
+   "fb_publish_at": "2026-12-19T08:50:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "hi",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T12:10:00+05:30",
+   "fb_publish_at": "2026-12-19T13:40:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "ja",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:00:00+09:00",
+   "fb_publish_at": "2026-12-19T17:30:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "vi",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:00:00+07:00",
+   "fb_publish_at": "2026-12-19T17:30:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "id",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:10:00+07:00",
+   "fb_publish_at": "2026-12-19T18:00:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "pt-BR",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:00:00-03:00",
+   "fb_publish_at": "2026-12-19T08:30:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "de",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:40:00+01:00",
+   "fb_publish_at": "2026-12-19T13:10:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "fr",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:50:00+01:00",
+   "fb_publish_at": "2026-12-19T13:20:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "hi",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:40:00+05:30",
+   "fb_publish_at": "2026-12-19T18:10:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "ja",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:40:00+09:00",
+   "fb_publish_at": "2026-12-19T22:10:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "en",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:00:00-05:00",
+   "fb_publish_at": "2026-12-19T08:40:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "es",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T07:00:00-06:00",
+   "fb_publish_at": "2026-12-19T08:40:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "vi",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:30:00+07:00",
+   "fb_publish_at": "2026-12-19T22:00:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "id",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:50:00+07:00",
+   "fb_publish_at": "2026-12-19T22:30:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "pt-BR",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:30:00-03:00",
+   "fb_publish_at": "2026-12-19T13:00:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "de",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:10:00+01:00",
+   "fb_publish_at": "2026-12-19T17:40:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "fr",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:20:00+01:00",
+   "fb_publish_at": "2026-12-19T17:50:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "hi",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T21:10:00+05:30",
+   "fb_publish_at": "2026-12-19T22:40:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "en",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:30:00-05:00",
+   "fb_publish_at": "2026-12-19T13:00:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "es",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T11:30:00-06:00",
+   "fb_publish_at": "2026-12-19T13:10:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "pt-BR",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:00:00-03:00",
+   "fb_publish_at": "2026-12-19T17:30:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "de",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:30:00+01:00",
+   "fb_publish_at": "2026-12-19T22:10:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "fr",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:40:00+01:00",
+   "fb_publish_at": "2026-12-19T22:20:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "en",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:00:00-05:00",
+   "fb_publish_at": "2026-12-19T17:30:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "es",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T16:00:00-06:00",
+   "fb_publish_at": "2026-12-19T17:40:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "pt-BR",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:30:00-03:00",
+   "fb_publish_at": "2026-12-19T22:00:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "en",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:30:00-05:00",
+   "fb_publish_at": "2026-12-19T22:00:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "es",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-19T20:30:00-06:00",
+   "fb_publish_at": "2026-12-19T22:00:00-06:00",
    "route": "grabcast",
    "own_api_turn": false
   }
