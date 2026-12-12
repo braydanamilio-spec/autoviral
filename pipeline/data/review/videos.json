@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:14:08Z",
+ "updated": "2026-12-12T23:29:16Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5172,7 +5172,7 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Por que a IA inventa e fala com tanta certeza (e 4 soluções)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c1696e4b67fe8c7e",
    "pipe": {
     "voiced": [],
@@ -5197,7 +5197,7 @@
     "fails": 1,
     "updated": "2026-12-09T07:40:10Z"
    },
-   "updated": "2026-12-09T07:40:10Z",
+   "updated": "2026-12-12T23:29:16Z",
    "qc": {
     "draft": {
      "total": 61.8,
@@ -5205,8 +5205,31 @@
      "pacing": 4.72,
      "run_id": "48248700047",
      "updated": "2026-12-09T07:37:19Z"
+    },
+    "post": {
+     "score": 99.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.988,
+      "pacing": 0.914
+     }
     }
-   }
+   },
+   "run_id": 49036228746,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036228746",
+   "voiced_sha": "c1696e4b67fe8c7e",
+   "voiced_at": "2026-12-12T23:29:16Z"
   },
   {
    "id": "hallucination.de",
