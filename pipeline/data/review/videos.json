@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T06:06:20Z",
+ "updated": "2026-12-12T06:53:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4596,13 +4596,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Escreva o seu currículo com IA, com honestidade",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4e3b2945daccce74",
-   "run_id": "48143060902",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143060902",
+   "run_id": 48940218458,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940218458",
    "artifact": "long-ai-resume-pt-BR",
    "drafted_at": "2026-12-08T20:14:48Z",
-   "updated": "2026-12-08T20:14:48Z",
+   "updated": "2026-12-12T06:53:47Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -4615,8 +4615,29 @@
      "pacing": 7.33,
      "run_id": "48143060902",
      "updated": "2026-12-08T20:14:48Z"
+    },
+    "post": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.89,
+      "pacing": 0.935
+     }
     }
-   }
+   },
+   "voiced_sha": "4e3b2945daccce74",
+   "voiced_at": "2026-12-12T06:53:47Z"
   },
   {
    "id": "llm-explained.vi",
