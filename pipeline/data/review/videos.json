@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T01:50:47Z",
+ "updated": "2026-12-12T01:50:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6888,10 +6888,10 @@
    "lang": "en.v3",
    "kind": "short",
    "title": "How does AI read 2,000 pages? (RAG)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8a83d0d344136635",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 48914222310,
     "since": "2026-12-12T01:39:30Z",
@@ -6903,7 +6903,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "8a83d0d344136635",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-11T01:58:09Z",
@@ -6912,12 +6912,40 @@
     "fail_kind": "visual",
     "tries": 0,
     "scores": {
-     "post": 93.1
+     "post": 94.8
     },
     "fails": 1,
-    "updated": "2026-12-11T02:09:45Z"
+    "updated": "2026-12-12T01:50:51Z",
+    "stored": false,
+    "store_since": "2026-12-12T01:50:50Z"
    },
-   "updated": "2026-12-12T01:39:30Z"
+   "updated": "2026-12-12T01:50:51Z",
+   "voiced_sha": "8a83d0d344136635",
+   "voiced_at": "2026-12-12T01:50:51Z",
+   "run_id": "48914222310",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48914222310",
+   "artifact": "videos-rag",
+   "qc": {
+    "post": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.905,
+      "pacing": 0.848
+     }
+    }
+   }
   },
   {
    "id": "rag.pt-BR.v3",
