@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T06:53:56Z",
+ "updated": "2026-12-12T06:54:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4602,7 +4602,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940218458",
    "artifact": "long-ai-resume-pt-BR",
    "drafted_at": "2026-12-08T20:14:48Z",
-   "updated": "2026-12-12T06:53:47Z",
+   "updated": "2026-12-12T06:54:31Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -4637,7 +4637,17 @@
     }
    },
    "voiced_sha": "4e3b2945daccce74",
-   "voiced_at": "2026-12-12T06:53:47Z"
+   "voiced_at": "2026-12-12T06:53:47Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-resume.pt-BR",
+    "url": "/pt/guides/escreva-o-seu-curriculo-com-ia-com-honestidade/",
+    "words": 2039,
+    "links_ok": 1,
+    "links_dropped": 2,
+    "example": false,
+    "updated": "2026-12-12T06:54:31Z"
+   }
   },
   {
    "id": "llm-explained.vi",

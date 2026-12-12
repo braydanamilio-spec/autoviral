@@ -1,0 +1,68 @@
+{
+ "id": "ai-resume.pt-BR",
+ "slug": "ai-resume",
+ "lang": "pt-BR",
+ "site_lang": "pt",
+ "created": "2026-12-12T06:54:31Z",
+ "social": {},
+ "url_slug": "escreva-o-seu-curriculo-com-ia-com-honestidade",
+ "article_id": "video-ai-resume",
+ "post_url": "/pt/guides/escreva-o-seu-curriculo-com-ia-com-honestidade/",
+ "run_id": 48940218458,
+ "qc": {
+  "post": {
+   "score": 94.1,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2039,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://careers.unc.edu/unc-resume-guide-for-students",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-12",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-12",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-12"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-12T06:54:31Z",
+   "state": "draft_post",
+   "note": "built from run 48940218458"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-12T06:54:31Z"
+}
