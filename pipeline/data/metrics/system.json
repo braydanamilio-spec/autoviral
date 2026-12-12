@@ -1,261 +1,206 @@
 {
  "ci": {
-  "failed_24h": 9,
+  "failed_24h": 7,
   "in_progress": 2,
-  "runs_24h": 196
+  "runs_24h": 161
  },
  "commits_per_day_14d": [
   {
-   "d": "2026-12-10",
-   "n": 68
+   "d": "2026-12-11",
+   "n": 73
   },
   {
-   "d": "2026-12-11",
-   "n": 232
+   "d": "2026-12-12",
+   "n": 227
   }
  ],
- "generated_at": "2026-12-11T21:12:20Z",
+ "generated_at": "2026-12-12T19:56:37Z",
  "kind": "system",
- "last_ok_at": "2026-12-11T21:12:20Z",
+ "last_ok_at": "2026-12-12T19:56:37Z",
  "repo": {
   "default_branch": "main",
-  "open_issues": 14,
-  "pushed_at": "2026-12-11T19:09:14Z",
-  "size_kb": 300761,
+  "open_issues": 15,
+  "pushed_at": "2026-12-12T11:50:45Z",
+  "size_kb": 300814,
   "stars": 0
  },
  "schema": 1,
  "status": "ok",
  "status_overall": "attention",
  "uptime": {
-  "checked_at": "2026-12-11T21:12:24Z",
+  "checked_at": "2026-12-12T19:56:41Z",
   "probes": [
    {
     "http": 200,
-    "ms": 281,
+    "ms": 143,
     "ok": true,
     "path": "/"
    },
    {
     "http": 200,
-    "ms": 184,
+    "ms": 127,
     "ok": true,
     "path": "/vi/"
    },
    {
     "http": 200,
-    "ms": 205,
+    "ms": 109,
     "ok": true,
     "path": "/sitemap.xml"
    },
    {
     "http": 200,
-    "ms": 681,
+    "ms": 579,
     "ok": true,
     "path": "/admin/"
    }
   ],
   "ssl": {
-   "days_left": 83,
+   "days_left": 82,
    "expires": "2027-03-05T13:15:35Z",
    "issuer": "Google Trust Services"
   }
  },
  "workflows_7d": [
   {
-   "avg_s": 6,
+   "avg_s": 108,
+   "failed": 5,
+   "last": {
+    "at": "2026-12-12T11:50:13Z",
+    "conclusion": "failure",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48970743889"
+   },
+   "name": "publish-grabcast-plan",
+   "runs": 14
+  },
+  {
+   "avg_s": 9,
    "failed": 1,
    "last": {
-    "at": "2026-12-11T18:12:05Z",
+    "at": "2026-12-12T16:55:13Z",
     "conclusion": "failure",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48844660013"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49000493318"
    },
    "name": "backup-media",
-   "runs": 1
-  },
-  {
-   "avg_s": 2259,
-   "failed": 1,
-   "last": {
-    "at": "2026-12-11T11:11:47Z",
-    "conclusion": "failure",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770794561"
-   },
-   "name": "render-long rag fr draft=false",
-   "runs": 1
-  },
-  {
-   "avg_s": 663,
-   "failed": 1,
-   "last": {
-    "at": "2026-12-11T03:41:56Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48707728617"
-   },
-   "name": "render-video rag hi.v3 final",
-   "runs": 2
-  },
-  {
-   "avg_s": 482,
-   "failed": 1,
-   "last": {
-    "at": "2026-12-11T03:41:58Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48707731636"
-   },
-   "name": "render-video rag id.v3 final",
-   "runs": 2
-  },
-  {
-   "avg_s": 2253,
-   "failed": 1,
-   "last": {
-    "at": "2026-12-11T20:22:08Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48868049916"
-   },
-   "name": "video-pipeline",
-   "runs": 35
-  },
-  {
-   "avg_s": 2476,
-   "failed": 1,
-   "last": {
-    "at": "2026-12-11T11:11:15Z",
-    "conclusion": "failure",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770711121"
-   },
-   "name": "voice-approved",
-   "runs": 1
-  },
-  {
-   "avg_s": 161,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T05:52:56Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48723995196"
-   },
-   "name": "apps-ui-sweep",
-   "runs": 1
-  },
-  {
-   "avg_s": 1559,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T12:47:47Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48785730661"
-   },
-   "name": "asr-probe",
-   "runs": 2
-  },
-  {
-   "avg_s": 2400,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T09:43:07Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756727149"
-   },
-   "name": "auto-draft",
    "runs": 1
   },
   {
    "avg_s": 7,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T12:47:47Z",
+    "at": "2026-12-12T14:44:05Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48785730371"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48987130359"
    },
-   "name": "backup-mirror",
-   "runs": 4
+   "name": "apps-ui-sweep",
+   "runs": 1
   },
   {
-   "avg_s": 49,
+   "avg_s": 1719,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T05:52:05Z",
+    "at": "2026-12-12T10:06:47Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48723891999"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961331812"
+   },
+   "name": "auto-draft",
+   "runs": 1
+  },
+  {
+   "avg_s": 6,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T11:53:42Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48971055893"
+   },
+   "name": "backup-mirror",
+   "runs": 7
+  },
+  {
+   "avg_s": 17,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T14:43:46Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48987100104"
    },
    "name": "cf-pages",
    "runs": 1
   },
   {
-   "avg_s": 274,
+   "avg_s": 290,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T19:38:11Z",
+    "at": "2026-12-12T18:17:25Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48860284432"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49008989218"
    },
    "name": "ci",
-   "runs": 4
+   "runs": 7
   },
   {
-   "avg_s": 252,
+   "avg_s": 195,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T12:47:47Z",
+    "at": "2026-12-12T08:49:35Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48785730412"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48954328726"
    },
    "name": "ci-fast",
-   "runs": 3
+   "runs": 6
   },
   {
-   "avg_s": 72,
+   "avg_s": 63,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T11:45:04Z",
+    "at": "2026-12-12T04:33:15Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48775967259"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48931358395"
    },
    "name": "ci-sweeper",
    "runs": 1
   },
   {
-   "avg_s": 26,
+   "avg_s": 14,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T04:05:18Z",
+    "at": "2026-12-12T03:55:14Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48710591846"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48927806444"
    },
    "name": "daily-pipeline",
    "runs": 1
   },
   {
-   "avg_s": 402,
+   "avg_s": 190,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T18:43:09Z",
+    "at": "2026-12-12T17:23:41Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48850369074"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49003466424"
    },
    "name": "lighthouse",
    "runs": 2
   },
   {
-   "avg_s": 22,
+   "avg_s": 20,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T15:40:59Z",
+    "at": "2026-12-12T14:44:05Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48816317572"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48987130307"
    },
    "name": "live-check",
    "runs": 2
   },
   {
-   "avg_s": 47,
+   "avg_s": 39,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T14:58:40Z",
+    "at": "2026-12-12T07:41:52Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48808238350"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48948311565"
    },
    "name": "metrics",
    "runs": 1
@@ -264,242 +209,209 @@
    "avg_s": 158,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T04:17:29Z",
+    "at": "2026-12-12T11:25:11Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48712111983"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48968477083"
    },
    "name": "news-crawl",
-   "runs": 1
-  },
-  {
-   "avg_s": 15,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T11:08:43Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770305773"
-   },
-   "name": "news-publish",
-   "runs": 1
-  },
-  {
-   "avg_s": 202,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T19:08:16Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48854937861"
-   },
-   "name": "publish-grabcast-plan",
-   "runs": 6
-  },
-  {
-   "avg_s": 2372,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T11:12:05Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770839808"
-   },
-   "name": "render-long ai-email-writer de draft=false",
-   "runs": 1
-  },
-  {
-   "avg_s": 2401,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T11:12:14Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770863707"
-   },
-   "name": "render-long ai-email-writer fr draft=false",
-   "runs": 1
-  },
-  {
-   "avg_s": 1626,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T09:44:24Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756932268"
-   },
-   "name": "render-long ai-email-writer pt-BR draft=true",
-   "runs": 1
-  },
-  {
-   "avg_s": 1814,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T11:11:56Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48770816025"
-   },
-   "name": "render-long ai-email-writer vi draft=false",
-   "runs": 1
-  },
-  {
-   "avg_s": 2271,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T09:44:42Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756979265"
-   },
-   "name": "render-long ai-fact-check pt-BR draft=true",
-   "runs": 1
-  },
-  {
-   "avg_s": 1706,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T09:44:33Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756955608"
-   },
-   "name": "render-long automation-basics de draft=true",
-   "runs": 1
-  },
-  {
-   "avg_s": 142,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T09:44:51Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48757002123"
-   },
-   "name": "render-video ai-resume de.v3 draft",
-   "runs": 1
-  },
-  {
-   "avg_s": 894,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T02:45:10Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48700578292"
-   },
-   "name": "render-video rag de.v3 final",
-   "runs": 2
-  },
-  {
-   "avg_s": 583,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T03:42:00Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48707735485"
-   },
-   "name": "render-video rag en.v3 final",
-   "runs": 1
-  },
-  {
-   "avg_s": 508,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T02:10:36Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48696052517"
-   },
-   "name": "render-video rag es.v3 final",
-   "runs": 1
-  },
-  {
-   "avg_s": 850,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T02:10:24Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48696025036"
-   },
-   "name": "render-video rag fr.v3 final",
    "runs": 1
   },
   {
    "avg_s": 14,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T03:58:44Z",
+    "at": "2026-12-12T06:08:22Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48709775107"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48939944157"
+   },
+   "name": "news-publish",
+   "runs": 1
+  },
+  {
+   "avg_s": 1544,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T10:08:26Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961483152"
+   },
+   "name": "render-long ai-fact-check vi draft=true",
+   "runs": 1
+  },
+  {
+   "avg_s": 1465,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T10:08:01Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961444512"
+   },
+   "name": "render-long ai-for-excel de draft=true",
+   "runs": 1
+  },
+  {
+   "avg_s": 2500,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T06:11:29Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940218458"
+   },
+   "name": "render-long ai-resume pt-BR draft=false",
+   "runs": 1
+  },
+  {
+   "avg_s": 1188,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T10:08:10Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961457686"
+   },
+   "name": "render-long automation-basics en draft=true",
+   "runs": 1
+  },
+  {
+   "avg_s": 1482,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T10:08:18Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961470528"
+   },
+   "name": "render-long llm-explained fr draft=true",
+   "runs": 1
+  },
+  {
+   "avg_s": 1610,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T06:11:37Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940230635"
+   },
+   "name": "render-long llm-explained vi draft=false",
+   "runs": 1
+  },
+  {
+   "avg_s": 579,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T06:11:45Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940242956"
+   },
+   "name": "render-video hallucination de.v3 final",
+   "runs": 1
+  },
+  {
+   "avg_s": 318,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T06:11:54Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940254558"
+   },
+   "name": "render-video hallucination en.v3 final",
+   "runs": 1
+  },
+  {
+   "avg_s": 768,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T02:04:34Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48916902674"
+   },
+   "name": "render-video prompt-writing fr.v3 final",
+   "runs": 1
+  },
+  {
+   "avg_s": 21,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T11:33:17Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48969221583"
    },
    "name": "security",
    "runs": 1
   },
   {
-   "avg_s": 22,
+   "avg_s": 17,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T15:52:20Z",
+    "at": "2026-12-12T14:44:05Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48818473598"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48987130222"
    },
    "name": "seo-watch",
    "runs": 2
   },
   {
-   "avg_s": 312,
+   "avg_s": 102,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T15:51:32Z",
+    "at": "2026-12-12T14:42:02Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48818324701"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48986933229"
    },
    "name": "site-deploy",
-   "runs": 2
+   "runs": 1
   },
   {
-   "avg_s": 302,
+   "avg_s": 162,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T18:24:58Z",
+    "at": "2026-12-12T17:02:28Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48847008446"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49001238737"
    },
    "name": "site-qa",
    "runs": 2
   },
   {
-   "avg_s": 142,
+   "avg_s": 159,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T19:20:36Z",
+    "at": "2026-12-12T17:58:26Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48857152404"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49007014894"
    },
    "name": "ui-overlap",
    "runs": 1
   },
   {
-   "avg_s": 52,
+   "avg_s": 2142,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T11:52:28Z",
+    "at": "2026-12-12T18:23:41Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48777103372"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49009643856"
+   },
+   "name": "video-pipeline",
+   "runs": 32
+  },
+  {
+   "avg_s": 57,
+   "failed": 0,
+   "last": {
+    "at": "2026-12-12T06:53:53Z",
+    "conclusion": "success",
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48944015511"
    },
    "name": "video-post",
-   "runs": 3
+   "runs": 2
   },
   {
-   "avg_s": 258,
+   "avg_s": 2575,
    "failed": 0,
    "last": {
-    "at": "2026-12-11T15:47:24Z",
+    "at": "2026-12-12T06:11:05Z",
     "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48817543705"
+    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940181906"
    },
-   "name": "web-publish",
-   "runs": 1
-  },
-  {
-   "avg_s": 16,
-   "failed": 0,
-   "last": {
-    "at": "2026-12-11T02:11:44Z",
-    "conclusion": "success",
-    "url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48696203672"
-   },
-   "name": "workflow-lint",
+   "name": "voice-approved",
    "runs": 1
   }
  ]
