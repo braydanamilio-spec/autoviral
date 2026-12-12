@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T23:29:19Z",
+ "updated": "2026-12-12T23:29:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5197,7 +5197,7 @@
     "fails": 1,
     "updated": "2026-12-09T07:40:10Z"
    },
-   "updated": "2026-12-12T23:29:16Z",
+   "updated": "2026-12-12T23:29:45Z",
    "qc": {
     "draft": {
      "total": 61.8,
@@ -5229,7 +5229,17 @@
    "run_id": 49036228746,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49036228746",
    "voiced_sha": "c1696e4b67fe8c7e",
-   "voiced_at": "2026-12-12T23:29:16Z"
+   "voiced_at": "2026-12-12T23:29:16Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/hallucination.pt-BR",
+    "url": "/pt/guides/por-que-a-ia-inventa-e-fala-com/",
+    "words": 2166,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-12T23:29:45Z"
+   }
   },
   {
    "id": "hallucination.de",
