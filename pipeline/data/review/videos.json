@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:14:49Z",
+ "updated": "2026-12-13T02:15:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9257,6 +9257,35 @@
      }
     }
    }
+  },
+  {
+   "id": "hallucination.id.v3",
+   "slug": "hallucination",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Kenapa AI mengarang",
+   "stage": "draft_silent",
+   "script_sha": "3f59fb9728908960",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49055366014,
+    "since": "2026-12-13T02:15:23Z",
+    "sig": "7a05abc7d0f7ddc2",
+    "sig_parts": {
+     "script": "3f59fb9728908960",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3f59fb9728908960",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T02:15:23Z"
+    ]
+   },
+   "updated": "2026-12-13T02:15:23Z"
   }
  ]
 }
