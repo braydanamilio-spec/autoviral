@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:43:00Z",
+ "updated": "2026-12-13T01:44:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8725,6 +8725,33 @@
     "alert": false
    },
    "updated": "2026-12-13T01:31:29Z"
+  },
+  {
+   "id": "ai-email-writer.es",
+   "slug": "ai-email-writer",
+   "lang": "es",
+   "kind": "long",
+   "title": "Escribe un correo profesional con IA: 3 pasos, 3 revisiones",
+   "stage": "draft_silent",
+   "script_sha": "04ebbe7488c144ec",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49052660011,
+    "since": "2026-12-13T01:44:23Z",
+    "sig": "40997fa681919a18",
+    "sig_parts": {
+     "script": "04ebbe7488c144ec",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "04ebbe7488c144ec",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-13T01:44:23Z"
   }
  ]
 }
