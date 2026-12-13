@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:03:05Z",
+ "updated": "2026-12-13T01:03:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2754,13 +2754,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Prompt writing that works: one skeleton and one test",
-   "stage": "draft_silent",
-   "script_sha": "6b0cae5bee1a951a",
-   "run_id": "47727572915",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727572915",
+   "stage": "final_review",
+   "script_sha": "e95ab89f494cf0ff",
+   "run_id": "49046117545",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49046117545",
    "artifact": "long-prompt-writing-en",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-13T00:31:41Z",
+   "updated": "2026-12-13T01:03:09Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -2773,13 +2773,32 @@
      "pacing": 7.55,
      "run_id": "49043765074",
      "updated": "2026-12-13T00:29:56Z"
+    },
+    "post": {
+     "score": 95.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.872,
+      "pacing": 0.927
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-13T00:31:41Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49046117545,
     "since": "2026-12-13T00:31:41Z",
@@ -2795,11 +2814,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.0
+     "draft": 94.0,
+     "post": 95.8
     },
     "fails": 0,
-    "updated": "2026-12-13T00:30:15Z"
-   }
+    "updated": "2026-12-13T01:03:09Z",
+    "stored": true
+   },
+   "voiced_sha": "e95ab89f494cf0ff",
+   "voiced_at": "2026-12-13T01:03:09Z"
   },
   {
    "id": "caching.vi",
