@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:50:13Z",
+ "updated": "2026-12-13T01:50:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8819,6 +8819,35 @@
     ]
    },
    "updated": "2026-12-13T01:50:13Z"
+  },
+  {
+   "id": "prompt-writing.id.v3",
+   "slug": "prompt-writing",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Prompt kabur? Tambah 3 baris",
+   "stage": "draft_silent",
+   "script_sha": "48d132c1b4cb2ea4",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49053184426,
+    "since": "2026-12-13T01:50:24Z",
+    "sig": "876a3ac0ab42a060",
+    "sig_parts": {
+     "script": "48d132c1b4cb2ea4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "48d132c1b4cb2ea4",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T01:50:24Z"
+    ]
+   },
+   "updated": "2026-12-13T01:50:24Z"
   }
  ]
 }
