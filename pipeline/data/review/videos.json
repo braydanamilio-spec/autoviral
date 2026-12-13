@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:01:57Z",
+ "updated": "2026-12-13T02:02:07Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8994,6 +8994,35 @@
     ]
    },
    "updated": "2026-12-13T02:01:57Z"
+  },
+  {
+   "id": "hallucination.vi.v3",
+   "slug": "hallucination",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "AI bịa mà vẫn tự tin: vì sao?",
+   "stage": "draft_silent",
+   "script_sha": "fbdcd3af8c2484e6",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49054199667,
+    "since": "2026-12-13T02:02:07Z",
+    "sig": "8342a4906619101d",
+    "sig_parts": {
+     "script": "fbdcd3af8c2484e6",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fbdcd3af8c2484e6",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T02:02:07Z"
+    ]
+   },
+   "updated": "2026-12-13T02:02:07Z"
   }
  ]
 }
