@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:50:34Z",
+ "updated": "2026-12-13T01:56:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8762,7 +8762,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-13T01:31:29Z"
+   "updated": "2026-12-13T01:31:29Z",
+   "qc": {
+    "draft": {
+     "total": 61.1,
+     "visual": 23.88,
+     "pacing": 4.87,
+     "run_id": "49051529572",
+     "updated": "2026-12-13T01:56:15Z"
+    }
+   }
   },
   {
    "id": "ai-email-writer.es",
