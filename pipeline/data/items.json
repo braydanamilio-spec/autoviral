@@ -1,6 +1,136 @@
 {
  "items": [
   {
+   "category": "release_notes",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "8a7e15203d54",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-13T01:28:47Z",
+   "source": "gemini-cli",
+   "summary": "Full Changelog : v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4",
+   "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "hn": {
+    "comments": 100,
+    "id": 50870672,
+    "points": 200
+   },
+   "id": "53cf9278edc6",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-12T22:48:46Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
+   "url": "https://math.mit.edu/~drew/erh/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "5abcada5a4a3",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-12T20:50:56Z",
+   "source": "techcrunch-ai",
+   "summary": "The news is ostensibly unrelated to accusations about Mercor's business in China.",
+   "title": "Google may have paused its work with data labeling startup Mercor",
+   "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "54d1879590b1",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-12T20:14:56Z",
+   "source": "github-changelog",
+   "summary": "You can now programmatically use decision models in public preview across the Copilot SDK and all clients. The post Decision models in GitHub Copilot appeared first on The GitHub Blog .",
+   "title": "Decision models in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "bf72baba1a7c",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-12T19:13:02Z",
+   "source": "verge-ai",
+   "summary": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment. But the researchers left roadblocks in their way, in the form of games modeled on Tetris, Space Invaders, Breakout, […]",
+   "title": "Researchers derailed AI cyberattacks with video games",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "hn": {
+    "comments": 0,
+    "id": 50868221,
+    "points": 30
+   },
+   "id": "857e254d0c25",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-12T18:44:52Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "A 1.1T-parameter Frontier model on a $499 laptop offline",
+   "url": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "4097ad967f27",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-12T18:00:00Z",
+   "source": "techcrunch-ai",
+   "summary": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.",
+   "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+   "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "9502c0b10740",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-12T17:27:55Z",
+   "source": "techcrunch-ai",
+   "summary": "OpenAI reportedly missed most of its revenue targets in November.",
+   "title": "OpenAI reportedly sees major revenue slowdown",
+   "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "24c6acd41311",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-12T17:24:57Z",
+   "source": "verge-ai",
+   "summary": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities. In a new technical report and blog post published this week, OpenAI revealed that a single ChatGPT query uses a median 0.33 watt-hours of energy - or roughly 15 seconds of television […]",
+   "title": "OpenAI’s new water and power numbers are missing the big picture",
+   "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-13T03:12:40Z",
+   "id": "84d096498700",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-12T12:00:00Z",
+   "source": "verge-ai",
+   "summary": "Most of this year's bigger AI \"films\" like Odysseus: The Fall have just been pale imitations of studio blockbusters. They've been sloppy, but you could see how their creators were trying to mimic the look and feel of professionally produced, prestige features. But one of the latest series of AI productions to hit the internet […]",
+   "title": "AI fan films have none of their low-budget predecessors’ human charm",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-12T11:25:28Z",
    "hn": {
@@ -81,9 +211,9 @@
    "category": "community",
    "first_seen": "2026-12-12T11:25:28Z",
    "hn": {
-    "comments": 25,
+    "comments": 200,
     "id": 50863065,
-    "points": 150
+    "points": 700
    },
    "id": "2567148c887d",
    "lang": "en",
@@ -365,9 +495,9 @@
    "category": "community",
    "first_seen": "2026-12-11T21:17:52Z",
    "hn": {
-    "comments": 800,
+    "comments": 950,
     "id": 50857431,
-    "points": 1475
+    "points": 1700
    },
    "id": "f2b5c51df894",
    "lang": "en",
@@ -9878,468 +10008,6 @@
    "summary": "Nvidia thành lập nhóm GINS với nhiệm vụ đánh giá rủi ro an ninh quốc gia từ sản phẩm và khách hàng của công ty.",
    "title": "Nvidia lập nhóm tình báo truy vết chip AI",
    "url": "https://vnexpress.net/nvidia-lap-nhom-tinh-bao-truy-vet-chip-ai-5152839.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T10:46:34Z",
-   "hn": {
-    "comments": 0,
-    "id": 50780294,
-    "points": 50
-   },
-   "id": "9a93781c8ca2",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-06T02:30:00Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
-   "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-07T10:27:13Z",
-   "id": "2712536c104d",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-06T02:20:33Z",
-   "source": "producthunt-ai",
-   "summary": "Make video ads in Claude & ChatGPT, edit them on a canvas Discussion | Link",
-   "title": "Motn 2.0",
-   "url": "https://www.producthunt.com/products/motn-ai"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "id": "237daf5d852d",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-06T01:17:42Z",
-   "source": "gemini-cli",
-   "summary": "Full Changelog : v0.73.0-nightly.20261205.g8ba1fdb29...v0.73.0-nightly.20261206.g8ba1fdb29",
-   "title": "Release v0.73.0-nightly.20261206.g8ba1fdb29",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261206.g8ba1fdb29"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-07T23:58:59Z",
-   "hn": {
-    "comments": 50,
-    "id": 50779738,
-    "points": 125
-   },
-   "id": "2a4ed2c36933",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-06T00:55:53Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o",
-   "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 175,
-    "id": 50779419,
-    "points": 625
-   },
-   "id": "36849f99a074",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-06T00:06:28Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "The bitter lesson for agent memory",
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 50,
-    "id": 50779417,
-    "points": 75
-   },
-   "id": "3a2a3965dc4c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-06T00:06:27Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-   "url": "https://ghollbeck.github.io/claude-coke-blog/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 100,
-    "id": 50778976,
-    "points": 300
-   },
-   "id": "6cb99989f752",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T23:13:03Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "I gave Claude a $100 drone and some instructions",
-   "url": "https://oleksgorpynich.com/blog/claude-drone"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "id": "665a96e0c000",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-05T22:46:47Z",
-   "source": "verge-ai",
-   "summary": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play literary arts festival, and a security guard […]",
-   "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 0,
-    "id": 50778581,
-    "points": 30
-   },
-   "id": "b8f24a0c5149",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T22:28:18Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "\"I Know Better Than You\": Evaluating Silent Instruction Overrides – 15 Models",
-   "url": "https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 0,
-    "id": 50778122,
-    "points": 20
-   },
-   "id": "fe15592423c3",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T21:38:56Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
-   "url": "https://d20bench.com"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 50,
-    "id": 50777949,
-    "points": 150
-   },
-   "id": "f6b73f2c3559",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T21:20:56Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
-   "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 0,
-    "id": 50777717,
-    "points": 30
-   },
-   "id": "cd956d45efe0",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T20:52:00Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "All-Attention Transformer",
-   "url": "https://arxiv.org/abs/1907.01470"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-06T02:12:42Z",
-   "hn": {
-    "comments": 175,
-    "id": 50777628,
-    "points": 275
-   },
-   "id": "4d0ece739994",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T20:43:01Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Anthropic is not living up to its ideals",
-   "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "7e6b9e971dbd",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-05T20:22:40Z",
-   "source": "techcrunch-ai",
-   "summary": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
-   "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
-   "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "01a7ff93e098",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-05T19:49:32Z",
-   "source": "verge-ai",
-   "summary": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the US government and acknowledged that they were the \"frontier SI companies\" referred to […]",
-   "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "bd6c1c1a35e4",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-05T19:25:34Z",
-   "source": "numerama",
-   "summary": "Intermarché a dévoilé ce samedi 5 décembre 2026 la suite de sa publicité de Noël avec le loup « mal-aimé ». Cette fois, c'est la chanson Toi et moi contre le monde entier de Claude François qui accompagne le court-métrage animé. Vous pouvez l'écouter sur les différentes plateformes de streaming musical.",
-   "title": "Le loup Intermarché fait son grand retour : où écouter la chanson de la nouvelle publicité ?",
-   "url": "https://www.numerama.com/pop-culture/2393043-le-loup-intermarche-fait-son-grand-retour-ou-ecouter-la-chanson-de-la-nouvelle-publicite.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-06T19:08:52Z",
-   "id": "5ca84f9b4cd0",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-05T19:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "Mô hình AI Tianji có thể đưa ra dự báo chính xác biến năng lượng gió thành nguồn điện giá rẻ dồi dào cho các trung tâm dữ liệu.",
-   "title": "AI thời tiết giúp trung tâm dữ liệu Trung Quốc giảm chi phí điện",
-   "url": "https://vnexpress.net/ai-thoi-tiet-giup-trung-tam-du-lieu-trung-quoc-giam-chi-phi-dien-5151605.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "c2a19b5df848",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-05T18:51:03Z",
-   "source": "techcrunch-ai",
-   "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
-   "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
-   "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "1fd89a1f3573",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-05T17:38:00Z",
-   "source": "heise-ki",
-   "summary": "Google, OpenAI und Nvidia unterzeichnen unverbindliche Leitlinien zu Rechenzentren, Widerspruchsrechten und Sicherheit. Kritiker fordern härtere Regulierung.",
-   "title": "10 KI-Prinzipien: Tech-Konzerne geloben bei König Charles menschliche Kontrolle",
-   "url": "https://www.heise.de/news/10-KI-Prinzipien-Tech-Konzerne-geloben-bei-Koenig-Charles-menschliche-Kontrolle-11550792.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 800,
-    "id": 50775641,
-    "points": 1200
-   },
-   "id": "e8cf9e1cc563",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T17:22:31Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 0,
-    "id": 50775498,
-    "points": 40
-   },
-   "id": "51fded687247",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T17:04:27Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning",
-   "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-06T19:08:52Z",
-   "id": "0a9f22c41b0a",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-05T17:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "Mẫu lính robot của công ty Norinco (Trung Quốc) có thể thay con người trong những nhiệm vụ nguy hiểm với khả năng di chuyển và phối hợp hành động cùng robot 4 chân.",
-   "title": "Lính robot tác chiến cùng bầy sói máy",
-   "url": "https://vnexpress.net/linh-robot-tac-chien-cung-bay-soi-may-5152521.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "d9c5c9ee4e68",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-05T16:45:11Z",
-   "source": "techcrunch-ai",
-   "summary": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
-   "title": "Jensen Huang does not recall",
-   "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 125,
-    "id": 50774578,
-    "points": 400
-   },
-   "id": "d5a232def9b3",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T15:38:36Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Mistral Vibe: The coding agent for chonky codebases",
-   "url": "https://mistral.ai/products/vibe/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 0,
-    "id": 50774533,
-    "points": 50
-   },
-   "id": "cd0bd7bbfd4d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T15:34:07Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
-   "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "bb26ca93bf20",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-05T15:00:00Z",
-   "source": "verge-ai",
-   "summary": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent years working on self-driving […]",
-   "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
-   "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 0,
-    "id": 50774037,
-    "points": 10
-   },
-   "id": "129c8b18e4e8",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T14:41:55Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
-   "url": "https://github.com/haschka/qe"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 50,
-    "id": 50773867,
-    "points": 125
-   },
-   "id": "7df01ceebb3e",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T14:23:49Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
-   "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "id": "92c855d4812b",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-05T14:03:00Z",
-   "source": "numerama",
-   "summary": "[TRIBUNE] Les assistants d’IA lisent désormais nos comptes et commencent à payer pour nous. Reste à savoir jusqu’où se fier à leurs réponses, et qui portera la responsabilité de leurs actes, estime Tony Phe, CTPO de Panoply.",
-   "title": "Avec l’IA, votre argent va se mettre à parler : qui garantira la justesse de ses données ?",
-   "url": "https://www.numerama.com/tech/2388561-avec-lia-votre-argent-va-se-mettre-a-parler-qui-garantira-la-justesse-de-ses-donnees.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 50,
-    "id": 50773105,
-    "points": 100
-   },
-   "id": "5cd4f5c9077c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T13:06:08Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "OpenAI mcpfs: MCP Filesystem Tools",
-   "url": "https://github.com/openai/mcpfs"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-05T20:49:36Z",
-   "hn": {
-    "comments": 0,
-    "id": 50772813,
-    "points": 30
-   },
-   "id": "3ebdfcfa0f32",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-05T12:25:26Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Drop the FFN – A Column Attention Transformer for TinyStories",
-   "url": "https://github.com/jiaminres/drop-the-ffn"
   }
  ]
 }

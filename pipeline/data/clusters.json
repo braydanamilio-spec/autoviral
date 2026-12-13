@@ -2,6 +2,206 @@
  "clusters": [
   {
    "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-13T01:28:47Z",
+   "id": "s-d2d334a528",
+   "items": [
+    "8a7e15203d54"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
+  },
+  {
+   "domains": [
+    "mit.edu"
+   ],
+   "first_published": "2026-12-12T22:48:46Z",
+   "id": "s-9bb58167b7",
+   "items": [
+    "53cf9278edc6"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
+   "url": "https://math.mit.edu/~drew/erh/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-12T20:50:56Z",
+   "id": "s-534a152f98",
+   "items": [
+    "5abcada5a4a3"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Google may have paused its work with data labeling startup Mercor",
+   "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-12T20:14:56Z",
+   "id": "s-edd0991a2d",
+   "items": [
+    "54d1879590b1"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Decision models in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-12T19:13:02Z",
+   "id": "s-15f1b804cf",
+   "items": [
+    "bf72baba1a7c"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Researchers derailed AI cyberattacks with video games",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+  },
+  {
+   "domains": [
+    "burrittcenter.com"
+   ],
+   "first_published": "2026-12-12T18:44:52Z",
+   "id": "s-28ec7aa43f",
+   "items": [
+    "857e254d0c25"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "A 1.1T-parameter Frontier model on a $499 laptop offline",
+   "url": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-12T18:00:00Z",
+   "id": "s-77fc56c4ac",
+   "items": [
+    "4097ad967f27"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+   "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-12T17:27:55Z",
+   "id": "s-ee664cb865",
+   "items": [
+    "9502c0b10740"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "OpenAI reportedly sees major revenue slowdown",
+   "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-12T17:24:57Z",
+   "id": "s-f34af1f34e",
+   "items": [
+    "24c6acd41311"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "OpenAI’s new water and power numbers are missing the big picture",
+   "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-12T12:00:00Z",
+   "id": "s-5381b93a84",
+   "items": [
+    "84d096498700"
+   ],
+   "last_seen": "2026-12-13T03:12:40Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "AI fan films have none of their low-budget predecessors’ human charm",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman"
+  },
+  {
+   "domains": [
     "ycombinator.com"
    ],
    "first_published": "2026-12-12T10:19:00Z",
@@ -15374,626 +15574,6 @@
    ],
    "title": "Nvidia lập nhóm tình báo truy vết chip AI",
    "url": "https://vnexpress.net/nvidia-lap-nhom-tinh-bao-truy-vet-chip-ai-5152839.html"
-  },
-  {
-   "domains": [
-    "stanford.edu"
-   ],
-   "first_published": "2026-12-06T02:30:00Z",
-   "id": "s-58b91e16b6",
-   "items": [
-    "9a93781c8ca2"
-   ],
-   "last_seen": "2026-12-06T10:46:34Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
-   "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-06T02:20:33Z",
-   "id": "s-96630a7f58",
-   "items": [
-    "2712536c104d"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Motn 2.0",
-   "url": "https://www.producthunt.com/products/motn-ai"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-06T01:17:42Z",
-   "id": "s-d61abb5450",
-   "items": [
-    "237daf5d852d"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.73.0-nightly.20261206.g8ba1fdb29",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261206.g8ba1fdb29"
-  },
-  {
-   "domains": [
-    "bsky.app"
-   ],
-   "first_published": "2026-12-06T00:55:53Z",
-   "id": "s-875ef9741d",
-   "items": [
-    "2a4ed2c36933"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o",
-   "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d"
-  },
-  {
-   "domains": [
-    "hatchery.build"
-   ],
-   "first_published": "2026-12-06T00:06:28Z",
-   "id": "s-25ccf90f4c",
-   "items": [
-    "36849f99a074"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "The bitter lesson for agent memory",
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-  },
-  {
-   "domains": [
-    "github.io"
-   ],
-   "first_published": "2026-12-06T00:06:27Z",
-   "id": "s-9c5bc6e007",
-   "items": [
-    "3a2a3965dc4c"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-   "url": "https://ghollbeck.github.io/claude-coke-blog/"
-  },
-  {
-   "domains": [
-    "oleksgorpynich.com"
-   ],
-   "first_published": "2026-12-05T23:13:03Z",
-   "id": "s-4067f4c792",
-   "items": [
-    "6cb99989f752"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "I gave Claude a $100 drone and some instructions",
-   "url": "https://oleksgorpynich.com/blog/claude-drone"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-05T22:46:47Z",
-   "id": "s-a4b9dcbbca",
-   "items": [
-    "665a96e0c000"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party"
-  },
-  {
-   "domains": [
-    "roboticscenter.ai"
-   ],
-   "first_published": "2026-12-05T22:28:18Z",
-   "id": "s-f93ef65114",
-   "items": [
-    "b8f24a0c5149"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "\"I Know Better Than You\": Evaluating Silent Instruction Overrides – 15 Models",
-   "url": "https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612"
-  },
-  {
-   "domains": [
-    "d20bench.com"
-   ],
-   "first_published": "2026-12-05T21:38:56Z",
-   "id": "s-8dd0101042",
-   "items": [
-    "fe15592423c3"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
-   "url": "https://d20bench.com"
-  },
-  {
-   "domains": [
-    "latinamericanpost.com"
-   ],
-   "first_published": "2026-12-05T21:20:56Z",
-   "id": "s-94cee7c058",
-   "items": [
-    "f6b73f2c3559"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
-   "url": "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-05T20:52:00Z",
-   "id": "s-830a3bc4de",
-   "items": [
-    "cd956d45efe0"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "All-Attention Transformer",
-   "url": "https://arxiv.org/abs/1907.01470"
-  },
-  {
-   "domains": [
-    "lesswrong.com"
-   ],
-   "first_published": "2026-12-05T20:43:01Z",
-   "id": "s-3cf354dfaa",
-   "items": [
-    "4d0ece739994"
-   ],
-   "last_seen": "2026-12-06T02:12:42Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic is not living up to its ideals",
-   "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-05T20:22:40Z",
-   "id": "s-4e3a8ed43e",
-   "items": [
-    "7e6b9e971dbd"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
-   "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-05T19:49:32Z",
-   "id": "s-f2480000c2",
-   "items": [
-    "01a7ff93e098"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-05T19:25:34Z",
-   "id": "s-f03c39c200",
-   "items": [
-    "bd6c1c1a35e4"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Le loup Intermarché fait son grand retour : où écouter la chanson de la nouvelle publicité ?",
-   "url": "https://www.numerama.com/pop-culture/2393043-le-loup-intermarche-fait-son-grand-retour-ou-ecouter-la-chanson-de-la-nouvelle-publicite.html"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-05T19:00:00Z",
-   "id": "s-0cb99fe76a",
-   "items": [
-    "5ca84f9b4cd0"
-   ],
-   "last_seen": "2026-12-06T19:08:52Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "AI thời tiết giúp trung tâm dữ liệu Trung Quốc giảm chi phí điện",
-   "url": "https://vnexpress.net/ai-thoi-tiet-giup-trung-tam-du-lieu-trung-quoc-giam-chi-phi-dien-5151605.html"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-05T18:51:03Z",
-   "id": "s-7a276583ac",
-   "items": [
-    "c2a19b5df848"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
-   "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-05T17:38:00Z",
-   "id": "s-fb91c0a4d8",
-   "items": [
-    "1fd89a1f3573"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "10 KI-Prinzipien: Tech-Konzerne geloben bei König Charles menschliche Kontrolle",
-   "url": "https://www.heise.de/news/10-KI-Prinzipien-Tech-Konzerne-geloben-bei-Koenig-Charles-menschliche-Kontrolle-11550792.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "anthropic.com"
-   ],
-   "first_published": "2026-12-05T17:22:31Z",
-   "id": "s-819f28e69b",
-   "items": [
-    "e8cf9e1cc563"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography"
-  },
-  {
-   "domains": [
-    "xda-developers.com"
-   ],
-   "first_published": "2026-12-05T17:04:27Z",
-   "id": "s-49b8435889",
-   "items": [
-    "51fded687247"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning",
-   "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-05T17:00:00Z",
-   "id": "s-065b33371a",
-   "items": [
-    "0a9f22c41b0a"
-   ],
-   "last_seen": "2026-12-06T19:08:52Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "Lính robot tác chiến cùng bầy sói máy",
-   "url": "https://vnexpress.net/linh-robot-tac-chien-cung-bay-soi-may-5152521.html"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-05T16:45:11Z",
-   "id": "s-7a8762607f",
-   "items": [
-    "d9c5c9ee4e68"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Jensen Huang does not recall",
-   "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
-  },
-  {
-   "domains": [
-    "mistral.ai"
-   ],
-   "first_published": "2026-12-05T15:38:36Z",
-   "id": "s-5e0b8e7384",
-   "items": [
-    "d5a232def9b3"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mistral Vibe: The coding agent for chonky codebases",
-   "url": "https://mistral.ai/products/vibe/"
-  },
-  {
-   "domains": [
-    "ctvnews.ca"
-   ],
-   "first_published": "2026-12-05T15:34:07Z",
-   "id": "s-817d02069a",
-   "items": [
-    "cd0bd7bbfd4d"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
-   "url": "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-05T15:00:00Z",
-   "id": "s-eb0fa71185",
-   "items": [
-    "bb26ca93bf20"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
-   "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-05T14:41:55Z",
-   "id": "s-42f748cf32",
-   "items": [
-    "129c8b18e4e8"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
-   "url": "https://github.com/haschka/qe"
-  },
-  {
-   "domains": [
-    "sagepub.com"
-   ],
-   "first_published": "2026-12-05T14:23:49Z",
-   "id": "s-efc461748e",
-   "items": [
-    "7df01ceebb3e"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
-   "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-05T14:03:00Z",
-   "id": "s-1e3c386edf",
-   "items": [
-    "92c855d4812b"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Avec l’IA, votre argent va se mettre à parler : qui garantira la justesse de ses données ?",
-   "url": "https://www.numerama.com/tech/2388561-avec-lia-votre-argent-va-se-mettre-a-parler-qui-garantira-la-justesse-de-ses-donnees.html"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-05T13:06:08Z",
-   "id": "s-fde640dfb2",
-   "items": [
-    "5cd4f5c9077c"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI mcpfs: MCP Filesystem Tools",
-   "url": "https://github.com/openai/mcpfs"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-05T12:25:26Z",
-   "id": "s-97e5681464",
-   "items": [
-    "3ebdfcfa0f32"
-   ],
-   "last_seen": "2026-12-05T20:49:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Drop the FFN – A Column Attention Transformer for TinyStories",
-   "url": "https://github.com/jiaminres/drop-the-ffn"
   }
  ]
 }
