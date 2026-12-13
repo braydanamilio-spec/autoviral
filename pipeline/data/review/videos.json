@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:01:17Z",
+ "updated": "2026-12-13T02:01:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8965,6 +8965,35 @@
      }
     }
    }
+  },
+  {
+   "id": "prompt-writing.ja.v3",
+   "slug": "prompt-writing",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "指示が曖昧？3行足そう",
+   "stage": "draft_silent",
+   "script_sha": "31cd0ce255a60f26",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49054184373,
+    "since": "2026-12-13T02:01:57Z",
+    "sig": "21870a722fa1e000",
+    "sig_parts": {
+     "script": "31cd0ce255a60f26",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "31cd0ce255a60f26",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T02:01:57Z"
+    ]
+   },
+   "updated": "2026-12-13T02:01:57Z"
   }
  ]
 }
