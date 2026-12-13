@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T14:22:20Z",
+ "updated": "2026-12-13T14:22:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5935,20 +5935,41 @@
    "lang": "en",
    "kind": "short",
    "title": "AI gave me a job I never had",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c1d1a82693364729",
-   "run_id": "48420125184",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420125184",
+   "run_id": 49118211504,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49118211504",
    "artifact": "videos-ai-resume",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-13T14:22:22Z",
    "qc": {
     "pre": {
      "score": 97.1,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 97.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.99,
+      "pacing": 0.896
+     }
     }
-   }
+   },
+   "voiced_sha": "c1d1a82693364729",
+   "voiced_at": "2026-12-13T14:22:22Z"
   },
   {
    "id": "ai-for-excel.es.v3",
