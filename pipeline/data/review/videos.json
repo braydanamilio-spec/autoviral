@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:31:18Z",
+ "updated": "2026-12-13T01:31:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8656,6 +8656,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-email-writer.en",
+   "slug": "ai-email-writer",
+   "lang": "en",
+   "kind": "long",
+   "title": "Write a professional email with AI: 3 steps, 3 checks",
+   "stage": "draft_silent",
+   "script_sha": "fbf98e1aebdb5b60",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49051529572,
+    "since": "2026-12-13T01:31:29Z",
+    "sig": "37b52dce77c158aa",
+    "sig_parts": {
+     "script": "fbf98e1aebdb5b60",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fbf98e1aebdb5b60",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-13T01:31:29Z"
   }
  ]
 }
