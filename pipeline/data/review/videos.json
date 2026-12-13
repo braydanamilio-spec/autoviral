@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T13:50:04Z",
+ "updated": "2026-12-13T14:22:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5749,7 +5749,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "MCP là gì? 25 lần nối hay chỉ 10, và rủi ro trước khi cài",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3696b60df681c215",
    "pipe": {
     "voiced": [],
@@ -5774,7 +5774,7 @@
     "fails": 1,
     "updated": "2026-12-09T08:16:18Z"
    },
-   "updated": "2026-12-09T08:16:18Z",
+   "updated": "2026-12-13T14:22:17Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -5782,8 +5782,31 @@
      "pacing": 6.67,
      "run_id": "48255052958",
      "updated": "2026-12-09T08:14:57Z"
+    },
+    "post": {
+     "score": 93.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.965,
+      "loudness": 0.868,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.957,
+      "pacing": 0.843
+     }
     }
-   }
+   },
+   "run_id": 49118184527,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49118184527",
+   "voiced_sha": "3696b60df681c215",
+   "voiced_at": "2026-12-13T14:22:17Z"
   },
   {
    "id": "context-windows.fr.v3",
