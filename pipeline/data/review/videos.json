@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:08:07Z",
+ "updated": "2026-12-13T02:08:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9043,10 +9043,10 @@
    "lang": "vi.v3",
    "kind": "short",
    "title": "AI bịa mà vẫn tự tin: vì sao?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fbdcd3af8c2484e6",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49054199667,
     "since": "2026-12-13T02:02:07Z",
@@ -9058,13 +9058,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "fbdcd3af8c2484e6",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-13T02:02:07Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 90.1
+    },
+    "stored": false,
+    "store_since": "2026-12-13T02:08:09Z",
+    "updated": "2026-12-13T02:08:10Z"
    },
-   "updated": "2026-12-13T02:02:07Z"
+   "updated": "2026-12-13T02:08:10Z",
+   "voiced_sha": "fbdcd3af8c2484e6",
+   "voiced_at": "2026-12-13T02:08:10Z",
+   "run_id": "49054199667",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49054199667",
+   "artifact": "videos-hallucination",
+   "qc": {
+    "post": {
+     "score": 90.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.887,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.79,
+      "pacing": 0.807
+     }
+    }
+   }
   }
  ]
 }
