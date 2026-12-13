@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T00:38:41Z",
+ "updated": "2026-12-13T00:43:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1613,14 +1613,14 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Tokens, do texto ao dinheiro: quanto pesa o português e como cortar a conta da IA",
-   "stage": "draft_silent",
-   "script_sha": "2c60c98b2d010d0d",
+   "stage": "final_review",
+   "script_sha": "1be700e0055f4600",
    "pipe": {
     "voiced": [
      "2026-12-06T11:18:14Z",
      "2026-12-13T00:05:22Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49043695669,
     "since": "2026-12-13T00:05:22Z",
@@ -1636,12 +1636,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.7
+     "draft": 96.7,
+     "post": 92.8
     },
     "fails": 0,
-    "updated": "2026-12-12T01:38:54Z"
+    "updated": "2026-12-13T00:43:47Z",
+    "stored": true
    },
-   "updated": "2026-12-13T00:05:22Z",
+   "updated": "2026-12-13T00:43:47Z",
    "qc": {
     "draft": {
      "total": 66.4,
@@ -1649,8 +1651,32 @@
      "pacing": 7.27,
      "run_id": "48910848341",
      "updated": "2026-12-12T01:34:55Z"
+    },
+    "post": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.844,
+      "pacing": 0.927
+     }
     }
-   }
+   },
+   "voiced_sha": "1be700e0055f4600",
+   "voiced_at": "2026-12-13T00:43:47Z",
+   "run_id": "49043695669",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49043695669",
+   "artifact": "long-tokens-pt-BR"
   },
   {
    "id": "tokens.de",
