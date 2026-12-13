@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:01:10Z",
+ "updated": "2026-12-13T02:01:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8815,7 +8815,7 @@
    "stage": "draft_silent",
    "script_sha": "c83db6216caa2c59",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 49053167385,
     "since": "2026-12-13T01:50:13Z",
@@ -8827,13 +8827,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c83db6216caa2c59",
-    "reason": "",
+    "reason": "POST 88.1: on-screen text differs from the script (OCR): ['stray glyph \"prueba\\'esto\" at t=36.7']; [visual] 5/33 scenes are mostly empty cards (t=[4.5, 8.1, 22.4, 24.8, 30.7] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[4.5, 22.4, 24.8, 30.7] s; [visual] text smaller than 20 px at t=[36.7] s; [visual] OCR does not ",
     "alert": false,
     "voiced": [
      "2026-12-13T01:50:13Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 88.1
+    },
+    "fails": 1,
+    "updated": "2026-12-13T02:01:12Z"
    },
-   "updated": "2026-12-13T01:50:13Z"
+   "updated": "2026-12-13T02:01:12Z"
   },
   {
    "id": "prompt-writing.id.v3",
