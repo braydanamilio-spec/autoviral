@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:49:32Z",
+ "updated": "2026-12-13T01:50:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8790,6 +8790,35 @@
     "alert": false
    },
    "updated": "2026-12-13T01:44:23Z"
+  },
+  {
+   "id": "prompt-writing.es.v3",
+   "slug": "prompt-writing",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Prompt vago? Suma 3 líneas",
+   "stage": "draft_silent",
+   "script_sha": "c83db6216caa2c59",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49053167385,
+    "since": "2026-12-13T01:50:13Z",
+    "sig": "9d0905aee9d6e2a4",
+    "sig_parts": {
+     "script": "c83db6216caa2c59",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c83db6216caa2c59",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T01:50:13Z"
+    ]
+   },
+   "updated": "2026-12-13T01:50:13Z"
   }
  ]
 }
