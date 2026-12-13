@@ -1,7 +1,7 @@
-# Growth report 2026-12-12
+# Growth report 2026-12-13
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 51230 views, 46750 visits
+- Traffic (28d): 51910 views, 47430 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -30,19 +30,19 @@
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
-| n8n login | new_article | en/self-host-n8n-docker |
+| n8n workflows | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
 | claude code for beginners | new_article | en/what-is-an-api |
-| n8n workflows | new_article | en/self-host-n8n-docker |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
+| n8n login | new_article | en/self-host-n8n-docker |
 | ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
-| n8n node | new_article | en/self-host-n8n-docker |
-| chatgpt vs stockfish gothamchess | new_article | en/chatgpt-vs-claude-vs-gemini |
-| llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
 | mcp server in telugu | new_article | en/mcp-server-tutorial |
+| n8n node | new_article | en/self-host-n8n-docker |
+| llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
 | n8n nod | new_article | en/self-host-n8n-docker |
+| context window for chatgpt | new_article | en/what-is-mcp |
 
 ## Lowest scoring articles
 
