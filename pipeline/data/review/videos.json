@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:31:29Z",
+ "updated": "2026-12-13T01:36:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1323,7 +1323,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47590859095",
    "artifact": "long-prompt-writing-ja",
    "drafted_at": "2026-12-06T01:39:26Z",
-   "updated": "2026-12-13T01:04:45Z",
+   "updated": "2026-12-13T01:36:33Z",
    "qc": {
     "pre": {
      "score": 98.3,
@@ -1342,7 +1342,7 @@
     "voiced": [
      "2026-12-13T01:04:45Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 49049115432,
     "since": "2026-12-13T01:04:45Z",
@@ -1354,14 +1354,16 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "555a13f99e584a4d",
-    "reason": "",
+    "reason": "POST 93.4: pacing: picture static 7.2 s (> 5 s) at t=[301.4]; [visual] 2/56 scenes are mostly empty cards (t=[227.2, 302.7] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[70.1, 75.3, 86.0, 176.4, 182.2, 269.5, 302.7, 309.7, 382.4, 433.8] s; [visual] text smaller than 20 px at t=[325.9, 354.1] s; [visual] OCR does not",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.0
+     "draft": 96.0,
+     "post": 93.4
     },
-    "fails": 0,
-    "updated": "2026-12-13T01:03:05Z"
+    "fails": 1,
+    "updated": "2026-12-13T01:36:33Z",
+    "fail_kind": "visual"
    }
   },
   {
