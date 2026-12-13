@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:24:47Z",
+ "updated": "2026-12-13T01:29:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1165,13 +1165,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "कारगर प्रॉम्प्ट लिखना: एक ढाँचा और एक परीक्षण",
-   "stage": "draft_silent",
-   "script_sha": "e8ac284a4ff08d47",
-   "run_id": "47672624965",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672624965",
+   "stage": "final_review",
+   "script_sha": "83c81d0c158f9cb7",
+   "run_id": "49049098771",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49049098771",
    "artifact": "long-prompt-writing-hi",
    "drafted_at": "2026-12-06T16:52:27Z",
-   "updated": "2026-12-13T01:04:34Z",
+   "updated": "2026-12-13T01:29:51Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -1184,13 +1184,32 @@
      "pacing": 8.0,
      "run_id": "49046744290",
      "updated": "2026-12-13T00:57:14Z"
+    },
+    "post": {
+     "score": 96.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.986,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.89,
+      "pacing": 1.0
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-13T01:04:34Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49049098771,
     "since": "2026-12-13T01:04:34Z",
@@ -1206,11 +1225,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.2
+     "draft": 95.2,
+     "post": 96.5
     },
     "fails": 0,
-    "updated": "2026-12-13T01:03:02Z"
-   }
+    "updated": "2026-12-13T01:29:51Z",
+    "stored": true
+   },
+   "voiced_sha": "83c81d0c158f9cb7",
+   "voiced_at": "2026-12-13T01:29:51Z"
   },
   {
    "id": "prompt-writing.id",
