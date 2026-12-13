@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T14:23:02Z",
+ "updated": "2026-12-13T14:23:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6078,7 +6078,7 @@
    "lang": "en",
    "kind": "long",
    "title": "What is MCP? 25 hookups or 10, and the risk before you install",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5230bfc53acb9eed",
    "pipe": {
     "voiced": [],
@@ -6103,7 +6103,7 @@
     "fails": 1,
     "updated": "2026-12-10T00:36:02Z"
    },
-   "updated": "2026-12-10T00:36:02Z",
+   "updated": "2026-12-13T14:23:27Z",
    "qc": {
     "draft": {
      "total": 63.4,
@@ -6111,8 +6111,31 @@
      "pacing": 7.71,
      "run_id": "48436550934",
      "updated": "2026-12-10T00:32:41Z"
+    },
+    "post": {
+     "score": 89.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.752,
+      "pacing": 0.853
+     }
     }
-   }
+   },
+   "run_id": 49118224709,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49118224709",
+   "voiced_sha": "5230bfc53acb9eed",
+   "voiced_at": "2026-12-13T14:23:27Z"
   },
   {
    "id": "mcp.pt-BR",
