@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:50:35Z",
+ "updated": "2026-12-13T02:02:29Z",
  "limits_today": {
   "long": 9,
   "short": 9,
@@ -9,25 +9,25 @@
  "kinds": {
   "long": {
    "in_scope": 270,
-   "running": 3,
+   "running": 2,
    "passed_qc": 51,
    "stored": 51,
    "store_pending": 0,
-   "qc_failed": 28,
+   "qc_failed": 29,
    "blocked": 0,
    "scheduled": 25,
    "voiced_today": 9
   },
   "short": {
    "in_scope": 270,
-   "running": 3,
-   "passed_qc": 25,
+   "running": 4,
+   "passed_qc": 27,
    "stored": 25,
-   "store_pending": 0,
-   "qc_failed": 1,
+   "store_pending": 2,
+   "qc_failed": 2,
    "blocked": 0,
    "scheduled": 17,
-   "voiced_today": 3
+   "voiced_today": 7
   }
  }
 }
