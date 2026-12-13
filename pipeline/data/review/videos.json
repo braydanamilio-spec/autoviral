@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T03:08:37Z",
+ "updated": "2026-12-13T08:03:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9342,6 +9342,90 @@
       "visual": 0.92,
       "pacing": 0.787
      }
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.de.v3",
+   "slug": "ai-fact-check",
+   "lang": "de",
+   "kind": "short",
+   "title": "KI klingt sicher: stimmt es?",
+   "stage": "draft_silent",
+   "script_sha": "edfa06dd9e08a138",
+   "run_id": "49084632268",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084632268",
+   "artifact": "videos-ai-fact-check",
+   "drafted_at": "2026-12-13T08:03:14Z",
+   "updated": "2026-12-13T08:03:14Z",
+   "qc": {
+    "pre": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-glossary.fr.v3",
+   "slug": "ai-glossary",
+   "lang": "fr",
+   "kind": "short",
+   "title": "3 mots de l'IA qu'on confond",
+   "stage": "draft_silent",
+   "script_sha": "00643f60611604ae",
+   "run_id": "49084643091",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084643091",
+   "artifact": "videos-ai-glossary",
+   "drafted_at": "2026-12-13T08:03:14Z",
+   "updated": "2026-12-13T08:03:14Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-resume.pt-BR.v3",
+   "slug": "ai-resume",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA me deu um emprego que eu nunca tive",
+   "stage": "draft_silent",
+   "script_sha": "030e92ac1fd96a59",
+   "run_id": "49084654449",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084654449",
+   "artifact": "videos-ai-resume",
+   "drafted_at": "2026-12-13T08:03:14Z",
+   "updated": "2026-12-13T08:03:14Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-image-prompts.vi.v3",
+   "slug": "ai-image-prompts",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Ảnh AI lộn xộn: đổi một thứ",
+   "stage": "draft_silent",
+   "script_sha": "8e38d3c51b1091d5",
+   "run_id": "49084666178",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084666178",
+   "artifact": "videos-ai-image-prompts",
+   "drafted_at": "2026-12-13T08:03:15Z",
+   "updated": "2026-12-13T08:03:15Z",
+   "qc": {
+    "pre": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0
     }
    }
   }
