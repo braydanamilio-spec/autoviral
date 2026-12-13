@@ -1,0 +1,82 @@
+{
+ "id": "mcp.vi",
+ "slug": "mcp",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-13T14:23:02Z",
+ "social": {},
+ "url_slug": "mcp-la-gi-25-lan-noi-hay-chi",
+ "article_id": "video-mcp",
+ "post_url": "/vi/guides/mcp-la-gi-25-lan-noi-hay-chi/",
+ "run_id": 49118184527,
+ "qc": {
+  "post": {
+   "score": 93.7,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2246,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "ok": true,
+   "status": 200,
+   "final": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "title": "What is the Model Context Protocol (MCP)? - Model Context Protocol",
+   "verified": "2026-12-13"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "ok": true,
+   "status": 200,
+   "final": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+   "title": "Architecture overview - Model Context Protocol",
+   "verified": "2026-12-13"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "ok": true,
+   "status": 200,
+   "final": "https://modelcontextprotocol.io/specification/2026-07-28",
+   "title": "Specification - Model Context Protocol",
+   "verified": "2026-12-13"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "ok": true,
+   "status": 200,
+   "final": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "title": "Security Best Practices - Model Context Protocol",
+   "verified": "2026-12-13"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/news/model-context-protocol",
+   "title": "Introducing the Model Context Protocol \\ Anthropic",
+   "verified": "2026-12-13"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-13T14:23:02Z",
+   "state": "draft_post",
+   "note": "built from run 49118184527"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-13T14:23:02Z"
+}

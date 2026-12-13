@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T14:22:22Z",
+ "updated": "2026-12-13T14:23:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5774,7 +5774,7 @@
     "fails": 1,
     "updated": "2026-12-09T08:16:18Z"
    },
-   "updated": "2026-12-13T14:22:17Z",
+   "updated": "2026-12-13T14:23:02Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -5806,7 +5806,17 @@
    "run_id": 49118184527,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49118184527",
    "voiced_sha": "3696b60df681c215",
-   "voiced_at": "2026-12-13T14:22:17Z"
+   "voiced_at": "2026-12-13T14:22:17Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/mcp.vi",
+    "url": "/vi/guides/mcp-la-gi-25-lan-noi-hay-chi/",
+    "words": 2246,
+    "links_ok": 5,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-13T14:23:02Z"
+   }
   },
   {
    "id": "context-windows.fr.v3",
