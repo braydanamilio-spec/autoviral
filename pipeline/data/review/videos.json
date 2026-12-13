@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T14:22:17Z",
+ "updated": "2026-12-13T14:22:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5893,20 +5893,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Chaotisches KI-Bild: ändere eins",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "940f66454b33bb93",
-   "run_id": "48420101936",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420101936",
+   "run_id": 49118197855,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49118197855",
    "artifact": "videos-ai-image-prompts",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-13T14:22:20Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.975,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.993,
+      "pacing": 0.828
+     }
     }
-   }
+   },
+   "voiced_sha": "940f66454b33bb93",
+   "voiced_at": "2026-12-13T14:22:20Z"
   },
   {
    "id": "ai-resume.en.v3",
