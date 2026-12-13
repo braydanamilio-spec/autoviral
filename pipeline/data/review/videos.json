@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:08:18Z",
+ "updated": "2026-12-13T02:08:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9098,6 +9098,35 @@
      }
     }
    }
+  },
+  {
+   "id": "hallucination.es.v3",
+   "slug": "hallucination",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Por qué la IA inventa cosas?",
+   "stage": "draft_silent",
+   "script_sha": "c3089f4ea26b67f8",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49054786295,
+    "since": "2026-12-13T02:08:49Z",
+    "sig": "ff8946dad0199b9c",
+    "sig_parts": {
+     "script": "c3089f4ea26b67f8",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c3089f4ea26b67f8",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T02:08:49Z"
+    ]
+   },
+   "updated": "2026-12-13T02:08:49Z"
   }
  ]
 }
