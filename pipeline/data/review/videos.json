@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:17:16Z",
+ "updated": "2026-12-13T02:20:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5939,7 +5939,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49054232103",
    "artifact": "videos-hallucination",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-13T02:14:24Z",
+   "updated": "2026-12-13T02:20:37Z",
    "qc": {
     "pre": {
      "score": 97.4,
@@ -5967,7 +5967,7 @@
     }
    },
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 49054232103,
     "since": "2026-12-13T02:02:28Z",
@@ -5979,7 +5979,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "bcc326b3e97d4fb3",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-13T02:02:28Z"
@@ -5988,9 +5988,11 @@
     "scores": {
      "post": 95.2
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-13T02:14:23Z",
-    "updated": "2026-12-13T02:14:24Z"
+    "updated": "2026-12-13T02:20:37Z",
+    "store_at": "2026-12-13T02:20:36Z",
+    "store_note": "stored"
    },
    "voiced_sha": "bcc326b3e97d4fb3",
    "voiced_at": "2026-12-13T02:14:24Z"
