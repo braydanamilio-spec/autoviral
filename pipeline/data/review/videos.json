@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T02:08:49Z",
+ "updated": "2026-12-13T02:14:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5933,22 +5933,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "Pourquoi l'IA invente",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "bcc326b3e97d4fb3",
-   "run_id": "48420176461",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420176461",
+   "run_id": "49054232103",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49054232103",
    "artifact": "videos-hallucination",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-13T02:02:28Z",
+   "updated": "2026-12-13T02:14:24Z",
    "qc": {
     "pre": {
      "score": 97.4,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.925,
+      "pacing": 0.785
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49054232103,
     "since": "2026-12-13T02:02:28Z",
@@ -5960,12 +5979,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "bcc326b3e97d4fb3",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-13T02:02:28Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.2
+    },
+    "stored": false,
+    "store_since": "2026-12-13T02:14:23Z",
+    "updated": "2026-12-13T02:14:24Z"
+   },
+   "voiced_sha": "bcc326b3e97d4fb3",
+   "voiced_at": "2026-12-13T02:14:24Z"
   },
   {
    "id": "mcp.en",
