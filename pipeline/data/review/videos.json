@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T00:31:41Z",
+ "updated": "2026-12-13T00:36:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1818,13 +1818,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Tokens, del texto al dinero: por qué algunos idiomas cuestan más y cómo bajar tu factura de IA",
-   "stage": "draft_silent",
-   "script_sha": "4fa89a7253c5f75e",
+   "stage": "final_review",
+   "script_sha": "482b1646b1f6df7d",
    "pipe": {
     "voiced": [
      "2026-12-13T00:05:33Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49043714276,
     "since": "2026-12-13T00:05:33Z",
@@ -1840,12 +1840,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.1
+     "draft": 94.1,
+     "post": 96.6
     },
     "fails": 0,
-    "updated": "2026-12-12T01:56:51Z"
+    "updated": "2026-12-13T00:36:47Z",
+    "stored": true
    },
-   "updated": "2026-12-13T00:05:33Z",
+   "updated": "2026-12-13T00:36:47Z",
    "qc": {
     "draft": {
      "total": 64.8,
@@ -1853,8 +1855,32 @@
      "pacing": 8.0,
      "run_id": "48912245924",
      "updated": "2026-12-12T01:51:00Z"
+    },
+    "post": {
+     "score": 96.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.964,
+      "pacing": 0.989
+     }
     }
-   }
+   },
+   "voiced_sha": "482b1646b1f6df7d",
+   "voiced_at": "2026-12-13T00:36:47Z",
+   "run_id": "49043714276",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49043714276",
+   "artifact": "long-tokens-es"
   },
   {
    "id": "tokens.id",
