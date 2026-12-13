@@ -1,12 +1,12 @@
 {
  "stories": [
   {
-   "age_hours": 51.3,
+   "age_hours": 66.3,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
     "fit": 1.0,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 1.0,
     "trust": 0.95
    },
@@ -41,7 +41,7 @@
     "vercel"
    ],
    "priority": "normal",
-   "score": 76,
+   "score": 74,
    "sources": [
     "github-changelog",
     "heise-ki",
@@ -55,7 +55,7 @@
    "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   },
   {
-   "age_hours": 123.3,
+   "age_hours": 138.3,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -113,7 +113,7 @@
    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
   },
   {
-   "age_hours": 80.3,
+   "age_hours": 95.4,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -155,7 +155,7 @@
    "url": "https://claude.ai/explore"
   },
   {
-   "age_hours": 90.3,
+   "age_hours": 105.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -191,38 +191,7 @@
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
   },
   {
-   "age_hours": 1.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-13T01:28:47Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 0,
-   "id": "s-d2d334a528",
-   "items": [
-    "8a7e15203d54"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
-  },
-  {
-   "age_hours": 130.4,
+   "age_hours": 145.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -257,7 +226,39 @@
    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
   },
   {
-   "age_hours": 84.8,
+   "age_hours": 0.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-13T17:42:00Z",
+   "fit_hits": [
+    "agent",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-a143291eca",
+   "items": [
+    "e56ba85377e1"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "numerama"
+   ],
+   "title": "L’Ukraine abat un Geran-5 de front grâce à l’IA, Microsoft alerte sur le « neuralese », NemesIIS expose les serveurs Windows : on vous raconte la semaine Cyberguerre",
+   "url": "https://www.numerama.com/cyberguerre/2399589-lukraine-abat-un-geran-5-de-front-grace-a-lia-microsoft-alerte-sur-le-neuralese-nemesiis-expose-les-serveurs-windows-on-vous-raconte-la-semaine-cyberguerre.html"
+  },
+  {
+   "age_hours": 99.8,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -296,160 +297,162 @@
    "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
   },
   {
-   "age_hours": 7.0,
+   "age_hours": 8.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-13T10:03:00Z",
+   "fit_hits": [
+    "free",
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-6451f4f88d",
+   "items": [
+    "e4da6a70ba1d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Muse en France, Kit 5G pour Freebox et Mozart des maths – le récap tech de la semaine",
+   "url": "https://www.numerama.com/tech/2399639-muse-en-france-kit-5g-pour-freebox-et-mozart-des-maths-le-recap-tech-de-la-semaine.html"
+  },
+  {
+   "age_hours": 1.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.67,
+    "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.55
    },
-   "first_published": "2026-12-12T20:14:56Z",
+   "first_published": "2026-12-13T16:57:00Z",
    "fit_hits": [
-    "copilot"
+    "claude"
    ],
    "hn_points": 0,
-   "id": "s-edd0991a2d",
+   "id": "s-0135eca6d2",
    "items": [
-    "54d1879590b1"
+    "8755f088ac70"
    ],
    "n_sources": 1,
    "orgs": [
-    "github"
+    "heise"
    ],
    "priority": "skip",
    "score": 39,
    "sources": [
-    "github-changelog"
+    "heise-ki"
    ],
-   "title": "Decision models in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+   "title": "Kyiv 2027: Ukrainer baut Strategiespiel mit Claude Code",
+   "url": "https://www.heise.de/news/Bei-Kyiv-2027-verteidigt-man-die-ukrainische-Hauptstadt-Spiel-entstand-mit-KI-11558753.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 4.5,
+   "age_hours": 3.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-13T14:31:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-fbb25a8dca",
+   "items": [
+    "40eede422cb8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Ils piègent les agents IA en quête de nouvelles compétences : c’est quoi l’AgentBaiting ?",
+   "url": "https://www.numerama.com/cyberguerre/2399049-ils-piegent-les-agents-ia-en-quete-de-nouvelles-competences-cest-quoi-lagentbaiting.html"
+  },
+  {
+   "age_hours": 23.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.4,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-12T19:13:02Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-15f1b804cf",
+   "items": [
+    "bf72baba1a7c",
+    "17d036bb8e61"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "techcrunch",
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "techcrunch-ai",
+    "verge-ai"
+   ],
+   "title": "Researchers derailed AI cyberattacks with video games",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+  },
+  {
+   "age_hours": 3.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
     "freshness": 0.83,
-    "hn": 0.87,
+    "hn": 0.74,
     "trust": 0.6
    },
-   "first_published": "2026-12-12T22:48:46Z",
+   "first_published": "2026-12-13T14:26:20Z",
    "fit_hits": [],
-   "hn_points": 200,
-   "id": "s-9bb58167b7",
+   "hn_points": 100,
+   "id": "s-9b5140f983",
    "items": [
-    "53cf9278edc6"
+    "b994b56e4fe1"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 35,
    "sources": [
     "hn-top"
    ],
-   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
-   "url": "https://math.mit.edu/~drew/erh/"
-  },
-  {
-   "age_hours": 9.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-12T17:24:57Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-f34af1f34e",
-   "items": [
-    "24c6acd41311"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "OpenAI’s new water and power numbers are missing the big picture",
-   "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures"
-  },
-  {
-   "age_hours": 30.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-11T21:17:52Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-b68f8150c5",
-   "items": [
-    "c2fbff8463cb"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
-  },
-  {
-   "age_hours": 34.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-11T16:36:22Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 450,
-   "id": "s-ecd947f27e",
-   "items": [
-    "f5c0365feb0b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude suspected I was removing DRM from Kindle books (I own) & shut itself down",
-   "url": "https://twitter.com/jcenters/status/2131159012800626885"
+   "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+   "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
   }
  ]
 }
