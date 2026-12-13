@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T01:50:24Z",
+ "updated": "2026-12-13T01:50:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8848,6 +8848,35 @@
     ]
    },
    "updated": "2026-12-13T01:50:24Z"
+  },
+  {
+   "id": "prompt-writing.hi.v3",
+   "slug": "prompt-writing",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "अस्पष्ट प्रॉम्प्ट? 3 पंक्तियाँ जोड़ें",
+   "stage": "draft_silent",
+   "script_sha": "6c600a2d5eaebd00",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49053201222,
+    "since": "2026-12-13T01:50:34Z",
+    "sig": "8db7024e46dc7997",
+    "sig_parts": {
+     "script": "6c600a2d5eaebd00",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "6c600a2d5eaebd00",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-13T01:50:34Z"
+    ]
+   },
+   "updated": "2026-12-13T01:50:34Z"
   }
  ]
 }
