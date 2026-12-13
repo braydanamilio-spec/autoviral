@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-13T14:23:27Z",
+ "updated": "2026-12-13T22:53:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2317,7 +2317,7 @@
    "kind": "short",
    "title": "Vì sao chat AI càng dài càng tệ",
    "stage": "draft_silent",
-   "script_sha": "c8c5f67f156fb955",
+   "script_sha": "8d9b32df41f0ee5d",
    "pipe": {
     "state": "qc_failed",
     "step": "voice",
@@ -2346,7 +2346,18 @@
     },
     "fail_kind": "visual"
    },
-   "updated": "2026-12-08T05:58:11Z"
+   "updated": "2026-12-13T22:53:47Z",
+   "run_id": "49174919060",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174919060",
+   "artifact": "videos-context-windows",
+   "drafted_at": "2026-12-13T22:53:47Z",
+   "qc": {
+    "pre": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0
+    }
+   }
   },
   {
    "id": "context-windows.en.v3",
@@ -9522,6 +9533,69 @@
    "qc": {
     "pre": {
      "score": 95.7,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-for-excel.de.v3",
+   "slug": "ai-for-excel",
+   "lang": "de",
+   "kind": "short",
+   "title": "Die KI-Summe: stimmt sie?",
+   "stage": "draft_silent",
+   "script_sha": "86b0afa436a589c2",
+   "run_id": "49174872424",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174872424",
+   "artifact": "videos-ai-for-excel",
+   "drafted_at": "2026-12-13T22:53:47Z",
+   "updated": "2026-12-13T22:53:47Z",
+   "qc": {
+    "pre": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-resume.fr.v3",
+   "slug": "ai-resume",
+   "lang": "fr",
+   "kind": "short",
+   "title": "L'IA m'a donné un poste que je n'ai jamais eu",
+   "stage": "draft_silent",
+   "script_sha": "065814ac57dec949",
+   "run_id": "49174886352",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174886352",
+   "artifact": "videos-ai-resume",
+   "drafted_at": "2026-12-13T22:53:47Z",
+   "updated": "2026-12-13T22:53:47Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "local-llm-intro.pt-BR.v3",
+   "slug": "local-llm-intro",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Dá para a IA conversar sem Wi-Fi?",
+   "stage": "draft_silent",
+   "script_sha": "76304ee07afb75e0",
+   "run_id": "49174902965",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174902965",
+   "artifact": "videos-local-llm-intro",
+   "drafted_at": "2026-12-13T22:53:47Z",
+   "updated": "2026-12-13T22:53:47Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
      "pass": true,
      "critical": 0
     }
