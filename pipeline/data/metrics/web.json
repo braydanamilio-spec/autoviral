@@ -54,44 +54,19 @@
    "d": "2026-12-12",
    "views": 400,
    "visits": 400
+  },
+  {
+   "d": "2026-12-13",
+   "views": 110,
+   "visits": 110
   }
  ],
- "generated_at": "2026-12-13T00:02:37Z",
+ "generated_at": "2026-12-13T13:22:55Z",
  "hourly_48h": [
   {
-   "t": "2026-12-11T00:00:00Z",
-   "views": 133,
-   "visits": 133
-  },
-  {
-   "t": "2026-12-11T01:00:00Z",
-   "views": 62,
-   "visits": 62
-  },
-  {
-   "t": "2026-12-11T04:00:00Z",
-   "views": 3,
-   "visits": 1
-  },
-  {
-   "t": "2026-12-11T05:00:00Z",
-   "views": 567,
-   "visits": 566
-  },
-  {
-   "t": "2026-12-11T08:00:00Z",
+   "t": "2026-12-11T13:00:00Z",
    "views": 1,
    "visits": 1
-  },
-  {
-   "t": "2026-12-11T11:00:00Z",
-   "views": 2,
-   "visits": 0
-  },
-  {
-   "t": "2026-12-11T13:00:00Z",
-   "views": 2,
-   "visits": 2
   },
   {
    "t": "2026-12-11T15:00:00Z",
@@ -152,10 +127,40 @@
    "t": "2026-12-12T21:00:00Z",
    "views": 1,
    "visits": 1
+  },
+  {
+   "t": "2026-12-13T06:00:00Z",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "t": "2026-12-13T08:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-13T10:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-13T11:00:00Z",
+   "views": 11,
+   "visits": 11
+  },
+  {
+   "t": "2026-12-13T12:00:00Z",
+   "views": 25,
+   "visits": 25
+  },
+  {
+   "t": "2026-12-13T13:00:00Z",
+   "views": 8,
+   "visits": 8
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-13T00:02:37Z",
+ "last_ok_at": "2026-12-13T13:22:55Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
@@ -172,8 +177,8 @@
    "browsers": [
     {
      "name": "Chrome",
-     "views": 19390,
-     "visits": 19200
+     "views": 19420,
+     "visits": 19230
     },
     {
      "name": "Safari",
@@ -197,8 +202,8 @@
     },
     {
      "name": "Unknown",
-     "views": 30,
-     "visits": 30
+     "views": 110,
+     "visits": 110
     },
     {
      "name": "Firefox",
@@ -209,8 +214,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 46040,
-     "visits": 46040
+     "views": 46060,
+     "visits": 46060
     },
     {
      "name": "VN",
@@ -221,6 +226,11 @@
      "name": "CA",
      "views": 290,
      "visits": 290
+    },
+    {
+     "name": "CN",
+     "views": 90,
+     "visits": 90
     },
     {
      "name": "NL",
@@ -246,8 +256,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 40890,
-     "visits": 37750
+     "views": 41000,
+     "visits": 37860
     },
     {
      "name": "mobile",
@@ -263,8 +273,8 @@
     },
     {
      "name": "Windows",
-     "views": 10330,
-     "visits": 10290
+     "views": 10360,
+     "visits": 10320
     },
     {
      "name": "Android",
@@ -277,14 +287,14 @@
      "visits": 130
     },
     {
+     "name": "Unknown",
+     "views": 110,
+     "visits": 110
+    },
+    {
      "name": "Linux",
      "views": 70,
      "visits": 70
-    },
-    {
-     "name": "Unknown",
-     "views": 30,
-     "visits": 30
     }
    ],
    "pages": [
@@ -344,6 +354,11 @@
      "visits": 670
     },
     {
+     "path": "/apps/ai-token-counter/",
+     "views": 630,
+     "visits": 620
+    },
+    {
      "path": "/ar/guides/wukala-al-dhaka-al-istinai/",
      "views": 630,
      "visits": 630
@@ -352,11 +367,6 @@
      "path": "/vi/apps/",
      "views": 630,
      "visits": 570
-    },
-    {
-     "path": "/apps/ai-token-counter/",
-     "views": 630,
-     "visits": 620
     },
     {
      "path": "/vi/guides/",
@@ -404,21 +414,21 @@
      "visits": 180
     },
     {
-     "path": "/hi/guides/ai-agents-kya-hain/",
-     "views": 220,
-     "visits": 190
-    },
-    {
      "path": "/guides/ai-hallucinations-explained/",
      "views": 220,
      "visits": 220
+    },
+    {
+     "path": "/hi/guides/ai-agents-kya-hain/",
+     "views": 220,
+     "visits": 190
     }
    ],
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 46510,
-     "visits": 46510
+     "views": 46600,
+     "visits": 46600
     },
     {
      "name": "aistepguide.com",
@@ -429,17 +439,22 @@
      "name": "www.google.com",
      "views": 240,
      "visits": 240
+    },
+    {
+     "name": "www.facebook.com",
+     "views": 20,
+     "visits": 20
     }
    ],
-   "views": 51230,
-   "visits": 46750
+   "views": 51340,
+   "visits": 46860
   },
   "28": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 19390,
-     "visits": 19200
+     "views": 19420,
+     "visits": 19230
     },
     {
      "name": "Safari",
@@ -463,8 +478,8 @@
     },
     {
      "name": "Unknown",
-     "views": 30,
-     "visits": 30
+     "views": 110,
+     "visits": 110
     },
     {
      "name": "Firefox",
@@ -475,8 +490,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 46040,
-     "visits": 46040
+     "views": 46060,
+     "visits": 46060
     },
     {
      "name": "VN",
@@ -487,6 +502,11 @@
      "name": "CA",
      "views": 290,
      "visits": 290
+    },
+    {
+     "name": "CN",
+     "views": 90,
+     "visits": 90
     },
     {
      "name": "NL",
@@ -512,8 +532,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 40890,
-     "visits": 37750
+     "views": 41000,
+     "visits": 37860
     },
     {
      "name": "mobile",
@@ -529,8 +549,8 @@
     },
     {
      "name": "Windows",
-     "views": 10330,
-     "visits": 10290
+     "views": 10360,
+     "visits": 10320
     },
     {
      "name": "Android",
@@ -543,14 +563,14 @@
      "visits": 130
     },
     {
+     "name": "Unknown",
+     "views": 110,
+     "visits": 110
+    },
+    {
      "name": "Linux",
      "views": 70,
      "visits": 70
-    },
-    {
-     "name": "Unknown",
-     "views": 30,
-     "visits": 30
     }
    ],
    "pages": [
@@ -683,8 +703,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 46510,
-     "visits": 46510
+     "views": 46600,
+     "visits": 46600
     },
     {
      "name": "aistepguide.com",
@@ -695,17 +715,22 @@
      "name": "www.google.com",
      "views": 240,
      "visits": 240
+    },
+    {
+     "name": "www.facebook.com",
+     "views": 20,
+     "visits": 20
     }
    ],
-   "views": 51230,
-   "visits": 46750
+   "views": 51340,
+   "visits": 46860
   },
   "90": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 19390,
-     "visits": 19200
+     "views": 19420,
+     "visits": 19230
     },
     {
      "name": "Safari",
@@ -729,8 +754,8 @@
     },
     {
      "name": "Unknown",
-     "views": 30,
-     "visits": 30
+     "views": 110,
+     "visits": 110
     },
     {
      "name": "Firefox",
@@ -741,8 +766,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 46040,
-     "visits": 46040
+     "views": 46060,
+     "visits": 46060
     },
     {
      "name": "VN",
@@ -753,6 +778,11 @@
      "name": "CA",
      "views": 290,
      "visits": 290
+    },
+    {
+     "name": "CN",
+     "views": 90,
+     "visits": 90
     },
     {
      "name": "NL",
@@ -778,8 +808,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 40890,
-     "visits": 37750
+     "views": 41000,
+     "visits": 37860
     },
     {
      "name": "mobile",
@@ -795,8 +825,8 @@
     },
     {
      "name": "Windows",
-     "views": 10330,
-     "visits": 10290
+     "views": 10360,
+     "visits": 10320
     },
     {
      "name": "Android",
@@ -809,14 +839,14 @@
      "visits": 130
     },
     {
+     "name": "Unknown",
+     "views": 110,
+     "visits": 110
+    },
+    {
      "name": "Linux",
      "views": 70,
      "visits": 70
-    },
-    {
-     "name": "Unknown",
-     "views": 30,
-     "visits": 30
     }
    ],
    "pages": [
@@ -949,8 +979,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 46510,
-     "visits": 46510
+     "views": 46600,
+     "visits": 46600
     },
     {
      "name": "aistepguide.com",
@@ -961,10 +991,15 @@
      "name": "www.google.com",
      "views": 240,
      "visits": 240
+    },
+    {
+     "name": "www.facebook.com",
+     "views": 20,
+     "visits": 20
     }
    ],
-   "views": 51230,
-   "visits": 46750
+   "views": 51340,
+   "visits": 46860
   }
  }
 }
