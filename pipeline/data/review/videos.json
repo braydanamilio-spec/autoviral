@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:59:51Z",
+ "updated": "2026-12-14T02:05:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10258,10 +10258,10 @@
    "lang": "pt-BR.v3",
    "kind": "short",
    "title": "MCP: leia antes de instalar",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "49a019aab2c1ace8",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49194018017,
     "since": "2026-12-14T01:47:32Z",
@@ -10273,13 +10273,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "49a019aab2c1ace8",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-14T01:47:32Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.2
+    },
+    "stored": false,
+    "store_since": "2026-12-14T02:05:23Z",
+    "updated": "2026-12-14T02:05:23Z"
    },
-   "updated": "2026-12-14T01:47:32Z"
+   "updated": "2026-12-14T02:05:23Z",
+   "voiced_sha": "49a019aab2c1ace8",
+   "voiced_at": "2026-12-14T02:05:23Z",
+   "run_id": "49194018017",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49194018017",
+   "artifact": "videos-mcp",
+   "qc": {
+    "post": {
+     "score": 95.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.905,
+      "pacing": 0.855
+     }
+    }
+   }
   },
   {
    "id": "mcp.de.v3",
