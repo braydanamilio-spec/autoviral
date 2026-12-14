@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:46:54Z",
+ "updated": "2026-12-14T01:47:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10174,6 +10174,35 @@
     ]
    },
    "updated": "2026-12-14T01:41:03Z"
+  },
+  {
+   "id": "mcp.pt-BR.v3",
+   "slug": "mcp",
+   "lang": "pt-BR.v3",
+   "kind": "short",
+   "title": "MCP: leia antes de instalar",
+   "stage": "draft_silent",
+   "script_sha": "49a019aab2c1ace8",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49194018017,
+    "since": "2026-12-14T01:47:32Z",
+    "sig": "2ad5b1ed560e0c0c",
+    "sig_parts": {
+     "script": "49a019aab2c1ace8",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "49a019aab2c1ace8",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-14T01:47:32Z"
+    ]
+   },
+   "updated": "2026-12-14T01:47:32Z"
   }
  ]
 }
