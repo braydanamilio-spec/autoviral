@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:29:14Z",
+ "updated": "2026-12-14T01:29:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9890,6 +9890,35 @@
     "alert": false
    },
    "updated": "2026-12-14T01:24:08Z"
+  },
+  {
+   "id": "hallucination.hi.v3",
+   "slug": "hallucination",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI मनगढ़ंत बातें क्यों बताता है",
+   "stage": "draft_silent",
+   "script_sha": "bd59db680bde2aad",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49192046580,
+    "since": "2026-12-14T01:29:42Z",
+    "sig": "98beb1e12eed41c9",
+    "sig_parts": {
+     "script": "bd59db680bde2aad",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "bd59db680bde2aad",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-14T01:29:42Z"
+    ]
+   },
+   "updated": "2026-12-14T01:29:42Z"
   }
  ]
 }
