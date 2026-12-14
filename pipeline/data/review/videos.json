@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:34:51Z",
+ "updated": "2026-12-14T01:35:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9960,6 +9960,35 @@
     ]
    },
    "updated": "2026-12-14T01:29:42Z"
+  },
+  {
+   "id": "hallucination.ja.v3",
+   "slug": "hallucination",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIはなぜ作り話をする？",
+   "stage": "draft_silent",
+   "script_sha": "c9097b52d40be6d1",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49192678419,
+    "since": "2026-12-14T01:35:19Z",
+    "sig": "b569aa3e3b9ee348",
+    "sig_parts": {
+     "script": "c9097b52d40be6d1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c9097b52d40be6d1",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-14T01:35:19Z"
+    ]
+   },
+   "updated": "2026-12-14T01:35:19Z"
   }
  ]
 }
