@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:29:42Z",
+ "updated": "2026-12-14T01:29:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9862,7 +9862,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-14T01:18:13Z"
+   "updated": "2026-12-14T01:18:13Z",
+   "qc": {
+    "draft": {
+     "total": 69.1,
+     "visual": 26.52,
+     "pacing": 8.0,
+     "run_id": "49190780452",
+     "updated": "2026-12-14T01:29:57Z"
+    }
+   }
   },
   {
    "id": "ai-resume.vi",
