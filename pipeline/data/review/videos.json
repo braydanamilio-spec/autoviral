@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:23:18Z",
+ "updated": "2026-12-14T01:24:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9848,6 +9848,33 @@
     "alert": false
    },
    "updated": "2026-12-14T01:18:13Z"
+  },
+  {
+   "id": "ai-resume.vi",
+   "slug": "ai-resume",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Viết CV với AI một cách trung thực",
+   "stage": "draft_silent",
+   "script_sha": "dfa25742794edbe1",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49191443085,
+    "since": "2026-12-14T01:24:08Z",
+    "sig": "9eaa4471312d4dbe",
+    "sig_parts": {
+     "script": "dfa25742794edbe1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "dfa25742794edbe1",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-14T01:24:08Z"
   }
  ]
 }
