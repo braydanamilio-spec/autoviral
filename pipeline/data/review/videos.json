@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:23:59Z",
+ "updated": "2026-12-14T06:24:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6834,7 +6834,7 @@
    "lang": "en",
    "kind": "long",
    "title": "Can one email command your AI? Prompt injection and the lethal trifecta",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d2f9f47baa91dd3a",
    "pipe": {
     "voiced": [],
@@ -6859,7 +6859,7 @@
     "fails": 1,
     "updated": "2026-12-10T03:58:10Z"
    },
-   "updated": "2026-12-10T03:58:10Z",
+   "updated": "2026-12-14T06:24:03Z",
    "qc": {
     "draft": {
      "total": 59.1,
@@ -6867,8 +6867,31 @@
      "pacing": 5.57,
      "run_id": "48465474644",
      "updated": "2026-12-10T03:55:46Z"
+    },
+    "post": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.785,
+      "pacing": 0.87
+     }
     }
-   }
+   },
+   "run_id": 49223141875,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223141875",
+   "voiced_sha": "d2f9f47baa91dd3a",
+   "voiced_at": "2026-12-14T06:24:03Z"
   },
   {
    "id": "prompt-injection.pt-BR",
