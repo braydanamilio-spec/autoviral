@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:40:10Z",
+ "updated": "2026-12-14T08:40:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10689,6 +10689,90 @@
       "visual": 0.957,
       "pacing": 0.75
      }
+    }
+   }
+  },
+  {
+   "id": "claude-md-memory.de.v3",
+   "slug": "claude-md-memory",
+   "lang": "de",
+   "kind": "short",
+   "title": "KI bricht deine Regel: Notiz oder Schloss?",
+   "stage": "draft_silent",
+   "script_sha": "31a10153f06dcd47",
+   "run_id": "49245751481",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49245751481",
+   "artifact": "videos-claude-md-memory",
+   "drafted_at": "2026-12-14T08:40:31Z",
+   "updated": "2026-12-14T08:40:31Z",
+   "qc": {
+    "pre": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "local-llm-intro.fr.v3",
+   "slug": "local-llm-intro",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Une IA peut-elle discuter sans Wi-Fi ?",
+   "stage": "draft_silent",
+   "script_sha": "0c715555b7463ea3",
+   "run_id": "49245774081",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49245774081",
+   "artifact": "videos-local-llm-intro",
+   "drafted_at": "2026-12-14T08:40:31Z",
+   "updated": "2026-12-14T08:40:31Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "deepfake-spotting.pt-BR.v3",
+   "slug": "deepfake-spotting",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Vídeo real ou falso? Veja a origem primeiro",
+   "stage": "draft_silent",
+   "script_sha": "9e32854749680a2d",
+   "run_id": "49245797812",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49245797812",
+   "artifact": "videos-deepfake-spotting",
+   "drafted_at": "2026-12-14T08:40:31Z",
+   "updated": "2026-12-14T08:40:31Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-privacy-checklist.de.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "de",
+   "kind": "short",
+   "title": "Was darf in einen Chatbot?",
+   "stage": "draft_silent",
+   "script_sha": "4aec18da293958fb",
+   "run_id": "49245819818",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49245819818",
+   "artifact": "videos-ai-privacy-checklist",
+   "drafted_at": "2026-12-14T08:40:31Z",
+   "updated": "2026-12-14T08:40:31Z",
+   "qc": {
+    "pre": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0
     }
    }
   }
