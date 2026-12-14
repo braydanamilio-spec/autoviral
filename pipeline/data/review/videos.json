@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T00:33:27Z",
+ "updated": "2026-12-14T00:34:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5650,13 +5650,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "AI मनगढ़ंत बातें पक्के लहजे में क्यों बताता है (और 4 उपाय)",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "911fb00119812e6e",
    "pipe": {
     "voiced": [
      "2026-12-14T00:04:46Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49182584187,
     "since": "2026-12-14T00:04:46Z",
@@ -5672,12 +5672,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.8
+     "draft": 96.8,
+     "post": 95.2
     },
     "fails": 0,
-    "updated": "2026-12-13T01:49:32Z"
+    "updated": "2026-12-14T00:34:22Z",
+    "stored": true
    },
-   "updated": "2026-12-14T00:04:46Z",
+   "updated": "2026-12-14T00:34:22Z",
    "qc": {
     "draft": {
      "total": 66.4,
@@ -5685,8 +5687,32 @@
      "pacing": 8.0,
      "run_id": "49051512727",
      "updated": "2026-12-13T01:47:52Z"
+    },
+    "post": {
+     "score": 95.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.941,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.927,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "911fb00119812e6e",
+   "voiced_at": "2026-12-14T00:34:22Z",
+   "run_id": "49182584187",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49182584187",
+   "artifact": "long-hallucination-hi"
   },
   {
    "id": "hallucination.ja",
