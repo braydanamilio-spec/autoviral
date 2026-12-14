@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:46:49Z",
+ "updated": "2026-12-14T01:46:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10028,10 +10028,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIはなぜ作り話をする？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c9097b52d40be6d1",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49192678419,
     "since": "2026-12-14T01:35:19Z",
@@ -10043,13 +10043,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c9097b52d40be6d1",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-14T01:35:19Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 85.1
+    },
+    "stored": false,
+    "store_since": "2026-12-14T01:46:51Z",
+    "updated": "2026-12-14T01:46:52Z"
    },
-   "updated": "2026-12-14T01:35:19Z"
+   "updated": "2026-12-14T01:46:52Z",
+   "voiced_sha": "c9097b52d40be6d1",
+   "voiced_at": "2026-12-14T01:46:52Z",
+   "run_id": "49192678419",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49192678419",
+   "artifact": "videos-hallucination",
+   "qc": {
+    "post": {
+     "score": 85.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.857,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.722,
+      "pacing": 0.674
+     }
+    }
+   }
   },
   {
    "id": "mcp.vi.v3",
