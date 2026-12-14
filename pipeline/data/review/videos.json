@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:24:52Z",
+ "updated": "2026-12-14T06:25:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6869,7 +6869,7 @@
     "fails": 1,
     "updated": "2026-12-10T03:58:10Z"
    },
-   "updated": "2026-12-14T06:24:03Z",
+   "updated": "2026-12-14T06:25:48Z",
    "qc": {
     "draft": {
      "total": 59.1,
@@ -6901,7 +6901,17 @@
    "run_id": 49223141875,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223141875",
    "voiced_sha": "d2f9f47baa91dd3a",
-   "voiced_at": "2026-12-14T06:24:03Z"
+   "voiced_at": "2026-12-14T06:24:03Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/prompt-injection.en",
+    "url": "/guides/can-one-email-command-your-ai-prompt-injection/",
+    "words": 1787,
+    "links_ok": 1,
+    "links_dropped": 2,
+    "example": false,
+    "updated": "2026-12-14T06:25:48Z"
+   }
   },
   {
    "id": "prompt-injection.pt-BR",
