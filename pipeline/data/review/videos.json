@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:54:13Z",
+ "updated": "2026-12-14T01:54:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10365,6 +10365,35 @@
     ]
    },
    "updated": "2026-12-14T01:54:13Z"
+  },
+  {
+   "id": "mcp.id.v3",
+   "slug": "mcp",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "MCP: baca sebelum memasang",
+   "stage": "draft_silent",
+   "script_sha": "80cc4a3d59e50a1b",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49194772427,
+    "since": "2026-12-14T01:54:24Z",
+    "sig": "dfb335e237c36f65",
+    "sig_parts": {
+     "script": "80cc4a3d59e50a1b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "80cc4a3d59e50a1b",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-14T01:54:24Z"
+    ]
+   },
+   "updated": "2026-12-14T01:54:24Z"
   }
  ]
 }
