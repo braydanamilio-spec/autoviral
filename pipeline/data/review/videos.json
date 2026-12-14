@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:29:57Z",
+ "updated": "2026-12-14T01:34:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6559,13 +6559,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "MCP क्या है? 25 जोड़ या 10, और लगाने से पहले का जोखिम",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c66f431d4fc373bb",
    "pipe": {
     "voiced": [
      "2026-12-14T01:00:13Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49188694801,
     "since": "2026-12-14T01:00:13Z",
@@ -6581,12 +6581,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 92.9
+     "draft": 92.9,
+     "post": 94.1
     },
     "fails": 0,
-    "updated": "2026-12-14T00:59:24Z"
+    "updated": "2026-12-14T01:34:48Z",
+    "stored": true
    },
-   "updated": "2026-12-14T01:00:13Z",
+   "updated": "2026-12-14T01:34:48Z",
    "qc": {
     "draft": {
      "total": 64.1,
@@ -6594,8 +6596,32 @@
      "pacing": 8.0,
      "run_id": "49186760744",
      "updated": "2026-12-14T00:57:35Z"
+    },
+    "post": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.979,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.877,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "c66f431d4fc373bb",
+   "voiced_at": "2026-12-14T01:34:48Z",
+   "run_id": "49188694801",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49188694801",
+   "artifact": "long-mcp-hi"
   },
   {
    "id": "mcp.ja",
