@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:39:26Z",
+ "updated": "2026-12-14T06:40:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6944,7 +6944,7 @@
     "fails": 1,
     "updated": "2026-12-10T04:10:37Z"
    },
-   "updated": "2026-12-14T06:39:26Z",
+   "updated": "2026-12-14T06:40:10Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -6976,7 +6976,17 @@
    "run_id": 49223159446,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223159446",
    "voiced_sha": "a84585a0d4eac32a",
-   "voiced_at": "2026-12-14T06:39:26Z"
+   "voiced_at": "2026-12-14T06:39:26Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/prompt-injection.pt-BR",
+    "url": "/pt/guides/um-e-mail-pode-comandar-sua-ia-prompt/",
+    "words": 1906,
+    "links_ok": 1,
+    "links_dropped": 2,
+    "example": false,
+    "updated": "2026-12-14T06:40:10Z"
+   }
   },
   {
    "id": "prompt-injection.de",
