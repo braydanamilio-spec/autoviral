@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:01:32Z",
+ "updated": "2026-12-14T06:23:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6769,7 +6769,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "1 email có thể ra lệnh cho AI của bạn? Prompt injection và bộ ba chết người",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "46f5d041d50a108c",
    "pipe": {
     "voiced": [],
@@ -6794,7 +6794,7 @@
     "fails": 1,
     "updated": "2026-12-10T04:04:29Z"
    },
-   "updated": "2026-12-10T04:04:29Z",
+   "updated": "2026-12-14T06:23:59Z",
    "qc": {
     "draft": {
      "total": 63.8,
@@ -6802,8 +6802,31 @@
      "pacing": 7.8,
      "run_id": "48465449942",
      "updated": "2026-12-10T03:58:36Z"
+    },
+    "post": {
+     "score": 92.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.943,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.847,
+      "pacing": 0.871
+     }
     }
-   }
+   },
+   "run_id": 49223123880,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223123880",
+   "voiced_sha": "46f5d041d50a108c",
+   "voiced_at": "2026-12-14T06:23:59Z"
   },
   {
    "id": "prompt-injection.en",
