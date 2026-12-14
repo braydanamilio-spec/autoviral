@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:25:48Z",
+ "updated": "2026-12-14T06:39:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6919,7 +6919,7 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Um e-mail pode comandar sua IA? Prompt injection e a tríade letal",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a84585a0d4eac32a",
    "pipe": {
     "voiced": [],
@@ -6944,7 +6944,7 @@
     "fails": 1,
     "updated": "2026-12-10T04:10:37Z"
    },
-   "updated": "2026-12-10T04:10:37Z",
+   "updated": "2026-12-14T06:39:26Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -6952,8 +6952,31 @@
      "pacing": 6.84,
      "run_id": "48465499740",
      "updated": "2026-12-10T04:05:48Z"
+    },
+    "post": {
+     "score": 96.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.971,
+      "pacing": 0.925
+     }
     }
-   }
+   },
+   "run_id": 49223159446,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223159446",
+   "voiced_sha": "a84585a0d4eac32a",
+   "voiced_at": "2026-12-14T06:39:26Z"
   },
   {
    "id": "prompt-injection.de",
