@@ -1,0 +1,68 @@
+{
+ "id": "prompt-injection.vi",
+ "slug": "prompt-injection",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-14T06:24:52Z",
+ "social": {},
+ "url_slug": "1-email-co-the-ra-lenh-cho-ai",
+ "article_id": "video-prompt-injection",
+ "post_url": "/vi/guides/1-email-co-the-ra-lenh-cho-ai/",
+ "run_id": 49223123880,
+ "qc": {
+  "post": {
+   "score": 92.1,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2151,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-14",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-14",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "title": "Mitigating prompt injections in browser use \\ Anthropic",
+   "verified": "2026-12-14"
+  }
+ ],
+ "stills": 5,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-14T06:24:52Z",
+   "state": "draft_post",
+   "note": "built from run 49223123880"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-14T06:24:52Z"
+}

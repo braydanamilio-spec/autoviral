@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T06:24:03Z",
+ "updated": "2026-12-14T06:24:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6794,7 +6794,7 @@
     "fails": 1,
     "updated": "2026-12-10T04:04:29Z"
    },
-   "updated": "2026-12-14T06:23:59Z",
+   "updated": "2026-12-14T06:24:52Z",
    "qc": {
     "draft": {
      "total": 63.8,
@@ -6826,7 +6826,17 @@
    "run_id": 49223123880,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223123880",
    "voiced_sha": "46f5d041d50a108c",
-   "voiced_at": "2026-12-14T06:23:59Z"
+   "voiced_at": "2026-12-14T06:23:59Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/prompt-injection.vi",
+    "url": "/vi/guides/1-email-co-the-ra-lenh-cho-ai/",
+    "words": 2151,
+    "links_ok": 1,
+    "links_dropped": 2,
+    "example": false,
+    "updated": "2026-12-14T06:24:52Z"
+   }
   },
   {
    "id": "prompt-injection.en",
