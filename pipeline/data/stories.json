@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 66.3,
+   "age_hours": 80.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -28,15 +28,17 @@
     "0bd75263ec5b",
     "6ba36d28fe94",
     "f5a246dcc32a",
-    "9dd99781842a"
+    "9dd99781842a",
+    "2cd77ec09dd5"
    ],
-   "n_sources": 7,
+   "n_sources": 8,
    "orgs": [
     "github",
     "hackernews",
     "heise",
     "numerama",
     "openai",
+    "simonwillison",
     "theverge",
     "vercel"
    ],
@@ -48,6 +50,7 @@
     "hn-top",
     "numerama",
     "openai-news",
+    "simonw",
     "vercel",
     "verge-ai"
    ],
@@ -55,7 +58,7 @@
    "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   },
   {
-   "age_hours": 138.3,
+   "age_hours": 152.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -113,7 +116,7 @@
    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
   },
   {
-   "age_hours": 95.4,
+   "age_hours": 109.3,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -155,7 +158,7 @@
    "url": "https://claude.ai/explore"
   },
   {
-   "age_hours": 105.3,
+   "age_hours": 119.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -191,7 +194,7 @@
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
   },
   {
-   "age_hours": 145.4,
+   "age_hours": 159.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -226,39 +229,40 @@
    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
   },
   {
-   "age_hours": 0.6,
+   "age_hours": 3.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
+    "fit": 0.92,
+    "freshness": 0.83,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.35
    },
-   "first_published": "2026-12-13T17:42:00Z",
+   "first_published": "2026-12-14T05:00:00Z",
    "fit_hits": [
+    "free",
     "agent",
-    "guide"
+    "mcp"
    ],
    "hn_points": 0,
-   "id": "s-a143291eca",
+   "id": "s-4493e237b0",
    "items": [
-    "e56ba85377e1"
+    "a0d349047e5c"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "arxiv"
    ],
    "priority": "normal",
    "score": 42,
    "sources": [
-    "numerama"
+    "arxiv-cs-cl"
    ],
-   "title": "L’Ukraine abat un Geran-5 de front grâce à l’IA, Microsoft alerte sur le « neuralese », NemesIIS expose les serveurs Windows : on vous raconte la semaine Cyberguerre",
-   "url": "https://www.numerama.com/cyberguerre/2399589-lukraine-abat-un-geran-5-de-front-grace-a-lia-microsoft-alerte-sur-le-neuralese-nemesiis-expose-les-serveurs-windows-on-vous-raconte-la-semaine-cyberguerre.html"
+   "title": "Selective Tool-Context Calibration for MCP Agents",
+   "url": "https://arxiv.org/abs/2612.17474"
   },
   {
-   "age_hours": 99.8,
+   "age_hours": 113.7,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -297,162 +301,418 @@
    "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
   },
   {
-   "age_hours": 8.3,
+   "age_hours": 7.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.67,
+    "fit": 0.5,
+    "freshness": 0.75,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.75
    },
-   "first_published": "2026-12-13T10:03:00Z",
+   "first_published": "2026-12-14T01:16:10Z",
    "fit_hits": [
-    "free",
-    "agent",
-    "claude"
+    "release"
    ],
    "hn_points": 0,
-   "id": "s-6451f4f88d",
+   "id": "s-ce50a16547",
    "items": [
-    "e4da6a70ba1d"
+    "7df2283a4894"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "google"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.75.0-nightly.20261214.g1ae374fd5",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5"
+  },
+  {
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "release",
+    "introduc"
+   ],
+   "hn_points": 0,
+   "id": "s-836b5694a1",
+   "items": [
+    "e5d8d042978f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
    ],
    "priority": "normal",
    "score": 40,
    "sources": [
-    "numerama"
+    "arxiv-cs-cl"
    ],
-   "title": "Muse en France, Kit 5G pour Freebox et Mozart des maths – le récap tech de la semaine",
-   "url": "https://www.numerama.com/tech/2399639-muse-en-france-kit-5g-pour-freebox-et-mozart-des-maths-le-recap-tech-de-la-semaine.html"
+   "title": "Luxical 2.0: Upgraded Lexical-Dense Embeddings",
+   "url": "https://arxiv.org/abs/2612.17639"
   },
   {
-   "age_hours": 1.4,
+   "age_hours": 3.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
+    "fit": 0.83,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "free",
+    "agent",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-c20500de61",
+   "items": [
+    "66055718e362"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "EfficientJev: Data-Free Typed Decision Acceleration with Binary Balanced Permutations",
+   "url": "https://arxiv.org/abs/2612.17597"
+  },
+  {
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-f0868e4676",
+   "items": [
+    "2268717325f7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions",
+   "url": "https://arxiv.org/abs/2612.17741"
+  },
+  {
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "llama",
+    "mistral",
+    "gemma",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-7875a3fd48",
+   "items": [
+    "c3caaa8ee118"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Not All Linguistic Capabilities Degrade Equally Under Quantization",
+   "url": "https://arxiv.org/abs/2612.17349"
+  },
+  {
+   "age_hours": 1.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
     "freshness": 0.92,
     "hn": 0.0,
     "trust": 0.55
    },
-   "first_published": "2026-12-13T16:57:00Z",
+   "first_published": "2026-12-14T07:00:00Z",
    "fit_hits": [
-    "claude"
+    "rag"
    ],
    "hn_points": 0,
-   "id": "s-0135eca6d2",
+   "id": "s-8ee0b084ea",
    "items": [
-    "8755f088ac70"
+    "a045425b4503"
    ],
    "n_sources": 1,
    "orgs": [
     "heise"
    ],
    "priority": "skip",
-   "score": 39,
+   "score": 38,
    "sources": [
     "heise-ki"
    ],
-   "title": "Kyiv 2027: Ukrainer baut Strategiespiel mit Claude Code",
-   "url": "https://www.heise.de/news/Bei-Kyiv-2027-verteidigt-man-die-ukrainische-Hauptstadt-Spiel-entstand-mit-KI-11558753.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "title": "Digitalcourage klagt gegen Überwachungsgesetz in NRW",
+   "url": "https://www.heise.de/news/Ueberwachungsgesetz-Weitere-Beschwerde-gegen-NRW-Verfassungsschutzgesetz-11558246.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 3.8,
+   "age_hours": 3.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
+    "fit": 0.67,
     "freshness": 0.83,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.35
    },
-   "first_published": "2026-12-13T14:31:00Z",
+   "first_published": "2026-12-14T05:00:00Z",
    "fit_hits": [
+    "introduc",
     "agent"
    ],
    "hn_points": 0,
-   "id": "s-fbb25a8dca",
+   "id": "s-b7a1a4f3c3",
    "items": [
-    "40eede422cb8"
+    "d82d28fa300b"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "arxiv"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 38,
    "sources": [
-    "numerama"
+    "arxiv-cs-ai"
    ],
-   "title": "Ils piègent les agents IA en quête de nouvelles compétences : c’est quoi l’AgentBaiting ?",
-   "url": "https://www.numerama.com/cyberguerre/2399049-ils-piegent-les-agents-ia-en-quete-de-nouvelles-competences-cest-quoi-lagentbaiting.html"
+   "title": "Learning Reusable Partial-Order Skills from Agent Traces",
+   "url": "https://arxiv.org/abs/2612.17451"
   },
   {
-   "age_hours": 23.1,
+   "age_hours": 3.2,
    "breaking": false,
    "components": {
-    "corroboration": 0.4,
-    "fit": 0.33,
-    "freshness": 0.33,
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.83,
     "hn": 0.0,
-    "trust": 0.6
+    "trust": 0.35
    },
-   "first_published": "2026-12-12T19:13:02Z",
+   "first_published": "2026-12-14T05:00:00Z",
    "fit_hits": [
-    "agent"
+    "context window",
+    "rag"
    ],
    "hn_points": 0,
-   "id": "s-15f1b804cf",
+   "id": "s-3021704ec1",
    "items": [
-    "bf72baba1a7c",
-    "17d036bb8e61"
+    "83a79c356418"
    ],
-   "n_sources": 2,
+   "n_sources": 1,
    "orgs": [
-    "techcrunch",
-    "theverge"
+    "arxiv"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 37,
    "sources": [
-    "techcrunch-ai",
-    "verge-ai"
+    "arxiv-cs-ai"
    ],
-   "title": "Researchers derailed AI cyberattacks with video games",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+   "title": "OmniMemory: Towards Unified Omnimodal Memory for Long-Horizon Interactive Assistants",
+   "url": "https://arxiv.org/abs/2612.17453"
   },
   {
-   "age_hours": 3.9,
+   "age_hours": 6.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.74,
+    "freshness": 0.75,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-13T14:26:20Z",
+   "first_published": "2026-12-14T01:37:28Z",
    "fit_hits": [],
-   "hn_points": 100,
-   "id": "s-9b5140f983",
+   "hn_points": 450,
+   "id": "s-aa1b61e8b5",
    "items": [
-    "b994b56e4fe1"
+    "b19ca9c77592"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 37,
    "sources": [
     "hn-top"
    ],
-   "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
-   "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
+   "title": "Young viewers are losing interest in AI-made content",
+   "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/"
+  },
+  {
+   "age_hours": 34.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-12T21:18:38Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 550,
+   "id": "s-ed455fa456",
+   "items": [
+    "3e580cad3f6c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+  },
+  {
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-890e358682",
+   "items": [
+    "06a5feb7f2ae"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Language Reshapes Experiential Learning in Humans and Machines",
+   "url": "https://arxiv.org/abs/2612.17475"
+  },
+  {
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-a40729d28a",
+   "items": [
+    "0b14469e99eb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems",
+   "url": "https://arxiv.org/abs/2612.17804"
+  },
+  {
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-14T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-f9a93537a2",
+   "items": [
+    "5aeae7ddee17"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "SpectraNet: An Experimental Multimodal Spectroscopy Benchmark for Material Identification",
+   "url": "https://arxiv.org/abs/2612.17756"
   }
  ]
 }
