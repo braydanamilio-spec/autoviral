@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:18:02Z",
+ "updated": "2026-12-14T01:18:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9795,6 +9795,33 @@
     "alert": false
    },
    "updated": "2026-12-14T01:12:03Z"
+  },
+  {
+   "id": "ai-email-writer.ja",
+   "slug": "ai-email-writer",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIでビジネスメールを書く：3ステップ、3つの確認",
+   "stage": "draft_silent",
+   "script_sha": "6221dee165bf27c3",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49190780452,
+    "since": "2026-12-14T01:18:13Z",
+    "sig": "925d195742204d18",
+    "sig_parts": {
+     "script": "6221dee165bf27c3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "6221dee165bf27c3",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-14T01:18:13Z"
   }
  ]
 }
