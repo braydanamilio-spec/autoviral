@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:17:08Z",
+ "updated": "2026-12-14T01:17:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6277,13 +6277,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Was ist MCP? 25 Anschlüsse oder 10, und das Risiko vor dem Installieren",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e80ac2f4f883ea2d",
    "pipe": {
     "voiced": [
      "2026-12-14T00:35:32Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49186006676,
     "since": "2026-12-14T00:35:32Z",
@@ -6299,12 +6299,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.9
+     "draft": 93.9,
+     "post": 94.8
     },
     "fails": 0,
-    "updated": "2026-12-14T00:34:25Z"
+    "updated": "2026-12-14T01:17:11Z",
+    "stored": true
    },
-   "updated": "2026-12-14T00:35:32Z",
+   "updated": "2026-12-14T01:17:11Z",
    "qc": {
     "draft": {
      "total": 64.7,
@@ -6312,8 +6314,32 @@
      "pacing": 7.49,
      "run_id": "49182644128",
      "updated": "2026-12-14T00:32:45Z"
+    },
+    "post": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.938,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.942,
+      "pacing": 0.922
+     }
     }
-   }
+   },
+   "voiced_sha": "e80ac2f4f883ea2d",
+   "voiced_at": "2026-12-14T01:17:11Z",
+   "run_id": "49186006676",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49186006676",
+   "artifact": "long-mcp-de"
   },
   {
    "id": "mcp.fr",
