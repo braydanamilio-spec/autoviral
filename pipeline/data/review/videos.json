@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T00:53:27Z",
+ "updated": "2026-12-14T00:54:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4440,7 +4440,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48002433230",
    "artifact": "long-ai-email-writer-id",
    "drafted_at": "2026-12-08T07:02:38Z",
-   "updated": "2026-12-08T07:02:38Z",
+   "updated": "2026-12-14T00:54:17Z",
    "qc": {
     "pre": {
      "score": 99.1,
@@ -4454,6 +4454,23 @@
      "run_id": "48002433230",
      "updated": "2026-12-08T07:02:38Z"
     }
+   },
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49188065575,
+    "since": "2026-12-14T00:54:17Z",
+    "sig": "22c28ea909eeca9c",
+    "sig_parts": {
+     "script": "564098b99e16e90a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "564098b99e16e90a",
+    "reason": "",
+    "alert": false
    }
   },
   {
