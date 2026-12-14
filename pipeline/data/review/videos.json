@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T05:53:57Z",
+ "updated": "2026-12-14T06:01:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2316,7 +2316,7 @@
    "lang": "vi.v3",
    "kind": "short",
    "title": "Vì sao chat AI càng dài càng tệ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8d9b32df41f0ee5d",
    "pipe": {
     "state": "qc_failed",
@@ -2346,9 +2346,9 @@
     },
     "fail_kind": "visual"
    },
-   "updated": "2026-12-13T22:53:47Z",
-   "run_id": "49174919060",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174919060",
+   "updated": "2026-12-14T06:01:32Z",
+   "run_id": 49223106842,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223106842",
    "artifact": "videos-context-windows",
    "drafted_at": "2026-12-13T22:53:47Z",
    "qc": {
@@ -2356,8 +2356,29 @@
      "score": 95.4,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.891,
+      "pacing": 0.873
+     }
     }
-   }
+   },
+   "voiced_sha": "8d9b32df41f0ee5d",
+   "voiced_at": "2026-12-14T06:01:32Z"
   },
   {
    "id": "context-windows.en.v3",
