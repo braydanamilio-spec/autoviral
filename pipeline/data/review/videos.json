@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:47:32Z",
+ "updated": "2026-12-14T01:47:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10203,6 +10203,35 @@
     ]
    },
    "updated": "2026-12-14T01:47:32Z"
+  },
+  {
+   "id": "mcp.de.v3",
+   "slug": "mcp",
+   "lang": "de.v3",
+   "kind": "short",
+   "title": "MCP: erst lesen, dann installieren",
+   "stage": "draft_silent",
+   "script_sha": "67c8a3c7e25ebd05",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49194037426,
+    "since": "2026-12-14T01:47:43Z",
+    "sig": "9f7533e9e41e72a0",
+    "sig_parts": {
+     "script": "67c8a3c7e25ebd05",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "67c8a3c7e25ebd05",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-14T01:47:43Z"
+    ]
+   },
+   "updated": "2026-12-14T01:47:43Z"
   }
  ]
 }
