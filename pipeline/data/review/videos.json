@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T01:11:52Z",
+ "updated": "2026-12-14T01:12:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9734,6 +9734,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-email-writer.hi",
+   "slug": "ai-email-writer",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI से पेशेवर ईमेल: 3 क़दम, 3 जाँचें",
+   "stage": "draft_silent",
+   "script_sha": "f8f0fc960fcdad1c",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49190071979,
+    "since": "2026-12-14T01:12:03Z",
+    "sig": "8c3c6df23f2d9075",
+    "sig_parts": {
+     "script": "f8f0fc960fcdad1c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f8f0fc960fcdad1c",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-14T01:12:03Z"
   }
  ]
 }
