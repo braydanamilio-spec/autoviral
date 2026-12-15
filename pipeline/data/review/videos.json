@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T03:38:47Z",
+ "updated": "2026-12-15T14:45:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11965,6 +11965,90 @@
    "qc": {
     "pre": {
      "score": 94.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-glossary.pt-BR.v3",
+   "slug": "ai-glossary",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "3 palavras de IA que todo mundo confunde",
+   "stage": "draft_silent",
+   "script_sha": "cbb5dac9c58ad436",
+   "run_id": "49565964147",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49565964147",
+   "artifact": "videos-ai-glossary",
+   "drafted_at": "2026-12-15T14:45:12Z",
+   "updated": "2026-12-15T14:45:12Z",
+   "qc": {
+    "pre": {
+     "score": 93.7,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.de.v3",
+   "slug": "ai-email-writer",
+   "lang": "de",
+   "kind": "short",
+   "title": "Die KI schrieb die Mail: senden?",
+   "stage": "draft_silent",
+   "script_sha": "de43573726b48ae0",
+   "run_id": "49565994834",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49565994834",
+   "artifact": "videos-ai-email-writer",
+   "drafted_at": "2026-12-15T14:45:12Z",
+   "updated": "2026-12-15T14:45:12Z",
+   "qc": {
+    "pre": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-privacy-checklist.fr.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Que coller dans un chatbot ?",
+   "stage": "draft_silent",
+   "script_sha": "7c4f658aa5f64f85",
+   "run_id": "49566024914",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49566024914",
+   "artifact": "videos-ai-privacy-checklist",
+   "drafted_at": "2026-12-15T14:45:12Z",
+   "updated": "2026-12-15T14:45:12Z",
+   "qc": {
+    "pre": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "free-vs-paid.pt-BR.v3",
+   "slug": "free-vs-paid",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Pagar por IA? Ainda não.",
+   "stage": "draft_silent",
+   "script_sha": "d458e05d5dfe32cb",
+   "run_id": "49566053927",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49566053927",
+   "artifact": "videos-free-vs-paid",
+   "drafted_at": "2026-12-15T14:45:12Z",
+   "updated": "2026-12-15T14:45:12Z",
+   "qc": {
+    "pre": {
+     "score": 93.6,
      "pass": true,
      "critical": 0
     }
