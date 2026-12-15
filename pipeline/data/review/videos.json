@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:55:46Z",
+ "updated": "2026-12-15T01:56:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11490,6 +11490,35 @@
     ]
    },
    "updated": "2026-12-15T01:49:57Z"
+  },
+  {
+   "id": "prompt-injection.fr.v3",
+   "slug": "prompt-injection",
+   "lang": "fr.v3",
+   "kind": "short",
+   "title": "1 e-mail peut-il pirater votre IA ?",
+   "stage": "draft_silent",
+   "script_sha": "fcc1711f5e3ec91e",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49442497205,
+    "since": "2026-12-15T01:56:19Z",
+    "sig": "6b228b4fbbb1767c",
+    "sig_parts": {
+     "script": "fcc1711f5e3ec91e",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fcc1711f5e3ec91e",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:56:19Z"
+    ]
+   },
+   "updated": "2026-12-15T01:56:19Z"
   }
  ]
 }
