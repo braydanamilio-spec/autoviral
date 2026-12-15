@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:49:04Z",
+ "updated": "2026-12-15T01:49:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11334,6 +11334,35 @@
     ]
    },
    "updated": "2026-12-15T01:43:28Z"
+  },
+  {
+   "id": "prompt-injection.en.v3",
+   "slug": "prompt-injection",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "Can 1 email hijack your AI?",
+   "stage": "draft_silent",
+   "script_sha": "4c3fb62abe4d143c",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49441542643,
+    "since": "2026-12-15T01:49:36Z",
+    "sig": "b6fc825ca0283153",
+    "sig_parts": {
+     "script": "4c3fb62abe4d143c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4c3fb62abe4d143c",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:49:36Z"
+    ]
+   },
+   "updated": "2026-12-15T01:49:36Z"
   }
  ]
 }
