@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T03:20:45Z",
+ "updated": "2026-12-15T03:38:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11883,6 +11883,90 @@
       "visual": 0.805,
       "pacing": 0.75
      }
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.pt-BR.v3",
+   "slug": "ai-fact-check",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA fala com certeza: está certa?",
+   "stage": "draft_silent",
+   "script_sha": "398198c6943a1784",
+   "run_id": "49456131927",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456131927",
+   "artifact": "videos-ai-fact-check",
+   "drafted_at": "2026-12-15T03:38:47Z",
+   "updated": "2026-12-15T03:38:47Z",
+   "qc": {
+    "pre": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "automation-basics.de.v3",
+   "slug": "automation-basics",
+   "lang": "de",
+   "kind": "short",
+   "title": "Eine lästige Aufgabe sicher automatisieren",
+   "stage": "draft_silent",
+   "script_sha": "af9a1b7c6eed5b94",
+   "run_id": "49456150692",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456150692",
+   "artifact": "videos-automation-basics",
+   "drafted_at": "2026-12-15T03:38:47Z",
+   "updated": "2026-12-15T03:38:47Z",
+   "qc": {
+    "pre": {
+     "score": 93.9,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-image-prompts.fr.v3",
+   "slug": "ai-image-prompts",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Image d'IA brouillonne : changez une chose",
+   "stage": "draft_silent",
+   "script_sha": "a6d89a001ca11a7e",
+   "run_id": "49456171231",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456171231",
+   "artifact": "videos-ai-image-prompts",
+   "drafted_at": "2026-12-15T03:38:47Z",
+   "updated": "2026-12-15T03:38:47Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-for-excel.pt-BR.v3",
+   "slug": "ai-for-excel",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "O total da IA: está certo?",
+   "stage": "draft_silent",
+   "script_sha": "025dc301ca9084aa",
+   "run_id": "49456191855",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456191855",
+   "artifact": "videos-ai-for-excel",
+   "drafted_at": "2026-12-15T03:38:47Z",
+   "updated": "2026-12-15T03:38:47Z",
+   "qc": {
+    "pre": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0
     }
    }
   }
