@@ -2,6 +2,1151 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-15T05:33:50Z",
+   "id": "s-ed65c23e13",
+   "items": [
+    "ddb8413b0bb2"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-15T05:33:50Z",
+   "id": "s-86cb063b9e",
+   "items": [
+    "157750a87e29"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+  },
+  {
+   "domains": [
+    "nu-mcp.nubank.com.br"
+   ],
+   "first_published": "2026-12-15T01:24:02Z",
+   "id": "s-2d99a31436",
+   "items": [
+    "a008a3b88c50"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Brazil's Nubank will provide an MCP server for AI agents",
+   "url": "https://nu-mcp.nubank.com.br/?lang=en"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-15T01:21:43Z",
+   "id": "s-15841d52c6",
+   "items": [
+    "423bc6e18895"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.75.0-nightly.20261215.ga637190d5",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261215.ga637190d5"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-15T00:46:47Z",
+   "id": "s-375bba7ee0",
+   "items": [
+    "e191d0be8e6b"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build out",
+   "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
+  },
+  {
+   "domains": [
+    "mit.edu"
+   ],
+   "first_published": "2026-12-15T00:05:28Z",
+   "id": "s-d1f8de2d41",
+   "items": [
+    "26f845b050d6"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
+  },
+  {
+   "domains": [
+    "huggingface.co"
+   ],
+   "first_published": "2026-12-14T21:49:44Z",
+   "id": "s-91f25bb736",
+   "items": [
+    "9426517735a0"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "huggingface"
+   ],
+   "size": 1,
+   "sources": [
+    "hf-blog"
+   ],
+   "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+   "url": "https://huggingface.co/blog/ibm-research/programmatic-inference"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-14T20:48:44Z",
+   "id": "s-8374b7b150",
+   "items": [
+    "47bc94bdd1bf"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "ollama"
+   ],
+   "size": 1,
+   "sources": [
+    "ollama"
+   ],
+   "title": "v0.40.23",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-14T20:41:52Z",
+   "id": "s-1efe026272",
+   "items": [
+    "67b5af4fa855"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Perplexity raises at $35B valuation with participation from Nvidia",
+   "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-14T20:12:18Z",
+   "id": "s-5f4e45db53",
+   "items": [
+    "e1a6327f5cae"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "anthropic"
+   ],
+   "size": 1,
+   "sources": [
+    "anthropic-sdk"
+   ],
+   "title": "v2.21.0",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-14T20:02:11Z",
+   "id": "s-69939fd402",
+   "items": [
+    "c89f1f9df3d9"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T20:00:00Z",
+   "id": "s-596894ac2d",
+   "items": [
+    "32d5afcac6a5"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+   "url": "https://openai.com/index/norad-tracks-santa-2026"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-14T19:58:40Z",
+   "id": "s-c3f4f7afdc",
+   "items": [
+    "787bcc5c4a88"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Gemini repete ChatGPT e integra agente de IA para trabalhar sozinho",
+   "url": "https://tecnoblog.net/noticias/gemini-repete-chatgpt-e-integra-agente-de-ia-para-trabalhar-sozinho/"
+  },
+  {
+   "domains": [
+    "databricks.com"
+   ],
+   "first_published": "2026-12-14T19:56:20Z",
+   "id": "s-fea4364346",
+   "items": [
+    "74ec3ef2f609"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "databricks"
+   ],
+   "size": 1,
+   "sources": [
+    "databricks"
+   ],
+   "title": "Real-time speed, real-world results: What’s new in Lakehouse//RT",
+   "url": "https://www.databricks.com/blog/real-time-speed-real-world-results-whats-new-lakehousert"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-14T19:55:28Z",
+   "id": "s-cdc4b52972",
+   "items": [
+    "65a246be1a05"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "anthropic"
+   ],
+   "size": 1,
+   "sources": [
+    "claude-code"
+   ],
+   "title": "v2.1.347",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-14T19:38:11Z",
+   "id": "s-34a2aa26c8",
+   "items": [
+    "41fb4a4cbc36"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+   "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T19:00:00Z",
+   "id": "s-db67de52b9",
+   "items": [
+    "60fb293b3d4a"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-14T18:44:07Z",
+   "id": "s-886889efae",
+   "items": [
+    "98d0337694ad"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-14T18:41:32Z",
+   "id": "s-e1914cc110",
+   "items": [
+    "10e3d5930713"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Nova versão do Zabbix traz mais recursos e soluções para monitoramento de mercado",
+   "url": "https://tecnoblog.net/publieditoriais/nova-versao-do-zabbix-traz-mais-recursos-e-solucoes-para-monitoramento-de-mercado/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T18:32:19Z",
+   "id": "s-775c800027",
+   "items": [
+    "149daaa2434f"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Apple’s iOS 27.3 update expands Siri AI",
+   "url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability"
+  },
+  {
+   "domains": [
+    "twitter.com"
+   ],
+   "first_published": "2026-12-14T18:25:33Z",
+   "id": "s-d56d88630d",
+   "items": [
+    "5ce33419d40a"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
+   "url": "https://twitter.com/paulg/status/2132515722815316160"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-14T18:20:14Z",
+   "id": "s-be8a5276d8",
+   "items": [
+    "4ba3d8036392"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Meta planejou destruir milhões de livros para treinar IA",
+   "url": "https://tecnoblog.net/noticias/meta-planejou-destruir-milhoes-de-livros-para-treinar-ia/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-14T18:19:00Z",
+   "id": "s-5c6b64321b",
+   "items": [
+    "9abafc979a98"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "iOS 27.3: Diese Neuerungen gibt es jetzt für iPhone & Co.",
+   "url": "https://www.heise.de/news/iOS-27-3-Release-Das-ist-neu-auf-iPhones-Macs-und-iPads-11560493.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "techcrunch.com",
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T18:16:12Z",
+   "id": "s-8c95e64a4e",
+   "items": [
+    "c0e3fba07733",
+    "099389760330"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "techcrunch",
+    "theverge"
+   ],
+   "size": 2,
+   "sources": [
+    "techcrunch-ai",
+    "verge-ai"
+   ],
+   "title": "Apple is delaying Siri Recap and Live Rewind",
+   "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
+  },
+  {
+   "domains": [
+    "technologyreview.com"
+   ],
+   "first_published": "2026-12-14T18:07:49Z",
+   "id": "s-5762eba7da",
+   "items": [
+    "ae13e389eb31"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "technologyreview"
+   ],
+   "size": 1,
+   "sources": [
+    "mit-tr-ai"
+   ],
+   "title": "The AI clone economy",
+   "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T18:00:00Z",
+   "id": "s-6b47347d51",
+   "items": [
+    "cd71ee37894c"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Is insurance the answer?",
+   "url": "https://openai.com/index/is-insurance-the-answer"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T18:00:00Z",
+   "id": "s-250fe17bbc",
+   "items": [
+    "d032bc94710c"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Meet Skydive",
+   "url": "https://openai.com/index/meet-skydive"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-14T17:43:48Z",
+   "id": "s-21f36556c3",
+   "items": [
+    "92b59ff83600"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Nubank libera ChatGPT, Claude e outros agentes de IA direto na conta",
+   "url": "https://tecnoblog.net/noticias/nubank-libera-chatgpt-claude-e-outros-agentes-de-ia-direto-na-conta/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T17:37:01Z",
+   "id": "s-179742684c",
+   "items": [
+    "537c1ab1c090"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Apple CEO John Ternus says he uses AI ‘many times a day,’ and not just Siri",
+   "url": "https://www.theverge.com/tech/1055800/john-ternus-omr-podcast-apple-ai-interview"
+  },
+  {
+   "domains": [
+    "databricks.com"
+   ],
+   "first_published": "2026-12-14T17:30:00Z",
+   "id": "s-14a7c9b45d",
+   "items": [
+    "db637dfdda0f"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "databricks"
+   ],
+   "size": 1,
+   "sources": [
+    "databricks"
+   ],
+   "title": "Breaking the Telco AI Glass Ceilings: How AT&T Built Open Telco (OTel) 2.5 on Databricks",
+   "url": "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks"
+  },
+  {
+   "domains": [
+    "vercel.com"
+   ],
+   "first_published": "2026-12-14T17:18:00Z",
+   "id": "s-9d12f79fc3",
+   "items": [
+    "72c296031e6e"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "vercel"
+   ],
+   "size": 1,
+   "sources": [
+    "vercel"
+   ],
+   "title": "Vercel Agent can now clean up Vercel Flags",
+   "url": "https://vercel.com/changelog/vercel-agent-can-now-clean-up-vercel-flags"
+  },
+  {
+   "domains": [
+    "cloudflare.com"
+   ],
+   "first_published": "2026-12-14T17:16:25Z",
+   "id": "s-8392378e24",
+   "items": [
+    "aca71f72f843"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "cloudflare"
+   ],
+   "size": 1,
+   "sources": [
+    "cloudflare"
+   ],
+   "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+   "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/"
+  },
+  {
+   "domains": [
+    "microsoft.com"
+   ],
+   "first_published": "2026-12-14T17:01:03Z",
+   "id": "s-1337d9e9ba",
+   "items": [
+    "d101d0329040"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "microsoft"
+   ],
+   "size": 1,
+   "sources": [
+    "ms-research"
+   ],
+   "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+   "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
+  },
+  {
+   "domains": [
+    "nvidia.com"
+   ],
+   "first_published": "2026-12-14T17:00:57Z",
+   "id": "s-7b716b1d14",
+   "items": [
+    "9ed555580575"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "nvidia"
+   ],
+   "size": 1,
+   "sources": [
+    "nvidia-blog"
+   ],
+   "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+   "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/"
+  },
+  {
+   "domains": [
+    "fb.com"
+   ],
+   "first_published": "2026-12-14T17:00:41Z",
+   "id": "s-05d8df1086",
+   "items": [
+    "1b5531ed0953"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "meta"
+   ],
+   "size": 1,
+   "sources": [
+    "meta-eng"
+   ],
+   "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+   "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T17:00:00Z",
+   "id": "s-66e80d2f5a",
+   "items": [
+    "769b25547797"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Gemini AI is getting a Muse-like agentic makeover",
+   "url": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent"
+  },
+  {
+   "domains": [
+    "nvidia.com"
+   ],
+   "first_published": "2026-12-14T17:00:00Z",
+   "id": "s-4069a3dc00",
+   "items": [
+    "506d8a8a4b78"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "nvidia"
+   ],
+   "size": 1,
+   "sources": [
+    "nvidia-dev"
+   ],
+   "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+   "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/"
+  },
+  {
+   "domains": [
+    "nvidia.com"
+   ],
+   "first_published": "2026-12-14T17:00:00Z",
+   "id": "s-165670d1e5",
+   "items": [
+    "b356174752fd"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "nvidia"
+   ],
+   "size": 1,
+   "sources": [
+    "nvidia-dev"
+   ],
+   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+   "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-14T17:00:00Z",
+   "id": "s-159b9c9c72",
+   "items": [
+    "60960c8229b1"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
+   "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/"
+  },
+  {
+   "domains": [
+    "miami.edu"
+   ],
+   "first_published": "2026-12-14T16:45:03Z",
+   "id": "s-3cbc2201c4",
+   "items": [
+    "0518ce92eb23"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Agent Orange associated with higher myelodysplastic syndromes in Vietnam vets",
+   "url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-14T16:36:00Z",
+   "id": "s-2a688615a1",
+   "items": [
+    "34eb208362ec"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "KI-Hardware: Nvidia plant Mietmodell für einige Cloud-Betreiber",
+   "url": "https://www.heise.de/news/Mieten-statt-kaufen-Nvidia-aendert-Strategie-fuer-KI-Chips-11560141.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "osaidefense.org"
+   ],
+   "first_published": "2026-12-14T16:32:17Z",
+   "id": "s-9015ec7dbb",
+   "items": [
+    "50643cabb938"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Tell Congress: No ID Checks for Open Models",
+   "url": "https://osaidefense.org/campaigns/stop-the-trace-act/"
+  },
+  {
+   "domains": [
+    "sebastianraschka.com"
+   ],
+   "first_published": "2026-12-14T16:01:18Z",
+   "id": "s-bb18d9852e",
+   "items": [
+    "a29634e86227"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "LLM Memory Calculator",
+   "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+  },
+  {
+   "domains": [
+    "agentjam.com"
+   ],
+   "first_published": "2026-12-14T15:50:47Z",
+   "id": "s-8fecc14859",
+   "items": [
+    "05dde5283064"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+   "url": "https://agentjam.com"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-14T15:30:50Z",
+   "id": "s-a989f20316",
+   "items": [
+    "363ef3ecdaf2",
+    "12b5a3050543"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 2,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.69.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.69.0"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T15:27:04Z",
+   "id": "s-1e8c4f7edf",
+   "items": [
+    "0b08317c16cc"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Publishers say Meta planned book-scanning operation to train AI on millions of titles",
+   "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-14T15:17:27Z",
+   "id": "s-ca28db00b4",
+   "items": [
+    "b850826f44e5"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Les LLM sont vraiment la mauvaise voie » : un doctorant affirme avoir « entièrement résolu » JEPA, le grand pari de Yann LeCun pour l’avenir de l’IA",
+   "url": "https://www.numerama.com/tech/2401207-les-llm-sont-vraiment-la-mauvaise-voie-un-doctorant-affirme-avoir-entierement-resolu-jepa-le-grand-pari-de-yann-lecun-pour-lavenir-de-lia.html"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-14T15:00:00Z",
+   "id": "s-4c7ba7f7d6",
+   "items": [
+    "33d7877d624c"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Stack Overflow’s boss insists it isn’t dying",
+   "url": "https://www.theverge.com/podcast/1049447/stack-overflow-ceo-prashanth-chandrasekar-ai-coding-agents-claude-code-codex"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-14T14:39:52Z",
+   "id": "s-6c703b37eb",
+   "items": [
+    "f10c194f5903"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Amazon deve lançar aparelhos de IA no próximo ano, diz executivo",
+   "url": "https://tecnoblog.net/noticias/amazon-deve-lancar-aparelhos-de-ia-no-proximo-ano-diz-executivo/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-14T14:07:00Z",
+   "id": "s-045412a5bd",
+   "items": [
+    "60e16097d50d"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "AWS testet den Antwortturbo: Bis zu 2200 Token pro Sekunde bei Ergo",
+   "url": "https://www.heise.de/news/Trainium3SR-Graviton5-und-Nitro-v7-AWS-erweitert-Chip-und-Instanzpalette-11560083.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-14T14:00:00Z",
+   "id": "s-2bf08d8676",
+   "items": [
+    "426f7787e578"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "heise+ | Green IT in der Praxis: Messen, Architektur und Cloud-Betrieb optimieren",
+   "url": "https://www.heise.de/hintergrund/Green-IT-in-der-Praxis-Messen-Architektur-und-Cloud-Betrieb-optimieren-11552822.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-14T13:49:13Z",
+   "id": "s-8310c7e3f9",
+   "items": [
+    "c184a4e30e74"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Cade abre processo contra Meta por barrar IAs rivais no WhatsApp",
+   "url": "https://tecnoblog.net/noticias/cade-abre-processo-contra-meta-por-barrar-ias-rivais-no-whatsapp/"
+  },
+  {
+   "domains": [
+    "arstechnica.com"
+   ],
+   "first_published": "2026-12-14T12:00:59Z",
+   "id": "s-47fe56ce13",
+   "items": [
+    "ce2c1931676e"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "arstechnica"
+   ],
+   "size": 1,
+   "sources": [
+    "ars-ai"
+   ],
+   "title": "AI vultures devour remains of bankrupt companies and feast on employee data",
+   "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T12:00:00Z",
+   "id": "s-763f7b94f1",
+   "items": [
+    "c2e26debd030"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Preserving human understanding in the age of superintelligence",
+   "url": "https://openai.com/index/preserving-human-understanding"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-14T11:33:00Z",
+   "id": "s-2cfead6646",
+   "items": [
+    "6abeb9091032"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "AWS sucht Schlupflöcher in den Regeln für KI-Agenten",
+   "url": "https://www.heise.de/news/AWS-sucht-Schlupfloecher-in-den-Regeln-fuer-KI-Agenten-11559764.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "technologyreview.com"
+   ],
+   "first_published": "2026-12-14T10:00:00Z",
+   "id": "s-7efd36d351",
+   "items": [
+    "5a989fbb8a24"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "technologyreview"
+   ],
+   "size": 1,
+   "sources": [
+    "mit-tr-ai"
+   ],
+   "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+   "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-14T09:20:00Z",
+   "id": "s-fef602e562",
+   "items": [
+    "99792a061da8"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Kommentar: Agentensturm auf Europa",
+   "url": "https://www.heise.de/meinung/Kommentar-Agentensturm-auf-Europa-11558236.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-14T07:00:00Z",
@@ -19,6 +1164,26 @@
    ],
    "title": "Digitalcourage klagt gegen Überwachungsgesetz in NRW",
    "url": "https://www.heise.de/news/Ueberwachungsgesetz-Weitere-Beschwerde-gegen-NRW-Verfassungsschutzgesetz-11558246.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "wsj.com"
+   ],
+   "first_published": "2026-12-14T06:52:28Z",
+   "id": "s-e192fd476a",
+   "items": [
+    "f3a8e0ab88a4"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "How AI is impacting Math 55 at Harvard",
+   "url": "https://www.wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa"
   },
   {
    "domains": [
@@ -1122,6 +2287,90 @@
   },
   {
    "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T00:00:00Z",
+   "id": "s-e7d1442e16",
+   "items": [
+    "d7d7b96558e1"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+   "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T00:00:00Z",
+   "id": "s-b14c2b6f42",
+   "items": [
+    "6f59214f36f0"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "How teams across MIXI build software with Codex",
+   "url": "https://openai.com/business/customer-stories/mixi-codex"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-14T00:00:00Z",
+   "id": "s-9c6dcac455",
+   "items": [
+    "af0dcd4767e9"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+   "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
+  },
+  {
+   "domains": [
+    "deepseek.com",
+    "vercel.com"
+   ],
+   "first_published": "2026-12-14T00:00:00Z",
+   "id": "s-6fde49b9b8",
+   "items": [
+    "de1e41cb6fbe",
+    "c4aedbc400ec"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews",
+    "vercel"
+   ],
+   "size": 2,
+   "sources": [
+    "hn-top",
+    "vercel"
+   ],
+   "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
+  },
+  {
+   "domains": [
     "techcrunch.com"
    ],
    "first_published": "2026-12-13T21:51:05Z",
@@ -1267,18 +2516,19 @@
    "first_published": "2026-12-13T16:00:00Z",
    "id": "s-20e7485230",
    "items": [
+    "170e484629f4",
     "686d11854041"
    ],
-   "last_seen": "2026-12-13T18:19:01Z",
+   "last_seen": "2026-12-15T05:33:50Z",
    "orgs": [
     "techcrunch"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
     "techcrunch-ai"
    ],
-   "title": "There’s more to the AI viking slop that’s circulating the internet",
-   "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/"
+   "title": "There’s more to the AI Viking slop that’s circulating on the internet",
+   "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-on-the-internet/"
   },
   {
    "domains": [
@@ -1683,6 +2933,26 @@
    ],
    "title": "One-shot fifteen minute game creation as an AI benchmark",
    "url": "https://news.ycombinator.com/item?id=50864361"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-12T09:11:08Z",
+   "id": "s-6df31be25c",
+   "items": [
+    "f56922406147"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Doc2Doodle",
+   "url": "https://www.producthunt.com/products/doc2doodle"
   },
   {
    "domains": [
@@ -3974,30 +5244,6 @@
   },
   {
    "domains": [
-    "heise.de",
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T00:59:43Z",
-   "id": "s-e394b2ab00",
-   "items": [
-    "ca4f708f5602",
-    "6e492933dab0"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise",
-    "producthunt"
-   ],
-   "size": 2,
-   "sources": [
-    "heise-ki",
-    "producthunt-ai"
-   ],
-   "title": "Claude Duet",
-   "url": "https://www.producthunt.com/products/claude"
-  },
-  {
-   "domains": [
     "techcrunch.com"
    ],
    "first_published": "2026-12-11T00:55:42Z",
@@ -4055,55 +5301,6 @@
    ],
    "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
    "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
-  },
-  {
-   "domains": [
-    "artificialanalysis.ai",
-    "github.com",
-    "heise.de",
-    "numerama.com",
-    "openai.com",
-    "simonwillison.net",
-    "theverge.com",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-11T00:00:00Z",
-   "id": "s-b3f4cf2c12",
-   "items": [
-    "5f4f4d0e5795",
-    "f2b5c51df894",
-    "758a5dfea72a",
-    "ec6737012a88",
-    "0bd75263ec5b",
-    "6ba36d28fe94",
-    "f5a246dcc32a",
-    "9dd99781842a",
-    "2cd77ec09dd5"
-   ],
-   "last_seen": "2026-12-14T08:11:26Z",
-   "orgs": [
-    "github",
-    "hackernews",
-    "heise",
-    "numerama",
-    "openai",
-    "simonwillison",
-    "theverge",
-    "vercel"
-   ],
-   "size": 9,
-   "sources": [
-    "github-changelog",
-    "heise-ki",
-    "hn-top",
-    "numerama",
-    "openai-news",
-    "simonw",
-    "vercel",
-    "verge-ai"
-   ],
-   "title": "Introducing GPT‑6.3 Astra",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   },
   {
    "domains": [
@@ -4364,6 +5561,26 @@
    ],
    "title": "Website Conversion Audit",
    "url": "https://www.producthunt.com/products/website-conversion-audit"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-10T20:38:42Z",
+   "id": "s-96785785dd",
+   "items": [
+    "859efa7cf41e"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Brandy",
+   "url": "https://www.producthunt.com/products/brandy-6"
   },
   {
    "domains": [
@@ -7594,26 +8811,6 @@
     "googleblog.com"
    ],
    "first_published": "2026-12-09T22:16:00Z",
-   "id": "s-8cc844d220",
-   "items": [
-    "97818045fe3e"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
-   "url": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-09T22:16:00Z",
    "id": "s-7e8c98a3fd",
    "items": [
     "cfe3d5542bba"
@@ -8665,26 +9862,6 @@
   },
   {
    "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-09T14:30:00Z",
-   "id": "s-eed9115bfa",
-   "items": [
-    "17de22f17ab7"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Google is rolling out its Gemini AI agent for work",
-   "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
-  },
-  {
-   "domains": [
     "producthunt.com",
     "techcrunch.com",
     "tecnoblog.net"
@@ -8710,6 +9887,42 @@
    ],
    "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
    "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+  },
+  {
+   "domains": [
+    "arstechnica.com",
+    "gemini.google",
+    "googleblog.com",
+    "techcrunch.com",
+    "theverge.com"
+   ],
+   "first_published": "2026-12-09T14:30:00Z",
+   "id": "s-8cc844d220",
+   "items": [
+    "17de22f17ab7",
+    "97818045fe3e",
+    "8b9cd9e799f0",
+    "6c8313ab7acf",
+    "aebe8e137f00"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "arstechnica",
+    "google",
+    "hackernews",
+    "techcrunch",
+    "theverge"
+   ],
+   "size": 5,
+   "sources": [
+    "ars-ai",
+    "google-dev",
+    "hn-top",
+    "techcrunch-ai",
+    "verge-ai"
+   ],
+   "title": "Google is rolling out its Gemini AI agent for work",
+   "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
   },
   {
    "domains": [
@@ -9153,6 +10366,27 @@
    ],
    "title": "Mô hình giúp robot hình người ném bóng rổ chính xác 100%",
    "url": "https://vnexpress.net/mo-hinh-giup-robot-hinh-nguoi-nem-bong-ro-chinh-xac-100-5153631.html"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-09T05:58:13Z",
+   "id": "s-5eba25451d",
+   "items": [
+    "b6b3d490851b",
+    "89e4a1d603af"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 2,
+   "sources": [
+    "openai-agents"
+   ],
+   "title": "OpenAI Agents SDK v1.0.0-alpha.6",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6"
   },
   {
    "domains": [
@@ -10441,13 +11675,14 @@
    "first_published": "2026-12-08T22:33:52Z",
    "id": "s-cf46d22421",
    "items": [
-    "91d4365095b4"
+    "91d4365095b4",
+    "16dd0abc09b3"
    ],
-   "last_seen": "2026-12-09T07:02:08Z",
+   "last_seen": "2026-12-15T05:33:50Z",
    "orgs": [
     "google"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
     "gemini-cli"
    ],
@@ -11166,6 +12401,26 @@
   },
   {
    "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-08T17:50:55Z",
+   "id": "s-2f9ccdae5d",
+   "items": [
+    "4ac59c31a8ed"
+   ],
+   "last_seen": "2026-12-08T22:17:31Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Copilot Fusion",
+   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-08T17:33:00Z",
@@ -11667,6 +12922,85 @@
    ],
    "title": "Ars Live: How to make sure AI benefits society, Tuesday at 1:30pm US Eastern",
    "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/"
+  },
+  {
+   "domains": [
+    "arstechnica.com",
+    "artificialanalysis.ai",
+    "blog.google",
+    "deepmind.google",
+    "github.com",
+    "heise.de",
+    "numerama.com",
+    "openai.com",
+    "producthunt.com",
+    "simonwillison.net",
+    "techcrunch.com",
+    "tecnoblog.net",
+    "theverge.com",
+    "vercel.com"
+   ],
+   "first_published": "2026-12-08T14:20:38Z",
+   "id": "s-24c879cb55",
+   "items": [
+    "45739a06d9ca",
+    "25495c059297",
+    "461ef0a6e738",
+    "9207443b6b33",
+    "b11481728911",
+    "287673b9da9d",
+    "c3c525b8edc8",
+    "7bd25df761db",
+    "5f4f4d0e5795",
+    "ca4f708f5602",
+    "6e492933dab0",
+    "9678feba4978",
+    "f2b5c51df894",
+    "758a5dfea72a",
+    "ec6737012a88",
+    "0bd75263ec5b",
+    "6ba36d28fe94",
+    "f5a246dcc32a",
+    "9dd99781842a",
+    "2cd77ec09dd5",
+    "75a58c3dab56",
+    "0111a5421c75"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "arstechnica",
+    "github",
+    "google",
+    "hackernews",
+    "heise",
+    "numerama",
+    "openai",
+    "producthunt",
+    "simonwillison",
+    "techcrunch",
+    "tecnoblog",
+    "theverge",
+    "vercel"
+   ],
+   "size": 22,
+   "sources": [
+    "ars-ai",
+    "deepmind",
+    "github-changelog",
+    "google-ai-blog",
+    "heise-ki",
+    "hn-top",
+    "numerama",
+    "openai-news",
+    "producthunt-ai",
+    "simonw",
+    "techcrunch-ai",
+    "tecnoblog",
+    "vercel",
+    "verge-ai"
+   ],
+   "title": "Nano Banana 3 brings precise creative control to your images",
+   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
   },
   {
    "domains": [
@@ -12187,3106 +13521,6 @@
    ],
    "title": "heise+ | openDECTcell: So haben wir Fritz’ DECT-Treiber mit KI nachgebaut",
    "url": "https://www.heise.de/hintergrund/openDECTcell-So-haben-wir-Fritz-DECT-Treiber-mit-KI-nachgebaut-11525977.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-08T05:15:00Z",
-   "id": "s-7abef49744",
-   "items": [
-    "1b9281a883f8"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Dienstag: Fusion von SpaceX und Tesla vom Tisch, Datendiebstahl bei DoorDash",
-   "url": "https://www.heise.de/news/Dienstag-Fusion-von-SpaceX-und-Tesla-vom-Tisch-Datendiebstahl-bei-DoorDash-11552352.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-f77dd3cbdb",
-   "items": [
-    "1108603ed995"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Stress-Testing RL-based Capability Elicitation with Randomized Underperformance",
-   "url": "https://arxiv.org/abs/2612.08317"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-f64747b1a3",
-   "items": [
-    "e5ac6ac59c57"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Count what repeats, spell what is rare: memories filled by counting mostly recall seen text",
-   "url": "https://arxiv.org/abs/2612.08392"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-ee91a0572e",
-   "items": [
-    "ab4cd3b5c802"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "UDGames v1: Verifying the Grammar of User and LLM-Generated Text with Universal Dependencies for Low-Resource Language-Learning Games",
-   "url": "https://arxiv.org/abs/2612.08544"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-edff56ef65",
-   "items": [
-    "921a1281e64d"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "prompt2adapter: From a Task Description to a System 1.5 Adapter",
-   "url": "https://arxiv.org/abs/2612.08325"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-e7d2b0d46c",
-   "items": [
-    "c048617e72ed"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "SLM Reasons, LLM Advises: A Cost-Efficient Collaborative Reasoning Framework",
-   "url": "https://arxiv.org/abs/2612.08353"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-d803ffdc74",
-   "items": [
-    "c34fd2a8e9b6"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Sufficient Before Necessary: Redundant Visual Pathways in Vision-Language Models",
-   "url": "https://arxiv.org/abs/2612.08358"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-ca8cd2348d",
-   "items": [
-    "c174e51d687a"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Speech-to-Text Translation for Swahili",
-   "url": "https://arxiv.org/abs/2612.08323"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-c95d5e2571",
-   "items": [
-    "0d4936e35234"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "FoundationLoc: Decision-Anchored Output-Space Fusion of Heterogeneous Foundations for AI-Text Localization",
-   "url": "https://arxiv.org/abs/2612.08630"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-c385a9732a",
-   "items": [
-    "22b3042e271d"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "What Do Language Models and Web Agents Reconstruct About Health and Living Conditions? Temporal Provenance and Multimodal Mapping in Africa",
-   "url": "https://arxiv.org/abs/2612.08248"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-c27fdf13fc",
-   "items": [
-    "0c5e6e1f4c76"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Parallel Ledgers and Damaged Signs in a Digital Khipu Corpus: Detecting Inter-Museum Paired Khipus and Dark-Dye Breakage Bias Across 711 Records",
-   "url": "https://arxiv.org/abs/2612.08613"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-c175405d07",
-   "items": [
-    "509bce5094c6"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Programmatic Inference: Compiling Language-Model Requests into Self-Verifying Programs",
-   "url": "https://arxiv.org/abs/2612.08326"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-bfc5081aad",
-   "items": [
-    "30b1f119af1b"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference",
-   "url": "https://arxiv.org/abs/2612.08622"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-bf9f828258",
-   "items": [
-    "165c4c879eae"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Corpora Generation for Urdu Grammatical Error Correction",
-   "url": "https://arxiv.org/abs/2612.08272"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-b865889974",
-   "items": [
-    "fa9547804413"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "State Tokens for Learning Agents: Steering Values After Training",
-   "url": "https://arxiv.org/abs/2612.08012"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-b74e65462c",
-   "items": [
-    "59542795f968"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "HeteroDDI: Heterogeneous Graph Learning for Iatrogenic Drug-Drug Interaction Severity Prediction",
-   "url": "https://arxiv.org/abs/2612.08413"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-ae00497054",
-   "items": [
-    "309b60d1e042"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "What LLM Agreement Can and Cannot Do for Grammatical Error Correction: Corpus Construction and Reference-Based Evaluation",
-   "url": "https://arxiv.org/abs/2612.08502"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-add4490729",
-   "items": [
-    "1a49ca4b5991"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Reading and Writing: Testing Natural Language as a Causal Channel for Refusal",
-   "url": "https://arxiv.org/abs/2612.08720"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-9eb146efaf",
-   "items": [
-    "4dec923f30d0"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Answer Set Programs with Intensional Functions and Aggregates",
-   "url": "https://arxiv.org/abs/2612.08207"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-9d8294588b",
-   "items": [
-    "905b09cf20eb"
-   ],
-   "last_seen": "2026-12-08T22:17:31Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Millennium expands access to OpenAI models and expertise",
-   "url": "https://openai.com/index/millennium-expands-openai-access"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-9cf7978225",
-   "items": [
-    "ecd17d564629"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "EdgeTal: On-Device Agentic RAG for Privacy-Preserving Talent Discovery",
-   "url": "https://arxiv.org/abs/2612.08013"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-9a9ac6ec8f",
-   "items": [
-    "06ecde10157f"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Multi-modal LLMs for Nuanced Analysis of Human Behavior in Virtual Environments",
-   "url": "https://arxiv.org/abs/2612.08285"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-93b6ce8fe2",
-   "items": [
-    "772135cb88bb"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Synthetic Generation Of Formal-Informal Pairs For Autoformalization Evaluation",
-   "url": "https://arxiv.org/abs/2612.08350"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-8bffe9801b",
-   "items": [
-    "fb02b93e8c74"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Representing Text for Continuous Diffusion Language Models",
-   "url": "https://arxiv.org/abs/2612.08555"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-8822ad2f64",
-   "items": [
-    "d82e5b9c88fc"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib's Riemann hypothesis",
-   "url": "https://arxiv.org/abs/2612.08225"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-870de71c4a",
-   "items": [
-    "f9fee3324868"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Gate Presence Is Not a Safety Invariant: Semantic Floors for Self-Editing Agent Harnesses",
-   "url": "https://arxiv.org/abs/2612.08369"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-85411f52d7",
-   "items": [
-    "9fe6a8c023d6"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Benchmarking Exploration Hacking Propensity in Frontier LLMs",
-   "url": "https://arxiv.org/abs/2612.08322"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-81472a8509",
-   "items": [
-    "0c59389ec540"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "FinAuditor: A Proactive Traceable Auditor for Assessing Financial Decision Credibility and Report Quality",
-   "url": "https://arxiv.org/abs/2612.08550"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-715ffc9f1b",
-   "items": [
-    "0a01dcd060af"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "VeriLing: A Linguistic Measurement Framework with a Formally Verified Core",
-   "url": "https://arxiv.org/abs/2612.08710"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-6b36008c6a",
-   "items": [
-    "7356f01b46a7"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention",
-   "url": "https://arxiv.org/abs/2612.08728"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-65038416d6",
-   "items": [
-    "3223c1b7c0bc"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "An Agentic Artificial Intelligence Workflow for Traceable Engineering Simulation Planning and Preparation",
-   "url": "https://arxiv.org/abs/2612.08405"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-5a8bb1fd4f",
-   "items": [
-    "ef5c749779a7"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation",
-   "url": "https://arxiv.org/abs/2612.08376"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-5517d543b0",
-   "items": [
-    "fa55427e68e6"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Semantic Relatedness measurement from Wikipedia & WordNet using modified Normalized Google Distance",
-   "url": "https://arxiv.org/abs/2612.08000"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-54329d2e16",
-   "items": [
-    "641430913ec5"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Threshold-able Hybrid Search on Metadata and Text with Applications to Agentic Memory Stores in Security",
-   "url": "https://arxiv.org/abs/2612.08363"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-4bb387ccff",
-   "items": [
-    "53803ba4e28e"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "TraceGate: Cross-Runtime Trace Normalization and Layered Quality Gates for Local Agents",
-   "url": "https://arxiv.org/abs/2612.08011"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-4ae5e03d43",
-   "items": [
-    "0122b4fd5cd7"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Agent-as-a-Tool for Service Providers: Capability Transfer and Token Savings at Scale",
-   "url": "https://arxiv.org/abs/2612.08227"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-47ee246f62",
-   "items": [
-    "d76a5d792023"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "XFLT: Exploring Techniques for Generating Cross Lingual Factually Grounded Long Text",
-   "url": "https://arxiv.org/abs/2612.08513"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-4582cf7660",
-   "items": [
-    "9d40865ba62e"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Muon can fail silently on small blocks",
-   "url": "https://arxiv.org/abs/2612.08388"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-3e63990822",
-   "items": [
-    "1eed0f920769"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "The optimal solution to the wrong problem? Rethinking human-AI collaboration in optimization modeling",
-   "url": "https://arxiv.org/abs/2612.08245"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-3c635c6b1a",
-   "items": [
-    "dd1b2f195c95"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
-   "url": "https://arxiv.org/abs/2612.08318"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-2d2b59f5da",
-   "items": [
-    "9c064112f7a3"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "From Safety Signals to Enterprise Actions: A Deployed Responsible AI Policy-Decision Layer and Guardrail Calibration Method",
-   "url": "https://arxiv.org/abs/2612.08332"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-1e2bc0c9c6",
-   "items": [
-    "12bc2fd230a5"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Geometry and Causal Effects of Truth Directions During Roleplay",
-   "url": "https://arxiv.org/abs/2612.08258"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-1dceed9493",
-   "items": [
-    "7f18547a73a4"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "How Much of Post-Training Is an Input?",
-   "url": "https://arxiv.org/abs/2612.08718"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-1c19d64096",
-   "items": [
-    "3353ae0c68e7"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Off-Policy Hindsight Distillation",
-   "url": "https://arxiv.org/abs/2612.08251"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-1b0aa99c5d",
-   "items": [
-    "7b1b22c623a0"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Measuring Systems Frailty in LLM-Based Clinical Tools: A Label-Free Framework for Detecting Interpretive Instability, Applied to ARDS Factor Extraction",
-   "url": "https://arxiv.org/abs/2612.08335"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-1a90e3270a",
-   "items": [
-    "020e15888c58"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Execution Fragility in LLM Inference: Margin-Displacement Geometry and Strong Baselines for Diversity-Driven Robustness Search",
-   "url": "https://arxiv.org/abs/2612.08372"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-1606d3a94d",
-   "items": [
-    "8f41e70321f7"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Learning Set-Valued Generation for Language Models through Structured Deliberation and Attribution",
-   "url": "https://arxiv.org/abs/2612.08167"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-0b317f40da",
-   "items": [
-    "7f6f83d3172c"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "PAGORAG: Provenance-Aware Graph RAG with Test-Time Adaptation for Telecommunications",
-   "url": "https://arxiv.org/abs/2612.08561"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-09ebfefe83",
-   "items": [
-    "ae8c8baa1768"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "A Common Decomposition of Errors in User Simulation",
-   "url": "https://arxiv.org/abs/2612.08240"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-09ad38f391",
-   "items": [
-    "ee3916c09ae1"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "When to Write, Revise, and Retire: Asset Lifecycle Management for LLM Agents",
-   "url": "https://arxiv.org/abs/2612.08291"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-08c2d60ca5",
-   "items": [
-    "901f60734641"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "DECAL: A Consistency and Decomposition Theory for Aspect-Level Alignment Evaluation of Multi-Modal Image Generation",
-   "url": "https://arxiv.org/abs/2612.07999"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-08T05:00:00Z",
-   "id": "s-0783080be6",
-   "items": [
-    "2654b233c194"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Socio-Technical Alignment of Language Models and Society",
-   "url": "https://arxiv.org/abs/2612.08754"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-08T04:56:14Z",
-   "id": "s-29e5e5345d",
-   "items": [
-    "2225b08ac9d6"
-   ],
-   "last_seen": "2026-12-09T07:02:08Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Exaflop by Luminal",
-   "url": "https://www.producthunt.com/products/exaflop-by-luminal"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-08T04:44:00Z",
-   "id": "s-2cfc0556a8",
-   "items": [
-    "abefc851cdc2"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "YouTube-Videos auf KI-Wasserzeichen prüfen",
-   "url": "https://www.heise.de/news/YouTube-Videos-auf-KI-Wasserzeichen-pruefen-11552400.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-08T03:56:32Z",
-   "id": "s-d8b3b9277e",
-   "items": [
-    "b3cc7621d9da"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Typist",
-   "url": "https://www.producthunt.com/products/typist-3"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-08T02:13:44Z",
-   "id": "s-31ba90854f",
-   "items": [
-    "c4ce1798fb80"
-   ],
-   "last_seen": "2026-12-13T18:19:01Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "LocalBrief",
-   "url": "https://www.producthunt.com/products/localbrief"
-  },
-  {
-   "domains": [
-    "zhoujingyu.com"
-   ],
-   "first_published": "2026-12-08T02:03:23Z",
-   "id": "s-36b582f52c",
-   "items": [
-    "a6dcd88ab678"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
-   "url": "https://zhoujingyu.com/nedo/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-08T01:25:09Z",
-   "id": "s-fb4ca2ff35",
-   "items": [
-    "4df951c568b4"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.73.0-nightly.20261208.g1de1add13",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261208.g1de1add13"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-08T01:00:00Z",
-   "id": "s-02e6ff28be",
-   "items": [
-    "964324a8d913"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Workflow SDK adds durable rate limits",
-   "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-08T00:47:02Z",
-   "id": "s-d7f4f76c04",
-   "items": [
-    "9445c883c78c"
-   ],
-   "last_seen": "2026-12-10T10:43:30Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Sky by SKYLARK",
-   "url": "https://www.producthunt.com/products/sky-by-skylark"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-08T00:24:10Z",
-   "id": "s-fcd337d774",
-   "items": [
-    "9705c8ff750e"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Fencer Intel",
-   "url": "https://www.producthunt.com/products/fencer-intel"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-08T00:01:36Z",
-   "id": "s-4ad7c05cab",
-   "items": [
-    "e98706c56aff"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Reflex Workflows",
-   "url": "https://www.producthunt.com/products/reflex-5"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-08T00:00:00Z",
-   "id": "s-ce40665c30",
-   "items": [
-    "880a137c6d27"
-   ],
-   "last_seen": "2026-12-08T22:17:31Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Muse Ember 1.1 now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-08T00:00:00Z",
-   "id": "s-ae0ca940ff",
-   "items": [
-    "d7b825112242"
-   ],
-   "last_seen": "2026-12-11T04:17:41Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Vercel Sandbox now supports managed AI Gateway credentials",
-   "url": "https://vercel.com/changelog/vercel-sandbox-now-supports-managed-ai-gateway-credentials"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-08T00:00:00Z",
-   "id": "s-58b934a41f",
-   "items": [
-    "7b0168949364"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Post-quantum SSH on the Hub",
-   "url": "https://huggingface.co/blog/ssh-post-quantum"
-  },
-  {
-   "domains": [
-    "arstechnica.com",
-    "blog.google",
-    "deepmind.google",
-    "heise.de",
-    "producthunt.com",
-    "techcrunch.com",
-    "tecnoblog.net",
-    "theverge.com",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-08T00:00:00Z",
-   "id": "s-24c879cb55",
-   "items": [
-    "2a7956b44926",
-    "45739a06d9ca",
-    "25495c059297",
-    "461ef0a6e738",
-    "9207443b6b33",
-    "b11481728911",
-    "287673b9da9d",
-    "c3c525b8edc8",
-    "7bd25df761db",
-    "9678feba4978"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "arstechnica",
-    "google",
-    "heise",
-    "producthunt",
-    "techcrunch",
-    "tecnoblog",
-    "theverge",
-    "vercel"
-   ],
-   "size": 10,
-   "sources": [
-    "ars-ai",
-    "deepmind",
-    "google-ai-blog",
-    "heise-ki",
-    "producthunt-ai",
-    "techcrunch-ai",
-    "tecnoblog",
-    "vercel",
-    "verge-ai"
-   ],
-   "title": "Nano Banana 3 brings precise creative control to your images",
-   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-07T23:58:59Z",
-   "id": "s-bee7e85c6e",
-   "items": [
-    "f95cf55939bd"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Longitudinal simulations for evaluating AI health agents",
-   "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T23:51:14Z",
-   "id": "s-67c28e9793",
-   "items": [
-    "db9484615487"
-   ],
-   "last_seen": "2026-12-09T07:02:08Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Loopback Inbox",
-   "url": "https://www.producthunt.com/products/loopback-inbox"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T23:47:58Z",
-   "id": "s-6b051d2834",
-   "items": [
-    "4e2116ec61d0"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot in Visual Studio — November update",
-   "url": "https://blog.github.com/changelog/2026-12-07-github-copilot-in-visual-studio-november-update-2/"
-  },
-  {
-   "domains": [
-    "getfrostbyte.dev"
-   ],
-   "first_published": "2026-12-07T23:38:36Z",
-   "id": "s-73ed329b3f",
-   "items": [
-    "669f6e9310de"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-   "url": "https://getfrostbyte.dev/?via=hn"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T23:21:34Z",
-   "id": "s-2343c14ddc",
-   "items": [
-    "d52c80febf97"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Instinct and DoorDash team up for agent-led deliveries",
-   "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/"
-  },
-  {
-   "domains": [
-    "nvidia.com"
-   ],
-   "first_published": "2026-12-07T22:09:17Z",
-   "id": "s-cda57030a0",
-   "items": [
-    "3c24f4b89056"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "nvidia"
-   ],
-   "size": 1,
-   "sources": [
-    "nvidia-blog"
-   ],
-   "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
-   "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-07T22:00:00Z",
-   "id": "s-2992bdf795",
-   "items": [
-    "6d4bff988265"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "Bàn tay robot xoay bút liên tục hơn 20 phút",
-   "url": "https://vnexpress.net/ban-tay-robot-xoay-but-lien-tuc-hon-20-phut-5153158.html"
-  },
-  {
-   "domains": [
-    "microsoft.com"
-   ],
-   "first_published": "2026-12-07T21:32:38Z",
-   "id": "s-6b2485075b",
-   "items": [
-    "08498d46c809"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "microsoft"
-   ],
-   "size": 1,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "Hosted agents on your own AKS cluster, in public preview",
-   "url": "https://devblogs.microsoft.com/foundry/hosted-agents-on-your-own-aks-public-preview/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T21:23:46Z",
-   "id": "s-fa04f5328e",
-   "items": [
-    "1c49cea6d227"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "anthropic"
-   ],
-   "size": 1,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.339",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T21:23:35Z",
-   "id": "s-efa09eb4f9",
-   "items": [
-    "b050c5e59d11"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
-   "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T21:22:37Z",
-   "id": "s-421db5114b",
-   "items": [
-    "5846dbb13659"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "MagicOS by Magic Patterns",
-   "url": "https://www.producthunt.com/products/magicpatterns"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T21:20:42Z",
-   "id": "s-d081aecc0d",
-   "items": [
-    "3366dfd7c10a"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T21:04:51Z",
-   "id": "s-34b2bfe25f",
-   "items": [
-    "f3509293e2e6"
-   ],
-   "last_seen": "2026-12-12T11:25:28Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Echoes",
-   "url": "https://www.producthunt.com/products/echoes-4"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T20:39:20Z",
-   "id": "s-1d20983624",
-   "items": [
-    "d692d9837068"
-   ],
-   "last_seen": "2026-12-08T22:17:31Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Trigger.dev: Agent observability",
-   "url": "https://www.producthunt.com/products/trigger-dev"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T20:09:43Z",
-   "id": "s-8163210f65",
-   "items": [
-    "f8cd7814fcd8"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-python"
-   ],
-   "title": "v3.66.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.66.0"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T20:00:00Z",
-   "id": "s-8e8c2c00b5",
-   "items": [
-    "78122413e988"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Suno wants to redefine what counts as AI-generated music with new label",
-   "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T19:05:24Z",
-   "id": "s-5eba25451d",
-   "items": [
-    "9dd8a15e450f",
-    "b6b3d490851b"
-   ],
-   "last_seen": "2026-12-09T07:02:08Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 2,
-   "sources": [
-    "openai-agents"
-   ],
-   "title": "OpenAI Agents SDK v1.0.0-alpha.5",
-   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T19:03:07Z",
-   "id": "s-2215876319",
-   "items": [
-    "ff111c55411b"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Supermux Applets",
-   "url": "https://www.producthunt.com/products/supermux-the-mobile-first-ade"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-07T19:02:43Z",
-   "id": "s-82cdf9a3f7",
-   "items": [
-    "a6a535a5a1de"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Iran claims it captured US drone boat that rescued F-16 pilot near Strait of Hormuz",
-   "url": "https://arstechnica.com/gadgets/2026/12/iran-claims-it-captured-us-drone-boat-that-rescued-f-16-pilot-near-strait-of-hormuz/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-07T18:51:28Z",
-   "id": "s-3b1df6c1bd",
-   "items": [
-    "e32c5b6e7c37"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Esta fonte para computador quer dificultar o trabalho da IA",
-   "url": "https://tecnoblog.net/noticias/universidade-australiana-lanca-fonte-para-dificultar-raspagem-de-textos-por-ia/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T18:36:26Z",
-   "id": "s-47b266fada",
-   "items": [
-    "8eced088ae13"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "anthropic"
-   ],
-   "size": 1,
-   "sources": [
-    "anthropic-sdk"
-   ],
-   "title": "v2.18.0",
-   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.18.0"
-  },
-  {
-   "domains": [
-    "technologyreview.com"
-   ],
-   "first_published": "2026-12-07T18:28:21Z",
-   "id": "s-9719505c3d",
-   "items": [
-    "9f594a596360"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "technologyreview"
-   ],
-   "size": 1,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
-   "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-07T18:26:12Z",
-   "id": "s-342b02683d",
-   "items": [
-    "392d492358b2"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T18:24:06Z",
-   "id": "s-5381d8e026",
-   "items": [
-    "3d5ee056d5da"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Zo Cloud",
-   "url": "https://www.producthunt.com/products/zo-computer"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T18:13:31Z",
-   "id": "s-7504d8feff",
-   "items": [
-    "5f8bdfaefd16"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "hivemon",
-   "url": "https://www.producthunt.com/products/hivemon"
-  },
-  {
-   "domains": [
-    "microsoft.com"
-   ],
-   "first_published": "2026-12-07T18:02:11Z",
-   "id": "s-2fa3b50271",
-   "items": [
-    "b8a80d9b6f24"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "microsoft"
-   ],
-   "size": 1,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "Announcing Azure Speech LLM 11-2026: 103 Languages Across 166 Locales",
-   "url": "https://devblogs.microsoft.com/foundry/announcing-azure-ai-speech-llm-11-2026/"
-  },
-  {
-   "domains": [
-    "blog.google"
-   ],
-   "first_published": "2026-12-07T18:00:00Z",
-   "id": "s-84c676fec8",
-   "items": [
-    "50b065540ea5"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
-   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-07T17:52:54Z",
-   "id": "s-1a18577788",
-   "items": [
-    "f06d5b5a2f6f"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Paradox admits to AI-assisted writing after Crusader Kings 3 fans get suspicious",
-   "url": "https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T17:50:46Z",
-   "id": "s-cc40ccb0a1",
-   "items": [
-    "09eb4cf70ea3"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Weave Code Max",
-   "url": "https://www.producthunt.com/products/weave"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T17:42:00Z",
-   "id": "s-e758083c5e",
-   "items": [
-    "f3e1f1d1e410"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI-Security: „Die Schwachstellen sind nicht neu – neu ist die Geschwindigkeit“",
-   "url": "https://www.heise.de/hintergrund/KI-Security-Die-Schwachstellen-sind-nicht-neu-neu-ist-die-Geschwindigkeit-11552179.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T17:38:34Z",
-   "id": "s-3e45392328",
-   "items": [
-    "d56756646aea"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Shotik",
-   "url": "https://www.producthunt.com/products/shotik"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T17:36:18Z",
-   "id": "s-def18dcaf5",
-   "items": [
-    "31eb56307eb6"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Mo for pull requests",
-   "url": "https://www.producthunt.com/products/momentic-3"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T17:08:31Z",
-   "id": "s-664c1a72d8",
-   "items": [
-    "334d34426e1f"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "High-performance document and image search using a multi-tiered cache with Amazon Bedrock AgentCore and Amazon ElastiCache",
-   "url": "https://aws.amazon.com/blogs/machine-learning/high-performance-document-and-image-search-using-a-multi-tiered-cache-with-amazon-bedrock-agentcore-and-amazon-elasticache/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T17:05:26Z",
-   "id": "s-7c1f74b902",
-   "items": [
-    "eca86e718d42"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-transformers"
-   ],
-   "title": "Release v5.27.0",
-   "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T17:04:00Z",
-   "id": "s-c21551883e",
-   "items": [
-    "a126ba75c8d9"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Mac-Netzwerkwächter Little Snitch 7: Update mit KI",
-   "url": "https://www.heise.de/news/Mac-Netzwerkwaechter-Little-Snitch-7-Update-mit-KI-11551719.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "fb.com"
-   ],
-   "first_published": "2026-12-07T17:00:57Z",
-   "id": "s-00192d15d8",
-   "items": [
-    "d9835c652487"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "meta"
-   ],
-   "size": 1,
-   "sources": [
-    "meta-eng"
-   ],
-   "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
-   "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T16:56:55Z",
-   "id": "s-5170ed825e",
-   "items": [
-    "02fe47d39fbb"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Suncly for Agent Tool Assurance",
-   "url": "https://www.producthunt.com/products/suncly"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T16:54:29Z",
-   "id": "s-2f9ccdae5d",
-   "items": [
-    "e7be4e925d7f",
-    "4ac59c31a8ed"
-   ],
-   "last_seen": "2026-12-08T22:17:31Z",
-   "orgs": [
-    "github",
-    "hackernews"
-   ],
-   "size": 2,
-   "sources": [
-    "github-ai-blog",
-    "hn-top"
-   ],
-   "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:54:18Z",
-   "id": "s-0b2eba8cf0",
-   "items": [
-    "c4d167294a8d"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
-   "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T16:50:00Z",
-   "id": "s-f6abc1198a",
-   "items": [
-    "e2a91a8be984"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Neues Tool: Textverschleierung gegen KI-Scraping",
-   "url": "https://www.heise.de/news/Neues-Tool-Textverschleierung-gegen-KI-Scraping-11551867.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:45:13Z",
-   "id": "s-4e05c7e476",
-   "items": [
-    "92ca831d3f34"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "How Commonwealth Bank of Australia built agentic data lineage",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:25:10Z",
-   "id": "s-007e03f65a",
-   "items": [
-    "231c1585de68"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Phoenix AWS Quick User Group gets hands-on with agentic AI",
-   "url": "https://aws.amazon.com/blogs/machine-learning/phoenix-aws-quick-user-group-gets-hands-on-with-agentic-ai/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:24:34Z",
-   "id": "s-3512e873a6",
-   "items": [
-    "ac71a333b308"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Bring dashboards, datasets, and agents into one AWS Quick conversation",
-   "url": "https://aws.amazon.com/blogs/machine-learning/bring-dashboards-datasets-and-agents-into-one-aws-quick-conversation/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:24:27Z",
-   "id": "s-44da750797",
-   "items": [
-    "96f91eface2f"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Migrate your Microsoft Copilot agents to AWS Quick",
-   "url": "https://aws.amazon.com/blogs/machine-learning/migrate-your-microsoft-copilot-agents-to-aws-quick/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:22:10Z",
-   "id": "s-edd33ae5f1",
-   "items": [
-    "e7f5cc3e3321"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Enforce content safety with guardrails with Policy in Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:20:50Z",
-   "id": "s-9670c5327b",
-   "items": [
-    "1eca9e90b276"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Best practices for reducing image summarization costs with prompt engineering strategies",
-   "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:20:15Z",
-   "id": "s-4945a78c42",
-   "items": [
-    "0b040adfd7d5"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Governed AI at scale: How CNX built Dwight on Amazon Bedrock",
-   "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-at-scale-how-cnx-built-dwight-on-amazon-bedrock/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:19:03Z",
-   "id": "s-5d94d1309a",
-   "items": [
-    "ed867a68b5a8"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:16:39Z",
-   "id": "s-871e7b1ed8",
-   "items": [
-    "8d1c1e7c8e60"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:15:32Z",
-   "id": "s-2b3ff94d57",
-   "items": [
-    "7169a197b5d2"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
-   "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:13:29Z",
-   "id": "s-89e57fcc67",
-   "items": [
-    "93952007d9e6"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Agentic OS: How AWS Quick runs and coordinates agents",
-   "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-07T16:12:16Z",
-   "id": "s-3d4a1f5ce8",
-   "items": [
-    "bd87f3c88d42"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Foundation first: an agentic approach to foundation model development",
-   "url": "https://aws.amazon.com/blogs/machine-learning/foundation-first-an-agentic-approach-to-foundation-model-development/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-07T15:48:58Z",
-   "id": "s-204919400c",
-   "items": [
-    "4cbbd00a252e"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Apple pode criar uma App Store para agentes de IA",
-   "url": "https://tecnoblog.net/noticias/apple-pode-criar-uma-app-store-para-agentes-de-ia/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T15:47:33Z",
-   "id": "s-dde32f4c69",
-   "items": [
-    "7d437ecf417d"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
-   "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/"
-  },
-  {
-   "domains": [
-    "ycombinator.com"
-   ],
-   "first_published": "2026-12-07T15:39:06Z",
-   "id": "s-d4327896f5",
-   "items": [
-    "4429be3b4fdd"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-   "url": "https://news.ycombinator.com/item?id=50796504"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T15:36:00Z",
-   "id": "s-e0a62157f6",
-   "items": [
-    "b254093e3db8"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Metas KI-Agent Muse startet in Deutschland",
-   "url": "https://www.heise.de/news/Metas-KI-Agent-Muse-startet-in-Deutschland-11551949.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T15:18:42Z",
-   "id": "s-4121355aa0",
-   "items": [
-    "63ab90f837d2"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "redu.cloud Sandboxes",
-   "url": "https://www.producthunt.com/products/redu-cloud"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T15:17:00Z",
-   "id": "s-cc787fb73a",
-   "items": [
-    "64531924548f"
-   ],
-   "last_seen": "2026-12-10T10:43:30Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Ownfeed 2.0",
-   "url": "https://www.producthunt.com/products/ownfeed"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-07T14:52:06Z",
-   "id": "s-64def3ef82",
-   "items": [
-    "591f34523588"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Le « Mozart des maths » a tenté une expérience : lire une preuve IA de Claude en direct pour l’expliquer (et la comprendre)",
-   "url": "https://www.numerama.com/tech/2394611-le-mozart-des-maths-a-tente-une-experience-lire-une-preuve-ia-de-claude-en-direct-pour-lexpliquer-et-la-comprendre.html"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T14:50:55Z",
-   "id": "s-ff277baf9a",
-   "items": [
-    "7408a31b41e4"
-   ],
-   "last_seen": "2026-12-08T22:17:31Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Postatron",
-   "url": "https://www.producthunt.com/products/postatron"
-  },
-  {
-   "domains": [
-    "producthunt.com",
-    "simonwillison.net"
-   ],
-   "first_published": "2026-12-07T14:37:02Z",
-   "id": "s-ebacc5aff5",
-   "items": [
-    "a5f73642a844",
-    "9811a18f3771"
-   ],
-   "last_seen": "2026-12-09T07:02:08Z",
-   "orgs": [
-    "producthunt",
-    "simonwillison"
-   ],
-   "size": 2,
-   "sources": [
-    "producthunt-ai",
-    "simonw"
-   ],
-   "title": "Cohere Transcribe 2",
-   "url": "https://www.producthunt.com/products/cohere-2"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-07T14:27:44Z",
-   "id": "s-4c56423b6e",
-   "items": [
-    "be0e87f44225"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Tidal is getting rid of 29 million AI songs nobody asked for",
-   "url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T14:15:00Z",
-   "id": "s-c716721a84",
-   "items": [
-    "2f2501ad3148"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "40C3-Fahrplan online: Über 200 Vorträge vom WLAN-Treiber bis zur Stickerei",
-   "url": "https://www.heise.de/news/40C3-Fahrplan-online-Ueber-200-Vortraege-vom-WLAN-Treiber-bis-zur-Stickerei-11551969.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T14:09:15Z",
-   "id": "s-89b592d257",
-   "items": [
-    "ee58ad237eab"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Tesla, SpaceX call off merger over disagreements on valuation",
-   "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-07T14:00:15Z",
-   "id": "s-53e60455fd",
-   "items": [
-    "d1a77e6219c7"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Meta lance Muse en France : on a testé l’agent IA qui impressionne les États-Unis",
-   "url": "https://www.numerama.com/tech/2394503-meta-lance-muse-en-france-on-a-teste-lagent-ia-qui-impressionne-les-etats-unis.html"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T14:00:00Z",
-   "id": "s-dca793ac67",
-   "items": [
-    "6d0c240dc0b4"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI-Update kompakt: dots im Test, Kryptografie, OpenAI vs. Apple, Samsung Heavy",
-   "url": "https://www.heise.de/news/KI-Update-kompakt-dots-im-Test-Kryptografie-OpenAI-vs-Apple-Samsung-Heavy-11547356.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T14:00:00Z",
-   "id": "s-9f4d02c551",
-   "items": [
-    "34543ea25834"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Cohere updates its open source transcription model, launches a nano version",
-   "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T14:00:00Z",
-   "id": "s-4b9cc08809",
-   "items": [
-    "ca46a64a1526"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Naza-Doku frei verfügbar: Der Streit um KI und Verantwortung im Krieg",
-   "url": "https://www.heise.de/hintergrund/Naza-Doku-frei-verfuegbar-Der-Streit-um-KI-und-Verantwortung-im-Krieg-11542386.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T13:16:26Z",
-   "id": "s-4380aa9f65",
-   "items": [
-    "670324da468f"
-   ],
-   "last_seen": "2026-12-09T22:16:00Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "MailManager",
-   "url": "https://www.producthunt.com/products/mailmanager"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-07T13:00:00Z",
-   "id": "s-768d5fffc4",
-   "items": [
-    "04b2e82fcdd5"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "QIZ Security raises $19M Series A, promising better encryption in a time of cyber anxiety",
-   "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-07T12:48:19Z",
-   "id": "s-024c342930",
-   "items": [
-    "87818e25cb49"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Canva economiza uma nota ao alugar GPUs em vez de pagar por tokens",
-   "url": "https://tecnoblog.net/noticias/canva-economiza-uma-nota-ao-alugar-gpus-em-vez-de-pagar-por-tokens/"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-07T12:31:00Z",
-   "id": "s-180e2b6d25",
-   "items": [
-    "48b791223cb2"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Un théorème « un peu trop faible » au départ : OpenAI croit prouver Yang-Mills, mais les physiciens publient tout avec la mention « non évalué »",
-   "url": "https://www.numerama.com/tech/2394483-preuve-dopenai-sur-yang-mills-valide-pour-la-machine-mais-trop-faible-pour-les-physiciens.html"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-07T12:30:00Z",
-   "id": "s-6e2a63bf3f",
-   "items": [
-    "f691082d0529"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Welcome to the age of AI paranoia",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia"
-  },
-  {
-   "domains": [
-    "technologyreview.com"
-   ],
-   "first_published": "2026-12-07T11:21:08Z",
-   "id": "s-5e10a11d0c",
-   "items": [
-    "f19af9b318d1"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "technologyreview"
-   ],
-   "size": 1,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
-   "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T10:58:00Z",
-   "id": "s-0ae7227c5c",
-   "items": [
-    "e0bbcd1f628a"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Artex: KI-Angriffstool für Cyberangreifer hackt sich selbst",
-   "url": "https://www.heise.de/news/Artex-KI-Angriffstool-fuer-Cyberangreifer-hackt-sich-selbst-11551585.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T10:49:00Z",
-   "id": "s-7366da0119",
-   "items": [
-    "4572246fd1eb"
-   ],
-   "last_seen": "2026-12-07T23:58:59Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Dank KI-Vorschlag neue Coronaviren in Fledermausproben aus Museum gefunden",
-   "url": "https://www.heise.de/news/Dank-KI-in-Museums-Fledermaeusen-neue-SARS-aehnliche-Coronaviren-aufgespuert-11551206.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T10:34:10Z",
-   "id": "s-08b83b2788",
-   "items": [
-    "856dd32d045d"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Evals by Agnost AI",
-   "url": "https://www.producthunt.com/products/agnost-ai"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T10:11:00Z",
-   "id": "s-62bef2868b",
-   "items": [
-    "df778d379cb6"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "OpenEuroLLM veröffentlicht erstes offenes KI-Sprachmodell",
-   "url": "https://www.heise.de/news/Europaeische-KI-OpenEuroLLM-legt-erstes-Sprachmodell-offen-11550209.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-07T10:07:45Z",
-   "id": "s-9c338f4242",
-   "items": [
-    "06319215fb34"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Ces failles ont « toujours existé » : OpenAI et Anthropic en disent plus sur leurs découvertes qui inquiètent la NSA",
-   "url": "https://www.numerama.com/tech/2394107-ces-failles-ont-toujours-existe-openai-et-anthropic-en-disent-plus-sur-leurs-decouvertes-qui-inquietent-la-nsa.html"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-07T09:57:13Z",
-   "id": "s-3f610c5e07",
-   "items": [
-    "40f282db04c9"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "Người dùng bất an trước nguy cơ AI phá vỡ 'lá chắn' thế giới số",
-   "url": "https://vnexpress.net/nguoi-dung-bat-an-truoc-nguy-co-ai-pha-vo-la-chan-the-gioi-so-5153230.html"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T09:55:00Z",
-   "id": "s-21e2652b03",
-   "items": [
-    "d4cdabe0baa4"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "HPE: Intelligenter Storage soll Tokenverbrauch um bis zu 88 Prozent senken",
-   "url": "https://www.heise.de/news/HPE-Intelligenter-Storage-soll-Tokenverbrauch-um-bis-zu-88-Prozent-senken-11551372.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-07T09:36:51Z",
-   "id": "s-f73636e49b",
-   "items": [
-    "9d8dc3a80b7a"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Et si une IA était intégrée dans les verres d’une paire de lunettes ? Les RayNeo iO passent à 466,65 € pour Noël [Sponso]",
-   "url": "https://www.numerama.com/tech/2383965-et-si-une-ia-etait-integree-dans-les-verres-dune-paire-de-lunettes-les-rayneo-io-passent-a-46665-e-pour-noel.html"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-07T09:17:40Z",
-   "id": "s-1a6eea2837",
-   "items": [
-    "dbe511fb3aa5"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.72.1",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-07T09:15:02Z",
-   "id": "s-7f70ff4c59",
-   "items": [
-    "95709fe7974d"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Apple could build an App Store for AI agents",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-07T09:00:00Z",
-   "id": "s-ca990dbb4a",
-   "items": [
-    "000fca02ed5a"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise-Angebot: secIT 2027: „Pay or Pray – Live-Verhandlung mit einer Ransomware-Gang“",
-   "url": "https://www.heise.de/news/secIT-2027-Pay-or-Pray-Live-Verhandlung-mit-einer-Ransomware-Gang-11549174.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-07T08:56:22Z",
-   "id": "s-68e60389fe",
-   "items": [
-    "c2d5b84569a6"
-   ],
-   "last_seen": "2026-12-08T10:39:29Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Yarkr",
-   "url": "https://www.producthunt.com/products/yarkr"
-  },
-  {
-   "domains": [
-    "doubleai.com"
-   ],
-   "first_published": "2026-12-07T08:28:33Z",
-   "id": "s-7dc40c6508",
-   "items": [
-    "ca60c5c61b07"
-   ],
-   "last_seen": "2026-12-07T10:27:13Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
-   "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware"
   }
  ]
 }
