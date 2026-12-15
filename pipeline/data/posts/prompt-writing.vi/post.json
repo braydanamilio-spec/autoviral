@@ -1,0 +1,66 @@
+{
+ "id": "prompt-writing.vi",
+ "slug": "prompt-writing",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-15T03:20:45Z",
+ "social": {},
+ "url_slug": "viet-loi-nhac-cho-ai-sao-cho-hieu",
+ "article_id": "video-prompt-writing",
+ "post_url": "/vi/guides/viet-loi-nhac-cho-ai-sao-cho-hieu/",
+ "run_id": 49450035306,
+ "qc": {
+  "post": {
+   "score": 97.8,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2433,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "title": "Prompting best practices - Claude Platform Docs",
+   "verified": "2026-12-15"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "title": "Prompt engineering | OpenAI API",
+   "verified": "2026-12-15"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2307.03172",
+   "title": "[2307.03172] Lost in the Middle: How Language Models Use Long Contexts",
+   "verified": "2026-12-15"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-15T03:20:45Z",
+   "state": "draft_post",
+   "note": "built from run 49450035306"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-15T03:20:45Z"
+}

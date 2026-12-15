@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T03:20:18Z",
+ "updated": "2026-12-15T03:20:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7387,7 +7387,7 @@
     "fails": 1,
     "updated": "2026-12-13T00:43:51Z"
    },
-   "updated": "2026-12-15T03:20:09Z",
+   "updated": "2026-12-15T03:20:45Z",
    "qc": {
     "draft": {
      "total": 62.0,
@@ -7419,7 +7419,17 @@
    "run_id": 49450035306,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49450035306",
    "voiced_sha": "83e332de248cc74a",
-   "voiced_at": "2026-12-15T03:20:09Z"
+   "voiced_at": "2026-12-15T03:20:09Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/prompt-writing.vi",
+    "url": "/vi/guides/viet-loi-nhac-cho-ai-sao-cho-hieu/",
+    "words": 2433,
+    "links_ok": 3,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-15T03:20:45Z"
+   }
   },
   {
    "id": "prompt-writing.fr",
