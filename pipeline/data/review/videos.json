@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:56:19Z",
+ "updated": "2026-12-15T01:56:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11519,6 +11519,35 @@
     ]
    },
    "updated": "2026-12-15T01:56:19Z"
+  },
+  {
+   "id": "prompt-injection.es.v3",
+   "slug": "prompt-injection",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿1 correo puede secuestrar tu IA?",
+   "stage": "draft_silent",
+   "script_sha": "27abbcf81f30a54b",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49442521246,
+    "since": "2026-12-15T01:56:37Z",
+    "sig": "80b66c4f71deb40f",
+    "sig_parts": {
+     "script": "27abbcf81f30a54b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "27abbcf81f30a54b",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:56:37Z"
+    ]
+   },
+   "updated": "2026-12-15T01:56:37Z"
   }
  ]
 }
