@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:06:06Z",
+ "updated": "2026-12-15T01:07:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7038,13 +7038,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Un e-mail peut-il commander votre IA ? Injection de prompt et trio fatal",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ff7eb1d7efcbf662",
    "pipe": {
     "voiced": [
      "2026-12-15T00:30:16Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49429619908,
     "since": "2026-12-15T00:30:16Z",
@@ -7060,12 +7060,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.6
+     "draft": 94.6,
+     "post": 90.2
     },
     "fails": 0,
-    "updated": "2026-12-15T00:28:59Z"
+    "updated": "2026-12-15T01:07:03Z",
+    "stored": true
    },
-   "updated": "2026-12-15T00:30:16Z",
+   "updated": "2026-12-15T01:07:03Z",
    "qc": {
     "draft": {
      "total": 65.1,
@@ -7073,8 +7075,32 @@
      "pacing": 7.68,
      "run_id": "49425699143",
      "updated": "2026-12-15T00:27:41Z"
+    },
+    "post": {
+     "score": 90.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.736,
+      "pacing": 0.7
+     }
     }
-   }
+   },
+   "voiced_sha": "ff7eb1d7efcbf662",
+   "voiced_at": "2026-12-15T01:07:03Z",
+   "run_id": "49429619908",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49429619908",
+   "artifact": "long-prompt-injection-fr"
   },
   {
    "id": "prompt-injection.es",
