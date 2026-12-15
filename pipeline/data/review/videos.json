@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:08:27Z",
+ "updated": "2026-12-15T01:19:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6994,13 +6994,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Kann eine E-Mail deine KI steuern? Prompt Injection und das tödliche Trio",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c8be3c267ef01c1d",
    "pipe": {
     "voiced": [
      "2026-12-15T00:36:44Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49430624815,
     "since": "2026-12-15T00:36:44Z",
@@ -7016,12 +7016,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.3
+     "draft": 94.3,
+     "post": 94.6
     },
     "fails": 0,
-    "updated": "2026-12-15T00:35:20Z"
+    "updated": "2026-12-15T01:19:18Z",
+    "stored": true
    },
-   "updated": "2026-12-15T00:36:44Z",
+   "updated": "2026-12-15T01:19:18Z",
    "qc": {
     "draft": {
      "total": 64.9,
@@ -7029,8 +7031,32 @@
      "pacing": 7.6,
      "run_id": "49425666966",
      "updated": "2026-12-15T00:29:39Z"
+    },
+    "post": {
+     "score": 94.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.831,
+      "pacing": 0.912
+     }
     }
-   }
+   },
+   "voiced_sha": "c8be3c267ef01c1d",
+   "voiced_at": "2026-12-15T01:19:18Z",
+   "run_id": "49430624815",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49430624815",
+   "artifact": "long-prompt-injection-de"
   },
   {
    "id": "prompt-injection.fr",
