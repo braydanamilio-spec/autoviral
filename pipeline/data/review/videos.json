@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:55:28Z",
+ "updated": "2026-12-15T01:55:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11287,7 +11287,7 @@
    "stage": "final_review",
    "script_sha": "4e3e9c19bb1a220e",
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 49439885953,
     "since": "2026-12-15T01:37:51Z",
@@ -11299,7 +11299,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "4e3e9c19bb1a220e",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-15T01:37:51Z"
@@ -11308,11 +11308,13 @@
     "scores": {
      "post": 94.8
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-15T01:49:03Z",
-    "updated": "2026-12-15T01:49:04Z"
+    "updated": "2026-12-15T01:55:43Z",
+    "store_at": "2026-12-15T01:55:42Z",
+    "store_note": "stored"
    },
-   "updated": "2026-12-15T01:49:04Z",
+   "updated": "2026-12-15T01:55:43Z",
    "voiced_sha": "4e3e9c19bb1a220e",
    "voiced_at": "2026-12-15T01:49:04Z",
    "run_id": "49439885953",
