@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:49:47Z",
+ "updated": "2026-12-15T01:49:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11392,6 +11392,35 @@
     ]
    },
    "updated": "2026-12-15T01:49:47Z"
+  },
+  {
+   "id": "prompt-injection.de.v3",
+   "slug": "prompt-injection",
+   "lang": "de.v3",
+   "kind": "short",
+   "title": "Kann 1 E-Mail deine KI kapern?",
+   "stage": "draft_silent",
+   "script_sha": "13bbc87f661fce9a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49441592502,
+    "since": "2026-12-15T01:49:57Z",
+    "sig": "1d7cd21ba84fe732",
+    "sig_parts": {
+     "script": "13bbc87f661fce9a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "13bbc87f661fce9a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:49:57Z"
+    ]
+   },
+   "updated": "2026-12-15T01:49:57Z"
   }
  ]
 }
