@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:49:57Z",
+ "updated": "2026-12-15T01:55:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11024,13 +11024,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Schreib deinen Lebenslauf ehrlich mit KI",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6cc71623ac466814",
    "pipe": {
     "voiced": [
      "2026-12-15T01:08:16Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49435507888,
     "since": "2026-12-15T01:08:16Z",
@@ -11046,12 +11046,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.0
+     "draft": 97.0,
+     "post": 98.6
     },
     "fails": 0,
-    "updated": "2026-12-15T01:07:11Z"
+    "updated": "2026-12-15T01:55:02Z",
+    "stored": true
    },
-   "updated": "2026-12-15T01:08:16Z",
+   "updated": "2026-12-15T01:55:02Z",
    "qc": {
     "draft": {
      "total": 66.5,
@@ -11059,8 +11061,32 @@
      "pacing": 7.59,
      "run_id": "49431703162",
      "updated": "2026-12-15T01:02:40Z"
+    },
+    "post": {
+     "score": 98.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.978,
+      "pacing": 0.904
+     }
     }
-   }
+   },
+   "voiced_sha": "6cc71623ac466814",
+   "voiced_at": "2026-12-15T01:55:02Z",
+   "run_id": "49435507888",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49435507888",
+   "artifact": "long-ai-resume-de"
   },
   {
    "id": "ai-resume.fr",
