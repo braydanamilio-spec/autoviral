@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T02:02:06Z",
+ "updated": "2026-12-15T02:02:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11412,10 +11412,10 @@
    "lang": "en.v3",
    "kind": "short",
    "title": "Can 1 email hijack your AI?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4c3fb62abe4d143c",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49441542643,
     "since": "2026-12-15T01:49:36Z",
@@ -11427,13 +11427,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "4c3fb62abe4d143c",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-15T01:49:36Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 92.4
+    },
+    "stored": false,
+    "store_since": "2026-12-15T02:02:08Z",
+    "updated": "2026-12-15T02:02:09Z"
    },
-   "updated": "2026-12-15T01:49:36Z"
+   "updated": "2026-12-15T02:02:09Z",
+   "voiced_sha": "4c3fb62abe4d143c",
+   "voiced_at": "2026-12-15T02:02:09Z",
+   "run_id": "49441542643",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49441542643",
+   "artifact": "videos-prompt-injection",
+   "qc": {
+    "post": {
+     "score": 92.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.75,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.912,
+      "pacing": 0.838
+     }
+    }
+   }
   },
   {
    "id": "prompt-injection.pt-BR.v3",
