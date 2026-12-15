@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:56:37Z",
+ "updated": "2026-12-15T01:56:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11548,6 +11548,35 @@
     ]
    },
    "updated": "2026-12-15T01:56:37Z"
+  },
+  {
+   "id": "prompt-injection.id.v3",
+   "slug": "prompt-injection",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Bisakah 1 email membajak AI?",
+   "stage": "draft_silent",
+   "script_sha": "332a280199f65d87",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49442560209,
+    "since": "2026-12-15T01:56:47Z",
+    "sig": "c75246dcee0ebb3f",
+    "sig_parts": {
+     "script": "332a280199f65d87",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "332a280199f65d87",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:56:47Z"
+    ]
+   },
+   "updated": "2026-12-15T01:56:47Z"
   }
  ]
 }
