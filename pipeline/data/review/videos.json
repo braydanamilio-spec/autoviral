@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T00:35:26Z",
+ "updated": "2026-12-15T00:35:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10068,13 +10068,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIでビジネスメールを書く：3ステップ、3つの確認",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6221dee165bf27c3",
    "pipe": {
     "voiced": [
      "2026-12-15T00:04:51Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49425610159,
     "since": "2026-12-15T00:04:51Z",
@@ -10090,12 +10090,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.5
+     "draft": 97.5,
+     "post": 98.5
     },
     "fails": 0,
-    "updated": "2026-12-14T01:34:51Z"
+    "updated": "2026-12-15T00:35:29Z",
+    "stored": true
    },
-   "updated": "2026-12-15T00:04:51Z",
+   "updated": "2026-12-15T00:35:29Z",
    "qc": {
     "draft": {
      "total": 69.1,
@@ -10103,8 +10105,32 @@
      "pacing": 8.0,
      "run_id": "49190780452",
      "updated": "2026-12-14T01:29:57Z"
+    },
+    "post": {
+     "score": 98.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.948,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.956,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "6221dee165bf27c3",
+   "voiced_at": "2026-12-15T00:35:29Z",
+   "run_id": "49425610159",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49425610159",
+   "artifact": "long-ai-email-writer-ja"
   },
   {
    "id": "ai-resume.vi",
