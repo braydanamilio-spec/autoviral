@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T03:20:13Z",
+ "updated": "2026-12-15T03:20:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7977,20 +7977,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "A IA escreveu o e-mail: pode enviar?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "23f7b09fc9c7cb2e",
-   "run_id": "48678211640",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678211640",
+   "run_id": 49450078797,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49450078797",
    "artifact": "videos-ai-email-writer",
    "drafted_at": "2026-12-11T00:08:17Z",
-   "updated": "2026-12-11T00:08:17Z",
+   "updated": "2026-12-15T03:20:15Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.868,
+      "pacing": 0.935
+     }
     }
-   }
+   },
+   "voiced_sha": "23f7b09fc9c7cb2e",
+   "voiced_at": "2026-12-15T03:20:15Z"
   },
   {
    "id": "ai-learning-plan.de.v3",
