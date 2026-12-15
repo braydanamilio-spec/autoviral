@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:25:20Z",
+ "updated": "2026-12-15T01:26:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11063,6 +11063,33 @@
     "alert": false
    },
    "updated": "2026-12-15T01:20:15Z"
+  },
+  {
+   "id": "ai-resume.id",
+   "slug": "ai-resume",
+   "lang": "id",
+   "kind": "long",
+   "title": "Tulis CV dengan AI, secara jujur",
+   "stage": "draft_silent",
+   "script_sha": "a7ba2378bc121efe",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49438195818,
+    "since": "2026-12-15T01:26:15Z",
+    "sig": "dd00bebced25bcf5",
+    "sig_parts": {
+     "script": "a7ba2378bc121efe",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a7ba2378bc121efe",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-15T01:26:15Z"
   }
  ]
 }
