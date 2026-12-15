@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:19:18Z",
+ "updated": "2026-12-15T01:20:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11034,6 +11034,33 @@
     "alert": false
    },
    "updated": "2026-12-15T01:08:27Z"
+  },
+  {
+   "id": "ai-resume.es",
+   "slug": "ai-resume",
+   "lang": "es",
+   "kind": "long",
+   "title": "Escribe tu CV con IA, con honestidad",
+   "stage": "draft_silent",
+   "script_sha": "7e6ca099b336a74c",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49437285298,
+    "since": "2026-12-15T01:20:15Z",
+    "sig": "242b0199783b4d6d",
+    "sig_parts": {
+     "script": "7e6ca099b336a74c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7e6ca099b336a74c",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-15T01:20:15Z"
   }
  ]
 }
