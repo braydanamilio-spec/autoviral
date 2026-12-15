@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:42:56Z",
+ "updated": "2026-12-15T01:43:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11215,6 +11215,35 @@
     ]
    },
    "updated": "2026-12-15T01:37:51Z"
+  },
+  {
+   "id": "prompt-injection.vi.v3",
+   "slug": "prompt-injection",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "1 email cướp quyền AI của bạn?",
+   "stage": "draft_silent",
+   "script_sha": "5e6c91270bb74d38",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49440677745,
+    "since": "2026-12-15T01:43:28Z",
+    "sig": "5a5fad3189757a75",
+    "sig_parts": {
+     "script": "5e6c91270bb74d38",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5e6c91270bb74d38",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:43:28Z"
+    ]
+   },
+   "updated": "2026-12-15T01:43:28Z"
   }
  ]
 }
