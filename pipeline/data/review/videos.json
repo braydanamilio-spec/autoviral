@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T00:35:23Z",
+ "updated": "2026-12-15T00:35:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9998,13 +9998,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "AI से पेशेवर ईमेल: 3 क़दम, 3 जाँचें",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "f8f0fc960fcdad1c",
    "pipe": {
     "voiced": [
      "2026-12-15T00:04:40Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49425582076,
     "since": "2026-12-15T00:04:40Z",
@@ -10020,12 +10020,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.4
+     "draft": 91.4,
+     "post": 91.8
     },
     "fails": 0,
-    "updated": "2026-12-14T01:29:14Z"
+    "updated": "2026-12-15T00:35:26Z",
+    "stored": true
    },
-   "updated": "2026-12-15T00:04:40Z",
+   "updated": "2026-12-15T00:35:26Z",
    "qc": {
     "draft": {
      "total": 63.2,
@@ -10033,8 +10035,32 @@
      "pacing": 8.0,
      "run_id": "49190071979",
      "updated": "2026-12-14T01:27:05Z"
+    },
+    "post": {
+     "score": 91.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.836,
+      "sync": 0.999,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.801,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "f8f0fc960fcdad1c",
+   "voiced_at": "2026-12-15T00:35:26Z",
+   "run_id": "49425582076",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49425582076",
+   "artifact": "long-ai-email-writer-hi"
   },
   {
    "id": "ai-email-writer.ja",
