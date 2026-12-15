@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:49:36Z",
+ "updated": "2026-12-15T01:49:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11363,6 +11363,35 @@
     ]
    },
    "updated": "2026-12-15T01:49:36Z"
+  },
+  {
+   "id": "prompt-injection.pt-BR.v3",
+   "slug": "prompt-injection",
+   "lang": "pt-BR.v3",
+   "kind": "short",
+   "title": "1 e-mail pode sequestrar sua IA?",
+   "stage": "draft_silent",
+   "script_sha": "2841b51a6586a7d2",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49441567521,
+    "since": "2026-12-15T01:49:47Z",
+    "sig": "a7003205b47de3ad",
+    "sig_parts": {
+     "script": "2841b51a6586a7d2",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2841b51a6586a7d2",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:49:47Z"
+    ]
+   },
+   "updated": "2026-12-15T01:49:47Z"
   }
  ]
 }
