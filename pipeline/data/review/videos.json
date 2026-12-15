@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:20:15Z",
+ "updated": "2026-12-15T01:25:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7226,7 +7226,7 @@
     "voiced": [
      "2026-12-15T00:55:57Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 49433617631,
     "since": "2026-12-15T00:55:57Z",
@@ -7238,16 +7238,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "7d7269f40b40241d",
-    "reason": "",
+    "reason": "POST 84.9: on-screen text differs from the script (OCR): ['stray glyph \"त\\'त\" at t=307.5']; pacing: picture static 7.1 s (> 5 s) at t=[14.1]; [voice_asr] numbers/abbreviations not heard as written: ['OWASP']: spell them out in `say` (vsay) or add a pronunciation; [sync] subtitle drift median 0.20 s / p90 0.66 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [visual] 6/60 scenes",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.0
+     "draft": 93.0,
+     "post": 84.9
     },
-    "fails": 0,
-    "updated": "2026-12-15T00:55:02Z"
+    "fails": 1,
+    "updated": "2026-12-15T01:25:20Z",
+    "fail_kind": "visual"
    },
-   "updated": "2026-12-15T00:55:57Z",
+   "updated": "2026-12-15T01:25:20Z",
    "qc": {
     "draft": {
      "total": 64.1,
