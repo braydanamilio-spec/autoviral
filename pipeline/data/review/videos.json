@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T02:13:52Z",
+ "updated": "2026-12-15T02:13:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11604,10 +11604,10 @@
    "lang": "fr.v3",
    "kind": "short",
    "title": "1 e-mail peut-il pirater votre IA ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fcc1711f5e3ec91e",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49442497205,
     "since": "2026-12-15T01:56:19Z",
@@ -11619,13 +11619,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "fcc1711f5e3ec91e",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-15T01:56:19Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 92.6
+    },
+    "stored": false,
+    "store_since": "2026-12-15T02:13:54Z",
+    "updated": "2026-12-15T02:13:54Z"
    },
-   "updated": "2026-12-15T01:56:19Z"
+   "updated": "2026-12-15T02:13:54Z",
+   "voiced_sha": "fcc1711f5e3ec91e",
+   "voiced_at": "2026-12-15T02:13:54Z",
+   "run_id": "49442497205",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49442497205",
+   "artifact": "videos-prompt-injection",
+   "qc": {
+    "post": {
+     "score": 92.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.995,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.917,
+      "pacing": 0.83
+     }
+    }
+   }
   },
   {
    "id": "prompt-injection.es.v3",
