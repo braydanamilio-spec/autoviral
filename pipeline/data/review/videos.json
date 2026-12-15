@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T00:37:18Z",
+ "updated": "2026-12-15T00:42:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10128,13 +10128,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Viết CV với AI một cách trung thực",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "dfa25742794edbe1",
    "pipe": {
     "voiced": [
      "2026-12-15T00:05:02Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49425637939,
     "since": "2026-12-15T00:05:02Z",
@@ -10150,12 +10150,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.7
+     "draft": 99.7,
+     "post": 92.3
     },
     "fails": 0,
-    "updated": "2026-12-14T01:53:02Z"
+    "updated": "2026-12-15T00:42:24Z",
+    "stored": true
    },
-   "updated": "2026-12-15T00:05:02Z",
+   "updated": "2026-12-15T00:42:24Z",
    "qc": {
     "draft": {
      "total": 68.2,
@@ -10163,8 +10165,32 @@
      "pacing": 7.91,
      "run_id": "49191443085",
      "updated": "2026-12-14T01:49:27Z"
+    },
+    "post": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.95,
+      "loudness": 0.903,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.876,
+      "pacing": 0.911
+     }
     }
-   }
+   },
+   "voiced_sha": "dfa25742794edbe1",
+   "voiced_at": "2026-12-15T00:42:24Z",
+   "run_id": "49425637939",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49425637939",
+   "artifact": "long-ai-resume-vi"
   },
   {
    "id": "hallucination.hi.v3",
