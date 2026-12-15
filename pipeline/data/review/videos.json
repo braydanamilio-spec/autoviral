@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T03:20:09Z",
+ "updated": "2026-12-15T03:20:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7780,20 +7780,41 @@
    "lang": "en",
    "kind": "short",
    "title": "The AI total: is it right?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "42ea07aafae9da0a",
-   "run_id": "48503332367",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503332367",
+   "run_id": 49450057343,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49450057343",
    "artifact": "videos-ai-for-excel",
    "drafted_at": "2026-12-10T08:21:58Z",
-   "updated": "2026-12-10T08:21:58Z",
+   "updated": "2026-12-15T03:20:13Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.987,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.848,
+      "pacing": 0.877
+     }
     }
-   }
+   },
+   "voiced_sha": "42ea07aafae9da0a",
+   "voiced_at": "2026-12-15T03:20:13Z"
   },
   {
    "id": "ai-image-prompts.es.v3",
