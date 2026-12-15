@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T01:37:10Z",
+ "updated": "2026-12-15T01:37:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11131,6 +11131,35 @@
     "alert": false
    },
    "updated": "2026-12-15T01:26:15Z"
+  },
+  {
+   "id": "mcp.hi.v3",
+   "slug": "mcp",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "MCP: लगाने से पहले पढ़ें",
+   "stage": "draft_silent",
+   "script_sha": "2c37d4477d54398d",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49439859483,
+    "since": "2026-12-15T01:37:40Z",
+    "sig": "2efab8443ff6be26",
+    "sig_parts": {
+     "script": "2c37d4477d54398d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2c37d4477d54398d",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-15T01:37:40Z"
+    ]
+   },
+   "updated": "2026-12-15T01:37:40Z"
   }
  ]
 }
