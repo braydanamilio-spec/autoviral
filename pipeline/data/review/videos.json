@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:04:53Z",
+ "updated": "2026-12-16T00:04:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8113,20 +8113,41 @@
    "lang": "de",
    "kind": "short",
    "title": "3 KI-Begriffe, die alle verwechseln",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e327a9bc2a34c1e5",
-   "run_id": "48678280714",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678280714",
+   "run_id": 49678119741,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678119741",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-11T00:08:18Z",
-   "updated": "2026-12-11T00:08:18Z",
+   "updated": "2026-12-16T00:04:56Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 90.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.867,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.757,
+      "pacing": 0.941
+     }
     }
-   }
+   },
+   "voiced_sha": "e327a9bc2a34c1e5",
+   "voiced_at": "2026-12-16T00:04:56Z"
   },
   {
    "id": "rag.vi.v3",
