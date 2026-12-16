@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:41:51Z",
+ "updated": "2026-12-16T00:42:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8813,7 +8813,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678167347",
    "artifact": "long-ai-fact-check-pt-BR",
    "drafted_at": "2026-12-11T10:23:03Z",
-   "updated": "2026-12-16T00:41:51Z",
+   "updated": "2026-12-16T00:42:20Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -8848,7 +8848,17 @@
     }
    },
    "voiced_sha": "f0e7c09eb388fca1",
-   "voiced_at": "2026-12-16T00:41:51Z"
+   "voiced_at": "2026-12-16T00:41:51Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-fact-check.pt-BR",
+    "url": "/pt/guides/como-conferir-qualquer-resposta-da-ia-em-5/",
+    "words": 2049,
+    "links_ok": 1,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-16T00:42:20Z"
+   }
   },
   {
    "id": "ai-resume.de.v3",
