@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T03:00:13Z",
+ "updated": "2026-12-16T09:00:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13351,6 +13351,90 @@
    "qc": {
     "pre": {
      "score": 93.4,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-bias-basics.de.v3",
+   "slug": "ai-bias-basics",
+   "lang": "de",
+   "kind": "short",
+   "title": "Ist KI neutral?",
+   "stage": "draft_silent",
+   "script_sha": "64de04e7b0c56a67",
+   "run_id": "49758360579",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758360579",
+   "artifact": "videos-ai-bias-basics",
+   "drafted_at": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-16T09:00:21Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "deepfake-spotting.fr.v3",
+   "slug": "deepfake-spotting",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Clip vrai ou faux ? Vérifiez d'abord la source",
+   "stage": "draft_silent",
+   "script_sha": "d5aa0634aade2f88",
+   "run_id": "49758385513",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758385513",
+   "artifact": "videos-deepfake-spotting",
+   "drafted_at": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-16T09:00:21Z",
+   "qc": {
+    "pre": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-meeting-notes.de.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "de",
+   "kind": "short",
+   "title": "KI im Meeting: wer stimmte zu?",
+   "stage": "draft_silent",
+   "script_sha": "ab0cd76cd1aa48d5",
+   "run_id": "49758408963",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758408963",
+   "artifact": "videos-ai-meeting-notes",
+   "drafted_at": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-16T09:00:21Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.fr.v3",
+   "slug": "ai-fact-check",
+   "lang": "fr",
+   "kind": "short",
+   "title": "L'IA est sûre d'elle : a-t-elle raison ?",
+   "stage": "draft_silent",
+   "script_sha": "5cc924d3a69bdc82",
+   "run_id": "49758433304",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758433304",
+   "artifact": "videos-ai-fact-check",
+   "drafted_at": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-16T09:00:21Z",
+   "qc": {
+    "pre": {
+     "score": 93.1,
      "pass": true,
      "critical": 0
     }
