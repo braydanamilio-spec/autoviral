@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:41:51Z",
+ "updated": "2026-12-16T01:42:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12801,6 +12801,35 @@
      }
     }
    }
+  },
+  {
+   "id": "prompt-injection.ja.v3",
+   "slug": "prompt-injection",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "メール1通でAIが乗っ取られる？",
+   "stage": "draft_silent",
+   "script_sha": "16be075e5dedae25",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49695078528,
+    "since": "2026-12-16T01:42:27Z",
+    "sig": "fb7ecf6cda5c897c",
+    "sig_parts": {
+     "script": "16be075e5dedae25",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "16be075e5dedae25",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:42:27Z"
+    ]
+   },
+   "updated": "2026-12-16T01:42:27Z"
   }
  ]
 }
