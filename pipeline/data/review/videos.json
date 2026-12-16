@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:12:27Z",
+ "updated": "2026-12-16T01:12:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12642,6 +12642,33 @@
     "alert": false
    },
    "updated": "2026-12-16T00:53:37Z"
+  },
+  {
+   "id": "llm-explained.es",
+   "slug": "llm-explained",
+   "lang": "es",
+   "kind": "long",
+   "title": "¿Qué es un LLM? Predice la siguiente palabra, no busca, y por qué fluido no es verdadero",
+   "stage": "draft_silent",
+   "script_sha": "0096b7445fed502a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49690617817,
+    "since": "2026-12-16T01:12:38Z",
+    "sig": "288483f0c5f8e596",
+    "sig_parts": {
+     "script": "0096b7445fed502a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0096b7445fed502a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-16T01:12:38Z"
   }
  ]
 }
