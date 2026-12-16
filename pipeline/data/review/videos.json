@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:33:06Z",
+ "updated": "2026-12-16T00:34:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12282,6 +12282,33 @@
      "updated": "2026-12-16T00:33:06Z"
     }
    }
+  },
+  {
+   "id": "ai-image-prompts.vi",
+   "slug": "ai-image-prompts",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Lời nhắc tạo ảnh AI hiệu quả: mỗi lần đổi một thứ",
+   "stage": "draft_silent",
+   "script_sha": "64957515c75c9e23",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49684606269,
+    "since": "2026-12-16T00:34:14Z",
+    "sig": "218a20034c8728ca",
+    "sig_parts": {
+     "script": "64957515c75c9e23",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "64957515c75c9e23",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-16T00:34:14Z"
   }
  ]
 }
