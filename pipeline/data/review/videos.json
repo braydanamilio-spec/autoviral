@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:55:12Z",
+ "updated": "2026-12-16T01:55:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13122,6 +13122,35 @@
     ]
    },
    "updated": "2026-12-16T01:55:12Z"
+  },
+  {
+   "id": "ai-resume.hi.v3",
+   "slug": "ai-resume",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI ने मुझे वह नौकरी दे दी जो की ही नहीं",
+   "stage": "draft_silent",
+   "script_sha": "ee9c7e1c3c79525a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49696932588,
+    "since": "2026-12-16T01:55:23Z",
+    "sig": "8f113902dc743638",
+    "sig_parts": {
+     "script": "ee9c7e1c3c79525a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ee9c7e1c3c79525a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:55:23Z"
+    ]
+   },
+   "updated": "2026-12-16T01:55:23Z"
   }
  ]
 }
