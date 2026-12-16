@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:40:39Z",
+ "updated": "2026-12-16T00:40:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12369,6 +12369,33 @@
     "alert": false
    },
    "updated": "2026-12-16T00:34:14Z"
+  },
+  {
+   "id": "llm-explained.pt-BR",
+   "slug": "llm-explained",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "O que é um LLM? Ele prevê a próxima palavra, não pesquisa, e por que fluente não é verdadeiro",
+   "stage": "draft_silent",
+   "script_sha": "ba3e63e44fa262ed",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49685649043,
+    "since": "2026-12-16T00:40:50Z",
+    "sig": "3446b3de28ad3f71",
+    "sig_parts": {
+     "script": "ba3e63e44fa262ed",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ba3e63e44fa262ed",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-16T00:40:50Z"
   }
  ]
 }
