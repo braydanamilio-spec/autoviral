@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:41:47Z",
+ "updated": "2026-12-16T01:41:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12746,10 +12746,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "क्या 1 ईमेल आपके AI पर कब्ज़ा कर सकता है?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c75e364c79153b65",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49693338627,
     "since": "2026-12-16T01:30:38Z",
@@ -12761,13 +12761,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c75e364c79153b65",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-16T01:30:38Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 92.9
+    },
+    "stored": false,
+    "store_since": "2026-12-16T01:41:50Z",
+    "updated": "2026-12-16T01:41:51Z"
    },
-   "updated": "2026-12-16T01:30:38Z"
+   "updated": "2026-12-16T01:41:51Z",
+   "voiced_sha": "c75e364c79153b65",
+   "voiced_at": "2026-12-16T01:41:51Z",
+   "run_id": "49693338627",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49693338627",
+   "artifact": "videos-prompt-injection",
+   "qc": {
+    "post": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.938,
+      "pacing": 0.789
+     }
+    }
+   }
   }
  ]
 }
