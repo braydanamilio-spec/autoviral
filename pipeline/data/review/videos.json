@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:42:27Z",
+ "updated": "2026-12-16T01:42:39Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12830,6 +12830,35 @@
     ]
    },
    "updated": "2026-12-16T01:42:27Z"
+  },
+  {
+   "id": "ai-resume.vi.v3",
+   "slug": "ai-resume",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "AI cho tôi một việc chưa bao giờ làm",
+   "stage": "draft_silent",
+   "script_sha": "eee8926493922925",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49695106874,
+    "since": "2026-12-16T01:42:39Z",
+    "sig": "46ae0368bb7819b2",
+    "sig_parts": {
+     "script": "eee8926493922925",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "eee8926493922925",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:42:39Z"
+    ]
+   },
+   "updated": "2026-12-16T01:42:39Z"
   }
  ]
 }
