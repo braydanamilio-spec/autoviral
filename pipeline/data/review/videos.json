@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:54:12Z",
+ "updated": "2026-12-16T01:54:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12659,13 +12659,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "O que é um LLM? Ele prevê a próxima palavra, não pesquisa, e por que fluente não é verdadeiro",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ba3e63e44fa262ed",
    "pipe": {
     "voiced": [
      "2026-12-16T01:12:05Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49690529310,
     "since": "2026-12-16T01:12:05Z",
@@ -12681,12 +12681,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 90.6
+     "draft": 90.6,
+     "post": 96.2
     },
     "fails": 0,
-    "updated": "2026-12-16T01:10:54Z"
+    "updated": "2026-12-16T01:54:18Z",
+    "stored": true
    },
-   "updated": "2026-12-16T01:12:05Z",
+   "updated": "2026-12-16T01:54:18Z",
    "qc": {
     "draft": {
      "total": 62.7,
@@ -12694,8 +12696,32 @@
      "pacing": 7.81,
      "run_id": "49685649043",
      "updated": "2026-12-16T01:10:15Z"
+    },
+    "post": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.874,
+      "pacing": 0.959
+     }
     }
-   }
+   },
+   "voiced_sha": "ba3e63e44fa262ed",
+   "voiced_at": "2026-12-16T01:54:18Z",
+   "run_id": "49690529310",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49690529310",
+   "artifact": "long-llm-explained-pt-BR"
   },
   {
    "id": "ai-image-prompts.en",
