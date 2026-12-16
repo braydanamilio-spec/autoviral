@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:42:39Z",
+ "updated": "2026-12-16T01:42:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10231,13 +10231,32 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084654449",
    "artifact": "videos-ai-resume",
    "drafted_at": "2026-12-13T08:03:14Z",
-   "updated": "2026-12-13T08:03:14Z",
+   "updated": "2026-12-16T01:42:51Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
     }
+   },
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49695135580,
+    "since": "2026-12-16T01:42:51Z",
+    "sig": "72fd9c0db2bf695e",
+    "sig_parts": {
+     "script": "030e92ac1fd96a59",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "030e92ac1fd96a59",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:42:51Z"
+    ]
    }
   },
   {
