@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T12:38:43Z",
+ "updated": "2026-12-16T12:38:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9092,20 +9092,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "Le total de l'IA est-il juste ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ccd900956bb4d613",
-   "run_id": "48906029487",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48906029487",
+   "run_id": 49791074844,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49791074844",
    "artifact": "videos-ai-for-excel",
    "drafted_at": "2026-12-12T00:58:42Z",
-   "updated": "2026-12-12T00:58:42Z",
+   "updated": "2026-12-16T12:38:45Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 90.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.734,
+      "pacing": 0.916
+     }
     }
-   }
+   },
+   "voiced_sha": "ccd900956bb4d613",
+   "voiced_at": "2026-12-16T12:38:45Z"
   },
   {
    "id": "rag.ja.v3",
