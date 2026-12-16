@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:03:24Z",
+ "updated": "2026-12-16T00:03:35Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12059,6 +12059,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-resume.hi",
+   "slug": "ai-resume",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI के साथ ईमानदार CV लिखें",
+   "stage": "draft_silent",
+   "script_sha": "b19cd3692ed3c063",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49679736028,
+    "since": "2026-12-16T00:03:35Z",
+    "sig": "46b6feb264beea5f",
+    "sig_parts": {
+     "script": "b19cd3692ed3c063",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b19cd3692ed3c063",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-16T00:03:35Z"
   }
  ]
 }
