@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:41:38Z",
+ "updated": "2026-12-16T01:41:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12504,13 +12504,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Lời nhắc tạo ảnh AI hiệu quả: mỗi lần đổi một thứ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "64957515c75c9e23",
    "pipe": {
     "voiced": [
      "2026-12-16T01:12:16Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49690558933,
     "since": "2026-12-16T01:12:16Z",
@@ -12526,12 +12526,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.4
+     "draft": 97.4,
+     "post": 91.3
     },
     "fails": 0,
-    "updated": "2026-12-16T01:10:51Z"
+    "updated": "2026-12-16T01:41:42Z",
+    "stored": true
    },
-   "updated": "2026-12-16T01:12:16Z",
+   "updated": "2026-12-16T01:41:42Z",
    "qc": {
     "draft": {
      "total": 66.8,
@@ -12539,8 +12541,32 @@
      "pacing": 7.88,
      "run_id": "49684606269",
      "updated": "2026-12-16T01:06:13Z"
+    },
+    "post": {
+     "score": 91.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.938,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.75,
+      "pacing": 0.829
+     }
     }
-   }
+   },
+   "voiced_sha": "64957515c75c9e23",
+   "voiced_at": "2026-12-16T01:41:42Z",
+   "run_id": "49690558933",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49690558933",
+   "artifact": "long-ai-image-prompts-vi"
   },
   {
    "id": "llm-explained.pt-BR",
