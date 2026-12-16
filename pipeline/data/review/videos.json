@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T12:38:36Z",
+ "updated": "2026-12-16T12:38:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9008,20 +9008,41 @@
    "lang": "de",
    "kind": "short",
    "title": "KI-Chat ohne WLAN?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a437227eb820e1e9",
-   "run_id": "48905994254",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48905994254",
+   "run_id": 49791027552,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49791027552",
    "artifact": "videos-local-llm-intro",
    "drafted_at": "2026-12-12T00:58:41Z",
-   "updated": "2026-12-12T00:58:41Z",
+   "updated": "2026-12-16T12:38:40Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 91.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.843,
+      "pacing": 0.709
+     }
     }
-   }
+   },
+   "voiced_sha": "a437227eb820e1e9",
+   "voiced_at": "2026-12-16T12:38:40Z"
   },
   {
    "id": "ai-image-prompts.en.v3",
