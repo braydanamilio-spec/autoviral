@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:46:08Z",
+ "updated": "2026-12-16T00:47:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12470,6 +12470,33 @@
     "alert": false
    },
    "updated": "2026-12-16T00:40:50Z"
+  },
+  {
+   "id": "ai-image-prompts.en",
+   "slug": "ai-image-prompts",
+   "lang": "en",
+   "kind": "long",
+   "title": "AI image prompts that work: change one thing at a time",
+   "stage": "draft_silent",
+   "script_sha": "e6f46301cf4fbf76",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49686674929,
+    "since": "2026-12-16T00:47:20Z",
+    "sig": "34ccb72f50d2c1e4",
+    "sig_parts": {
+     "script": "e6f46301cf4fbf76",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e6f46301cf4fbf76",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-16T00:47:20Z"
   }
  ]
 }
