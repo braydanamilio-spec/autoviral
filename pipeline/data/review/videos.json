@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:54:24Z",
+ "updated": "2026-12-16T01:55:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13064,6 +13064,35 @@
      }
     }
    }
+  },
+  {
+   "id": "ai-resume.es.v3",
+   "slug": "ai-resume",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "La IA me dio un empleo que nunca tuve",
+   "stage": "draft_silent",
+   "script_sha": "4df3064f0e44cb82",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49696875929,
+    "since": "2026-12-16T01:55:00Z",
+    "sig": "863fa24bcb56ed94",
+    "sig_parts": {
+     "script": "4df3064f0e44cb82",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4df3064f0e44cb82",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:55:00Z"
+    ]
+   },
+   "updated": "2026-12-16T01:55:00Z"
   }
  ]
 }
