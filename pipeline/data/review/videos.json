@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:12:16Z",
+ "updated": "2026-12-16T01:12:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9522,7 +9522,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961470528",
    "artifact": "long-llm-explained-fr",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-16T01:12:27Z",
    "qc": {
     "pre": {
      "score": 99.4,
@@ -9536,6 +9536,23 @@
      "run_id": "48961470528",
      "updated": "2026-12-12T10:35:22Z"
     }
+   },
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49690586706,
+    "since": "2026-12-16T01:12:27Z",
+    "sig": "7b799be3ecd1d55f",
+    "sig_parts": {
+     "script": "556349c6ab50aa86",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "556349c6ab50aa86",
+    "reason": "",
+    "alert": false
    }
   },
   {
