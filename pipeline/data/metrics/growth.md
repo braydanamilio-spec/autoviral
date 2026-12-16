@@ -1,7 +1,7 @@
 # Growth report 2026-12-16
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 55500 views, 51020 visits
+- Traffic (28d): 56830 views, 52350 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -29,20 +29,20 @@
 | Query | Action | Closest article |
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
-| ai agent graduated college | new_article | en/what-are-agent-skills |
+| ai agents busywork problem | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | n8n workflows | new_article | en/self-host-n8n-docker |
-| claude code for beginners | new_article | en/what-is-an-api |
-| n8n careers | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
+| ai agent graduated college | new_article | en/what-are-agent-skills |
+| claude code for beginners | new_article | en/what-is-an-api |
+| n8n login | new_article | en/self-host-n8n-docker |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| mcp server in telugu | new_article | en/mcp-server-tutorial |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | n8n node | new_article | en/self-host-n8n-docker |
 | chatgpt vs google chess | new_article | en/chatgpt-vs-claude-vs-gemini |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
-| mcp server vs skills | new_article | en/mcp-server-tutorial |
+| mcp server in telugu | new_article | en/mcp-server-tutorial |
 
 ## Lowest scoring articles
 

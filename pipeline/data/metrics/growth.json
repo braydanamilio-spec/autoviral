@@ -1697,7 +1697,7 @@
    "score": 97,
    "title": "क्या आपको AI एजेंट चाहिए? फ़ैसले का पेड़",
    "url": "/hi/guides/ai-agents-kya-hain/",
-   "views_28d": 230
+   "views_28d": 0
   },
   {
    "fixes": [
@@ -4405,7 +4405,7 @@
    "score": 100,
    "title": "Do You Need an AI Agent? A Decision Tree",
    "url": "/guides/ai-agents-explained/",
-   "views_28d": 760
+   "views_28d": 770
   },
   {
    "fixes": [],
@@ -4477,7 +4477,7 @@
    "score": 100,
    "title": "AI Hallucinations: 7 Mistakes People Make and the Fixes",
    "url": "/guides/ai-hallucinations-explained/",
-   "views_28d": 0
+   "views_28d": 230
   },
   {
    "fixes": [],
@@ -12463,7 +12463,7 @@
    "views_28d": 0
   }
  ],
- "generated_at": "2026-12-16T01:37:09Z",
+ "generated_at": "2026-12-16T16:21:55Z",
  "keywords": {
   "en": [
    {
@@ -12477,10 +12477,10 @@
    },
    {
     "action": "new_article",
-    "closest": "en/what-are-agent-skills",
+    "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
-    "query": "ai agent graduated college",
+    "query": "ai agents busywork problem",
     "seed": "ai agent",
     "weight": 9
    },
@@ -12495,21 +12495,30 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server in vscode",
-    "seed": "mcp server",
-    "weight": 9
-   },
-   {
-    "action": "new_article",
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
     "query": "n8n workflows",
     "seed": "n8n",
     "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/prompt-engineering-guide",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt engineering full course",
+    "seed": "prompt engineering",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-agent-skills",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agent graduated college",
+    "seed": "ai agent",
+    "weight": 8
    },
    {
     "action": "new_article",
@@ -12525,17 +12534,8 @@
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n careers",
+    "query": "n8n login",
     "seed": "n8n",
-    "weight": 8
-   },
-   {
-    "action": "new_article",
-    "closest": "en/prompt-engineering-guide",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "prompt engineering full course",
-    "seed": "prompt engineering",
     "weight": 8
    },
    {
@@ -12561,7 +12561,7 @@
     "closest": "en/mcp-server-tutorial",
     "coverage": 0.5,
     "hits": 1,
-    "query": "mcp server in telugu",
+    "query": "mcp server in vscode",
     "seed": "mcp server",
     "weight": 7
    },
@@ -12597,17 +12597,8 @@
     "closest": "en/mcp-server-tutorial",
     "coverage": 0.5,
     "hits": 1,
-    "query": "mcp server vs skills",
+    "query": "mcp server in telugu",
     "seed": "mcp server",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n login",
-    "seed": "n8n",
     "weight": 6
    },
    {
@@ -12648,15 +12639,6 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server github copilot",
-    "seed": "mcp server",
-    "weight": 5
-   },
-   {
-    "action": "new_article",
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.33,
     "hits": 1,
@@ -12666,10 +12648,10 @@
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
-    "coverage": 0.5,
+    "closest": "en/what-are-agent-skills",
+    "coverage": 0.4,
     "hits": 1,
-    "query": "ai agents busywork problem",
+    "query": "ai agent gets college degree",
     "seed": "ai agent",
     "weight": 4
    },
@@ -12693,20 +12675,29 @@
    },
    {
     "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server github copilot",
+    "seed": "mcp server",
+    "weight": 4
+   },
+   {
+    "action": "new_article",
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n nod",
+    "query": "n8n careers",
     "seed": "n8n",
     "weight": 4
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
-    "query": "chatgpt vs stockfish gothamchess",
-    "seed": "chatgpt vs",
+    "query": "ai agents full course",
+    "seed": "ai agent",
     "weight": 3
    },
    {
@@ -12726,6 +12717,15 @@
     "query": "llm api cost per month",
     "seed": "llm api cost",
     "weight": 3
+   },
+   {
+    "action": "new_article",
+    "closest": "en/n8n-tutorial-beginners",
+    "coverage": 0.4,
+    "hits": 1,
+    "query": "ai agents hiding side tasks",
+    "seed": "ai agent",
+    "weight": 2
    },
    {
     "action": "new_article",
@@ -12983,15 +12983,6 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/tu-dong-hoa-ai-cho-nguoi-moi",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "token ai tính như thế nào",
-    "seed": "token ai",
-    "weight": 4
-   },
-   {
-    "action": "new_article",
     "closest": "vi/viet-regex-bang-ai",
     "coverage": 0.33,
     "hits": 1,
@@ -13007,11 +12998,20 @@
     "query": "ain't it fun token",
     "seed": "token ai",
     "weight": 3
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "chatgpt chobi edit",
+    "seed": "chatgpt cho",
+    "weight": 3
    }
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-16T01:37:09Z",
+ "last_ok_at": "2026-12-16T16:21:55Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
@@ -13024,49 +13024,49 @@
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "de": {
     "articles": 85,
     "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "en": {
     "articles": 101,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 75
+    "scheduled": 74
    },
    "es": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "fr": {
     "articles": 85,
     "avg_score": 99.5,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "hi": {
     "articles": 85,
     "avg_score": 96.6,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "id": {
     "articles": 85,
     "avg_score": 99.6,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "it": {
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "ja": {
     "articles": 85,
@@ -13084,25 +13084,25 @@
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "ru": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "th": {
     "articles": 85,
     "avg_score": 95.6,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "tr": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "vi": {
     "articles": 102,
@@ -13113,7 +13113,7 @@
   }
  },
  "traffic": {
-  "last_ok_at": "2026-12-16T00:37:13Z",
+  "last_ok_at": "2026-12-16T15:31:44Z",
   "reason": null,
   "status": "ok",
   "top_pages": [
@@ -13124,8 +13124,13 @@
    },
    {
     "path": "/ar/apps/",
-    "views": 1590,
-    "visits": 1590
+    "views": 1620,
+    "visits": 1620
+   },
+   {
+    "path": "/apps/image-compressor/",
+    "views": 1530,
+    "visits": 1520
    },
    {
     "path": "/apps/",
@@ -13133,14 +13138,9 @@
     "visits": 1460
    },
    {
-    "path": "/apps/image-compressor/",
-    "views": 1510,
-    "visits": 1500
-   },
-   {
     "path": "/ar/",
-    "views": 1490,
-    "visits": 1450
+    "views": 1500,
+    "visits": 1460
    },
    {
     "path": "/vi/guides/ai-agent-la-gi/",
@@ -13154,8 +13154,8 @@
    },
    {
     "path": "/vi/resources/cheat-sheet-claude-code/",
-    "views": 1280,
-    "visits": 1280
+    "views": 1290,
+    "visits": 1290
    },
    {
     "path": "/vi/",
@@ -13164,12 +13164,12 @@
    },
    {
     "path": "/guides/ai-agents-explained/",
-    "views": 760,
-    "visits": 720
+    "views": 770,
+    "visits": 730
    }
   ],
-  "views_28d": 55500,
-  "visits_28d": 51020
+  "views_28d": 56830,
+  "visits_28d": 52350
  },
  "translation_gaps": [
   {
