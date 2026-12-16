@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:43:03Z",
+ "updated": "2026-12-16T01:48:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12656,13 +12656,13 @@
    "lang": "en",
    "kind": "long",
    "title": "AI image prompts that work: change one thing at a time",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e6f46301cf4fbf76",
    "pipe": {
     "voiced": [
      "2026-12-16T01:18:53Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49691582091,
     "since": "2026-12-16T01:18:53Z",
@@ -12678,12 +12678,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 87.8
+     "draft": 87.8,
+     "post": 93.5
     },
     "fails": 0,
-    "updated": "2026-12-16T01:17:44Z"
+    "updated": "2026-12-16T01:48:11Z",
+    "stored": true
    },
-   "updated": "2026-12-16T01:18:53Z",
+   "updated": "2026-12-16T01:48:11Z",
    "qc": {
     "draft": {
      "total": 61.0,
@@ -12691,8 +12693,32 @@
      "pacing": 7.46,
      "run_id": "49686674929",
      "updated": "2026-12-16T01:11:12Z"
+    },
+    "post": {
+     "score": 93.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.814,
+      "pacing": 0.838
+     }
     }
-   }
+   },
+   "voiced_sha": "e6f46301cf4fbf76",
+   "voiced_at": "2026-12-16T01:48:11Z",
+   "run_id": "49691582091",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49691582091",
+   "artifact": "long-ai-image-prompts-en"
   },
   {
    "id": "ai-image-prompts.pt-BR",
