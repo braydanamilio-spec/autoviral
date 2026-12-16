@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:04:56Z",
+ "updated": "2026-12-16T00:14:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12154,7 +12154,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-16T00:03:46Z"
+   "updated": "2026-12-16T00:03:46Z",
+   "qc": {
+    "draft": {
+     "total": 69.8,
+     "visual": 27.52,
+     "pacing": 8.0,
+     "run_id": "49679765039",
+     "updated": "2026-12-16T00:14:37Z"
+    }
+   }
   },
   {
    "id": "llm-explained.en",
