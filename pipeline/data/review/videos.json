@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T21:27:07Z",
+ "updated": "2026-12-16T22:07:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9603,13 +9603,13 @@
    "lang": "de",
    "kind": "long",
    "title": "KI mit Excel sicher nutzen: jede Zahl prüfen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b33982561eac8523",
-   "run_id": "48961444512",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961444512",
+   "run_id": 49908713409,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49908713409",
    "artifact": "long-ai-for-excel-de",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-16T22:07:55Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -9622,8 +9622,29 @@
      "pacing": 7.36,
      "run_id": "48961444512",
      "updated": "2026-12-12T10:35:22Z"
+    },
+    "post": {
+     "score": 89.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.718,
+      "pacing": 0.91
+     }
     }
-   }
+   },
+   "voiced_sha": "b33982561eac8523",
+   "voiced_at": "2026-12-16T22:07:55Z"
   },
   {
    "id": "automation-basics.en",
