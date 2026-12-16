@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:11:22Z",
+ "updated": "2026-12-16T22:12:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9799,7 +9799,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49908800965",
    "artifact": "long-ai-fact-check-vi",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-16T22:08:09Z",
+   "updated": "2026-12-16T22:12:15Z",
    "qc": {
     "pre": {
      "score": 96.2,
@@ -9834,7 +9834,17 @@
     }
    },
    "voiced_sha": "8fd7f1773e2bb344",
-   "voiced_at": "2026-12-16T22:08:09Z"
+   "voiced_at": "2026-12-16T22:08:09Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-fact-check.vi",
+    "url": "/vi/guides/kiem-tra-cau-tra-loi-cua-ai-trong/",
+    "words": 2300,
+    "links_ok": 1,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-16T22:12:15Z"
+   }
   },
   {
    "id": "deepfake-spotting.de.v3",
