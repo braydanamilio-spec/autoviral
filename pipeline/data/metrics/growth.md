@@ -1,48 +1,48 @@
-# Growth report 2026-12-14
+# Growth report 2026-12-16
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 54030 views, 49550 visits
+- Traffic (28d): 55500 views, 51020 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
 
 | Query | Action | Closest article |
 |---|---|---|
+| ai agents | new_article | vi/viet-regex-bang-ai |
 | ai viết thiệp hồng | new_article | vi/viet-regex-bang-ai |
 | chatgpt cho máy tính | new_article | vi/quay-man-hinh-co-tieng-mien-phi |
-| ai agents | new_article | vi/viet-regex-bang-ai |
 | prompt chatgpt tạo ảnh | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | rag là gì trong tiếng anh | new_article | vi/token-la-gi |
 | ai agent tốt nhất hiện nay | new_article | vi/thay-doi-cong-cu-ai-thang-12-2026 |
 | claude code free unlimited | new_article | vi/thoi-quen-tot-khi-dung-claude-code |
 | mcp là gì trong kinh doanh | new_article | vi/token-la-gi |
-| n8n tự động đăng bài facebook | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
 | prompt chatgpt dành cho giáo viên sinh viên | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
-| ai agents tutorial | new_article | - |
 | ai miễn phí mạnh nhất hiện nay | new_article | vi/quy-trinh-cong-cu-ai-mien-phi |
 | ai viết thiệp hồng sai tên em karaoke | new_article | - |
 | chatgpt cho giáo viên | new_article | vi/token-moi-giay-cua-llm |
-| n8n automation | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
+| n8n tự động đăng bài facebook | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
+| prompt chatgpt edit video | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
+| token airdrop 2026 | new_article | - |
 
 ## Keyword ideas (en)
 
 | Query | Action | Closest article |
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
+| ai agent graduated college | new_article | en/what-are-agent-skills |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | claude code for beginners | new_article | en/what-is-an-api |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
-| n8n login | new_article | en/self-host-n8n-docker |
+| n8n careers | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
 | mcp server in telugu | new_article | en/mcp-server-tutorial |
 | n8n node | new_article | en/self-host-n8n-docker |
 | chatgpt vs google chess | new_article | en/chatgpt-vs-claude-vs-gemini |
-| free ai tools for faceless youtube channel | new_article | en/free-ai-video-tools |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
+| mcp server vs skills | new_article | en/mcp-server-tutorial |
 
 ## Lowest scoring articles
 

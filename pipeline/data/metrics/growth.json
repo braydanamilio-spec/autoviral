@@ -1697,7 +1697,7 @@
    "score": 97,
    "title": "क्या आपको AI एजेंट चाहिए? फ़ैसले का पेड़",
    "url": "/hi/guides/ai-agents-kya-hain/",
-   "views_28d": 0
+   "views_28d": 230
   },
   {
    "fixes": [
@@ -4477,7 +4477,7 @@
    "score": 100,
    "title": "AI Hallucinations: 7 Mistakes People Make and the Fixes",
    "url": "/guides/ai-hallucinations-explained/",
-   "views_28d": 220
+   "views_28d": 0
   },
   {
    "fixes": [],
@@ -12199,7 +12199,7 @@
    "score": 100,
    "title": "n8n là gì? Dựng workflow báo cáo tuần đầu tiên",
    "url": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
-   "views_28d": 450
+   "views_28d": 460
   },
   {
    "fixes": [],
@@ -12463,7 +12463,7 @@
    "views_28d": 0
   }
  ],
- "generated_at": "2026-12-14T23:31:12Z",
+ "generated_at": "2026-12-16T01:37:09Z",
  "keywords": {
   "en": [
    {
@@ -12473,7 +12473,16 @@
     "hits": 2,
     "query": "context window full chatgpt",
     "seed": "context window",
-    "weight": 14
+    "weight": 15
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-agent-skills",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agent graduated college",
+    "seed": "ai agent",
+    "weight": 9
    },
    {
     "action": "new_article",
@@ -12482,6 +12491,15 @@
     "hits": 1,
     "query": "llm api cost comparison",
     "seed": "llm api cost",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server in vscode",
+    "seed": "mcp server",
     "weight": 9
    },
    {
@@ -12504,19 +12522,10 @@
    },
    {
     "action": "new_article",
-    "closest": "en/mcp-server-tutorial",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp server in vscode",
-    "seed": "mcp server",
-    "weight": 8
-   },
-   {
-    "action": "new_article",
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n login",
+    "query": "n8n careers",
     "seed": "n8n",
     "weight": 8
    },
@@ -12528,15 +12537,6 @@
     "query": "prompt engineering full course",
     "seed": "prompt engineering",
     "weight": 8
-   },
-   {
-    "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "ai agents full course",
-    "seed": "ai agent",
-    "weight": 7
    },
    {
     "action": "new_article",
@@ -12585,21 +12585,48 @@
    },
    {
     "action": "new_article",
-    "closest": "en/free-ai-video-tools",
-    "coverage": 0.57,
-    "hits": 1,
-    "query": "free ai tools for faceless youtube channel",
-    "seed": "free ai tools",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
     "query": "llm.api cost chart",
     "seed": "llm api cost",
     "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server vs skills",
+    "seed": "mcp server",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n login",
+    "seed": "n8n",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-is-mcp",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "context window for chatgpt",
+    "seed": "context window",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/free-ai-video-tools",
+    "coverage": 0.57,
+    "hits": 1,
+    "query": "free ai tools for faceless youtube channel",
+    "seed": "free ai tools",
+    "weight": 5
    },
    {
     "action": "new_article",
@@ -12630,6 +12657,24 @@
    },
    {
     "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "n8n full course",
+    "seed": "n8n",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-coding",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agents busywork problem",
+    "seed": "ai agent",
+    "weight": 4
+   },
+   {
+    "action": "new_article",
     "closest": "en/claude-code-vs-codex-vs-copilot",
     "coverage": 0.5,
     "hits": 1,
@@ -12651,26 +12696,17 @@
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n academy",
+    "query": "n8n nod",
     "seed": "n8n",
     "weight": 4
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.33,
-    "hits": 1,
-    "query": "n8n full course",
-    "seed": "n8n",
-    "weight": 4
-   },
-   {
-    "action": "new_article",
-    "closest": "en/what-are-agent-skills",
+    "closest": "en/chatgpt-vs-claude-vs-gemini",
     "coverage": 0.5,
     "hits": 1,
-    "query": "ai agent graduated college",
-    "seed": "ai agent",
+    "query": "chatgpt vs stockfish gothamchess",
+    "seed": "chatgpt vs",
     "weight": 3
    },
    {
@@ -12693,51 +12729,24 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n nod",
-    "seed": "n8n",
-    "weight": 3
-   },
-   {
-    "action": "new_article",
     "closest": "en/llm-structured-json-output",
     "coverage": 0.5,
     "hits": 1,
     "query": "context window in llm",
     "seed": "context window",
     "weight": 2
-   },
-   {
-    "action": "new_article",
-    "closest": "en/run-ai-model-offline-ollama",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "llm api cost table",
-    "seed": "llm api cost",
-    "weight": 2
-   },
-   {
-    "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n careers",
-    "seed": "n8n",
-    "weight": 2
-   },
-   {
-    "action": "new_article",
-    "closest": "en/rag-hands-on-tutorial",
-    "coverage": 0.4,
-    "hits": 1,
-    "query": "rag and bone sweatpant jeans",
-    "seed": "rag",
-    "weight": 2
    }
   ],
   "vi": [
+   {
+    "action": "new_article",
+    "closest": "vi/viet-regex-bang-ai",
+    "coverage": 0.5,
+    "hits": 2,
+    "query": "ai agents",
+    "seed": "ai agent",
+    "weight": 18
+   },
    {
     "action": "new_article",
     "closest": "vi/viet-regex-bang-ai",
@@ -12755,15 +12764,6 @@
     "query": "chatgpt cho máy tính",
     "seed": "chatgpt cho",
     "weight": 9
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/viet-regex-bang-ai",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "ai agents",
-    "seed": "ai agent",
-    "weight": 8
    },
    {
     "action": "new_article",
@@ -12812,30 +12812,12 @@
    },
    {
     "action": "new_article",
-    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n tự động đăng bài facebook",
-    "seed": "n8n",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
     "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
     "coverage": 0.57,
     "hits": 1,
     "query": "prompt chatgpt dành cho giáo viên sinh viên",
     "seed": "prompt chatgpt",
     "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/viet-regex-bang-ai",
-    "coverage": 0.33,
-    "hits": 1,
-    "query": "ai agents tutorial",
-    "seed": "ai agent",
-    "weight": 6
    },
    {
     "action": "new_article",
@@ -12869,16 +12851,7 @@
     "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n automation",
-    "seed": "n8n",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
-    "coverage": 0.33,
-    "hits": 1,
-    "query": "n8n lead generation",
+    "query": "n8n tự động đăng bài facebook",
     "seed": "n8n",
     "weight": 6
    },
@@ -12899,6 +12872,15 @@
     "query": "token airdrop 2026",
     "seed": "token ai",
     "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-regex-bang-ai",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "ai agents tutorial",
+    "seed": "ai agent",
+    "weight": 5
    },
    {
     "action": "new_article",
@@ -12923,16 +12905,16 @@
     "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n download",
+    "query": "n8n automation",
     "seed": "n8n",
     "weight": 5
    },
    {
     "action": "new_article",
     "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
-    "coverage": 0.5,
-    "hits": 2,
-    "query": "n8n free",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "n8n lead generation",
     "seed": "n8n",
     "weight": 5
    },
@@ -12953,15 +12935,6 @@
     "query": "token airdrop",
     "seed": "token ai",
     "weight": 5
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/viet-regex-bang-ai",
-    "coverage": 0.33,
-    "hits": 1,
-    "query": "ai agents project",
-    "seed": "ai agent",
-    "weight": 4
    },
    {
     "action": "new_article",
@@ -12992,6 +12965,15 @@
    },
    {
     "action": "new_article",
+    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n download",
+    "seed": "n8n",
+    "weight": 4
+   },
+   {
+    "action": "new_article",
     "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
     "coverage": 0.4,
     "hits": 1,
@@ -13007,11 +12989,29 @@
     "query": "token ai tính như thế nào",
     "seed": "token ai",
     "weight": 4
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-regex-bang-ai",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "ai agents project",
+    "seed": "ai agent",
+    "weight": 3
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ain't it fun token",
+    "seed": "token ai",
+    "weight": 3
    }
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-14T23:31:12Z",
+ "last_ok_at": "2026-12-16T01:37:09Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
@@ -13024,108 +13024,108 @@
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 67
+    "scheduled": 66
    },
    "de": {
     "articles": 85,
     "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "en": {
     "articles": 101,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 76
+    "scheduled": 75
    },
    "es": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "fr": {
     "articles": 85,
     "avg_score": 99.5,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "hi": {
     "articles": 85,
     "avg_score": 96.6,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "id": {
     "articles": 85,
     "avg_score": 99.6,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "it": {
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "ja": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "ko": {
     "articles": 85,
     "avg_score": 99.9,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 64
    },
    "pt": {
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "ru": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "th": {
     "articles": 85,
     "avg_score": 95.6,
     "below_pass": 0,
-    "scheduled": 67
+    "scheduled": 66
    },
    "tr": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 66
+    "scheduled": 65
    },
    "vi": {
     "articles": 102,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 76
+    "scheduled": 74
    }
   }
  },
  "traffic": {
-  "last_ok_at": "2026-12-14T22:31:07Z",
+  "last_ok_at": "2026-12-16T00:37:13Z",
   "reason": null,
   "status": "ok",
   "top_pages": [
    {
     "path": "/",
-    "views": 1880,
-    "visits": 1820
+    "views": 1890,
+    "visits": 1830
    },
    {
     "path": "/ar/apps/",
-    "views": 1560,
-    "visits": 1560
+    "views": 1590,
+    "visits": 1590
    },
    {
     "path": "/apps/",
@@ -13139,8 +13139,8 @@
    },
    {
     "path": "/ar/",
-    "views": 1460,
-    "visits": 1420
+    "views": 1490,
+    "visits": 1450
    },
    {
     "path": "/vi/guides/ai-agent-la-gi/",
@@ -13149,8 +13149,8 @@
    },
    {
     "path": "/apps/speech-to-text/",
-    "views": 1290,
-    "visits": 1260
+    "views": 1300,
+    "visits": 1270
    },
    {
     "path": "/vi/resources/cheat-sheet-claude-code/",
@@ -13168,8 +13168,8 @@
     "visits": 720
    }
   ],
-  "views_28d": 54030,
-  "visits_28d": 49550
+  "views_28d": 55500,
+  "visits_28d": 51020
  },
  "translation_gaps": [
   {
