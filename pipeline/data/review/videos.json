@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:08:09Z",
+ "updated": "2026-12-16T22:10:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9658,7 +9658,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49908740747",
    "artifact": "long-automation-basics-en",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-16T22:08:00Z",
+   "updated": "2026-12-16T22:10:21Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -9693,7 +9693,17 @@
     }
    },
    "voiced_sha": "62c5c98ecabb4fae",
-   "voiced_at": "2026-12-16T22:08:00Z"
+   "voiced_at": "2026-12-16T22:08:00Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/automation-basics.en",
+    "url": "/guides/automate-one-boring-task-safely/",
+    "words": 2021,
+    "links_ok": 7,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-16T22:10:21Z"
+   }
   },
   {
    "id": "llm-explained.fr",

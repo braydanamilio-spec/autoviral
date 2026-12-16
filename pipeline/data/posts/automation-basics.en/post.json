@@ -1,0 +1,98 @@
+{
+ "id": "automation-basics.en",
+ "slug": "automation-basics",
+ "lang": "en",
+ "site_lang": "en",
+ "created": "2026-12-16T22:10:21Z",
+ "social": {},
+ "url_slug": "automate-one-boring-task-safely",
+ "article_id": "video-automation-basics",
+ "post_url": "/guides/automate-one-boring-task-safely/",
+ "run_id": 49908740747,
+ "qc": {
+  "post": {
+   "score": 93.8,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2021,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://docs.n8n.io/workflows/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/build/understand-workflows",
+   "title": "Understand workflows | Build | n8n Docs",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://docs.n8n.io/glossary/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/key-concept-glossary",
+   "title": "Key concept glossary | n8n Docs",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/executions/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+   "title": "Understand executions | Build | n8n Docs",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://docs.n8n.io/data/data-pinning/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/build/work-with-data/pin-and-mock-data",
+   "title": "Pin and mock data | Build | n8n Docs",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://docs.n8n.io/flow-logic/error-handling/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/build/flow-logic/handle-errors-gracefully",
+   "title": "Handle errors gracefully | Build | n8n Docs",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://docs.n8n.io/workflows/components/nodes/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/build/understand-workflows/workflow-components/work-with-nodes",
+   "title": "Work with nodes | Build | n8n Docs",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools",
+   "title": "Human-in-the-loop for tools | Build | n8n Docs",
+   "verified": "2026-12-16"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-16T22:10:21Z",
+   "state": "draft_post",
+   "note": "built from run 49908740747"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-16T22:10:21Z"
+}
