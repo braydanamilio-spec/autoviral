@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:07:55Z",
+ "updated": "2026-12-16T22:08:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9652,13 +9652,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Automate one boring task, safely",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "62c5c98ecabb4fae",
-   "run_id": "48961457686",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961457686",
+   "run_id": 49908740747,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49908740747",
    "artifact": "long-automation-basics-en",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-16T22:08:00Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -9671,8 +9671,29 @@
      "pacing": 7.98,
      "run_id": "48961457686",
      "updated": "2026-12-12T10:35:22Z"
+    },
+    "post": {
+     "score": 93.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.997,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.811,
+      "pacing": 0.89
+     }
     }
-   }
+   },
+   "voiced_sha": "62c5c98ecabb4fae",
+   "voiced_at": "2026-12-16T22:08:00Z"
   },
   {
    "id": "llm-explained.fr",
