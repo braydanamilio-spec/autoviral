@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:21:41Z",
+ "updated": "2026-12-16T00:31:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8748,13 +8748,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Eine lästige Aufgabe sicher automatisieren",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b2d51f4f61ddc838",
-   "run_id": "48756955608",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48756955608",
+   "run_id": 49678143490,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678143490",
    "artifact": "long-automation-basics-de",
    "drafted_at": "2026-12-11T10:23:03Z",
-   "updated": "2026-12-11T10:23:03Z",
+   "updated": "2026-12-16T00:31:32Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -8767,8 +8767,29 @@
      "pacing": 7.55,
      "run_id": "48756955608",
      "updated": "2026-12-11T10:23:03Z"
+    },
+    "post": {
+     "score": 97.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.94,
+      "pacing": 0.925
+     }
     }
-   }
+   },
+   "voiced_sha": "b2d51f4f61ddc838",
+   "voiced_at": "2026-12-16T00:31:32Z"
   },
   {
    "id": "ai-fact-check.pt-BR",
