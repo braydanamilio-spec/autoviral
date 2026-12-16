@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:03:57Z",
+ "updated": "2026-12-16T00:04:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8071,20 +8071,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "Imagem de IA bagunçada: mude uma coisa",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "20bf9de2b5e5305a",
-   "run_id": "48678257369",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48678257369",
+   "run_id": 49678095955,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678095955",
    "artifact": "videos-ai-image-prompts",
    "drafted_at": "2026-12-11T00:08:18Z",
-   "updated": "2026-12-11T00:08:18Z",
+   "updated": "2026-12-16T00:04:53Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.982,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.975,
+      "pacing": 0.846
+     }
     }
-   }
+   },
+   "voiced_sha": "20bf9de2b5e5305a",
+   "voiced_at": "2026-12-16T00:04:53Z"
   },
   {
    "id": "ai-glossary.de.v3",
