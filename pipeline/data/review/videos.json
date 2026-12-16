@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:55:00Z",
+ "updated": "2026-12-16T01:55:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13093,6 +13093,35 @@
     ]
    },
    "updated": "2026-12-16T01:55:00Z"
+  },
+  {
+   "id": "ai-resume.id.v3",
+   "slug": "ai-resume",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "AI memberiku kerja yang tak pernah ada",
+   "stage": "draft_silent",
+   "script_sha": "67c1e86aadf0f3c3",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49696903659,
+    "since": "2026-12-16T01:55:12Z",
+    "sig": "f7dac756267762a5",
+    "sig_parts": {
+     "script": "67c1e86aadf0f3c3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "67c1e86aadf0f3c3",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:55:12Z"
+    ]
+   },
+   "updated": "2026-12-16T01:55:12Z"
   }
  ]
 }
