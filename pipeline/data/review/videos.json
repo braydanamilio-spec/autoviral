@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:42:20Z",
+ "updated": "2026-12-16T00:46:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11311,13 +11311,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Rédigez votre CV avec l'IA, honnêtement",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6d95f8fe2bb37b28",
    "pipe": {
     "voiced": [
      "2026-12-16T00:03:02Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49679649623,
     "since": "2026-12-16T00:03:02Z",
@@ -11333,12 +11333,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.7
+     "draft": 94.7,
+     "post": 97.5
     },
     "fails": 0,
-    "updated": "2026-12-15T01:37:10Z"
+    "updated": "2026-12-16T00:46:08Z",
+    "stored": true
    },
-   "updated": "2026-12-16T00:03:02Z",
+   "updated": "2026-12-16T00:46:08Z",
    "qc": {
     "draft": {
      "total": 65.2,
@@ -11346,8 +11348,32 @@
      "pacing": 7.87,
      "run_id": "49435534715",
      "updated": "2026-12-15T01:32:58Z"
+    },
+    "post": {
+     "score": 97.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.928,
+      "pacing": 0.939
+     }
     }
-   }
+   },
+   "voiced_sha": "6d95f8fe2bb37b28",
+   "voiced_at": "2026-12-16T00:46:08Z",
+   "run_id": "49679649623",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49679649623",
+   "artifact": "long-ai-resume-fr"
   },
   {
    "id": "ai-resume.es",
