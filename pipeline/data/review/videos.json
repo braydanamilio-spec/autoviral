@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:03:46Z",
+ "updated": "2026-12-16T00:03:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12113,6 +12113,33 @@
     "alert": false
    },
    "updated": "2026-12-16T00:03:46Z"
+  },
+  {
+   "id": "llm-explained.en",
+   "slug": "llm-explained",
+   "lang": "en",
+   "kind": "long",
+   "title": "What is an LLM? It predicts the next word, it doesn't look up, and why fluent isn't true",
+   "stage": "draft_silent",
+   "script_sha": "eb636913e35242f0",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49679794998,
+    "since": "2026-12-16T00:03:57Z",
+    "sig": "219daa454b853e27",
+    "sig_parts": {
+     "script": "eb636913e35242f0",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "eb636913e35242f0",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-16T00:03:57Z"
   }
  ]
 }
