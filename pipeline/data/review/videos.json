@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:08:05Z",
+ "updated": "2026-12-16T22:08:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9773,13 +9773,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Kiểm tra câu trả lời của AI trong 5 phút",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8fd7f1773e2bb344",
-   "run_id": "48961483152",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48961483152",
+   "run_id": 49908800965,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49908800965",
    "artifact": "long-ai-fact-check-vi",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-12T10:35:22Z",
+   "updated": "2026-12-16T22:08:09Z",
    "qc": {
     "pre": {
      "score": 96.2,
@@ -9792,8 +9792,29 @@
      "pacing": 5.89,
      "run_id": "48961483152",
      "updated": "2026-12-12T10:35:22Z"
+    },
+    "post": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.952,
+      "loudness": 0.987,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.91,
+      "pacing": 0.831
+     }
     }
-   }
+   },
+   "voiced_sha": "8fd7f1773e2bb344",
+   "voiced_at": "2026-12-16T22:08:09Z"
   },
   {
    "id": "deepfake-spotting.de.v3",
