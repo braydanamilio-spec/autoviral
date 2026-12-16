@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:31:32Z",
+ "updated": "2026-12-16T00:32:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8754,7 +8754,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678143490",
    "artifact": "long-automation-basics-de",
    "drafted_at": "2026-12-11T10:23:03Z",
-   "updated": "2026-12-16T00:31:32Z",
+   "updated": "2026-12-16T00:32:45Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -8789,7 +8789,17 @@
     }
    },
    "voiced_sha": "b2d51f4f61ddc838",
-   "voiced_at": "2026-12-16T00:31:32Z"
+   "voiced_at": "2026-12-16T00:31:32Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/automation-basics.de",
+    "url": "/de/guides/eine-lastige-aufgabe-sicher-automatisieren/",
+    "words": 1895,
+    "links_ok": 7,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-16T00:32:45Z"
+   }
   },
   {
    "id": "ai-fact-check.pt-BR",
