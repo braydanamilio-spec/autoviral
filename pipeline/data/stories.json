@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 155.0,
+   "age_hours": 166.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -42,7 +42,8 @@
     "6c8313ab7acf",
     "aebe8e137f00",
     "0111a5421c75",
-    "06ab16f74180"
+    "06ab16f74180",
+    "c6e609b913fb"
    ],
    "n_sources": 12,
    "orgs": [
@@ -79,7 +80,40 @@
    "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   },
   {
-   "age_hours": 150.6,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-16T12:49:56Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-244ab0f21d",
+   "items": [
+    "d4d67044b113"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 54,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Securing machine-to-machine access to Gemini Enterprise agents",
+   "url": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/"
+  },
+  {
+   "age_hours": 161.9,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -121,12 +155,244 @@
    "url": "https://claude.ai/explore"
   },
   {
-   "age_hours": 3.5,
+   "age_hours": 3.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.65,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-16T09:15:56Z",
+   "fit_hits": [
+    "agent",
+    "deepseek"
+   ],
+   "hn_points": 50,
+   "id": "s-8bdfbfb95b",
+   "items": [
+    "45ad09f326c3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 53,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
+   "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444"
+  },
+  {
+   "age_hours": 18.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 1.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-15T18:00:31Z",
+   "fit_hits": [
+    "announces"
+   ],
+   "hn_points": 0,
+   "id": "s-45fba608bd",
+   "items": [
+    "c4b583868785",
+    "97f67f644f4a",
+    "787469956534",
+    "b2c9aa7ae51a"
+   ],
+   "n_sources": 4,
+   "orgs": [
+    "arstechnica",
+    "heise",
+    "producthunt",
+    "theverge"
+   ],
+   "priority": "normal",
+   "score": 52,
+   "sources": [
+    "ars-ai",
+    "heise-ki",
+    "producthunt-ai",
+    "verge-ai"
+   ],
+   "title": "Google announces Lyria 4 music AI with more \"creative control\"",
+   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+  },
+  {
+   "age_hours": 1.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.83,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-16T11:00:00Z",
+   "fit_hits": [
+    "claude",
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 0,
+   "id": "s-dce8f7dd9e",
+   "items": [
+    "c19b64d3a4ab"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "heise-Angebot: c’t-Sonderheft: So baut man seine eigene KI-Zentrale zu Hause",
+   "url": "https://www.heise.de/news/Jetzt-erhaeltlich-Das-neue-c-t-Sonderheft-Lokale-KI-11560228.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 0.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-16T12:15:53Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 0,
+   "id": "s-a629fa486f",
+   "items": [
+    "f2dc6e7562a1"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arstechnica"
+   ],
+   "priority": "normal",
+   "score": 47,
+   "sources": [
+    "ars-ai"
+   ],
+   "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+   "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-16T12:49:56Z",
+   "fit_hits": [
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-04c699abf5",
+   "items": [
+    "d84d7a16cd2b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Bringing Health AI to the Edge with MedGemma 2",
+   "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/"
+  },
+  {
+   "age_hours": 8.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.67,
+    "hn": 0.49,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-16T04:35:52Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 20,
+   "id": "s-40124d1615",
+   "items": [
+    "861918b15118"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
+   "url": "https://github.com/yazinsai/localgpt"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-16T12:49:56Z",
+   "fit_hits": [
+    "how to",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-ddbca65fee",
+   "items": [
+    "1c73420b632a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "On-device structured decisions in Google AI Edge Gallery",
+   "url": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/"
+  },
+  {
+   "age_hours": 14.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.5,
     "hn": 0.0,
     "trust": 0.85
    },
@@ -146,7 +412,7 @@
     "github"
    ],
    "priority": "normal",
-   "score": 53,
+   "score": 45,
    "sources": [
     "github-changelog"
    ],
@@ -154,415 +420,52 @@
    "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
   },
   {
-   "age_hours": 0.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-16T01:12:04Z",
-   "fit_hits": [
-    "release",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-a11a966eee",
-   "items": [
-    "bff3f8df4652"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 52,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20261216.g92fd5619b",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261216.g92fd5619b"
-  },
-  {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-16T01:28:56Z",
-   "fit_hits": [
-    "agent",
-    "rag",
-    "guide",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-bee7e85c6e",
-   "items": [
-    "f95cf55939bd"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Longitudinal simulations for evaluating AI health agents",
-   "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
-  },
-  {
-   "age_hours": 160.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 0.68,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-09T09:00:00Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt",
-    "codex"
-   ],
-   "hn_points": 50,
-   "id": "s-e76431827b",
-   "items": [
-    "4766345d1b60",
-    "ba0f66e62149"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "hn-top",
-    "openai-news"
-   ],
-   "title": "How much water and electricity does AI use?",
-   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
-  },
-  {
-   "age_hours": 4.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-15T21:05:24Z",
-   "fit_hits": [
-    "release",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-7655b888d4",
-   "items": [
-    "e236d32637dd"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-preview.0",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.0"
-  },
-  {
-   "age_hours": 4.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-15T21:16:30Z",
-   "fit_hits": [
-    "release",
-    "api",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-d987ef8506",
-   "items": [
-    "10eb45924b5c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.74.0",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0"
-  },
-  {
-   "age_hours": 6.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T18:46:25Z",
-   "fit_hits": [
-    "release",
-    "launch",
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-469bf7f2ca",
-   "items": [
-    "79f21411ad14"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Muse AI now has a Windows app",
-   "url": "https://www.theverge.com/games/1056824/meta-muse-windows-app"
-  },
-  {
-   "age_hours": 7.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-15T18:00:00Z",
-   "fit_hits": [
-    "launch",
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-116f61e384",
-   "items": [
-    "9e85688007a2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "A more helpful creative agent in Google Flow",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-  },
-  {
-   "age_hours": 10.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.58,
-    "hn": 0.72,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T15:13:59Z",
-   "fit_hits": [
-    "agent",
-    "api"
-   ],
-   "hn_points": 75,
-   "id": "s-30941bf49c",
-   "items": [
-    "02f6e579ac4a"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Browser in the Agent API",
-   "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
-  },
-  {
-   "age_hours": 5.4,
+   "age_hours": 0.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.58,
-    "freshness": 0.75,
+    "freshness": 1.0,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.5
    },
-   "first_published": "2026-12-15T20:07:02Z",
+   "first_published": "2026-12-16T12:07:07Z",
    "fit_hits": [
-    "claude",
-    "cursor"
-   ],
-   "hn_points": 0,
-   "id": "s-31c5a99a1a",
-   "items": [
-    "5773ae642b3a"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "anthropic"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.348",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
-  },
-  {
-   "age_hours": 5.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-15T19:38:01Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-73c23ddeea",
-   "items": [
-    "3cdb69215470"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
-  },
-  {
-   "age_hours": 9.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T16:30:00Z",
-   "fit_hits": [
-    "claude",
-    "chatgpt",
     "gpt",
-    "gemini",
-    "copilot"
+    "rag"
    ],
    "hn_points": 0,
-   "id": "s-a50fc9bb62",
+   "id": "s-6a4ce8fab4",
    "items": [
-    "53d10682e75e"
+    "ecbc2341d312"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
+    "tecnoblog"
    ],
    "priority": "normal",
    "score": 44,
    "sources": [
-    "verge-ai"
+    "tecnoblog"
    ],
-   "title": "Former Microsoft exec Joe Belfiore is back with a new AI app",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch"
+   "title": "Astra remonta documentos picados em 20 minutos",
+   "url": "https://tecnoblog.net/noticias/gpt-6-3-astra-remonta-documentos-picados-em-20-minutos/"
   },
   {
-   "age_hours": 4.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-15T21:31:11Z",
-   "fit_hits": [
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-2da9cdc89c",
-   "items": [
-    "57053e1d7701"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Kimi K3.1 Pro is now available in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
-  },
-  {
-   "age_hours": 25.5,
+   "age_hours": 36.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.82,
+    "freshness": 0.17,
+    "hn": 0.99,
     "trust": 0.7
    },
    "first_published": "2026-12-15T00:00:00Z",
    "fit_hits": [
     "gemini"
    ],
-   "hn_points": 150,
+   "hn_points": 450,
    "id": "s-653d7435c8",
    "items": [
     "7375d8556c3e",
@@ -583,134 +486,72 @@
    "url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 3.8,
+   "age_hours": 11.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T21:45:14Z",
-   "fit_hits": [
-    "free",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-69595733d5",
-   "items": [
-    "a0bb652bc16a"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Gemini’s computer use is now free on Mac",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
-  },
-  {
-   "age_hours": 9.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
+    "fit": 0.83,
     "freshness": 0.58,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.8
    },
-   "first_published": "2026-12-15T15:42:40Z",
+   "first_published": "2026-12-16T01:52:35Z",
    "fit_hits": [
     "agent",
-    "copilot"
+    "gpt",
+    "api"
    ],
    "hn_points": 0,
-   "id": "s-da247d452a",
+   "id": "s-ff7596b9f9",
    "items": [
-    "2a3db801fd26"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Agent Merge in the cloud adds review fixes and easier rollout",
-   "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
-  },
-  {
-   "age_hours": 7.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-15T18:00:00Z",
-   "fit_hits": [
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-4474ad40f1",
-   "items": [
-    "c818bda970d3"
+    "89eb4f171fe0"
    ],
    "n_sources": 1,
    "orgs": [
     "openai"
    ],
    "priority": "normal",
-   "score": 41,
+   "score": 43,
    "sources": [
-    "openai-news"
+    "openai-python"
    ],
-   "title": "Dynamic Weird Machine Programming",
-   "url": "https://openai.com/index/dynamic-weird-machine-programming"
+   "title": "v3.70.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.70.0"
   },
   {
-   "age_hours": 9.5,
+   "age_hours": 11.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
+    "fit": 0.83,
     "freshness": 0.58,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.75
    },
-   "first_published": "2026-12-15T16:00:00Z",
+   "first_published": "2026-12-16T01:12:04Z",
    "fit_hits": [
-    "agent",
-    "copilot"
+    "release",
+    "gemini"
    ],
    "hn_points": 0,
-   "id": "s-66e7b70f03",
+   "id": "s-a11a966eee",
    "items": [
-    "52bb44a0f153"
+    "bff3f8df4652"
    ],
    "n_sources": 1,
    "orgs": [
-    "github"
+    "google"
    ],
    "priority": "normal",
-   "score": 41,
+   "score": 42,
    "sources": [
-    "github-ai-blog"
+    "gemini-cli"
    ],
-   "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
+   "title": "Release v0.76.0-nightly.20261216.g92fd5619b",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261216.g92fd5619b"
   },
   {
-   "age_hours": 49.5,
+   "age_hours": 60.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -744,7 +585,7 @@
    "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 155.0,
+   "age_hours": 166.4,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -783,12 +624,488 @@
    "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
   },
   {
-   "age_hours": 31.5,
+   "age_hours": 2.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-16T10:05:43Z",
+   "fit_hits": [
+    "claude",
+    "codex"
+   ],
+   "hn_points": 0,
+   "id": "s-f2d2f01976",
+   "items": [
+    "ef233a4b7d7d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Ne mentionnez pas la Russie » : piégés par un logiciel espion conçu avec Claude, des étrangers venus refaire leur vie à Moscou étaient poussés vers le front",
+   "url": "https://www.numerama.com/cyberguerre/2402631-ne-mentionnez-pas-la-russie-pieges-par-un-logiciel-espion-concu-avec-claude-des-etrangers-venus-refaire-leur-vie-a-moscou-etaient-envoyes-au-front.html"
+  },
+  {
+   "age_hours": 0.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-16T12:00:00Z",
+   "fit_hits": [
+    "introduc"
+   ],
+   "hn_points": 0,
+   "id": "s-0b0b01e139",
+   "items": [
+    "63ced5727bb0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "AI shopping is glitchy, messy, and maybe great for business",
+   "url": "https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism"
+  },
+  {
+   "age_hours": 1.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-16T11:45:00Z",
+   "fit_hits": [
+    "gemini",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-1f485a2c39",
+   "items": [
+    "1b6b6bcb28c9"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Le problème des « dictionnaires déterministes » : l’IA de Google a aidé à résoudre une énigme informatique vieille de 35 ans",
+   "url": "https://www.numerama.com/tech/2402747-le-probleme-des-dictionnaires-deterministes-lia-de-google-a-aide-a-resoudre-une-enigme-informatique-vieille-de-35-ans.html"
+  },
+  {
+   "age_hours": 6.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-16T06:52:09Z",
+   "fit_hits": [
+    "api",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-70711f98af",
+   "items": [
+    "b419203f5ecf"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.71.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0"
+  },
+  {
+   "age_hours": 15.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-15T21:16:30Z",
+   "fit_hits": [
+    "release",
+    "api",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-d987ef8506",
+   "items": [
+    "10eb45924b5c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.74.0",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0"
+  },
+  {
+   "age_hours": 18.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.92
+   },
+   "first_published": "2026-12-15T18:00:00Z",
+   "fit_hits": [
+    "launch",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-116f61e384",
+   "items": [
+    "9e85688007a2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "google-ai-blog"
+   ],
+   "title": "A more helpful creative agent in Google Flow",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-16T11:04:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-271200c76a",
+   "items": [
+    "0c3e011e7571"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "AI-Hulud: Dieser neuartige Virus zielt auf KI-Coding-Agenten",
+   "url": "https://www.heise.de/news/AI-Hulud-Dieser-neuartige-Virus-zielt-auf-KI-Coding-Agenten-11563000.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 21.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.33,
+    "hn": 0.72,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-15T15:13:59Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 75,
+   "id": "s-30941bf49c",
+   "items": [
+    "02f6e579ac4a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Browser in the Agent API",
+   "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.92,
+    "hn": 0.91,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-16T11:02:32Z",
+   "fit_hits": [],
+   "hn_points": 250,
+   "id": "s-ec96568345",
+   "items": [
+    "93d1e42100eb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+   "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/"
+  },
+  {
+   "age_hours": 1.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-16T11:14:00Z",
+   "fit_hits": [
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-47b36a51e3",
+   "items": [
+    "605ff046fbca"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "KI und Urheberrecht: New York Times schließt Abkommen mit Google",
+   "url": "https://www.heise.de/news/KI-und-Urheberrecht-New-York-Times-schliesst-Abkommen-mit-Google-11563062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 15.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-15T21:05:24Z",
+   "fit_hits": [
+    "release",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-7655b888d4",
+   "items": [
+    "e236d32637dd"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.75.0-preview.0",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.0"
+  },
+  {
+   "age_hours": 11.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-16T01:28:56Z",
+   "fit_hits": [
+    "agent",
+    "rag",
+    "guide",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-bee7e85c6e",
+   "items": [
+    "f95cf55939bd"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Longitudinal simulations for evaluating AI health agents",
+   "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
+  },
+  {
+   "age_hours": 1.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-16T11:00:00Z",
+   "fit_hits": [
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-c05270c83f",
+   "items": [
+    "ab03d5900404"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Adobe bereitet Händlerwebseiten auf KI-Einkäufe vor",
+   "url": "https://www.heise.de/news/Adobe-bereitet-Haendlerwebseiten-auf-KI-Einkaeufe-vor-11562811.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 18.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.25,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-15T18:46:25Z",
+   "fit_hits": [
+    "release",
+    "launch",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-469bf7f2ca",
+   "items": [
+    "79f21411ad14"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Muse AI now has a Windows app",
+   "url": "https://www.theverge.com/games/1056824/meta-muse-windows-app"
+  },
+  {
+   "age_hours": 10.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-16T02:12:13Z",
+   "fit_hits": [
+    "copilot"
+   ],
+   "hn_points": 0,
+   "id": "s-7d3070a693",
+   "items": [
+    "b77c4bab39fa"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "On-demand secret scanning expands to VS Code Chat",
+   "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/"
+  },
+  {
+   "age_hours": 42.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.08,
     "hn": 0.0,
     "trust": 0.95
    },
@@ -808,8 +1125,8 @@
    "orgs": [
     "openai"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 36,
    "sources": [
     "openai-news"
    ],
@@ -817,141 +1134,77 @@
    "url": "https://openai.com/index/meet-skydive"
   },
   {
-   "age_hours": 8.0,
+   "age_hours": 16.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-15T17:30:00Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-4a027f04ee",
-   "items": [
-    "74b20ee522ad"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "How Gemini 4 is helping scientists accelerate their research",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
-  },
-  {
-   "age_hours": 11.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-15T13:34:10Z",
-   "fit_hits": [
-    "agent",
-    "claude",
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-68bec48f8d",
-   "items": [
-    "064e6b38e190"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Depois do Nubank, BTG Pactual também libera acesso de agentes",
-   "url": "https://tecnoblog.net/noticias/depois-do-nubank-btg-pactual-tambem-libera-acesso-de-agentes-de-ia/"
-  },
-  {
-   "age_hours": 17.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
+    "fit": 0.58,
     "freshness": 0.42,
     "hn": 0.0,
-    "trust": 0.95
+    "trust": 0.85
    },
-   "first_published": "2026-12-15T08:00:00Z",
+   "first_published": "2026-12-15T20:07:02Z",
    "fit_hits": [
-    "gpt",
-    "codex"
+    "claude",
+    "cursor"
    ],
    "hn_points": 0,
-   "id": "s-b998739adf",
+   "id": "s-31c5a99a1a",
    "items": [
-    "c7d225d40d75"
+    "5773ae642b3a"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "anthropic"
    ],
    "priority": "skip",
-   "score": 39,
+   "score": 36,
    "sources": [
-    "openai-news"
+    "claude-code"
    ],
-   "title": "How Meesho lets AI clear low-risk pull requests",
-   "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+   "title": "v2.1.348",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
   },
   {
-   "age_hours": 24.1,
+   "age_hours": 17.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.49,
-    "trust": 0.6
+    "fit": 0.83,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.65
    },
-   "first_published": "2026-12-15T01:24:02Z",
+   "first_published": "2026-12-15T19:38:01Z",
    "fit_hits": [
+    "introduc",
     "agent",
-    "mcp"
+    "how to"
    ],
-   "hn_points": 20,
-   "id": "s-2d99a31436",
+   "hn_points": 0,
+   "id": "s-73c23ddeea",
    "items": [
-    "a008a3b88c50"
+    "3cdb69215470"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "aws"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 36,
    "sources": [
-    "hn-top"
+    "aws-ml"
    ],
-   "title": "Brazil's Nubank will provide an MCP server for AI agents",
-   "url": "https://nu-mcp.nubank.com.br/?lang=en"
+   "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
   },
   {
-   "age_hours": 19.9,
+   "age_hours": 31.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.92,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -973,7 +1226,7 @@
     "google"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 36,
    "sources": [
     "google-dev"
    ],
@@ -981,665 +1234,134 @@
    "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
   },
   {
-   "age_hours": 31.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.4,
-    "fit": 0.67,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-14T18:16:12Z",
-   "fit_hits": [
-    "release",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-8c95e64a4e",
-   "items": [
-    "c0e3fba07733",
-    "099389760330"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "techcrunch",
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "techcrunch-ai",
-    "verge-ai"
-   ],
-   "title": "Apple is delaying Siri Recap and Live Rewind",
-   "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
-  },
-  {
-   "age_hours": 9.8,
+   "age_hours": 12.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-15T15:42:40Z",
-   "fit_hits": [
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-31442b3ccb",
-   "items": [
-    "710087ea8b0d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot Automations: easier sharing and new tools",
-   "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/"
-  },
-  {
-   "age_hours": 9.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-15T15:42:40Z",
-   "fit_hits": [
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-38b54824f4",
-   "items": [
-    "53b504fa2d3d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount",
-   "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
-  },
-  {
-   "age_hours": 9.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T16:03:16Z",
-   "fit_hits": [
-    "launch",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-4444941c65",
-   "items": [
-    "09de1018fe76"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Public’s new trading platform is built around AI",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056406/public-pro-ai-native-trading-platform"
-  },
-  {
-   "age_hours": 19.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.42,
+    "freshness": 0.5,
     "hn": 0.0,
     "trust": 0.95
    },
-   "first_published": "2026-12-15T06:00:00Z",
+   "first_published": "2026-12-16T00:00:00Z",
    "fit_hits": [
-    "agent",
-    "how to"
+    "codex"
    ],
    "hn_points": 0,
-   "id": "s-6276ecf027",
+   "id": "s-bab42aca15",
    "items": [
-    "6ed5be082ab6"
+    "f313e3e26704"
    ],
    "n_sources": 1,
    "orgs": [
     "openai"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 36,
    "sources": [
     "openai-news"
    ],
-   "title": "AI use is accelerating. So is the gap between companies.",
-   "url": "https://openai.com/index/enterprise-ai-in-2027"
+   "title": "How Deutsche Telekom turns conversation into connection",
+   "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
   },
   {
-   "age_hours": 9.8,
+   "age_hours": 20.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
+    "fit": 1.0,
+    "freshness": 0.33,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.6
    },
-   "first_published": "2026-12-15T15:42:40Z",
+   "first_published": "2026-12-15T16:30:00Z",
    "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-6e104f72fe",
-   "items": [
-    "da01987c4415"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Pull request artifacts are now in public preview",
-   "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/"
-  },
-  {
-   "age_hours": 4.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-15T20:49:47Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-6efa88f56a",
-   "items": [
-    "6f6288644938"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "A new kind of cyberattack is targeting coding agents",
-   "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
-  },
-  {
-   "age_hours": 9.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-15T15:42:40Z",
-   "fit_hits": [
+    "claude",
+    "chatgpt",
+    "gpt",
+    "gemini",
     "copilot"
    ],
    "hn_points": 0,
-   "id": "s-89d93e8c9f",
+   "id": "s-a50fc9bb62",
    "items": [
-    "cb0b3220f352"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot now supports computer use in cloud sessions",
-   "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
-  },
-  {
-   "age_hours": 5.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T20:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-0b54df8132",
-   "items": [
-    "61b90c384e6f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "databricks"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "databricks"
-   ],
-   "title": "How EOS built an AI agent for field service",
-   "url": "https://www.databricks.com/blog/how-eos-built-ai-agent-field-service"
-  },
-  {
-   "age_hours": 24.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-15T01:21:43Z",
-   "fit_hits": [
-    "release",
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-15841d52c6",
-   "items": [
-    "423bc6e18895"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-nightly.20261215.ga637190d5",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261215.ga637190d5"
-  },
-  {
-   "age_hours": 8.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.7
-   },
-   "first_published": "2026-12-15T17:00:08Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-5036325f11",
-   "items": [
-    "bee39594f972"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "microsoft"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "CI/CD for prompt agents in Microsoft Foundry",
-   "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/"
-  },
-  {
-   "age_hours": 33.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.17,
-    "hn": 0.65,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-14T15:50:47Z",
-   "fit_hits": [
-    "launch",
-    "agent"
-   ],
-   "hn_points": 50,
-   "id": "s-8fecc14859",
-   "items": [
-    "05dde5283064"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
-   "url": "https://agentjam.com"
-  },
-  {
-   "age_hours": 24.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-15T00:47:53Z",
-   "fit_hits": [
-    "release",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-cf46d22421",
-   "items": [
-    "16dd0abc09b3"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.74.0-preview.1",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0-preview.1"
-  },
-  {
-   "age_hours": 12.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-15T12:45:46Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt",
-    "cursor"
-   ],
-   "hn_points": 0,
-   "id": "s-d21dc2c775",
-   "items": [
-    "fe7140b10589"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "ChatGPT agora pode controlar o Mac por voz ou texto",
-   "url": "https://tecnoblog.net/noticias/chatgpt-agora-pode-controlar-o-mac-por-voz-ou-texto/"
-  },
-  {
-   "age_hours": 6.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T19:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-dae9f54011",
-   "items": [
-    "c244bdd06c80"
+    "53d10682e75e"
    ],
    "n_sources": 1,
    "orgs": [
     "theverge"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 35,
    "sources": [
     "verge-ai"
    ],
-   "title": "AI is getting smarter — and better at hiding what it’s up to",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research"
+   "title": "Former Microsoft exec Joe Belfiore is back with a new AI app",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch"
   },
   {
-   "age_hours": 9.5,
+   "age_hours": 28.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
+    "fit": 0.67,
+    "freshness": 0.25,
     "hn": 0.0,
-    "trust": 0.75
+    "trust": 0.95
    },
-   "first_published": "2026-12-15T16:00:00Z",
+   "first_published": "2026-12-15T08:00:00Z",
    "fit_hits": [
-    "agent"
+    "gpt",
+    "codex"
    ],
    "hn_points": 0,
-   "id": "s-5bd7598faf",
+   "id": "s-b998739adf",
    "items": [
-    "6f6d25ac311e"
+    "c7d225d40d75"
    ],
    "n_sources": 1,
    "orgs": [
-    "nvidia"
+    "openai"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "nvidia-dev"
+    "openai-news"
    ],
-   "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
-   "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+   "title": "How Meesho lets AI clear low-risk pull requests",
+   "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
   },
   {
-   "age_hours": 9.0,
+   "age_hours": 21.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
+    "fit": 0.67,
+    "freshness": 0.33,
     "hn": 0.0,
-    "trust": 0.65
+    "trust": 0.85
    },
-   "first_published": "2026-12-15T16:32:34Z",
+   "first_published": "2026-12-15T15:42:40Z",
    "fit_hits": [
-    "agent"
+    "agent",
+    "copilot"
    ],
    "hn_points": 0,
-   "id": "s-74ce1881f8",
+   "id": "s-da247d452a",
    "items": [
-    "643b4716512f"
+    "2a3db801fd26"
    ],
    "n_sources": 1,
    "orgs": [
-    "aws"
+    "github"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "aws-ml"
+    "github-changelog"
    ],
-   "title": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "age_hours": 5.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-15T19:48:51Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-8084db0a1c",
-   "items": [
-    "08b2cda64fbb"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "AI agents are running into a busywork problem",
-   "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/"
-  },
-  {
-   "age_hours": 1.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.08,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-15T23:35:00Z",
-   "fit_hits": [
-    "launch",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-8d295b7ed0",
-   "items": [
-    "10c5406cfefd"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-   "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/"
-  },
-  {
-   "age_hours": 3.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.7,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T21:57:34Z",
-   "fit_hits": [],
-   "hn_points": 50,
-   "id": "s-9f04a7b7eb",
-   "items": [
-    "66a4c4101c77"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "AI was cheap until we couldn't work without it",
-   "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/"
-  },
-  {
-   "age_hours": 8.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-15T16:39:10Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-a6dff007c9",
-   "items": [
-    "7304e0c081ab"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
-   "url": "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
+   "title": "Agent Merge in the cloud adds review fixes and easier rollout",
+   "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
   }
  ]
 }
