@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:10:21Z",
+ "updated": "2026-12-16T22:11:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9717,7 +9717,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49908770503",
    "artifact": "long-llm-explained-fr",
    "drafted_at": "2026-12-12T10:35:22Z",
-   "updated": "2026-12-16T22:08:05Z",
+   "updated": "2026-12-16T22:11:22Z",
    "qc": {
     "pre": {
      "score": 99.4,
@@ -9775,7 +9775,17 @@
     "updated": "2026-12-16T01:41:38Z"
    },
    "voiced_sha": "556349c6ab50aa86",
-   "voiced_at": "2026-12-16T22:08:05Z"
+   "voiced_at": "2026-12-16T22:08:05Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/llm-explained.fr",
+    "url": "/fr/guides/c-est-quoi-un-llm-il-predit-le/",
+    "words": 2370,
+    "links_ok": 7,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-16T22:11:22Z"
+   }
   },
   {
    "id": "ai-fact-check.vi",

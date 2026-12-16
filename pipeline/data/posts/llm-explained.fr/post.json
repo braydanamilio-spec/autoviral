@@ -1,0 +1,98 @@
+{
+ "id": "llm-explained.fr",
+ "slug": "llm-explained",
+ "lang": "fr",
+ "site_lang": "fr",
+ "created": "2026-12-16T22:11:22Z",
+ "social": {},
+ "url_slug": "c-est-quoi-un-llm-il-predit-le",
+ "article_id": "video-llm-explained",
+ "post_url": "/fr/guides/c-est-quoi-un-llm-il-predit-le/",
+ "run_id": 49908770503,
+ "qc": {
+  "post": {
+   "score": 96.5,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2370,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "title": "LLMs: What's a large language model? | Machine Learning | Google for Developers",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/1706.03762",
+   "title": "[1706.03762] Attention Is All You Need",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2005.14165",
+   "title": "[2005.14165] Language Models are Few-Shot Learners",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://arxiv.org/abs/2203.02155",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2203.02155",
+   "title": "[2203.02155] Training language models to follow instructions with human feedback",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+   "title": "Tracing the thoughts of a large language model \\ Anthropic",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2509.04664",
+   "title": "[2509.04664] Why Language Models Hallucinate",
+   "verified": "2026-12-16"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-16"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-16T22:11:22Z",
+   "state": "draft_post",
+   "note": "built from run 49908770503"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-16T22:11:22Z"
+}

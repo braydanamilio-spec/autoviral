@@ -1,0 +1,102 @@
+{
+ "id": "llm-explained.fr",
+ "title": "C'est quoi, un LLM ? Il prédit le mot suivant, il ne cherche pas, et pourquoi fluide n'est pas vrai",
+ "duration": 333.71,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "300 devinettes, 0 recherche",
+   "end": 18.5
+  },
+  {
+   "t": 18.5,
+   "title": "Cherche-t-il vraiment ?",
+   "end": 61.6
+  },
+  {
+   "t": 61.6,
+   "title": "D'où viennent les motifs ?",
+   "end": 121.7
+  },
+  {
+   "t": 121.7,
+   "title": "Aller plus loin : l'attention",
+   "end": 161.5
+  },
+  {
+   "t": 161.5,
+   "title": "Pourquoi fluide ne veut pas dire vrai ?",
+   "end": 207.1
+  },
+  {
+   "t": 207.1,
+   "title": "Bon pour, mauvais pour",
+   "end": 258.9
+  },
+  {
+   "t": 258.9,
+   "title": "Que faire concrètement",
+   "end": 294.8
+  },
+  {
+   "t": 294.8,
+   "title": "Dès maintenant, vous saurez quand croire une IA",
+   "end": 333.7
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 48.0,
+   "alt": "Image de la vidéo : Un calcul supposé: Supposons 300 tokens → 300 choix séparés → Chacun note tout",
+   "caption": "Cherche-t-il vraiment ? (0:48 dans la vidéo)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 89.9,
+   "alt": "Image de la vidéo : Base de données ou modèle: Une base de données / Un modèle de langage",
+   "caption": "D'où viennent les motifs ? (1:30 dans la vidéo)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 128.5,
+   "alt": "Image de la vidéo : Auto-attention: Chaque token → Regarde les autres → Pèse les liens",
+   "caption": "Aller plus loin : l'attention (2:09 dans la vidéo)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 205.3,
+   "alt": "Image de la vidéo : Construit ou retrouvé: Modèle seul / Modèle plus documents",
+   "caption": "Pourquoi fluide ne veut pas dire vrai ? (3:25 dans la vidéo)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 238.4,
+   "alt": "Image de la vidéo : Peut-on croire l'explication: Racine carrée de 0,64 / Cosinus d'un grand nombre",
+   "caption": "Bon pour, mauvais pour (3:58 dans la vidéo)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 272.3,
+   "alt": "Image de la vidéo : Enjeu faible vs élevé: Enjeu faible / Enjeu élevé",
+   "caption": "Que faire concrètement (4:32 dans la vidéo)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "fr"
+}
