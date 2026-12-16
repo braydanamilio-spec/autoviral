@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T02:07:34Z",
+ "updated": "2026-12-16T03:00:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13271,6 +13271,90 @@
     "updated": "2026-12-16T02:07:34Z"
    },
    "updated": "2026-12-16T02:07:34Z"
+  },
+  {
+   "id": "free-vs-paid.de.v3",
+   "slug": "free-vs-paid",
+   "lang": "de",
+   "kind": "short",
+   "title": "Für KI zahlen? Noch nicht.",
+   "stage": "draft_silent",
+   "script_sha": "46317bf8c4dda1d6",
+   "run_id": "49705735368",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49705735368",
+   "artifact": "videos-free-vs-paid",
+   "drafted_at": "2026-12-16T03:00:12Z",
+   "updated": "2026-12-16T03:00:12Z",
+   "qc": {
+    "pre": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "free-vs-paid.fr.v3",
+   "slug": "free-vs-paid",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Payer pour l'IA ? Pas encore.",
+   "stage": "draft_silent",
+   "script_sha": "5ea7b620f2924c88",
+   "run_id": "49705753986",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49705753986",
+   "artifact": "videos-free-vs-paid",
+   "drafted_at": "2026-12-16T03:00:12Z",
+   "updated": "2026-12-16T03:00:12Z",
+   "qc": {
+    "pre": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-study-method.de.v3",
+   "slug": "ai-study-method",
+   "lang": "de",
+   "kind": "short",
+   "title": "Lernen mit KI: erst versuchen, dann fragen",
+   "stage": "draft_silent",
+   "script_sha": "ccd4eeea490266ef",
+   "run_id": "49705772678",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49705772678",
+   "artifact": "videos-ai-study-method",
+   "drafted_at": "2026-12-16T03:00:13Z",
+   "updated": "2026-12-16T03:00:13Z",
+   "qc": {
+    "pre": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "claude-md-memory.fr.v3",
+   "slug": "claude-md-memory",
+   "lang": "fr",
+   "kind": "short",
+   "title": "L'IA a brisé votre règle : note ou verrou ?",
+   "stage": "draft_silent",
+   "script_sha": "72eb584d00425b01",
+   "run_id": "49705791574",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49705791574",
+   "artifact": "videos-claude-md-memory",
+   "drafted_at": "2026-12-16T03:00:13Z",
+   "updated": "2026-12-16T03:00:13Z",
+   "qc": {
+    "pre": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0
+    }
+   }
   }
  ]
 }
