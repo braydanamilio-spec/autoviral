@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T02:01:15Z",
+ "updated": "2026-12-16T02:01:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13112,10 +13112,10 @@
    "lang": "es.v3",
    "kind": "short",
    "title": "La IA me dio un empleo que nunca tuve",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4df3064f0e44cb82",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49696875929,
     "since": "2026-12-16T01:55:00Z",
@@ -13127,13 +13127,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "4df3064f0e44cb82",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-16T01:55:00Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.7
+    },
+    "stored": false,
+    "store_since": "2026-12-16T02:01:18Z",
+    "updated": "2026-12-16T02:01:18Z"
    },
-   "updated": "2026-12-16T01:55:00Z"
+   "updated": "2026-12-16T02:01:18Z",
+   "voiced_sha": "4df3064f0e44cb82",
+   "voiced_at": "2026-12-16T02:01:18Z",
+   "run_id": "49696875929",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49696875929",
+   "artifact": "videos-ai-resume",
+   "qc": {
+    "post": {
+     "score": 94.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.924,
+      "pacing": 0.728
+     }
+    }
+   }
   },
   {
    "id": "ai-resume.id.v3",
