@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:30:01Z",
+ "updated": "2026-12-16T01:30:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12692,6 +12692,35 @@
     "alert": false
    },
    "updated": "2026-12-16T01:12:38Z"
+  },
+  {
+   "id": "prompt-injection.hi.v3",
+   "slug": "prompt-injection",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "क्या 1 ईमेल आपके AI पर कब्ज़ा कर सकता है?",
+   "stage": "draft_silent",
+   "script_sha": "c75e364c79153b65",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49693338627,
+    "since": "2026-12-16T01:30:38Z",
+    "sig": "127492b543bbc3bd",
+    "sig_parts": {
+     "script": "c75e364c79153b65",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c75e364c79153b65",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-16T01:30:38Z"
+    ]
+   },
+   "updated": "2026-12-16T01:30:38Z"
   }
  ]
 }
