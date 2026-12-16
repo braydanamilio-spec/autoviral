@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T01:36:25Z",
+ "updated": "2026-12-16T01:39:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12691,7 +12691,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-16T01:12:38Z"
+   "updated": "2026-12-16T01:12:38Z",
+   "qc": {
+    "draft": {
+     "total": 59.3,
+     "visual": 22.57,
+     "pacing": 4.44,
+     "run_id": "49690617817",
+     "updated": "2026-12-16T01:39:29Z"
+    }
+   }
   },
   {
    "id": "prompt-injection.hi.v3",
