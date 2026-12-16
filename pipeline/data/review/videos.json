@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T12:38:45Z",
+ "updated": "2026-12-16T12:39:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8942,7 +8942,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49791003141",
    "artifact": "long-llm-explained-de",
    "drafted_at": "2026-12-12T00:58:41Z",
-   "updated": "2026-12-16T12:38:36Z",
+   "updated": "2026-12-16T12:39:15Z",
    "qc": {
     "pre": {
      "score": 98.3,
@@ -9000,7 +9000,17 @@
     "updated": "2026-12-16T01:10:45Z"
    },
    "voiced_sha": "c61d186f9814f778",
-   "voiced_at": "2026-12-16T12:38:36Z"
+   "voiced_at": "2026-12-16T12:38:36Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/llm-explained.de",
+    "url": "/de/guides/was-ist-ein-llm-es-sagt-das-nachste/",
+    "words": 1963,
+    "links_ok": 7,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-16T12:39:15Z"
+   }
   },
   {
    "id": "local-llm-intro.de.v3",

@@ -1,0 +1,102 @@
+{
+ "id": "llm-explained.de",
+ "title": "Was ist ein LLM? Es sagt das nächste Wort voraus, schlägt nichts nach, und warum flüssig nicht wahr heißt",
+ "duration": 343.58,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Einführung",
+   "end": 17.5
+  },
+  {
+   "t": 17.5,
+   "title": "Schlägt es nach?",
+   "end": 64.3
+  },
+  {
+   "t": 64.3,
+   "title": "Woher kommen die Muster?",
+   "end": 121.8
+  },
+  {
+   "t": 121.8,
+   "title": "Tiefer: Aufmerksamkeit",
+   "end": 163.5
+  },
+  {
+   "t": 163.5,
+   "title": "Warum flüssig nicht immer wahr ist",
+   "end": 207.8
+  },
+  {
+   "t": 207.8,
+   "title": "Stärken und Schwächen",
+   "end": 262.5
+  },
+  {
+   "t": 262.5,
+   "title": "Was du tun kannst",
+   "end": 302.1
+  },
+  {
+   "t": 302.1,
+   "title": "Ab jetzt weißt du, wann du einer KI-Antwort traust",
+   "end": 343.6
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 50.6,
+   "alt": "Standbild aus dem Video: Angenommene rechnung: 300 Token angenommen → 300 Einzelwahlen → Je alle bewertet",
+   "caption": "Schlägt es nach? (0:51 im Video)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 91.0,
+   "alt": "Standbild aus dem Video: Datenbank oder modell: Datenbank / Sprachmodell",
+   "caption": "Woher kommen die Muster? (1:31 im Video)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 128.8,
+   "alt": "Standbild aus dem Video: Selbstaufmerksamkeit: Jedes Token → Sieht die anderen → Gewichtet Bezüge",
+   "caption": "Tiefer: Aufmerksamkeit (2:09 im Video)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 206.2,
+   "alt": "Standbild aus dem Video: Gebaut oder geholt: Modell allein / Modell plus Dokumente",
+   "caption": "Warum flüssig nicht immer wahr ist (3:26 im Video)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 241.0,
+   "alt": "Standbild aus dem Video: Der erklärung trauen?: Wurzel aus 0,64 / Kosinus großer Zahl",
+   "caption": "Stärken und Schwächen (4:01 im Video)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 275.7,
+   "alt": "Standbild aus dem Video: Wenig oder viel risiko: Wenig Risiko / Hohes Risiko",
+   "caption": "Was du tun kannst (4:36 im Video)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "de"
+}
