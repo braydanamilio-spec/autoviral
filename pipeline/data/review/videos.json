@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:44:16Z",
+ "updated": "2026-12-17T01:44:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14589,6 +14589,35 @@
     "alert": false
    },
    "updated": "2026-12-17T01:26:02Z"
+  },
+  {
+   "id": "ai-resume.ja.v3",
+   "slug": "ai-resume",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIに、やってない仕事を書かれた",
+   "stage": "draft_silent",
+   "script_sha": "afa6b9e719a5baf7",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49953277577,
+    "since": "2026-12-17T01:44:52Z",
+    "sig": "9e35e4ec26281384",
+    "sig_parts": {
+     "script": "afa6b9e719a5baf7",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "afa6b9e719a5baf7",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-17T01:44:52Z"
+    ]
+   },
+   "updated": "2026-12-17T01:44:52Z"
   }
  ]
 }
