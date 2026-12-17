@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:56:30Z",
+ "updated": "2026-12-17T00:56:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14158,6 +14158,33 @@
      "updated": "2026-12-17T00:54:41Z"
     }
    }
+  },
+  {
+   "id": "ai-for-excel.vi",
+   "slug": "ai-for-excel",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Dùng AI với Excel an toàn: kiểm tra mọi con số",
+   "stage": "draft_silent",
+   "script_sha": "012ba15a0f21d43f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49946052878,
+    "since": "2026-12-17T00:56:40Z",
+    "sig": "f67b63b38e2b251e",
+    "sig_parts": {
+     "script": "012ba15a0f21d43f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "012ba15a0f21d43f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:56:40Z"
   }
  ]
 }
