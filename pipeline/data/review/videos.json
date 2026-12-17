@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T10:34:04Z",
+ "updated": "2026-12-17T11:07:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10069,7 +10069,7 @@
    "lang": "en",
    "kind": "long",
    "title": "Write a professional email with AI: 3 steps, 3 checks",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fbf98e1aebdb5b60",
    "pipe": {
     "voiced": [],
@@ -10094,7 +10094,7 @@
     "fails": 1,
     "updated": "2026-12-13T02:01:10Z"
    },
-   "updated": "2026-12-13T02:01:10Z",
+   "updated": "2026-12-17T11:07:01Z",
    "qc": {
     "draft": {
      "total": 61.1,
@@ -10102,8 +10102,31 @@
      "pacing": 4.87,
      "run_id": "49051529572",
      "updated": "2026-12-13T01:56:15Z"
+    },
+    "post": {
+     "score": 92.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.992,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.865,
+      "pacing": 0.856
+     }
     }
-   }
+   },
+   "run_id": 50033194867,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50033194867",
+   "voiced_sha": "fbf98e1aebdb5b60",
+   "voiced_at": "2026-12-17T11:07:01Z"
   },
   {
    "id": "ai-email-writer.es",
