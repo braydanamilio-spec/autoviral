@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:02:39Z",
+ "updated": "2026-12-17T00:02:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13841,6 +13841,33 @@
     "alert": false
    },
    "updated": "2026-12-17T00:02:39Z"
+  },
+  {
+   "id": "ai-image-prompts.hi",
+   "slug": "ai-image-prompts",
+   "lang": "hi",
+   "kind": "long",
+   "title": "काम करने वाले AI इमेज प्रॉम्प्ट: एक बार में एक ही बदलाव",
+   "stage": "draft_silent",
+   "script_sha": "3f64bb0d19ae4527",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49937450067,
+    "since": "2026-12-17T00:02:50Z",
+    "sig": "410818a76f594851",
+    "sig_parts": {
+     "script": "3f64bb0d19ae4527",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3f64bb0d19ae4527",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:02:50Z"
   }
  ]
 }
