@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:02:05Z",
+ "updated": "2026-12-17T00:02:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13760,6 +13760,33 @@
     "alert": false
    },
    "updated": "2026-12-17T00:02:05Z"
+  },
+  {
+   "id": "ai-image-prompts.fr",
+   "slug": "ai-image-prompts",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Prompts d'images IA qui marchent : changez une chose à la fois",
+   "stage": "draft_silent",
+   "script_sha": "5cc6e601278594a7",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49937359440,
+    "since": "2026-12-17T00:02:17Z",
+    "sig": "ce45711d4cb70113",
+    "sig_parts": {
+     "script": "5cc6e601278594a7",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5cc6e601278594a7",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:02:17Z"
   }
  ]
 }
