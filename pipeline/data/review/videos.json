@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:25:51Z",
+ "updated": "2026-12-17T01:26:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14496,6 +14496,33 @@
     "alert": false
    },
    "updated": "2026-12-17T01:25:51Z"
+  },
+  {
+   "id": "ai-for-excel.id",
+   "slug": "ai-for-excel",
+   "lang": "id",
+   "kind": "long",
+   "title": "Memakai AI di Excel dengan aman: cek setiap angka",
+   "stage": "draft_silent",
+   "script_sha": "2924fabbc4eed444",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49950529360,
+    "since": "2026-12-17T01:26:02Z",
+    "sig": "abe676219f1daf22",
+    "sig_parts": {
+     "script": "2924fabbc4eed444",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2924fabbc4eed444",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T01:26:02Z"
   }
  ]
 }
