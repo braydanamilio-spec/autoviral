@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T18:06:07Z",
+ "updated": "2026-12-17T18:06:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8727,7 +8727,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49182603453",
    "artifact": "long-ai-email-writer-pt-BR",
    "drafted_at": "2026-12-11T10:23:03Z",
-   "updated": "2026-12-17T10:33:59Z",
+   "updated": "2026-12-17T18:06:10Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -8789,7 +8789,14 @@
     "stored": true
    },
    "voiced_sha": "98136a204be64d4d",
-   "voiced_at": "2026-12-14T00:53:27Z"
+   "voiced_at": "2026-12-14T00:53:27Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-17T18:06:10Z",
+    "publish_at": "2026-12-21T14:30:00Z",
+    "fb_publish_at": "2026-12-21T13:00:00-03:00"
+   }
   },
   {
    "id": "automation-basics.de",
