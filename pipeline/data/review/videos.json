@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:09:20Z",
+ "updated": "2026-12-17T02:09:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9983,20 +9983,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "Apprendre l'IA en 15 minutes par jour ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "f21bac238bc0f073",
-   "run_id": "49038051613",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49038051613",
+   "run_id": 49955023094,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49955023094",
    "artifact": "videos-ai-learning-plan",
    "drafted_at": "2026-12-12T23:08:49Z",
-   "updated": "2026-12-12T23:08:49Z",
+   "updated": "2026-12-17T02:09:23Z",
    "qc": {
     "pre": {
      "score": 95.7,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.887,
+      "pacing": 0.929
+     }
     }
-   }
+   },
+   "voiced_sha": "f21bac238bc0f073",
+   "voiced_at": "2026-12-17T02:09:23Z"
   },
   {
    "id": "ai-learning-plan.pt-BR.v3",
