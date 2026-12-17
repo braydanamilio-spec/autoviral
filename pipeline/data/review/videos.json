@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:57:12Z",
+ "updated": "2026-12-17T01:57:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8012,7 +8012,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49450078797",
    "artifact": "videos-ai-email-writer",
    "drafted_at": "2026-12-11T00:08:17Z",
-   "updated": "2026-12-16T21:25:20Z",
+   "updated": "2026-12-17T01:57:15Z",
    "qc": {
     "pre": {
      "score": 96.2,
@@ -8040,7 +8040,14 @@
     }
    },
    "voiced_sha": "23f7b09fc9c7cb2e",
-   "voiced_at": "2026-12-15T03:20:15Z"
+   "voiced_at": "2026-12-15T03:20:15Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-17T01:57:15Z",
+    "publish_at": "2026-12-19T19:00:00Z",
+    "fb_publish_at": "2026-12-19T17:30:00-03:00"
+   }
   },
   {
    "id": "ai-learning-plan.de.v3",
