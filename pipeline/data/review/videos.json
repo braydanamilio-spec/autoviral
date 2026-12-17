@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:15:27Z",
+ "updated": "2026-12-17T02:15:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15090,10 +15090,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AI画像は1か所ずつ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "cf53b43759237f71",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49955924058,
     "since": "2026-12-17T02:03:14Z",
@@ -15105,13 +15105,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "cf53b43759237f71",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-17T02:03:14Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.1
+    },
+    "stored": false,
+    "store_since": "2026-12-17T02:15:29Z",
+    "updated": "2026-12-17T02:15:30Z"
    },
-   "updated": "2026-12-17T02:03:14Z"
+   "updated": "2026-12-17T02:15:30Z",
+   "voiced_sha": "cf53b43759237f71",
+   "voiced_at": "2026-12-17T02:15:30Z",
+   "run_id": "49955924058",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49955924058",
+   "artifact": "videos-ai-image-prompts",
+   "qc": {
+    "post": {
+     "score": 95.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.867,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.944,
+      "pacing": 0.854
+     }
+    }
+   }
   },
   {
    "id": "ai-for-excel.vi.v3",
