@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:25:59Z",
+ "updated": "2026-12-17T00:28:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13857,7 +13857,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-17T00:02:39Z"
+   "updated": "2026-12-17T00:02:39Z",
+   "qc": {
+    "draft": {
+     "total": 63.8,
+     "visual": 27.44,
+     "pacing": 4.06,
+     "run_id": "49937418715",
+     "updated": "2026-12-17T00:28:19Z"
+    }
+   }
   },
   {
    "id": "ai-image-prompts.hi",
