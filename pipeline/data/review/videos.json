@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T11:07:08Z",
+ "updated": "2026-12-17T11:07:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10682,16 +10682,35 @@
    "title": "A IA me deu um emprego que eu nunca tive",
    "stage": "draft_silent",
    "script_sha": "030e92ac1fd96a59",
-   "run_id": "49084654449",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084654449",
+   "run_id": 50033273930,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50033273930",
    "artifact": "videos-ai-resume",
    "drafted_at": "2026-12-13T08:03:14Z",
-   "updated": "2026-12-16T02:00:48Z",
+   "updated": "2026-12-17T11:07:11Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.0,
+     "pass": false,
+     "critical": 1,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.941,
+      "pacing": 0.584
+     }
     }
    },
    "pipe": {
@@ -10719,7 +10738,16 @@
     },
     "fails": 1,
     "updated": "2026-12-16T02:00:48Z"
-   }
+   },
+   "voice_failed_at": "2026-12-17T11:07:11Z",
+   "fixes": [
+    "CRITICAL: pacing: picture static 5.8 s (> 5 s) at t=[19.9]",
+    "[visual] 2/29 scenes are mostly empty cards (t=[10.7, 29.0] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[10.7] s",
+    "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(12.2, 'camila exemplo', 'um exemplo'), (21.9, 'um exemplo inventado', 'um exemplo')]): fix font/glyph fallback",
+    "[pacing] still > 3.5 s at t=[(19.9, 5.8)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
+    "[visual] repeated scene (same picture) at [(10.5, 19.533), (10.5, 25.6), (10.5, 28.933), (16.2, 25.6), (16.2, 28.933)] s: change the visual or merge"
+   ]
   },
   {
    "id": "ai-image-prompts.vi.v3",
