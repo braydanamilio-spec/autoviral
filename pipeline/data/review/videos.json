@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:01:39Z",
+ "updated": "2026-12-17T02:01:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14523,13 +14523,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Using AI with Excel safely: check every number",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "f415c35b7890f019",
    "pipe": {
     "voiced": [
      "2026-12-17T01:38:59Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49952418375,
     "since": "2026-12-17T01:38:59Z",
@@ -14545,12 +14545,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 92.7
+     "draft": 92.7,
+     "post": 92.9
     },
     "fails": 0,
-    "updated": "2026-12-17T01:37:50Z"
+    "updated": "2026-12-17T02:01:43Z",
+    "stored": true
    },
-   "updated": "2026-12-17T01:38:59Z",
+   "updated": "2026-12-17T02:01:43Z",
    "qc": {
     "draft": {
      "total": 63.9,
@@ -14558,8 +14560,32 @@
      "pacing": 6.63,
      "run_id": "49947829735",
      "updated": "2026-12-17T01:34:22Z"
+    },
+    "post": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.775,
+      "pacing": 0.894
+     }
     }
-   }
+   },
+   "voiced_sha": "f415c35b7890f019",
+   "voiced_at": "2026-12-17T02:01:43Z",
+   "run_id": "49952418375",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49952418375",
+   "artifact": "long-ai-for-excel-en"
   },
   {
    "id": "ai-for-excel.pt-BR",
