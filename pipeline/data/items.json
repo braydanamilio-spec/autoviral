@@ -1,6 +1,126 @@
 {
  "items": [
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "852691eadfbd",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Semantic governance policies protect AI agents from indirect prompt injection and intent hijacking by validating every proposed tool call against user intent and natural language constraints before execution. As demonstrated on the AgentDojo benchmark using a Gemini 2.5 Flash agent, this mechanism reduced attack success rates from 48.7% to 0.9% while maintaining high task utility. Developers can l",
+   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
+   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "487d40cb320a",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Agent Retrieval in Vertex AI introduces managed ingestion and SearchDocuments to replace custom chunking and embedding pipelines. Developers can now import document and video files directly from Cloud Storage and query them with a single API call for cited page numbers and timestamped results. The feature supports hybrid retrieval, metadata filtering, reranking, and multimodal video audio search.",
+   "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
+   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "2bea34403959",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenT",
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "6594b4834dc9",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-17T07:00:00Z",
+   "source": "heise-ki",
+   "summary": "Erfahren Sie, wie Sie Routineaufgaben in Produktentwicklung und -management mit lokalen und cloudbasierten KI-Anwendungen effizient automatisieren.",
+   "title": "heise-Angebot: iX-Workshop: KI-Workflows für Product Owner und Product Manager",
+   "url": "https://www.heise.de/news/iX-Workshop-KI-Workflows-fuer-Product-Owner-und-Product-Manager-11548654.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "523bf8726332",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-17T06:30:00Z",
+   "source": "heise-ki",
+   "summary": "Wenn die Hersteller-App des Wechselrichters nicht ausreichend genaue Werte herausgibt, ruft man die KI zu Hilfe. Programmierkenntnisse braucht man dafür nicht.",
+   "title": "heise+ | Solarertrag mit KI-Hilfe aus einem Balkonkraftwerk auslesen",
+   "url": "https://www.heise.de/ratgeber/Solarertrag-mit-KI-Hilfe-aus-einem-Balkonkraftwerk-auslesen-11373995.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "46cfce49a953",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-17T05:15:00Z",
+   "source": "heise-ki",
+   "summary": "Teurer KI-Zwang für Kinder + Forderung nach Computerstrafrechtsreform + Millionen-Diebstahl von Nvidia-Chips + EA und Scopely als Teil von Savvy + #heiseshow",
+   "title": "Donnerstag: Milliardenstrafe für Google, Straffreiheit für Sicherheitsforscher",
+   "url": "https://www.heise.de/news/Donnerstag-Milliardenstrafe-fuer-Google-Straffreiheit-fuer-Sicherheitsforscher-11563816.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "631533fccfce",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-17T05:11:00Z",
+   "source": "heise-ki",
+   "summary": "In der #heiseshow: Was taugt der digitale Führerschein, warum zerstört Meta Bücher für KI und was waren unsere persönlichen Highlights 2026?",
+   "title": "#heiseshow: Digitaler Führerschein, Bücherzerstörung und KI, Jahresrückblick",
+   "url": "https://www.heise.de/news/heiseshow-Digitaler-Fuehrerschein-Buecherzerstoerung-und-KI-Jahresrueckblick-11563633.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "0f89cbe948a8",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T05:10:39Z",
+   "source": "producthunt-ai",
+   "summary": "One API for web, papers, news, people, and companies Discussion | Link",
+   "title": "Search Everything by Context.dev",
+   "url": "https://www.producthunt.com/products/context-dev"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "fd849b9877f9",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-17T04:53:24Z",
+   "source": "techcrunch-ai",
+   "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
+   "title": "How Higgsfield built a fast-growing business around AI video",
+   "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "8960ad941920",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T02:43:15Z",
+   "source": "producthunt-ai",
+   "summary": "The official Hermes Agent app for iOS and Android Discussion | Link",
+   "title": "Hermes Mobile",
+   "url": "https://www.producthunt.com/products/hermes-4"
+  },
+  {
    "category": "release_notes",
    "first_seen": "2026-12-17T01:54:25Z",
    "id": "79c8c257ae7e",
@@ -64,9 +184,9 @@
    "category": "community",
    "first_seen": "2026-12-17T01:54:25Z",
    "hn": {
-    "comments": 400,
+    "comments": 650,
     "id": 50927814,
-    "points": 900
+    "points": 1475
    },
    "id": "4b536e819a07",
    "lang": "en",
@@ -93,9 +213,9 @@
    "category": "community",
    "first_seen": "2026-12-17T01:54:25Z",
    "hn": {
-    "comments": 0,
+    "comments": 50,
     "id": 50927560,
-    "points": 75
+    "points": 250
    },
    "id": "b095661dcaee",
    "lang": "en",
@@ -324,9 +444,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50925298,
-    "points": 225
+    "points": 275
    },
    "id": "58e8b33f7035",
    "lang": "en",
@@ -401,9 +521,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50924467,
-    "points": 125
+    "points": 150
    },
    "id": "5acfc3147394",
    "lang": "en",
@@ -677,6 +797,18 @@
    "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "ed029c211dd0",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T16:40:35Z",
+   "source": "producthunt-ai",
+   "summary": "An email client you can reshape with a sentence Discussion | Link",
+   "title": "Mailspring 2.0",
+   "url": "https://www.producthunt.com/products/mailspring"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-16T21:37:09Z",
    "id": "b6e67b1de577",
@@ -709,9 +841,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 150,
+    "comments": 200,
     "id": 50921804,
-    "points": 375
+    "points": 475
    },
    "id": "c3da13c1cda6",
    "lang": "en",
@@ -726,9 +858,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 325,
+    "comments": 350,
     "id": 50921788,
-    "points": 400
+    "points": 475
    },
    "id": "97d42175eafb",
    "lang": "en",
@@ -757,7 +889,7 @@
    "hn": {
     "comments": 300,
     "id": 50921547,
-    "points": 625
+    "points": 675
    },
    "id": "17f07e827d65",
    "lang": "en",
@@ -808,9 +940,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 200,
+    "comments": 225,
     "id": 50921426,
-    "points": 550
+    "points": 575
    },
    "id": "eacb3fe135a7",
    "lang": "en",
@@ -863,7 +995,7 @@
    "hn": {
     "comments": 100,
     "id": 50920909,
-    "points": 425
+    "points": 500
    },
    "id": "380c0213cd2e",
    "lang": "en",
@@ -909,6 +1041,18 @@
    "summary": "Assistente com IA substitui o Google Assistente e passa a entender comandos em português. Liberação é gradual, e parte dos recursos exige assinatura paga. Gemini começa a chegar às caixinhas smart do Google no Brasil",
    "title": "Gemini começa a chegar às caixinhas smart do Google no Brasil",
    "url": "https://tecnoblog.net/noticias/gemini-comeca-a-chegar-as-caixinhas-smart-do-google-no-brasil/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "948a33f7de64",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T14:23:43Z",
+   "source": "producthunt-ai",
+   "summary": "Edit any video by chatting Discussion | Link",
+   "title": "Clueso AI",
+   "url": "https://www.producthunt.com/products/clueso"
   },
   {
    "category": "media",
@@ -1089,6 +1233,18 @@
    "summary": "Discover how to run single-pass, on-device structured decisions (Boolean, Choice, and Score) in milliseconds using ML Kit and MediaPipe Tasks. Explore real-time AI Dino Run and Photo Check interactive showcases in Google AI Edge Gallery to evaluate decisions offline without per-token cloud costs. Build fast, calibrated local AI logic into your Android, iOS, web, and desktop applications today.",
    "title": "On-device structured decisions in Google AI Edge Gallery",
    "url": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "3687bd16d5e4",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T12:45:34Z",
+   "source": "producthunt-ai",
+   "summary": "Faster multimodal decisions, tied #1 on AA Decision Index Discussion | Link",
+   "title": "Gemini Decision 2",
+   "url": "https://www.producthunt.com/products/gemini-decision-2"
   },
   {
    "category": "dev_tools",
@@ -1368,6 +1524,18 @@
    "summary": "What's Changed docs: add 5 additional errors and improve context by @anra8571 in #20368 mlxrunner: stage Qwen4 and 3.8 flash next PLE rows from host files off the MLX thread by @dhiltgen in #20343 docs: add missing fields to ChatStreamEvent in openapi.yaml by @ltianyi992 in #16218 docs: adding Teams documentation by @anra8571 in #20395 docs: adding Audio capability page by @anra8571 in #20369 mlxr",
    "title": "v0.40.23",
    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc2"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "7f8b75e9b8e5",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T06:34:33Z",
+   "source": "producthunt-ai",
+   "summary": "Find your next customers in social conversations Discussion | Link",
+   "title": "SideChime",
+   "url": "https://www.producthunt.com/products/sidechime"
   },
   {
    "category": "media",
@@ -2065,6 +2233,18 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "75b0ecce5516",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T03:22:52Z",
+   "source": "producthunt-ai",
+   "summary": "Turn conversations into tasks for Claude or Codex Discussion | Link",
+   "title": "Vocci",
+   "url": "https://www.producthunt.com/products/vocci"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-16T12:49:56Z",
    "id": "e0d9878409d4",
    "lang": "en",
@@ -2218,6 +2398,18 @@
    "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway"
   },
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "d2e9af396876",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-16T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Muse Image 2.0 and Muse Video 2.0 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/muse-image-2-0-and-muse-video-2-0-now-available-on-ai-gateway"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-16T21:37:09Z",
    "id": "d177097e2d60",
@@ -2228,6 +2420,18 @@
    "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
    "title": "How Brex is testing Daybreak to speed up security reviews",
    "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "cf5716c54261",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-16T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Gemini Live 1 and Gemini Live Duplex 1 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway"
   },
   {
    "category": "official_blog",
@@ -2442,6 +2646,18 @@
    "summary": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
    "title": "Will a cuter robot get physical AI into homes faster?",
    "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "1debd4d22c3a",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-15T20:13:54Z",
+   "source": "producthunt-ai",
+   "summary": "One platform to run, compare and automate AI evals Discussion | Link",
+   "title": "EvalRouter by Kimpton",
+   "url": "https://www.producthunt.com/products/evalrouter-by-kimpton-2"
   },
   {
    "category": "release_notes",
@@ -3040,6 +3256,18 @@
    "url": "https://tecnoblog.net/achados/chega-pro-natal-galaxy-watch-9-lte-recebe-cupom-em-oferta-no-mercado-livre/"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "1da602b5d4ca",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-15T14:12:03Z",
+   "source": "producthunt-ai",
+   "summary": "Search built for AI Agents for a fraction of the cost of Exa Discussion | Link",
+   "title": "Ateve",
+   "url": "https://www.producthunt.com/products/ateve"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-16T01:28:56Z",
    "id": "cfd7b50dac82",
@@ -3254,6 +3482,18 @@
    "summary": "Custom camera firmware has exploded in popularity with the advent of accessible AI coding tools, but Fujifilm is dissuading photographers from jumping on the trend. In a statement released on Monday, Fujifilm warns that users who modify specifications or install anything other than \"Genuine Software\" on its digital cameras may \"cause damage\" to the device […]",
    "title": "Fujifilm issues warning as vibe-coded firmware goes viral",
    "url": "https://www.theverge.com/gadgets/1056214/fujifilm-warning-vibe-code-camera-software"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "eab67fb759cc",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-15T10:31:53Z",
+   "source": "producthunt-ai",
+   "summary": "Agents map every user journey and hunt for hidden bugs Discussion | Link",
+   "title": "Bug Scouts",
+   "url": "https://www.producthunt.com/products/qa-tech"
   },
   {
    "category": "media",
@@ -7921,6 +8161,18 @@
    "url": "https://huggingface.co/blog/training-swarms-part-2"
   },
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T08:17:13Z",
+   "id": "3c3f8616e124",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-11T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Vercel Passport Python SDK is now available",
+   "url": "https://vercel.com/changelog/vercel-passport-python"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-11T21:17:52Z",
    "id": "2956603feb20",
@@ -9094,777 +9346,6 @@
    "summary": "",
    "title": "Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall",
    "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "97400a295091",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-10T08:10:47Z",
-   "source": "numerama",
-   "summary": "Anthropic a lancé le 9 décembre 2026 Explore, une page qui rassemble les artefacts partagés au sein d'une entreprise, ainsi qu'une vitrine publique. Les utilisateurs peuvent y reprendre une création existante pour en faire leur propre version.",
-   "title": "Plus besoin de tout refaire : Claude vous laisse chiper les créations de vos collègues avec Explore",
-   "url": "https://www.numerama.com/tech/2397045-plus-besoin-de-tout-refaire-claude-vous-laisse-chiper-les-creations-de-vos-collegues-avec-explore.html"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "f34b6d07a14d",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-10T08:00:00Z",
-   "source": "openai-news",
-   "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
-   "title": "Reconstructing molecular structures with AI",
-   "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "496e8066935d",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-10T08:00:00Z",
-   "source": "heise-ki",
-   "summary": "Googlebooks bringen viel KI, sind eng ans Smartphone gebunden, laufen mit Android und sollen so Chromebooks beerben. Wir testen, wie gut das klappt.",
-   "title": "heise+ | Googlebooks im Vergleich: Acer, Asus und Lenovo gegen ChromeOS",
-   "url": "https://www.heise.de/tests/Googlebooks-im-Vergleich-Acer-Asus-und-Lenovo-gegen-ChromeOS-11526025.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "aebbb0bfa058",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-10T06:51:01Z",
-   "source": "github-changelog",
-   "summary": "Not all your work happens in code, and now you can work with Word, Excel, and PowerPoint files without leaving the GitHub Copilot app. Draft a product plan, build a release presentation, or analyze p… The post Work with Word, Excel and PowerPoint files in the GitHub Copilot app appeared first on The GitHub Blog .",
-   "title": "Work with Word, Excel and PowerPoint files in the GitHub Copilot app",
-   "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "hn": {
-    "comments": 0,
-    "id": 50834275,
-    "points": 30
-   },
-   "id": "3e2c67cb0be1",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-10T06:20:01Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Simplefold2: Efficient Biomolecular Co-Folding with Transformers",
-   "url": "https://github.com/apple-aiml-research/ml-simplefold"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "2160626e8cdb",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-10T06:00:00Z",
-   "source": "heise-ki",
-   "summary": "Das integrierte Small Language Model soll Fehleranalysen und Anomalieerkennung bereits am Eintrittspunkt ins Netzwerk bereitstellen.",
-   "title": "Intelligente Switches: HPE CX 7300 mit eingebauter KI",
-   "url": "https://www.heise.de/news/Intelligente-Switches-HPE-CX-7300-mit-eingebauter-KI-11555211.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "fd84739935df",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-10T05:15:00Z",
-   "source": "heise-ki",
-   "summary": "Nvidia-Ermittlungen & -Klagen + Mikrofilm-Wiederanlauf bei Kodak + „Dune 3“ als Roman-Neuerzählung + „Gemini for Business“ ist KI-offen + KI als Planeten-Sucher",
-   "title": "Donnerstag: Nvidia-Nachmeldung zeigt Skandalfolgen, Rückkehr des Mikrofilms",
-   "url": "https://www.heise.de/news/Donnerstag-Nvidia-Nachmeldung-zeigt-Skandalfolgen-Rueckkehr-des-Mikrofilms-11555472.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "fcbded22a9ac",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13959v1 Announce Type: new Abstract: Decision-theoretic logic programs (DTLPs) provide a declarative framework for knowledge representation and decision-making under uncertainty. They combine the first-order, relational representation of logic programs with the probability, decision, and utility semantics of decision networks. To solve DTLPs, the leading technique is based on knowledge ",
-   "title": "DTLPAC: Arithmetic Circuit for Scalable Decision-Theoretic Logic Programming",
-   "url": "https://arxiv.org/abs/2612.13959"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "f8ead8ae884e",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14114v1 Announce Type: new Abstract: Task-generating recursive self-play enables language models to improve through iterative task generation and learning. However, its learning objective primarily focuses on performance over evolving curricula, without explicitly accounting for continued adherence to the principles governing valid reasoning and behavior. Models can improve overall task",
-   "title": "Preserving Task Principles in Recursive Self-Play",
-   "url": "https://arxiv.org/abs/2612.14114"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "f86bbbff338c",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14034v1 Announce Type: new Abstract: Search agents must balance answer accuracy against the cost of tool calls. Existing methods optimize this trade-off over the policy's natural rollouts, treating the frontier of sampled endpoints as the best the policy can reach, and judge each search step only by its correctness or necessity. We instead track how answer reliability changes as tool ca",
-   "title": "ParetoPush: Expanding the Accuracy-Efficiency Frontier of Search Agents Beyond Their Natural Rollouts",
-   "url": "https://arxiv.org/abs/2612.14034"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "edccd1a6870f",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14334v1 Announce Type: new Abstract: Sparse visual expert adapters can assign label-preserving views to different experts, yet prediction consistency alone does not specify how much clean-view computation should be retained. We introduce Ordered Conditional Expert Set Evolution (Ordered CESE), a layerwise routing regularizer conditioned on perturbation category. At each adapted block, t",
-   "title": "Perturbation-Prior Routing Regularization for Sparse Visual Expert Adapters",
-   "url": "https://arxiv.org/abs/2612.14334"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "ecc8b7644818",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13750v1 Announce Type: new Abstract: Enterprise technical support logs are noisy, multi-authored, and verbose, substantially degrading retrieval and triage systems that depend on clean diagnostic signals. We propose FineSum, a compact 8B-parameter LLM trained via distillation from a LLaMA-3.3-70B-Instruct teacher using teacher-generated one-sentence summaries, requiring no human-written",
-   "title": "FineSum: Compact LLM Adaptation for Enterprise Issue Summarization and KB Retrieval",
-   "url": "https://arxiv.org/abs/2612.13750"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "eb38e3e3b941",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14539v1 Announce Type: new Abstract: We introduce AfricanHealth Lingual, a parallel scripted speech corpus for maternal health, child health, and vaccination communication in four Nigerian languages: Yoruba, Hausa, Igbo, and Nigerian Pidgin. The corpus comprises 200,000 utterances totaling 546.59 hours of 16 kHz mono speech from 233 speakers, balanced at 50,000 utterances per language (",
-   "title": "AfricanHealth Lingual: A 546-Hour Parallel Scripted Maternal and Child Health Speech Corpus for Four Nigerian Languages",
-   "url": "https://arxiv.org/abs/2612.14539"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "e9b7b944e264",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13756v1 Announce Type: new Abstract: Memory systems for long-horizon agents expose more of the history to the model through richer stores or longer contexts. Yet every memory system we reproduce scores below long-context reading, the backbone LLM reading the raw history in its native context window with no memory system. Long-context reading errs on a quarter of single-hop fact consolid",
-   "title": "SeaMem: Structured Evidence Access for Long-Term Agent Memory",
-   "url": "https://arxiv.org/abs/2612.13756"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "e913cf464a02",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "Elon Musk cho rằng loài người sẽ có \"thu nhập siêu cao\" nhờ siêu trí tuệ (SI) và robot.",
-   "title": "Musk: SI, robot sẽ giúp con người 'sống tốt hơn tỷ phú ngày nay'",
-   "url": "https://vnexpress.net/musk-si-robot-se-giup-con-nguoi-song-tot-hon-ty-phu-ngay-nay-5154538.html"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "e3c02e5d2e30",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13924v1 Announce Type: new Abstract: When a vulnerability in open-source software is fixed, the fix is committed in public before anyone announces it. Until the advisory appears, the fix is visible to everyone and flagged to no one. This is the patchless window: attackers can read the commit and work out the vulnerability, while the scanners defenders rely on wait for the advisory and s",
-   "title": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
-   "url": "https://arxiv.org/abs/2612.13924"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "e3184d77afba",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14291v1 Announce Type: new Abstract: The spatiotemporal dynamics and coordination of laryngeal movements remain incompletely characterized. This study introduces a larynx segmentation and analysis pipeline for mid-sagittal speech production real-time MRI using Mask2Former, combining supervised learning with semi-supervised refinement. Our results suggest sufficient segmentation performa",
-   "title": "Larynx segmentation in mid-sagittal speech production real-time MRI",
-   "url": "https://arxiv.org/abs/2612.14291"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "e14d183578e6",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14246v1 Announce Type: new Abstract: Graph Retrieval-Augmented Generation (GraphRAG) can expose source text that was not itself ranked for query relevance. Prior attacks on conventional RAG target passage retrieval or answer generation, while attacks on GraphRAG typically target graph knowledge or reasoning. By formalizing GraphRAG retrieval as query-to-graph mapping, graph propagation,",
-   "title": "BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection",
-   "url": "https://arxiv.org/abs/2612.14246"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "d2ff85220e61",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14410v1 Announce Type: new Abstract: Images generated for unfamiliar idioms may depict their literal content while providing little evidence for recovering the intended figurative meaning. This creates a measurement-target mismatch: generic image--text metrics may reward literal correspondence without evaluating intended-meaning recovery. We introduce IRIS (Idiom Recovery through Interp",
-   "title": "Depiction Is Not Understanding: Diagnostic Evaluation of Idiom Image Generation with the IRIS Framework",
-   "url": "https://arxiv.org/abs/2612.14410"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "d0a440f7e681",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14093v1 Announce Type: new Abstract: Long-lived agent memory fails after indexing, not only during retrieval: sources go stale or get retracted, shared entities bridge conflicting eras, flat entity graphs lose thematic structure, and schemas drift unchecked. Destructive overwrites erase historical recall, while SQL DELETE breaks least-privilege audit databases. post-graph-rag (v1.23-v1.",
-   "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
-   "url": "https://arxiv.org/abs/2612.14093"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "cf088874b981",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14463v1 Announce Type: new Abstract: Large language models perform well on single-turn text-to-SQL but degrade on multi-turn, ambiguous, or analytically complex questions. Existing benchmarks test these capabilities separately, and none combines a per-turn decision to answer, ask for clarification, or refuse with compound queries and adversarial variants of the same turns. We address th",
-   "title": "FINCH 2.0: Knowing When Not to Answer in Conversational Financial Text-to-SQL",
-   "url": "https://arxiv.org/abs/2612.14463"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "ccdef0637dbd",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14333v1 Announce Type: new Abstract: Large language models represent emotions as linear directions that identify emotions in text and steer generation. Steering activations along these directions controls the emotional tone of model responses, but has been tested mainly in English. Emotion representations are shared across languages, yet whether this shared structure enables cross-lingu",
-   "title": "Emotion Activation Steering Across Languages: Shared Geometry, Coherence, Transfer and Side Effects",
-   "url": "https://arxiv.org/abs/2612.14333"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "ccc697667ec9",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13894v1 Announce Type: new Abstract: As coding agents author a growing share of research and production code, traditional code review risks degrading into agent-led adversarial testing and human rubber-stamping. While future models may reliably catch bugs that currently require human oversight, improved capability does not override two fundamental principles: (1) human practitioners rem",
-   "title": "git-signoff: Bringing Human Accountability Back to Agent-Powered Research",
-   "url": "https://arxiv.org/abs/2612.13894"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "c1cb511870d5",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13754v1 Announce Type: new Abstract: As large language models (LLMs) are being explored for various health applications, it is important to know whether their responses contain bias toward people with HIV. We examined four LLMs in two evaluations. First, we evaluated their responses to two survey questions from UNAIDS reporting guidelines. Second, we used a word-association task inspire",
-   "title": "Large language models' biased associations towards people with HIV",
-   "url": "https://arxiv.org/abs/2612.13754"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "c05e5976ab8a",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13797v1 Announce Type: new Abstract: Commercial music source-separation services are widely used for vocal isolation and instrumental extraction, yet standardized evaluations of their performance remain limited. This study presents a developer-conducted comparison of NeuralSound and Moises using all 50 recordings from the MUSDB18-HQ test set in a two-stem vocals/accompaniment setting. B",
-   "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
-   "url": "https://arxiv.org/abs/2612.13797"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "baf91a029f28",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13965v1 Announce Type: new Abstract: The proliferation of Retrieval-Augmented Generation (RAG) systems has driven distributed vector datastores to unprecedented scales, where retrieval latency and throughput become critical bottlenecks. Prior work has shown that partitioning datastores and routing queries to relevant shards can reduce retrieval overheads, but leaves significant performa",
-   "title": "Aldebaran: Algorithm-system Co-design via Micro-cluster Balancing and Adaptive Query Searching for Retrieval-Augmented Generation",
-   "url": "https://arxiv.org/abs/2612.13965"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "b75613f90bb8",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13901v1 Announce Type: new Abstract: Nowadays, LLMs are transforming smart mobile applications but demand high-quality, efficient responses. Edge computing is a solution, yet existing methods (model compression, distributed partitioned LLM inference) often compromise either response quality or efficiency. To this end, we reposition speculative decoding for robust and efficient LLM infer",
-   "title": "ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum",
-   "url": "https://arxiv.org/abs/2612.13901"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "b1fee703763d",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13980v1 Announce Type: new Abstract: The critical moment in a coding-agent handoff comes after delivery: when the receiving agent decides what a message means and acts on it. Two background agents in our traces shared the name Alice. The second tried to message the first, received its own message, and reported that the first had replied. The send succeeded; the exchange it described nev",
-   "title": "Who Said That? Identity and Intent in Coding-Agent Handoffs",
-   "url": "https://arxiv.org/abs/2612.13980"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "b1ed5615c92f",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14284v1 Announce Type: new Abstract: A document pipeline can save on inference by routing each PDF. If its text extracts cleanly, plain text extraction and a small language model (SLM) can handle it; if not, it goes to OCR, a vision-language model (VLM) or a larger model. The routing signal has to be computed before inference and cost little next to the inference it saves. A natural cho",
-   "title": "Layout Complexity Does Not Predict Extraction Loss: A Pre-Registered Test of a Routing Signal for Small and Large Language Models",
-   "url": "https://arxiv.org/abs/2612.14284"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "adf298dc1f11",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13814v1 Announce Type: new Abstract: SDGym benchmarks generative relational models (GRMs) across datasets on two measures: synthetic data quality and runtime. It asks a practical question: How much better is the synthetic data when we spend more on compute? To win on a dataset, a technique must produce higher-quality synthetic data than GaussianCopula, a baseline with roots in the 1960s",
-   "title": "SDGYM Benchmarking generative relational models for synthetic data generation",
-   "url": "https://arxiv.org/abs/2612.13814"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "a73ebb195747",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14415v1 Announce Type: new Abstract: KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain",
-   "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
-   "url": "https://arxiv.org/abs/2612.14415"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "a2834a596568",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14010v1 Announce Type: new Abstract: Recent advances in automatic harness optimization have enabled agents to improve not only their task-solving harnesses but also the mechanisms that improve them. However, whether autonomous evolution can achieve Recursive Harness Improvement (RHI), where each generation becomes a better harness improver than its predecessor, remains unclear. We inves",
-   "title": "Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?",
-   "url": "https://arxiv.org/abs/2612.14010"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "9e19a8065994",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14209v1 Announce Type: new Abstract: A test-time program search policy must choose an operator while preserving enough budget to use any feedback it obtains. We present Budget-Conditioned Operator Scheduling (BCOS), a receding-horizon policy that fits paired operator transitions on development problems and applies the same terminal public-score objective at each node of a token- and req",
-   "title": "Budget-Conditioned Operator Scheduling for Language Model Program Search",
-   "url": "https://arxiv.org/abs/2612.14209"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "9c6b14120cc6",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14092v1 Announce Type: new Abstract: Expert committees are the bottleneck of early-stage venture screening, and a large language model (LLM) can relieve them as a first-pass filter only if it judges pitches as the committee does. Nobody can tell it how. Even where a rubric is written down, experts judge by criteria and scales of their own, which they hold implicitly. We show that an LLM",
-   "title": "Instruction Distillation for Startup Pitch Ranking: LLMs as a Scalable First-Pass Filter",
-   "url": "https://arxiv.org/abs/2612.14092"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "97b2521c2ace",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14237v1 Announce Type: new Abstract: Time-series foundation models provide accurate zero-shot forecasts, but streaming inference is expensive because each arrival slides the input by one patch while conventional inference re-encodes the entire window. Append-only language-model KV caching is inapplicable because a slide also evicts the oldest patch and leaves the surviving states stale.",
-   "title": "Rolling KV Caches for Efficient Streaming Inference of Time-Series Foundation Models",
-   "url": "https://arxiv.org/abs/2612.14237"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "8e005f4fc19f",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14245v1 Announce Type: new Abstract: System logs provide critical observability into modern software environments, yet extracting actionable insights is increasingly impeded by the rigidity of standard retrieval methods. Engineers are currently forced to rely on keyword-driven searches that lack semantic flexibility, making debugging workflows vulnerable to log evolution and ineffective",
-   "title": "ATLAS: Agentic Template-Centric Log Search for Interactive Root Cause Analysis",
-   "url": "https://arxiv.org/abs/2612.14245"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "84bf18952665",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13913v1 Announce Type: new Abstract: Tokenizer fertility, or the average number of tokens needed to encode a fixed amount of content for a tokenizer, can be an order of magnitude higher in some languages than it is for English, so reasoning traces in high-fertility languages (e.g. Telugu, Thai) may be expected to be proportionally longer. They are not: we show that multilingual reasonin",
-   "title": "High-Fertility Languages Reason in Compressed, Load-Bearing Chains",
-   "url": "https://arxiv.org/abs/2612.13913"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "7cddd93a80ce",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13889v1 Announce Type: new Abstract: We investigate the proposal that mathematical concepts are largely learned through experience in the symbolic environment. This proposal has previously been investigated using relatively small corpora. Here we use the Pile, an NLP corpus of 800GB. We explore its statistical structure and the correlation between this structure and the mathematical per",
-   "title": "Reflections of Human Mathematical Cognition in NLP Corpora and Large Language Models",
-   "url": "https://arxiv.org/abs/2612.13889"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "71c88ac2766a",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13755v1 Announce Type: new Abstract: Enabling agents to develop and share emergent language is a key challenge for scalable multi-agent systems, particularly in the context of large language models (LLMs). Existing approaches either require predefined symbolic language specifications or rely on raw dialogue that lacks the abstraction needed for stable and transferable linguistic convent",
-   "title": "Dial2Lang: Distilling Linguistic Memory for Emergent Language and Zero-Shot Transfer with LLMs",
-   "url": "https://arxiv.org/abs/2612.13755"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "69742536bff2",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14069v1 Announce Type: new Abstract: Agents combining modules such as perception, dynamics and control must adapt without overwriting accurate ones, even when shared errors mix their effects. Motor learning credits errors to their source, recalls contexts and keeps accurate models locked. In factored contextual inference (FCI), each module keeps a sticky Chinese-restaurant-process conte",
-   "title": "Locking and Unlocking Modules: Contextual Inference From Motor Learning for Adaptive Agents",
-   "url": "https://arxiv.org/abs/2612.14069"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "663504e43693",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14222v1 Announce Type: new Abstract: Masked Diffusion Language Models (MDLMs) generate text by unmasking several tokens per step, so their output quality depends on the unmasking scheduler, which decides which positions to reveal at each step. Schedulers are usually evaluated in isolation, hiding how they interact with models, tasks, and step budgets. Across 6 schedulers, 3 MDLMs, 4 tas",
-   "title": "From Coupling to Adaptation: Proxy Guided Test-Time Decoding for Masked Diffusion Language Models",
-   "url": "https://arxiv.org/abs/2612.14222"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "5a12d07b3879",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14219v1 Announce Type: new Abstract: This year has seen a huge surge in general-purpose AI agents and harnesses that help humans accomplish various computer-related tasks. As AI agents become more capable, there is an increasing need to run multiple agent tasks or sub-agents concurrently and for humans and agents to work in the same computer workspace. Concurrent execution in the same e",
-   "title": "TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed",
-   "url": "https://arxiv.org/abs/2612.14219"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "59b415d9e333",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14304v1 Announce Type: new Abstract: This chapter summarizes the findings from a breakout session at the 2026 Automated Transportation Symposium (ATS 2026) on collision avoidance driver behavior reference models (CA-DBRMs). CA-DBRMs can be seen as a way to operationalize the notion of the level of safety of a competent and careful human driver, as used in the UNECE ADS Global Technical ",
-   "title": "Collision Avoidance Driving Behavior Reference Models (CA-DBRMs): An emerging safety tool for ADS researchers, developers and regulators",
-   "url": "https://arxiv.org/abs/2612.14304"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "594d957cc14f",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14029v1 Announce Type: new Abstract: As Large Language Model (LLM) agents become capable of carrying out complex scientific tasks with tools, they also raise the potential risk of misuse, such as falsifying research records or helping proliferate controlled substances. Existing evaluations of scientific agents are inadequate in either incomplete risk taxonomies, unrealistic environments",
-   "title": "DecodingTrust-Lab: A Unified Red-Teaming Platform for Scientific LLM Agents",
-   "url": "https://arxiv.org/abs/2612.14029"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "53af5cfd8ceb",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13878v1 Announce Type: new Abstract: Older GPUs remain in workstations and compute clusters, yet modern inference software increasingly targets newer hardware, leaving these devices with limited support or poor performance on emerging workloads. We present Myla, a runtime that repurposes resource-constrained CPU-GPU systems for local Mixture-of-Experts (MoE) inference. Rather than treat",
-   "title": "Myla: Maximizing Yield on Lean Hardware for Resource-Constrained MoE Inference",
-   "url": "https://arxiv.org/abs/2612.13878"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "4dc685a07b6e",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.13892v1 Announce Type: new Abstract: We revisit iterative refinement for sequence labeling, where a model progressively revises its predictions. Our architecture conditions self-attention on embedded intermediate predictions (drift states), without directly adding them to the residual bypass. Such architectures suffer from a training-test mismatch where intermediate self-attention layer",
-   "title": "Who Killed the Refinement Model? Revisiting the Transformer-based Architecture for Sequence Labeling",
-   "url": "https://arxiv.org/abs/2612.13892"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "472a8f7f7fe3",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14003v1 Announce Type: new Abstract: Generation instructions describe what an image or video should depict, but often leave implicit how faithfully, consistently, or plausibly that content should be rendered. Rubrics constructed from instructions and source media may therefore overlook important visual failures, even when every specified criterion is correctly evaluated. Inspecting gene",
-   "title": "RubricShift: How Observing Outputs Changes Visual Generation Evaluation",
-   "url": "https://arxiv.org/abs/2612.14003"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "3ccd3534100a",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14236v1 Announce Type: new Abstract: Mainstream global placement (GP) methods optimize smooth surrogates of wirelength and density, whereas placement quality is evaluated by the nonsmooth exact half-perimeter wirelength (HPWL) and linear total grid overflow. Optimizing these metrics directly faces three difficulties. First, local updates rarely correct large-scale misplacement. Second, ",
-   "title": "CEPlace: Nonsmooth Global Placement via Collapse-Expand Alternation",
-   "url": "https://arxiv.org/abs/2612.14236"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "3445066dc335",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14376v1 Announce Type: new Abstract: KV-cache compression keeps the prompt tokens a scorer finds most recent or most salient and evicts the rest. But a prompt is not a flat list of tokens: system and developer instructions must override conflicting text from users, tools, and retrieved documents. We show that compression can silently break this order. In a compression-induced authority ",
-   "title": "AuthorityKV: Preventing Authority Reversals in KV-Cache Compression",
-   "url": "https://arxiv.org/abs/2612.14376"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "3221236b03dd",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14442v1 Announce Type: new Abstract: End-to-End Speech Translation (ST) relies on speech encoders to capture semantic information for target-language generation. Although pre-trained speech encoders provide strong acoustic representations, they often contain less semantic knowledge than text encoders trained on large-scale text data. Knowledge Distillation (KD) from text encoders offers",
-   "title": "CTC-Based Token-to-Frame Knowledge Distillation for End-to-End Speech Translation",
-   "url": "https://arxiv.org/abs/2612.14442"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "2f756cd7bab6",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14018v1 Announce Type: new Abstract: Restricted cash and voucher assistance delivered through retailers requires every item of each retailer's assortment to be mapped onto the programme's goods categories, repeatedly, at tens of thousands of items per retailer. Titles are multilingual and noisy, category lists differ between programmes, no labelled data exist in the target lists, and de",
-   "title": "Mapping Retailer Assortments onto Aid Categories: Multilingual Product Categorisation on the CPU for Cash and Voucher Assistance",
-   "url": "https://arxiv.org/abs/2612.14018"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "2a03b965dcc8",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13974v1 Announce Type: new Abstract: When standardizing on a single agent harness, system prompts, context rules, and tool sets become homogeneous, causing agents to share identical blind spots. This phenomenon of shared blindness severely undermines simple multi-agent verification panels, as checkers fail on the exact same edge cases as the primary generator. While prior work advocates",
-   "title": "Choosing the Second Check: Provenance-Guided Verification for AI Agents",
-   "url": "https://arxiv.org/abs/2612.13974"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "26212485b1d1",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14279v1 Announce Type: new Abstract: Long-context large language models (LLMs) are increasingly used to interact with large document collections, including reports, research papers, and retrieved documents. Yet before generating the first token, a decoder-only LLM must process the full prompt during prefill, making long inputs slow and costly. Existing input-side selectors often score l",
-   "title": "AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference",
-   "url": "https://arxiv.org/abs/2612.14279"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "159c82e7638d",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14317v1 Announce Type: new Abstract: Speech generators are usually built on representations chosen for how faithfully they reconstruct audio: acoustic codec tokens or semantic speech tokens. We argue for a second criterion: how close a generator trained under a fixed budget gets to the representation's own reconstruction reference, which we call writability. We train the same 350M autor",
-   "title": "Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets",
-   "url": "https://arxiv.org/abs/2612.14317"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "121a9196baa4",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-cl",
-   "summary": "arXiv:2612.14399v1 Announce Type: new Abstract: Recent work trains language models to draw pragmatic inferences, such as reading \"some\" as \"not all\", and reports that they draw them more often. We test whether training also teaches models when such an inference is not warranted. We study scalar implicature, whose interpretation depends on the speaker's knowledge, and build a contrast set in which ",
-   "title": "Can Language Models Learn When to Draw Scalar Implicatures?",
-   "url": "https://arxiv.org/abs/2612.14399"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "0cb8d1fed309",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.13798v1 Announce Type: new Abstract: Research now arrives in greater volume and larger pieces, some produced and checked by machines, and understanding has not been shown to keep pace. We ask what limits a researcher's understanding of a research article, and study one part by computation: how much a short assessment of a reader can save when the system's model of that reader is wrong. ",
-   "title": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
-   "url": "https://arxiv.org/abs/2612.13798"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "091080afc6f2",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14282v1 Announce Type: new Abstract: Human motion change is currently hindered by the lack of large-scale datasets, comprehensive benchmarks, and robust algorithms capable of handling diverse motion requirements. To address these gaps, we propose AnyMotion, a novel open-world paradigm for highly controllable and identity-consistent human motion editing across arbitrary scenes and action",
-   "title": "Anymotion: A Dataset, Benchmark, and Baseline for Controllable Human Motion Editing",
-   "url": "https://arxiv.org/abs/2612.14282"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "08cbcd639622",
-   "lang": "en",
-   "org": "arxiv",
-   "published": "2026-12-10T05:00:00Z",
-   "source": "arxiv-cs-ai",
-   "summary": "arXiv:2612.14083v1 Announce Type: new Abstract: This study proposes an optimization method based on qualitative scores, specifically focusing on the similarity to nature-like features. The key to the proposed method is the utilization of a deep neural network trained for classifying depth images of objects, including natural objects. An evolutionary algorithm is employed to explore the parameters ",
-   "title": "Creation Method of Komorebi Design Using Deep Learning and Evolutionary Algorithm",
-   "url": "https://arxiv.org/abs/2612.14083"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "hn": {
-    "comments": 225,
-    "id": 50833479,
-    "points": 325
-   },
-   "id": "11db02f1586c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-10T04:24:35Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "A bill to provide for federal oversight of frontier AI [pdf]",
-   "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "ddc0e884ece8",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-10T04:15:53Z",
-   "source": "producthunt-ai",
-   "summary": "AI desktop buddy. Share your screen, talk about anything. Discussion | Link",
-   "title": "Nico",
-   "url": "https://www.producthunt.com/products/nico-2"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "hn": {
-    "comments": 125,
-    "id": 50832741,
-    "points": 225
-   },
-   "id": "e81a497933e6",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-10T02:39:35Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
-   "url": "https://github.com/facebookresearch/universal-brain"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "4584afce3591",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-10T02:28:01Z",
-   "source": "producthunt-ai",
-   "summary": "A design canvas your AI agents can work on Discussion | Link",
-   "title": "AIDesigner Desktop",
-   "url": "https://www.producthunt.com/products/aidesigner"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "9bd2baa84972",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-10T02:00:00Z",
-   "source": "techcrunch-ai",
-   "summary": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster.",
-   "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
-   "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/"
   }
  ]
 }
