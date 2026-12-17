@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T22:45:34Z",
+ "updated": "2026-12-17T22:45:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12869,20 +12869,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "A IA fala com certeza: está certa?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "398198c6943a1784",
-   "run_id": "49456131927",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456131927",
+   "run_id": 50173734552,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173734552",
    "artifact": "videos-ai-fact-check",
    "drafted_at": "2026-12-15T03:38:47Z",
-   "updated": "2026-12-15T03:38:47Z",
+   "updated": "2026-12-17T22:45:37Z",
    "qc": {
     "pre": {
      "score": 94.5,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.992,
+      "pacing": 0.966
+     }
     }
-   }
+   },
+   "voiced_sha": "398198c6943a1784",
+   "voiced_at": "2026-12-17T22:45:37Z"
   },
   {
    "id": "automation-basics.de.v3",
