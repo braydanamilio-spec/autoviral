@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:32:34Z",
+ "updated": "2026-12-17T00:32:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13959,6 +13959,33 @@
     "alert": false
    },
    "updated": "2026-12-17T00:25:59Z"
+  },
+  {
+   "id": "llm-explained.id",
+   "slug": "llm-explained",
+   "lang": "id",
+   "kind": "long",
+   "title": "Apa itu LLM? Menebak kata berikutnya, bukan mencari, dan kenapa lancar belum tentu benar",
+   "stage": "draft_silent",
+   "script_sha": "ce51551783aae22f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49942292109,
+    "since": "2026-12-17T00:32:44Z",
+    "sig": "a3cf1cbb021477a8",
+    "sig_parts": {
+     "script": "ce51551783aae22f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ce51551783aae22f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:32:44Z"
   }
  ]
 }
