@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:07:24Z",
+ "updated": "2026-12-17T01:08:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14284,6 +14284,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-for-excel.en",
+   "slug": "ai-for-excel",
+   "lang": "en",
+   "kind": "long",
+   "title": "Using AI with Excel safely: check every number",
+   "stage": "draft_silent",
+   "script_sha": "f415c35b7890f019",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49947829735,
+    "since": "2026-12-17T01:08:11Z",
+    "sig": "ca1e6d2460b5320a",
+    "sig_parts": {
+     "script": "f415c35b7890f019",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f415c35b7890f019",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T01:08:11Z"
   }
  ]
 }
