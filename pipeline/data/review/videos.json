@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T18:06:15Z",
+ "updated": "2026-12-17T18:06:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11116,7 +11116,7 @@
     "updated": "2026-12-15T00:42:24Z",
     "stored": true
    },
-   "updated": "2026-12-16T21:27:07Z",
+   "updated": "2026-12-17T18:06:17Z",
    "qc": {
     "draft": {
      "total": 68.2,
@@ -11149,7 +11149,14 @@
    "voiced_at": "2026-12-15T00:42:24Z",
    "run_id": "49425637939",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49425637939",
-   "artifact": "long-ai-resume-vi"
+   "artifact": "long-ai-resume-vi",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-17T18:06:17Z",
+    "publish_at": "2026-12-22T04:30:00Z",
+    "fb_publish_at": "2026-12-22T13:00:00+07:00"
+   }
   },
   {
    "id": "hallucination.hi.v3",
