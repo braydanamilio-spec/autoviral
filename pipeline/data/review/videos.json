@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:09:23Z",
+ "updated": "2026-12-17T02:09:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15033,6 +15033,35 @@
     ]
    },
    "updated": "2026-12-17T02:03:14Z"
+  },
+  {
+   "id": "ai-for-excel.vi.v3",
+   "slug": "ai-for-excel",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "Tổng AI đưa ra: đúng chưa?",
+   "stage": "draft_silent",
+   "script_sha": "c07f84c02c33496a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49956801975,
+    "since": "2026-12-17T02:09:25Z",
+    "sig": "65d267aa0d58b28f",
+    "sig_parts": {
+     "script": "c07f84c02c33496a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c07f84c02c33496a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-17T02:09:25Z"
+    ]
+   },
+   "updated": "2026-12-17T02:09:25Z"
   }
  ]
 }
