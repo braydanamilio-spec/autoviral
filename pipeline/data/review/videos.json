@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:34:05Z",
+ "updated": "2026-12-17T01:34:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14431,7 +14431,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-17T01:08:11Z"
+   "updated": "2026-12-17T01:08:11Z",
+   "qc": {
+    "draft": {
+     "total": 63.9,
+     "visual": 24.99,
+     "pacing": 6.63,
+     "run_id": "49947829735",
+     "updated": "2026-12-17T01:34:22Z"
+    }
+   }
   },
   {
    "id": "ai-for-excel.pt-BR",
