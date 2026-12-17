@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T11:07:47Z",
+ "updated": "2026-12-17T14:23:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15370,6 +15370,90 @@
       "visual": 0.937,
       "pacing": 0.75
      }
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.fr.v3",
+   "slug": "voice-clone-scams",
+   "lang": "fr",
+   "kind": "short",
+   "title": "Cette voix veut de l'argent : vraie ?",
+   "stage": "draft_silent",
+   "script_sha": "a448cfdd108cfe25",
+   "run_id": "50074101761",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074101761",
+   "artifact": "videos-voice-clone-scams",
+   "drafted_at": "2026-12-17T14:23:31Z",
+   "updated": "2026-12-17T14:23:31Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-bias-basics.pt-BR.v3",
+   "slug": "ai-bias-basics",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA é neutra?",
+   "stage": "draft_silent",
+   "script_sha": "7e5e652cfa28d86d",
+   "run_id": "50074131888",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074131888",
+   "artifact": "videos-ai-bias-basics",
+   "drafted_at": "2026-12-17T14:23:31Z",
+   "updated": "2026-12-17T14:23:31Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-glossary.vi.v3",
+   "slug": "ai-glossary",
+   "lang": "vi",
+   "kind": "short",
+   "title": "3 từ AI hay bị nhầm",
+   "stage": "draft_silent",
+   "script_sha": "8656d8c3f68272d9",
+   "run_id": "50074162287",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074162287",
+   "artifact": "videos-ai-glossary",
+   "drafted_at": "2026-12-17T14:23:31Z",
+   "updated": "2026-12-17T14:23:31Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-email-writer.fr.v3",
+   "slug": "ai-email-writer",
+   "lang": "fr",
+   "kind": "short",
+   "title": "L'IA a écrit l'e-mail : on l'envoie ?",
+   "stage": "draft_silent",
+   "script_sha": "3b453bf38152d9ce",
+   "run_id": "50074193350",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074193350",
+   "artifact": "videos-ai-email-writer",
+   "drafted_at": "2026-12-17T14:23:31Z",
+   "updated": "2026-12-17T14:23:31Z",
+   "qc": {
+    "pre": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0
     }
    }
   }
