@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:03:03Z",
+ "updated": "2026-12-17T02:03:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14850,6 +14850,35 @@
     ]
    },
    "updated": "2026-12-17T02:03:03Z"
+  },
+  {
+   "id": "ai-image-prompts.ja.v3",
+   "slug": "ai-image-prompts",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AI画像は1か所ずつ",
+   "stage": "draft_silent",
+   "script_sha": "cf53b43759237f71",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49955924058,
+    "since": "2026-12-17T02:03:14Z",
+    "sig": "d16c4b8d32e18b1b",
+    "sig_parts": {
+     "script": "cf53b43759237f71",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "cf53b43759237f71",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-17T02:03:14Z"
+    ]
+   },
+   "updated": "2026-12-17T02:03:14Z"
   }
  ]
 }
