@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:25:48Z",
+ "updated": "2026-12-17T00:25:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13900,6 +13900,33 @@
      "updated": "2026-12-17T00:20:18Z"
     }
    }
+  },
+  {
+   "id": "ai-image-prompts.ja",
+   "slug": "ai-image-prompts",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AI画像プロンプトのコツ：変えるのは1か所ずつ",
+   "stage": "draft_silent",
+   "script_sha": "1f274f716601fa1a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49941223742,
+    "since": "2026-12-17T00:25:59Z",
+    "sig": "330f5e900e8ad5b3",
+    "sig_parts": {
+     "script": "1f274f716601fa1a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1f274f716601fa1a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:25:59Z"
   }
  ]
 }
