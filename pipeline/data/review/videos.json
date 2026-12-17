@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:02:17Z",
+ "updated": "2026-12-17T00:02:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13787,6 +13787,33 @@
     "alert": false
    },
    "updated": "2026-12-17T00:02:17Z"
+  },
+  {
+   "id": "ai-image-prompts.es",
+   "slug": "ai-image-prompts",
+   "lang": "es",
+   "kind": "long",
+   "title": "Prompts de imágenes con IA que funcionan: cambia una cosa a la vez",
+   "stage": "draft_silent",
+   "script_sha": "402eaa7bdd5dcbfc",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49937388790,
+    "since": "2026-12-17T00:02:28Z",
+    "sig": "5fb68fec1350eefe",
+    "sig_parts": {
+     "script": "402eaa7bdd5dcbfc",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "402eaa7bdd5dcbfc",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:02:28Z"
   }
  ]
 }
