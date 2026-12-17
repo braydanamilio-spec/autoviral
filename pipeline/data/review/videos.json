@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:25:03Z",
+ "updated": "2026-12-17T01:25:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14469,6 +14469,33 @@
     "alert": false
    },
    "updated": "2026-12-17T01:19:56Z"
+  },
+  {
+   "id": "ai-for-excel.es",
+   "slug": "ai-for-excel",
+   "lang": "es",
+   "kind": "long",
+   "title": "Usar IA con Excel sin riesgos: revisa cada número",
+   "stage": "draft_silent",
+   "script_sha": "aa8ee2fd4e5b301f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49950503478,
+    "since": "2026-12-17T01:25:51Z",
+    "sig": "89eb52950f7b9898",
+    "sig_parts": {
+     "script": "aa8ee2fd4e5b301f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "aa8ee2fd4e5b301f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T01:25:51Z"
   }
  ]
 }
