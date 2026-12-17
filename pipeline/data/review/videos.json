@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:01:54Z",
+ "updated": "2026-12-17T00:02:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13733,6 +13733,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-image-prompts.de",
+   "slug": "ai-image-prompts",
+   "lang": "de",
+   "kind": "long",
+   "title": "KI-Bild-Prompts, die funktionieren: immer nur eine Sache ändern",
+   "stage": "draft_silent",
+   "script_sha": "dc3bc4aab40a5148",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49937327628,
+    "since": "2026-12-17T00:02:05Z",
+    "sig": "eba31693d049c110",
+    "sig_parts": {
+     "script": "dc3bc4aab40a5148",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "dc3bc4aab40a5148",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:02:05Z"
   }
  ]
 }
