@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:01:43Z",
+ "updated": "2026-12-17T02:02:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14792,6 +14792,35 @@
     "updated": "2026-12-17T01:55:55Z"
    },
    "updated": "2026-12-17T01:55:55Z"
+  },
+  {
+   "id": "ai-image-prompts.id.v3",
+   "slug": "ai-image-prompts",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Gambar AI berantakan: ubah satu hal",
+   "stage": "draft_silent",
+   "script_sha": "468425f9237856ab",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 49955784528,
+    "since": "2026-12-17T02:02:17Z",
+    "sig": "8b587fda8da3ec94",
+    "sig_parts": {
+     "script": "468425f9237856ab",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "468425f9237856ab",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-17T02:02:17Z"
+    ]
+   },
+   "updated": "2026-12-17T02:02:17Z"
   }
  ]
 }
