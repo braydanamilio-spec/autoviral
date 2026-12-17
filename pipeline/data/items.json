@@ -1,6 +1,160 @@
 {
  "items": [
   {
+   "category": "release_notes",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "79c8c257ae7e",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-17T01:16:32Z",
+   "source": "gemini-cli",
+   "summary": "What's Changed fix(core): make older tool response collapsing idempotent and batch-gated by @whosedream in #30597 fix(ci): scope linter cache by runtime and ignore .gemini-linters by @DavidAPierce in #30871 fix(core): fail closed on unclosed untrusted_context tags and preserve delimiters on truncation by @ssabat94 in #30870 fix(core,cli): add directory content signatures and filter CLI-managed fil",
+   "title": "Release v0.76.0-nightly.20261217.g34a994f4e",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "50ae2c52f7a1",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-17T01:09:56Z",
+   "source": "github-changelog",
+   "summary": "With Xcode 27.3, you can use GitHub Copilot directly in Xcode's built-in coding assistant without installing a beta version of Xcode. This integration brings Copilot's agentic coding capabilities int… The post GitHub Copilot is now generally available in Xcode appeared first on The GitHub Blog .",
+   "title": "GitHub Copilot is now generally available in Xcode",
+   "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "bffa7d7175d5",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-17T01:09:22Z",
+   "source": "techcrunch-ai",
+   "summary": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
+   "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+   "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "bbf3a0c5ebbd",
+   "lang": "en",
+   "org": "ollama",
+   "published": "2026-12-17T01:05:10Z",
+   "source": "ollama",
+   "summary": "Nemotron 3.5 Decision 8B NVIDIA's nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA's first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions you supply. It is a 7.2 GB download. ollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\" Clef 2 Cloudflare's clef-2 is now supported locally in Ollama. ",
+   "title": "v0.40.23",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "472c4d9ae033",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-17T00:21:58Z",
+   "source": "techcrunch-ai",
+   "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety practices.",
+   "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+   "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "hn": {
+    "comments": 400,
+    "id": 50927814,
+    "points": 900
+   },
+   "id": "4b536e819a07",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-16T23:28:40Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "I don't want your goddamn Claude output",
+   "url": "https://news.ycombinator.com/item?id=50927814"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "70a3af0190c0",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-16T23:15:14Z",
+   "source": "claude-code",
+   "summary": "What's changed Bug fixes and reliability improvements",
+   "title": "v2.1.351",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "hn": {
+    "comments": 0,
+    "id": 50927560,
+    "points": 75
+   },
+   "id": "b095661dcaee",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-16T23:02:25Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+   "url": "https://wisdomtable.ai/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "79130412840b",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-16T22:29:46Z",
+   "source": "openai-python",
+   "summary": "3.72.0 (2026-12-16) Features api: expose agent session outcome status ( #4426 ) ( 43ed97a ) api: support agent session outcome commands and events ( #4435 ) ( 5a4c302 )",
+   "title": "v3.72.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "444bb05016b7",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-16T22:01:11Z",
+   "source": "techcrunch-ai",
+   "summary": "Google's first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says.",
+   "title": "Google launches Titanium, its first dedicated frontier cyber model",
+   "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "f75aeeb9df19",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-16T21:50:44Z",
+   "source": "google-research",
+   "summary": "Earth AI",
+   "title": "Building planetary resilience against disease outbreaks",
+   "url": "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "e6673a02cdfc",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-16T21:45:31Z",
+   "source": "tecnoblog",
+   "summary": "Guia reúne os melhores aparelhos de ar-condicionado smart com Wi-Fi nativo e recursos de IA em 2026; modelos têm controle remoto e rotinas no app Ar-condicionado inteligente: 10 modelos com Wi-Fi, IA e controle por aplicativo",
+   "title": "Ar-condicionado inteligente: 10 modelos com Wi-Fi, IA e controle por aplicativo",
+   "url": "https://tecnoblog.net/guias/melhor-ar-condicionado-inteligente/"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-16T21:37:09Z",
    "id": "e6094ba521d5",
@@ -23,6 +177,18 @@
    "summary": "When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datase",
    "title": "Evaluating sandbox agents with Harbor on Gemini platform",
    "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "1ffeeaa2e60d",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-16T21:35:00Z",
+   "source": "heise-ki",
+   "summary": "Google hat Kindern ungefragt KI zugeschoben, bei der Suchmaschine und dem Chatbot Gemini. Das setzt die bislang höchste US-Strafe nach Kinderdatenschutz.",
+   "title": "Kindern KI aufgezwungen: Google zahlt 1 Milliarde US-Dollar Strafe",
+   "url": "https://www.heise.de/news/Kindern-KI-aufgezwungen-Google-zahlt-1-Milliarde-US-Dollar-Strafe-11563762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
    "category": "release_notes",
@@ -139,11 +305,28 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "hn": {
+    "comments": 0,
+    "id": 50925475,
+    "points": 10
+   },
+   "id": "2e5997676d96",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-16T20:19:19Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Evaluating AI agents on open-ended computer architecture design",
+   "url": "https://arxiv.org/abs/2612.21142"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 25,
+    "comments": 75,
     "id": 50925298,
-    "points": 100
+    "points": 225
    },
    "id": "58e8b33f7035",
    "lang": "en",
@@ -153,6 +336,18 @@
    "summary": "",
    "title": "Gemini Live 1 and Gemini Live Duplex 1",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "20aa581d04c7",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-16T20:03:38Z",
+   "source": "deepmind",
+   "summary": "",
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
    "category": "dev_tools",
@@ -206,9 +401,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 0,
+    "comments": 75,
     "id": 50924467,
-    "points": 75
+    "points": 125
    },
    "id": "5acfc3147394",
    "lang": "en",
@@ -357,7 +552,7 @@
    "hn": {
     "comments": 0,
     "id": 50922922,
-    "points": 50
+    "points": 75
    },
    "id": "de19e3246d77",
    "lang": "en",
@@ -514,9 +709,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 100,
+    "comments": 150,
     "id": 50921804,
-    "points": 250
+    "points": 375
    },
    "id": "c3da13c1cda6",
    "lang": "en",
@@ -531,9 +726,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 250,
+    "comments": 325,
     "id": 50921788,
-    "points": 325
+    "points": 400
    },
    "id": "97d42175eafb",
    "lang": "en",
@@ -560,9 +755,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 250,
+    "comments": 300,
     "id": 50921547,
-    "points": 550
+    "points": 625
    },
    "id": "17f07e827d65",
    "lang": "en",
@@ -572,6 +767,18 @@
    "summary": "",
    "title": "Gemini Titanium",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "48a2ca5ff82a",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-16T16:00:35Z",
+   "source": "deepmind",
+   "summary": "",
+   "title": "Advancing frontier cyber defense with Gemini Titanium",
+   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
   },
   {
    "category": "dev_tools",
@@ -603,7 +810,7 @@
    "hn": {
     "comments": 200,
     "id": 50921426,
-    "points": 475
+    "points": 550
    },
    "id": "eacb3fe135a7",
    "lang": "en",
@@ -654,9 +861,9 @@
    "category": "community",
    "first_seen": "2026-12-16T21:37:09Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50920909,
-    "points": 325
+    "points": 425
    },
    "id": "380c0213cd2e",
    "lang": "en",
@@ -1999,6 +2206,18 @@
    "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
   },
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "ebefbe794b37",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-16T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway",
+   "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-16T21:37:09Z",
    "id": "d177097e2d60",
@@ -2021,6 +2240,18 @@
    "summary": "",
    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
    "url": "https://huggingface.co/blog/tokenizers-v1-release"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "38a7009cb43b",
+   "lang": "en",
+   "org": "apple",
+   "published": "2026-12-16T00:00:00Z",
+   "source": "apple-ml",
+   "summary": "Image layer decomposition converts an image into editable RGBA foreground layers and a background image. However, pretrained diffusion models typically use VAEs that encode only RGB images. Most decomposition methods therefore train a specialized RGBA-VAE or an additional alpha decoder, which adds a separate training stage before adapting the diffusion backbone. We introduce PhotoPeel, which adapt",
+   "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
+   "url": "https://machinelearning.apple.com/research/photopeel-layer-decomposition"
   },
   {
    "category": "media",
@@ -2346,6 +2577,18 @@
   },
   {
    "category": "official_blog",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "62b3626ffd2f",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-15T18:01:30Z",
+   "source": "deepmind",
+   "summary": "",
+   "title": "Lyria 4: Evolving music generation into co-production",
+   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+  },
+  {
+   "category": "official_blog",
    "first_seen": "2026-12-16T01:28:56Z",
    "id": "a1b04ea97790",
    "lang": "en",
@@ -2415,6 +2658,18 @@
    "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
    "title": "The judgement bubble",
    "url": "https://openai.com/index/the-judgement-bubble"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "b3740a7aa69a",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-15T17:53:30Z",
+   "source": "deepmind",
+   "summary": "",
+   "title": "How Gemini 4 is helping scientists accelerate their research",
+   "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
   },
   {
    "category": "official_blog",
@@ -3023,6 +3278,18 @@
    "summary": "Schon länger gab es Berichte, dass KI-Konzerne massenhaft Bücher kaufen, einscannen und zerstören, um KI-Modelle zu trainieren. Jetzt gibt es interne Details.",
    "title": "Meta-Projekt fürs KI-Training: 20 Millionen Bücher scannen – und zerstören",
    "url": "https://www.heise.de/news/Meta-Projekt-fuers-KI-Training-20-Millionen-Buecher-scannen-und-zerstoeren-11560975.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-17T01:54:25Z",
+   "id": "3e43c22f4d07",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-15T09:55:26Z",
+   "source": "deepmind",
+   "summary": "",
+   "title": "Gemini Decision 2: A frontier decision model",
+   "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
    "category": "media",
@@ -9598,359 +9865,6 @@
    "summary": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster.",
    "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
    "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "b088fb57502a",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-10T01:36:41Z",
-   "source": "github-ai-blog",
-   "summary": "In November, we experienced five incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: November 2026 appeared first on The GitHub Blog .",
-   "title": "GitHub availability report: November 2026",
-   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "5f84c3ea8a2f",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-10T01:25:41Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed chore(release): bump version to 0.75.0-nightly.20261208.g47337ee16 by @gemini-cli-robot in #30695 Changelog for v0.74.0-preview.0 by @gemini-cli-robot in #30693 Changelog for v0.73.0 by @gemini-cli-robot in #30694 fix(cli): warn on unsupported SessionStart compact matcher in migrate by @diegogodinezr in #30713 fix(core,cli): require HTTPS in GoogleCredentialProvider and exclude prox",
-   "title": "Release v0.75.0-nightly.20261210.g35ffa2f5c",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261210.g35ffa2f5c"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "7fb9c1b0d423",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-10T00:38:14Z",
-   "source": "techcrunch-ai",
-   "summary": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles.",
-   "title": "Nvidia just issued a slew of new warnings about problems with its business",
-   "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "f4d9cefafe43",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Phonon TTS now speaks 15 languages",
-   "url": "https://huggingface.co/blog/phonon-15-languages"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "c7a593d4c2ab",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-   "url": "https://huggingface.co/blog/evaleval-eu-ai-office"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "ac69c7dba5e5",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "HappyWan and HappyWan Prime now available on AI Gateway",
-   "url": "https://vercel.com/changelog/happywan-and-happywan-prime-now-available-on-ai-gateway"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "a1b104697153",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "We study the general problem of estimating D(G(S)), the probability that an unknown distribution D assigns to an event determined by a sample S of n i.i.d. draws from D through a known mapping G. The estimation algorithm knows G and S but does not have access to any additional samples from D. This formulation captures classical missing mass, the data-dependent targets of adaptive data analysis and",
-   "title": "A Unified Framework for Probability Estimation of Data-Dependent Events",
-   "url": "https://machinelearning.apple.com/research/unified-framework-probability-estimation"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "6bed1ecbe575",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "Next-generation AI must manage vast personal data, diverse tools, and multi-step reasoning, yet most benchmarks remain context-free and single-turn. We present ASTRA-bench (Assistant Skills in Tool-use, Reasoning & Action-planning), a benchmark that uniquely unifies time-evolving personal context with an interactive toolbox and complex user intents. Our event-driven pipeline generates 2,413 scenar",
-   "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
-   "url": "https://machinelearning.apple.com/research/astra-bench"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "69d261cc89f5",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Accelerating Color’s beta development with open models",
-   "url": "https://huggingface.co/blog/color-speech"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "5aa90cda5648",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "Small language models rarely run production decisions because they trail large models without fine-tuning. Yet parameter count mainly limits knowledge and single-pass depth limits multi-step reasoning. For classification, tagging and reranking, a 0.8B model’s pretrained features already suffice and need only supervision. We present Knack (Qwen3.5-0.8B), which learns online while serving inputs wit",
-   "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
-   "url": "https://machinelearning.apple.com/research/knack-sample-efficient-learning"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "3c3f8616e124",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-10T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Vercel Passport Python SDK is now available",
-   "url": "https://vercel.com/changelog/vercel-passport-python"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "db4afc7a096f",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-09T23:19:04Z",
-   "source": "verge-ai",
-   "summary": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and pausing users' account access. It claims that in testing, accounts with the protections enabled sent 43 percent fewer messages deemed as \"indicating a potential risk of harm to others.\" The […]",
-   "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "bd2031c52618",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-09T22:36:10Z",
-   "source": "github-changelog",
-   "summary": "You can now choose which comment severities GitHub Copilot code review posts on your pull requests, using a new repository setting. The post Severity filters for GitHub Copilot code review appeared first on The GitHub Blog .",
-   "title": "Severity filters for GitHub Copilot code review",
-   "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "ff6c07b93a08",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-09T22:30:00Z",
-   "source": "google-ai-blog",
-   "summary": "Minimal editorial banner showing the Gemini spark alongside Google AI Ultra, the line Use Gemini 4 directly in participating coding agents, and chips for Amp Code, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.",
-   "title": "Try your Google AI Ultra plan in eligible coding agents",
-   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "5cfb65b2f611",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-09T22:26:39Z",
-   "source": "techcrunch-ai",
-   "summary": "A new startup seeks to help companies tell the difference between good bots and bad bots, as agents increasingly become integrated into the flow of digital life.",
-   "title": "Former product chief at X launches trust infrastructure startup called Foil",
-   "url": "https://techcrunch.com/2026/12/09/former-product-chief-at-x-launches-trust-infrastructure-startup-called-foil/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "5b1e69e01f2f",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-09T22:19:32Z",
-   "source": "techcrunch-ai",
-   "summary": "Valkai, a startup run by 29-year-old Vignesh Rajendran, announced a Series B round of funding on Wednesday that values the nearly two-year-old company at $1.5 billion.",
-   "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
-   "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "cfe3d5542bba",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Agent Anomaly Detection now monitors ADK agents running across AWS, Azure, or on-premises by analyzing their traces and logs in your Google Cloud project. By ingesting OpenTelemetry-formatted data through the Telemetry API, it evaluates full conversations for behavioral drift without needing access to the agent's underlying runtime. This enables security teams to detect risks like rogue behaviors,",
-   "title": "Agent Anomaly Detection: Safeguarding agents across other clouds",
-   "url": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "97818045fe3e",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "When building a custom enterprise UI on top of Gemini Enterprise's :streamAssist API, developers must manually implement three core authentication layers. These include authenticating users or workloads via Google Identity or Workforce/Workload Identity Federation, managing third-party 3-legged OAuth (3LO) for Federated Connectors through the Keystore, and configuring on-demand per-tool OAuth for ",
-   "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
-   "url": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "852691eadfbd",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Semantic governance policies protect AI agents from indirect prompt injection and intent hijacking by validating every proposed tool call against user intent and natural language constraints before execution. As demonstrated on the AgentDojo benchmark using a Gemini 2.5 Flash agent, this mechanism reduced attack success rates from 48.7% to 0.9% while maintaining high task utility. Developers can l",
-   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
-   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "79cf2313b75e",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Streaming DiLoCo in MaxText enables developers to efficiently train large language models across geographically distributed TPU slices by streaming parameter fragments instead of synchronizing full models at every step. This approach slashes cross-slice communication volume by over 60× and eliminates network stalls, allowing seamless multi-datacenter scaling without degrading model convergence or ",
-   "title": "Distributed LLM Training Across Metros: Streaming DiLoCo in MaxText",
-   "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "5abd6908d14b",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Semantic governance policies enable developers to govern AI agents by evaluating every proposed tool call inline before execution. Operating via Agent Gateway, the policy engine checks each action against user intent and plain-language rules to prevent unauthorized data sharing and prompt injection attacks. Developers can easily attach natural-language constraints to their agents and monitor audit",
-   "title": "Check what your AI agents do before they do it, with Semantic governance policies",
-   "url": "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "587616d799e1",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "How to connect Gemini Enterprise privately to internal StreamableHTTP MCP servers on Cloud Run using Egress Agent Gateway, Private Service Connect, FQDN-scoped Private Cloud DNS, and dual-header OAuth 2.0 authentication.",
-   "title": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
-   "url": "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "487d40cb320a",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Agent Retrieval in Vertex AI introduces managed ingestion and SearchDocuments to replace custom chunking and embedding pipelines. Developers can now import document and video files directly from Cloud Storage and query them with a single API call for cited page numbers and timestamped results. The feature supports hybrid retrieval, metadata filtering, reranking, and multimodal video audio search.",
-   "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
-   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "2bea34403959",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenT",
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "108b9a596e98",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "This post walks developers through training a multi-turn, tool-using LLM agent using Tunix and Gemma 4 on Cloud TPUs. By leveraging agentic Group Relative Policy Optimization (GRPO) and asynchronous vLLM rollouts, the approach significantly improves complex reasoning and tool compliance in interactive environments.",
-   "title": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
-   "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "918a4dd447bf",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-09T22:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "OriginOS 7 dựa trên nền tảng Android 17 của điện thoại Vivo có giao diện cá nhân hóa, tăng tốc mở ứng dụng, thêm tính năng, trợ lý AI cùng khả năng kết nối thiết bị Apple.",
-   "title": "Trải nghiệm hệ điều hành OriginOS 7: Mượt hơn, thêm trợ lý AI",
-   "url": "https://vnexpress.net/trai-nghiem-he-dieu-hanh-originos-7-muot-hon-them-tro-ly-ai-5154310.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "hn": {
-    "comments": 75,
-    "id": 50829443,
-    "points": 125
-   },
-   "id": "cc8525eee2e1",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-09T21:50:25Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Anthropic announces Explore, a Claude artifacts app store",
-   "url": "https://claude.com/resources/articles/explore-artifacts"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-09T22:16:00Z",
-   "id": "8b68ddfe01a4",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-09T21:48:56Z",
-   "source": "techcrunch-ai",
-   "summary": "n a 8-K notice filed after the closing bell on Wednesday, the company announced that CEO Jensen Huang's salary would be reduced to $1 through the end of the fiscal year.",
-   "title": "Nvidia has reduced CEO Jensen Huang’s salary to $1",
-   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-10T10:43:30Z",
-   "id": "a697dd3bd0f0",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-09T21:47:37Z",
-   "source": "producthunt-ai",
-   "summary": "Spin up reliable AI agents fast. Any model. $0 when idle. Discussion | Link",
-   "title": "camelRun by camelAI",
-   "url": "https://www.producthunt.com/products/camelai"
   }
  ]
 }

@@ -34,8 +34,45 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 550,
-   "id": "s-6d1aade10c",
+   "hn_points": 900,
+   "id": "s-ae943c8f3d",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.92,
+    "heat": 1.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-16T23:28:40Z",
+   "score": 80,
+   "sources": [
+    "https://news.ycombinator.com/item?id=50927814"
+   ],
+   "title": "I don't want your goddamn Claude output",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://news.ycombinator.com/item?id=50927814"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "hn_points": 225,
+   "id": "s-46a107ca09",
    "orgs": [
     "google",
     "hackernews"
@@ -43,13 +80,53 @@
    "parts": {
     "fit": 0.33,
     "fresh": 0.75,
+    "heat": 0.89,
+    "trust": 0.93
+   },
+   "published": "2026-12-16T20:03:38Z",
+   "score": 79,
+   "sources": [
+    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+   ],
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "hn_points": 625,
+   "id": "s-6d1aade10c",
+   "orgs": [
+    "google",
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.58,
     "heat": 1.0,
-    "trust": 0.92
+    "trust": 0.93
    },
    "published": "2026-12-16T16:00:00Z",
-   "score": 82,
+   "score": 78,
    "sources": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
    ],
    "title": "Advancing frontier cyber defense with Gemini Titanium",
    "topics": [
@@ -71,50 +148,15 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 325,
-   "id": "s-07fc61cf5d",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.94,
-    "trust": 0.6
-   },
-   "published": "2026-12-16T15:19:06Z",
-   "score": 74,
-   "sources": [
-    "https://github.com/saadkamal/opensky"
-   ],
-   "title": "Opensky – Open-source alternative to OpenAI Skydive",
-   "topics": [],
-   "type": "community",
-   "url": "https://github.com/saadkamal/opensky"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 1700,
    "id": "s-24c879cb55",
    "orgs": [
     "arstechnica",
     "github",
-    "google",
     "hackernews",
-    "heise"
+    "heise",
+    "numerama"
    ],
    "parts": {
     "fit": 1.0,
@@ -122,15 +164,15 @@
     "heat": 1.0,
     "trust": 0.95
    },
-   "published": "2026-12-09T22:16:00Z",
+   "published": "2026-12-11T00:00:00Z",
    "score": 74,
    "sources": [
     "https://openai.com/index/introducing-gpt-6-3-astra",
-    "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/",
     "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
     "https://www.producthunt.com/products/claude",
     "https://www.heise.de/news/Claude-Duet-startet-in-153-Laendern-Europa-muss-noch-warten-11557094.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-    "https://openai.com/index/introducing-gpt-6-3-astra/"
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
    ],
    "title": "Introducing GPT‑6.3 Astra",
    "topics": [
@@ -155,28 +197,26 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 100,
-   "id": "s-46a107ca09",
+   "hn_points": 425,
+   "id": "s-07fc61cf5d",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.75,
+    "fresh": 0.58,
+    "heat": 0.98,
     "trust": 0.6
    },
-   "published": "2026-12-16T20:07:25Z",
-   "score": 72,
+   "published": "2026-12-16T15:19:06Z",
+   "score": 71,
    "sources": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    "https://github.com/saadkamal/opensky"
    ],
-   "title": "Gemini Live 1 and Gemini Live Duplex 1",
-   "topics": [
-    "models"
-   ],
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "topics": [],
    "type": "community",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+   "url": "https://github.com/saadkamal/opensky"
   },
   {
    "channels": [
@@ -192,19 +232,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 75,
+   "hn_points": 125,
    "id": "s-4afb434856",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.7,
+    "fresh": 0.75,
+    "heat": 0.8,
     "trust": 0.6
    },
    "published": "2026-12-16T19:15:05Z",
-   "score": 71,
+   "score": 70,
    "sources": [
     "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html"
    ],
@@ -228,6 +268,84 @@
     "hi",
     "ja"
    ],
+   "draftable": true,
+   "hn_points": 450,
+   "id": "s-653d7435c8",
+   "orgs": [
+    "google",
+    "hackernews",
+    "vercel"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.08,
+    "heat": 0.99,
+    "trust": 0.93
+   },
+   "published": "2026-12-15T00:00:00Z",
+   "score": 65,
+   "sources": [
+    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+   ],
+   "title": "Gemini Decision 2: A frontier decision model",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-70f2d1a0b9",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-17T01:16:32Z",
+   "score": 65,
+   "sources": [
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e"
+   ],
+   "title": "Release v0.76.0-nightly.20261217.g34a994f4e",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": false,
    "hn_points": 50,
    "id": "s-8bdfbfb95b",
@@ -236,12 +354,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.58,
+    "fresh": 0.42,
     "heat": 0.65,
     "trust": 0.6
    },
    "published": "2026-12-16T09:15:56Z",
-   "score": 66,
+   "score": 62,
    "sources": [
     "https://twitter.com/ArtificialAnlys/status/2133008110524805444"
    ],
@@ -267,6 +385,44 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-d685a3546b",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-17T01:09:56Z",
+   "score": 62,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+   ],
+   "title": "GitHub Copilot is now generally available in Xcode",
+   "topics": [
+    "agents",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 0,
    "id": "s-45fba608bd",
@@ -278,12 +434,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.25,
+    "fresh": 0.17,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-15T18:00:31Z",
-   "score": 63,
+   "score": 61,
    "sources": [
     "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
     "https://www.producthunt.com/products/google",
@@ -316,12 +472,12 @@
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 1.0,
+    "fresh": 0.83,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-16T21:37:09Z",
-   "score": 63,
+   "score": 59,
    "sources": [
     "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
    ],
@@ -353,12 +509,12 @@
    ],
    "parts": {
     "fit": 0.75,
-    "fresh": 1.0,
+    "fresh": 0.83,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-16T21:37:09Z",
-   "score": 62,
+   "score": 58,
    "sources": [
     "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
    ],
@@ -392,12 +548,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.92,
+    "fresh": 0.75,
     "heat": 0.0,
     "trust": 0.65
    },
    "published": "2026-12-16T20:36:31Z",
-   "score": 61,
+   "score": 57,
    "sources": [
     "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/"
    ],
@@ -421,31 +577,30 @@
     "hi",
     "ja"
    ],
-   "draftable": true,
-   "hn_points": 450,
-   "id": "s-653d7435c8",
+   "draftable": false,
+   "hn_points": 10,
+   "id": "s-917cf8471a",
    "orgs": [
-    "hackernews",
-    "vercel"
+    "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.08,
-    "heat": 0.99,
-    "trust": 0.7
+    "fresh": 0.75,
+    "heat": 0.39,
+    "trust": 0.6
    },
-   "published": "2026-12-15T00:00:00Z",
-   "score": 61,
+   "published": "2026-12-16T20:19:19Z",
+   "score": 57,
    "sources": [
-    "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    "https://arxiv.org/abs/2612.21142"
    ],
-   "title": "Gemini Decision 2 now available on AI Gateway",
+   "title": "Evaluating AI agents on open-ended computer architecture design",
    "topics": [
-    "models"
+    "agents",
+    "research"
    ],
-   "type": "news",
-   "url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway"
+   "type": "community",
+   "url": "https://arxiv.org/abs/2612.21142"
   },
   {
    "channels": [
@@ -468,12 +623,12 @@
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.85
    },
    "published": "2026-12-16T18:15:07Z",
-   "score": 60,
+   "score": 56,
    "sources": [
     "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
    ],
@@ -500,28 +655,27 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-4ce6c4a518",
+   "id": "s-394e0ccce4",
    "orgs": [
-    "github"
+    "openai"
    ],
    "parts": {
     "fit": 0.5,
-    "fresh": 0.92,
+    "fresh": 0.83,
     "heat": 0.0,
-    "trust": 0.85
+    "trust": 0.8
    },
-   "published": "2026-12-16T19:42:21Z",
-   "score": 58,
+   "published": "2026-12-16T22:29:46Z",
+   "score": 54,
    "sources": [
-    "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+    "https://github.com/openai/openai-python/releases/tag/v3.72.0"
    ],
-   "title": "Assign code scanning alerts to agentic autofix via REST API",
+   "title": "v3.72.0",
    "topics": [
-    "agents",
-    "coding"
+    "agents"
    ],
    "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0"
   },
   {
    "channels": [
@@ -537,29 +691,29 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 20,
-   "id": "s-40124d1615",
+   "hn_points": 0,
+   "id": "s-bcd6e1aa50",
    "orgs": [
-    "hackernews"
+    "github"
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.42,
-    "heat": 0.49,
-    "trust": 0.6
+    "fresh": 0.67,
+    "heat": 0.0,
+    "trust": 0.85
    },
-   "published": "2026-12-16T04:35:52Z",
-   "score": 57,
+   "published": "2026-12-16T16:50:08Z",
+   "score": 54,
    "sources": [
-    "https://github.com/yazinsai/localgpt"
+    "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
    ],
-   "title": "Show HN: LocalGPT – a ChatGPT-style iOS/Android app for your own LLM server",
+   "title": "MCP Apps in the GitHub Copilot app",
    "topics": [
-    "models",
-    "local"
+    "agents",
+    "coding"
    ],
-   "type": "community",
-   "url": "https://github.com/yazinsai/localgpt"
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
   },
   {
    "channels": [
@@ -582,12 +736,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-16T17:31:44Z",
-   "score": 57,
+   "score": 53,
    "sources": [
     "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/"
    ],
@@ -615,18 +769,56 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-4ce6c4a518",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-16T19:42:21Z",
+   "score": 53,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+   ],
+   "title": "Assign code scanning alerts to agentic autofix via REST API",
+   "topics": [
+    "agents",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-8024999d41",
    "orgs": [
     "github"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 1.0,
+    "fresh": 0.83,
     "heat": 0.0,
     "trust": 0.85
    },
    "published": "2026-12-16T21:24:56Z",
-   "score": 57,
+   "score": 53,
    "sources": [
     "https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/"
    ],
@@ -650,44 +842,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-bcd6e1aa50",
-   "orgs": [
-    "github"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-16T16:50:08Z",
-   "score": 56,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
-   ],
-   "title": "MCP Apps in the GitHub Copilot app",
-   "topics": [
-    "agents",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 0,
    "id": "s-c871c7e258",
@@ -697,12 +851,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.67,
+    "fresh": 0.58,
     "heat": 0.4,
     "trust": 0.6
    },
    "published": "2026-12-16T14:00:00Z",
-   "score": 56,
+   "score": 53,
    "sources": [
     "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
     "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai"
@@ -733,12 +887,12 @@
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-16T12:49:56Z",
-   "score": 55,
+   "score": 51,
    "sources": [
     "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/"
    ],
@@ -766,178 +920,28 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-9254e71391",
+   "id": "s-9c9a7a4a94",
    "orgs": [
-    "vercel"
+    "techcrunch"
    ],
    "parts": {
     "fit": 0.33,
     "fresh": 1.0,
     "heat": 0.0,
-    "trust": 0.7
+    "trust": 0.55
    },
-   "published": "2026-12-16T21:00:00Z",
-   "score": 54,
-   "sources": [
-    "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents"
-   ],
-   "title": "Agent Plugins 1.1 brings portable hooks to agents",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-4cbfc22323",
-   "orgs": [
-    "nvidia"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-16T17:00:00Z",
+   "published": "2026-12-17T01:09:22Z",
    "score": 51,
    "sources": [
-    "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/"
+    "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
    ],
-   "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+   "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
    "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-691e64a24b",
-   "orgs": [
-    "aws"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-16T19:53:32Z",
-   "score": 51,
-   "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
-   ],
-   "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-6ed63faabc",
-   "orgs": [
-    "theverge"
-   ],
-   "parts": {
-    "fit": 0.83,
-    "fresh": 0.67,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-16T13:00:00Z",
-   "score": 51,
-   "sources": [
-    "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on"
-   ],
-   "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
-   "topics": [
-    "models",
+    "agents",
     "media"
    ],
    "type": "news",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-dd2892fcdd",
-   "orgs": [
-    "github"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.33,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-15T21:59:30Z",
-   "score": 50,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
-   ],
-   "title": "GitHub Copilot models deprecated on December 14, 2026",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+   "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
   },
   {
    "channels": [
@@ -945,27 +949,28 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-dce8f7dd9e",
+   "id": "s-a8081bd848",
    "orgs": [
     "heise"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.58,
+    "fit": 0.58,
+    "fresh": 0.83,
     "heat": 0.0,
     "trust": 0.55
    },
-   "published": "2026-12-16T11:00:00Z",
-   "score": 42,
+   "published": "2026-12-16T21:35:00Z",
+   "score": 41,
    "sources": [
-    "https://www.heise.de/news/Jetzt-erhaeltlich-Das-neue-c-t-Sonderheft-Lokale-KI-11560228.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+    "https://www.heise.de/news/Kindern-KI-aufgezwungen-Google-zahlt-1-Milliarde-US-Dollar-Strafe-11563762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
    ],
-   "title": "heise-Angebot: c’t-Sonderheft: So baut man seine eigene KI-Zentrale zu Hause",
+   "title": "Kindern KI aufgezwungen: Google zahlt 1 Milliarde US-Dollar Strafe",
    "topics": [
-    "models"
+    "models",
+    "rag"
    ],
    "type": "news",
-   "url": "https://www.heise.de/news/Jetzt-erhaeltlich-Das-neue-c-t-Sonderheft-Lokale-KI-11560228.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "url": "https://www.heise.de/news/Kindern-KI-aufgezwungen-Google-zahlt-1-Milliarde-US-Dollar-Strafe-11563762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
    "channels": [
