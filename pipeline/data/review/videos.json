@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T18:18:56Z",
+ "updated": "2026-12-17T18:18:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10947,20 +10947,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "Dá para a IA conversar sem Wi-Fi?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "76304ee07afb75e0",
-   "run_id": "49174902965",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174902965",
+   "run_id": 50121642226,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50121642226",
    "artifact": "videos-local-llm-intro",
    "drafted_at": "2026-12-13T22:53:47Z",
-   "updated": "2026-12-13T22:53:47Z",
+   "updated": "2026-12-17T18:18:58Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.952,
+      "pacing": 0.591
+     }
     }
-   }
+   },
+   "voiced_sha": "76304ee07afb75e0",
+   "voiced_at": "2026-12-17T18:18:58Z"
   },
   {
    "id": "ai-email-writer.hi",
