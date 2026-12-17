@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:02:28Z",
+ "updated": "2026-12-17T00:02:39Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13814,6 +13814,33 @@
     "alert": false
    },
    "updated": "2026-12-17T00:02:28Z"
+  },
+  {
+   "id": "ai-image-prompts.id",
+   "slug": "ai-image-prompts",
+   "lang": "id",
+   "kind": "long",
+   "title": "Prompt gambar AI yang berhasil: ubah satu hal sekali jalan",
+   "stage": "draft_silent",
+   "script_sha": "0a41833496aad95b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49937418715,
+    "since": "2026-12-17T00:02:39Z",
+    "sig": "483890fd84d287a8",
+    "sig_parts": {
+     "script": "0a41833496aad95b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0a41833496aad95b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:02:39Z"
   }
  ]
 }
