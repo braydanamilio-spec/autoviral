@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T22:45:37Z",
+ "updated": "2026-12-17T22:46:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12913,18 +12913,47 @@
    "title": "Eine lästige Aufgabe sicher automatisieren",
    "stage": "draft_silent",
    "script_sha": "af9a1b7c6eed5b94",
-   "run_id": "49456150692",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456150692",
+   "run_id": 50173760278,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173760278",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-15T03:38:47Z",
-   "updated": "2026-12-15T03:38:47Z",
+   "updated": "2026-12-17T22:46:41Z",
    "qc": {
     "pre": {
      "score": 93.9,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.8,
+     "pass": false,
+     "critical": 1,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.998,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.95,
+      "pacing": 0.531
+     }
     }
-   }
+   },
+   "voice_failed_at": "2026-12-17T22:46:41Z",
+   "fixes": [
+    "CRITICAL: pacing: picture static 6.0 s (> 5 s) at t=[18.2]",
+    "[loudness] true peak -1.0 dBTP > -1.0 (clipping risk): lower TP target",
+    "[visual] 1/24 scenes are mostly empty cards (t=[31.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[31.6] s",
+    "[visual] text smaller than 20 px at t=[31.6] s",
+    "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.1, 'ein erfundenes beispiel', 'einerfundenes'), (21.2, 'ein erfundenes beispiel', 'einerfundenes')]): fix font/glyph fallback",
+    "[pacing] still > 3.5 s at t=[(18.2, 6.0)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)"
+   ]
   },
   {
    "id": "ai-image-prompts.fr.v3",
