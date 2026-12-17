@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:55:53Z",
+ "updated": "2026-12-17T01:55:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14667,7 +14667,7 @@
    "stage": "draft_silent",
    "script_sha": "afa6b9e719a5baf7",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 49953277577,
     "since": "2026-12-17T01:44:52Z",
@@ -14679,13 +14679,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "afa6b9e719a5baf7",
-    "reason": "",
+    "reason": "POST 89.9: pacing: picture static 5.1 s (> 5 s) at t=[17.4]; [sync] subtitle drift median 0.39 s / p90 0.54 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [visual] 2/31 scenes are mostly empty cards (t=[8.7, 37.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[8.7, 9.8, 12.0, 33.2, 35",
     "alert": false,
     "voiced": [
      "2026-12-17T01:44:52Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 89.9
+    },
+    "fails": 1,
+    "updated": "2026-12-17T01:55:55Z"
    },
-   "updated": "2026-12-17T01:44:52Z"
+   "updated": "2026-12-17T01:55:55Z"
   }
  ]
 }
