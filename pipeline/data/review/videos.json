@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T22:43:28Z",
+ "updated": "2026-12-17T22:45:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11901,20 +11901,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Was darf in einen Chatbot?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4aec18da293958fb",
-   "run_id": "49245819818",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49245819818",
+   "run_id": 50173709854,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173709854",
    "artifact": "videos-ai-privacy-checklist",
    "drafted_at": "2026-12-14T08:40:31Z",
-   "updated": "2026-12-14T08:40:31Z",
+   "updated": "2026-12-17T22:45:34Z",
    "qc": {
     "pre": {
      "score": 94.1,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 97.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.982,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.984,
+      "pacing": 0.91
+     }
     }
-   }
+   },
+   "voiced_sha": "4aec18da293958fb",
+   "voiced_at": "2026-12-17T22:45:34Z"
   },
   {
    "id": "ai-resume.en",
