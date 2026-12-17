@@ -1,7 +1,7 @@
-# Growth report 2026-12-16
+# Growth report 2026-12-17
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 56830 views, 52350 visits
+- Traffic (28d): 58050 views, 53570 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -11,11 +11,11 @@
 | ai agents | new_article | vi/viet-regex-bang-ai |
 | ai viết thiệp hồng | new_article | vi/viet-regex-bang-ai |
 | chatgpt cho máy tính | new_article | vi/quay-man-hinh-co-tieng-mien-phi |
+| mcp là gì trong kinh doanh | new_article | vi/token-la-gi |
 | prompt chatgpt tạo ảnh | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | rag là gì trong tiếng anh | new_article | vi/token-la-gi |
 | ai agent tốt nhất hiện nay | new_article | vi/thay-doi-cong-cu-ai-thang-12-2026 |
 | claude code free unlimited | new_article | vi/thoi-quen-tot-khi-dung-claude-code |
-| mcp là gì trong kinh doanh | new_article | vi/token-la-gi |
 | prompt chatgpt dành cho giáo viên sinh viên | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | ai miễn phí mạnh nhất hiện nay | new_article | vi/quy-trinh-cong-cu-ai-mien-phi |
 | ai viết thiệp hồng sai tên em karaoke | new_article | - |
@@ -32,17 +32,17 @@
 | ai agents busywork problem | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
 | n8n workflows | new_article | en/self-host-n8n-docker |
-| prompt engineering full course | new_article | en/prompt-engineering-guide |
-| ai agent graduated college | new_article | en/what-are-agent-skills |
 | claude code for beginners | new_article | en/what-is-an-api |
 | n8n login | new_article | en/self-host-n8n-docker |
+| prompt engineering full course | new_article | en/prompt-engineering-guide |
+| ai agent graduated college | new_article | en/what-are-agent-skills |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
-| n8n node | new_article | en/self-host-n8n-docker |
-| chatgpt vs google chess | new_article | en/chatgpt-vs-claude-vs-gemini |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
 | mcp server in telugu | new_article | en/mcp-server-tutorial |
+| n8n full course | new_article | - |
+| ai agent college degree | new_article | en/what-are-agent-skills |
 
 ## Lowest scoring articles
 

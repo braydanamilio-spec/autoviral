@@ -1367,7 +1367,7 @@
    "score": 97,
    "title": "هل تحتاج وكيل ذكاء اصطناعي؟ شجرة قرار",
    "url": "/ar/guides/wukala-al-dhaka-al-istinai/",
-   "views_28d": 630
+   "views_28d": 650
   },
   {
    "fixes": [
@@ -1697,7 +1697,7 @@
    "score": 97,
    "title": "क्या आपको AI एजेंट चाहिए? फ़ैसले का पेड़",
    "url": "/hi/guides/ai-agents-kya-hain/",
-   "views_28d": 0
+   "views_28d": 230
   },
   {
    "fixes": [
@@ -4477,7 +4477,7 @@
    "score": 100,
    "title": "AI Hallucinations: 7 Mistakes People Make and the Fixes",
    "url": "/guides/ai-hallucinations-explained/",
-   "views_28d": 230
+   "views_28d": 0
   },
   {
    "fixes": [],
@@ -11605,7 +11605,7 @@
    "score": 100,
    "title": "Bạn có cần AI agent không? Cây quyết định",
    "url": "/vi/guides/ai-agent-la-gi/",
-   "views_28d": 1390
+   "views_28d": 1460
   },
   {
    "fixes": [],
@@ -12199,7 +12199,7 @@
    "score": 100,
    "title": "n8n là gì? Dựng workflow báo cáo tuần đầu tiên",
    "url": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
-   "views_28d": 460
+   "views_28d": 480
   },
   {
    "fixes": [],
@@ -12463,7 +12463,7 @@
    "views_28d": 0
   }
  ],
- "generated_at": "2026-12-16T16:21:55Z",
+ "generated_at": "2026-12-17T11:57:21Z",
  "keywords": {
   "en": [
    {
@@ -12504,24 +12504,6 @@
    },
    {
     "action": "new_article",
-    "closest": "en/prompt-engineering-guide",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "prompt engineering full course",
-    "seed": "prompt engineering",
-    "weight": 9
-   },
-   {
-    "action": "new_article",
-    "closest": "en/what-are-agent-skills",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "ai agent graduated college",
-    "seed": "ai agent",
-    "weight": 8
-   },
-   {
-    "action": "new_article",
     "closest": "en/what-is-an-api",
     "coverage": 0.5,
     "hits": 1,
@@ -12537,6 +12519,24 @@
     "query": "n8n login",
     "seed": "n8n",
     "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/prompt-engineering-guide",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt engineering full course",
+    "seed": "prompt engineering",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-agent-skills",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agent graduated college",
+    "seed": "ai agent",
+    "weight": 7
    },
    {
     "action": "new_article",
@@ -12567,24 +12567,6 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "n8n node",
-    "seed": "n8n",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-vs-gemini",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "chatgpt vs google chess",
-    "seed": "chatgpt vs",
-    "weight": 6
-   },
-   {
-    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
@@ -12600,6 +12582,33 @@
     "query": "mcp server in telugu",
     "seed": "mcp server",
     "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "n8n full course",
+    "seed": "n8n",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-agent-skills",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agent college degree",
+    "seed": "ai agent",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-coding",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agents full course",
+    "seed": "ai agent",
+    "weight": 5
    },
    {
     "action": "new_article",
@@ -12639,33 +12648,6 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
-    "coverage": 0.33,
-    "hits": 1,
-    "query": "n8n full course",
-    "seed": "n8n",
-    "weight": 5
-   },
-   {
-    "action": "new_article",
-    "closest": "en/what-are-agent-skills",
-    "coverage": 0.4,
-    "hits": 1,
-    "query": "ai agent gets college degree",
-    "seed": "ai agent",
-    "weight": 4
-   },
-   {
-    "action": "new_article",
-    "closest": "en/claude-code-vs-codex-vs-copilot",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "claude code full course",
-    "seed": "claude code",
-    "weight": 4
-   },
-   {
-    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
@@ -12693,11 +12675,20 @@
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
+    "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "ai agents full course",
-    "seed": "ai agent",
+    "query": "n8n node",
+    "seed": "n8n",
+    "weight": 4
+   },
+   {
+    "action": "new_article",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code full course",
+    "seed": "claude code",
     "weight": 3
    },
    {
@@ -12720,11 +12711,20 @@
    },
    {
     "action": "new_article",
-    "closest": "en/n8n-tutorial-beginners",
-    "coverage": 0.4,
+    "closest": "en/system-prompt-vs-user-prompt-api",
+    "coverage": 0.5,
     "hits": 1,
-    "query": "ai agents hiding side tasks",
-    "seed": "ai agent",
+    "query": "mcp server vs api",
+    "seed": "mcp server",
+    "weight": 3
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt vs google chess",
+    "seed": "chatgpt vs",
     "weight": 2
    },
    {
@@ -12767,6 +12767,15 @@
    },
    {
     "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp là gì trong kinh doanh",
+    "seed": "mcp là gì",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
     "closest": "vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi",
     "coverage": 0.5,
     "hits": 1,
@@ -12799,15 +12808,6 @@
     "hits": 1,
     "query": "claude code free unlimited",
     "seed": "claude code",
-    "weight": 7
-   },
-   {
-    "action": "new_article",
-    "closest": "vi/token-la-gi",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "mcp là gì trong kinh doanh",
-    "seed": "mcp là gì",
     "weight": 7
    },
    {
@@ -13011,7 +13011,7 @@
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-16T16:21:55Z",
+ "last_ok_at": "2026-12-17T11:57:21Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
@@ -13024,13 +13024,13 @@
     "articles": 85,
     "avg_score": 97.0,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "de": {
     "articles": 85,
     "avg_score": 99.4,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "en": {
     "articles": 101,
@@ -13042,43 +13042,43 @@
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "fr": {
     "articles": 85,
     "avg_score": 99.5,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "hi": {
     "articles": 85,
     "avg_score": 96.6,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "id": {
     "articles": 85,
     "avg_score": 99.6,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "it": {
     "articles": 85,
     "avg_score": 99.7,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "ja": {
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "ko": {
     "articles": 85,
     "avg_score": 99.9,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "pt": {
     "articles": 85,
@@ -13090,77 +13090,77 @@
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "th": {
     "articles": 85,
     "avg_score": 95.6,
     "below_pass": 0,
-    "scheduled": 65
+    "scheduled": 64
    },
    "tr": {
     "articles": 85,
     "avg_score": 99.3,
     "below_pass": 0,
-    "scheduled": 64
+    "scheduled": 63
    },
    "vi": {
     "articles": 102,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 74
+    "scheduled": 73
    }
   }
  },
  "traffic": {
-  "last_ok_at": "2026-12-16T15:31:44Z",
+  "last_ok_at": "2026-12-17T11:09:46Z",
   "reason": null,
   "status": "ok",
   "top_pages": [
    {
     "path": "/",
-    "views": 1890,
-    "visits": 1830
+    "views": 1910,
+    "visits": 1850
    },
    {
     "path": "/ar/apps/",
-    "views": 1620,
-    "visits": 1620
+    "views": 1650,
+    "visits": 1650
    },
    {
     "path": "/apps/image-compressor/",
-    "views": 1530,
-    "visits": 1520
+    "views": 1550,
+    "visits": 1540
    },
    {
     "path": "/apps/",
-    "views": 1520,
-    "visits": 1460
+    "views": 1540,
+    "visits": 1480
    },
    {
     "path": "/ar/",
-    "views": 1500,
-    "visits": 1460
+    "views": 1520,
+    "visits": 1480
    },
    {
     "path": "/vi/guides/ai-agent-la-gi/",
-    "views": 1390,
-    "visits": 1380
+    "views": 1460,
+    "visits": 1450
    },
    {
     "path": "/apps/speech-to-text/",
-    "views": 1300,
-    "visits": 1270
+    "views": 1330,
+    "visits": 1300
    },
    {
     "path": "/vi/resources/cheat-sheet-claude-code/",
-    "views": 1290,
-    "visits": 1290
+    "views": 1300,
+    "visits": 1300
    },
    {
     "path": "/vi/",
-    "views": 770,
-    "visits": 720
+    "views": 800,
+    "visits": 750
    },
    {
     "path": "/guides/ai-agents-explained/",
@@ -13168,8 +13168,8 @@
     "visits": 730
    }
   ],
-  "views_28d": 56830,
-  "visits_28d": 52350
+  "views_28d": 58050,
+  "visits_28d": 53570
  },
  "translation_gaps": [
   {
