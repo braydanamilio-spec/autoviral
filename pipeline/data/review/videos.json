@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T18:06:20Z",
+ "updated": "2026-12-17T18:18:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10835,20 +10835,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Die KI-Summe: stimmt sie?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "86b0afa436a589c2",
-   "run_id": "49174872424",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49174872424",
+   "run_id": 50121608912,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50121608912",
    "artifact": "videos-ai-for-excel",
    "drafted_at": "2026-12-13T22:53:47Z",
-   "updated": "2026-12-13T22:53:47Z",
+   "updated": "2026-12-17T18:18:56Z",
    "qc": {
     "pre": {
      "score": 94.5,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.967,
+      "pacing": 0.894
+     }
     }
-   }
+   },
+   "voiced_sha": "86b0afa436a589c2",
+   "voiced_at": "2026-12-17T18:18:56Z"
   },
   {
    "id": "ai-resume.fr.v3",
