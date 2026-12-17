@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:44:34Z",
+ "updated": "2026-12-17T00:44:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14071,6 +14071,33 @@
     "alert": false
    },
    "updated": "2026-12-17T00:44:34Z"
+  },
+  {
+   "id": "llm-explained.ja",
+   "slug": "llm-explained",
+   "lang": "ja",
+   "kind": "long",
+   "title": "LLMとは？調べるのではなく次の語を予測する仕組みと、流暢でも正しいとは限らない理由",
+   "stage": "draft_silent",
+   "script_sha": "b67b266da4d3afac",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 49944183089,
+    "since": "2026-12-17T00:44:44Z",
+    "sig": "80744622efe99963",
+    "sig_parts": {
+     "script": "b67b266da4d3afac",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b67b266da4d3afac",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-17T00:44:44Z"
   }
  ]
 }
