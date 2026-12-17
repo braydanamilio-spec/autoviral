@@ -1,6 +1,6 @@
 {
  "dry_run": true,
- "generated": "2026-12-17T18:02:17Z",
+ "generated": "2026-12-17T22:27:07Z",
  "start": "2026-12-18",
  "days": 7,
  "ceiling_per_day": 36,
@@ -21,24 +21,24 @@
   },
   "pt-BR": {
    "approved_long": 10,
-   "approved_short": 7,
+   "approved_short": 8,
    "waiting_owner": 26,
    "days_of_long": 10,
    "days_of_short": 2
   },
   "de": {
    "approved_long": 8,
-   "approved_short": 10,
+   "approved_short": 12,
    "waiting_owner": 29,
    "days_of_long": 8,
-   "days_of_short": 3
+   "days_of_short": 4
   },
   "fr": {
    "approved_long": 7,
-   "approved_short": 8,
+   "approved_short": 9,
    "waiting_owner": 30,
    "days_of_long": 7,
-   "days_of_short": 2
+   "days_of_short": 3
   },
   "es": {
    "approved_long": 0,
@@ -1275,8 +1275,8 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "local-llm-intro.pt-BR.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T16:00:00-03:00",
    "fb_publish_at": "2026-12-20T17:30:00-03:00",
    "route": "grabcast",
@@ -1299,8 +1299,8 @@
    "channel": "fr",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "local-llm-intro.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T20:40:00+01:00",
    "fb_publish_at": "2026-12-20T22:20:00+01:00",
    "route": "grabcast",
@@ -1647,8 +1647,8 @@
    "channel": "de",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-for-excel.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-21T16:10:00+01:00",
    "fb_publish_at": "2026-12-21T17:40:00+01:00",
    "route": "grabcast",
@@ -1719,8 +1719,8 @@
    "channel": "de",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "claude-md-memory.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-21T20:30:00+01:00",
    "fb_publish_at": "2026-12-21T22:10:00+01:00",
    "route": "grabcast",
