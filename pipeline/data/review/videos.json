@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:03:14Z",
+ "updated": "2026-12-17T02:08:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7832,22 +7832,41 @@
    "lang": "es",
    "kind": "short",
    "title": "Imagen de IA desordenada: cambia una cosa",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "caf52bf94424220c",
-   "run_id": "48503353591",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48503353591",
+   "run_id": "49954965529",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49954965529",
    "artifact": "videos-ai-image-prompts",
    "drafted_at": "2026-12-10T08:21:58Z",
-   "updated": "2026-12-17T01:56:29Z",
+   "updated": "2026-12-17T02:08:18Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.891,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.992,
+      "pacing": 0.802
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49954965529,
     "since": "2026-12-17T01:56:29Z",
@@ -7859,12 +7878,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "caf52bf94424220c",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-17T01:56:29Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.1
+    },
+    "stored": false,
+    "store_since": "2026-12-17T02:08:18Z",
+    "updated": "2026-12-17T02:08:18Z"
+   },
+   "voiced_sha": "caf52bf94424220c",
+   "voiced_at": "2026-12-17T02:08:18Z"
   },
   {
    "id": "hallucination.pt-BR.v3",
