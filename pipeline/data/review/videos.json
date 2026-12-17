@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:09:18Z",
+ "updated": "2026-12-17T02:09:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9941,20 +9941,41 @@
    "lang": "en",
    "kind": "short",
    "title": "Learn AI in 15 minutes a day?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "17e73e1624a2d414",
-   "run_id": "49038035788",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49038035788",
+   "run_id": 49955003634,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49955003634",
    "artifact": "videos-ai-learning-plan",
    "drafted_at": "2026-12-12T23:08:49Z",
-   "updated": "2026-12-12T23:08:49Z",
+   "updated": "2026-12-17T02:09:20Z",
    "qc": {
     "pre": {
      "score": 95.7,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.933,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.943,
+      "pacing": 0.871
+     }
     }
-   }
+   },
+   "voiced_sha": "17e73e1624a2d414",
+   "voiced_at": "2026-12-17T02:09:20Z"
   },
   {
    "id": "ai-learning-plan.fr.v3",
