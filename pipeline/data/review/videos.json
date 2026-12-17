@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:54:41Z",
+ "updated": "2026-12-17T00:55:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13854,13 +13854,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Prompts de imágenes con IA que funcionan: cambia una cosa a la vez",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "402eaa7bdd5dcbfc",
    "pipe": {
     "voiced": [
      "2026-12-17T00:25:48Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49941194458,
     "since": "2026-12-17T00:25:48Z",
@@ -13876,12 +13876,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.3
+     "draft": 91.3,
+     "post": 93.4
     },
     "fails": 0,
-    "updated": "2026-12-17T00:24:55Z"
+    "updated": "2026-12-17T00:55:28Z",
+    "stored": true
    },
-   "updated": "2026-12-17T00:25:48Z",
+   "updated": "2026-12-17T00:55:28Z",
    "qc": {
     "draft": {
      "total": 63.1,
@@ -13889,8 +13891,32 @@
      "pacing": 7.78,
      "run_id": "49937388790",
      "updated": "2026-12-17T00:24:03Z"
+    },
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.871,
+      "pacing": 0.907
+     }
     }
-   }
+   },
+   "voiced_sha": "402eaa7bdd5dcbfc",
+   "voiced_at": "2026-12-17T00:55:28Z",
+   "run_id": "49941194458",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49941194458",
+   "artifact": "long-ai-image-prompts-es"
   },
   {
    "id": "ai-image-prompts.id",
