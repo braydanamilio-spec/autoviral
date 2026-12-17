@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:08:38Z",
+ "updated": "2026-12-17T02:08:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12596,22 +12596,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "Image d'IA brouillonne : changez une chose",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a6d89a001ca11a7e",
-   "run_id": "49456171231",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49456171231",
+   "run_id": "49954154041",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49954154041",
    "artifact": "videos-ai-image-prompts",
    "drafted_at": "2026-12-15T03:38:47Z",
-   "updated": "2026-12-17T01:50:48Z",
+   "updated": "2026-12-17T02:08:40Z",
    "qc": {
     "pre": {
      "score": 94.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.989,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.934,
+      "pacing": 0.78
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49954154041,
     "since": "2026-12-17T01:50:48Z",
@@ -12623,12 +12642,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "a6d89a001ca11a7e",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-17T01:50:48Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.3
+    },
+    "stored": false,
+    "store_since": "2026-12-17T02:08:40Z",
+    "updated": "2026-12-17T02:08:40Z"
+   },
+   "voiced_sha": "a6d89a001ca11a7e",
+   "voiced_at": "2026-12-17T02:08:40Z"
   },
   {
    "id": "ai-for-excel.pt-BR.v3",
