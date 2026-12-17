@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T02:15:30Z",
+ "updated": "2026-12-17T02:15:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15152,10 +15152,10 @@
    "lang": "vi.v3",
    "kind": "short",
    "title": "Tổng AI đưa ra: đúng chưa?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c07f84c02c33496a",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 49956801975,
     "since": "2026-12-17T02:09:25Z",
@@ -15167,13 +15167,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c07f84c02c33496a",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-17T02:09:25Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 83.3
+    },
+    "stored": false,
+    "store_since": "2026-12-17T02:15:32Z",
+    "updated": "2026-12-17T02:15:32Z"
    },
-   "updated": "2026-12-17T02:09:25Z"
+   "updated": "2026-12-17T02:15:32Z",
+   "voiced_sha": "c07f84c02c33496a",
+   "voiced_at": "2026-12-17T02:15:32Z",
+   "run_id": "49956801975",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49956801975",
+   "artifact": "videos-ai-for-excel",
+   "qc": {
+    "post": {
+     "score": 83.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.856,
+      "silence": 1.0,
+      "voice_asr": 0.368,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.937,
+      "pacing": 0.75
+     }
+    }
+   }
   }
  ]
 }
