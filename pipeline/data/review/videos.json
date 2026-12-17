@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T01:25:00Z",
+ "updated": "2026-12-17T01:25:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14214,13 +14214,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "LLMとは？調べるのではなく次の語を予測する仕組みと、流暢でも正しいとは限らない理由",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b67b266da4d3afac",
    "pipe": {
     "voiced": [
      "2026-12-17T00:56:30Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49946027936,
     "since": "2026-12-17T00:56:30Z",
@@ -14236,12 +14236,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.6
+     "draft": 99.6,
+     "post": 99.0
     },
     "fails": 0,
-    "updated": "2026-12-17T00:55:33Z"
+    "updated": "2026-12-17T01:25:03Z",
+    "stored": true
    },
-   "updated": "2026-12-17T00:56:30Z",
+   "updated": "2026-12-17T01:25:03Z",
    "qc": {
     "draft": {
      "total": 70.4,
@@ -14249,8 +14251,32 @@
      "pacing": 8.0,
      "run_id": "49944183089",
      "updated": "2026-12-17T00:54:41Z"
+    },
+    "post": {
+     "score": 99.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.928,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.979,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "b67b266da4d3afac",
+   "voiced_at": "2026-12-17T01:25:03Z",
+   "run_id": "49946027936",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49946027936",
+   "artifact": "long-llm-explained-ja"
   },
   {
    "id": "ai-for-excel.vi",
