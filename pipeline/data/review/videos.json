@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T18:03:07Z",
+ "updated": "2026-12-17T18:03:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4993,7 +4993,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48940254558",
    "artifact": "videos-hallucination",
    "drafted_at": "2026-12-09T04:43:15Z",
-   "updated": "2026-12-17T10:29:57Z",
+   "updated": "2026-12-17T18:03:10Z",
    "qc": {
     "pre": {
      "score": 97.2,
@@ -5021,7 +5021,14 @@
     }
    },
    "voiced_sha": "e57d77c6efd76025",
-   "voiced_at": "2026-12-12T06:53:56Z"
+   "voiced_at": "2026-12-12T06:53:56Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-17T18:03:10Z",
+    "publish_at": "2026-12-18T12:00:00Z",
+    "fb_publish_at": "2026-12-18T08:40:00-05:00"
+   }
   },
   {
    "id": "ai-email-writer.es.v3",
