@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T11:07:11Z",
+ "updated": "2026-12-17T11:07:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10094,7 +10094,7 @@
     "fails": 1,
     "updated": "2026-12-13T02:01:10Z"
    },
-   "updated": "2026-12-17T11:07:01Z",
+   "updated": "2026-12-17T11:07:47Z",
    "qc": {
     "draft": {
      "total": 61.1,
@@ -10126,7 +10126,17 @@
    "run_id": 50033194867,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50033194867",
    "voiced_sha": "fbf98e1aebdb5b60",
-   "voiced_at": "2026-12-17T11:07:01Z"
+   "voiced_at": "2026-12-17T11:07:01Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-email-writer.en",
+    "url": "/guides/write-a-professional-email-with-ai-3-steps/",
+    "words": 1937,
+    "links_ok": 3,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-17T11:07:47Z"
+   }
   },
   {
    "id": "ai-email-writer.es",
