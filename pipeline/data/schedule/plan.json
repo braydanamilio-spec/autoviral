@@ -1,506 +1,98 @@
 {
  "dry_run": true,
- "generated": "2026-12-16T21:22:33Z",
- "start": "2026-12-17",
+ "generated": "2026-12-17T01:54:43Z",
+ "start": "2026-12-18",
  "days": 7,
  "ceiling_per_day": 36,
  "inventory": {
   "vi": {
-   "approved_long": 7,
-   "approved_short": 5,
-   "waiting_owner": 15,
-   "days_of_long": 7,
-   "days_of_short": 1
-  },
-  "en": {
-   "approved_long": 7,
-   "approved_short": 6,
-   "waiting_owner": 18,
-   "days_of_long": 7,
-   "days_of_short": 2
-  },
-  "pt-BR": {
    "approved_long": 8,
    "approved_short": 5,
-   "waiting_owner": 23,
+   "waiting_owner": 17,
    "days_of_long": 8,
    "days_of_short": 1
   },
+  "en": {
+   "approved_long": 8,
+   "approved_short": 6,
+   "waiting_owner": 19,
+   "days_of_long": 8,
+   "days_of_short": 2
+  },
+  "pt-BR": {
+   "approved_long": 9,
+   "approved_short": 5,
+   "waiting_owner": 25,
+   "days_of_long": 9,
+   "days_of_short": 1
+  },
   "de": {
-   "approved_long": 6,
+   "approved_long": 8,
    "approved_short": 8,
-   "waiting_owner": 28,
-   "days_of_long": 6,
+   "waiting_owner": 29,
+   "days_of_long": 8,
    "days_of_short": 2
   },
   "fr": {
-   "approved_long": 5,
+   "approved_long": 7,
    "approved_short": 5,
-   "waiting_owner": 24,
-   "days_of_long": 5,
+   "waiting_owner": 28,
+   "days_of_long": 7,
    "days_of_short": 1
   },
   "es": {
    "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 23,
+   "waiting_owner": 25,
    "days_of_long": 0,
    "days_of_short": 0
   },
   "id": {
    "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 19,
+   "waiting_owner": 22,
    "days_of_long": 0,
    "days_of_short": 0
   },
   "hi": {
    "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 20,
+   "waiting_owner": 22,
    "days_of_long": 0,
    "days_of_short": 0
   },
   "ja": {
    "approved_long": 0,
    "approved_short": 0,
-   "waiting_owner": 19,
+   "waiting_owner": 22,
    "days_of_long": 0,
    "days_of_short": 0
   }
  },
  "slots": [
   {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "channel": "ja",
    "kind": "short",
    "n": 1,
    "id": null,
    "status": "empty",
-   "publish_at": "2026-12-17T07:00:00+09:00",
-   "fb_publish_at": "2026-12-17T08:30:00+09:00",
+   "publish_at": "2026-12-18T07:00:00+09:00",
+   "fb_publish_at": "2026-12-18T08:30:00+09:00",
    "route": "grabcast",
    "own_api_turn": false
   },
   {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "channel": "vi",
    "kind": "short",
    "n": 1,
    "id": "hallucination.vi.v3",
    "status": "approved",
-   "publish_at": "2026-12-17T07:00:00+07:00",
-   "fb_publish_at": "2026-12-17T08:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "id",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T07:10:00+07:00",
-   "fb_publish_at": "2026-12-17T08:40:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "hi",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T07:20:00+05:30",
-   "fb_publish_at": "2026-12-17T08:50:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "ja",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T11:30:00+09:00",
-   "fb_publish_at": "2026-12-17T13:00:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "vi",
-   "kind": "long",
-   "n": 0,
-   "id": "llm-explained.vi",
-   "status": "approved",
-   "publish_at": "2026-12-17T11:30:00+07:00",
-   "fb_publish_at": "2026-12-17T13:00:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "id",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T11:40:00+07:00",
-   "fb_publish_at": "2026-12-17T13:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "de",
-   "kind": "short",
-   "n": 1,
-   "id": "hallucination.de.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T07:10:00+01:00",
-   "fb_publish_at": "2026-12-17T08:40:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "fr",
-   "kind": "short",
-   "n": 1,
-   "id": "hallucination.fr.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T07:20:00+01:00",
-   "fb_publish_at": "2026-12-17T08:50:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "hi",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T12:10:00+05:30",
-   "fb_publish_at": "2026-12-17T13:40:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "ja",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T16:00:00+09:00",
-   "fb_publish_at": "2026-12-17T17:30:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "vi",
-   "kind": "short",
-   "n": 2,
-   "id": "mcp.vi.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T16:00:00+07:00",
-   "fb_publish_at": "2026-12-17T17:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "id",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T16:10:00+07:00",
-   "fb_publish_at": "2026-12-17T18:00:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "pt-BR",
-   "kind": "short",
-   "n": 1,
-   "id": "hallucination.pt-BR.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T07:00:00-03:00",
-   "fb_publish_at": "2026-12-17T08:30:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "de",
-   "kind": "long",
-   "n": 0,
-   "id": "hallucination.de",
-   "status": "approved",
-   "publish_at": "2026-12-17T11:40:00+01:00",
-   "fb_publish_at": "2026-12-17T13:10:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "fr",
-   "kind": "long",
-   "n": 0,
-   "id": "prompt-writing.fr",
-   "status": "approved",
-   "publish_at": "2026-12-17T11:50:00+01:00",
-   "fb_publish_at": "2026-12-17T13:20:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "hi",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T16:40:00+05:30",
-   "fb_publish_at": "2026-12-17T18:10:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "ja",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:40:00+09:00",
-   "fb_publish_at": "2026-12-17T22:10:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "en",
-   "kind": "short",
-   "n": 1,
-   "id": "hallucination.en.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T07:00:00-05:00",
-   "fb_publish_at": "2026-12-17T08:40:00-05:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "es",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T07:00:00-06:00",
-   "fb_publish_at": "2026-12-17T08:40:00-06:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "vi",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:30:00+07:00",
-   "fb_publish_at": "2026-12-17T22:00:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "id",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:50:00+07:00",
-   "fb_publish_at": "2026-12-17T22:30:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "pt-BR",
-   "kind": "long",
-   "n": 0,
-   "id": "ai-resume.pt-BR",
-   "status": "approved",
-   "publish_at": "2026-12-17T11:30:00-03:00",
-   "fb_publish_at": "2026-12-17T13:00:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "de",
-   "kind": "short",
-   "n": 2,
-   "id": "ai-image-prompts.de.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T16:10:00+01:00",
-   "fb_publish_at": "2026-12-17T17:40:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "fr",
-   "kind": "short",
-   "n": 2,
-   "id": "mcp.fr.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T16:20:00+01:00",
-   "fb_publish_at": "2026-12-17T17:50:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "hi",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T21:10:00+05:30",
-   "fb_publish_at": "2026-12-17T22:40:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "en",
-   "kind": "long",
-   "n": 0,
-   "id": "hallucination.en",
-   "status": "approved",
-   "publish_at": "2026-12-17T11:30:00-05:00",
-   "fb_publish_at": "2026-12-17T13:00:00-05:00",
-   "route": "grabcast",
-   "own_api_turn": true
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "es",
-   "kind": "long",
-   "n": 0,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T11:30:00-06:00",
-   "fb_publish_at": "2026-12-17T13:10:00-06:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "pt-BR",
-   "kind": "short",
-   "n": 2,
-   "id": "mcp.pt-BR.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T16:00:00-03:00",
-   "fb_publish_at": "2026-12-17T17:30:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "de",
-   "kind": "short",
-   "n": 3,
-   "id": "mcp.de.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T20:30:00+01:00",
-   "fb_publish_at": "2026-12-17T22:10:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "fr",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:40:00+01:00",
-   "fb_publish_at": "2026-12-17T22:20:00+01:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "en",
-   "kind": "short",
-   "n": 2,
-   "id": "ai-resume.en.v3",
-   "status": "approved",
-   "publish_at": "2026-12-17T16:00:00-05:00",
-   "fb_publish_at": "2026-12-17T17:30:00-05:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "es",
-   "kind": "short",
-   "n": 2,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T16:00:00-06:00",
-   "fb_publish_at": "2026-12-17T17:40:00-06:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-18",
-   "channel": "ja",
-   "kind": "short",
-   "n": 1,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-18T07:10:00+09:00",
-   "fb_publish_at": "2026-12-18T08:50:00+09:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "pt-BR",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:30:00-03:00",
-   "fb_publish_at": "2026-12-17T22:00:00-03:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-18",
-   "channel": "vi",
-   "kind": "short",
-   "n": 1,
-   "id": "context-windows.vi.v3",
-   "status": "approved",
    "publish_at": "2026-12-18T07:00:00+07:00",
-   "fb_publish_at": "2026-12-18T08:40:00+07:00",
+   "fb_publish_at": "2026-12-18T08:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
@@ -510,19 +102,7 @@
    "id": null,
    "status": "empty",
    "publish_at": "2026-12-18T07:10:00+07:00",
-   "fb_publish_at": "2026-12-18T08:50:00+07:00",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "en",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:30:00-05:00",
-   "fb_publish_at": "2026-12-17T22:00:00-05:00",
+   "fb_publish_at": "2026-12-18T08:40:00+07:00",
    "route": "grabcast",
    "own_api_turn": false
   },
@@ -533,20 +113,8 @@
    "n": 1,
    "id": null,
    "status": "empty",
-   "publish_at": "2026-12-18T07:30:00+05:30",
-   "fb_publish_at": "2026-12-18T09:00:00+05:30",
-   "route": "grabcast",
-   "own_api_turn": false
-  },
-  {
-   "date": "2026-12-17",
-   "channel": "es",
-   "kind": "short",
-   "n": 3,
-   "id": null,
-   "status": "empty",
-   "publish_at": "2026-12-17T20:30:00-06:00",
-   "fb_publish_at": "2026-12-17T22:00:00-06:00",
+   "publish_at": "2026-12-18T07:20:00+05:30",
+   "fb_publish_at": "2026-12-18T08:50:00+05:30",
    "route": "grabcast",
    "own_api_turn": false
   },
@@ -557,22 +125,22 @@
    "n": 0,
    "id": null,
    "status": "empty",
-   "publish_at": "2026-12-18T11:40:00+09:00",
-   "fb_publish_at": "2026-12-18T13:10:00+09:00",
+   "publish_at": "2026-12-18T11:30:00+09:00",
+   "fb_publish_at": "2026-12-18T13:00:00+09:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "hallucination.vi",
+   "id": "llm-explained.vi",
    "status": "approved",
    "publish_at": "2026-12-18T11:30:00+07:00",
    "fb_publish_at": "2026-12-18T13:00:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -584,14 +152,14 @@
    "publish_at": "2026-12-18T11:40:00+07:00",
    "fb_publish_at": "2026-12-18T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
    "channel": "de",
    "kind": "short",
    "n": 1,
-   "id": "prompt-injection.de.v3",
+   "id": "hallucination.de.v3",
    "status": "approved",
    "publish_at": "2026-12-18T07:10:00+01:00",
    "fb_publish_at": "2026-12-18T08:40:00+01:00",
@@ -603,7 +171,7 @@
    "channel": "fr",
    "kind": "short",
    "n": 1,
-   "id": "prompt-injection.fr.v3",
+   "id": "hallucination.fr.v3",
    "status": "approved",
    "publish_at": "2026-12-18T07:20:00+01:00",
    "fb_publish_at": "2026-12-18T08:50:00+01:00",
@@ -620,7 +188,7 @@
    "publish_at": "2026-12-18T12:10:00+05:30",
    "fb_publish_at": "2026-12-18T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
@@ -639,7 +207,7 @@
    "channel": "vi",
    "kind": "short",
    "n": 2,
-   "id": "prompt-injection.vi.v3",
+   "id": "mcp.vi.v3",
    "status": "approved",
    "publish_at": "2026-12-18T16:00:00+07:00",
    "fb_publish_at": "2026-12-18T17:30:00+07:00",
@@ -663,7 +231,7 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 1,
-   "id": "prompt-injection.pt-BR.v3",
+   "id": "hallucination.pt-BR.v3",
    "status": "approved",
    "publish_at": "2026-12-18T07:00:00-03:00",
    "fb_publish_at": "2026-12-18T08:30:00-03:00",
@@ -675,24 +243,24 @@
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": "mcp.de",
+   "id": "hallucination.de",
    "status": "approved",
    "publish_at": "2026-12-18T11:40:00+01:00",
    "fb_publish_at": "2026-12-18T13:10:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": "hallucination.fr",
+   "id": "prompt-writing.fr",
    "status": "approved",
    "publish_at": "2026-12-18T11:50:00+01:00",
    "fb_publish_at": "2026-12-18T13:20:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -723,7 +291,7 @@
    "channel": "en",
    "kind": "short",
    "n": 1,
-   "id": "mcp.en.v3",
+   "id": "hallucination.en.v3",
    "status": "approved",
    "publish_at": "2026-12-18T07:00:00-05:00",
    "fb_publish_at": "2026-12-18T08:40:00-05:00",
@@ -771,19 +339,19 @@
    "channel": "pt-BR",
    "kind": "long",
    "n": 0,
-   "id": "hallucination.pt-BR",
+   "id": "ai-resume.pt-BR",
    "status": "approved",
    "publish_at": "2026-12-18T11:30:00-03:00",
    "fb_publish_at": "2026-12-18T13:00:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
    "channel": "de",
    "kind": "short",
    "n": 2,
-   "id": "ai-learning-plan.de.v3",
+   "id": "ai-image-prompts.de.v3",
    "status": "approved",
    "publish_at": "2026-12-18T16:10:00+01:00",
    "fb_publish_at": "2026-12-18T17:40:00+01:00",
@@ -795,7 +363,7 @@
    "channel": "fr",
    "kind": "short",
    "n": 2,
-   "id": "ai-resume.fr.v3",
+   "id": "mcp.fr.v3",
    "status": "approved",
    "publish_at": "2026-12-18T16:20:00+01:00",
    "fb_publish_at": "2026-12-18T17:50:00+01:00",
@@ -819,12 +387,12 @@
    "channel": "en",
    "kind": "long",
    "n": 0,
-   "id": "prompt-writing.en",
+   "id": "hallucination.en",
    "status": "approved",
    "publish_at": "2026-12-18T11:30:00-05:00",
    "fb_publish_at": "2026-12-18T13:00:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-18",
@@ -836,14 +404,14 @@
    "publish_at": "2026-12-18T11:30:00-06:00",
    "fb_publish_at": "2026-12-18T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-18",
    "channel": "pt-BR",
    "kind": "short",
    "n": 2,
-   "id": "ai-email-writer.pt-BR.v3",
+   "id": "mcp.pt-BR.v3",
    "status": "approved",
    "publish_at": "2026-12-18T16:00:00-03:00",
    "fb_publish_at": "2026-12-18T17:30:00-03:00",
@@ -855,7 +423,7 @@
    "channel": "de",
    "kind": "short",
    "n": 3,
-   "id": "ai-glossary.de.v3",
+   "id": "mcp.de.v3",
    "status": "approved",
    "publish_at": "2026-12-18T20:30:00+01:00",
    "fb_publish_at": "2026-12-18T22:10:00+01:00",
@@ -879,7 +447,7 @@
    "channel": "en",
    "kind": "short",
    "n": 2,
-   "id": "prompt-injection.en.v3",
+   "id": "ai-resume.en.v3",
    "status": "approved",
    "publish_at": "2026-12-18T16:00:00-05:00",
    "fb_publish_at": "2026-12-18T17:30:00-05:00",
@@ -927,12 +495,12 @@
    "channel": "vi",
    "kind": "short",
    "n": 1,
-   "id": "ai-resume.vi.v3",
+   "id": "context-windows.vi.v3",
    "status": "approved",
    "publish_at": "2026-12-19T07:00:00+07:00",
    "fb_publish_at": "2026-12-19T08:40:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-19",
@@ -992,14 +560,14 @@
    "publish_at": "2026-12-19T11:40:00+09:00",
    "fb_publish_at": "2026-12-19T13:10:00+09:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-19",
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "mcp.vi",
+   "id": "hallucination.vi",
    "status": "approved",
    "publish_at": "2026-12-19T11:30:00+07:00",
    "fb_publish_at": "2026-12-19T13:00:00+07:00",
@@ -1016,31 +584,31 @@
    "publish_at": "2026-12-19T11:40:00+07:00",
    "fb_publish_at": "2026-12-19T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-19",
    "channel": "de",
    "kind": "short",
    "n": 1,
-   "id": "ai-resume.de.v3",
+   "id": "prompt-injection.de.v3",
    "status": "approved",
    "publish_at": "2026-12-19T07:10:00+01:00",
    "fb_publish_at": "2026-12-19T08:40:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
    "channel": "fr",
    "kind": "short",
    "n": 1,
-   "id": "ai-for-excel.fr.v3",
+   "id": "prompt-injection.fr.v3",
    "status": "approved",
    "publish_at": "2026-12-19T07:20:00+01:00",
    "fb_publish_at": "2026-12-19T08:50:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
@@ -1052,7 +620,7 @@
    "publish_at": "2026-12-19T12:10:00+05:30",
    "fb_publish_at": "2026-12-19T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-19",
@@ -1071,8 +639,8 @@
    "channel": "vi",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "prompt-injection.vi.v3",
+   "status": "approved",
    "publish_at": "2026-12-19T16:00:00+07:00",
    "fb_publish_at": "2026-12-19T17:30:00+07:00",
    "route": "grabcast",
@@ -1095,19 +663,19 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 1,
-   "id": "ai-image-prompts.pt-BR.v3",
+   "id": "prompt-injection.pt-BR.v3",
    "status": "approved",
    "publish_at": "2026-12-19T07:00:00-03:00",
    "fb_publish_at": "2026-12-19T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": "prompt-injection.de",
+   "id": "mcp.de",
    "status": "approved",
    "publish_at": "2026-12-19T11:40:00+01:00",
    "fb_publish_at": "2026-12-19T13:10:00+01:00",
@@ -1119,7 +687,7 @@
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": "mcp.fr",
+   "id": "hallucination.fr",
    "status": "approved",
    "publish_at": "2026-12-19T11:50:00+01:00",
    "fb_publish_at": "2026-12-19T13:20:00+01:00",
@@ -1155,12 +723,12 @@
    "channel": "en",
    "kind": "short",
    "n": 1,
-   "id": "ai-for-excel.en.v3",
+   "id": "mcp.en.v3",
    "status": "approved",
    "publish_at": "2026-12-19T07:00:00-05:00",
    "fb_publish_at": "2026-12-19T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
@@ -1172,7 +740,7 @@
    "publish_at": "2026-12-19T07:00:00-06:00",
    "fb_publish_at": "2026-12-19T08:40:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
@@ -1203,7 +771,7 @@
    "channel": "pt-BR",
    "kind": "long",
    "n": 0,
-   "id": "tokens.pt-BR",
+   "id": "hallucination.pt-BR",
    "status": "approved",
    "publish_at": "2026-12-19T11:30:00-03:00",
    "fb_publish_at": "2026-12-19T13:00:00-03:00",
@@ -1215,7 +783,7 @@
    "channel": "de",
    "kind": "short",
    "n": 2,
-   "id": "local-llm-intro.de.v3",
+   "id": "ai-learning-plan.de.v3",
    "status": "approved",
    "publish_at": "2026-12-19T16:10:00+01:00",
    "fb_publish_at": "2026-12-19T17:40:00+01:00",
@@ -1227,8 +795,8 @@
    "channel": "fr",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-resume.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-19T16:20:00+01:00",
    "fb_publish_at": "2026-12-19T17:50:00+01:00",
    "route": "grabcast",
@@ -1251,7 +819,7 @@
    "channel": "en",
    "kind": "long",
    "n": 0,
-   "id": "mcp.en",
+   "id": "prompt-writing.en",
    "status": "approved",
    "publish_at": "2026-12-19T11:30:00-05:00",
    "fb_publish_at": "2026-12-19T13:00:00-05:00",
@@ -1268,15 +836,15 @@
    "publish_at": "2026-12-19T11:30:00-06:00",
    "fb_publish_at": "2026-12-19T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-19",
    "channel": "pt-BR",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-email-writer.pt-BR.v3",
+   "status": "approved",
    "publish_at": "2026-12-19T16:00:00-03:00",
    "fb_publish_at": "2026-12-19T17:30:00-03:00",
    "route": "grabcast",
@@ -1287,8 +855,8 @@
    "channel": "de",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "ai-glossary.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-19T20:30:00+01:00",
    "fb_publish_at": "2026-12-19T22:10:00+01:00",
    "route": "grabcast",
@@ -1311,7 +879,7 @@
    "channel": "en",
    "kind": "short",
    "n": 2,
-   "id": "ai-image-prompts.en.v3",
+   "id": "prompt-injection.en.v3",
    "status": "approved",
    "publish_at": "2026-12-19T16:00:00-05:00",
    "fb_publish_at": "2026-12-19T17:30:00-05:00",
@@ -1340,7 +908,7 @@
    "publish_at": "2026-12-20T07:10:00+09:00",
    "fb_publish_at": "2026-12-20T08:50:00+09:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
@@ -1359,8 +927,8 @@
    "channel": "vi",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-resume.vi.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T07:00:00+07:00",
    "fb_publish_at": "2026-12-20T08:40:00+07:00",
    "route": "grabcast",
@@ -1376,7 +944,7 @@
    "publish_at": "2026-12-20T07:10:00+07:00",
    "fb_publish_at": "2026-12-20T08:50:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
@@ -1400,7 +968,7 @@
    "publish_at": "2026-12-20T07:30:00+05:30",
    "fb_publish_at": "2026-12-20T09:00:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-19",
@@ -1431,12 +999,12 @@
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "prompt-injection.vi",
+   "id": "mcp.vi",
    "status": "approved",
    "publish_at": "2026-12-20T11:30:00+07:00",
    "fb_publish_at": "2026-12-20T13:00:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-20",
@@ -1455,24 +1023,24 @@
    "channel": "de",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-resume.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T07:10:00+01:00",
    "fb_publish_at": "2026-12-20T08:40:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
    "channel": "fr",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-for-excel.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T07:20:00+01:00",
    "fb_publish_at": "2026-12-20T08:50:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
@@ -1527,19 +1095,19 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-image-prompts.pt-BR.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T07:00:00-03:00",
    "fb_publish_at": "2026-12-20T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": "ai-resume.de",
+   "id": "prompt-injection.de",
    "status": "approved",
    "publish_at": "2026-12-20T11:40:00+01:00",
    "fb_publish_at": "2026-12-20T13:10:00+01:00",
@@ -1551,7 +1119,7 @@
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": "prompt-injection.fr",
+   "id": "mcp.fr",
    "status": "approved",
    "publish_at": "2026-12-20T11:50:00+01:00",
    "fb_publish_at": "2026-12-20T13:20:00+01:00",
@@ -1587,12 +1155,12 @@
    "channel": "en",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-for-excel.en.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T07:00:00-05:00",
    "fb_publish_at": "2026-12-20T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
@@ -1604,7 +1172,7 @@
    "publish_at": "2026-12-20T07:00:00-06:00",
    "fb_publish_at": "2026-12-20T08:40:00-06:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
@@ -1635,7 +1203,7 @@
    "channel": "pt-BR",
    "kind": "long",
    "n": 0,
-   "id": "ai-email-writer.pt-BR",
+   "id": "tokens.pt-BR",
    "status": "approved",
    "publish_at": "2026-12-20T11:30:00-03:00",
    "fb_publish_at": "2026-12-20T13:00:00-03:00",
@@ -1647,8 +1215,8 @@
    "channel": "de",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "local-llm-intro.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T16:10:00+01:00",
    "fb_publish_at": "2026-12-20T17:40:00+01:00",
    "route": "grabcast",
@@ -1683,12 +1251,12 @@
    "channel": "en",
    "kind": "long",
    "n": 0,
-   "id": "prompt-injection.en",
+   "id": "mcp.en",
    "status": "approved",
    "publish_at": "2026-12-20T11:30:00-05:00",
    "fb_publish_at": "2026-12-20T13:00:00-05:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-20",
@@ -1743,8 +1311,8 @@
    "channel": "en",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-image-prompts.en.v3",
+   "status": "approved",
    "publish_at": "2026-12-20T16:00:00-05:00",
    "fb_publish_at": "2026-12-20T17:30:00-05:00",
    "route": "grabcast",
@@ -1772,7 +1340,7 @@
    "publish_at": "2026-12-21T07:10:00+09:00",
    "fb_publish_at": "2026-12-21T08:50:00+09:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
@@ -1808,7 +1376,7 @@
    "publish_at": "2026-12-21T07:10:00+07:00",
    "fb_publish_at": "2026-12-21T08:50:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
@@ -1832,7 +1400,7 @@
    "publish_at": "2026-12-21T07:30:00+05:30",
    "fb_publish_at": "2026-12-21T09:00:00+05:30",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-20",
@@ -1863,12 +1431,12 @@
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "ai-resume.vi",
+   "id": "prompt-injection.vi",
    "status": "approved",
    "publish_at": "2026-12-21T11:30:00+07:00",
    "fb_publish_at": "2026-12-21T13:00:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-21",
@@ -1880,7 +1448,7 @@
    "publish_at": "2026-12-21T11:40:00+07:00",
    "fb_publish_at": "2026-12-21T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-21",
@@ -1971,24 +1539,24 @@
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": "automation-basics.de",
+   "id": "ai-resume.de",
    "status": "approved",
    "publish_at": "2026-12-21T11:40:00+01:00",
    "fb_publish_at": "2026-12-21T13:10:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-21",
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": "ai-resume.fr",
+   "id": "prompt-injection.fr",
    "status": "approved",
    "publish_at": "2026-12-21T11:50:00+01:00",
    "fb_publish_at": "2026-12-21T13:20:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-21",
@@ -2067,12 +1635,12 @@
    "channel": "pt-BR",
    "kind": "long",
    "n": 0,
-   "id": "mcp.pt-BR",
+   "id": "ai-email-writer.pt-BR",
    "status": "approved",
    "publish_at": "2026-12-21T11:30:00-03:00",
    "fb_publish_at": "2026-12-21T13:00:00-03:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-21",
@@ -2115,12 +1683,12 @@
    "channel": "en",
    "kind": "long",
    "n": 0,
-   "id": "ai-resume.en",
+   "id": "prompt-injection.en",
    "status": "approved",
    "publish_at": "2026-12-21T11:30:00-05:00",
    "fb_publish_at": "2026-12-21T13:00:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-21",
@@ -2132,7 +1700,7 @@
    "publish_at": "2026-12-21T11:30:00-06:00",
    "fb_publish_at": "2026-12-21T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-21",
@@ -2228,7 +1796,7 @@
    "publish_at": "2026-12-22T07:00:00+07:00",
    "fb_publish_at": "2026-12-22T08:40:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
@@ -2288,14 +1856,14 @@
    "publish_at": "2026-12-22T11:40:00+09:00",
    "fb_publish_at": "2026-12-22T13:10:00+09:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "prompt-writing.vi",
+   "id": "ai-resume.vi",
    "status": "approved",
    "publish_at": "2026-12-22T11:30:00+07:00",
    "fb_publish_at": "2026-12-22T13:00:00+07:00",
@@ -2312,7 +1880,7 @@
    "publish_at": "2026-12-22T11:40:00+07:00",
    "fb_publish_at": "2026-12-22T13:30:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-22",
@@ -2348,7 +1916,7 @@
    "publish_at": "2026-12-22T12:10:00+05:30",
    "fb_publish_at": "2026-12-22T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
@@ -2396,31 +1964,31 @@
    "publish_at": "2026-12-22T07:00:00-03:00",
    "fb_publish_at": "2026-12-22T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": "llm-explained.de",
+   "id": "automation-basics.de",
    "status": "approved",
    "publish_at": "2026-12-22T11:40:00+01:00",
    "fb_publish_at": "2026-12-22T13:10:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-22",
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": null,
-   "status": "empty",
+   "id": "ai-resume.fr",
+   "status": "approved",
    "publish_at": "2026-12-22T11:50:00+01:00",
    "fb_publish_at": "2026-12-22T13:20:00+01:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-22",
@@ -2456,7 +2024,7 @@
    "publish_at": "2026-12-22T07:00:00-05:00",
    "fb_publish_at": "2026-12-22T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
@@ -2499,12 +2067,12 @@
    "channel": "pt-BR",
    "kind": "long",
    "n": 0,
-   "id": "prompt-injection.pt-BR",
+   "id": "mcp.pt-BR",
    "status": "approved",
    "publish_at": "2026-12-22T11:30:00-03:00",
    "fb_publish_at": "2026-12-22T13:00:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-22",
@@ -2547,7 +2115,7 @@
    "channel": "en",
    "kind": "long",
    "n": 0,
-   "id": "llm-explained.en",
+   "id": "ai-resume.en",
    "status": "approved",
    "publish_at": "2026-12-22T11:30:00-05:00",
    "fb_publish_at": "2026-12-22T13:00:00-05:00",
@@ -2564,7 +2132,7 @@
    "publish_at": "2026-12-22T11:30:00-06:00",
    "fb_publish_at": "2026-12-22T13:10:00-06:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-22",
@@ -2660,7 +2228,7 @@
    "publish_at": "2026-12-23T07:00:00+07:00",
    "fb_publish_at": "2026-12-23T08:40:00+07:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-23",
@@ -2672,7 +2240,7 @@
    "publish_at": "2026-12-23T07:10:00+07:00",
    "fb_publish_at": "2026-12-23T08:50:00+07:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
@@ -2696,7 +2264,7 @@
    "publish_at": "2026-12-23T07:30:00+05:30",
    "fb_publish_at": "2026-12-23T09:00:00+05:30",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-22",
@@ -2720,14 +2288,14 @@
    "publish_at": "2026-12-23T11:40:00+09:00",
    "fb_publish_at": "2026-12-23T13:10:00+09:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-23",
    "channel": "vi",
    "kind": "long",
    "n": 0,
-   "id": "ai-image-prompts.vi",
+   "id": "prompt-writing.vi",
    "status": "approved",
    "publish_at": "2026-12-23T11:30:00+07:00",
    "fb_publish_at": "2026-12-23T13:00:00+07:00",
@@ -2756,7 +2324,7 @@
    "publish_at": "2026-12-23T07:10:00+01:00",
    "fb_publish_at": "2026-12-23T08:40:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-23",
@@ -2768,7 +2336,7 @@
    "publish_at": "2026-12-23T07:20:00+01:00",
    "fb_publish_at": "2026-12-23T08:50:00+01:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-23",
@@ -2780,7 +2348,7 @@
    "publish_at": "2026-12-23T12:10:00+05:30",
    "fb_publish_at": "2026-12-23T13:40:00+05:30",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-23",
@@ -2828,15 +2396,15 @@
    "publish_at": "2026-12-23T07:00:00-03:00",
    "fb_publish_at": "2026-12-23T08:30:00-03:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-23",
    "channel": "de",
    "kind": "long",
    "n": 0,
-   "id": null,
-   "status": "empty",
+   "id": "llm-explained.de",
+   "status": "approved",
    "publish_at": "2026-12-23T11:40:00+01:00",
    "fb_publish_at": "2026-12-23T13:10:00+01:00",
    "route": "grabcast",
@@ -2847,8 +2415,8 @@
    "channel": "fr",
    "kind": "long",
    "n": 0,
-   "id": null,
-   "status": "empty",
+   "id": "llm-explained.fr",
+   "status": "approved",
    "publish_at": "2026-12-23T11:50:00+01:00",
    "fb_publish_at": "2026-12-23T13:20:00+01:00",
    "route": "grabcast",
@@ -2888,7 +2456,7 @@
    "publish_at": "2026-12-23T07:00:00-05:00",
    "fb_publish_at": "2026-12-23T08:40:00-05:00",
    "route": "grabcast",
-   "own_api_turn": false
+   "own_api_turn": true
   },
   {
    "date": "2026-12-23",
@@ -2900,7 +2468,7 @@
    "publish_at": "2026-12-23T07:00:00-06:00",
    "fb_publish_at": "2026-12-23T08:40:00-06:00",
    "route": "grabcast",
-   "own_api_turn": true
+   "own_api_turn": false
   },
   {
    "date": "2026-12-23",
@@ -2931,7 +2499,7 @@
    "channel": "pt-BR",
    "kind": "long",
    "n": 0,
-   "id": "ai-fact-check.pt-BR",
+   "id": "prompt-injection.pt-BR",
    "status": "approved",
    "publish_at": "2026-12-23T11:30:00-03:00",
    "fb_publish_at": "2026-12-23T13:00:00-03:00",
@@ -2979,7 +2547,7 @@
    "channel": "en",
    "kind": "long",
    "n": 0,
-   "id": "ai-image-prompts.en",
+   "id": "llm-explained.en",
    "status": "approved",
    "publish_at": "2026-12-23T11:30:00-05:00",
    "fb_publish_at": "2026-12-23T13:00:00-05:00",
@@ -3059,6 +2627,18 @@
    "own_api_turn": false
   },
   {
+   "date": "2026-12-24",
+   "channel": "ja",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:10:00+09:00",
+   "fb_publish_at": "2026-12-24T08:50:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
    "date": "2026-12-23",
    "channel": "pt-BR",
    "kind": "short",
@@ -3069,6 +2649,30 @@
    "fb_publish_at": "2026-12-23T22:00:00-03:00",
    "route": "grabcast",
    "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "vi",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:00:00+07:00",
+   "fb_publish_at": "2026-12-24T08:40:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "id",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:10:00+07:00",
+   "fb_publish_at": "2026-12-24T08:50:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": true
   },
   {
    "date": "2026-12-23",
@@ -3083,6 +2687,18 @@
    "own_api_turn": false
   },
   {
+   "date": "2026-12-24",
+   "channel": "hi",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:30:00+05:30",
+   "fb_publish_at": "2026-12-24T09:00:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
    "date": "2026-12-23",
    "channel": "es",
    "kind": "short",
@@ -3091,6 +2707,390 @@
    "status": "empty",
    "publish_at": "2026-12-23T20:30:00-06:00",
    "fb_publish_at": "2026-12-23T22:00:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "ja",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T11:40:00+09:00",
+   "fb_publish_at": "2026-12-24T13:10:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "vi",
+   "kind": "long",
+   "n": 0,
+   "id": "ai-image-prompts.vi",
+   "status": "approved",
+   "publish_at": "2026-12-24T11:30:00+07:00",
+   "fb_publish_at": "2026-12-24T13:00:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "id",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T11:40:00+07:00",
+   "fb_publish_at": "2026-12-24T13:30:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "de",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:10:00+01:00",
+   "fb_publish_at": "2026-12-24T08:40:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "fr",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:20:00+01:00",
+   "fb_publish_at": "2026-12-24T08:50:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "hi",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T12:10:00+05:30",
+   "fb_publish_at": "2026-12-24T13:40:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "ja",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:00:00+09:00",
+   "fb_publish_at": "2026-12-24T17:30:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "vi",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:00:00+07:00",
+   "fb_publish_at": "2026-12-24T17:30:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "id",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:10:00+07:00",
+   "fb_publish_at": "2026-12-24T18:00:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "pt-BR",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:00:00-03:00",
+   "fb_publish_at": "2026-12-24T08:30:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "de",
+   "kind": "long",
+   "n": 0,
+   "id": "ai-for-excel.de",
+   "status": "approved",
+   "publish_at": "2026-12-24T11:40:00+01:00",
+   "fb_publish_at": "2026-12-24T13:10:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "fr",
+   "kind": "long",
+   "n": 0,
+   "id": "ai-image-prompts.fr",
+   "status": "approved",
+   "publish_at": "2026-12-24T11:50:00+01:00",
+   "fb_publish_at": "2026-12-24T13:20:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "hi",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:40:00+05:30",
+   "fb_publish_at": "2026-12-24T18:10:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "ja",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:40:00+09:00",
+   "fb_publish_at": "2026-12-24T22:10:00+09:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "en",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:00:00-05:00",
+   "fb_publish_at": "2026-12-24T08:40:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "es",
+   "kind": "short",
+   "n": 1,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T07:00:00-06:00",
+   "fb_publish_at": "2026-12-24T08:40:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": true
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "vi",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:30:00+07:00",
+   "fb_publish_at": "2026-12-24T22:00:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "id",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:50:00+07:00",
+   "fb_publish_at": "2026-12-24T22:30:00+07:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "pt-BR",
+   "kind": "long",
+   "n": 0,
+   "id": "ai-fact-check.pt-BR",
+   "status": "approved",
+   "publish_at": "2026-12-24T11:30:00-03:00",
+   "fb_publish_at": "2026-12-24T13:00:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "de",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:10:00+01:00",
+   "fb_publish_at": "2026-12-24T17:40:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "fr",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:20:00+01:00",
+   "fb_publish_at": "2026-12-24T17:50:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "hi",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T21:10:00+05:30",
+   "fb_publish_at": "2026-12-24T22:40:00+05:30",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "en",
+   "kind": "long",
+   "n": 0,
+   "id": "ai-image-prompts.en",
+   "status": "approved",
+   "publish_at": "2026-12-24T11:30:00-05:00",
+   "fb_publish_at": "2026-12-24T13:00:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "es",
+   "kind": "long",
+   "n": 0,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T11:30:00-06:00",
+   "fb_publish_at": "2026-12-24T13:10:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "pt-BR",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:00:00-03:00",
+   "fb_publish_at": "2026-12-24T17:30:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "de",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:30:00+01:00",
+   "fb_publish_at": "2026-12-24T22:10:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "fr",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:40:00+01:00",
+   "fb_publish_at": "2026-12-24T22:20:00+01:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "en",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:00:00-05:00",
+   "fb_publish_at": "2026-12-24T17:30:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "es",
+   "kind": "short",
+   "n": 2,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T16:00:00-06:00",
+   "fb_publish_at": "2026-12-24T17:40:00-06:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "pt-BR",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:30:00-03:00",
+   "fb_publish_at": "2026-12-24T22:00:00-03:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "en",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:30:00-05:00",
+   "fb_publish_at": "2026-12-24T22:00:00-05:00",
+   "route": "grabcast",
+   "own_api_turn": false
+  },
+  {
+   "date": "2026-12-24",
+   "channel": "es",
+   "kind": "short",
+   "n": 3,
+   "id": null,
+   "status": "empty",
+   "publish_at": "2026-12-24T20:30:00-06:00",
+   "fb_publish_at": "2026-12-24T22:00:00-06:00",
    "route": "grabcast",
    "own_api_turn": false
   }
