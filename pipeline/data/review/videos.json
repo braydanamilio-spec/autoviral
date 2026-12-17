@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T22:32:03Z",
+ "updated": "2026-12-17T22:43:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11859,20 +11859,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "Vídeo real ou falso? Veja a origem primeiro",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9e32854749680a2d",
-   "run_id": "49245797812",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49245797812",
+   "run_id": 50173684976,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173684976",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-14T08:40:31Z",
-   "updated": "2026-12-14T08:40:31Z",
+   "updated": "2026-12-17T22:43:28Z",
    "qc": {
     "pre": {
      "score": 94.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.998,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.949,
+      "pacing": 0.853
+     }
     }
-   }
+   },
+   "voiced_sha": "9e32854749680a2d",
+   "voiced_at": "2026-12-17T22:43:28Z"
   },
   {
    "id": "ai-privacy-checklist.de.v3",
