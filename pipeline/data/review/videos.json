@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T11:07:05Z",
+ "updated": "2026-12-17T11:07:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10638,20 +10638,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "3 mots de l'IA qu'on confond",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "00643f60611604ae",
-   "run_id": "49084643091",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084643091",
+   "run_id": 50033246952,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50033246952",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-13T08:03:14Z",
-   "updated": "2026-12-13T08:03:14Z",
+   "updated": "2026-12-17T11:07:08Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.868,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.94,
+      "pacing": 0.754
+     }
     }
-   }
+   },
+   "voiced_sha": "00643f60611604ae",
+   "voiced_at": "2026-12-17T11:07:08Z"
   },
   {
    "id": "ai-resume.pt-BR.v3",
