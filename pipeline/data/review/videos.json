@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T11:07:01Z",
+ "updated": "2026-12-17T11:07:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10596,20 +10596,41 @@
    "lang": "de",
    "kind": "short",
    "title": "KI klingt sicher: stimmt es?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "edfa06dd9e08a138",
-   "run_id": "49084632268",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49084632268",
+   "run_id": 50033219467,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50033219467",
    "artifact": "videos-ai-fact-check",
    "drafted_at": "2026-12-13T08:03:14Z",
-   "updated": "2026-12-13T08:03:14Z",
+   "updated": "2026-12-17T11:07:05Z",
    "qc": {
     "pre": {
      "score": 94.5,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.98,
+      "pacing": 0.806
+     }
     }
-   }
+   },
+   "voiced_sha": "edfa06dd9e08a138",
+   "voiced_at": "2026-12-17T11:07:05Z"
   },
   {
    "id": "ai-glossary.fr.v3",
