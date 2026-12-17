@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T22:46:41Z",
+ "updated": "2026-12-17T22:52:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15628,6 +15628,90 @@
    "qc": {
     "pre": {
      "score": 92.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.fr.v3",
+   "slug": "ai-small-business",
+   "lang": "fr",
+   "kind": "short",
+   "title": "L'IA a écrit un avis : peut-on le publier ?",
+   "stage": "draft_silent",
+   "script_sha": "cb012cd367a95c90",
+   "run_id": "50176649960",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176649960",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-17T22:52:25Z",
+   "qc": {
+    "pre": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-meeting-notes.pt-BR.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA na sua reunião: quem concordou?",
+   "stage": "draft_silent",
+   "script_sha": "2e427ce2eac7fc2d",
+   "run_id": "50176674332",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176674332",
+   "artifact": "videos-ai-meeting-notes",
+   "drafted_at": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-17T22:52:25Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "deepfake-spotting.vi.v3",
+   "slug": "deepfake-spotting",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Video thật hay giả? Kiểm tra nguồn trước",
+   "stage": "draft_silent",
+   "script_sha": "738177498d15ca1c",
+   "run_id": "50176696701",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176696701",
+   "artifact": "videos-deepfake-spotting",
+   "drafted_at": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-17T22:52:25Z",
+   "qc": {
+    "pre": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "claude-md-memory.pt-BR.v3",
+   "slug": "claude-md-memory",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA quebrou a sua regra: bilhete ou cadeado?",
+   "stage": "draft_silent",
+   "script_sha": "87eff75533a8fe89",
+   "run_id": "50176721114",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176721114",
+   "artifact": "videos-claude-md-memory",
+   "drafted_at": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-17T22:52:25Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
      "pass": true,
      "critical": 0
     }
