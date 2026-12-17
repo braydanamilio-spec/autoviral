@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T00:39:10Z",
+ "updated": "2026-12-17T00:43:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13046,13 +13046,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Prompts de imagem com IA que funcionam: mude uma coisa por vez",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "2a806ac42255e852",
    "pipe": {
     "voiced": [
      "2026-12-17T00:01:54Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 49937298703,
     "since": "2026-12-17T00:01:54Z",
@@ -13068,12 +13068,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.9
+     "draft": 93.9,
+     "post": 92.2
     },
     "fails": 0,
-    "updated": "2026-12-16T01:30:01Z"
+    "updated": "2026-12-17T00:43:42Z",
+    "stored": true
    },
-   "updated": "2026-12-17T00:01:54Z",
+   "updated": "2026-12-17T00:43:42Z",
    "qc": {
     "draft": {
      "total": 64.7,
@@ -13081,8 +13083,32 @@
      "pacing": 7.53,
      "run_id": "49687674410",
      "updated": "2026-12-16T01:29:47Z"
+    },
+    "post": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.829,
+      "pacing": 0.915
+     }
     }
-   }
+   },
+   "voiced_sha": "2a806ac42255e852",
+   "voiced_at": "2026-12-17T00:43:42Z",
+   "run_id": "49937298703",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49937298703",
+   "artifact": "long-ai-image-prompts-pt-BR"
   },
   {
    "id": "llm-explained.es",
