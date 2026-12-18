@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T20:20:48Z",
+ "updated": "2026-12-18T20:20:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14715,18 +14715,29 @@
    "title": "KI schrieb eine Bewertung: posten?",
    "stage": "draft_silent",
    "script_sha": "3e513cfd74539f04",
-   "run_id": "49865511835",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49865511835",
+   "run_id": 50378419318,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378419318",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-16T18:00:52Z",
-   "updated": "2026-12-16T18:00:52Z",
+   "updated": "2026-12-18T20:20:51Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": null,
+     "pass": false,
+     "critical": 0,
+     "incomplete": true,
+     "criteria": {}
     }
-   }
+   },
+   "voice_failed_at": "2026-12-18T20:20:51Z",
+   "fixes": [
+    "voiced render failed: see the run log"
+   ]
   },
   {
    "id": "automation-basics.fr.v3",
