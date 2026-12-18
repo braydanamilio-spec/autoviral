@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T02:04:58Z",
+ "updated": "2026-12-18T02:05:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16759,10 +16759,10 @@
    "lang": "vi.v3",
    "kind": "short",
    "title": "AI viết email: gửi chưa?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "073808076c2f342d",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50204752293,
     "since": "2026-12-18T01:52:34Z",
@@ -16774,13 +16774,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "073808076c2f342d",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-18T01:52:34Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 86.6
+    },
+    "stored": false,
+    "store_since": "2026-12-18T02:05:00Z",
+    "updated": "2026-12-18T02:05:00Z"
    },
-   "updated": "2026-12-18T01:52:34Z"
+   "updated": "2026-12-18T02:05:00Z",
+   "voiced_sha": "073808076c2f342d",
+   "voiced_at": "2026-12-18T02:05:00Z",
+   "run_id": "50204752293",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50204752293",
+   "artifact": "videos-ai-email-writer",
+   "qc": {
+    "post": {
+     "score": 86.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.751,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.805,
+      "pacing": 0.77
+     }
+    }
+   }
   },
   {
    "id": "ai-email-writer.en.v3",
