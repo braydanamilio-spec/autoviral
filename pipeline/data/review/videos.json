@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:39:07Z",
+ "updated": "2026-12-18T00:39:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15276,13 +15276,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Memakai AI di Excel dengan aman: cek setiap angka",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "2924fabbc4eed444",
    "pipe": {
     "voiced": [
      "2026-12-18T00:05:00Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50188988306,
     "since": "2026-12-18T00:05:00Z",
@@ -15298,12 +15298,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.0
+     "draft": 98.0,
+     "post": 92.5
     },
     "fails": 0,
-    "updated": "2026-12-17T01:50:02Z"
+    "updated": "2026-12-18T00:39:10Z",
+    "stored": true
    },
-   "updated": "2026-12-18T00:05:00Z",
+   "updated": "2026-12-18T00:39:10Z",
    "qc": {
     "draft": {
      "total": 67.1,
@@ -15311,8 +15313,32 @@
      "pacing": 7.43,
      "run_id": "49950529360",
      "updated": "2026-12-17T01:45:26Z"
+    },
+    "post": {
+     "score": 92.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.84,
+      "pacing": 0.905
+     }
     }
-   }
+   },
+   "voiced_sha": "2924fabbc4eed444",
+   "voiced_at": "2026-12-18T00:39:10Z",
+   "run_id": "50188988306",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50188988306",
+   "artifact": "long-ai-for-excel-id"
   },
   {
    "id": "ai-resume.ja.v3",
