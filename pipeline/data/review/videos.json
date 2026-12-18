@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:18:00Z",
+ "updated": "2026-12-18T01:22:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16167,7 +16167,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-18T00:53:01Z"
+   "updated": "2026-12-18T00:53:01Z",
+   "qc": {
+    "draft": {
+     "total": 67.0,
+     "visual": 27.53,
+     "pacing": 7.17,
+     "run_id": "50196319379",
+     "updated": "2026-12-18T01:22:42Z"
+    }
+   }
   },
   {
    "id": "ai-fact-check.hi",
