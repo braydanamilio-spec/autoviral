@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:57:58Z",
+ "updated": "2026-12-18T01:58:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16246,13 +16246,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Cek jawaban AI apa pun dalam 5 menit",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "888b469b521ae5ad",
    "pipe": {
     "voiced": [
      "2026-12-18T01:24:04Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50200779825,
     "since": "2026-12-18T01:24:04Z",
@@ -16268,12 +16268,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.8
+     "draft": 97.8,
+     "post": 97.8
     },
     "fails": 0,
-    "updated": "2026-12-18T01:23:04Z"
+    "updated": "2026-12-18T01:58:01Z",
+    "stored": true
    },
-   "updated": "2026-12-18T01:24:04Z",
+   "updated": "2026-12-18T01:58:01Z",
    "qc": {
     "draft": {
      "total": 67.0,
@@ -16281,8 +16283,32 @@
      "pacing": 7.17,
      "run_id": "50196319379",
      "updated": "2026-12-18T01:22:42Z"
+    },
+    "post": {
+     "score": 97.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.94,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.962,
+      "pacing": 0.929
+     }
     }
-   }
+   },
+   "voiced_sha": "888b469b521ae5ad",
+   "voiced_at": "2026-12-18T01:58:01Z",
+   "run_id": "50200779825",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50200779825",
+   "artifact": "long-ai-fact-check-id"
   },
   {
    "id": "ai-fact-check.hi",
