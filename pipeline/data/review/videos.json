@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T20:07:13Z",
+ "updated": "2026-12-18T20:08:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14591,18 +14591,29 @@
    "title": "Clip vrai ou faux ? Vérifiez d'abord la source",
    "stage": "draft_silent",
    "script_sha": "d5aa0634aade2f88",
-   "run_id": "49758385513",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758385513",
+   "run_id": 50378345986,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378345986",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-18T20:08:29Z",
    "qc": {
     "pre": {
      "score": 93.4,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": null,
+     "pass": false,
+     "critical": 0,
+     "incomplete": true,
+     "criteria": {}
     }
-   }
+   },
+   "voice_failed_at": "2026-12-18T20:08:29Z",
+   "fixes": [
+    "voiced render failed: see the run log"
+   ]
   },
   {
    "id": "ai-meeting-notes.de.v3",
