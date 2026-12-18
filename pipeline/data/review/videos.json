@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:53:01Z",
+ "updated": "2026-12-18T00:53:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16070,6 +16070,33 @@
     "alert": false
    },
    "updated": "2026-12-18T00:53:01Z"
+  },
+  {
+   "id": "ai-fact-check.hi",
+   "slug": "ai-fact-check",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI का कोई भी जवाब 5 मिनट में जाँचें",
+   "stage": "draft_silent",
+   "script_sha": "8b1507c2aed7da1b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50196344918,
+    "since": "2026-12-18T00:53:12Z",
+    "sig": "d5344742cc3e5ed3",
+    "sig_parts": {
+     "script": "8b1507c2aed7da1b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8b1507c2aed7da1b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-18T00:53:12Z"
   }
  ]
 }
