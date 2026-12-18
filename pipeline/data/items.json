@@ -1,6 +1,160 @@
 {
  "items": [
   {
+   "category": "media",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "6a0b406778d0",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-18T23:43:27Z",
+   "source": "techcrunch-ai",
+   "summary": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
+   "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+   "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "hn": {
+    "comments": 0,
+    "id": 50958822,
+    "points": 30
+   },
+   "id": "5f10279447eb",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T23:17:24Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Three bugs in Anthropic's verified Rattle parser",
+   "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "54c70e60cb54",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-18T23:04:08Z",
+   "source": "verge-ai",
+   "summary": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature initially launched for Pro plans (which start at […]",
+   "title": "ChatGPT’s Skydive voice control is now on Windows",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "5fc842de1d4a",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-18T22:37:33Z",
+   "source": "verge-ai",
+   "summary": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\" saying that the deals still need to be reported […]",
+   "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+   "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "90f00b63b00b",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-18T22:19:44Z",
+   "source": "techcrunch-ai",
+   "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+   "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+   "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "aa2e02529120",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-18T22:05:00Z",
+   "source": "google-research",
+   "summary": "Machine Intelligence",
+   "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+   "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "e33d9135e35d",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-18T21:59:31Z",
+   "source": "ars-ai",
+   "summary": "Lawsuit: Chatbot called parents “emotional vampires,” told girl to “secure your freedom.”",
+   "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+   "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "dac5f2326e3c",
+   "lang": "en",
+   "org": "meta",
+   "published": "2026-12-18T21:55:35Z",
+   "source": "pytorch",
+   "summary": "TL;DR torch.cuda.graph is simple to use in an isolated benchmark. Our harder lesson came when we moved a captured graph into a service where other work runs on other threads.... The post Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service appeared first on PyTorch .",
+   "title": "Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service",
+   "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "f4beb4f109aa",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T21:48:54Z",
+   "source": "openai-python",
+   "summary": "3.74.1 (2026-12-18) Performance Improvements avoid copying growing text while draining Responses streams ( #4495 ) ( 0512170 ) avoid copying unused initial WebSocket metadata ( #4501 ) ( a142b53 ) avoid importing NumPy for the first embedding ( #4484 ) ( 6928eb8 ) consider the combined size of inline images ( #4498 ) ( 644a9c1 ) construct concrete response models directly ( #4499 ) ( 7c8ce01 ) def",
+   "title": "v3.74.1",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.1"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "hn": {
+    "comments": 25,
+    "id": 50957659,
+    "points": 30
+   },
+   "id": "26990d752fce",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T21:36:10Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "The Issue with Nvidia No One Is Talking About",
+   "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "35688af39d6a",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-18T20:48:26Z",
+   "source": "techcrunch-ai",
+   "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
+   "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+   "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "51c3b6e2802f",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-18T20:34:55Z",
+   "source": "claude-code",
+   "summary": "What's changed Skills from MCP servers are now generally available Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn Added ctrl+x d to deny a blocked site or command and go on to the next prompt Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, o",
+   "title": "v2.1.353",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-18T20:26:37Z",
    "id": "610a6e6ddc1c",
@@ -35,6 +189,23 @@
    "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
    "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
    "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "hn": {
+    "comments": 50,
+    "id": 50956530,
+    "points": 150
+   },
+   "id": "9c07ff8232bf",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T19:57:18Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+   "url": "https://github.com/V3sr/chonk.cpp"
   },
   {
    "category": "research",
@@ -273,9 +444,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 100,
+    "comments": 175,
     "id": 50954030,
-    "points": 75
+    "points": 100
    },
    "id": "0b1224c3e85f",
    "lang": "en",
@@ -314,9 +485,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 375,
+    "comments": 450,
     "id": 50953587,
-    "points": 425
+    "points": 575
    },
    "id": "4684731bf81c",
    "lang": "en",
@@ -331,9 +502,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 275,
+    "comments": 325,
     "id": 50953345,
-    "points": 375
+    "points": 525
    },
    "id": "50d6e145f940",
    "lang": "en",
@@ -348,9 +519,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 125,
+    "comments": 150,
     "id": 50953208,
-    "points": 300
+    "points": 350
    },
    "id": "104d02170c48",
    "lang": "en",
@@ -475,7 +646,7 @@
    "hn": {
     "comments": 0,
     "id": 50951473,
-    "points": 50
+    "points": 75
    },
    "id": "7028f6d948ee",
    "lang": "en",
@@ -624,7 +795,7 @@
    "hn": {
     "comments": 150,
     "id": 50948647,
-    "points": 400
+    "points": 450
    },
    "id": "f6b08b7f1602",
    "lang": "en",
@@ -1623,6 +1794,30 @@
    "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models"
   },
   {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "8bcf73872bac",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "openai-news",
+   "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+   "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+   "url": "https://openai.com/business/customer-stories/qodo"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "65e64a28d1e0",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "openai-news",
+   "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+   "title": "From better models to faster inference with Etched",
+   "url": "https://openai.com/index/faster-inference-with-etched"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-18T09:21:43Z",
    "id": "34d64ca1a929",
@@ -2498,6 +2693,18 @@
    "summary": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
    "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
    "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "7da02ebc57af",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T15:17:01Z",
+   "source": "producthunt-ai",
+   "summary": "The fastest, simplest way to control robots with AI Discussion | Link",
+   "title": "Hebbian RUA",
+   "url": "https://www.producthunt.com/products/hebbian-rua"
   },
   {
    "category": "media",
@@ -4851,6 +5058,18 @@
    "summary": "",
    "title": "Vercel Flags now shows SDK key usage",
    "url": "https://vercel.com/changelog/vercel-flags-now-shows-sdk-key-usage"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T23:50:36Z",
+   "id": "8cd4503d6961",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T12:24:34Z",
+   "source": "producthunt-ai",
+   "summary": "Automate your products videos with prompts E2E! Discussion | Link",
+   "title": "FeatureTape",
+   "url": "https://www.producthunt.com/products/featuretape"
   },
   {
    "category": "official_blog",
@@ -10306,107 +10525,6 @@
    "summary": "We fixed a bug that counted Copilot code review as Copilot cloud agent activity. We also changed how code review sessions are counted, so each review now counts once. You may see lower cloud agent co… The post Improvements to GitHub Copilot usage reporting appeared first on The GitHub Blog .",
    "title": "Improvements to GitHub Copilot usage reporting",
    "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "1d670a7578fe",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-11T23:13:05Z",
-   "source": "verge-ai",
-   "summary": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach that can indicate if an upload was made or edited with AI, but it's only supported by a few companies currently, including […]",
-   "title": "Google’s SynthID Detector is checking for C2PA metadata now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "b583945ebfd6",
-   "lang": "en",
-   "org": "nvidia",
-   "published": "2026-12-11T22:35:56Z",
-   "source": "nvidia-dev",
-   "summary": "Third-party AI agents have opened a new channel for retailers to reach shoppers. But because those agents sit between the retailer and the shopper, a...",
-   "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
-   "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-13T18:19:01Z",
-   "id": "a6405ff3ba5d",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T22:23:47Z",
-   "source": "producthunt-ai",
-   "summary": "AI support answers from your docs, right on your website Discussion | Link",
-   "title": "DocsAlot Support Widget",
-   "url": "https://www.producthunt.com/products/docsalot-2"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "c4787d421b3b",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "This post introduces the Token Misuse detector in Agent Anomaly Detection, designed to identify runaway AI agent token waste without flagging legitimate power users. It details three common abuse patterns—token spikes, recursive meta-summaries, and infinite loops—and explains how a two-stage statistical and LLM-based analysis pipeline separates intent from total token volume. Evaluation on simulat",
-   "title": "Catch token misuse with Agent Anomaly Detection",
-   "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "c2fbff8463cb",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Google Antigravity is now available on the Eclipse Marketplace, bringing autonomous Gemini-powered AI agents directly into your enterprise Eclipse workspace. The extension integrates with native Eclipse features like the Compare editor and terminal command buffers to support Java, C/C++, and cloud backend workflows. Developers can leverage intelligent agent orchestration and background sandboxes w",
-   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "hn": {
-    "comments": 175,
-    "id": 50859326,
-    "points": 400
-   },
-   "id": "0bd75263ec5b",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T21:12:51Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "2c91df32fa47",
-   "lang": "en",
-   "org": "databricks",
-   "published": "2026-12-11T21:00:00Z",
-   "source": "databricks",
-   "summary": "Creator marketing has become one of the most data-intensive channels a brand runs...",
-   "title": "How Traackr built AI-native creator marketing on Databricks",
-   "url": "https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "52e030d970bf",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-11T20:57:05Z",
-   "source": "techcrunch-ai",
-   "summary": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?",
-   "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-   "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
   }
  ]
 }
