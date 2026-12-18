@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:39:55Z",
+ "updated": "2026-12-18T00:40:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15887,6 +15887,33 @@
      "updated": "2026-12-18T00:33:44Z"
     }
    }
+  },
+  {
+   "id": "ai-fact-check.de",
+   "slug": "ai-fact-check",
+   "lang": "de",
+   "kind": "long",
+   "title": "Jede KI-Antwort in 5 Minuten prüfen",
+   "stage": "draft_silent",
+   "script_sha": "32ea5abe6acb4bff",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50194376966,
+    "since": "2026-12-18T00:40:06Z",
+    "sig": "02496dbbe00b5ac6",
+    "sig_parts": {
+     "script": "32ea5abe6acb4bff",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "32ea5abe6acb4bff",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-18T00:40:06Z"
   }
  ]
 }
