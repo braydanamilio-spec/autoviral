@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T13:38:08Z",
+ "updated": "2026-12-18T13:38:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14463,20 +14463,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Lernen mit KI: erst versuchen, dann fragen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ccd4eeea490266ef",
-   "run_id": "49705772678",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49705772678",
+   "run_id": 50304788510,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50304788510",
    "artifact": "videos-ai-study-method",
    "drafted_at": "2026-12-16T03:00:13Z",
-   "updated": "2026-12-16T03:00:13Z",
+   "updated": "2026-12-18T13:38:11Z",
    "qc": {
     "pre": {
      "score": 93.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.995,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.974,
+      "pacing": 0.864
+     }
     }
-   }
+   },
+   "voiced_sha": "ccd4eeea490266ef",
+   "voiced_at": "2026-12-18T13:38:11Z"
   },
   {
    "id": "claude-md-memory.fr.v3",
