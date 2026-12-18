@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:46:21Z",
+ "updated": "2026-12-18T01:46:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16380,6 +16380,35 @@
     "alert": false
    },
    "updated": "2026-12-18T01:18:00Z"
+  },
+  {
+   "id": "ai-for-excel.id.v3",
+   "slug": "ai-for-excel",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Total dari AI: benarkah?",
+   "stage": "draft_silent",
+   "script_sha": "d6e1f859982ed0f3",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50203927268,
+    "since": "2026-12-18T01:46:32Z",
+    "sig": "405afdfd57dcd557",
+    "sig_parts": {
+     "script": "d6e1f859982ed0f3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d6e1f859982ed0f3",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:46:32Z"
+    ]
+   },
+   "updated": "2026-12-18T01:46:32Z"
   }
  ]
 }
