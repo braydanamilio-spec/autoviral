@@ -1,6 +1,6 @@
 {
  "dry_run": true,
- "generated": "2026-12-18T13:18:01Z",
+ "generated": "2026-12-18T20:00:29Z",
  "start": "2026-12-19",
  "days": 7,
  "ceiling_per_day": 36,
@@ -8,7 +8,7 @@
   "vi": {
    "approved_long": 9,
    "approved_short": 8,
-   "waiting_owner": 22,
+   "waiting_owner": 24,
    "days_of_long": 9,
    "days_of_short": 2
   },
@@ -22,23 +22,23 @@
   "pt-BR": {
    "approved_long": 10,
    "approved_short": 12,
-   "waiting_owner": 29,
+   "waiting_owner": 31,
    "days_of_long": 10,
    "days_of_short": 4
   },
   "de": {
    "approved_long": 9,
-   "approved_short": 15,
+   "approved_short": 17,
    "waiting_owner": 30,
    "days_of_long": 9,
    "days_of_short": 5
   },
   "fr": {
    "approved_long": 8,
-   "approved_short": 11,
+   "approved_short": 13,
    "waiting_owner": 32,
    "days_of_long": 8,
-   "days_of_short": 3
+   "days_of_short": 4
   },
   "es": {
    "approved_long": 0,
@@ -1731,8 +1731,8 @@
    "channel": "fr",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "free-vs-paid.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-22T20:40:00+01:00",
    "fb_publish_at": "2026-12-22T22:20:00+01:00",
    "route": "grabcast",
@@ -1899,8 +1899,8 @@
    "channel": "fr",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "claude-md-memory.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-23T07:20:00+01:00",
    "fb_publish_at": "2026-12-23T08:50:00+01:00",
    "route": "grabcast",
@@ -2319,8 +2319,8 @@
    "channel": "de",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-study-method.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-24T07:10:00+01:00",
    "fb_publish_at": "2026-12-24T08:40:00+01:00",
    "route": "grabcast",
@@ -2511,8 +2511,8 @@
    "channel": "de",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-bias-basics.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-24T16:10:00+01:00",
    "fb_publish_at": "2026-12-24T17:40:00+01:00",
    "route": "grabcast",
