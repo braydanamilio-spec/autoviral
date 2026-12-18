@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:40:06Z",
+ "updated": "2026-12-18T00:40:16Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15914,6 +15914,33 @@
     "alert": false
    },
    "updated": "2026-12-18T00:40:06Z"
+  },
+  {
+   "id": "ai-fact-check.fr",
+   "slug": "ai-fact-check",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Vérifier n'importe quelle réponse d'IA en 5 minutes",
+   "stage": "draft_silent",
+   "script_sha": "a8f1e543f8869b67",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50194405333,
+    "since": "2026-12-18T00:40:16Z",
+    "sig": "f45f32b7bd8d8c76",
+    "sig_parts": {
+     "script": "a8f1e543f8869b67",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a8f1e543f8869b67",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-18T00:40:16Z"
   }
  ]
 }
