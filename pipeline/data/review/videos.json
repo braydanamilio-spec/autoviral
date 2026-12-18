@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T05:56:42Z",
+ "updated": "2026-12-18T06:07:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13295,20 +13295,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "3 palavras de IA que todo mundo confunde",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "cbb5dac9c58ad436",
-   "run_id": "49565964147",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49565964147",
+   "run_id": 50236073149,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50236073149",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-15T14:45:12Z",
-   "updated": "2026-12-15T14:45:12Z",
+   "updated": "2026-12-18T06:07:33Z",
    "qc": {
     "pre": {
      "score": 93.7,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.922,
+      "pacing": 0.976
+     }
     }
-   }
+   },
+   "voiced_sha": "cbb5dac9c58ad436",
+   "voiced_at": "2026-12-18T06:07:33Z"
   },
   {
    "id": "ai-email-writer.de.v3",
