@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:45:50Z",
+ "updated": "2026-12-18T00:46:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15967,6 +15967,33 @@
     "alert": false
    },
    "updated": "2026-12-18T00:40:16Z"
+  },
+  {
+   "id": "ai-fact-check.es",
+   "slug": "ai-fact-check",
+   "lang": "es",
+   "kind": "long",
+   "title": "Verifica cualquier respuesta de la IA en 5 minutos",
+   "stage": "draft_silent",
+   "script_sha": "b2f3caa049a94e3d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50195412639,
+    "since": "2026-12-18T00:46:52Z",
+    "sig": "317caf6027494dba",
+    "sig_parts": {
+     "script": "b2f3caa049a94e3d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b2f3caa049a94e3d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-18T00:46:52Z"
   }
  ]
 }
