@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T02:04:55Z",
+ "updated": "2026-12-18T02:04:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16697,10 +16697,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIの合計、合っている？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0e1f721a14038f42",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50204727852,
     "since": "2026-12-18T01:52:24Z",
@@ -16712,13 +16712,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "0e1f721a14038f42",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-18T01:52:24Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.7
+    },
+    "stored": false,
+    "store_since": "2026-12-18T02:04:57Z",
+    "updated": "2026-12-18T02:04:58Z"
    },
-   "updated": "2026-12-18T01:52:24Z"
+   "updated": "2026-12-18T02:04:58Z",
+   "voiced_sha": "0e1f721a14038f42",
+   "voiced_at": "2026-12-18T02:04:58Z",
+   "run_id": "50204727852",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50204727852",
+   "artifact": "videos-ai-for-excel",
+   "qc": {
+    "post": {
+     "score": 93.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.918,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.944,
+      "pacing": 0.927
+     }
+    }
+   }
   },
   {
    "id": "ai-email-writer.vi.v3",
