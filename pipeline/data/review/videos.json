@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:27:35Z",
+ "updated": "2026-12-18T00:28:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2732,7 +2732,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727530062",
    "artifact": "long-ai-for-excel-hi",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-18T00:27:35Z",
+   "updated": "2026-12-18T00:28:27Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -2748,11 +2748,13 @@
     }
    },
    "pipe": {
-    "voiced": [],
-    "state": "draft_ok",
-    "step": "draft",
-    "run": 50189016800,
-    "since": "2026-12-18T00:05:10Z",
+    "voiced": [
+     "2026-12-18T00:28:27Z"
+    ],
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50192576008,
+    "since": "2026-12-18T00:28:27Z",
     "sig": "77094ab4a712a043",
     "sig_parts": {
      "script": "2eca3e9ec40ca8e6",
