@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:52:24Z",
+ "updated": "2026-12-18T01:52:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16510,6 +16510,35 @@
     ]
    },
    "updated": "2026-12-18T01:52:24Z"
+  },
+  {
+   "id": "ai-email-writer.vi.v3",
+   "slug": "ai-email-writer",
+   "lang": "vi.v3",
+   "kind": "short",
+   "title": "AI viết email: gửi chưa?",
+   "stage": "draft_silent",
+   "script_sha": "073808076c2f342d",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50204752293,
+    "since": "2026-12-18T01:52:34Z",
+    "sig": "834551aea1aa47b8",
+    "sig_parts": {
+     "script": "073808076c2f342d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "073808076c2f342d",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:52:34Z"
+    ]
+   },
+   "updated": "2026-12-18T01:52:34Z"
   }
  ]
 }
