@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T02:05:03Z",
+ "updated": "2026-12-18T02:10:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5131,7 +5131,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50205615009",
    "artifact": "videos-ai-email-writer",
    "drafted_at": "2026-12-09T04:43:15Z",
-   "updated": "2026-12-18T02:04:15Z",
+   "updated": "2026-12-18T02:10:43Z",
    "qc": {
     "pre": {
      "score": 96.2,
@@ -5159,7 +5159,7 @@
     }
    },
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 50205615009,
     "since": "2026-12-18T01:59:10Z",
@@ -5171,7 +5171,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "1960b94d6653ad6d",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-18T01:59:10Z"
@@ -5180,9 +5180,11 @@
     "scores": {
      "post": 93.1
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-18T02:04:14Z",
-    "updated": "2026-12-18T02:04:15Z"
+    "updated": "2026-12-18T02:10:43Z",
+    "store_at": "2026-12-18T02:10:42Z",
+    "store_note": "stored"
    },
    "voiced_sha": "1960b94d6653ad6d",
    "voiced_at": "2026-12-18T02:04:15Z"
