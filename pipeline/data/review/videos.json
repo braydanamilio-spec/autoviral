@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:46:32Z",
+ "updated": "2026-12-18T01:46:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16409,6 +16409,35 @@
     ]
    },
    "updated": "2026-12-18T01:46:32Z"
+  },
+  {
+   "id": "ai-for-excel.hi.v3",
+   "slug": "ai-for-excel",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI का दिया टोटल: क्या वह सही है?",
+   "stage": "draft_silent",
+   "script_sha": "1945bd4a6d01caa8",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50203951964,
+    "since": "2026-12-18T01:46:43Z",
+    "sig": "549d355e931d796a",
+    "sig_parts": {
+     "script": "1945bd4a6d01caa8",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1945bd4a6d01caa8",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:46:43Z"
+    ]
+   },
+   "updated": "2026-12-18T01:46:43Z"
   }
  ]
 }
