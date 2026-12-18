@@ -2,6 +2,403 @@
  "items": [
   {
    "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "610a6e6ddc1c",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "We expand Google Antigravity's robotics support across domains, from planning and control, simulation, hardware design and human-robot interaction to help developers build faster with Gemini Helium.",
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "59c6913d76a0",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Learn how upgrading from TensorFlow Lite to LiteRT unlocks faster GPU inference via ML Drift, dedicated NPU acceleration, and seamless cross-platform deployment for mobile and edge devices. This migration guide covers keeping your existing Interpreter code while adopting modern APIs like CompiledModel and LiteRT-LM for high-performance generative AI models. Explore sample implementations and Andro",
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "501b392a9295",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "9b4d28d9a7ca",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-18T19:40:00Z",
+   "source": "google-research",
+   "summary": "Algorithms & Theory",
+   "title": "Mathematical proof discovery with Gemini",
+   "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "d1ae65d7dba4",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-18T19:30:00Z",
+   "source": "tecnoblog",
+   "summary": "Ícone do agente de IA aparece até para quem nunca ativou o recurso. A insatisfação já chegou ao Reclame Aqui e à Senacon. Brasileiros querem tirar o Muse do WhatsApp, mas a Meta não deixa",
+   "title": "Brasileiros querem tirar o Muse do WhatsApp, mas a Meta não deixa",
+   "url": "https://tecnoblog.net/noticias/brasileiros-querem-tirar-o-muse-do-whatsapp-mas-a-meta-nao-deixa/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "82f00a1f3d34",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-18T19:18:01Z",
+   "source": "github-changelog",
+   "summary": "As of today, December 18, 2026, we have deprecated the following models across all GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions). The post GitHub Copilot models deprecated on December 18, 2026 appeared first on The GitHub Blog .",
+   "title": "GitHub Copilot models deprecated on December 18, 2026",
+   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "265d4d2fe21b",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-18T19:10:24Z",
+   "source": "aws-ml",
+   "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted coding.",
+   "title": "Introducing GLM 5.4 on Amazon Bedrock",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "6741009046a5",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-18T19:00:00Z",
+   "source": "heise-ki",
+   "summary": "Welche Hardware reicht für lokale KI? Wir zeigen den Einstieg und testen große Sprachmodelle, Bild-KI und Agenten.",
+   "title": "KI ohne Cloud: Agenten, Fotobearbeitung & große LLMs jetzt lokal & ohne Abo",
+   "url": "https://www.heise.de/bestenlisten/ratgeber/ki-ohne-cloud-agenten-fotobearbeitung-und-grosse-llms-jetzt-lokal-und-ohne-abo/dc486xv?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "5db7594573e3",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-18T18:59:33Z",
+   "source": "tecnoblog",
+   "summary": "Sucessor do Hydrogen consome menos tokens, com avanços em programação, raciocínio e execução de tarefas por agentes. Gemini Helium: Google troca modelo de IA padrão após apenas cinco semanas",
+   "title": "Gemini Helium: Google troca modelo de IA padrão após apenas cinco semanas",
+   "url": "https://tecnoblog.net/noticias/gemini-helium-google-troca-modelo-de-ia-padrao-apos-apenas-cinco-semanas/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "7128abe2afc3",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-18T18:58:43Z",
+   "source": "github-changelog",
+   "summary": "Google's Gemini Helium is now generally available in GitHub Copilot. Its intended use includes agentic coding, working through a task using a sequence of tool calls. Try it for tool-assisted, multist… The post Gemini Helium in GitHub Copilot appeared first on The GitHub Blog .",
+   "title": "Gemini Helium in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "bd53a458d6bc",
+   "lang": "en",
+   "org": "meta",
+   "published": "2026-12-18T18:57:04Z",
+   "source": "pytorch",
+   "summary": "TL;DR PyTorch and vLLM are partnering with Hugging Face on the release of the Hugging Face Xet-optimized container registry, cr.hf.co, which is now available to all. PyTorch’s nightly, CI and... The post PyTorch and vLLM partner with Hugging Face on Xet-optimized container images appeared first on PyTorch .",
+   "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
+   "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "1b917e42ffb5",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-18T18:44:55Z",
+   "source": "aws-ml",
+   "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency, throughput, or cost number your application needs, and get ranked, deployment-ready recommendations marked MET or NOT_MET against it.",
+   "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "d1eb8a50071f",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-18T18:43:12Z",
+   "source": "anthropic-sdk",
+   "summary": "Features api: add Claude Science to the product filter of the usage and cost reports api: add connector file upload and download counts to user analytics api: add each user's tagged request count to the analytics users report api: add images in MCP tool results Send mcp-client-2026-11-21 in place of earlier MCP beta headers. In the beta types, the items of mcp_tool_result content are now text or i",
+   "title": "v2.23.0",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "d9bf63a05b6f",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-18T18:17:12Z",
+   "source": "aws-ml",
+   "summary": "AI agents choose their execution paths at runtime, which makes their costs hard to predict. This first post in a series explores agent cost visibility in Amazon Bedrock AgentCore Observability: how to attribute estimated costs to agents, sessions, traces, and spans, set Amazon CloudWatch cost alarms, and score cost efficiency against task success.",
+   "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "hn": {
+    "comments": 25,
+    "id": 50955160,
+    "points": 50
+   },
+   "id": "0e54c5d3086d",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T18:16:57Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Major US retailers pull AI chatbot toys after troubling consumer tests",
+   "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "455bda70ee30",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-18T18:06:25Z",
+   "source": "tecnoblog",
+   "summary": "Agentes Dots agora podem ser acionados no Apple Watch e acessar apps nativos, como Casa, Lembretes e Contatos. ChatGPT chega ao Apple Watch para disputar com a Siri",
+   "title": "ChatGPT chega ao Apple Watch para disputar com a Siri",
+   "url": "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "244db5060bed",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-18T18:05:00Z",
+   "source": "heise-ki",
+   "summary": "Astra 6.3 soll Handgeschriebenes erkennen, Handy-PINs erraten, Würfel im Becher simulieren und vieles mehr. Wir haben die Clips reproduziert und gefactcheckt.",
+   "title": "Faktencheck: Neues OpenAI-Modell Astra erkennt Geschriebenes, ohne es zu sehen",
+   "url": "https://www.heise.de/news/Faktencheck-Neues-OpenAI-Modell-Astra-erkennt-Geschriebenes-ohne-es-zu-sehen-11566492.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "8dba184ba9d3",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-18T17:59:32Z",
+   "source": "ars-ai",
+   "summary": "Europe buys Greyshark drones to guard subsea Internet cables, map naval mines.",
+   "title": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+   "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "36cce462daf3",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T17:09:32Z",
+   "source": "openai-agents",
+   "summary": "0.28.0 (2026-12-18) Features add an optional typed A2A client for Python agents ( #6725 ) ( 80deee4 ) add optional speech synthesis limits to VoicePipeline ( #6730 ) ( 68164e6 ) identify model and guardrail failures in streamed runs ( #6727 ) ( 28d9e74 ) let integrations inspect and remove trace processors ( #6688 ) ( f997fdc ) mcp: add opt-in renewal for expired Streamable HTTP sessions ( #6658 )",
+   "title": "v0.28.0",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "af9c3657de68",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T17:09:18Z",
+   "source": "openai-python",
+   "summary": "3.74.0 (2026-12-18) Features api: add Live speech eagerness, audio delegation and WebRTC video ( #4469 ) ( e5c61a9 ) api: support Responses tool updates and preserve replayed fields ( #4459 ) ( 1675455 ) examples: share embedding billing pauses across local workers ( #4467 ) ( a271f60 )",
+   "title": "v3.74.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "baccfb709c9e",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-18T17:00:22Z",
+   "source": "ars-ai",
+   "summary": "A new program offers up to $100 million to pursue biology conjectures generated by Claude.",
+   "title": "Anthropic wants to solve biology. It needs scientists’ help.",
+   "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "f0ea684052f7",
+   "lang": "en",
+   "org": "nvidia",
+   "published": "2026-12-18T17:00:00Z",
+   "source": "nvidia-dev",
+   "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "hn": {
+    "comments": 100,
+    "id": 50954030,
+    "points": 75
+   },
+   "id": "0b1224c3e85f",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T16:59:32Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ask HN: What is the point of LICENCE in AI age?",
+   "url": "https://news.ycombinator.com/item?id=50954030"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "f3b535f7b08a",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-18T16:53:57Z",
+   "source": "google-research",
+   "summary": "Health & Bioscience",
+   "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+   "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "85d8f32ebae6",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-18T16:33:45Z",
+   "source": "ars-ai",
+   "summary": "Gemini Helium outclasses Hydrogen while using fewer tokens.",
+   "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
+   "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "hn": {
+    "comments": 375,
+    "id": 50953587,
+    "points": 425
+   },
+   "id": "4684731bf81c",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T16:33:12Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "hn": {
+    "comments": 275,
+    "id": 50953345,
+    "points": 375
+   },
+   "id": "50d6e145f940",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T16:15:01Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic's Rattle Language",
+   "url": "https://github.com/anthropics/rattle"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "hn": {
+    "comments": 125,
+    "id": 50953208,
+    "points": 300
+   },
+   "id": "104d02170c48",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-18T16:04:39Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "GPT‑Live‑1.2 with full-duplex video",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "dec1d3625c88",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-18T16:00:00Z",
+   "source": "github-ai-blog",
+   "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog .",
+   "title": "Adding custom CodeQL queries to Code Scanning",
+   "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "3edee6c4a3b2",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-18T16:00:00Z",
+   "source": "google-ai-blog",
+   "summary": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.",
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "02311e5b3cf7",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-18T16:00:00Z",
+   "source": "techcrunch-ai",
+   "summary": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+   "title": "OpenAI adds live video chat to ChatGPT",
+   "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+  },
+  {
+   "category": "dev_tools",
    "first_seen": "2026-12-18T15:54:59Z",
    "id": "faab8ad8c9c8",
    "lang": "en",
@@ -78,7 +475,7 @@
    "hn": {
     "comments": 0,
     "id": 50951473,
-    "points": 30
+    "points": 50
    },
    "id": "7028f6d948ee",
    "lang": "en",
@@ -174,6 +571,18 @@
    "url": "https://www.heise.de/news/Anthropics-neuer-Forschungsansatz-KI-liefert-Ideen-Wissenschaftler-pruefen-sie-11566009.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "df3b7b1c19c4",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T11:30:00Z",
+   "source": "openai-news",
+   "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "url": "https://openai.com/index/human-oversight-of-ai-research"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-18T15:54:59Z",
    "id": "71c372561341",
@@ -213,9 +622,9 @@
    "category": "community",
    "first_seen": "2026-12-18T15:54:59Z",
    "hn": {
-    "comments": 100,
+    "comments": 150,
     "id": 50948647,
-    "points": 275
+    "points": 400
    },
    "id": "f6b08b7f1602",
    "lang": "en",
@@ -225,6 +634,30 @@
    "summary": "",
    "title": "Lies, Damned Lies, and AI Benchmarks",
    "url": "https://hamel.dev/blog/posts/benchmarks/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "ebb0764a3f68",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T08:00:00Z",
+   "source": "openai-news",
+   "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "82f82fda1909",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T08:00:00Z",
+   "source": "openai-news",
+   "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+   "title": "How we built Intelligent UI in ChatGPT",
+   "url": "https://openai.com/index/how-we-built-intelligent-ui"
   },
   {
    "category": "media",
@@ -276,11 +709,23 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "8d775b089e2d",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-18T05:44:34Z",
+   "source": "producthunt-ai",
+   "summary": "Web search API built for agents Discussion | Link",
+   "title": "TinySearch",
+   "url": "https://www.producthunt.com/products/tinysearch"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-18T09:21:43Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50947359,
-    "points": 200
+    "points": 250
    },
    "id": "0addca1ec369",
    "lang": "en",
@@ -919,9 +1364,9 @@
    "category": "community",
    "first_seen": "2026-12-18T09:21:43Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 50946994,
-    "points": 100
+    "points": 125
    },
    "id": "d760f57c3d16",
    "lang": "en",
@@ -972,6 +1417,30 @@
    "summary": "3.73.0 (2026-12-18) Features api: support audio in Responses tool results ( #4461 ) ( 563d025 ) Bug Fixes check that an upload can be replayed before retrying a 401 ( #4441 ) ( cd844ea ) close paused async stream readers before returning ( #4439 ) ( b5636ce ) examples: defer Flex retries when a server delay overflows ( #4448 ) ( ca08785 ) examples: flag malformed image URLs and point to the schema",
    "title": "v3.73.0",
    "url": "https://github.com/openai/openai-python/releases/tag/v3.73.0"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "8ed6ace5d3f1",
+   "lang": "en",
+   "org": "databricks",
+   "published": "2026-12-18T03:17:27Z",
+   "source": "databricks",
+   "summary": "Intelligence is eating software. Every day, we see developers migrate hard-coded...",
+   "title": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
+   "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "6f7c13fe101e",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-18T03:03:11Z",
+   "source": "producthunt-ai",
+   "summary": "Your second set of eyes at every garage sale. Discussion | Link",
+   "title": "FindMeProfit",
+   "url": "https://www.producthunt.com/products/findmeprofit"
   },
   {
    "category": "release_notes",
@@ -1094,6 +1563,18 @@
    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1"
   },
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "ff7c9af376f5",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Gemini Helium now available on AI Gateway",
+   "url": "https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-18T15:54:59Z",
    "id": "f9bbd4cff6fc",
@@ -1104,6 +1585,42 @@
    "summary": "",
    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
    "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "eec4564878e0",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "openai-news",
+   "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+   "title": "Market beyond your means",
+   "url": "https://openai.com/index/market-beyond-your-means"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "e3b27e1c2313",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Seedance 2.6 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "d2aa13816779",
+   "lang": "en",
+   "org": "apple",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "apple-ml",
+   "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remai",
+   "title": "Scaling Laws for Speech-Only Language Models",
+   "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models"
   },
   {
    "category": "community",
@@ -1270,6 +1787,18 @@
    "summary": "The Mercor CEO addressed allegations over the startup's China business after an anonymous account claiming to work for a competitor retracted its claims.",
    "title": "Mercor acknowledges customers paused projects after security incident",
    "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "7ece179be7db",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T20:56:12Z",
+   "source": "producthunt-ai",
+   "summary": "Build-A-Bear for your kid's Yoto card icons Discussion | Link",
+   "title": "Yakatale",
+   "url": "https://www.producthunt.com/products/yakatale"
   },
   {
    "category": "release_notes",
@@ -1467,9 +1996,9 @@
    "category": "community",
    "first_seen": "2026-12-17T19:54:24Z",
    "hn": {
-    "comments": 350,
+    "comments": 375,
     "id": 50940325,
-    "points": 1525
+    "points": 1625
    },
    "id": "bad633019b11",
    "lang": "en",
@@ -1702,7 +2231,7 @@
    "hn": {
     "comments": 375,
     "id": 50938868,
-    "points": 625
+    "points": 650
    },
    "id": "5ed6ed4d9199",
    "lang": "en",
@@ -1808,6 +2337,18 @@
    "summary": "An analytics agent can combine data from finance, sales, and operations and still misjudge whether your business is on track to meet its goals. It needs the...",
    "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
    "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "04b32d0f099d",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T16:57:41Z",
+   "source": "producthunt-ai",
+   "summary": "AI agent for building hardware products Discussion | Link",
+   "title": "Sprocket",
+   "url": "https://www.producthunt.com/products/sprocket-2"
   },
   {
    "category": "community",
@@ -2248,6 +2789,18 @@
    "summary": "KI-gesteuerte Cyborg-Kakerlaken sollen in Katastrophenfällen nach verschütteten Menschen suchen. Die Steuerung kommt ohne externe Kameras aus.",
    "title": "Ohne Kamera: Wie KI Kakerlaken durch Hindernisse lenkt",
    "url": "https://www.heise.de/news/KI-steuert-Cyborg-Kakerlaken-autonom-11563932.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-18T20:26:37Z",
+   "id": "ce65836e09e6",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T08:47:04Z",
+   "source": "producthunt-ai",
+   "summary": "An open-source Arc alternative with WebBrain AI in ⌘T Discussion | Link",
+   "title": "Murshid Browser",
+   "url": "https://www.producthunt.com/products/murshid-browser"
   },
   {
    "category": "media",
@@ -9854,314 +10407,6 @@
    "summary": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?",
    "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
    "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "02d362338c8e",
-   "lang": "en",
-   "org": "anthropic",
-   "published": "2026-12-11T19:54:56Z",
-   "source": "claude-code",
-   "summary": "What's changed Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans ",
-   "title": "v2.1.346",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "d06bae78ff81",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-11T19:46:27Z",
-   "source": "openai-python",
-   "summary": "3.67.0 (2026-12-11) Features api: add GPT-6.3 Astra to Responses and Chat Completions ( ecdc740 ) api: add hosted and client-side video reads ( ecdc740 ) api: add organization and project text watermarking settings ( #4398 ) ( 9a64cf7 ) api: add persistent reasoning and clock tools to Responses ( ecdc740 ) api: add Responses audio inputs and WebSocket audio buffering ( ecdc740 ) api: add three Hea",
-   "title": "v3.67.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "a12ad6694441",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T19:33:04Z",
-   "source": "producthunt-ai",
-   "summary": "The video editor for people who hate editing Discussion | Link",
-   "title": "Motionmallow",
-   "url": "https://www.producthunt.com/products/motionmallow"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "8872890bc552",
-   "lang": "en",
-   "org": "meta",
-   "published": "2026-12-11T19:27:20Z",
-   "source": "pytorch",
-   "summary": "Expanding our footprint, PyTorch Conference will bring the global open source AI community together across Europe, China, India, and North America in 2027 to accelerate open intelligence and explore the... The post Save the Dates for PyTorch Conferences in 2027 appeared first on PyTorch .",
-   "title": "Save the Dates for PyTorch Conferences in 2027",
-   "url": "https://pytorch.org/blog/save-the-dates-for-pytorch-conferences-in-2027/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "36ef3fbd7dd2",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-11T19:24:49Z",
-   "source": "tecnoblog",
-   "summary": "MiniMax reduziu capacidades do M4 após modelo avançar em pesquisas de sistemas criptográficos. Empresa não detalha quais foram analisados. Laboratório na China restringe IA por riscos a sistemas de criptografia",
-   "title": "Laboratório na China restringe IA por riscos a sistemas de criptografia",
-   "url": "https://tecnoblog.net/noticias/laboratorio-na-china-restringe-ia-por-riscos-a-criptografia-da-internet/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "ec6737012a88",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-11T19:00:00Z",
-   "source": "openai-news",
-   "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
-   "title": "Introducing GPT‑6.3 Astra",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "758a5dfea72a",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-11T19:00:00Z",
-   "source": "verge-ai",
-   "summary": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly. The result is major […]",
-   "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "hn": {
-    "comments": 950,
-    "id": 50857431,
-    "points": 1700
-   },
-   "id": "f2b5c51df894",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T18:57:48Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "GPT-6.3 Astra",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "33a435d90aca",
-   "lang": "en",
-   "org": "technologyreview",
-   "published": "2026-12-11T18:23:07Z",
-   "source": "mit-tr-ai",
-   "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling…",
-   "title": "Why dim software factories are the way forward",
-   "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "b12cb4761f2c",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-11T17:35:00Z",
-   "source": "numerama",
-   "summary": "Depuis juillet 2026, chaque page de ticket GitLab contient un texte invisible destiné aux agents d'intelligence artificielle. Un développeur l'a découvert par hasard, et l'éditeur a commencé à revoir sa copie.",
-   "title": "« J’ai cru à une attaque » : un développeur déniche par hasard des consignes cachées que GitLab adressait aux agents IA du monde entier",
-   "url": "https://www.numerama.com/cyberguerre/2399673-jai-cru-a-une-attaque-un-developpeur-deniche-par-hasard-des-consignes-cachees-que-gitlab-adressait-aux-agents-ia-du-monde-entier.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-14T08:11:26Z",
-   "id": "2eaf1b22c06f",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T17:21:57Z",
-   "source": "producthunt-ai",
-   "summary": "Guardrails, identity and audit for AI agent payments Discussion | Link",
-   "title": "Ralio",
-   "url": "https://www.producthunt.com/products/ralio"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-14T08:11:26Z",
-   "id": "0eb1abf6accf",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T17:21:52Z",
-   "source": "producthunt-ai",
-   "summary": "The AI studio for video, animation, music and 3D Discussion | Link",
-   "title": "Voyager",
-   "url": "https://www.producthunt.com/products/voyager-8"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-13T18:19:01Z",
-   "id": "ef762dd85ecf",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T17:21:37Z",
-   "source": "producthunt-ai",
-   "summary": "AI experts that test your mobile app on every build Discussion | Link",
-   "title": "Aucert",
-   "url": "https://www.producthunt.com/products/aucert"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "hn": {
-    "comments": 25,
-    "id": 50855968,
-    "points": 200
-   },
-   "id": "cfedbb206d0d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T17:12:56Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
-   "url": "https://arxiv.org/abs/2509.24372"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "83b3408f83c9",
-   "lang": "en",
-   "org": "microsoft",
-   "published": "2026-12-11T17:05:24Z",
-   "source": "ms-devblogs-ai",
-   "summary": "Trusted agents need trusted content. Azure Document Intelligence and Content Understanding gives your agents and apps a knowledge extraction system that reads every page reliably at scale, follows your schema, traces every value to its source and scores its own confidence. At Microsoft Ignite 2026, we announced a unified product and experience, a new CLI […] The post Trusted agents need trusted co",
-   "title": "Trusted agents need trusted content: what’s new in Azure Document Intelligence and Content Understanding",
-   "url": "https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "30730cde96da",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-11T17:00:02Z",
-   "source": "google-research",
-   "summary": "Health & Bioscience",
-   "title": "10 years: From a landmark paper to one million AI eye screenings",
-   "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "hn": {
-    "comments": 300,
-    "id": 50855390,
-    "points": 450
-   },
-   "id": "f5c0365feb0b",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T16:36:22Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Claude suspected I was removing DRM from Kindle books (I own) & shut itself down",
-   "url": "https://twitter.com/jcenters/status/2131159012800626885"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "1c6f92e096db",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-11T16:12:47Z",
-   "source": "aws-ml",
-   "summary": "Claude Managed Agents for Amazon Bedrock is now in preview. Anthropic's managed agent loop runs as an AWS service: model calls run under an IAM role in your account, tools run in an environment you control, and private systems are reached through AgentCore Gateway. We explain how it works and walk through building your first agent.",
-   "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "b7a109eef613",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-11T16:10:27Z",
-   "source": "techcrunch-ai",
-   "summary": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
-   "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
-   "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "658cf54a6a4e",
-   "lang": "en",
-   "org": "databricks",
-   "published": "2026-12-11T16:10:00Z",
-   "source": "databricks",
-   "summary": "Manufacturers have invested heavily in data platforms, AI, and governance to tackle...",
-   "title": "Bosch and Databricks: Shaping the intelligent manufacturing value chain",
-   "url": "https://www.databricks.com/blog/bosch-and-databricks-shaping-intelligent-manufacturing-value-chain"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "aa9caec4bf3e",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-11T16:05:06Z",
-   "source": "techcrunch-ai",
-   "summary": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.",
-   "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
-   "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "c2eeba29490a",
-   "lang": "en",
-   "org": "databricks",
-   "published": "2026-12-11T16:00:00Z",
-   "source": "databricks",
-   "summary": "Today, we're introducing Instructed-Retriever-2, a single agentic search model built...",
-   "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
-   "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "74c5cf345801",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-11T15:59:27Z",
-   "source": "techcrunch-ai",
-   "summary": "\"I don't know if it's criminal activity or just incredible neglience,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\"",
-   "title": "Jensen Huang had another bad day in Congress",
-   "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "hn": {
-    "comments": 100,
-    "id": 50854831,
-    "points": 225
-   },
-   "id": "e57e934c221c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T15:57:15Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Ask HN: Technical Books for Learning AI?",
-   "url": "https://news.ycombinator.com/item?id=50854831"
   }
  ]
 }

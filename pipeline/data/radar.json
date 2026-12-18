@@ -33,40 +33,32 @@
     "hi",
     "ja"
    ],
-   "draftable": true,
-   "hn_points": 1700,
-   "id": "s-24c879cb55",
+   "draftable": false,
+   "hn_points": 300,
+   "id": "s-3aeade938f",
    "orgs": [
-    "github",
     "hackernews",
-    "heise",
-    "numerama",
     "openai"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.0,
-    "heat": 1.0,
+    "fresh": 0.5,
+    "heat": 0.93,
     "trust": 0.95
    },
-   "published": "2026-12-11T18:57:48Z",
-   "score": 74,
+   "published": "2026-12-18T08:00:00Z",
+   "score": 84,
    "sources": [
-    "https://openai.com/index/introducing-gpt-6-3-astra",
-    "https://openai.com/index/introducing-gpt-6-3-astra/",
-    "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-    "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-    "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
-    "https://www.numerama.com/tech/2399865-openai-devoile-gpt-6-3-astra-pour-la-premiere-fois-il-comprend-nativement-le-son-et-la-video.html"
+    "https://openai.com/index/introducing-gpt-live-1-2",
+    "https://openai.com/index/introducing-gpt-live-1-2/"
    ],
-   "title": "Introducing GPT‑6.3 Astra",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
    "topics": [
-    "agents",
     "models",
-    "coding"
+    "media"
    ],
    "type": "news",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+   "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
    "channels": [
@@ -81,27 +73,40 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 200,
-   "id": "s-75dcf071e3",
+   "draftable": true,
+   "hn_points": 425,
+   "id": "s-2c11aa75d6",
    "orgs": [
-    "hackernews"
+    "arstechnica",
+    "github",
+    "google",
+    "hackernews",
+    "tecnoblog"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.58,
-    "heat": 0.87,
-    "trust": 0.6
+    "fit": 1.0,
+    "fresh": 0.33,
+    "heat": 1.0,
+    "trust": 0.85
    },
-   "published": "2026-12-18T05:30:04Z",
-   "score": 68,
+   "published": "2026-12-18T00:00:00Z",
+   "score": 80,
    "sources": [
-    "https://github.com/web-casa/divemakeup"
+    "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+    "https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+    "https://tecnoblog.net/noticias/gemini-helium-google-troca-modelo-de-ia-padrao-apos-apenas-cinco-semanas/",
+    "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
    ],
-   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-   "topics": [],
-   "type": "community",
-   "url": "https://github.com/web-casa/divemakeup"
+   "title": "Gemini Helium in GitHub Copilot",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
    "channels": [
@@ -202,19 +207,92 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 100,
+   "hn_points": 250,
+   "id": "s-75dcf071e3",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.5,
+    "heat": 0.9,
+    "trust": 0.6
+   },
+   "published": "2026-12-18T05:30:04Z",
+   "score": 66,
+   "sources": [
+    "https://github.com/web-casa/divemakeup"
+   ],
+   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+   "topics": [],
+   "type": "community",
+   "url": "https://github.com/web-casa/divemakeup"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-6bce76f242",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.92
+   },
+   "published": "2026-12-18T16:00:00Z",
+   "score": 64,
+   "sources": [
+    "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+   ],
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 125,
    "id": "s-ed2847f19d",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.5,
-    "fresh": 0.58,
-    "heat": 0.75,
+    "fresh": 0.42,
+    "heat": 0.79,
     "trust": 0.6
    },
    "published": "2026-12-18T04:32:10Z",
-   "score": 66,
+   "score": 64,
    "sources": [
     "https://www.gr.inc/releases/relic"
    ],
@@ -224,160 +302,6 @@
    ],
    "type": "community",
    "url": "https://www.gr.inc/releases/relic"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 625,
-   "id": "s-50a40c75ee",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-17T17:05:34Z",
-   "score": 65,
-   "sources": [
-    "https://www.anthropic.com/conjectures"
-   ],
-   "title": "Claude Conjectures",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.anthropic.com/conjectures"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "hn_points": 325,
-   "id": "s-46a107ca09",
-   "orgs": [
-    "google",
-    "hackernews",
-    "vercel"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.08,
-    "heat": 0.95,
-    "trust": 0.93
-   },
-   "published": "2026-12-16T00:00:00Z",
-   "score": 64,
-   "sources": [
-    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-    "https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway",
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
-   ],
-   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 375,
-   "id": "s-773bfe3304",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 0.97,
-    "trust": 0.6
-   },
-   "published": "2026-12-17T16:45:43Z",
-   "score": 64,
-   "sources": [
-    "https://canarics.com/blog/google-suspended-our-gcp-project"
-   ],
-   "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://canarics.com/blog/google-suspended-our-gcp-project"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "hn_points": 1525,
-   "id": "s-329aa05784",
-   "orgs": [
-    "hackernews",
-    "vercel"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.17,
-    "heat": 1.0,
-    "trust": 0.7
-   },
-   "published": "2026-12-17T00:00:00Z",
-   "score": 63,
-   "sources": [
-    "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
-    "https://mistral.ai/news/mistral-5/"
-   ],
-   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
    "channels": [
@@ -436,9 +360,166 @@
     "hi",
     "ja"
    ],
+   "draftable": true,
+   "hn_points": 325,
+   "id": "s-46a107ca09",
+   "orgs": [
+    "google",
+    "hackernews",
+    "vercel"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.0,
+    "heat": 0.95,
+    "trust": 0.93
+   },
+   "published": "2026-12-16T00:00:00Z",
+   "score": 62,
+   "sources": [
+    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+   ],
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "hn_points": 1625,
+   "id": "s-329aa05784",
+   "orgs": [
+    "hackernews",
+    "vercel"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.08,
+    "heat": 1.0,
+    "trust": 0.7
+   },
+   "published": "2026-12-17T00:00:00Z",
+   "score": 61,
+   "sources": [
+    "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
+    "https://mistral.ai/news/mistral-5/"
+   ],
+   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-3d084c0d77",
+   "id": "s-e05c5016c9",
+   "orgs": [
+    "anthropic"
+   ],
+   "parts": {
+    "fit": 0.83,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-18T18:43:12Z",
+   "score": 61,
+   "sources": [
+    "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
+   ],
+   "title": "v2.23.0",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-75a9bf7d06",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-18T19:18:01Z",
+   "score": 60,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+   ],
+   "title": "GitHub Copilot models deprecated on December 18, 2026",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-f36ac60bb0",
    "orgs": [
     "google"
    ],
@@ -448,36 +529,35 @@
     "heat": 0.0,
     "trust": 0.8
    },
-   "published": "2026-12-18T15:54:59Z",
+   "published": "2026-12-18T20:26:37Z",
    "score": 60,
    "sources": [
-    "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+    "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
    ],
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
    "topics": [
-    "agents",
     "models",
-    "learn"
+    "rag"
    ],
    "type": "news",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
   },
   {
    "channels": [],
    "draftable": false,
-   "hn_points": 275,
+   "hn_points": 400,
    "id": "s-1ac17e5a29",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.17,
-    "fresh": 0.67,
-    "heat": 0.92,
+    "fresh": 0.58,
+    "heat": 0.98,
     "trust": 0.6
    },
    "published": "2026-12-18T08:44:07Z",
-   "score": 59,
+   "score": 58,
    "sources": [
     "https://hamel.dev/blog/posts/benchmarks/"
    ],
@@ -487,6 +567,44 @@
    ],
    "type": "community",
    "url": "https://hamel.dev/blog/posts/benchmarks/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-84eb93d9c7",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.83,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-18T17:09:32Z",
+   "score": 58,
+   "sources": [
+    "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
+   ],
+   "title": "v0.28.0",
+   "topics": [
+    "agents",
+    "media"
+   ],
+   "type": "news",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
   },
   {
    "channels": [
@@ -544,18 +662,245 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-304640e1e3",
+   "orgs": [
+    "meta"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-18T18:57:04Z",
+   "score": 56,
+   "sources": [
+    "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+   ],
+   "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
+   "topics": [
+    "models",
+    "media"
+   ],
+   "type": "news",
+   "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-3d7ea05cc5",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-18T20:26:37Z",
+   "score": 56,
+   "sources": [
+    "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
+   ],
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "topics": [
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-7937d54a3b",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.67,
+    "heat": 0.0,
+    "trust": 0.95
+   },
+   "published": "2026-12-18T11:30:00Z",
+   "score": 56,
+   "sources": [
+    "https://openai.com/index/human-oversight-of-ai-research"
+   ],
+   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "topics": [
+    "agents",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://openai.com/index/human-oversight-of-ai-research"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-e8a3a402c6",
+   "orgs": [
+    "aws"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.65
+   },
+   "published": "2026-12-18T19:10:24Z",
+   "score": 56,
+   "sources": [
+    "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+   ],
+   "title": "Introducing GLM 5.4 on Amazon Bedrock",
+   "topics": [
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-3d084c0d77",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.58,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-18T15:54:59Z",
+   "score": 55,
+   "sources": [
+    "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "topics": [
+    "agents",
+    "models",
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-892b550766",
+   "orgs": [
+    "aws"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.65
+   },
+   "published": "2026-12-18T18:17:12Z",
+   "score": 54,
+   "sources": [
+    "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+   ],
+   "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+   "topics": [
+    "agents",
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-7e95224e1d",
    "orgs": [
     "theverge"
    ],
    "parts": {
     "fit": 0.92,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.6
    },
    "published": "2026-12-18T13:00:03Z",
-   "score": 57,
+   "score": 53,
    "sources": [
     "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
    ],
@@ -589,12 +934,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 1.0,
+    "fresh": 0.83,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-18T15:54:59Z",
-   "score": 56,
+   "score": 52,
    "sources": [
     "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
    ],
@@ -620,18 +965,128 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-a6eef6c901",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-18T17:09:18Z",
+   "score": 52,
+   "sources": [
+    "https://github.com/openai/openai-python/releases/tag/v3.74.0"
+   ],
+   "title": "v3.74.0",
+   "topics": [],
+   "type": "news",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-d714817ae2",
+   "orgs": [
+    "techcrunch"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.55
+   },
+   "published": "2026-12-18T16:00:00Z",
+   "score": 52,
+   "sources": [
+    "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+   ],
+   "title": "OpenAI adds live video chat to ChatGPT",
+   "topics": [
+    "models",
+    "media"
+   ],
+   "type": "news",
+   "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-d7e1ba763c",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.5,
+    "heat": 0.0,
+    "trust": 0.95
+   },
+   "published": "2026-12-18T08:00:00Z",
+   "score": 52,
+   "sources": [
+    "https://openai.com/index/how-we-built-intelligent-ui"
+   ],
+   "title": "How we built Intelligent UI in ChatGPT",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://openai.com/index/how-we-built-intelligent-ui"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-dbcf50ad33",
    "orgs": [
     "github"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.92,
+    "fresh": 0.75,
     "heat": 0.0,
     "trust": 0.85
    },
    "published": "2026-12-18T13:32:36Z",
-   "score": 55,
+   "score": 51,
    "sources": [
     "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
    ],
@@ -663,12 +1118,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.5,
+    "fresh": 0.42,
     "heat": 0.0,
     "trust": 0.75
    },
    "published": "2026-12-18T01:11:33Z",
-   "score": 52,
+   "score": 50,
    "sources": [
     "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
    ],
@@ -681,118 +1136,32 @@
   },
   {
    "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
+    "pt-BR"
    ],
-   "draftable": true,
+   "draftable": false,
    "hn_points": 0,
-   "id": "s-bb6f3f5d47",
+   "id": "s-e77e087e37",
    "orgs": [
-    "huggingface",
-    "nvidia"
+    "tecnoblog"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 0.4,
-    "trust": 0.85
+    "fit": 1.0,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.5
    },
-   "published": "2026-12-17T18:00:00Z",
-   "score": 52,
+   "published": "2026-12-18T18:06:25Z",
+   "score": 49,
    "sources": [
-    "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
-    "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/"
+    "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
    ],
-   "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+   "title": "ChatGPT chega ao Apple Watch para disputar com a Siri",
    "topics": [
     "agents",
     "models"
    ],
    "type": "news",
-   "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-1938c173d8",
-   "orgs": [
-    "github"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.5,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-18T00:58:37Z",
-   "score": 50,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
-   ],
-   "title": "Corrected VS Code agent counts in Copilot usage metrics",
-   "topics": [
-    "agents",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-36e872f468",
-   "orgs": [
-    "databricks"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-18T14:21:30Z",
-   "score": 50,
-   "sources": [
-    "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
-   ],
-   "title": "Using Lakebase to make Lakebase more reliable",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
+   "url": "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
   },
   {
    "channels": [
@@ -806,12 +1175,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-18T10:46:39Z",
-   "score": 45,
+   "score": 40,
    "sources": [
     "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html"
    ],
@@ -823,34 +1192,6 @@
    ],
    "type": "news",
    "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html"
-  },
-  {
-   "channels": [
-    "de"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-891430bec1",
-   "orgs": [
-    "heise"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-18T14:00:00Z",
-   "score": 43,
-   "sources": [
-    "https://www.heise.de/news/KI-Update-Deep-Dive-Sprechende-KI-Agenten-veraendern-den-Kundenservice-11555608.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-   ],
-   "title": "KI-Update Deep-Dive: Sprechende KI-Agenten verändern den Kundenservice",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://www.heise.de/news/KI-Update-Deep-Dive-Sprechende-KI-Agenten-veraendern-den-Kundenservice-11555608.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
    "channels": [
