@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:05:10Z",
+ "updated": "2026-12-18T00:05:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15739,6 +15739,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-for-excel.ja",
+   "slug": "ai-for-excel",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIで表計算を安全に：出た数字は必ず検算しよう",
+   "stage": "draft_silent",
+   "script_sha": "9cc5c84e517aef01",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50189047987,
+    "since": "2026-12-18T00:05:21Z",
+    "sig": "1492bda2583d4b51",
+    "sig_parts": {
+     "script": "9cc5c84e517aef01",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "9cc5c84e517aef01",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-18T00:05:21Z"
   }
  ]
 }
