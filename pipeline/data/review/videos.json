@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:58:49Z",
+ "updated": "2026-12-18T01:59:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15872,13 +15872,32 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074193350",
    "artifact": "videos-ai-email-writer",
    "drafted_at": "2026-12-17T14:23:31Z",
-   "updated": "2026-12-17T14:23:31Z",
+   "updated": "2026-12-18T01:59:00Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
     }
+   },
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50205592472,
+    "since": "2026-12-18T01:59:00Z",
+    "sig": "17e326ea57468be7",
+    "sig_parts": {
+     "script": "3b453bf38152d9ce",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3b453bf38152d9ce",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:59:00Z"
+    ]
    }
   },
   {
