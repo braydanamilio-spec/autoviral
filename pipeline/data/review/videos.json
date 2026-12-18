@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:51:59Z",
+ "updated": "2026-12-18T00:53:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16043,6 +16043,33 @@
     "alert": false
    },
    "updated": "2026-12-18T00:46:52Z"
+  },
+  {
+   "id": "ai-fact-check.id",
+   "slug": "ai-fact-check",
+   "lang": "id",
+   "kind": "long",
+   "title": "Cek jawaban AI apa pun dalam 5 menit",
+   "stage": "draft_silent",
+   "script_sha": "888b469b521ae5ad",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50196319379,
+    "since": "2026-12-18T00:53:01Z",
+    "sig": "a4f9ec4e6a9b2a12",
+    "sig_parts": {
+     "script": "888b469b521ae5ad",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "888b469b521ae5ad",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-18T00:53:01Z"
   }
  ]
 }
