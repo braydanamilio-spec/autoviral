@@ -1,6 +1,6 @@
 {
  "dry_run": true,
- "generated": "2026-12-18T05:51:45Z",
+ "generated": "2026-12-18T13:18:01Z",
  "start": "2026-12-19",
  "days": 7,
  "ceiling_per_day": 36,
@@ -21,21 +21,21 @@
   },
   "pt-BR": {
    "approved_long": 10,
-   "approved_short": 10,
+   "approved_short": 12,
    "waiting_owner": 29,
    "days_of_long": 10,
-   "days_of_short": 3
+   "days_of_short": 4
   },
   "de": {
    "approved_long": 9,
-   "approved_short": 14,
+   "approved_short": 15,
    "waiting_owner": 30,
    "days_of_long": 9,
-   "days_of_short": 4
+   "days_of_short": 5
   },
   "fr": {
    "approved_long": 8,
-   "approved_short": 10,
+   "approved_short": 11,
    "waiting_owner": 32,
    "days_of_long": 8,
    "days_of_short": 3
@@ -1659,8 +1659,8 @@
    "channel": "fr",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-privacy-checklist.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-22T16:20:00+01:00",
    "fb_publish_at": "2026-12-22T17:50:00+01:00",
    "route": "grabcast",
@@ -1707,8 +1707,8 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-glossary.pt-BR.v3",
+   "status": "approved",
    "publish_at": "2026-12-22T16:00:00-03:00",
    "fb_publish_at": "2026-12-22T17:30:00-03:00",
    "route": "grabcast",
@@ -1779,8 +1779,8 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "free-vs-paid.pt-BR.v3",
+   "status": "approved",
    "publish_at": "2026-12-22T20:30:00-03:00",
    "fb_publish_at": "2026-12-22T22:00:00-03:00",
    "route": "grabcast",
@@ -2151,8 +2151,8 @@
    "channel": "de",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "free-vs-paid.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-23T20:30:00+01:00",
    "fb_publish_at": "2026-12-23T22:10:00+01:00",
    "route": "grabcast",
