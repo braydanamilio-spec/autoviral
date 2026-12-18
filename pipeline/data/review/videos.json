@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:45:48Z",
+ "updated": "2026-12-18T01:46:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6225,13 +6225,32 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420151397",
    "artifact": "videos-ai-for-excel",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-09T22:29:45Z",
+   "updated": "2026-12-18T01:46:21Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
     }
+   },
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50203900699,
+    "since": "2026-12-18T01:46:21Z",
+    "sig": "3ea4831b1ccf603d",
+    "sig_parts": {
+     "script": "557e1adc0574472b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "557e1adc0574472b",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:46:21Z"
+    ]
    }
   },
   {
