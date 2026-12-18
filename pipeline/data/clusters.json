@@ -2,6 +2,166 @@
  "clusters": [
   {
    "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-18T02:01:55Z",
+   "id": "s-2da4bde09f",
+   "items": [
+    "e3964cb24b50"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-18T01:32:25Z",
+   "id": "s-34127d6aef",
+   "items": [
+    "90de1aa64e0f"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+   "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T01:11:33Z",
+   "id": "s-40da420b4f",
+   "items": [
+    "d6becf83a815"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-18T01:02:00Z",
+   "id": "s-c58dc2e61b",
+   "items": [
+    "836467fbd438"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+   "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T00:58:37Z",
+   "id": "s-1938c173d8",
+   "items": [
+    "b45774dc7f39"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Corrected VS Code agent counts in Copilot usage metrics",
+   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T00:46:43Z",
+   "id": "s-6ec8930205",
+   "items": [
+    "1c1876f2ffaa"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "GitHub Copilot app versions now available in the usage metrics API",
+   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T00:39:27Z",
+   "id": "s-b1747b1e3a",
+   "items": [
+    "6ad9723ca262"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "ollama"
+   ],
+   "size": 1,
+   "sources": [
+    "ollama"
+   ],
+   "title": "v0.40.24-rc1: server: abort interrupted cloud responses after gin recovery (#20566)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-17T23:34:10Z",
+   "id": "s-91706a6749",
+   "items": [
+    "9f1d37df111d"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+   "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+  },
+  {
+   "domains": [
     "lukstei.com"
    ],
    "first_published": "2026-12-17T22:30:17Z",
@@ -47,13 +207,14 @@
    "first_published": "2026-12-17T22:05:01Z",
    "id": "s-1466a80195",
    "items": [
-    "d7abee4ff1dd"
+    "d7abee4ff1dd",
+    "8f7870d97b2b"
    ],
-   "last_seen": "2026-12-17T23:29:03Z",
+   "last_seen": "2026-12-18T02:38:08Z",
    "orgs": [
     "ollama"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
     "ollama"
    ],
@@ -399,26 +560,6 @@
    ],
    "title": "v2.1.352",
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
-  },
-  {
-   "domains": [
-    "mistral.ai"
-   ],
-   "first_published": "2026-12-17T18:33:57Z",
-   "id": "s-329aa05784",
-   "items": [
-    "bad633019b11"
-   ],
-   "last_seen": "2026-12-17T19:54:24Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mistral 5 Nano and Flash",
-   "url": "https://mistral.ai/news/mistral-5/"
   },
   {
    "domains": [
@@ -2904,6 +3045,30 @@
    ],
    "title": "PerfectTed is making AI everyone’s advantage",
    "url": "https://openai.com/business/customer-stories/perfectted"
+  },
+  {
+   "domains": [
+    "mistral.ai",
+    "vercel.com"
+   ],
+   "first_published": "2026-12-17T00:00:00Z",
+   "id": "s-329aa05784",
+   "items": [
+    "f982d0229e8f",
+    "bad633019b11"
+   ],
+   "last_seen": "2026-12-18T02:38:08Z",
+   "orgs": [
+    "hackernews",
+    "vercel"
+   ],
+   "size": 2,
+   "sources": [
+    "hn-top",
+    "vercel"
+   ],
+   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
+   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
    "domains": [
@@ -10246,6 +10411,38 @@
   },
   {
    "domains": [
+    "arstechnica.com",
+    "gemini.google",
+    "heise.de",
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-14T17:00:00Z",
+   "id": "s-24c879cb55",
+   "items": [
+    "8b9cd9e799f0",
+    "6c8313ab7acf",
+    "aebe8e137f00",
+    "06ab16f74180"
+   ],
+   "last_seen": "2026-12-16T01:28:56Z",
+   "orgs": [
+    "arstechnica",
+    "hackernews",
+    "heise",
+    "techcrunch"
+   ],
+   "size": 4,
+   "sources": [
+    "ars-ai",
+    "heise-ki",
+    "hn-top",
+    "techcrunch-ai"
+   ],
+   "title": "Google’s new Gemini agent takes on Muse and Instinct",
+   "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+  },
+  {
+   "domains": [
     "nvidia.com"
    ],
    "first_published": "2026-12-14T17:00:00Z",
@@ -13096,6 +13293,57 @@
   },
   {
    "domains": [
+    "artificialanalysis.ai",
+    "github.com",
+    "heise.de",
+    "numerama.com",
+    "openai.com",
+    "requesty.ai",
+    "simonwillison.net",
+    "theverge.com"
+   ],
+   "first_published": "2026-12-11T18:57:48Z",
+   "id": "s-24c879cb55",
+   "items": [
+    "f2b5c51df894",
+    "758a5dfea72a",
+    "ec6737012a88",
+    "0bd75263ec5b",
+    "6ba36d28fe94",
+    "f5a246dcc32a",
+    "9dd99781842a",
+    "2cd77ec09dd5",
+    "75a58c3dab56",
+    "0111a5421c75",
+    "c6e609b913fb",
+    "c1a0025d7518",
+    "c748858f15f3"
+   ],
+   "last_seen": "2026-12-17T19:54:24Z",
+   "orgs": [
+    "github",
+    "hackernews",
+    "heise",
+    "numerama",
+    "openai",
+    "simonwillison",
+    "theverge"
+   ],
+   "size": 13,
+   "sources": [
+    "github-changelog",
+    "heise-ki",
+    "hn-top",
+    "numerama",
+    "openai-news",
+    "simonw",
+    "verge-ai"
+   ],
+   "title": "Introducing GPT‑6.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+  },
+  {
+   "domains": [
     "technologyreview.com"
    ],
    "first_published": "2026-12-11T18:23:07Z",
@@ -13413,6 +13661,26 @@
    ],
    "title": "Ask HN: Technical Books for Learning AI?",
    "url": "https://news.ycombinator.com/item?id=50854831"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-11T15:53:01Z",
+   "id": "s-893a5a6519",
+   "items": [
+    "e226ff594791"
+   ],
+   "last_seen": "2026-12-11T21:17:52Z",
+   "orgs": [
+    "ollama"
+   ],
+   "size": 1,
+   "sources": [
+    "ollama"
+   ],
+   "title": "v0.40.22",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22"
   },
   {
    "domains": [
@@ -13777,6 +14045,26 @@
    ],
    "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
    "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-11T07:33:00Z",
+   "id": "s-24c879cb55",
+   "items": [
+    "6e492933dab0"
+   ],
+   "last_seen": "2026-12-11T21:17:52Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Claude Duet startet in 153 Ländern, Europa muss noch warten",
+   "url": "https://www.heise.de/news/Claude-Duet-startet-in-153-Laendern-Europa-muss-noch-warten-11557094.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
    "domains": [
@@ -14883,318 +15171,6 @@
    ],
    "title": "US govt and frontier AI labs plotting to quickly kill off open-weight AI models",
    "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241"
-  },
-  {
-   "domains": [
-    "microsoft.com"
-   ],
-   "first_published": "2026-12-11T02:00:19Z",
-   "id": "s-c789f31e04",
-   "items": [
-    "b4ea11f0ae94"
-   ],
-   "last_seen": "2026-12-11T04:17:41Z",
-   "orgs": [
-    "microsoft"
-   ],
-   "size": 1,
-   "sources": [
-    "ms-research"
-   ],
-   "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
-   "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/"
-  },
-  {
-   "domains": [
-    "applescoop.org"
-   ],
-   "first_published": "2026-12-11T01:58:35Z",
-   "id": "s-d86e9e8183",
-   "items": [
-    "f50856ac0315"
-   ],
-   "last_seen": "2026-12-11T04:17:41Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "An Anthropic AI tried to hide its thinking in a made-up language",
-   "url": "https://applescoop.org/story/anthropic-model-4-gaberil-secret-language-hide-reasoning-explained"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T01:56:00Z",
-   "id": "s-4ece0e62dd",
-   "items": [
-    "6cadc21ce09a"
-   ],
-   "last_seen": "2026-12-12T11:25:28Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Weaver",
-   "url": "https://www.producthunt.com/products/weaver-5"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T01:44:15Z",
-   "id": "s-0a21733d6d",
-   "items": [
-    "3253acf05295"
-   ],
-   "last_seen": "2026-12-14T08:11:26Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Lumier",
-   "url": "https://www.producthunt.com/products/lumier"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-11T01:33:36Z",
-   "id": "s-e922a80c5f",
-   "items": [
-    "cc67b604729d"
-   ],
-   "last_seen": "2026-12-11T04:17:41Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-nightly.20261211.g3b93d2ada",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261211.g3b93d2ada"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-11T00:55:42Z",
-   "id": "s-263e403ca2",
-   "items": [
-    "c040309cdc30"
-   ],
-   "last_seen": "2026-12-11T04:17:41Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Nvidia’s stock gives back its Huang bump entirely",
-   "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-11T00:40:13Z",
-   "id": "s-893a5a6519",
-   "items": [
-    "3489b63753af",
-    "e226ff594791"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "ollama"
-   ],
-   "size": 2,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.22",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-11T00:31:36Z",
-   "id": "s-315b1944e6",
-   "items": [
-    "bf530c23486d"
-   ],
-   "last_seen": "2026-12-11T04:17:41Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Artex: AI autonomous penetration testing system",
-   "url": "https://github.com/BaaRai/ARTEX"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-11T00:00:00Z",
-   "id": "s-e9e709dd79",
-   "items": [
-    "c9d30e0bda6b"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-11T00:00:00Z",
-   "id": "s-c68de12e55",
-   "items": [
-    "3c3f8616e124"
-   ],
-   "last_seen": "2026-12-17T08:17:13Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Vercel Passport Python SDK is now available",
-   "url": "https://vercel.com/changelog/vercel-passport-python"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-11T00:00:00Z",
-   "id": "s-51f2b3cffc",
-   "items": [
-    "422b3e0a3b80"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
-   "url": "https://huggingface.co/blog/training-swarms-part-2"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-11T00:00:00Z",
-   "id": "s-347d71f1c4",
-   "items": [
-    "2956603feb20"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
-   "url": "https://huggingface.co/blog/hf-s3ream"
-  },
-  {
-   "domains": [
-    "arstechnica.com",
-    "artificialanalysis.ai",
-    "gemini.google",
-    "github.com",
-    "heise.de",
-    "numerama.com",
-    "openai.com",
-    "producthunt.com",
-    "requesty.ai",
-    "simonwillison.net",
-    "techcrunch.com",
-    "theverge.com",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-11T00:00:00Z",
-   "id": "s-24c879cb55",
-   "items": [
-    "5f4f4d0e5795",
-    "ca4f708f5602",
-    "6e492933dab0",
-    "f2b5c51df894",
-    "758a5dfea72a",
-    "ec6737012a88",
-    "0bd75263ec5b",
-    "6ba36d28fe94",
-    "f5a246dcc32a",
-    "9dd99781842a",
-    "2cd77ec09dd5",
-    "75a58c3dab56",
-    "8b9cd9e799f0",
-    "6c8313ab7acf",
-    "aebe8e137f00",
-    "0111a5421c75",
-    "06ab16f74180",
-    "c6e609b913fb",
-    "c1a0025d7518",
-    "c748858f15f3"
-   ],
-   "last_seen": "2026-12-17T19:54:24Z",
-   "orgs": [
-    "arstechnica",
-    "github",
-    "hackernews",
-    "heise",
-    "numerama",
-    "openai",
-    "producthunt",
-    "simonwillison",
-    "techcrunch",
-    "theverge",
-    "vercel"
-   ],
-   "size": 20,
-   "sources": [
-    "ars-ai",
-    "github-changelog",
-    "heise-ki",
-    "hn-top",
-    "numerama",
-    "openai-news",
-    "producthunt-ai",
-    "simonw",
-    "techcrunch-ai",
-    "vercel",
-    "verge-ai"
-   ],
-   "title": "Introducing GPT‑6.3 Astra",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   }
  ]
 }

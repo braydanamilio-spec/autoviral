@@ -1,6 +1,114 @@
 {
  "items": [
   {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "8f7870d97b2b",
+   "lang": "en",
+   "org": "ollama",
+   "published": "2026-12-18T02:19:08Z",
+   "source": "ollama",
+   "summary": "MolmoWeb2 Ai2's molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. ollama pull molmoweb2:9b Note: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page. What's Changed Clef 2 now runs on Windows and Linux by @dhiltgen in #20602 oll",
+   "title": "v0.40.24",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc2"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "e3964cb24b50",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-18T02:01:55Z",
+   "source": "verge-ai",
+   "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new infrastructure. The Louisiana Public Service Commission (LPSC) approved Entergy's […]",
+   "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "90de1aa64e0f",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-18T01:32:25Z",
+   "source": "techcrunch-ai",
+   "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
+   "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+   "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "d6becf83a815",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-18T01:11:33Z",
+   "source": "gemini-cli",
+   "summary": "What's Changed fix(core): fail fast on MCP discovery error and separate discovery timeout by @urielefrenvirtusa in #30835 fix(core): enforce tool output byte cap on JSON-escaped UTF-8 length by @ssabat94 in #30893 fix(core): honor settings.json overrides for Browser Agent by @duvanka-prasad in #30894 fix(cli): handle registry ports when deriving sandbox container names by @luisfelipe-alt in #30909",
+   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "836467fbd438",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-18T01:02:00Z",
+   "source": "techcrunch-ai",
+   "summary": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
+   "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+   "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "b45774dc7f39",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-18T00:58:37Z",
+   "source": "github-changelog",
+   "summary": "We fixed a bug in Copilot usage metrics that counted Copilot agent activity in Visual Studio Code twice. Your developers' actual Copilot usage hasn't changed. Only how it's counted has. The post Corrected VS Code agent counts in Copilot usage metrics appeared first on The GitHub Blog .",
+   "title": "Corrected VS Code agent counts in Copilot usage metrics",
+   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "1c1876f2ffaa",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-18T00:46:43Z",
+   "source": "github-changelog",
+   "summary": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports. The post GitHub Copilot app versions now available in the usage metrics API appeared first on The GitHub Blog .",
+   "title": "GitHub Copilot app versions now available in the usage metrics API",
+   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "6ad9723ca262",
+   "lang": "en",
+   "org": "ollama",
+   "published": "2026-12-18T00:39:27Z",
+   "source": "ollama",
+   "summary": "server: abort interrupted cloud responses after gin recovery server: combine early cloud response failure tests Co-authored-by: milennalim 6766266+milennalim@users.noreply.github.com",
+   "title": "v0.40.24-rc1: server: abort interrupted cloud responses after gin recovery (#20566)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "9f1d37df111d",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-17T23:34:10Z",
+   "source": "github-ai-blog",
+   "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day appeared first on The GitHub Blog .",
+   "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+   "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-17T23:29:03Z",
    "id": "5b79ae41007b",
@@ -18,7 +126,7 @@
    "hn": {
     "comments": 0,
     "id": 50943885,
-    "points": 0
+    "points": 30
    },
    "id": "9ccfcbfbce9d",
    "lang": "en",
@@ -302,9 +410,9 @@
    "category": "community",
    "first_seen": "2026-12-17T19:54:24Z",
    "hn": {
-    "comments": 200,
+    "comments": 250,
     "id": 50940325,
-    "points": 775
+    "points": 1000
    },
    "id": "bad633019b11",
    "lang": "en",
@@ -523,9 +631,9 @@
    "category": "community",
    "first_seen": "2026-12-17T19:54:24Z",
    "hn": {
-    "comments": 225,
+    "comments": 275,
     "id": 50938868,
-    "points": 425
+    "points": 500
    },
    "id": "5ed6ed4d9199",
    "lang": "en",
@@ -1851,6 +1959,18 @@
    "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety practices.",
    "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
    "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-18T02:38:08Z",
+   "id": "f982d0229e8f",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-17T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
+   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
    "category": "research",
@@ -9785,184 +9905,6 @@
    "summary": "",
    "title": "US govt and frontier AI labs plotting to quickly kill off open-weight AI models",
    "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "b4ea11f0ae94",
-   "lang": "en",
-   "org": "microsoft",
-   "published": "2026-12-11T02:00:19Z",
-   "source": "ms-research",
-   "summary": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. Research is happening across the company on nearly every area of AI, where new ideas have a real path to reaching billions of people. This year at NeurIPS, Microsoft researchers and th",
-   "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
-   "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "hn": {
-    "comments": 25,
-    "id": 50847550,
-    "points": 30
-   },
-   "id": "f50856ac0315",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T01:58:35Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "An Anthropic AI tried to hide its thinking in a made-up language",
-   "url": "https://applescoop.org/story/anthropic-model-4-gaberil-secret-language-hide-reasoning-explained"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "6cadc21ce09a",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T01:56:00Z",
-   "source": "producthunt-ai",
-   "summary": "Your proactive AI agent for email and message Discussion | Link",
-   "title": "Weaver",
-   "url": "https://www.producthunt.com/products/weaver-5"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-14T08:11:26Z",
-   "id": "3253acf05295",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T01:44:15Z",
-   "source": "producthunt-ai",
-   "summary": "Chat any idea into a studio-quality video Discussion | Link",
-   "title": "Lumier",
-   "url": "https://www.producthunt.com/products/lumier"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "cc67b604729d",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-11T01:33:36Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed fix(core): keep error reports out of the shared temp directory by @Neal006 in #30088 fix(core): preserve literal backslashes in POSIX paths during normalization by @DavidAPierce in #30712 fix(core): harden wrapped Git policy checks and Git safety classifiers by @diegogodinezr in #30737 New Contributors @Neal006 made their first contribution in #30088 Full Changelog : v0.75.0-nightly",
-   "title": "Release v0.75.0-nightly.20261211.g3b93d2ada",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261211.g3b93d2ada"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "ca4f708f5602",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-11T00:59:43Z",
-   "source": "producthunt-ai",
-   "summary": "Proactive AI agent for work Discussion | Link",
-   "title": "Claude Duet",
-   "url": "https://www.producthunt.com/products/claude"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "c040309cdc30",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-11T00:55:42Z",
-   "source": "techcrunch-ai",
-   "summary": "Jensen Huang received a hero's welcome on Nov. 23. Less than three weeks later, Nvidia's stock has given back virtually all of the gains that came with it.",
-   "title": "Nvidia’s stock gives back its Huang bump entirely",
-   "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "id": "3489b63753af",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-11T00:40:13Z",
-   "source": "ollama",
-   "summary": "What's Changed renderers: advertise only Qwen4's reasoning effort levels by @dhiltgen in #20178 inkling2: speed up Inkling 2 Mini on Metal by @dhiltgen in #20127 mlxrunner: persist inactive conversation caches by @dhiltgen in #19745 llm: give EmbeddingGemma 2 images the reference 280-token budget by @jaingaurav in #20157 Full Changelog : v0.40.21...v0.40.22-rc0",
-   "title": "v0.40.22",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc2"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-11T04:17:41Z",
-   "hn": {
-    "comments": 25,
-    "id": 50846892,
-    "points": 50
-   },
-   "id": "bf530c23486d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-11T00:31:36Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Artex: AI autonomous penetration testing system",
-   "url": "https://github.com/BaaRai/ARTEX"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "c9d30e0bda6b",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-11T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
-   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "5f4f4d0e5795",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-11T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "GPT-6.3 Astra now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "422b3e0a3b80",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-11T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
-   "url": "https://huggingface.co/blog/training-swarms-part-2"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "3c3f8616e124",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-11T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Vercel Passport Python SDK is now available",
-   "url": "https://vercel.com/changelog/vercel-passport-python"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-11T21:17:52Z",
-   "id": "2956603feb20",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-11T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
-   "url": "https://huggingface.co/blog/hf-s3ream"
   }
  ]
 }

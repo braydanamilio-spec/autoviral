@@ -33,29 +33,40 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 775,
-   "id": "s-329aa05784",
+   "draftable": true,
+   "hn_points": 1700,
+   "id": "s-24c879cb55",
    "orgs": [
-    "hackernews"
+    "github",
+    "hackernews",
+    "heise",
+    "numerama",
+    "openai"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
+    "fit": 1.0,
+    "fresh": 0.0,
     "heat": 1.0,
-    "trust": 0.6
+    "trust": 0.95
    },
-   "published": "2026-12-17T18:33:57Z",
-   "score": 76,
+   "published": "2026-12-11T18:57:48Z",
+   "score": 74,
    "sources": [
-    "https://mistral.ai/news/mistral-5/"
+    "https://openai.com/index/introducing-gpt-6-3-astra",
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+    "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+    "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+    "https://www.numerama.com/tech/2399865-openai-devoile-gpt-6-3-astra-pour-la-premiere-fois-il-comprend-nativement-le-son-et-la-video.html"
    ],
-   "title": "Mistral 5 Nano and Flash",
+   "title": "Introducing GPT‑6.3 Astra",
    "topics": [
-    "models"
+    "agents",
+    "models",
+    "coding"
    ],
-   "type": "community",
-   "url": "https://mistral.ai/news/mistral-5/"
+   "type": "news",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
   },
   {
    "channels": [
@@ -71,19 +82,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 425,
+   "hn_points": 500,
    "id": "s-50a40c75ee",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.99,
+    "fresh": 0.58,
+    "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-17T17:05:34Z",
-   "score": 75,
+   "score": 71,
    "sources": [
     "https://www.anthropic.com/conjectures"
    ],
@@ -115,12 +126,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.97,
     "trust": 0.6
    },
    "published": "2026-12-17T16:45:43Z",
-   "score": 75,
+   "score": 71,
    "sources": [
     "https://canarics.com/blog/google-suspended-our-gcp-project"
    ],
@@ -145,53 +156,6 @@
     "ja"
    ],
    "draftable": true,
-   "hn_points": 1700,
-   "id": "s-24c879cb55",
-   "orgs": [
-    "arstechnica",
-    "github",
-    "hackernews",
-    "heise",
-    "numerama"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.0,
-    "heat": 1.0,
-    "trust": 0.95
-   },
-   "published": "2026-12-11T00:00:00Z",
-   "score": 74,
-   "sources": [
-    "https://openai.com/index/introducing-gpt-6-3-astra",
-    "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
-    "https://www.producthunt.com/products/claude",
-    "https://www.heise.de/news/Claude-Duet-startet-in-153-Laendern-Europa-muss-noch-warten-11557094.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
-    "https://openai.com/index/introducing-gpt-6-3-astra/",
-    "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
-   ],
-   "title": "Introducing GPT‑6.3 Astra",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
    "hn_points": 725,
    "id": "s-6d1aade10c",
    "orgs": [
@@ -201,12 +165,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.25,
+    "fresh": 0.17,
     "heat": 1.0,
     "trust": 0.93
    },
    "published": "2026-12-16T16:00:00Z",
-   "score": 70,
+   "score": 68,
    "sources": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
     "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
@@ -232,29 +196,75 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 1475,
-   "id": "s-ae943c8f3d",
+   "draftable": true,
+   "hn_points": 475,
+   "id": "s-24c879cb55",
    "orgs": [
-    "hackernews"
+    "arstechnica",
+    "hackernews",
+    "heise",
+    "techcrunch"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
+    "fit": 1.0,
+    "fresh": 0.0,
     "heat": 1.0,
     "trust": 0.6
    },
-   "published": "2026-12-16T23:28:40Z",
+   "published": "2026-12-14T17:00:00Z",
+   "score": 67,
+   "sources": [
+    "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+    "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/",
+    "https://gemini.google/overview/agent/",
+    "https://www.heise.de/news/Gemini-Agent-ist-Googles-Antwort-auf-dots-Muse-und-Claude-Duet-11539665.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   ],
+   "title": "Google’s new Gemini agent takes on Muse and Instinct",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "hn_points": 1000,
+   "id": "s-329aa05784",
+   "orgs": [
+    "hackernews",
+    "vercel"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.25,
+    "heat": 1.0,
+    "trust": 0.7
+   },
+   "published": "2026-12-17T00:00:00Z",
    "score": 65,
    "sources": [
-    "https://news.ycombinator.com/item?id=50927814"
+    "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway",
+    "https://mistral.ai/news/mistral-5/"
    ],
-   "title": "I don't want your goddamn Claude output",
+   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
    "topics": [
     "models"
    ],
-   "type": "community",
-   "url": "https://news.ycombinator.com/item?id=50927814"
+   "type": "news",
+   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
    "channels": [
@@ -296,6 +306,80 @@
    ],
    "type": "news",
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 30,
+   "id": "s-c2ba6bfb72",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.83,
+    "heat": 0.55,
+    "trust": 0.6
+   },
+   "published": "2026-12-17T22:30:17Z",
+   "score": 64,
+   "sources": [
+    "https://lukstei.com/dsh-plugins/"
+   ],
+   "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://lukstei.com/dsh-plugins/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-40da420b4f",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-18T01:11:33Z",
+   "score": 63,
+   "sources": [
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
+   ],
+   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
+   "topics": [
+    "agents"
+   ],
+   "type": "news",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
   },
   {
    "channels": [
@@ -363,12 +447,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.75,
+    "fresh": 0.67,
     "heat": 0.4,
     "trust": 0.85
    },
    "published": "2026-12-17T18:00:00Z",
-   "score": 63,
+   "score": 61,
    "sources": [
     "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
     "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/"
@@ -396,29 +480,28 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-e8fe24fe37",
+   "id": "s-1938c173d8",
    "orgs": [
-    "google"
+    "github"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.83,
+    "fit": 0.67,
+    "fresh": 0.92,
     "heat": 0.0,
-    "trust": 0.8
+    "trust": 0.85
    },
-   "published": "2026-12-17T19:54:24Z",
-   "score": 62,
+   "published": "2026-12-18T00:58:37Z",
+   "score": 60,
    "sources": [
-    "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+    "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
    ],
-   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "title": "Corrected VS Code agent counts in Copilot usage metrics",
    "topics": [
     "agents",
-    "models",
-    "learn"
+    "coding"
    ],
    "type": "news",
-   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
   },
   {
    "channels": [
@@ -435,28 +518,29 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-bc2af7fbda",
+   "id": "s-e8fe24fe37",
    "orgs": [
-    "github"
+    "google"
    ],
    "parts": {
-    "fit": 0.67,
-    "fresh": 0.92,
+    "fit": 1.0,
+    "fresh": 0.75,
     "heat": 0.0,
-    "trust": 0.85
+    "trust": 0.8
    },
-   "published": "2026-12-17T21:38:38Z",
+   "published": "2026-12-17T19:54:24Z",
    "score": 60,
    "sources": [
-    "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
+    "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
    ],
-   "title": "List GitHub Code Quality findings with the GitHub MCP server",
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
    "topics": [
     "agents",
-    "coding"
+    "models",
+    "learn"
    ],
    "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   },
   {
    "channels": [
@@ -514,28 +598,65 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-224080d562",
+   "id": "s-6ec8930205",
    "orgs": [
-    "google"
+    "github"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-18T00:46:43Z",
+   "score": 58,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
+   ],
+   "title": "GitHub Copilot app versions now available in the usage metrics API",
+   "topics": [
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-bc2af7fbda",
+   "orgs": [
+    "github"
    ],
    "parts": {
     "fit": 0.67,
     "fresh": 0.75,
     "heat": 0.0,
-    "trust": 0.92
+    "trust": 0.85
    },
-   "published": "2026-12-17T17:00:00Z",
-   "score": 57,
+   "published": "2026-12-17T21:38:38Z",
+   "score": 56,
    "sources": [
-    "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+    "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
    ],
-   "title": "Introducing EmbeddingGemma for Biomedicine",
+   "title": "List GitHub Code Quality findings with the GitHub MCP server",
    "topics": [
-    "models",
-    "rag"
+    "agents",
+    "coding"
    ],
    "type": "news",
-   "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+   "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
   },
   {
    "channels": [
@@ -558,12 +679,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.75,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.65
    },
    "published": "2026-12-17T18:31:34Z",
-   "score": 57,
+   "score": 55,
    "sources": [
     "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/"
    ],
@@ -596,12 +717,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.75,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.85
    },
    "published": "2026-12-17T17:45:23Z",
-   "score": 56,
+   "score": 54,
    "sources": [
     "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
    ],
@@ -626,6 +747,83 @@
     "hi",
     "ja"
    ],
+   "draftable": true,
+   "hn_points": 0,
+   "id": "s-1466a80195",
+   "orgs": [
+    "ollama"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-17T22:05:01Z",
+   "score": 53,
+   "sources": [
+    "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc2"
+   ],
+   "title": "v0.40.24",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-224080d562",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.58,
+    "heat": 0.0,
+    "trust": 0.92
+   },
+   "published": "2026-12-17T17:00:00Z",
+   "score": 53,
+   "sources": [
+    "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+   ],
+   "title": "Introducing EmbeddingGemma for Biomedicine",
+   "topics": [
+    "models",
+    "rag"
+   ],
+   "type": "news",
+   "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": false,
    "hn_points": 0,
    "id": "s-460b149b75",
@@ -634,12 +832,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.75,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.55
    },
    "published": "2026-12-17T18:29:37Z",
-   "score": 55,
+   "score": 53,
    "sources": [
     "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
    ],
@@ -671,12 +869,12 @@
    ],
    "parts": {
     "fit": 0.5,
-    "fresh": 0.83,
+    "fresh": 0.75,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-17T19:54:24Z",
-   "score": 54,
+   "score": 52,
    "sources": [
     "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
    ],
@@ -709,12 +907,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.5,
+    "fresh": 0.42,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-17T08:17:13Z",
-   "score": 54,
+   "score": 52,
    "sources": [
     "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
    ],
@@ -742,18 +940,56 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-91706a6749",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-17T23:34:10Z",
+   "score": 52,
+   "sources": [
+    "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+   ],
+   "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+   "topics": [
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-f79dc7a5da",
    "orgs": [
     "google"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.5,
+    "fresh": 0.42,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-17T08:17:13Z",
-   "score": 54,
+   "score": 52,
    "sources": [
     "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
    ],
@@ -786,12 +1022,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.33,
+    "fresh": 0.25,
     "heat": 0.0,
     "trust": 0.95
    },
    "published": "2026-12-17T00:00:00Z",
-   "score": 52,
+   "score": 50,
    "sources": [
     "https://openai.com/business/customer-stories/perfectted"
    ],
@@ -805,266 +1041,6 @@
   },
   {
    "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-320a6dba16",
-   "orgs": [
-    "anthropic"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-17T18:35:15Z",
-   "score": 51,
-   "sources": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
-   ],
-   "title": "v2.1.352",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-6343ee64af",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.83,
-    "fresh": 0.5,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-17T08:17:13Z",
-   "score": 51,
-   "sources": [
-    "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-   ],
-   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
-   "topics": [
-    "agents",
-    "models",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-e8a381b627",
-   "orgs": [
-    "meta"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-17T17:45:48Z",
-   "score": 51,
-   "sources": [
-    "https://pytorch.org/blog/pytorch-2-16-release-blog/"
-   ],
-   "title": "PyTorch 2.16 Release Blog",
-   "topics": [],
-   "type": "news",
-   "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-1112027d59",
-   "orgs": [
-    "nvidia"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-17T17:00:35Z",
-   "score": 50,
-   "sources": [
-    "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
-   ],
-   "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-   "topics": [
-    "agents",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-1466a80195",
-   "orgs": [
-    "ollama"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-17T22:05:01Z",
-   "score": 50,
-   "sources": [
-    "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0"
-   ],
-   "title": "v0.40.24",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc0"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-c2ba6bfb72",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-17T22:30:17Z",
-   "score": 50,
-   "sources": [
-    "https://lukstei.com/dsh-plugins/"
-   ],
-   "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://lukstei.com/dsh-plugins/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-c2e6e3b30e",
-   "orgs": [
-    "techcrunch"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-17T17:00:00Z",
-   "score": 50,
-   "sources": [
-    "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
-   ],
-   "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
-  },
-  {
-   "channels": [
     "pt-BR"
    ],
    "draftable": false,
@@ -1075,12 +1051,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.75,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-17T17:30:24Z",
-   "score": 45,
+   "score": 43,
    "sources": [
     "https://tecnoblog.net/noticias/claro-no-muse-agente-de-ia-marca-tecnico-e-ajuda-no-roaming/"
    ],
@@ -1104,12 +1080,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.67,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-17T15:14:56Z",
-   "score": 43,
+   "score": 40,
    "sources": [
     "https://tecnoblog.net/noticias/pto-com-a-openai-assinantes-se-revoltam-com-chatgpt-apos-mudanca/"
    ],
@@ -1120,32 +1096,6 @@
    ],
    "type": "news",
    "url": "https://tecnoblog.net/noticias/pto-com-a-openai-assinantes-se-revoltam-com-chatgpt-apos-mudanca/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-826ff95d40",
-   "orgs": [
-    "huggingface"
-   ],
-   "parts": {
-    "fit": 0.25,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-17T19:24:18Z",
-   "score": 42,
-   "sources": [
-    "https://huggingface.co/blog/allenai/molmo3-vllm"
-   ],
-   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
   },
   {
    "channels": [
