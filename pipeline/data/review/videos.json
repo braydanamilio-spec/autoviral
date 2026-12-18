@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:51:51Z",
+ "updated": "2026-12-18T01:52:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16481,6 +16481,35 @@
     ]
    },
    "updated": "2026-12-18T01:46:43Z"
+  },
+  {
+   "id": "ai-for-excel.ja.v3",
+   "slug": "ai-for-excel",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIの合計、合っている？",
+   "stage": "draft_silent",
+   "script_sha": "0e1f721a14038f42",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50204727852,
+    "since": "2026-12-18T01:52:24Z",
+    "sig": "bbde241d598a392d",
+    "sig_parts": {
+     "script": "0e1f721a14038f42",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0e1f721a14038f42",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:52:24Z"
+    ]
+   },
+   "updated": "2026-12-18T01:52:24Z"
   }
  ]
 }
