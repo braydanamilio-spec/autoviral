@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:40:28Z",
+ "updated": "2026-12-18T01:45:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4857,13 +4857,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIの答えを5分で確かめる方法",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d86322b92975910a",
-   "run_id": "48143031658",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143031658",
+   "run_id": "50199893541",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50199893541",
    "artifact": "long-ai-fact-check-ja",
    "drafted_at": "2026-12-08T20:14:48Z",
-   "updated": "2026-12-18T01:17:49Z",
+   "updated": "2026-12-18T01:45:41Z",
    "qc": {
     "pre": {
      "score": 99.4,
@@ -4876,13 +4876,32 @@
      "pacing": 8.0,
      "run_id": "50198082506",
      "updated": "2026-12-18T01:15:50Z"
+    },
+    "post": {
+     "score": 96.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.938,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.997,
+      "pacing": 1.0
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-18T01:17:49Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50199893541,
     "since": "2026-12-18T01:17:49Z",
@@ -4898,11 +4917,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.7
+     "draft": 97.7,
+     "post": 96.9
     },
     "fails": 0,
-    "updated": "2026-12-18T01:16:47Z"
-   }
+    "updated": "2026-12-18T01:45:41Z",
+    "stored": true
+   },
+   "voiced_sha": "d86322b92975910a",
+   "voiced_at": "2026-12-18T01:45:41Z"
   },
   {
    "id": "ai-resume.pt-BR",
