@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T13:40:20Z",
+ "updated": "2026-12-18T13:54:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17110,6 +17110,90 @@
       "visual": 0.971,
       "pacing": 0.6
      }
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.pt-BR.v3",
+   "slug": "voice-clone-scams",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Voz pedindo dinheiro: é real?",
+   "stage": "draft_silent",
+   "script_sha": "c3ded2bfbf8a400e",
+   "run_id": "50308743605",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308743605",
+   "artifact": "videos-voice-clone-scams",
+   "drafted_at": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-18T13:54:01Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "local-llm-intro.vi.v3",
+   "slug": "local-llm-intro",
+   "lang": "vi",
+   "kind": "short",
+   "title": "AI trò chuyện được khi tắt wifi không?",
+   "stage": "draft_silent",
+   "script_sha": "eee70ef7bec1a158",
+   "run_id": "50308768540",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308768540",
+   "artifact": "videos-local-llm-intro",
+   "drafted_at": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-18T13:54:01Z",
+   "qc": {
+    "pre": {
+     "score": 94.0,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "llm-explained.pt-BR.v3",
+   "slug": "llm-explained",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "A IA consulta ou chuta?",
+   "stage": "draft_silent",
+   "script_sha": "8d74e72b91808d80",
+   "run_id": "50308794273",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308794273",
+   "artifact": "videos-llm-explained",
+   "drafted_at": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-18T13:54:01Z",
+   "qc": {
+    "pre": {
+     "score": 92.6,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-fact-check.vi.v3",
+   "slug": "ai-fact-check",
+   "lang": "vi",
+   "kind": "short",
+   "title": "AI nói chắc: nó có đúng không?",
+   "stage": "draft_silent",
+   "script_sha": "9b2073bbb40aecef",
+   "run_id": "50308818792",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308818792",
+   "artifact": "videos-ai-fact-check",
+   "drafted_at": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-18T13:54:01Z",
+   "qc": {
+    "pre": {
+     "score": 93.8,
+     "pass": true,
+     "critical": 0
     }
    }
   }
