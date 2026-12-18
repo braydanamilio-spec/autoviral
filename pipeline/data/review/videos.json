@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:40:16Z",
+ "updated": "2026-12-18T00:45:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15162,13 +15162,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "L'IA et Excel en sécurité : vérifiez chaque nombre",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "66c116f2d3b22c02",
    "pipe": {
     "voiced": [
      "2026-12-18T00:04:35Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50188925380,
     "since": "2026-12-18T00:04:35Z",
@@ -15184,12 +15184,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.6
+     "draft": 95.6,
+     "post": 92.3
     },
     "fails": 0,
-    "updated": "2026-12-17T01:44:16Z"
+    "updated": "2026-12-18T00:45:50Z",
+    "stored": true
    },
-   "updated": "2026-12-18T00:04:35Z",
+   "updated": "2026-12-18T00:45:50Z",
    "qc": {
     "draft": {
      "total": 65.7,
@@ -15197,8 +15199,32 @@
      "pacing": 7.59,
      "run_id": "49949616528",
      "updated": "2026-12-17T01:38:38Z"
+    },
+    "post": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.84,
+      "pacing": 0.884
+     }
     }
-   }
+   },
+   "voiced_sha": "66c116f2d3b22c02",
+   "voiced_at": "2026-12-18T00:45:50Z",
+   "run_id": "50188925380",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50188925380",
+   "artifact": "long-ai-for-excel-fr"
   },
   {
    "id": "ai-for-excel.es",
