@@ -86,7 +86,7 @@
    "visits": 990
   }
  ],
- "generated_at": "2026-12-18T10:42:34Z",
+ "generated_at": "2026-12-18T11:21:35Z",
  "hourly_48h": [
   {
    "t": "2026-12-16T12:00:00Z",
@@ -205,17 +205,17 @@
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-18T10:42:34Z",
+ "last_ok_at": "2026-12-18T11:21:35Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
  "web_vitals_p75_28d": {
-  "cls": 0.001,
-  "fcp_ms": 288,
-  "inp_ms": 48,
-  "lcp_ms": 320,
-  "samples": 91000,
-  "ttfb_ms": 125
+  "cls": 0,
+  "fcp_ms": 280,
+  "inp_ms": 152,
+  "lcp_ms": 280,
+  "samples": 94000,
+  "ttfb_ms": 124
  },
  "windows": {
   "14": {
@@ -1026,9 +1026,9 @@
      "visits": 170
     },
     {
-     "path": "/hi/guides/ai-agents-kya-hain/",
+     "path": "/guides/ai-hallucinations-explained/",
      "views": 230,
-     "visits": 200
+     "visits": 230
     }
    ],
    "referrers": [
