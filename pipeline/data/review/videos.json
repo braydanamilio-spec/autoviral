@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:58:06Z",
+ "updated": "2026-12-18T01:58:39Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16659,6 +16659,35 @@
     ]
    },
    "updated": "2026-12-18T01:52:34Z"
+  },
+  {
+   "id": "ai-email-writer.en.v3",
+   "slug": "ai-email-writer",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "AI wrote the email: send it?",
+   "stage": "draft_silent",
+   "script_sha": "5fa80c593cefcb66",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50205547291,
+    "since": "2026-12-18T01:58:39Z",
+    "sig": "1040d504bc986fa1",
+    "sig_parts": {
+     "script": "5fa80c593cefcb66",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5fa80c593cefcb66",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-18T01:58:39Z"
+    ]
+   },
+   "updated": "2026-12-18T01:58:39Z"
   }
  ]
 }
