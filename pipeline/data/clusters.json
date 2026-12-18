@@ -2,6 +2,326 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-18T15:54:59Z",
+   "id": "s-8429f668af",
+   "items": [
+    "9350f380d576"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-18T15:54:59Z",
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-18T15:08:27Z",
+   "id": "s-af8f717cd3",
+   "items": [
+    "52f668b57a58"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "IA na matemática é eleita descoberta científica do ano",
+   "url": "https://tecnoblog.net/noticias/ia-na-matematica-e-eleita-descoberta-cientifica-do-ano/"
+  },
+  {
+   "domains": [
+    "databricks.com"
+   ],
+   "first_published": "2026-12-18T14:21:30Z",
+   "id": "s-36e872f468",
+   "items": [
+    "0b837901f3fe"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "databricks"
+   ],
+   "size": 1,
+   "sources": [
+    "databricks"
+   ],
+   "title": "Using Lakebase to make Lakebase more reliable",
+   "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-18T14:00:00Z",
+   "id": "s-891430bec1",
+   "items": [
+    "38205b80178e"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "KI-Update Deep-Dive: Sprechende KI-Agenten verändern den Kundenservice",
+   "url": "https://www.heise.de/news/KI-Update-Deep-Dive-Sprechende-KI-Agenten-veraendern-den-Kundenservice-11555608.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "wolfram.com"
+   ],
+   "first_published": "2026-12-18T13:52:56Z",
+   "id": "s-e0581570da",
+   "items": [
+    "7028f6d948ee"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Using Apple's foundation models in Wolfram Language sessions",
+   "url": "https://community.wolfram.com/t/using-apples-foundation-models-in-wolfram-language-sessions/28659"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-18T13:44:00Z",
+   "id": "s-3f02f9811f",
+   "items": [
+    "8f952061d3e7"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Ist Reverse Engineering wirklich so einfach? | c't 3003",
+   "url": "https://www.heise.de/news/Reverse-Engineering-ist-verrueckt-c-t-3003-11565744.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T13:37:18Z",
+   "id": "s-5cd848dde9",
+   "items": [
+    "93cc2d287cce"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "AI Scan adds alerts for weak and classical cryptography",
+   "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T13:32:36Z",
+   "id": "s-dbcf50ad33",
+   "items": [
+    "6fc9f07327d3"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Separate policy for Copilot in GitHub Mobile",
+   "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-18T13:00:03Z",
+   "id": "s-7e95224e1d",
+   "items": [
+    "f67296ee1e48"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-18T12:42:00Z",
+   "id": "s-62873f87ed",
+   "items": [
+    "dc00e132a3df"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Developer-Häppchen: Tracebit lenkt KI-Agenten mit Videospielen ab",
+   "url": "https://www.heise.de/news/Developer-Haeppchen-Tracebit-lenkt-KI-Agenten-mit-Videospielen-ab-11562726.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-18T11:59:00Z",
+   "id": "s-b60f34a759",
+   "items": [
+    "2c5c1740de13"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Anthropics neue Forschungsinitiative: Claude vermutet, Wissenschaftler testen",
+   "url": "https://www.heise.de/news/Anthropics-neuer-Forschungsansatz-KI-liefert-Ideen-Wissenschaftler-pruefen-sie-11566009.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-18T10:46:39Z",
+   "id": "s-4ea3f52fae",
+   "items": [
+    "71c372561341"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "App Apple Watch, accès à Rappels, Maison et Alarmes… ChatGPT déclare la guerre à Siri",
+   "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-18T10:15:59Z",
+   "id": "s-3ceba57a8a",
+   "items": [
+    "b28fed0cd8f3"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« On n’arrive même plus à dormir » : Claude a identifié 2,3 millions de pistes de recherche en biologie et Anthropic propose jusqu’à 100 millions de dollars pour les vérifier",
+   "url": "https://www.numerama.com/sciences/2403985-on-narrive-meme-plus-a-dormir-claude-a-identifie-23-millions-de-pistes-de-recherche-en-biologie-et-anthropic-propose-jusqua-100-millions-de-dollars-pour-les-verifier.html"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-18T09:24:11Z",
+   "id": "s-1c6317afb0",
+   "items": [
+    "ec5b91191213"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Claude peut désormais remplacer la dictée de votre ordinateur",
+   "url": "https://www.numerama.com/tech/2404021-claude-peut-desormais-remplacer-la-dictee-de-votre-ordinateur.html"
+  },
+  {
+   "domains": [
+    "hamel.dev"
+   ],
+   "first_published": "2026-12-18T08:44:07Z",
+   "id": "s-1ac17e5a29",
+   "items": [
+    "f6b08b7f1602"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-18T07:00:00Z",
@@ -122,6 +442,1006 @@
   },
   {
    "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-ffdefa0201",
+   "items": [
+    "5195acdb6d08"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs",
+   "url": "https://arxiv.org/abs/2612.27474"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-ff81806723",
+   "items": [
+    "cb7b36301641"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents",
+   "url": "https://arxiv.org/abs/2612.28010"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-fa94c5e665",
+   "items": [
+    "6236002a1ea3"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "How Language Structure Shapes Cross-Lingual Model Merging",
+   "url": "https://arxiv.org/abs/2612.27812"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-fa1da67b97",
+   "items": [
+    "7fdb8ed26cf1"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Leveraging Similar Patient Context from Longitudinal EHRs to Enhance LLM Clinical Prediction",
+   "url": "https://arxiv.org/abs/2612.27409"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-f605ccbb9f",
+   "items": [
+    "5be8cfa8859b"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Penro Loop: The Endless Ascent Inside a Finite Context Window",
+   "url": "https://arxiv.org/abs/2612.27532"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-f410b89042",
+   "items": [
+    "94920261eebf"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Using LLM-Generated Scale Responses in Structural Equation Modeling: A Tutorial From Generation to Psychometric Checks",
+   "url": "https://arxiv.org/abs/2612.27941"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-f35ca8e5f2",
+   "items": [
+    "935e34984ec6"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Uncovering the Agentic Cost of Low-Rank Compression",
+   "url": "https://arxiv.org/abs/2612.27611"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-e9ab975cab",
+   "items": [
+    "f2a3d20e9a62"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "acumen: optimizing package-specific agentic skills",
+   "url": "https://arxiv.org/abs/2612.27552"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-e74bc1f584",
+   "items": [
+    "02084fea3f1d"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Forging Obstacles into Reasoning via Guided Exploration",
+   "url": "https://arxiv.org/abs/2612.27975"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-e5cad6e6a3",
+   "items": [
+    "2110a8523e58"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Predictable Output Harmonics When Key Quantization Breaks RoPE Shift Invariance",
+   "url": "https://arxiv.org/abs/2612.27635"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-e2d99d5a76",
+   "items": [
+    "8572505c4d90"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents",
+   "url": "https://arxiv.org/abs/2612.27692"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-e17ded7d12",
+   "items": [
+    "9a56801c97cf"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Streaming Contextual Biasing for On-Device Speech LLMs",
+   "url": "https://arxiv.org/abs/2612.27663"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-d823f0eb64",
+   "items": [
+    "2e0b56c1f5b7"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
+   "url": "https://arxiv.org/abs/2612.27710"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-d819af4eba",
+   "items": [
+    "66af40926430"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Adaptive Human Oversight for Targeting: A Dynamic State Variable Framework",
+   "url": "https://arxiv.org/abs/2612.27429"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-d66f33865d",
+   "items": [
+    "ecfa31028f73"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Towards a Faster FPRAS for #CFG",
+   "url": "https://arxiv.org/abs/2612.27744"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-d2de5fd19c",
+   "items": [
+    "44173bbd51c5"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Reliable Activation Steering under Sampling",
+   "url": "https://arxiv.org/abs/2612.27282"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-c829a2a8d8",
+   "items": [
+    "167bf95ecd62"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Outcome or Process? Rethinking Supervision for Flow-Matching VLA Policies",
+   "url": "https://arxiv.org/abs/2612.27871"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-c4ad83ff67",
+   "items": [
+    "a1ceff64b31c"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Toward Living Surveys: A Typed Relation Graph for Generating and Updating Literature Reviews",
+   "url": "https://arxiv.org/abs/2612.27329"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-bf404abfc2",
+   "items": [
+    "0b9d4a74e4a5"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "What Does Layer Pruning Remove? Answer Format and Knowledge in Depth-Pruned Language Models",
+   "url": "https://arxiv.org/abs/2612.27951"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-b7826f1362",
+   "items": [
+    "e15aa770b044"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Joint Argument Identification and Causal Relation Classification for Discourse Causality Extraction",
+   "url": "https://arxiv.org/abs/2612.27722"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-b477619c49",
+   "items": [
+    "270db055fc8d"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Mobilizing Patient Outcome Analysis by Small Language Models",
+   "url": "https://arxiv.org/abs/2612.27546"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-ac3f270541",
+   "items": [
+    "38e9c269ee91"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
+   "url": "https://arxiv.org/abs/2612.27260"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-a1936099ab",
+   "items": [
+    "7144d46fe99d"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Inference Scaling",
+   "url": "https://arxiv.org/abs/2612.27736"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-9f6cbc405e",
+   "items": [
+    "8d25e8370fca"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Intelligent but Unanchored: Rethinking Data and Benchmarks for AI-Driven Materials Discovery",
+   "url": "https://arxiv.org/abs/2612.27911"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-9d1961df0a",
+   "items": [
+    "fd00f46fa61f"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "MDOBench: A Coding Benchmark for Multidisciplinary Design Optimization",
+   "url": "https://arxiv.org/abs/2612.27619"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-921569846f",
+   "items": [
+    "3522bbea40a8"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Large language models augment human estimates of emotion judgments of body movement but fail to replicate interpretive diversity",
+   "url": "https://arxiv.org/abs/2612.27802"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-8ec5900269",
+   "items": [
+    "bcfe2e004c31"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "The Cost of Freezing the Logging Policy in Finite-Alphabet Policy Evaluation",
+   "url": "https://arxiv.org/abs/2612.27533"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-8be3536e6d",
+   "items": [
+    "ad42d4489f70"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents",
+   "url": "https://arxiv.org/abs/2612.27884"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-87c764ee22",
+   "items": [
+    "89ee2dd94e4b"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+   "url": "https://arxiv.org/abs/2612.27322"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-8526c3b6e8",
+   "items": [
+    "83a29732051a"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
+   "url": "https://arxiv.org/abs/2612.27408"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-803b9f5d4a",
+   "items": [
+    "b2d17a3d8e72"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "From Assistants to Coworkers: AI Agents in the Enterprise",
+   "url": "https://arxiv.org/abs/2612.27320"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-78f434ad3a",
+   "items": [
+    "fd0f152a11ad"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Keep or Fold? Routed Memory in a Small Speech Encoder, and Two Pitfalls of Small Architecture Comparisons",
+   "url": "https://arxiv.org/abs/2612.27501"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-75f4bbc240",
+   "items": [
+    "c7c905f500ba"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability",
+   "url": "https://arxiv.org/abs/2612.27948"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-6aa18c4649",
+   "items": [
+    "59983fa262ca"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "From Claims to Context: Holistic Information Verification Requires Contextual Signals",
+   "url": "https://arxiv.org/abs/2612.27575"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-6069fd69d7",
+   "items": [
+    "7682fe9f199e"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations",
+   "url": "https://arxiv.org/abs/2612.27764"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-59cde57ac7",
+   "items": [
+    "a54232dd2825"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "CircuPlan: Circulation-First Language-to-Building Generation for Multi-Storey Public Architecture",
+   "url": "https://arxiv.org/abs/2612.27786"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-5523ec95d6",
+   "items": [
+    "2153e220c8d3"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
+   "url": "https://arxiv.org/abs/2612.28038"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-5325968aae",
+   "items": [
+    "dbde3511be0c"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
+   "url": "https://arxiv.org/abs/2612.27331"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-48e52c1535",
+   "items": [
+    "1a39ef65c4b6"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "VERGE-Mem: Counterfactual Policy Learning for Action-Conditioned Memory Intervention",
+   "url": "https://arxiv.org/abs/2612.27839"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-40f8a76119",
+   "items": [
+    "17478d778037"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Semantic Content Difficulty: Ensemble Disagreement in Ontology-Based Text Categorization",
+   "url": "https://arxiv.org/abs/2612.28075"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-35a0439630",
+   "items": [
+    "d114f165ecaa"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Beyond Numerical Accuracy: Assessing the Temporal Resolution of LLM Recall in Government Bond Yields",
+   "url": "https://arxiv.org/abs/2612.27852"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-30ac74a0e8",
+   "items": [
+    "4a13bfdc7f59"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "CWAGraph: Retrieving What Was Never Explicitly Identified in Graph-Based RAG",
+   "url": "https://arxiv.org/abs/2612.27273"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-2e65fb6fb4",
+   "items": [
+    "5699bea36b29"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Decision-Process Cards: Rethinking How RL Claims Are Reported",
+   "url": "https://arxiv.org/abs/2612.27947"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-2829ba3d0b",
+   "items": [
+    "aedb1d524398"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "ATHENA: A Task-agnostic Harness for Embodied Navigation Agents",
+   "url": "https://arxiv.org/abs/2612.27944"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-218fd726c8",
+   "items": [
+    "ad43aec7134f"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Difficulty-Aware Inference-Time Steering for Large Language Models",
+   "url": "https://arxiv.org/abs/2612.27847"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-164c1d5c01",
+   "items": [
+    "73b1ad8dedb4"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
+   "url": "https://arxiv.org/abs/2612.27557"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-0e8359d1a2",
+   "items": [
+    "b4c92a70b6cd"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Representation Regularization and Human Alignment in Embedding-Based Text Evaluation",
+   "url": "https://arxiv.org/abs/2612.27932"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-05f0a1a437",
+   "items": [
+    "dfc5681f9c8e"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Tracking Evolving Subspaces: Online Low-Rank Recurrent State Compression for Hybrid LLMs",
+   "url": "https://arxiv.org/abs/2612.27979"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-040779f443",
+   "items": [
+    "aa8b0758b75f"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Decoupling Medical LLM Reasoning with AgentTool Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.27998"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-18T05:00:00Z",
+   "id": "s-00d7a156c6",
+   "items": [
+    "825743423f1a"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "arxiv"
+   ],
+   "size": 1,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Governing an AI-Built Evaluation: A Controlled Study of the audit-xls Agent Skill",
+   "url": "https://arxiv.org/abs/2612.27668"
+  },
+  {
+   "domains": [
     "gr.inc"
    ],
    "first_published": "2026-12-18T04:32:10Z",
@@ -139,6 +1459,26 @@
    ],
    "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
    "url": "https://www.gr.inc/releases/relic"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-18T04:11:10Z",
+   "id": "s-66b42f5bb1",
+   "items": [
+    "97fde0b5728c"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Radiq",
+   "url": "https://www.producthunt.com/products/radiq"
   },
   {
    "domains": [
@@ -362,6 +1702,26 @@
   },
   {
    "domains": [
+    "huggingface.co"
+   ],
+   "first_published": "2026-12-18T00:00:00Z",
+   "id": "s-2bce7c1a02",
+   "items": [
+    "f9bbd4cff6fc"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "huggingface"
+   ],
+   "size": 1,
+   "sources": [
+    "hf-blog"
+   ],
+   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+   "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+  },
+  {
+   "domains": [
     "producthunt.com"
    ],
    "first_published": "2026-12-17T23:41:09Z",
@@ -399,6 +1759,26 @@
    ],
    "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
    "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-17T22:35:20Z",
+   "id": "s-87fde15f47",
+   "items": [
+    "aeeb68462406"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Cubicles",
+   "url": "https://www.producthunt.com/products/cubicles-lol"
   },
   {
    "domains": [
@@ -1849,6 +3229,26 @@
   },
   {
    "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-17T12:37:27Z",
+   "id": "s-5f9f4b2f93",
+   "items": [
+    "5fc2496e5245"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Bombastra",
+   "url": "https://www.producthunt.com/products/bombastra"
+  },
+  {
+   "domains": [
     "pytorch.org"
    ],
    "first_published": "2026-12-17T12:27:20Z",
@@ -2126,6 +3526,26 @@
    ],
    "title": "heise+ | Meta Muse ausprobiert: Niedlicher KI-Freund oder gefährliche Datenkrake?",
    "url": "https://www.heise.de/tests/Meta-Muse-ausprobiert-Niedlicher-KI-Agent-mit-verstecktem-Vibe-Coding-11561431.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-17T07:37:07Z",
+   "id": "s-4da83c7cb8",
+   "items": [
+    "42a0681d6f77"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "OpenQodex",
+   "url": "https://www.producthunt.com/products/openqodex"
   },
   {
    "domains": [
@@ -9934,6 +11354,26 @@
    "domains": [
     "producthunt.com"
    ],
+   "first_published": "2026-12-15T02:46:41Z",
+   "id": "s-de8f650b34",
+   "items": [
+    "6e12592f854c"
+   ],
+   "last_seen": "2026-12-18T15:54:59Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Wandeo",
+   "url": "https://www.producthunt.com/products/wandeo"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
    "first_published": "2026-12-15T02:32:07Z",
    "id": "s-1f26da5caa",
    "items": [
@@ -13798,9 +15238,11 @@
     "0111a5421c75",
     "c6e609b913fb",
     "c1a0025d7518",
-    "c748858f15f3"
+    "c748858f15f3",
+    "b2269d2ee2a8",
+    "f920d298f9ff"
    ],
-   "last_seen": "2026-12-17T19:54:24Z",
+   "last_seen": "2026-12-18T15:54:59Z",
    "orgs": [
     "github",
     "hackernews",
@@ -13810,7 +15252,7 @@
     "simonwillison",
     "theverge"
    ],
-   "size": 13,
+   "size": 15,
    "sources": [
     "github-changelog",
     "heise-ki",
@@ -14142,366 +15584,6 @@
    ],
    "title": "Ask HN: Technical Books for Learning AI?",
    "url": "https://news.ycombinator.com/item?id=50854831"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-11T15:53:01Z",
-   "id": "s-893a5a6519",
-   "items": [
-    "e226ff594791"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "ollama"
-   ],
-   "size": 1,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.22",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T15:47:27Z",
-   "id": "s-400de99fd2",
-   "items": [
-    "33d8eed6d9ab"
-   ],
-   "last_seen": "2026-12-12T11:25:28Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Roma",
-   "url": "https://www.producthunt.com/products/roma-2"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T15:43:21Z",
-   "id": "s-1112d0ca2a",
-   "items": [
-    "03725bf2f593"
-   ],
-   "last_seen": "2026-12-12T11:25:28Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "SoloRiff",
-   "url": "https://www.producthunt.com/products/soloriff"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-11T15:39:17Z",
-   "id": "s-d4124553ab",
-   "items": [
-    "138aabdbd73b"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-transformers"
-   ],
-   "title": "Patch release v5.27.1",
-   "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T15:08:00Z",
-   "id": "s-915409fa25",
-   "items": [
-    "868f0cc554d1"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "OpenAI gründet erste Tochterfirma in Festlandchina",
-   "url": "https://www.heise.de/news/OpenAI-gruendet-erste-Tochterfirma-in-Festlandchina-11558118.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-11T15:00:00Z",
-   "id": "s-9cbc67b1f5",
-   "items": [
-    "be2a2120db2d"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "The minimalist phones are starting to figure it out",
-   "url": "https://www.theverge.com/gadgets/1054342/minimalist-phones-best-apps-light-commodore"
-  },
-  {
-   "domains": [
-    "deepmind.google"
-   ],
-   "first_published": "2026-12-11T14:59:34Z",
-   "id": "s-dd771960aa",
-   "items": [
-    "616c97743d24"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "deepmind"
-   ],
-   "title": "Easing power grid congestion",
-   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T14:00:00Z",
-   "id": "s-b1d032d0cb",
-   "items": [
-    "482e95a90dfb"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI-Update kompakt: everPal, Weight Space Labs, Stromverbrauch, Astronomie",
-   "url": "https://www.heise.de/news/KI-Update-kompakt-everPal-Weight-Space-Labs-Stromverbrauch-Astronomie-11555554.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T14:00:00Z",
-   "id": "s-0d22cab740",
-   "items": [
-    "7c99254e06f9"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Lokale KI macht Tippen überflüssig | c't 3003",
-   "url": "https://www.heise.de/news/Lokale-KI-macht-Tippen-ueberfluessig-c-t-3003-11555992.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T13:47:06Z",
-   "id": "s-f5ce7f711b",
-   "items": [
-    "7ad4c75200a5"
-   ],
-   "last_seen": "2026-12-14T08:11:26Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Instinct app",
-   "url": "https://www.producthunt.com/products/instinct-3"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T13:20:00Z",
-   "id": "s-24c879cb55",
-   "items": [
-    "9678feba4978"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise+ | Googles Nano Banana 3 im Test: Bilder gezielt verändern",
-   "url": "https://www.heise.de/tests/Googles-Nano-Banana-3-im-Test-Bilder-gezielt-veraendern-11556904.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-11T13:00:00Z",
-   "id": "s-acba67fb59",
-   "items": [
-    "c19aec2acb1e"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Meta’s Muse Charm is a little too cute",
-   "url": "https://www.theverge.com/tech/1053803/meta-muse-charm-ai-review"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-11T13:00:00Z",
-   "id": "s-88eea01b3e",
-   "items": [
-    "e6bfc32b8326"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Elizabeth Warren is sharpening her knives for the AI industry",
-   "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang"
-  },
-  {
-   "domains": [
-    "substack.com"
-   ],
-   "first_published": "2026-12-11T12:28:05Z",
-   "id": "s-c1f0658109",
-   "items": [
-    "3b2c558c0860"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-11T11:44:56Z",
-   "id": "s-19083db37b",
-   "items": [
-    "73ed614ebaff"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "SciSpace API",
-   "url": "https://www.producthunt.com/products/typeset"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T10:30:00Z",
-   "id": "s-a5a103c395",
-   "items": [
-    "62919ae2c6a9"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Proton veröffentlicht quelloffenen KI-Programmieragenten Lumo Code",
-   "url": "https://www.heise.de/news/Proton-veroeffentlicht-quelloffenen-KI-Programmieragenten-Lumo-Code-11557724.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T09:52:00Z",
-   "id": "s-411805aaa6",
-   "items": [
-    "bd35061262e8"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI-Boom: Texas steht vor enormem Anstieg des Strombedarfs",
-   "url": "https://www.heise.de/news/Rechenzentren-koennten-Strombedarf-in-Texas-bis-2032-verdreifachen-11557567.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-11T09:34:00Z",
-   "id": "s-ca321ada8b",
-   "items": [
-    "d4324e2d5385"
-   ],
-   "last_seen": "2026-12-11T21:17:52Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Forscher entwickeln Algorithmen für den vollautonomen Anlegevorgang von Booten",
-   "url": "https://www.heise.de/news/Forscher-entwickeln-Algorithmen-fuer-den-vollautonomen-Anlegevorgang-von-Booten-11557218.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   }
  ]
 }
