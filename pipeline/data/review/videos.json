@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T13:40:17Z",
+ "updated": "2026-12-18T13:40:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14547,20 +14547,41 @@
    "lang": "de",
    "kind": "short",
    "title": "Ist KI neutral?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "64de04e7b0c56a67",
-   "run_id": "49758360579",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758360579",
+   "run_id": 50304836251,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50304836251",
    "artifact": "videos-ai-bias-basics",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-18T13:40:20Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 97.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.922,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.995,
+      "pacing": 0.922
+     }
     }
-   }
+   },
+   "voiced_sha": "64de04e7b0c56a67",
+   "voiced_at": "2026-12-18T13:40:20Z"
   },
   {
    "id": "deepfake-spotting.fr.v3",
