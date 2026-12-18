@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T20:20:51Z",
+ "updated": "2026-12-18T22:50:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17264,6 +17264,90 @@
    "qc": {
     "pre": {
      "score": 93.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-summarize-pdf.pt-BR.v3",
+   "slug": "ai-summarize-pdf",
+   "lang": "pt-BR",
+   "kind": "short",
+   "title": "Resuma um PDF com IA sem perder fatos",
+   "stage": "draft_silent",
+   "script_sha": "3f1972cec49f58b5",
+   "run_id": "50404439560",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404439560",
+   "artifact": "videos-ai-summarize-pdf",
+   "drafted_at": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-18T22:50:05Z",
+   "qc": {
+    "pre": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "free-vs-paid.vi.v3",
+   "slug": "free-vs-paid",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Trả tiền cho AI? Chưa vội.",
+   "stage": "draft_silent",
+   "script_sha": "90dbf8a44fca9acb",
+   "run_id": "50404458162",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404458162",
+   "artifact": "videos-free-vs-paid",
+   "drafted_at": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-18T22:50:05Z",
+   "qc": {
+    "pre": {
+     "score": 93.1,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-study-method.vi.v3",
+   "slug": "ai-study-method",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Học cùng AI: thử trước, rồi hỏi",
+   "stage": "draft_silent",
+   "script_sha": "d5eb7af26e5370a7",
+   "run_id": "50404481131",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404481131",
+   "artifact": "videos-ai-study-method",
+   "drafted_at": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-18T22:50:05Z",
+   "qc": {
+    "pre": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.vi.v3",
+   "slug": "voice-clone-scams",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Giọng người thân xin tiền: thật không?",
+   "stage": "draft_silent",
+   "script_sha": "5ce247e6fde4901a",
+   "run_id": "50404500657",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404500657",
+   "artifact": "videos-voice-clone-scams",
+   "drafted_at": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-18T22:50:05Z",
+   "qc": {
+    "pre": {
+     "score": 92.9,
      "pass": true,
      "critical": 0
     }
