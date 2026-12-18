@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:58:03Z",
+ "updated": "2026-12-18T01:58:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16546,10 +16546,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "AI का दिया टोटल: क्या वह सही है?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "1945bd4a6d01caa8",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50203951964,
     "since": "2026-12-18T01:46:43Z",
@@ -16561,13 +16561,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "1945bd4a6d01caa8",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-18T01:46:43Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.8
+    },
+    "stored": false,
+    "store_since": "2026-12-18T01:58:06Z",
+    "updated": "2026-12-18T01:58:06Z"
    },
-   "updated": "2026-12-18T01:46:43Z"
+   "updated": "2026-12-18T01:58:06Z",
+   "voiced_sha": "1945bd4a6d01caa8",
+   "voiced_at": "2026-12-18T01:58:06Z",
+   "run_id": "50203951964",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50203951964",
+   "artifact": "videos-ai-for-excel",
+   "qc": {
+    "post": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.867,
+      "pacing": 0.934
+     }
+    }
+   }
   },
   {
    "id": "ai-for-excel.ja.v3",
