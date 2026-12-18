@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:59:10Z",
+ "updated": "2026-12-18T02:04:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -5125,22 +5125,41 @@
    "lang": "es",
    "kind": "short",
    "title": "La IA escribió el correo: ¿lo envío?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "1960b94d6653ad6d",
-   "run_id": "48226143666",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48226143666",
+   "run_id": "50205615009",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50205615009",
    "artifact": "videos-ai-email-writer",
    "drafted_at": "2026-12-09T04:43:15Z",
-   "updated": "2026-12-18T01:59:10Z",
+   "updated": "2026-12-18T02:04:15Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.997,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.911,
+      "pacing": 0.578
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50205615009,
     "since": "2026-12-18T01:59:10Z",
@@ -5152,12 +5171,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "1960b94d6653ad6d",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-18T01:59:10Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.1
+    },
+    "stored": false,
+    "store_since": "2026-12-18T02:04:14Z",
+    "updated": "2026-12-18T02:04:15Z"
+   },
+   "voiced_sha": "1960b94d6653ad6d",
+   "voiced_at": "2026-12-18T02:04:15Z"
   },
   {
    "id": "rag.id",
