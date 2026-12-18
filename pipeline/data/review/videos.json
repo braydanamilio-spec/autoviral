@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T20:08:29Z",
+ "updated": "2026-12-18T20:18:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14621,20 +14621,41 @@
    "lang": "de",
    "kind": "short",
    "title": "KI im Meeting: wer stimmte zu?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ab0cd76cd1aa48d5",
-   "run_id": "49758408963",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49758408963",
+   "run_id": 50378370172,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378370172",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-16T09:00:21Z",
+   "updated": "2026-12-18T20:18:42Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 91.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.75,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.95,
+      "pacing": 0.515
+     }
     }
-   }
+   },
+   "voiced_sha": "ab0cd76cd1aa48d5",
+   "voiced_at": "2026-12-18T20:18:42Z"
   },
   {
    "id": "ai-fact-check.fr.v3",
