@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T02:17:11Z",
+ "updated": "2026-12-18T02:17:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15945,22 +15945,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "L'IA a écrit l'e-mail : on l'envoie ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3b453bf38152d9ce",
-   "run_id": "50074193350",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074193350",
+   "run_id": "50205592472",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50205592472",
    "artifact": "videos-ai-email-writer",
    "drafted_at": "2026-12-17T14:23:31Z",
-   "updated": "2026-12-18T01:59:00Z",
+   "updated": "2026-12-18T02:17:14Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.987,
+      "pacing": 0.497
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50205592472,
     "since": "2026-12-18T01:59:00Z",
@@ -15972,12 +15991,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "3b453bf38152d9ce",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-18T01:59:00Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.3
+    },
+    "stored": false,
+    "store_since": "2026-12-18T02:17:14Z",
+    "updated": "2026-12-18T02:17:14Z"
+   },
+   "voiced_sha": "3b453bf38152d9ce",
+   "voiced_at": "2026-12-18T02:17:14Z"
   },
   {
    "id": "ai-small-business.fr.v3",
