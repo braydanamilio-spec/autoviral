@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:33:44Z",
+ "updated": "2026-12-18T00:39:07Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15206,13 +15206,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Usar IA con Excel sin riesgos: revisa cada número",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "aa8ee2fd4e5b301f",
    "pipe": {
     "voiced": [
      "2026-12-18T00:04:47Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50188958019,
     "since": "2026-12-18T00:04:47Z",
@@ -15228,12 +15228,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.5
+     "draft": 96.5,
+     "post": 88.8
     },
     "fails": 0,
-    "updated": "2026-12-17T01:49:59Z"
+    "updated": "2026-12-18T00:39:07Z",
+    "stored": true
    },
-   "updated": "2026-12-18T00:04:47Z",
+   "updated": "2026-12-18T00:39:07Z",
    "qc": {
     "draft": {
      "total": 66.3,
@@ -15241,8 +15243,32 @@
      "pacing": 7.69,
      "run_id": "49950503478",
      "updated": "2026-12-17T01:48:48Z"
+    },
+    "post": {
+     "score": 88.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.771,
+      "pacing": 0.684
+     }
     }
-   }
+   },
+   "voiced_sha": "aa8ee2fd4e5b301f",
+   "voiced_at": "2026-12-18T00:39:07Z",
+   "run_id": "50188958019",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50188958019",
+   "artifact": "long-ai-for-excel-es"
   },
   {
    "id": "ai-for-excel.id",
