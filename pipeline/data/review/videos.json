@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T00:46:52Z",
+ "updated": "2026-12-18T00:51:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2726,13 +2726,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "Excel में AI का सुरक्षित इस्तेमाल: हर संख्या जाँचें",
-   "stage": "draft_silent",
-   "script_sha": "5ebae9d40a5f824f",
-   "run_id": "47727530062",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727530062",
+   "stage": "final_review",
+   "script_sha": "2eca3e9ec40ca8e6",
+   "run_id": "50192576008",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50192576008",
    "artifact": "long-ai-for-excel-hi",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-18T00:28:27Z",
+   "updated": "2026-12-18T00:51:56Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -2745,13 +2745,32 @@
      "pacing": 8.0,
      "run_id": "50189016800",
      "updated": "2026-12-18T00:23:52Z"
+    },
+    "post": {
+     "score": 89.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.685,
+      "sync": 0.963,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.849,
+      "pacing": 0.934
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-18T00:28:27Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50192576008,
     "since": "2026-12-18T00:28:27Z",
@@ -2767,11 +2786,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.4
+     "draft": 91.4,
+     "post": 89.9
     },
     "fails": 0,
-    "updated": "2026-12-18T00:27:35Z"
-   }
+    "updated": "2026-12-18T00:51:56Z",
+    "stored": true
+   },
+   "voiced_sha": "2eca3e9ec40ca8e6",
+   "voiced_at": "2026-12-18T00:51:56Z"
   },
   {
    "id": "agents.de",
