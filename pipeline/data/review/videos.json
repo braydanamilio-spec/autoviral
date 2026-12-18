@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T01:51:35Z",
+ "updated": "2026-12-18T01:51:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6219,22 +6219,41 @@
    "lang": "es",
    "kind": "short",
    "title": "El total de la IA: ¿está bien?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "557e1adc0574472b",
-   "run_id": "48420151397",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48420151397",
+   "run_id": "50203900699",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50203900699",
    "artifact": "videos-ai-for-excel",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-18T01:46:21Z",
+   "updated": "2026-12-18T01:51:47Z",
    "qc": {
     "pre": {
      "score": 96.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.879,
+      "pacing": 0.84
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50203900699,
     "since": "2026-12-18T01:46:21Z",
@@ -6246,12 +6265,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "557e1adc0574472b",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-18T01:46:21Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.3
+    },
+    "stored": false,
+    "store_since": "2026-12-18T01:51:47Z",
+    "updated": "2026-12-18T01:51:47Z"
+   },
+   "voiced_sha": "557e1adc0574472b",
+   "voiced_at": "2026-12-18T01:51:47Z"
   },
   {
    "id": "hallucination.fr.v3",
