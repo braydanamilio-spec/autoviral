@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:53:19Z",
+ "updated": "2026-12-19T01:53:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18423,6 +18423,35 @@
     ]
    },
    "updated": "2026-12-19T01:53:19Z"
+  },
+  {
+   "id": "ai-learning-plan.hi.v3",
+   "slug": "ai-learning-plan",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "रोज़ 15 मिनट में AI सीखें?",
+   "stage": "draft_silent",
+   "script_sha": "d53346774d9a0046",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50428115537,
+    "since": "2026-12-19T01:53:30Z",
+    "sig": "26fd67082a6db41a",
+    "sig_parts": {
+     "script": "d53346774d9a0046",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d53346774d9a0046",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-19T01:53:30Z"
+    ]
+   },
+   "updated": "2026-12-19T01:53:30Z"
   }
  ]
 }
