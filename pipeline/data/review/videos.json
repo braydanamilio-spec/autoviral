@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:40:14Z",
+ "updated": "2026-12-19T00:41:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17636,6 +17636,33 @@
     "alert": false
    },
    "updated": "2026-12-19T00:35:11Z"
+  },
+  {
+   "id": "free-vs-paid.vi",
+   "slug": "free-vs-paid",
+   "lang": "vi",
+   "kind": "long",
+   "title": "AI miễn phí hay trả phí: quyết định không cần giá",
+   "stage": "draft_silent",
+   "script_sha": "39f36a2b73225248",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50419853173,
+    "since": "2026-12-19T00:41:12Z",
+    "sig": "38783cabfb7d19e7",
+    "sig_parts": {
+     "script": "39f36a2b73225248",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "39f36a2b73225248",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T00:41:12Z"
   }
  ]
 }
