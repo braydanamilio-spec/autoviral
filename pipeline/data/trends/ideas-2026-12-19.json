@@ -1,0 +1,1324 @@
+{
+ "date": "2026-12-19",
+ "ideas": [
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Deepseek in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-61e7a9a4",
+   "keyword": "deepseek",
+   "keywords_secondary": [
+    "deepseek ai",
+    "deepseek v4.1 flash 1214",
+    "deepseek chat",
+    "deepseek v4.1 flash",
+    "deepseek api",
+    "deepseek login"
+   ],
+   "newest": "2026-12-17T22:30:17Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 93,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.65,
+    "recent_24h": 0,
+    "score": 93,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 30,
+     "published": "2026-12-17T22:30:17Z",
+     "source": "hn-top",
+     "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
+     "url": "https://lukstei.com/dsh-plugins/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 50,
+     "published": "2026-12-16T09:15:56Z",
+     "source": "hn-top",
+     "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
+     "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 2000,
+     "published": "2026-12-14T12:40:17Z",
+     "source": "hn-top",
+     "title": "DeepSeek-v4.1-Flash-1214",
+     "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-14T00:00:00Z",
+     "source": "vercel",
+     "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
+     "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
+    },
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-08-13T11:56:32Z",
+     "source": "github",
+     "title": "deepseek harness agents models",
+     "url": "https://github.com/deepseek-ai/deepseek-harness"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Deepseek: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Mistral, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Mistral just changed. One thing in it affects your bill.",
+    "vi": "Mistral vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-1b03c368",
+   "keyword": "mistral",
+   "keywords_secondary": [
+    "mistral 5 nano",
+    "mistral ai",
+    "mistral 5 flash",
+    "mistral 5",
+    "mistral meaning",
+    "mistral nano"
+   ],
+   "newest": "2026-12-18T19:57:18Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "fr",
+    "en",
+    "vi"
+   ],
+   "score": 82,
+   "scores": {
+    "breadth": 6,
+    "competition": 0.58,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.7,
+    "heat": 0.84,
+    "recent_24h": 1,
+    "score": 82,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 225,
+     "published": "2026-12-18T19:57:18Z",
+     "source": "hn-top",
+     "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+     "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T08:24:50Z",
+     "source": "marktechpost",
+     "title": "Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models",
+     "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T18:42:51Z",
+     "source": "wired-ai",
+     "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s",
+     "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1625,
+     "published": "2026-12-17T18:33:57Z",
+     "source": "hn-top",
+     "title": "Mistral 5 Nano and Flash",
+     "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T18:29:37Z",
+     "source": "techcrunch-ai",
+     "title": "Mistral takes aim at China’s open AI dominance with two new models",
+     "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-17T15:43:12Z",
+     "source": "numerama",
+     "title": "Mistral 5 : deux nouveaux modèles de 422 milliards et 95 milliards de paramètres sont disponibles",
+     "url": "https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html"
+    }
+   ],
+   "sources_n": 6,
+   "status": "new",
+   "title": "Mistral: what changed and what to check before you switch",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Openai Skydive from zero: the shortest working path, the 3 mistakes beginners make, and a checklist to confirm it works",
+   "feedback": null,
+   "hook": {
+    "en": "Set up Openai Skydive in under 5 minutes. Three mistakes first.",
+    "vi": "Cài Openai Skydive dưới 5 phút. Ba lỗi cần tránh trước."
+   },
+   "id": "t-bdb3a198",
+   "keyword": "openai skydive",
+   "keywords_secondary": [
+    "openai skydive price",
+    "openai skydive windows",
+    "openai skydive demo",
+    "openai skydive cost",
+    "openai skydive video",
+    "openai skydive vs claude duet"
+   ],
+   "newest": "2026-12-18T05:30:04Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "howto",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 78,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.42,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.9,
+    "heat": 0.62,
+    "recent_24h": 0,
+    "score": 78,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 250,
+     "published": "2026-12-18T05:30:04Z",
+     "source": "hn-top",
+     "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+     "url": "https://github.com/web-casa/divemakeup"
+    },
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T05:00:00Z",
+     "source": "zapier-blog",
+     "title": "OpenAI Skydive: What it is and how to use it",
+     "url": "https://zapier.com/blog/openai-skydive"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 550,
+     "published": "2026-12-16T15:19:06Z",
+     "source": "hn-top",
+     "title": "Opensky – Open-source alternative to OpenAI Skydive",
+     "url": "https://github.com/saadkamal/opensky"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Openai Skydive for beginners: the shortest working path",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Agentic, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Agentic just changed. One thing in it affects your bill.",
+    "vi": "Agentic vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-93c83c59",
+   "keyword": "agentic",
+   "keywords_secondary": [
+    "agentic ai",
+    "agentic ai definition",
+    "agentic definition",
+    "agentic ai vs generative ai",
+    "agentic commerce",
+    "agentic offensive frameworks"
+   ],
+   "newest": "2026-12-18T22:40:06Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 76,
+   "scores": {
+    "breadth": 9,
+    "competition": 0.7,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.5,
+    "recent_24h": 2,
+    "score": 76,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T22:40:06Z",
+     "source": "unite-ai",
+     "title": "Meta Releases Muse Glimmer 1.5 for Agentic Coding on Consumer GPUs",
+     "url": "https://www.unite.ai/meta-releases-muse-glimmer-1-5-for-agentic-coding-on-consumer-gpus/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T16:00:00Z",
+     "source": "google-ai-blog",
+     "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Uncovering the Agentic Cost of Low-Rank Compression",
+     "url": "https://arxiv.org/abs/2612.27611"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "acumen: optimizing package-specific agentic skills",
+     "url": "https://arxiv.org/abs/2612.27552"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T00:00:00Z",
+     "source": "hf-blog",
+     "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+     "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Calibrating Agentic LLMs for Clinical Prediction",
+     "url": "https://arxiv.org/abs/2612.25160"
+    }
+   ],
+   "sources_n": 9,
+   "status": "new",
+   "title": "Agentic: what changed and what to check before you switch",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The gpt argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about gpt. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về gpt. Đây là bài thử để phân xử."
+   },
+   "id": "t-b84ab73d",
+   "keyword": "gpt",
+   "keywords_secondary": [
+    "gpt ai free",
+    "astra openai",
+    "coding benchmark",
+    "deepseek flash",
+    "openai devoile",
+    "openai wirbt"
+   ],
+   "newest": "2026-12-18T14:40:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "fr",
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 76,
+   "scores": {
+    "breadth": 4,
+    "competition": 0.35,
+    "covered_by_us": false,
+    "demand_suggestions": 1,
+    "fit": 0.8,
+    "heat": 0.81,
+    "recent_24h": 2,
+    "score": 76,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-18T14:40:00Z",
+     "source": "numerama",
+     "title": "40 ans après sa sortie, la NES fait tourner un jeu en 3D avec l’aide de GPT-6.3 Astra",
+     "url": "https://www.numerama.com/tech/2404121-40-ans-apres-sa-sortie-la-nes-fait-tourner-un-jeu-en-3d-avec-laide-de-gpt-6-3-astra.html"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-18T12:45:00Z",
+     "source": "numerama",
+     "title": "Il a empoché « plus d’argent qu’il n’y a d’étoiles dans l’univers » : GPT-6.3 Astra pulvérise un test de référence de l’IA et lui ôte tout i",
+     "url": "https://www.numerama.com/tech/2404149-il-a-empoche-plus-dargent-quil-ny-a-detoiles-dans-lunivers-gpt-6-3-astra-pulverise-un-test-de-reference-de-lia-et-lui-ote-tout-interet.html"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T18:53:08Z",
+     "source": "verge-ai",
+     "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 175,
+     "published": "2026-12-16T16:53:55Z",
+     "source": "hn-top",
+     "title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
+     "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-16T09:39:11Z",
+     "source": "numerama",
+     "title": "Votre pouce vous trahit : GPT-6.3 Astra, la nouvelle IA d’OpenAI, a deviné le code de déverrouillage d’un iPhone sans voir son écran",
+     "url": "https://www.numerama.com/tech/2402629-votre-pouce-vous-trahit-gpt-6-3-astra-la-nouvelle-ia-dopenai-a-devine-le-code-de-deverrouillage-dun-iphone-sans-voir-son-ecran.html"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 350,
+     "published": "2026-12-15T00:41:50Z",
+     "source": "hn-top",
+     "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+     "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    }
+   ],
+   "sources_n": 4,
+   "status": "new",
+   "title": "gpt explained: the two sides and a test you can run",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Embedding, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Embedding just changed. One thing in it affects your bill.",
+    "vi": "Embedding vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-2f81ba1b",
+   "keyword": "embedding",
+   "keywords_secondary": [
+    "embeddinggemma",
+    "embeddings",
+    "embedding models",
+    "embedding gemma 2",
+    "embeddings in ai",
+    "embedding meaning"
+   ],
+   "newest": "2026-12-18T14:43:28Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 70,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.3,
+    "recent_24h": 1,
+    "score": 70,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T14:43:28Z",
+     "source": "marktechpost",
+     "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine Embedding Model",
+     "url": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "When Agreement Breaks: How LLMs Handle Competing Nouns in Center Embedding",
+     "url": "https://arxiv.org/abs/2612.25450"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-15T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "SYNERGY: Post-Hoc LLM-Generated Text Detection via Syntactic Embedding and Relational Geometry",
+     "url": "https://arxiv.org/abs/2612.19586"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Embedding: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Dsh Our Free Model in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-18a09be7",
+   "keyword": "dsh our free model",
+   "keywords_secondary": [],
+   "newest": "2026-09-24T16:17:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 68,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 1.0,
+    "heat": 0.37,
+    "recent_24h": 0,
+    "score": 68,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-09-24T16:17:19Z",
+     "source": "github",
+     "title": "dsh our free model agents models coding local",
+     "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Dsh Our Free Model: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Opengame in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-0b58e270",
+   "keyword": "opengame",
+   "keywords_secondary": [],
+   "newest": "2026-11-25T10:35:45Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 67,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.37,
+    "recent_24h": 0,
+    "score": 67,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-11-25T10:35:45Z",
+     "source": "github",
+     "title": "opengame agents models coding local",
+     "url": "https://github.com/nexu-io/opengame"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Opengame: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Grok, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Grok just changed. One thing in it affects your bill.",
+    "vi": "Grok vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-739bd029",
+   "keyword": "grok",
+   "keywords_secondary": [
+    "grok bot",
+    "grok ai",
+    "grok build",
+    "grok imagine",
+    "grok login",
+    "grok bot pricing"
+   ],
+   "newest": "2026-12-19T00:14:09Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 67,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.35,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.75,
+    "heat": 0.38,
+    "recent_24h": 1,
+    "score": 67,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-19T00:14:09Z",
+     "source": "unite-ai",
+     "title": "Grok Bot Adds Apple CarPlay Support for Voice Task Delegation",
+     "url": "https://www.unite.ai/grok-bot-adds-apple-carplay-support-for-voice-task-delegation/"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-18T02:26:21Z",
+     "source": "marktechpost",
+     "title": "CopilotKit Releases OpenBot: A Free Grok Bot alternative for Enterprises",
+     "url": "https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T22:16:36Z",
+     "source": "techcrunch-ai",
+     "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+     "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Grok: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Caveman in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-31fc2df2",
+   "keyword": "caveman",
+   "keywords_secondary": [],
+   "newest": "2026-04-04T10:03:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.35,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-04T10:03:00Z",
+     "source": "github",
+     "title": "caveman agents models coding local",
+     "url": "https://github.com/JuliusBrussee/caveman"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Caveman: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Career Ops in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-6dadee88",
+   "keyword": "career ops",
+   "keywords_secondary": [],
+   "newest": "2026-04-04T18:21:18Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.35,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-04T18:21:18Z",
+     "source": "github",
+     "title": "career ops agents models coding local",
+     "url": "https://github.com/career-ops-hq/career-ops"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Career Ops: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Confirms Github argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Confirms Github. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Confirms Github. Đây là bài thử để phân xử."
+   },
+   "id": "t-7687b1df",
+   "keyword": "confirms github",
+   "keywords_secondary": [
+    "confirm github",
+    "microsoft confirms github is down worldwide",
+    "microsoft confirms github is down",
+    "github confirms breach",
+    "github confirms breach of 3800 repos",
+    "github confirms hack"
+   ],
+   "newest": "2026-12-18T20:56:56Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 7,
+    "fit": 0.35,
+    "heat": 0.64,
+    "recent_24h": 1,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 274,
+     "published": "2026-12-18T20:56:56Z",
+     "source": "hn-algolia",
+     "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+     "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Confirms Github explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agent Retrieval in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Agent Retrieval in plain words. One idea, one example.",
+    "vi": "Agent Retrieval nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-ff731d7d",
+   "keyword": "agent retrieval",
+   "keywords_secondary": [
+    "agent retrieval gcp",
+    "agent retrieval bench",
+    "agent retrieval augmented generation",
+    "retrieval agent manager",
+    "retrieval agent manager sas",
+    "retrieval agent copilot"
+   ],
+   "newest": "2026-12-17T08:17:13Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 63,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.7,
+    "heat": 0.18,
+    "recent_24h": 0,
+    "score": 63,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T08:17:13Z",
+     "source": "google-dev",
+     "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
+     "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-17T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "CLAREX: Collaborative Legal Agent Retrieval via term Expansion and query reformulation over graph-based eXperiential memory",
+     "url": "https://arxiv.org/abs/2612.25402"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Agent Retrieval in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Topped Openai in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Topped Openai in plain words. One idea, one example.",
+    "vi": "Topped Openai nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-cdf83c25",
+   "keyword": "topped openai",
+   "keywords_secondary": [
+    "engineer agent"
+   ],
+   "newest": "2026-12-17T15:08:05Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 62,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.8,
+    "heat": 0.37,
+    "recent_24h": 0,
+    "score": 62,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 31,
+     "published": "2026-12-17T15:08:05Z",
+     "source": "hn-algolia",
+     "title": "Show HN: We built an ML engineer agent that topped OpenAI's MLE-bench",
+     "url": "https://www.impulselabs.ai/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Topped Openai in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Gguf in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Gguf in plain words. One idea, one example.",
+    "vi": "Gguf nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-e8867ea2",
+   "keyword": "gguf",
+   "keywords_secondary": [
+    "gguf ai",
+    "gguf ai models",
+    "gguf ai models download",
+    "qwen gguf aio",
+    "glm air gguf",
+    "gguf glm 4.5 air"
+   ],
+   "newest": "2026-12-19T10:10:35Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 62,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.42,
+    "covered_by_us": false,
+    "demand_suggestions": 6,
+    "fit": 0.7,
+    "heat": 0.38,
+    "recent_24h": 1,
+    "score": 62,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-19T10:10:35Z",
+     "source": "devto-ai",
+     "title": "Install GPT4All Portable on Windows with CUDA and Run GGUF Models Locally",
+     "url": "https://dev.to/qunirice_verase_1ab0caeba/install-gpt4all-portable-on-windows-with-cuda-and-run-gguf-models-locally-2m0a"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-16T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Which Correct Answers Survive Quantisation? Paired Evidence from Ukrainian and English Questions in Small GGUF Language Models",
+     "url": "https://arxiv.org/abs/2612.23549"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Gguf in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The gpu argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about gpu. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về gpu. Đây là bài thử để phân xử."
+   },
+   "id": "t-7786424b",
+   "keyword": "gpu",
+   "keywords_secondary": [],
+   "newest": "2026-12-17T09:18:12Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 55,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.25,
+    "heat": 0.58,
+    "recent_24h": 0,
+    "score": 55,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 675,
+     "published": "2026-12-17T09:18:12Z",
+     "source": "hn-top",
+     "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+     "url": "https://news.ycombinator.com/item?id=50933107"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-16T17:27:15Z",
+     "source": "zdnet-ai",
+     "title": "Want to run lightweight local AI? This Linux distro requires no GPU",
+     "url": "https://www.zdnet.com/tech/herizon-linux-distro-ai-assistant-local/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "gpu explained: the two sides and a test you can run",
+   "video": "short"
+  }
+ ]
+}
