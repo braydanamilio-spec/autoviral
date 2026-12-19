@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:10:11Z",
+ "updated": "2026-12-19T01:10:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17776,13 +17776,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIを30日で学ぶ：1日15分の入門プラン",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8e7caf313ba84ddf",
    "pipe": {
     "voiced": [
      "2026-12-19T00:47:14Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50420606348,
     "since": "2026-12-19T00:47:14Z",
@@ -17798,12 +17798,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.8
+     "draft": 97.8,
+     "post": 96.7
     },
     "fails": 0,
-    "updated": "2026-12-19T00:46:18Z"
+    "updated": "2026-12-19T01:10:14Z",
+    "stored": true
    },
-   "updated": "2026-12-19T00:47:14Z",
+   "updated": "2026-12-19T01:10:14Z",
    "qc": {
     "draft": {
      "total": 67.0,
@@ -17811,8 +17813,32 @@
      "pacing": 8.0,
      "run_id": "50419108713",
      "updated": "2026-12-19T00:43:37Z"
+    },
+    "post": {
+     "score": 96.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.992,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.978,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "8e7caf313ba84ddf",
+   "voiced_at": "2026-12-19T01:10:14Z",
+   "run_id": "50420606348",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50420606348",
+   "artifact": "long-ai-learning-plan-ja"
   },
   {
    "id": "free-vs-paid.vi",
