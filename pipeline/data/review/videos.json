@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:12:21Z",
+ "updated": "2026-12-19T20:12:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17297,7 +17297,7 @@
     "fails": 1,
     "updated": "2026-12-18T01:51:51Z"
    },
-   "updated": "2026-12-19T20:12:18Z",
+   "updated": "2026-12-19T20:12:57Z",
    "qc": {
     "draft": {
      "total": 63.1,
@@ -17329,7 +17329,17 @@
    "run_id": 50529146971,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50529146971",
    "voiced_sha": "0417eed7f6d70b1d",
-   "voiced_at": "2026-12-19T20:12:18Z"
+   "voiced_at": "2026-12-19T20:12:18Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-learning-plan.pt-BR",
+    "url": "/pt/guides/aprenda-ia-em-30-dias-um-plano-para/",
+    "words": 1876,
+    "links_ok": 2,
+    "links_dropped": 2,
+    "example": false,
+    "updated": "2026-12-19T20:12:57Z"
+   }
   },
   {
    "id": "ai-for-excel.id.v3",
