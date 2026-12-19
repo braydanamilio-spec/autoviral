@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:23:50Z",
+ "updated": "2026-12-19T15:27:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16561,18 +16561,47 @@
    "title": "A IA na sua reunião: quem concordou?",
    "stage": "draft_silent",
    "script_sha": "2e427ce2eac7fc2d",
-   "run_id": "50176674332",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176674332",
+   "run_id": 50503458196,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503458196",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-19T15:27:58Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.4,
+     "pass": false,
+     "critical": 1,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.983,
+      "pacing": 0.482
+     }
     }
-   }
+   },
+   "voice_failed_at": "2026-12-19T15:27:58Z",
+   "fixes": [
+    "CRITICAL: pacing: picture static 5.2 s (> 5 s) at t=[25.9]",
+    "[visual] 1/29 scenes are mostly empty cards (t=[25.5] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[25.5] s",
+    "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.7, 'texto sugerido por nós', 'por nôs')]): fix font/glyph fallback",
+    "[pacing] still > 3.5 s at t=[(25.9, 5.2)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
+    "[pacing] 36.0 visual beats/min: too busy (target 20-30)",
+    "[visual] repeated scene (same picture) at [(0.0, 5.433), (0.0, 25.467), (5.433, 15.4), (5.433, 25.467), (15.4, 25.467)] s: change the visual or merge"
+   ]
   },
   {
    "id": "deepfake-spotting.vi.v3",
