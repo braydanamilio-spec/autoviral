@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:12:57Z",
+ "updated": "2026-12-19T22:10:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19126,6 +19126,90 @@
    "qc": {
     "pre": {
      "score": 92.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-privacy-checklist.vi.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Dán gì vào chatbot thì an toàn?",
+   "stage": "draft_silent",
+   "script_sha": "a82e15c1afaaacda",
+   "run_id": "50545704631",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545704631",
+   "artifact": "videos-ai-privacy-checklist",
+   "drafted_at": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-19T22:10:33Z",
+   "qc": {
+    "pre": {
+     "score": 92.4,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-meeting-notes.vi.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "vi",
+   "kind": "short",
+   "title": "AI nghe họp: ai đã đồng ý?",
+   "stage": "draft_silent",
+   "script_sha": "d4788a641f107c07",
+   "run_id": "50545722610",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545722610",
+   "artifact": "videos-ai-meeting-notes",
+   "drafted_at": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-19T22:10:33Z",
+   "qc": {
+    "pre": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "local-llm-intro.en.v3",
+   "slug": "local-llm-intro",
+   "lang": "en",
+   "kind": "short",
+   "title": "Can an AI chat with wifi off?",
+   "stage": "draft_silent",
+   "script_sha": "546d23d5079e2fec",
+   "run_id": "50545736038",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545736038",
+   "artifact": "videos-local-llm-intro",
+   "drafted_at": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-19T22:10:33Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "deepfake-spotting.en.v3",
+   "slug": "deepfake-spotting",
+   "lang": "en",
+   "kind": "short",
+   "title": "Real or fake clip? Check the source first",
+   "stage": "draft_silent",
+   "script_sha": "bc9c5796d12ee6cf",
+   "run_id": "50545750393",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545750393",
+   "artifact": "videos-deepfake-spotting",
+   "drafted_at": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-19T22:10:33Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
      "pass": true,
      "critical": 0
     }
