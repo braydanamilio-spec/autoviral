@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:35:43Z",
+ "updated": "2026-12-19T01:39:07Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18032,7 +18032,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-19T01:11:33Z"
+   "updated": "2026-12-19T01:11:33Z",
+   "qc": {
+    "draft": {
+     "total": 67.4,
+     "visual": 27.53,
+     "pacing": 7.55,
+     "run_id": "50423493716",
+     "updated": "2026-12-19T01:39:07Z"
+    }
+   }
   },
   {
    "id": "automation-basics.vi",
