@@ -34,7 +34,7 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 425,
+   "hn_points": 450,
    "id": "s-3aeade938f",
    "orgs": [
     "hackernews",
@@ -43,7 +43,7 @@
    "parts": {
     "fit": 1.0,
     "fresh": 0.25,
-    "heat": 0.99,
+    "heat": 1.0,
     "trust": 0.95
    },
    "published": "2026-12-18T08:00:00Z",
@@ -74,14 +74,14 @@
     "ja"
    ],
    "draftable": true,
-   "hn_points": 700,
+   "hn_points": 750,
    "id": "s-2c11aa75d6",
    "orgs": [
     "arstechnica",
     "github",
     "google",
     "hackernews",
-    "tecnoblog"
+    "heise"
    ],
    "parts": {
     "fit": 1.0,
@@ -166,19 +166,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 300,
+   "hn_points": 350,
    "id": "s-4dd9438ca9",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.5,
-    "heat": 0.93,
+    "fresh": 0.42,
+    "heat": 0.95,
     "trust": 0.6
    },
    "published": "2026-12-18T19:57:18Z",
-   "score": 67,
+   "score": 66,
    "sources": [
     "https://github.com/V3sr/chonk.cpp"
    ],
@@ -328,6 +328,67 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 20,
+   "id": "s-a1a197df4e",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.83,
+    "heat": 0.49,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T12:36:06Z",
+   "score": 62,
+   "sources": [
+    "https://twitter.com/Jwestrob/status/2133940936669581496"
+   ],
+   "title": "Claude Conjectures copies unpublished results, and presents them as its own",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://twitter.com/Jwestrob/status/2133940936669581496"
+  },
+  {
+   "channels": [],
+   "draftable": false,
+   "hn_points": 125,
+   "id": "s-c8674f293d",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.25,
+    "fresh": 0.92,
+    "heat": 0.79,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T14:06:24Z",
+   "score": 62,
+   "sources": [
+    "https://twitter.com/mark_k/status/2134189805395120497"
+   ],
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "topics": [],
+   "type": "community",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 1625,
    "id": "s-329aa05784",
@@ -457,12 +518,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.42,
+    "fresh": 0.33,
     "heat": 0.0,
     "trust": 0.92
    },
    "published": "2026-12-18T16:00:00Z",
-   "score": 54,
+   "score": 52,
    "sources": [
     "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
    ],
@@ -489,133 +550,64 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-9b06f1bdb3",
+   "id": "s-f8600e70c7",
+   "orgs": [
+    "ollama"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T09:09:59Z",
+   "score": 51,
+   "sources": [
+    "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0"
+   ],
+   "title": "v0.40.25",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-7b0b009074",
    "orgs": [
     "theverge"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.58,
+    "fit": 0.33,
+    "fresh": 0.92,
     "heat": 0.0,
     "trust": 0.6
    },
-   "published": "2026-12-18T23:04:08Z",
-   "score": 52,
-   "sources": [
-    "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
-   ],
-   "title": "ChatGPT’s Skydive voice control is now on Windows",
-   "topics": [
-    "models",
-    "media"
-   ],
-   "type": "news",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-673d1ec282",
-   "orgs": [
-    "anthropic"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.5,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-18T20:34:55Z",
+   "published": "2026-12-19T14:00:00Z",
    "score": 50,
    "sources": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
    ],
-   "title": "v2.1.353",
+   "title": "Of course AI can’t make GTA VI",
    "topics": [
-    "agents",
-    "models"
+    "learn"
    ],
    "type": "news",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-75a9bf7d06",
-   "orgs": [
-    "github"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.5,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-18T19:18:01Z",
-   "score": 50,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-   ],
-   "title": "GitHub Copilot models deprecated on December 18, 2026",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-  },
-  {
-   "channels": [
-    "fr"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-f60454028d",
-   "orgs": [
-    "numerama"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.5
-   },
-   "published": "2026-12-19T08:02:43Z",
-   "score": 44,
-   "sources": [
-    "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html"
-   ],
-   "title": "ChatGPT peut désormais écouter, parler et voir en même temps : avec GPT-Live-1.2, il analyse ce que vous filmez en temps réel et intervient de lui-même",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html"
+   "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
   },
   {
    "channels": [
