@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:04:43Z",
+ "updated": "2026-12-19T00:04:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17383,6 +17383,33 @@
     "alert": false
    },
    "updated": "2026-12-19T00:04:43Z"
+  },
+  {
+   "id": "ai-learning-plan.fr",
+   "slug": "ai-learning-plan",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Apprendre l'IA en 30 jours : un plan pour débutants, 15 minutes par jour",
+   "stage": "draft_silent",
+   "script_sha": "e6db9d4786604c3a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50415274299,
+    "since": "2026-12-19T00:04:53Z",
+    "sig": "e2c45034ac2ea068",
+    "sig_parts": {
+     "script": "e6db9d4786604c3a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e6db9d4786604c3a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T00:04:53Z"
   }
  ]
 }
