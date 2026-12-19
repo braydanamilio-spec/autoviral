@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:52:51Z",
+ "updated": "2026-12-19T01:52:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18310,10 +18310,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIのメール、送る前に",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "69abe612a2095dcb",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50426877093,
     "since": "2026-12-19T01:41:40Z",
@@ -18325,13 +18325,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "69abe612a2095dcb",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-19T01:41:40Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.8
+    },
+    "stored": false,
+    "store_since": "2026-12-19T01:52:53Z",
+    "updated": "2026-12-19T01:52:54Z"
    },
-   "updated": "2026-12-19T01:41:40Z"
+   "updated": "2026-12-19T01:52:54Z",
+   "voiced_sha": "69abe612a2095dcb",
+   "voiced_at": "2026-12-19T01:52:54Z",
+   "run_id": "50426877093",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50426877093",
+   "artifact": "videos-ai-email-writer",
+   "qc": {
+    "post": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.888,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.966,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.909,
+      "pacing": 0.958
+     }
+    }
+   }
   },
   {
    "id": "ai-learning-plan.es.v3",
