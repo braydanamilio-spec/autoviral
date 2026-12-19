@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T02:11:16Z",
+ "updated": "2026-12-19T02:11:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18686,10 +18686,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "1日15分でAIを学ぶ？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4bfe09bddfe95881",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50428732235,
     "since": "2026-12-19T01:59:42Z",
@@ -18701,13 +18701,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "4bfe09bddfe95881",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-19T01:59:42Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.9
+    },
+    "stored": false,
+    "store_since": "2026-12-19T02:11:19Z",
+    "updated": "2026-12-19T02:11:19Z"
    },
-   "updated": "2026-12-19T01:59:42Z"
+   "updated": "2026-12-19T02:11:19Z",
+   "voiced_sha": "4bfe09bddfe95881",
+   "voiced_at": "2026-12-19T02:11:19Z",
+   "run_id": "50428732235",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50428732235",
+   "artifact": "videos-ai-learning-plan",
+   "qc": {
+    "post": {
+     "score": 93.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.987,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.864,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.871,
+      "pacing": 1.0
+     }
+    }
+   }
   }
  ]
 }
