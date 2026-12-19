@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:17:34Z",
+ "updated": "2026-12-19T01:28:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17758,13 +17758,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "30 दिन में AI सीखें: रोज़ 15 मिनट का शुरुआती प्लान",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8e51d7dac58bec24",
    "pipe": {
     "voiced": [
      "2026-12-19T00:53:16Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50421332235,
     "since": "2026-12-19T00:53:16Z",
@@ -17780,12 +17780,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.7
+     "draft": 91.7,
+     "post": 93.4
     },
     "fails": 0,
-    "updated": "2026-12-19T00:52:19Z"
+    "updated": "2026-12-19T01:28:25Z",
+    "stored": true
    },
-   "updated": "2026-12-19T00:53:16Z",
+   "updated": "2026-12-19T01:28:25Z",
    "qc": {
     "draft": {
      "total": 63.3,
@@ -17793,8 +17795,32 @@
      "pacing": 8.0,
      "run_id": "50419082448",
      "updated": "2026-12-19T00:49:29Z"
+    },
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.847,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "8e51d7dac58bec24",
+   "voiced_at": "2026-12-19T01:28:25Z",
+   "run_id": "50421332235",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50421332235",
+   "artifact": "long-ai-learning-plan-hi"
   },
   {
    "id": "ai-learning-plan.ja",
