@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:04:32Z",
+ "updated": "2026-12-19T00:04:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17356,6 +17356,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-learning-plan.de",
+   "slug": "ai-learning-plan",
+   "lang": "de",
+   "kind": "long",
+   "title": "KI lernen in 30 Tagen: ein Einsteigerplan, 15 Minuten am Tag",
+   "stage": "draft_silent",
+   "script_sha": "728a6b2b1aa9d818",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50415251097,
+    "since": "2026-12-19T00:04:43Z",
+    "sig": "795d5744ae949aa1",
+    "sig_parts": {
+     "script": "728a6b2b1aa9d818",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "728a6b2b1aa9d818",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T00:04:43Z"
   }
  ]
 }
