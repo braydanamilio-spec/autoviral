@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:35:00Z",
+ "updated": "2026-12-19T00:35:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17603,6 +17603,33 @@
     "alert": false
    },
    "updated": "2026-12-19T00:35:00Z"
+  },
+  {
+   "id": "ai-learning-plan.ja",
+   "slug": "ai-learning-plan",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIを30日で学ぶ：1日15分の入門プラン",
+   "stage": "draft_silent",
+   "script_sha": "8e7caf313ba84ddf",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50419108713,
+    "since": "2026-12-19T00:35:11Z",
+    "sig": "7f2dd78b3f0797c6",
+    "sig_parts": {
+     "script": "8e7caf313ba84ddf",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8e7caf313ba84ddf",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T00:35:11Z"
   }
  ]
 }
