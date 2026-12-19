@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:56:05Z",
+ "updated": "2026-12-19T01:58:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15529,22 +15529,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "Học AI 15 phút mỗi ngày?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ee0cb676fd2aa0e3",
-   "run_id": "49946099534",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49946099534",
+   "run_id": "50427463517",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50427463517",
    "artifact": "videos-ai-learning-plan",
    "drafted_at": "2026-12-17T01:01:56Z",
-   "updated": "2026-12-19T01:47:14Z",
+   "updated": "2026-12-19T01:58:34Z",
    "qc": {
     "pre": {
      "score": 95.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 87.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.891,
+      "silence": 1.0,
+      "voice_asr": 0.642,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.89,
+      "pacing": 0.751
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50427463517,
     "since": "2026-12-19T01:47:14Z",
@@ -15556,12 +15575,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "ee0cb676fd2aa0e3",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-19T01:47:14Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 87.1
+    },
+    "stored": false,
+    "store_since": "2026-12-19T01:58:34Z",
+    "updated": "2026-12-19T01:58:34Z"
+   },
+   "voiced_sha": "ee0cb676fd2aa0e3",
+   "voiced_at": "2026-12-19T01:58:34Z"
   },
   {
    "id": "ai-summarize-pdf.fr.v3",
