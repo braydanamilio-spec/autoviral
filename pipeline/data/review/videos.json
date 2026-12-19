@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:28:25Z",
+ "updated": "2026-12-19T01:29:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18043,6 +18043,33 @@
     "alert": false
    },
    "updated": "2026-12-19T01:17:34Z"
+  },
+  {
+   "id": "automation-basics.pt-BR",
+   "slug": "automation-basics",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Automatize uma tarefa chata, com segurança",
+   "stage": "draft_silent",
+   "script_sha": "4b95146ff60e4ec7",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50425512489,
+    "since": "2026-12-19T01:29:22Z",
+    "sig": "b9b38bdd672f27d2",
+    "sig_parts": {
+     "script": "4b95146ff60e4ec7",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4b95146ff60e4ec7",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T01:29:22Z"
   }
  ]
 }
