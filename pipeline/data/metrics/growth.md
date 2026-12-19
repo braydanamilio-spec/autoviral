@@ -1,7 +1,7 @@
-# Growth report 2026-12-18
+# Growth report 2026-12-19
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 59320 views, 54840 visits
+- Traffic (28d): 60900 views, 56420 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -22,27 +22,27 @@
 | chatgpt cho giáo viên | new_article | vi/token-moi-giay-cua-llm |
 | n8n tự động đăng bài facebook | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
 | prompt chatgpt edit video | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
-| token airdrop 2026 | new_article | - |
+| ai agents tutorial | new_article | - |
 
 ## Keyword ideas (en)
 
 | Query | Action | Closest article |
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
-| ai agents inside nvidia gpu | new_article | - |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | claude code for beginners | new_article | en/what-is-an-api |
-| n8n login | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
+| n8n login | new_article | en/self-host-n8n-docker |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
 | mcp server in telugu | new_article | en/mcp-server-tutorial |
-| n8n full course | new_article | - |
-| ai agent graduated college | new_article | en/what-are-agent-skills |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
+| n8n nod | new_article | en/self-host-n8n-docker |
+| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
+| context window for chatgpt | new_article | en/what-is-mcp |
+| free ai tools for faceless youtube channel | new_article | en/free-ai-video-tools |
 
 ## Lowest scoring articles
 
