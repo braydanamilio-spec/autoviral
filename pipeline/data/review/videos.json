@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:05:06Z",
+ "updated": "2026-12-19T01:07:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14752,20 +14752,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "Automatisez une tâche ennuyeuse, sans risque",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d42fe6c1b6d0021e",
-   "run_id": "49865540114",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49865540114",
+   "run_id": 50421515199,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50421515199",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-16T18:00:53Z",
-   "updated": "2026-12-16T18:00:53Z",
+   "updated": "2026-12-19T01:07:30Z",
    "qc": {
     "pre": {
      "score": 93.0,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.985,
+      "pacing": 0.585
+     }
     }
-   }
+   },
+   "voiced_sha": "d42fe6c1b6d0021e",
+   "voiced_at": "2026-12-19T01:07:30Z"
   },
   {
    "id": "ai-bias-basics.fr.v3",
