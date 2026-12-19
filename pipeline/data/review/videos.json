@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:09:39Z",
+ "updated": "2026-12-19T01:09:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15466,20 +15466,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "L'IA dans votre réunion : qui a accepté ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fa7debed30f5c396",
-   "run_id": "49946056489",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49946056489",
+   "run_id": 50421566267,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50421566267",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-17T01:01:56Z",
-   "updated": "2026-12-17T01:01:56Z",
+   "updated": "2026-12-19T01:09:41Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 89.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.98,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.908,
+      "pacing": 0.474
+     }
     }
-   }
+   },
+   "voiced_sha": "fa7debed30f5c396",
+   "voiced_at": "2026-12-19T01:09:41Z"
   },
   {
    "id": "automation-basics.pt-BR.v3",
