@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:12:18Z",
+ "updated": "2026-12-19T20:12:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17657,20 +17657,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "Voz pedindo dinheiro: é real?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c3ded2bfbf8a400e",
-   "run_id": "50308743605",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308743605",
+   "run_id": 50529163486,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50529163486",
    "artifact": "videos-voice-clone-scams",
    "drafted_at": "2026-12-18T13:54:01Z",
-   "updated": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-19T20:12:21Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.977,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.924,
+      "pacing": 0.83
+     }
     }
-   }
+   },
+   "voiced_sha": "c3ded2bfbf8a400e",
+   "voiced_at": "2026-12-19T20:12:21Z"
   },
   {
    "id": "local-llm-intro.vi.v3",
