@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T19:33:35Z",
+ "updated": "2026-12-19T20:04:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16903,7 +16903,7 @@
    "lang": "fr",
    "kind": "long",
    "title": "Vérifier n'importe quelle réponse d'IA en 5 minutes",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a8f1e543f8869b67",
    "pipe": {
     "voiced": [],
@@ -16928,7 +16928,7 @@
     "fails": 1,
     "updated": "2026-12-18T01:04:10Z"
    },
-   "updated": "2026-12-18T01:04:10Z",
+   "updated": "2026-12-19T20:04:06Z",
    "qc": {
     "draft": {
      "total": 58.5,
@@ -16936,8 +16936,31 @@
      "pacing": 4.18,
      "run_id": "50194405333",
      "updated": "2026-12-18T01:03:35Z"
+    },
+    "post": {
+     "score": 94.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.843,
+      "pacing": 0.85
+     }
     }
-   }
+   },
+   "run_id": 50529133268,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50529133268",
+   "voiced_sha": "a8f1e543f8869b67",
+   "voiced_at": "2026-12-19T20:04:06Z"
   },
   {
    "id": "ai-fact-check.es",
