@@ -1,12 +1,12 @@
 {
  "stories": [
   {
-   "age_hours": 23.9,
+   "age_hours": 28.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
     "fit": 1.0,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.85
    },
@@ -16,7 +16,7 @@
     "gemini",
     "copilot"
    ],
-   "hn_points": 575,
+   "hn_points": 625,
    "id": "s-2c11aa75d6",
    "items": [
     "ff7c9af376f5",
@@ -36,7 +36,7 @@
     "vercel"
    ],
    "priority": "normal",
-   "score": 80,
+   "score": 78,
    "sources": [
     "ars-ai",
     "github-changelog",
@@ -49,7 +49,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 102.9,
+   "age_hours": 107.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -92,13 +92,13 @@
    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   },
   {
-   "age_hours": 15.9,
+   "age_hours": 20.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 1.0,
-    "freshness": 0.42,
-    "hn": 0.96,
+    "freshness": 0.33,
+    "hn": 0.98,
     "trust": 0.95
    },
    "first_published": "2026-12-18T08:00:00Z",
@@ -108,7 +108,7 @@
     "gpt",
     "api"
    ],
-   "hn_points": 350,
+   "hn_points": 400,
    "id": "s-3aeade938f",
    "items": [
     "ebb0764a3f68",
@@ -120,7 +120,7 @@
     "openai"
    ],
    "priority": "normal",
-   "score": 64,
+   "score": 62,
    "sources": [
     "hn-top",
     "openai-news"
@@ -129,7 +129,7 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 95.9,
+   "age_hours": 100.8,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -170,7 +170,7 @@
    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
-   "age_hours": 55.9,
+   "age_hours": 60.8,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -209,7 +209,7 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 71.9,
+   "age_hours": 76.8,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -246,12 +246,76 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 0.8,
+   "age_hours": 8.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.89,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-18T19:57:18Z",
+   "fit_hits": [
+    "mistral"
+   ],
+   "hn_points": 225,
+   "id": "s-4dd9438ca9",
+   "items": [
+    "9c07ff8232bf"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 47,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+   "url": "https://github.com/V3sr/chonk.cpp"
+  },
+  {
+   "age_hours": 12.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 1.0,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.92
+   },
+   "first_published": "2026-12-18T16:00:00Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-6bce76f242",
+   "items": [
+    "3edee6c4a3b2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-ai-blog"
+   ],
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+   "age_hours": 5.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.6
    },
@@ -272,7 +336,7 @@
     "theverge"
    ],
    "priority": "normal",
-   "score": 52,
+   "score": 46,
    "sources": [
     "verge-ai"
    ],
@@ -280,76 +344,12 @@
    "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
   },
   {
-   "age_hours": 3.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.82,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T19:57:18Z",
-   "fit_hits": [
-    "mistral"
-   ],
-   "hn_points": 150,
-   "id": "s-4dd9438ca9",
-   "items": [
-    "9c07ff8232bf"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 50,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-   "url": "https://github.com/V3sr/chonk.cpp"
-  },
-  {
-   "age_hours": 7.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-18T16:00:00Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-6bce76f242",
-   "items": [
-    "3edee6c4a3b2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 50,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
-  },
-  {
-   "age_hours": 3.3,
+   "age_hours": 8.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.83,
+    "freshness": 0.67,
     "hn": 0.0,
     "trust": 0.85
    },
@@ -368,7 +368,7 @@
     "anthropic"
    ],
    "priority": "normal",
-   "score": 48,
+   "score": 44,
    "sources": [
     "claude-code"
    ],
@@ -376,44 +376,12 @@
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
   },
   {
-   "age_hours": 4.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-18T19:18:01Z",
-   "fit_hits": [
-    "agent",
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-75a9bf7d06",
-   "items": [
-    "82f00a1f3d34"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot models deprecated on December 18, 2026",
-   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-  },
-  {
-   "age_hours": 1.5,
+   "age_hours": 6.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.92,
-    "freshness": 0.92,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.55
    },
@@ -433,7 +401,7 @@
     "techcrunch"
    ],
    "priority": "normal",
-   "score": 48,
+   "score": 43,
    "sources": [
     "techcrunch-ai"
    ],
@@ -441,12 +409,12 @@
    "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
   },
   {
-   "age_hours": 5.2,
+   "age_hours": 10.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.75,
+    "freshness": 0.58,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -466,7 +434,7 @@
     "anthropic"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 43,
    "sources": [
     "anthropic-sdk"
    ],
@@ -474,233 +442,7 @@
    "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
   },
   {
-   "age_hours": 6.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-18T17:09:32Z",
-   "fit_hits": [
-    "agent",
-    "mcp",
-    "voice"
-   ],
-   "hn_points": 0,
-   "id": "s-84eb93d9c7",
-   "items": [
-    "36cce462daf3"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "openai"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "openai-agents"
-   ],
-   "title": "v0.28.0",
-   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
-  },
-  {
-   "age_hours": 3.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-18T20:26:37Z",
-   "fit_hits": [
-    "rag",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-f36ac60bb0",
-   "items": [
-    "501b392a9295"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-  },
-  {
-   "age_hours": 12.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-18T11:30:00Z",
-   "fit_hits": [
-    "agent",
-    "codex"
-   ],
-   "hn_points": 0,
-   "id": "s-7937d54a3b",
-   "items": [
-    "df3b7b1c19c4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "openai"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-   "url": "https://openai.com/index/human-oversight-of-ai-research"
-  },
-  {
-   "age_hours": 5.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-18T18:06:25Z",
-   "fit_hits": [
-    "agent",
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-e77e087e37",
-   "items": [
-    "455bda70ee30"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "ChatGPT chega ao Apple Watch para disputar com a Siri",
-   "url": "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
-  },
-  {
-   "age_hours": 4.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-18T19:10:24Z",
-   "fit_hits": [
-    "introduc",
-    "how to",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-e8a3a402c6",
-   "items": [
-    "265d4d2fe21b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Introducing GLM 5.4 on Amazon Bedrock",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
-  },
-  {
-   "age_hours": 15.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.5,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T08:44:07Z",
-   "fit_hits": [
-    "benchmark"
-   ],
-   "hn_points": 450,
-   "id": "s-1ac17e5a29",
-   "items": [
-    "f6b08b7f1602"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Lies, Damned Lies, and AI Benchmarks",
-   "url": "https://hamel.dev/blog/posts/benchmarks/"
-  },
-  {
-   "age_hours": 3.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-18T20:26:37Z",
-   "fit_hits": [
-    "guide",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-3d7ea05cc5",
-   "items": [
-    "59c6913d76a0"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
-   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-  },
-  {
-   "age_hours": 77.9,
+   "age_hours": 82.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -740,69 +482,72 @@
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
   },
   {
-   "age_hours": 19.3,
+   "age_hours": 9.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.42,
-    "hn": 0.79,
-    "trust": 0.6
+    "fit": 0.67,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.85
    },
-   "first_published": "2026-12-18T04:32:10Z",
+   "first_published": "2026-12-18T19:18:01Z",
    "fit_hits": [
-    "new model"
+    "agent",
+    "copilot"
    ],
-   "hn_points": 125,
-   "id": "s-ed2847f19d",
+   "hn_points": 0,
+   "id": "s-75a9bf7d06",
    "items": [
-    "d760f57c3d16"
+    "82f00a1f3d34"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "github"
    ],
    "priority": "normal",
    "score": 42,
    "sources": [
-    "hn-top"
+    "github-changelog"
    ],
-   "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
-   "url": "https://www.gr.inc/releases/relic"
+   "title": "GitHub Copilot models deprecated on December 18, 2026",
+   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
   },
   {
-   "age_hours": 4.9,
+   "age_hours": 11.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.75,
+    "fit": 0.83,
+    "freshness": 0.58,
     "hn": 0.0,
     "trust": 0.75
    },
-   "first_published": "2026-12-18T18:57:04Z",
+   "first_published": "2026-12-18T17:09:32Z",
    "fit_hits": [
-    "release"
+    "agent",
+    "mcp",
+    "voice"
    ],
    "hn_points": 0,
-   "id": "s-304640e1e3",
+   "id": "s-84eb93d9c7",
    "items": [
-    "bd53a458d6bc"
+    "36cce462daf3"
    ],
    "n_sources": 1,
    "orgs": [
-    "meta"
+    "openai"
    ],
    "priority": "normal",
-   "score": 41,
+   "score": 42,
    "sources": [
-    "pytorch"
+    "openai-agents"
    ],
-   "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
-   "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+   "title": "v0.28.0",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
   },
   {
-   "age_hours": 47.9,
+   "age_hours": 52.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -836,7 +581,7 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 8.0,
+   "age_hours": 8.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -845,17 +590,15 @@
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-18T15:54:59Z",
+   "first_published": "2026-12-18T20:26:37Z",
    "fit_hits": [
-    "agent",
-    "gemini",
-    "how to",
-    "valuation"
+    "rag",
+    "gemma"
    ],
    "hn_points": 0,
-   "id": "s-3d084c0d77",
+   "id": "s-f36ac60bb0",
    "items": [
-    "faab8ad8c9c8"
+    "501b392a9295"
    ],
    "n_sources": 1,
    "orgs": [
@@ -866,126 +609,30 @@
    "sources": [
     "google-dev"
    ],
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
   },
   {
-   "age_hours": 18.4,
+   "age_hours": 28.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.9,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T05:30:04Z",
-   "fit_hits": [
-    "open-source"
-   ],
-   "hn_points": 250,
-   "id": "s-75dcf071e3",
-   "items": [
-    "0addca1ec369"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-   "url": "https://github.com/web-casa/divemakeup"
-  },
-  {
-   "age_hours": 1.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.92,
+    "fit": 1.0,
+    "freshness": 0.25,
     "hn": 0.0,
-    "trust": 0.6
+    "trust": 0.95
    },
-   "first_published": "2026-12-18T21:59:31Z",
+   "first_published": "2026-12-18T00:00:00Z",
    "fit_hits": [
-    "free",
-    "gemini",
-    "lawsuit"
+    "chatgpt",
+    "gpt",
+    "rag",
+    "codex"
    ],
    "hn_points": 0,
-   "id": "s-1d8802d127",
+   "id": "s-82e2ef08ec",
    "items": [
-    "e33d9135e35d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arstechnica"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Mom sues Google, says Gemini urged teen daughter to run away",
-   "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
-  },
-  {
-   "age_hours": 10.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T13:00:03Z",
-   "fit_hits": [
-    "agent",
-    "claude",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-7e95224e1d",
-   "items": [
-    "f67296ee1e48"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
-  },
-  {
-   "age_hours": 6.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-18T17:09:18Z",
-   "fit_hits": [
-    "api",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-a6eef6c901",
-   "items": [
-    "af9c3657de68",
-    "f4beb4f109aa"
+    "01873545111f"
    ],
    "n_sources": 1,
    "orgs": [
@@ -994,44 +641,77 @@
    "priority": "normal",
    "score": 40,
    "sources": [
-    "openai-python"
+    "openai-news"
    ],
-   "title": "v3.74.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0"
+   "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+   "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
   },
   {
-   "age_hours": 1.9,
+   "age_hours": 10.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.92,
+    "fit": 1.0,
+    "freshness": 0.58,
     "hn": 0.0,
-    "trust": 0.75
+    "trust": 0.5
    },
-   "first_published": "2026-12-18T21:55:35Z",
+   "first_published": "2026-12-18T18:06:25Z",
    "fit_hits": [
-    "benchmark"
+    "agent",
+    "chatgpt",
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-dee5254195",
+   "id": "s-e77e087e37",
    "items": [
-    "dac5f2326e3c"
+    "455bda70ee30"
    ],
    "n_sources": 1,
    "orgs": [
-    "meta"
+    "tecnoblog"
    ],
    "priority": "normal",
    "score": 40,
    "sources": [
-    "pytorch"
+    "tecnoblog"
    ],
-   "title": "Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service",
-   "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
+   "title": "ChatGPT chega ao Apple Watch para disputar com a Siri",
+   "url": "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
   },
   {
-   "age_hours": 55.0,
+   "age_hours": 24.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.33,
+    "hn": 0.79,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-18T04:32:10Z",
+   "fit_hits": [
+    "new model"
+   ],
+   "hn_points": 125,
+   "id": "s-ed2847f19d",
+   "items": [
+    "d760f57c3d16"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
+   "url": "https://www.gr.inc/releases/relic"
+  },
+  {
+   "age_hours": 59.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1064,7 +744,7 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 119.9,
+   "age_hours": 124.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -1098,44 +778,236 @@
    "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 5.6,
+   "age_hours": 23.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.75,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.9,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-18T05:30:04Z",
+   "fit_hits": [
+    "open-source"
+   ],
+   "hn_points": 250,
+   "id": "s-75dcf071e3",
+   "items": [
+    "0addca1ec369"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+   "url": "https://github.com/web-casa/divemakeup"
+  },
+  {
+   "age_hours": 17.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-18T11:30:00Z",
+   "fit_hits": [
+    "agent",
+    "codex"
+   ],
+   "hn_points": 0,
+   "id": "s-7937d54a3b",
+   "items": [
+    "df3b7b1c19c4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "url": "https://openai.com/index/human-oversight-of-ai-research"
+  },
+  {
+   "age_hours": 20.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.33,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-18T08:44:07Z",
+   "fit_hits": [
+    "benchmark"
+   ],
+   "hn_points": 500,
+   "id": "s-1ac17e5a29",
+   "items": [
+    "f6b08b7f1602"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/"
+  },
+  {
+   "age_hours": 8.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-18T20:26:37Z",
+   "fit_hits": [
+    "guide",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-3d7ea05cc5",
+   "items": [
+    "59c6913d76a0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
+  },
+  {
+   "age_hours": 9.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.58,
     "hn": 0.0,
     "trust": 0.65
    },
-   "first_published": "2026-12-18T18:17:12Z",
+   "first_published": "2026-12-18T19:10:24Z",
    "fit_hits": [
-    "agent",
-    "how to"
+    "introduc",
+    "how to",
+    "api"
    ],
    "hn_points": 0,
-   "id": "s-892b550766",
+   "id": "s-e8a3a402c6",
    "items": [
-    "d9bf63a05b6f"
+    "265d4d2fe21b"
    ],
    "n_sources": 1,
    "orgs": [
     "aws"
    ],
    "priority": "skip",
-   "score": 39,
+   "score": 38,
    "sources": [
     "aws-ml"
    ],
-   "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+   "title": "Introducing GLM 5.4 on Amazon Bedrock",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
   },
   {
-   "age_hours": 15.9,
+   "age_hours": 9.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-18T18:57:04Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 0,
+   "id": "s-304640e1e3",
+   "items": [
+    "bd53a458d6bc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "meta"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "pytorch"
+   ],
+   "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
+   "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+  },
+  {
+   "age_hours": 12.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-18T15:54:59Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "age_hours": 20.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.42,
+    "freshness": 0.33,
     "hn": 0.0,
     "trust": 0.95
    },
@@ -1154,7 +1026,7 @@
     "openai"
    ],
    "priority": "skip",
-   "score": 39,
+   "score": 37,
    "sources": [
     "openai-news"
    ],
@@ -1162,341 +1034,18 @@
    "url": "https://openai.com/index/how-we-built-intelligent-ui"
   },
   {
-   "age_hours": 22.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-18T01:11:33Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "mcp"
-   ],
-   "hn_points": 0,
-   "id": "s-40da420b4f",
-   "items": [
-    "d6becf83a815"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
-  },
-  {
-   "age_hours": 13.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-18T10:46:39Z",
-   "fit_hits": [
-    "agent",
-    "chatgpt",
-    "gpt",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-4ea3f52fae",
-   "items": [
-    "71c372561341"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "numerama"
-   ],
-   "title": "App Apple Watch, accès à Rappels, Maison et Alarmes… ChatGPT déclare la guerre à Siri",
-   "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html"
-  },
-  {
-   "age_hours": 30.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-17T17:05:34Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 650,
-   "id": "s-50a40c75ee",
-   "items": [
-    "5ed6ed4d9199"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude Conjectures",
-   "url": "https://www.anthropic.com/conjectures"
-  },
-  {
-   "age_hours": 31.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.97,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-17T16:45:43Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 375,
-   "id": "s-773bfe3304",
-   "items": [
-    "9227fd4dcc6e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
-   "url": "https://canarics.com/blog/google-suspended-our-gcp-project"
-  },
-  {
-   "age_hours": 8.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-18T15:54:59Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-8429f668af",
-   "items": [
-    "9350f380d576"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
-   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
-  },
-  {
-   "age_hours": 29.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.4,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-17T18:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-bb6f3f5d47",
-   "items": [
-    "b499fc198045",
-    "5b79ae41007b"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "huggingface",
-    "nvidia"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hf-blog",
-    "nvidia-dev"
-   ],
-   "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
-   "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
-  },
-  {
-   "age_hours": 7.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-18T16:00:00Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-d714817ae2",
-   "items": [
-    "02311e5b3cf7"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "OpenAI adds live video chat to ChatGPT",
-   "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
-  },
-  {
-   "age_hours": 23.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-18T00:00:00Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-73dd2a7b88",
-   "items": [
-    "eec4564878e0"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "openai"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Market beyond your means",
-   "url": "https://openai.com/index/market-beyond-your-means"
-  },
-  {
-   "age_hours": 10.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-18T13:32:36Z",
-   "fit_hits": [
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-dbcf50ad33",
-   "items": [
-    "6fc9f07327d3"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Separate policy for Copilot in GitHub Mobile",
-   "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
-  },
-  {
-   "age_hours": 28.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-17T19:54:24Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "how to",
-    "guide"
-   ],
-   "hn_points": 0,
-   "id": "s-e8fe24fe37",
-   "items": [
-    "0b1ad93ac756"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
-   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
-  },
-  {
-   "age_hours": 0.6,
+   "age_hours": 5.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 1.0,
-    "hn": 0.55,
+    "freshness": 0.75,
+    "hn": 0.96,
     "trust": 0.6
    },
    "first_published": "2026-12-18T23:17:24Z",
    "fit_hits": [],
-   "hn_points": 30,
+   "hn_points": 375,
    "id": "s-0aac0c93d4",
    "items": [
     "5f10279447eb"
@@ -1514,7 +1063,40 @@
    "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
   },
   {
-   "age_hours": 47.9,
+   "age_hours": 6.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-18T21:59:31Z",
+   "fit_hits": [
+    "free",
+    "gemini",
+    "lawsuit"
+   ],
+   "hn_points": 0,
+   "id": "s-1d8802d127",
+   "items": [
+    "e33d9135e35d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arstechnica"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "ars-ai"
+   ],
+   "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+   "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
+  },
+  {
+   "age_hours": 52.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1548,350 +1130,420 @@
    "url": "https://openai.com/business/customer-stories/perfectted"
   },
   {
-   "age_hours": 6.9,
+   "age_hours": 27.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.25,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-18T01:11:33Z",
+   "fit_hits": [
+    "release",
+    "agent",
+    "mcp"
+   ],
+   "hn_points": 0,
+   "id": "s-40da420b4f",
+   "items": [
+    "d6becf83a815"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
+  },
+  {
+   "age_hours": 35.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
+    "freshness": 0.17,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-18T17:00:22Z",
+   "first_published": "2026-12-17T17:05:34Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 0,
-   "id": "s-b92221d49b",
+   "hn_points": 650,
+   "id": "s-50a40c75ee",
    "items": [
-    "baccfb709c9e"
+    "5ed6ed4d9199"
    ],
    "n_sources": 1,
    "orgs": [
-    "arstechnica"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "ars-ai"
+    "hn-top"
    ],
-   "title": "Anthropic wants to solve biology. It needs scientists’ help.",
-   "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
+   "title": "Claude Conjectures",
+   "url": "https://www.anthropic.com/conjectures"
   },
   {
-   "age_hours": 4.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-18T19:30:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-ffc4416bc3",
-   "items": [
-    "d1ae65d7dba4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Brasileiros querem tirar o Muse do WhatsApp, mas a Meta não deixa",
-   "url": "https://tecnoblog.net/noticias/brasileiros-querem-tirar-o-muse-do-whatsapp-mas-a-meta-nao-deixa/"
-  },
-  {
-   "age_hours": 2.3,
+   "age_hours": 1.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
     "freshness": 0.92,
-    "hn": 0.58,
+    "hn": 0.65,
     "trust": 0.6
    },
-   "first_published": "2026-12-18T21:36:10Z",
+   "first_published": "2026-12-19T03:07:18Z",
    "fit_hits": [],
-   "hn_points": 30,
-   "id": "s-0cb3dd2134",
+   "hn_points": 50,
+   "id": "s-550f5b152a",
    "items": [
-    "26990d752fce"
+    "53db3d5db588"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 36,
    "sources": [
     "hn-top"
    ],
-   "title": "The Issue with Nvidia No One Is Talking About",
-   "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking"
+   "title": "Ask HN: How can one help improve open models?",
+   "url": "https://news.ycombinator.com/item?id=50960937"
   },
   {
-   "age_hours": 22.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-18T00:58:37Z",
-   "fit_hits": [
-    "agent",
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-1938c173d8",
-   "items": [
-    "b45774dc7f39"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Corrected VS Code agent counts in Copilot usage metrics",
-   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
-  },
-  {
-   "age_hours": 30.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-17T17:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-224080d562",
-   "items": [
-    "2f1034d69a28"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "Introducing EmbeddingGemma for Biomedicine",
-   "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
-  },
-  {
-   "age_hours": 7.6,
+   "age_hours": 3.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 1.0,
+    "freshness": 0.83,
+    "hn": 0.83,
     "trust": 0.6
    },
-   "first_published": "2026-12-18T16:15:01Z",
+   "first_published": "2026-12-19T01:45:19Z",
    "fit_hits": [],
-   "hn_points": 525,
-   "id": "s-5a77f8cdd4",
+   "hn_points": 150,
+   "id": "s-64dacc5681",
    "items": [
-    "50d6e145f940"
+    "ced468cfbc44"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 36,
    "sources": [
     "hn-top"
    ],
-   "title": "Anthropic's Rattle Language",
-   "url": "https://github.com/anthropics/rattle"
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
   },
   {
-   "age_hours": 4.9,
+   "age_hours": 36.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-18T19:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-5dc581cfb0",
-   "items": [
-    "6741009046a5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI ohne Cloud: Agenten, Fotobearbeitung & große LLMs jetzt lokal & ohne Abo",
-   "url": "https://www.heise.de/bestenlisten/ratgeber/ki-ohne-cloud-agenten-fotobearbeitung-und-grosse-llms-jetzt-lokal-und-ohne-abo/dc486xv?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 7.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-18T16:00:00Z",
-   "fit_hits": [
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-73873f474f",
-   "items": [
-    "dec1d3625c88"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "github-ai-blog"
-   ],
-   "title": "Adding custom CodeQL queries to Code Scanning",
-   "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/"
-  },
-  {
-   "age_hours": 39.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
     "freshness": 0.17,
-    "hn": 0.0,
-    "trust": 0.8
+    "hn": 0.97,
+    "trust": 0.6
    },
-   "first_published": "2026-12-17T08:17:13Z",
+   "first_published": "2026-12-17T16:45:43Z",
    "fit_hits": [
-    "introduc",
-    "agent",
-    "rag",
-    "api"
+    "gemini"
    ],
-   "hn_points": 0,
-   "id": "s-912bb3a5c1",
+   "hn_points": 375,
+   "id": "s-773bfe3304",
    "items": [
-    "487d40cb320a"
+    "9227fd4dcc6e"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "hackernews"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 36,
    "sources": [
-    "google-dev"
+    "hn-top"
    ],
-   "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
-   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+   "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+   "url": "https://canarics.com/blog/google-suspended-our-gcp-project"
   },
   {
-   "age_hours": 39.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.17,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-17T08:17:13Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 17.9,
+   "age_hours": 15.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.92,
     "freshness": 0.42,
     "hn": 0.0,
-    "trust": 0.55
+    "trust": 0.6
    },
-   "first_published": "2026-12-18T06:00:00Z",
+   "first_published": "2026-12-18T13:00:03Z",
    "fit_hits": [
+    "agent",
+    "claude",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-7e95224e1d",
+   "items": [
+    "f67296ee1e48"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
+  },
+  {
+   "age_hours": 11.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-18T17:09:18Z",
+   "fit_hits": [
+    "api",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-a6eef6c901",
+   "items": [
+    "af9c3657de68",
+    "f4beb4f109aa"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.74.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0"
+  },
+  {
+   "age_hours": 34.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.4,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-17T18:00:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-bb6f3f5d47",
+   "items": [
+    "b499fc198045",
+    "5b79ae41007b"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "huggingface",
+    "nvidia"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hf-blog",
+    "nvidia-dev"
+   ],
+   "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+   "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+  },
+  {
+   "age_hours": 6.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-18T21:55:35Z",
+   "fit_hits": [
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-dee5254195",
+   "items": [
+    "dac5f2326e3c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "meta"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "pytorch"
+   ],
+   "title": "Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service",
+   "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
+  },
+  {
+   "age_hours": 18.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-18T10:46:39Z",
+   "fit_hits": [
+    "agent",
     "chatgpt",
     "gpt",
     "rag"
    ],
    "hn_points": 0,
-   "id": "s-fa90b1bb01",
+   "id": "s-4ea3f52fae",
    "items": [
-    "61d063c79c7d"
+    "71c372561341"
    ],
    "n_sources": 1,
    "orgs": [
-    "heise"
+    "numerama"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "heise-ki"
+    "numerama"
    ],
-   "title": "Das passiert mit allen Informationen, die man Muse, dots und ChatGPT gibt",
-   "url": "https://www.heise.de/news/Das-passiert-mit-allen-Informationen-die-man-Muse-dots-und-ChatGPT-gibt-11556128.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "title": "App Apple Watch, accès à Rappels, Maison et Alarmes… ChatGPT déclare la guerre à Siri",
+   "url": "https://www.numerama.com/tech/2404095-app-apple-watch-acces-a-rappels-maison-et-alarmes-chatgpt-declare-la-guerre-a-siri.html"
+  },
+  {
+   "age_hours": 28.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.25,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-18T00:00:00Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 0,
+   "id": "s-73dd2a7b88",
+   "items": [
+    "eec4564878e0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Market beyond your means",
+   "url": "https://openai.com/index/market-beyond-your-means"
+  },
+  {
+   "age_hours": 10.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-18T18:17:12Z",
+   "fit_hits": [
+    "agent",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-892b550766",
+   "items": [
+    "d9bf63a05b6f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "age_hours": 32.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-17T19:54:24Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-e8fe24fe37",
+   "items": [
+    "0b1ad93ac756"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   }
  ]
 }

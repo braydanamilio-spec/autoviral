@@ -34,7 +34,7 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 350,
+   "hn_points": 400,
    "id": "s-3aeade938f",
    "orgs": [
     "hackernews",
@@ -42,12 +42,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.42,
-    "heat": 0.96,
+    "fresh": 0.33,
+    "heat": 0.98,
     "trust": 0.95
    },
    "published": "2026-12-18T08:00:00Z",
-   "score": 83,
+   "score": 82,
    "sources": [
     "https://openai.com/index/introducing-gpt-live-1-2",
     "https://openai.com/index/introducing-gpt-live-1-2/"
@@ -74,7 +74,7 @@
     "ja"
    ],
    "draftable": true,
-   "hn_points": 575,
+   "hn_points": 625,
    "id": "s-2c11aa75d6",
    "orgs": [
     "arstechnica",
@@ -85,12 +85,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.33,
+    "fresh": 0.25,
     "heat": 1.0,
     "trust": 0.85
    },
    "published": "2026-12-18T00:00:00Z",
-   "score": 80,
+   "score": 78,
    "sources": [
     "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
     "https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway",
@@ -122,19 +122,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 150,
+   "hn_points": 225,
    "id": "s-4dd9438ca9",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.82,
+    "fresh": 0.67,
+    "heat": 0.89,
     "trust": 0.6
    },
    "published": "2026-12-18T19:57:18Z",
-   "score": 72,
+   "score": 70,
    "sources": [
     "https://github.com/V3sr/chonk.cpp"
    ],
@@ -243,78 +243,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 250,
-   "id": "s-75dcf071e3",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.42,
-    "heat": 0.9,
-    "trust": 0.6
-   },
-   "published": "2026-12-18T05:30:04Z",
-   "score": 64,
-   "sources": [
-    "https://github.com/web-casa/divemakeup"
-   ],
-   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-   "topics": [],
-   "type": "community",
-   "url": "https://github.com/web-casa/divemakeup"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 125,
-   "id": "s-ed2847f19d",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.42,
-    "heat": 0.79,
-    "trust": 0.6
-   },
-   "published": "2026-12-18T04:32:10Z",
-   "score": 64,
-   "sources": [
-    "https://www.gr.inc/releases/relic"
-   ],
-   "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.gr.inc/releases/relic"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 450,
    "id": "s-653d7435c8",
@@ -400,44 +328,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-9b06f1bdb3",
-   "orgs": [
-    "theverge"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-18T23:04:08Z",
-   "score": 62,
-   "sources": [
-    "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
-   ],
-   "title": "ChatGPT’s Skydive voice control is now on Windows",
-   "topics": [
-    "models",
-    "media"
-   ],
-   "type": "news",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 1625,
    "id": "s-329aa05784",
@@ -478,167 +368,28 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 0,
-   "id": "s-6bce76f242",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.67,
-    "heat": 0.0,
-    "trust": 0.92
-   },
-   "published": "2026-12-18T16:00:00Z",
-   "score": 60,
-   "sources": [
-    "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
-   ],
-   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-673d1ec282",
-   "orgs": [
-    "anthropic"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-18T20:34:55Z",
-   "score": 58,
-   "sources": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
-   ],
-   "title": "v2.1.353",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-75a9bf7d06",
-   "orgs": [
-    "github"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-18T19:18:01Z",
-   "score": 58,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-   ],
-   "title": "GitHub Copilot models deprecated on December 18, 2026",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-7df8069ab8",
-   "orgs": [
-    "techcrunch"
-   ],
-   "parts": {
-    "fit": 0.92,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-18T22:19:44Z",
-   "score": 58,
-   "sources": [
-    "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
-   ],
-   "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-   "topics": [],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 450,
-   "id": "s-1ac17e5a29",
+   "hn_points": 125,
+   "id": "s-ed2847f19d",
    "orgs": [
     "hackernews"
    ],
    "parts": {
-    "fit": 0.17,
-    "fresh": 0.5,
-    "heat": 1.0,
+    "fit": 0.5,
+    "fresh": 0.33,
+    "heat": 0.79,
     "trust": 0.6
    },
-   "published": "2026-12-18T08:44:07Z",
-   "score": 57,
+   "published": "2026-12-18T04:32:10Z",
+   "score": 61,
    "sources": [
-    "https://hamel.dev/blog/posts/benchmarks/"
+    "https://www.gr.inc/releases/relic"
    ],
-   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
    "topics": [
-    "research"
+    "models"
    ],
    "type": "community",
-   "url": "https://hamel.dev/blog/posts/benchmarks/"
+   "url": "https://www.gr.inc/releases/relic"
   },
   {
    "channels": [
@@ -696,18 +447,167 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-6bce76f242",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.5,
+    "heat": 0.0,
+    "trust": 0.92
+   },
+   "published": "2026-12-18T16:00:00Z",
+   "score": 56,
+   "sources": [
+    "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+   ],
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-9b06f1bdb3",
+   "orgs": [
+    "theverge"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-18T23:04:08Z",
+   "score": 56,
+   "sources": [
+    "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+   ],
+   "title": "ChatGPT’s Skydive voice control is now on Windows",
+   "topics": [
+    "models",
+    "media"
+   ],
+   "type": "news",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-673d1ec282",
+   "orgs": [
+    "anthropic"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.67,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-18T20:34:55Z",
+   "score": 54,
+   "sources": [
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+   ],
+   "title": "v2.1.353",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-7df8069ab8",
+   "orgs": [
+    "techcrunch"
+   ],
+   "parts": {
+    "fit": 0.92,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.55
+   },
+   "published": "2026-12-18T22:19:44Z",
+   "score": 54,
+   "sources": [
+    "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+   ],
+   "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+   "topics": [],
+   "type": "news",
+   "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-e05c5016c9",
    "orgs": [
     "anthropic"
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-18T18:43:12Z",
-   "score": 57,
+   "score": 53,
    "sources": [
     "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
    ],
@@ -734,18 +634,57 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-75a9bf7d06",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.58,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-18T19:18:01Z",
+   "score": 52,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+   ],
+   "title": "GitHub Copilot models deprecated on December 18, 2026",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-84eb93d9c7",
    "orgs": [
     "openai"
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.75
    },
    "published": "2026-12-18T17:09:32Z",
-   "score": 56,
+   "score": 52,
    "sources": [
     "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
    ],
@@ -778,12 +717,12 @@
    ],
    "parts": {
     "fit": 0.58,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-18T20:26:37Z",
-   "score": 55,
+   "score": 51,
    "sources": [
     "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
    ],
@@ -810,291 +749,29 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-7937d54a3b",
+   "id": "s-82e2ef08ec",
    "orgs": [
     "openai"
    ],
    "parts": {
-    "fit": 0.67,
-    "fresh": 0.58,
+    "fit": 1.0,
+    "fresh": 0.25,
     "heat": 0.0,
     "trust": 0.95
    },
-   "published": "2026-12-18T11:30:00Z",
-   "score": 54,
-   "sources": [
-    "https://openai.com/index/human-oversight-of-ai-research"
-   ],
-   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-   "topics": [
-    "agents",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://openai.com/index/human-oversight-of-ai-research"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-e8a3a402c6",
-   "orgs": [
-    "aws"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-18T19:10:24Z",
-   "score": 54,
-   "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
-   ],
-   "title": "Introducing GLM 5.4 on Amazon Bedrock",
-   "topics": [
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-3d7ea05cc5",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-18T20:26:37Z",
-   "score": 52,
-   "sources": [
-    "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-   ],
-   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
-   "topics": [
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-304640e1e3",
-   "orgs": [
-    "meta"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-18T18:57:04Z",
-   "score": 51,
-   "sources": [
-    "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
-   ],
-   "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
-   "topics": [
-    "models",
-    "media"
-   ],
-   "type": "news",
-   "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-3d084c0d77",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.58,
-    "fresh": 0.67,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-18T15:54:59Z",
-   "score": 51,
-   "sources": [
-    "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
-   ],
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
-   "topics": [
-    "agents",
-    "models",
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-1d8802d127",
-   "orgs": [
-    "arstechnica"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-18T21:59:31Z",
+   "published": "2026-12-18T00:00:00Z",
    "score": 50,
    "sources": [
-    "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
+    "https://openai.com/business/customer-stories/abundance-wealth-counselors"
    ],
-   "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+   "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
    "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-7e95224e1d",
-   "orgs": [
-    "theverge"
-   ],
-   "parts": {
-    "fit": 0.92,
-    "fresh": 0.58,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-18T13:00:03Z",
-   "score": 50,
-   "sources": [
-    "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
-   ],
-   "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-   "topics": [
-    "agents",
     "models",
+    "coding",
     "rag"
    ],
    "type": "news",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "hn_points": 0,
-   "id": "s-a6eef6c901",
-   "orgs": [
-    "openai"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-18T17:09:18Z",
-   "score": 50,
-   "sources": [
-    "https://github.com/openai/openai-python/releases/tag/v3.74.0",
-    "https://github.com/openai/openai-python/releases/tag/v3.74.1"
-   ],
-   "title": "v3.74.0",
-   "topics": [],
-   "type": "news",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0"
+   "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
   },
   {
    "channels": [
@@ -1108,12 +785,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-18T18:06:25Z",
-   "score": 45,
+   "score": 40,
    "sources": [
     "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
    ],
@@ -1124,33 +801,6 @@
    ],
    "type": "news",
    "url": "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-dee5254195",
-   "orgs": [
-    "meta"
-   ],
-   "parts": {
-    "fit": 0.17,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-18T21:55:35Z",
-   "score": 41,
-   "sources": [
-    "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
-   ],
-   "title": "Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service",
-   "topics": [
-    "media",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
   },
   {
    "channels": [
