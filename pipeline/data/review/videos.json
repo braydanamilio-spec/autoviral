@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:59:18Z",
+ "updated": "2026-12-19T01:59:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18565,6 +18565,35 @@
     ]
    },
    "updated": "2026-12-19T01:53:30Z"
+  },
+  {
+   "id": "ai-learning-plan.ja.v3",
+   "slug": "ai-learning-plan",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "1日15分でAIを学ぶ？",
+   "stage": "draft_silent",
+   "script_sha": "4bfe09bddfe95881",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50428732235,
+    "since": "2026-12-19T01:59:42Z",
+    "sig": "c3a3987b05378bc8",
+    "sig_parts": {
+     "script": "4bfe09bddfe95881",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "4bfe09bddfe95881",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-19T01:59:42Z"
+    ]
+   },
+   "updated": "2026-12-19T01:59:42Z"
   }
  ]
 }
