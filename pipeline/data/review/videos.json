@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:19:43Z",
+ "updated": "2026-12-19T15:23:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16517,20 +16517,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "L'IA a écrit un avis : peut-on le publier ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "cb012cd367a95c90",
-   "run_id": "50176649960",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176649960",
+   "run_id": 50503443987,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503443987",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-19T15:23:50Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.86,
+      "pacing": 0.882
+     }
     }
-   }
+   },
+   "voiced_sha": "cb012cd367a95c90",
+   "voiced_at": "2026-12-19T15:23:50Z"
   },
   {
    "id": "ai-meeting-notes.pt-BR.v3",
