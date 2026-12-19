@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:04:06Z",
+ "updated": "2026-12-19T20:04:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16928,7 +16928,7 @@
     "fails": 1,
     "updated": "2026-12-18T01:04:10Z"
    },
-   "updated": "2026-12-19T20:04:06Z",
+   "updated": "2026-12-19T20:04:49Z",
    "qc": {
     "draft": {
      "total": 58.5,
@@ -16960,7 +16960,17 @@
    "run_id": 50529133268,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50529133268",
    "voiced_sha": "a8f1e543f8869b67",
-   "voiced_at": "2026-12-19T20:04:06Z"
+   "voiced_at": "2026-12-19T20:04:06Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-fact-check.fr",
+    "url": "/fr/guides/verifier-n-importe-quelle-reponse-d-ia-en/",
+    "words": 2200,
+    "links_ok": 1,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-19T20:04:49Z"
+   }
   },
   {
    "id": "ai-fact-check.es",
