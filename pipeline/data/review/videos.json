@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:04:49Z",
+ "updated": "2026-12-19T20:12:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17272,7 +17272,7 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Aprenda IA em 30 dias: um plano para iniciantes, 15 minutos por dia",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0417eed7f6d70b1d",
    "pipe": {
     "voiced": [],
@@ -17297,7 +17297,7 @@
     "fails": 1,
     "updated": "2026-12-18T01:51:51Z"
    },
-   "updated": "2026-12-18T01:51:51Z",
+   "updated": "2026-12-19T20:12:18Z",
    "qc": {
     "draft": {
      "total": 63.1,
@@ -17305,8 +17305,31 @@
      "pacing": 4.59,
      "run_id": "50199916551",
      "updated": "2026-12-18T01:51:35Z"
+    },
+    "post": {
+     "score": 97.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.933,
+      "pacing": 0.927
+     }
     }
-   }
+   },
+   "run_id": 50529146971,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50529146971",
+   "voiced_sha": "0417eed7f6d70b1d",
+   "voiced_at": "2026-12-19T20:12:18Z"
   },
   {
    "id": "ai-for-excel.id.v3",
