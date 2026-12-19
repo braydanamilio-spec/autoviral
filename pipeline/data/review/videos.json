@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:14:55Z",
+ "updated": "2026-12-19T15:19:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16405,20 +16405,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "3 từ AI hay bị nhầm",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8656d8c3f68272d9",
-   "run_id": "50074162287",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50074162287",
+   "run_id": 50503429816,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503429816",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-17T14:23:31Z",
-   "updated": "2026-12-17T14:23:31Z",
+   "updated": "2026-12-19T15:19:43Z",
    "qc": {
     "pre": {
      "score": 94.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.971,
+      "pacing": 0.864
+     }
     }
-   }
+   },
+   "voiced_sha": "8656d8c3f68272d9",
+   "voiced_at": "2026-12-19T15:19:43Z"
   },
   {
    "id": "ai-email-writer.fr.v3",
