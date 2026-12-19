@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:16:37Z",
+ "updated": "2026-12-19T01:17:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17990,6 +17990,33 @@
     "alert": false
    },
    "updated": "2026-12-19T01:11:33Z"
+  },
+  {
+   "id": "automation-basics.vi",
+   "slug": "automation-basics",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Tự động hóa một việc nhàm chán, an toàn",
+   "stage": "draft_silent",
+   "script_sha": "0a089f4fd8718fe6",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50424194927,
+    "since": "2026-12-19T01:17:34Z",
+    "sig": "65ba423bf9dda927",
+    "sig_parts": {
+     "script": "0a089f4fd8718fe6",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0a089f4fd8718fe6",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T01:17:34Z"
   }
  ]
 }
