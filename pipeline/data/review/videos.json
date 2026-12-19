@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T02:05:46Z",
+ "updated": "2026-12-19T02:11:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17450,22 +17450,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "AI nói chắc: nó có đúng không?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9b2073bbb40aecef",
-   "run_id": "50308818792",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308818792",
+   "run_id": "50428749407",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50428749407",
    "artifact": "videos-ai-fact-check",
    "drafted_at": "2026-12-18T13:54:01Z",
-   "updated": "2026-12-19T01:59:53Z",
+   "updated": "2026-12-19T02:11:03Z",
    "qc": {
     "pre": {
      "score": 93.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 90.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.874,
+      "pacing": 0.693
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50428749407,
     "since": "2026-12-19T01:59:53Z",
@@ -17477,12 +17496,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "9b2073bbb40aecef",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-19T01:59:53Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 90.7
+    },
+    "stored": false,
+    "store_since": "2026-12-19T02:11:03Z",
+    "updated": "2026-12-19T02:11:03Z"
+   },
+   "voiced_sha": "9b2073bbb40aecef",
+   "voiced_at": "2026-12-19T02:11:03Z"
   },
   {
    "id": "ai-summarize-pdf.pt-BR.v3",
