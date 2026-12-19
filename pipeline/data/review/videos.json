@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:27:58Z",
+ "updated": "2026-12-19T15:28:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16609,20 +16609,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "Video thật hay giả? Kiểm tra nguồn trước",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "738177498d15ca1c",
-   "run_id": "50176696701",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176696701",
+   "run_id": 50503472076,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503472076",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-19T15:28:01Z",
    "qc": {
     "pre": {
      "score": 94.5,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 91.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.84,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.851,
+      "pacing": 0.75
+     }
     }
-   }
+   },
+   "voiced_sha": "738177498d15ca1c",
+   "voiced_at": "2026-12-19T15:28:01Z"
   },
   {
    "id": "claude-md-memory.pt-BR.v3",
