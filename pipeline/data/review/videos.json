@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:40:54Z",
+ "updated": "2026-12-19T01:41:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18143,6 +18143,35 @@
     "alert": false
    },
    "updated": "2026-12-19T01:29:22Z"
+  },
+  {
+   "id": "ai-email-writer.id.v3",
+   "slug": "ai-email-writer",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Email dari AI: langsung kirim?",
+   "stage": "draft_silent",
+   "script_sha": "c7adcca747f9cbbf",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50426839398,
+    "since": "2026-12-19T01:41:19Z",
+    "sig": "8b5a360e504d479d",
+    "sig_parts": {
+     "script": "c7adcca747f9cbbf",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c7adcca747f9cbbf",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-19T01:41:19Z"
+    ]
+   },
+   "updated": "2026-12-19T01:41:19Z"
   }
  ]
 }
