@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:33:19Z",
+ "updated": "2026-12-19T00:33:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16815,13 +16815,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Learn AI in 30 days: a beginner plan, 15 minutes a day",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "60f64103e3f00f3d",
    "pipe": {
     "voiced": [
      "2026-12-19T00:04:32Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50415227040,
     "since": "2026-12-19T00:04:32Z",
@@ -16837,12 +16837,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.7
+     "draft": 96.7,
+     "post": 90.5
     },
     "fails": 0,
-    "updated": "2026-12-18T01:45:48Z"
+    "updated": "2026-12-19T00:33:22Z",
+    "stored": true
    },
-   "updated": "2026-12-19T00:04:32Z",
+   "updated": "2026-12-19T00:33:22Z",
    "qc": {
     "draft": {
      "total": 66.3,
@@ -16850,8 +16852,32 @@
      "pacing": 7.64,
      "run_id": "50199019809",
      "updated": "2026-12-18T01:40:28Z"
+    },
+    "post": {
+     "score": 90.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.998,
+      "loudness": 0.947,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.798,
+      "pacing": 0.877
+     }
     }
-   }
+   },
+   "voiced_sha": "60f64103e3f00f3d",
+   "voiced_at": "2026-12-19T00:33:22Z",
+   "run_id": "50415227040",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50415227040",
+   "artifact": "long-ai-learning-plan-en"
   },
   {
    "id": "ai-learning-plan.pt-BR",
