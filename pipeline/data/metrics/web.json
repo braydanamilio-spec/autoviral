@@ -87,11 +87,11 @@
   },
   {
    "d": "2026-12-19",
-   "views": 1540,
-   "visits": 1540
+   "views": 1620,
+   "visits": 1620
   }
  ],
- "generated_at": "2026-12-19T10:13:48Z",
+ "generated_at": "2026-12-19T12:06:22Z",
  "hourly_48h": [
   {
    "t": "2026-12-17T12:00:00Z",
@@ -217,10 +217,15 @@
    "t": "2026-12-19T08:00:00Z",
    "views": 485,
    "visits": 485
+  },
+  {
+   "t": "2026-12-19T12:00:00Z",
+   "views": 65,
+   "visits": 65
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-19T10:13:48Z",
+ "last_ok_at": "2026-12-19T12:06:22Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
@@ -229,7 +234,7 @@
   "fcp_ms": 288,
   "inp_ms": 48,
   "lcp_ms": 320,
-  "samples": 92080,
+  "samples": 92170,
   "ttfb_ms": 125
  },
  "windows": {
@@ -237,23 +242,23 @@
    "browsers": [
     {
      "name": "Chrome",
-     "views": 16300,
-     "visits": 16250
+     "views": 15970,
+     "visits": 15920
     },
     {
      "name": "Safari",
-     "views": 4960,
-     "visits": 4960
+     "views": 4560,
+     "visits": 4560
     },
     {
      "name": "ChromeMobile",
-     "views": 4410,
-     "visits": 4400
+     "views": 4110,
+     "visits": 4110
     },
     {
      "name": "ChromeDerivative",
-     "views": 680,
-     "visits": 260
+     "views": 670,
+     "visits": 250
     },
     {
      "name": "Unknown",
@@ -269,13 +274,13 @@
    "countries": [
     {
      "name": "US",
-     "views": 25790,
-     "visits": 25790
+     "views": 24780,
+     "visits": 24780
     },
     {
      "name": "VN",
-     "views": 510,
-     "visits": 30
+     "views": 490,
+     "visits": 20
     },
     {
      "name": "CN",
@@ -286,11 +291,6 @@
      "name": "CA",
      "views": 30,
      "visits": 30
-    },
-    {
-     "name": "NL",
-     "views": 10,
-     "visits": 10
     },
     {
      "name": "AR",
@@ -306,30 +306,30 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 22090,
-     "visits": 21620
+     "views": 21350,
+     "visits": 20880
     },
     {
      "name": "mobile",
-     "views": 4460,
-     "visits": 4450
+     "views": 4160,
+     "visits": 4160
     }
    ],
    "os": [
     {
      "name": "Windows",
-     "views": 12070,
-     "visits": 12050
+     "views": 12120,
+     "visits": 12100
     },
     {
      "name": "MacOSX",
-     "views": 9800,
-     "visits": 9350
+     "views": 9030,
+     "visits": 8580
     },
     {
      "name": "Android",
-     "views": 4400,
-     "visits": 4390
+     "views": 4100,
+     "visits": 4100
     },
     {
      "name": "Unknown",
@@ -337,56 +337,56 @@
      "visits": 150
     },
     {
-     "name": "Linux",
-     "views": 70,
-     "visits": 70
-    },
-    {
      "name": "iOS",
      "views": 60,
      "visits": 60
+    },
+    {
+     "name": "Linux",
+     "views": 50,
+     "visits": 50
     }
    ],
    "pages": [
     {
      "path": "/",
-     "views": 1050,
-     "visits": 1010
+     "views": 930,
+     "visits": 890
     },
     {
      "path": "/apps/image-compressor/",
-     "views": 1040,
-     "visits": 1040
+     "views": 910,
+     "visits": 910
     },
     {
      "path": "/ar/apps/",
-     "views": 950,
-     "visits": 950
-    },
-    {
-     "path": "/apps/",
-     "views": 870,
-     "visits": 850
+     "views": 890,
+     "visits": 890
     },
     {
      "path": "/ar/",
-     "views": 860,
-     "visits": 860
+     "views": 790,
+     "visits": 790
     },
     {
      "path": "/apps/speech-to-text/",
-     "views": 820,
-     "visits": 820
+     "views": 780,
+     "visits": 780
+    },
+    {
+     "path": "/apps/",
+     "views": 750,
+     "visits": 730
     },
     {
      "path": "/vi/guides/ai-agent-la-gi/",
-     "views": 770,
-     "visits": 770
+     "views": 720,
+     "visits": 720
     },
     {
      "path": "/vi/resources/cheat-sheet-claude-code/",
-     "views": 740,
-     "visits": 740
+     "views": 620,
+     "visits": 620
     },
     {
      "path": "/vi/apps/subtitle-studio/",
@@ -399,19 +399,14 @@
      "visits": 170
     },
     {
-     "path": "/apps/ai-token-counter/",
-     "views": 160,
-     "visits": 160
-    },
-    {
      "path": "/vi/guides/",
      "views": 160,
      "visits": 150
     },
     {
-     "path": "/vi/",
+     "path": "/apps/ai-token-counter/",
      "views": 160,
-     "visits": 150
+     "visits": 160
     },
     {
      "path": "/ar/apps/pdf-toolkit/",
@@ -419,9 +414,14 @@
      "visits": 160
     },
     {
-     "path": "/guides/ai-agents-explained/",
+     "path": "/vi/",
      "views": 150,
-     "visits": 150
+     "visits": 140
+    },
+    {
+     "path": "/resources/claude-code-cheat-sheet/",
+     "views": 140,
+     "visits": 140
     },
     {
      "path": "/ar/apps/ai-token-counter/",
@@ -434,14 +434,9 @@
      "visits": 140
     },
     {
-     "path": "/resources/claude-code-cheat-sheet/",
+     "path": "/guides/ai-agents-explained/",
      "views": 140,
      "visits": 140
-    },
-    {
-     "path": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
-     "views": 130,
-     "visits": 130
     },
     {
      "path": "/ar/resources/waraqat-ghish-claude-code/",
@@ -449,9 +444,14 @@
      "visits": 130
     },
     {
-     "path": "/vi/apps/",
+     "path": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
      "views": 130,
-     "visits": 110
+     "visits": 130
+    },
+    {
+     "path": "/vi/apps/",
+     "views": 120,
+     "visits": 100
     },
     {
      "path": "/apps/prompt-diff/",
@@ -459,26 +459,26 @@
      "visits": 110
     },
     {
-     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
+     "path": "/apps/prompt-library/",
      "views": 100,
      "visits": 100
     },
     {
      "path": "/vi/apps/qr-code/",
-     "views": 100,
-     "visits": 100
+     "views": 90,
+     "visits": 90
     },
     {
-     "path": "/apps/prompt-library/",
-     "views": 100,
-     "visits": 100
+     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
+     "views": 90,
+     "visits": 90
     }
    ],
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 25040,
-     "visits": 25040
+     "views": 24010,
+     "visits": 24010
     },
     {
      "name": "www.google.com",
@@ -487,7 +487,7 @@
     },
     {
      "name": "aistepguide.com",
-     "views": 480,
+     "views": 470,
      "visits": 0
     },
     {
@@ -496,15 +496,15 @@
      "visits": 30
     }
    ],
-   "views": 29850,
-   "visits": 28670
+   "views": 29930,
+   "visits": 28750
   },
   "28": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 25750,
-     "visits": 25560
+     "views": 25810,
+     "visits": 25620
     },
     {
      "name": "Safari",
@@ -513,8 +513,8 @@
     },
     {
      "name": "ChromeMobile",
-     "views": 10980,
-     "visits": 9640
+     "views": 11010,
+     "visits": 9670
     },
     {
      "name": "ChromeDerivative",
@@ -540,8 +540,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 55500,
-     "visits": 55500
+     "views": 55590,
+     "visits": 55590
     },
     {
      "name": "VN",
@@ -592,30 +592,30 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 49780,
-     "visits": 46640
+     "views": 49840,
+     "visits": 46700
     },
     {
      "name": "mobile",
-     "views": 11120,
-     "visits": 9780
+     "views": 11150,
+     "visits": 9810
     }
    ],
    "os": [
     {
      "name": "MacOSX",
-     "views": 33410,
-     "visits": 30310
+     "views": 33420,
+     "visits": 30320
     },
     {
      "name": "Windows",
-     "views": 16100,
-     "visits": 16060
+     "views": 16150,
+     "visits": 16110
     },
     {
      "name": "Android",
-     "views": 10970,
-     "visits": 9630
+     "views": 11000,
+     "visits": 9660
     },
     {
      "name": "Unknown",
@@ -641,8 +641,8 @@
     },
     {
      "path": "/ar/apps/",
-     "views": 1690,
-     "visits": 1690
+     "views": 1700,
+     "visits": 1700
     },
     {
      "path": "/apps/image-compressor/",
@@ -651,8 +651,8 @@
     },
     {
      "path": "/apps/",
-     "views": 1570,
-     "visits": 1510
+     "views": 1580,
+     "visits": 1520
     },
     {
      "path": "/ar/",
@@ -661,8 +661,8 @@
     },
     {
      "path": "/vi/guides/ai-agent-la-gi/",
-     "views": 1490,
-     "visits": 1480
+     "views": 1500,
+     "visits": 1490
     },
     {
      "path": "/apps/speech-to-text/",
@@ -671,8 +671,8 @@
     },
     {
      "path": "/vi/resources/cheat-sheet-claude-code/",
-     "views": 1340,
-     "visits": 1340
+     "views": 1350,
+     "visits": 1350
     },
     {
      "path": "/vi/",
@@ -690,14 +690,14 @@
      "visits": 740
     },
     {
-     "path": "/apps/ai-token-counter/",
-     "views": 690,
-     "visits": 680
-    },
-    {
      "path": "/vi/guides/",
      "views": 690,
      "visits": 670
+    },
+    {
+     "path": "/apps/ai-token-counter/",
+     "views": 690,
+     "visits": 680
     },
     {
      "path": "/vi/apps/subtitle-studio/",
@@ -763,8 +763,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 55390,
-     "visits": 55390
+     "views": 55480,
+     "visits": 55480
     },
     {
      "name": "aistepguide.com",
@@ -782,15 +782,15 @@
      "visits": 30
     }
    ],
-   "views": 60900,
-   "visits": 56420
+   "views": 60980,
+   "visits": 56500
   },
   "90": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 25750,
-     "visits": 25560
+     "views": 25810,
+     "visits": 25620
     },
     {
      "name": "Safari",
@@ -799,8 +799,8 @@
     },
     {
      "name": "ChromeMobile",
-     "views": 10980,
-     "visits": 9640
+     "views": 11010,
+     "visits": 9670
     },
     {
      "name": "ChromeDerivative",
@@ -826,8 +826,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 55500,
-     "visits": 55500
+     "views": 55590,
+     "visits": 55590
     },
     {
      "name": "VN",
@@ -878,30 +878,30 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 49780,
-     "visits": 46640
+     "views": 49840,
+     "visits": 46700
     },
     {
      "name": "mobile",
-     "views": 11120,
-     "visits": 9780
+     "views": 11150,
+     "visits": 9810
     }
    ],
    "os": [
     {
      "name": "MacOSX",
-     "views": 33410,
-     "visits": 30310
+     "views": 33420,
+     "visits": 30320
     },
     {
      "name": "Windows",
-     "views": 16100,
-     "visits": 16060
+     "views": 16150,
+     "visits": 16110
     },
     {
      "name": "Android",
-     "views": 10970,
-     "visits": 9630
+     "views": 11000,
+     "visits": 9660
     },
     {
      "name": "Unknown",
@@ -927,8 +927,8 @@
     },
     {
      "path": "/ar/apps/",
-     "views": 1690,
-     "visits": 1690
+     "views": 1700,
+     "visits": 1700
     },
     {
      "path": "/apps/image-compressor/",
@@ -937,8 +937,8 @@
     },
     {
      "path": "/apps/",
-     "views": 1570,
-     "visits": 1510
+     "views": 1580,
+     "visits": 1520
     },
     {
      "path": "/ar/",
@@ -947,8 +947,8 @@
     },
     {
      "path": "/vi/guides/ai-agent-la-gi/",
-     "views": 1490,
-     "visits": 1480
+     "views": 1500,
+     "visits": 1490
     },
     {
      "path": "/apps/speech-to-text/",
@@ -957,8 +957,8 @@
     },
     {
      "path": "/vi/resources/cheat-sheet-claude-code/",
-     "views": 1340,
-     "visits": 1340
+     "views": 1350,
+     "visits": 1350
     },
     {
      "path": "/vi/",
@@ -1041,16 +1041,16 @@
      "visits": 170
     },
     {
-     "path": "/hi/guides/ai-agents-kya-hain/",
+     "path": "/guides/ai-hallucinations-explained/",
      "views": 230,
-     "visits": 200
+     "visits": 230
     }
    ],
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 55390,
-     "visits": 55390
+     "views": 55480,
+     "visits": 55480
     },
     {
      "name": "aistepguide.com",
@@ -1068,8 +1068,8 @@
      "visits": 30
     }
    ],
-   "views": 60900,
-   "visits": 56420
+   "views": 60980,
+   "visits": 56500
   }
  }
 }
