@@ -1,6 +1,6 @@
 {
  "dry_run": true,
- "generated": "2026-12-19T09:37:16Z",
+ "generated": "2026-12-19T15:10:01Z",
  "start": "2026-12-20",
  "days": 7,
  "ceiling_per_day": 36,
@@ -8,20 +8,20 @@
   "vi": {
    "approved_long": 11,
    "approved_short": 9,
-   "waiting_owner": 28,
+   "waiting_owner": 31,
    "days_of_long": 11,
    "days_of_short": 3
   },
   "en": {
    "approved_long": 13,
    "approved_short": 8,
-   "waiting_owner": 23,
+   "waiting_owner": 24,
    "days_of_long": 13,
    "days_of_short": 2
   },
   "pt-BR": {
    "approved_long": 10,
-   "approved_short": 13,
+   "approved_short": 14,
    "waiting_owner": 34,
    "days_of_long": 10,
    "days_of_short": 4
@@ -35,7 +35,7 @@
   },
   "fr": {
    "approved_long": 9,
-   "approved_short": 16,
+   "approved_short": 17,
    "waiting_owner": 33,
    "days_of_long": 9,
    "days_of_short": 5
@@ -2139,8 +2139,8 @@
    "channel": "pt-BR",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-bias-basics.pt-BR.v3",
+   "status": "approved",
    "publish_at": "2026-12-24T16:00:00-03:00",
    "fb_publish_at": "2026-12-24T17:30:00-03:00",
    "route": "grabcast",
@@ -2523,8 +2523,8 @@
    "channel": "fr",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "voice-clone-scams.fr.v3",
+   "status": "approved",
    "publish_at": "2026-12-25T16:20:00+01:00",
    "fb_publish_at": "2026-12-25T17:50:00+01:00",
    "route": "grabcast",
