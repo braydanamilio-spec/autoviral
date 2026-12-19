@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T09:56:24Z",
+ "updated": "2026-12-19T13:17:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18844,6 +18844,90 @@
       "visual": 0.871,
       "pacing": 1.0
      }
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.vi.v3",
+   "slug": "ai-small-business",
+   "lang": "vi",
+   "kind": "short",
+   "title": "AI viết đánh giá: đăng được không?",
+   "stage": "draft_silent",
+   "script_sha": "16bbf064dc32bc6f",
+   "run_id": "50491686227",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491686227",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-19T13:17:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-bias-basics.vi.v3",
+   "slug": "ai-bias-basics",
+   "lang": "vi",
+   "kind": "short",
+   "title": "AI có trung lập không?",
+   "stage": "draft_silent",
+   "script_sha": "7aba574376c3c028",
+   "run_id": "50491699145",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491699145",
+   "artifact": "videos-ai-bias-basics",
+   "drafted_at": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-19T13:17:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.6,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-glossary.en.v3",
+   "slug": "ai-glossary",
+   "lang": "en",
+   "kind": "short",
+   "title": "3 AI words people mix up",
+   "stage": "draft_silent",
+   "script_sha": "3691061ba26c2dbd",
+   "run_id": "50491712590",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491712590",
+   "artifact": "videos-ai-glossary",
+   "drafted_at": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-19T13:17:27Z",
+   "qc": {
+    "pre": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "automation-basics.vi.v3",
+   "slug": "automation-basics",
+   "lang": "vi",
+   "kind": "short",
+   "title": "Tự động hóa một việc, an toàn",
+   "stage": "draft_silent",
+   "script_sha": "1c268d7ae7e2829d",
+   "run_id": "50491725577",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491725577",
+   "artifact": "videos-automation-basics",
+   "drafted_at": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-19T13:17:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.5,
+     "pass": true,
+     "critical": 0
     }
    }
   }
