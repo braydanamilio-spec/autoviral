@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:41:19Z",
+ "updated": "2026-12-19T01:41:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18172,6 +18172,35 @@
     ]
    },
    "updated": "2026-12-19T01:41:19Z"
+  },
+  {
+   "id": "ai-email-writer.hi.v3",
+   "slug": "ai-email-writer",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI ने ईमेल लिखा: भेजें?",
+   "stage": "draft_silent",
+   "script_sha": "b22ab50d755000e5",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50426858049,
+    "since": "2026-12-19T01:41:29Z",
+    "sig": "5f74e457d154058b",
+    "sig_parts": {
+     "script": "b22ab50d755000e5",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b22ab50d755000e5",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-19T01:41:29Z"
+    ]
+   },
+   "updated": "2026-12-19T01:41:29Z"
   }
  ]
 }
