@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:47:14Z",
+ "updated": "2026-12-19T00:49:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17608,7 +17608,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-19T00:35:00Z"
+   "updated": "2026-12-19T00:35:00Z",
+   "qc": {
+    "draft": {
+     "total": 63.3,
+     "visual": 23.01,
+     "pacing": 8.0,
+     "run_id": "50419082448",
+     "updated": "2026-12-19T00:49:29Z"
+    }
+   }
   },
   {
    "id": "ai-learning-plan.ja",
