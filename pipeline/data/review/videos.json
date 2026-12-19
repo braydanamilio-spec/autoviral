@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:59:16Z",
+ "updated": "2026-12-19T01:59:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18481,10 +18481,10 @@
    "lang": "id.v3",
    "kind": "short",
    "title": "Belajar AI 15 menit sehari?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "2037b0480afb5bcc",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50428096923,
     "since": "2026-12-19T01:53:19Z",
@@ -18496,13 +18496,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "2037b0480afb5bcc",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-19T01:53:19Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 97.2
+    },
+    "stored": false,
+    "store_since": "2026-12-19T01:59:18Z",
+    "updated": "2026-12-19T01:59:18Z"
    },
-   "updated": "2026-12-19T01:53:19Z"
+   "updated": "2026-12-19T01:59:18Z",
+   "voiced_sha": "2037b0480afb5bcc",
+   "voiced_at": "2026-12-19T01:59:18Z",
+   "run_id": "50428096923",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50428096923",
+   "artifact": "videos-ai-learning-plan",
+   "qc": {
+    "post": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.991,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.995,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.957,
+      "pacing": 0.943
+     }
+    }
+   }
   },
   {
    "id": "ai-learning-plan.hi.v3",
