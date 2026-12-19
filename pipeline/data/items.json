@@ -2,6 +2,59 @@
  "items": [
   {
    "category": "community",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "hn": {
+    "comments": 25,
+    "id": 50970379,
+    "points": 125
+   },
+   "id": "5256f14cbe6d",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-19T21:29:21Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Cancel Claude and Keep AI Research Open",
+   "url": "https://dumpclaude.com/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "id": "cb963857f55b",
+   "lang": "en",
+   "org": "ollama",
+   "published": "2026-12-19T21:04:12Z",
+   "source": "ollama",
+   "summary": "What's Changed mlxrunner: draft the next block behind a lone verification by @jaingaurav in #20590 mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in #20649 cmd: skip opening a browser for signin on headless Linux by @BruceMacD in #20662 mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in #20661 llama.cpp: version bump b13494 by @p",
+   "title": "v0.40.25",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "id": "b19e89c58f4a",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-19T20:43:28Z",
+   "source": "techcrunch-ai",
+   "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
+   "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+   "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "id": "74c849b644e7",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-19T20:05:57Z",
+   "source": "techcrunch-ai",
+   "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
+   "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+   "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-19T19:15:23Z",
    "hn": {
     "comments": 0,
@@ -35,7 +88,7 @@
    "hn": {
     "comments": 0,
     "id": 50967788,
-    "points": 10
+    "points": 50
    },
    "id": "da2de73c4a35",
    "lang": "en",
@@ -79,9 +132,9 @@
    "category": "community",
    "first_seen": "2026-12-19T19:15:23Z",
    "hn": {
-    "comments": 250,
+    "comments": 375,
     "id": 50966598,
-    "points": 825
+    "points": 1450
    },
    "id": "338a9b92c5d4",
    "lang": "en",
@@ -91,6 +144,23 @@
    "summary": "",
    "title": "MIT + NO CLAUDE License (MITNC-1.0)",
    "url": "https://github.com/the-shop/mitnc"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "hn": {
+    "comments": 0,
+    "id": 50966500,
+    "points": 30
+   },
+   "id": "c0321ced41eb",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-19T16:08:32Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Linux in the Land of LLMs [video]",
+   "url": "https://www.youtube.com/watch?v=YGoV73qx12c"
   },
   {
    "category": "media",
@@ -108,9 +178,9 @@
    "category": "community",
    "first_seen": "2026-12-19T15:35:00Z",
    "hn": {
-    "comments": 450,
+    "comments": 625,
     "id": 50965083,
-    "points": 1125
+    "points": 1700
    },
    "id": "0d17fa5693ee",
    "lang": "en",
@@ -308,9 +378,9 @@
    "category": "community",
    "first_seen": "2026-12-19T04:46:32Z",
    "hn": {
-    "comments": 700,
+    "comments": 750,
     "id": 50960304,
-    "points": 650
+    "points": 725
    },
    "id": "ced468cfbc44",
    "lang": "en",
@@ -320,6 +390,18 @@
    "summary": "",
    "title": "Expanding our safeguards on AI research",
    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "id": "a50d82b5dad4",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-19T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Muse Glimmer 1.5 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway"
   },
   {
    "category": "media",
@@ -2185,6 +2267,18 @@
    "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remai",
    "title": "Scaling Laws for Speech-Only Language Models",
    "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-19T22:28:41Z",
+   "id": "a7be3a841500",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-18T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Kling 4.5 Preview now available on AI Gateway",
+   "url": "https://vercel.com/changelog/kling-4-5-preview-now-available-on-ai-gateway"
   },
   {
    "category": "official_blog",
@@ -10732,71 +10826,6 @@
    "summary": "",
    "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
    "url": "https://math.mit.edu/~drew/erh/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-14T08:11:26Z",
-   "hn": {
-    "comments": 175,
-    "id": 50869724,
-    "points": 550
-   },
-   "id": "3e580cad3f6c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-12T21:18:38Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-13T03:12:40Z",
-   "id": "5abcada5a4a3",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-12T20:50:56Z",
-   "source": "techcrunch-ai",
-   "summary": "The news is ostensibly unrelated to accusations about Mercor's business in China.",
-   "title": "Google may have paused its work with data labeling startup Mercor",
-   "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-13T03:12:40Z",
-   "id": "54d1879590b1",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-12T20:14:56Z",
-   "source": "github-changelog",
-   "summary": "You can now programmatically use decision models in public preview across the Copilot SDK and all clients. The post Decision models in GitHub Copilot appeared first on The GitHub Blog .",
-   "title": "Decision models in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "14f96e9b281a",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-12T20:06:03Z",
-   "source": "producthunt-ai",
-   "summary": "Your cap table, MCP first. Built from the SAFEs you signed. Discussion | Link",
-   "title": "CapTable by Lovie",
-   "url": "https://www.producthunt.com/products/captable-by-lovie"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "c391e333cbff",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-12T19:27:10Z",
-   "source": "producthunt-ai",
-   "summary": "Control AI agents and desktops with your team Discussion | Link",
-   "title": "Aglit AI",
-   "url": "https://www.producthunt.com/products/aglit-ai"
   }
  ]
 }

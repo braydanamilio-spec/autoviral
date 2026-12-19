@@ -34,44 +34,6 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 50,
-   "id": "s-51792dbb71",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.92,
-    "heat": 0.63,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T16:58:16Z",
-   "score": 79,
-   "sources": [
-    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-   ],
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "topics": [
-    "agents",
-    "coding"
-   ],
-   "type": "community",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
    "hn_points": 450,
    "id": "s-3aeade938f",
    "orgs": [
@@ -112,19 +74,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 825,
+   "hn_points": 1450,
    "id": "s-d608a5b048",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.75,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-19T16:14:51Z",
-   "score": 78,
+   "score": 76,
    "sources": [
     "https://github.com/the-shop/mitnc"
    ],
@@ -134,6 +96,81 @@
    ],
    "type": "community",
    "url": "https://github.com/the-shop/mitnc"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 50,
+   "id": "s-51792dbb71",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.75,
+    "heat": 0.63,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T16:58:16Z",
+   "score": 75,
+   "sources": [
+    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+   ],
+   "title": "Google releases an open-source tool that reduces coding agent token usage",
+   "topics": [
+    "agents",
+    "coding"
+   ],
+   "type": "community",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 125,
+   "id": "s-23904829fb",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.92,
+    "heat": 0.79,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T21:29:21Z",
+   "score": 74,
+   "sources": [
+    "https://dumpclaude.com/"
+   ],
+   "title": "Cancel Claude and Keep AI Research Open",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://dumpclaude.com/"
   },
   {
    "channels": [
@@ -241,28 +278,26 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 400,
-   "id": "s-4dd9438ca9",
+   "hn_points": 50,
+   "id": "s-2a0b03d4cf",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 0.97,
+    "fresh": 0.75,
+    "heat": 0.63,
     "trust": 0.6
    },
-   "published": "2026-12-18T19:57:18Z",
-   "score": 64,
+   "published": "2026-12-19T17:41:33Z",
+   "score": 65,
    "sources": [
-    "https://github.com/V3sr/chonk.cpp"
+    "https://www.manifold.security/blog/chicane-open-source-web-decoy"
    ],
-   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-   "topics": [
-    "models"
-   ],
+   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+   "topics": [],
    "type": "community",
-   "url": "https://github.com/V3sr/chonk.cpp"
+   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
   },
   {
    "channels": [
@@ -304,30 +339,6 @@
    ],
    "type": "news",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 1125,
-   "id": "s-c8674f293d",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.25,
-    "fresh": 0.75,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T14:06:24Z",
-   "score": 64,
-   "sources": [
-    "https://twitter.com/mark_k/status/2134189805395120497"
-   ],
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "topics": [],
-   "type": "community",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497"
   },
   {
    "channels": [
@@ -386,41 +397,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 10,
-   "id": "s-2a0b03d4cf",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.39,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T17:41:33Z",
-   "score": 62,
-   "sources": [
-    "https://www.manifold.security/blog/chicane-open-source-web-decoy"
-   ],
-   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-   "topics": [],
-   "type": "community",
-   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 325,
    "id": "s-46a107ca09",
@@ -450,41 +426,28 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
+   "channels": [],
    "draftable": false,
-   "hn_points": 20,
-   "id": "s-a1a197df4e",
+   "hn_points": 1700,
+   "id": "s-c8674f293d",
    "orgs": [
     "hackernews"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.49,
+    "fit": 0.25,
+    "fresh": 0.67,
+    "heat": 1.0,
     "trust": 0.6
    },
-   "published": "2026-12-19T12:36:06Z",
-   "score": 60,
+   "published": "2026-12-19T14:06:24Z",
+   "score": 62,
    "sources": [
-    "https://twitter.com/Jwestrob/status/2133940936669581496"
+    "https://twitter.com/mark_k/status/2134189805395120497"
    ],
-   "title": "Claude Conjectures copies unpublished results, and presents them as its own",
-   "topics": [
-    "models"
-   ],
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "topics": [],
    "type": "community",
-   "url": "https://twitter.com/Jwestrob/status/2133940936669581496"
+   "url": "https://twitter.com/mark_k/status/2134189805395120497"
   },
   {
    "channels": [

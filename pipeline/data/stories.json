@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 43.3,
+   "age_hours": 46.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -52,7 +52,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 122.3,
+   "age_hours": 125.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -95,40 +95,7 @@
    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   },
   {
-   "age_hours": 2.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.92,
-    "hn": 0.63,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T16:58:16Z",
-   "fit_hits": [
-    "release",
-    "open-source",
-    "agent"
-   ],
-   "hn_points": 50,
-   "id": "s-51792dbb71",
-   "items": [
-    "d65ccbe2bb16"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 59,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-  },
-  {
-   "age_hours": 115.3,
+   "age_hours": 118.5,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -169,7 +136,7 @@
    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
-   "age_hours": 35.3,
+   "age_hours": 38.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -206,7 +173,40 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 75.3,
+   "age_hours": 5.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.75,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T16:58:16Z",
+   "fit_hits": [
+    "release",
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 50,
+   "id": "s-51792dbb71",
+   "items": [
+    "d65ccbe2bb16"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 55,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Google releases an open-source tool that reduces coding agent token usage",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+  },
+  {
+   "age_hours": 78.5,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -245,7 +245,7 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 91.3,
+   "age_hours": 94.5,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -282,12 +282,43 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 3.0,
+   "age_hours": 1.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.83,
+    "freshness": 0.92,
+    "hn": 0.79,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T21:29:21Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 125,
+   "id": "s-23904829fb",
+   "items": [
+    "5256f14cbe6d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 52,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Cancel Claude and Keep AI Research Open",
+   "url": "https://dumpclaude.com/"
+  },
+  {
+   "age_hours": 6.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -295,7 +326,7 @@
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 825,
+   "hn_points": 1450,
    "id": "s-d608a5b048",
    "items": [
     "338a9b92c5d4"
@@ -305,7 +336,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 53,
+   "score": 51,
    "sources": [
     "hn-top"
    ],
@@ -313,12 +344,12 @@
    "url": "https://github.com/the-shop/mitnc"
   },
   {
-   "age_hours": 5.2,
+   "age_hours": 8.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.25,
-    "freshness": 0.75,
+    "freshness": 0.67,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -326,7 +357,7 @@
    "fit_hits": [
     "free"
    ],
-   "hn_points": 1125,
+   "hn_points": 1700,
    "id": "s-c8674f293d",
    "items": [
     "0d17fa5693ee"
@@ -336,7 +367,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 50,
+   "score": 47,
    "sources": [
     "hn-top"
    ],
@@ -344,20 +375,20 @@
    "url": "https://twitter.com/mark_k/status/2134189805395120497"
   },
   {
-   "age_hours": 1.6,
+   "age_hours": 4.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.39,
+    "freshness": 0.75,
+    "hn": 0.63,
     "trust": 0.6
    },
    "first_published": "2026-12-19T17:41:33Z",
    "fit_hits": [
     "open-source"
    ],
-   "hn_points": 10,
+   "hn_points": 50,
    "id": "s-2a0b03d4cf",
    "items": [
     "da2de73c4a35"
@@ -367,7 +398,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 46,
+   "score": 45,
    "sources": [
     "hn-top"
    ],
@@ -375,7 +406,7 @@
    "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
   },
   {
-   "age_hours": 139.3,
+   "age_hours": 142.5,
    "breaking": false,
    "components": {
     "corroboration": 0.4,
@@ -412,38 +443,7 @@
    "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 6.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.49,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T12:36:06Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 20,
-   "id": "s-a1a197df4e",
-   "items": [
-    "0d099b0d3cc5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude Conjectures copies unpublished results, and presents them as its own",
-   "url": "https://twitter.com/Jwestrob/status/2133940936669581496"
-  },
-  {
-   "age_hours": 97.3,
+   "age_hours": 100.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -483,38 +483,7 @@
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
   },
   {
-   "age_hours": 23.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.97,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T19:57:18Z",
-   "fit_hits": [
-    "mistral"
-   ],
-   "hn_points": 400,
-   "id": "s-4dd9438ca9",
-   "items": [
-    "9c07ff8232bf"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-   "url": "https://github.com/V3sr/chonk.cpp"
-  },
-  {
-   "age_hours": 27.3,
+   "age_hours": 30.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -547,7 +516,7 @@
    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
   },
   {
-   "age_hours": 67.3,
+   "age_hours": 70.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -581,100 +550,69 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 1.0,
+   "age_hours": 9.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.5
+    "freshness": 0.58,
+    "hn": 0.49,
+    "trust": 0.6
    },
-   "first_published": "2026-12-19T18:15:00Z",
+   "first_published": "2026-12-19T12:36:06Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 0,
-   "id": "s-4cb9ee8b82",
+   "hn_points": 20,
+   "id": "s-a1a197df4e",
    "items": [
-    "a97da74f65eb"
+    "0d099b0d3cc5"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "hackernews"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 39,
    "sources": [
-    "numerama"
+    "hn-top"
    ],
-   "title": "Appel au boycott du mathématicien d’Anthropic, 2,3 millions d’hypothèses en biologie à vérifier, course au « Soleil artificiel » – le récap’ sciences de la semaine",
-   "url": "https://www.numerama.com/sciences/2404365-appel-au-boycott-du-mathematicien-danthropic-23-millions-dhypotheses-en-biologie-a-verifier-course-au-soleil-artificiel-le-recap-sciences-de-la-semaine.html"
+   "title": "Claude Conjectures copies unpublished results, and presents them as its own",
+   "url": "https://twitter.com/Jwestrob/status/2133940936669581496"
   },
   {
-   "age_hours": 2.3,
+   "age_hours": 26.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-19T17:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-c9b4101461",
-   "items": [
-    "775454ef8f1b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Des agents IA ratent leur piratage à cause d’un jeu de donjon, des écrans Samsung et LG laissent traîner de quoi intercepter Netflix, Anna’s Archive annonce sa fermeture : on vous raconte la semaine C",
-   "url": "https://www.numerama.com/cyberguerre/2404737-des-agents-ia-ratent-leur-piratage-a-cause-dun-jeu-de-donjon-des-ecrans-samsung-et-lg-laissent-trainer-de-quoi-intercepter-netflix-annas-archive-annonce-sa-fermeture-on-vous-raconte-la-semaine.html"
-  },
-  {
-   "age_hours": 4.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
+    "freshness": 0.25,
+    "hn": 0.97,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T15:00:00Z",
+   "first_published": "2026-12-18T19:57:18Z",
    "fit_hits": [
-    "agent"
+    "mistral"
    ],
-   "hn_points": 0,
-   "id": "s-e0308b7202",
+   "hn_points": 400,
+   "id": "s-4dd9438ca9",
    "items": [
-    "66d62165d443"
+    "9c07ff8232bf"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "verge-ai"
+    "hn-top"
    ],
-   "title": "The year AI got better, and the backlash got worse",
-   "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review"
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+   "url": "https://github.com/V3sr/chonk.cpp"
   },
   {
-   "age_hours": 74.4,
+   "age_hours": 77.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -707,103 +645,38 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 24.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-18T18:43:12Z",
-   "fit_hits": [
-    "mcp",
-    "claude",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-e05c5016c9",
-   "items": [
-    "d1eb8a50071f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "anthropic"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "anthropic-sdk"
-   ],
-   "title": "v2.23.0",
-   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
-  },
-  {
-   "age_hours": 10.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T09:09:59Z",
-   "fit_hits": [
-    "llama",
-    "mistral"
-   ],
-   "hn_points": 0,
-   "id": "s-f8600e70c7",
-   "items": [
-    "0b43d921b8b2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "ollama"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.25",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25-rc0"
-  },
-  {
-   "age_hours": 5.3,
+   "age_hours": 4.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
+    "freshness": 0.83,
     "hn": 0.0,
-    "trust": 0.6
+    "trust": 0.5
    },
-   "first_published": "2026-12-19T14:00:00Z",
+   "first_published": "2026-12-19T18:15:00Z",
    "fit_hits": [
-    "launch"
+    "claude"
    ],
    "hn_points": 0,
-   "id": "s-7b0b009074",
+   "id": "s-4cb9ee8b82",
    "items": [
-    "887c43a8ef8e"
+    "a97da74f65eb"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
+    "numerama"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "verge-ai"
+    "numerama"
    ],
-   "title": "Of course AI can’t make GTA VI",
-   "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
+   "title": "Appel au boycott du mathématicien d’Anthropic, 2,3 millions d’hypothèses en biologie à vérifier, course au « Soleil artificiel » – le récap’ sciences de la semaine",
+   "url": "https://www.numerama.com/sciences/2404365-appel-au-boycott-du-mathematicien-danthropic-23-millions-dhypotheses-en-biologie-a-verifier-course-au-soleil-artificiel-le-recap-sciences-de-la-semaine.html"
   },
   {
-   "age_hours": 43.3,
+   "age_hours": 46.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -837,7 +710,7 @@
    "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
   },
   {
-   "age_hours": 38.7,
+   "age_hours": 42.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -868,71 +741,7 @@
    "url": "https://www.gr.inc/releases/relic"
   },
   {
-   "age_hours": 22.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-18T20:34:55Z",
-   "fit_hits": [
-    "mcp",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-673d1ec282",
-   "items": [
-    "51c3b6e2802f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "anthropic"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.353",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
-  },
-  {
-   "age_hours": 24.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-18T19:18:01Z",
-   "fit_hits": [
-    "agent",
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-75a9bf7d06",
-   "items": [
-    "82f00a1f3d34"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot models deprecated on December 18, 2026",
-   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-  },
-  {
-   "age_hours": 37.8,
+   "age_hours": 41.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -963,7 +772,7 @@
    "url": "https://github.com/web-casa/divemakeup"
   },
   {
-   "age_hours": 20.2,
+   "age_hours": 23.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -997,36 +806,37 @@
    "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
   },
   {
-   "age_hours": 11.2,
+   "age_hours": 27.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
+    "fit": 0.83,
+    "freshness": 0.25,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.8
    },
-   "first_published": "2026-12-19T08:02:43Z",
+   "first_published": "2026-12-18T18:43:12Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt"
+    "mcp",
+    "claude",
+    "api"
    ],
    "hn_points": 0,
-   "id": "s-f60454028d",
+   "id": "s-e05c5016c9",
    "items": [
-    "99ef4a77e8ad"
+    "d1eb8a50071f"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "anthropic"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "numerama"
+    "anthropic-sdk"
    ],
-   "title": "ChatGPT peut désormais écouter, parler et voir en même temps : avec GPT-Live-1.2, il analyse ce que vous filmez en temps réel et intervient de lui-même",
-   "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html"
+   "title": "v2.23.0",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
   }
  ]
 }
