@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:11:12Z",
+ "updated": "2026-12-19T01:11:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17910,6 +17910,33 @@
     "alert": false
    },
    "updated": "2026-12-19T01:05:06Z"
+  },
+  {
+   "id": "free-vs-paid.pt-BR",
+   "slug": "free-vs-paid",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "IA grátis ou paga: decida sem olhar o preço",
+   "stage": "draft_silent",
+   "script_sha": "401a14558ba629ea",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50423472984,
+    "since": "2026-12-19T01:11:22Z",
+    "sig": "9d9ebf69f5f486ba",
+    "sig_parts": {
+     "script": "401a14558ba629ea",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "401a14558ba629ea",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T01:11:22Z"
   }
  ]
 }
