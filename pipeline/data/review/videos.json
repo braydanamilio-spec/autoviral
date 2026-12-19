@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:47:14Z",
+ "updated": "2026-12-19T01:47:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18297,6 +18297,35 @@
     ]
    },
    "updated": "2026-12-19T01:41:40Z"
+  },
+  {
+   "id": "ai-learning-plan.es.v3",
+   "slug": "ai-learning-plan",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Aprender IA en 15 minutos al día?",
+   "stage": "draft_silent",
+   "script_sha": "8120a7d5d6885a81",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50427482706,
+    "since": "2026-12-19T01:47:25Z",
+    "sig": "a66cef6677d5ccc7",
+    "sig_parts": {
+     "script": "8120a7d5d6885a81",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8120a7d5d6885a81",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-19T01:47:25Z"
+    ]
+   },
+   "updated": "2026-12-19T01:47:25Z"
   }
  ]
 }
