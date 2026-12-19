@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T19:24:02Z",
+ "updated": "2026-12-19T19:33:35Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16651,20 +16651,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "A IA quebrou a sua regra: bilhete ou cadeado?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "87eff75533a8fe89",
-   "run_id": "50176721114",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50176721114",
+   "run_id": 50529118681,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50529118681",
    "artifact": "videos-claude-md-memory",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-17T22:52:25Z",
+   "updated": "2026-12-19T19:33:35Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.946,
+      "pacing": 0.55
+     }
     }
-   }
+   },
+   "voiced_sha": "87eff75533a8fe89",
+   "voiced_at": "2026-12-19T19:33:35Z"
   },
   {
    "id": "ai-for-excel.ja",
