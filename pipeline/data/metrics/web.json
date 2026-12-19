@@ -91,18 +91,8 @@
    "visits": 1670
   }
  ],
- "generated_at": "2026-12-19T20:14:54Z",
+ "generated_at": "2026-12-19T23:02:42Z",
  "hourly_48h": [
-  {
-   "t": "2026-12-17T20:00:00Z",
-   "views": 2,
-   "visits": 2
-  },
-  {
-   "t": "2026-12-17T21:00:00Z",
-   "views": 1,
-   "visits": 1
-  },
   {
    "t": "2026-12-17T23:00:00Z",
    "views": 3,
@@ -220,7 +210,7 @@
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-19T20:14:54Z",
+ "last_ok_at": "2026-12-19T23:02:42Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
@@ -971,14 +961,14 @@
      "visits": 740
     },
     {
-     "path": "/vi/guides/",
-     "views": 690,
-     "visits": 670
-    },
-    {
      "path": "/apps/ai-token-counter/",
      "views": 690,
      "visits": 680
+    },
+    {
+     "path": "/vi/guides/",
+     "views": 690,
+     "visits": 670
     },
     {
      "path": "/vi/apps/subtitle-studio/",
@@ -1036,9 +1026,9 @@
      "visits": 170
     },
     {
-     "path": "/hi/guides/ai-agents-kya-hain/",
+     "path": "/guides/ai-hallucinations-explained/",
      "views": 230,
-     "visits": 200
+     "visits": 230
     }
    ],
    "referrers": [
