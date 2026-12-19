@@ -1,12 +1,72 @@
 {
  "items": [
   {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "6a7c799764e7",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-19T09:47:11Z",
+   "source": "numerama",
+   "summary": "Accusé de publier des démonstrations mathématiques incompréhensibles, Levent Alpöge a présenté ses excuses le 18 décembre. Le chercheur affirme avoir rencontré d’importantes difficultés avec les garde-fous de l’intelligence artificielle de son propre employeur.",
+   "title": "« Il est temps que j’écrive quelque chose de compréhensible » : visé par un appel au boycott, le mathématicien d’Anthropic qui a démontré l’hypothèse de Riemann s’excuse",
+   "url": "https://www.numerama.com/sciences/2404869-il-est-temps-que-jecrive-quelque-chose-de-comprehensible-vise-par-un-appel-au-boycott-le-mathematicien-danthropic-qui-a-demontre-lhypothese-de-riemann-s.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "eff513a3e0cd",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-19T09:00:00Z",
+   "source": "heise-ki",
+   "summary": "Adobe baut einen KI-Schalter ein, Fujifilm warnt vor Hack-Firmware, Timex wirbt mit KI fürs Analoge, Nan Goldin erobert britische Plakatwände.",
+   "title": "KI-Notaus bei Adobe und Fujis Hacker-Bann – die Fotonews der Woche 51/2026",
+   "url": "https://www.heise.de/news/KI-Notaus-bei-Adobe-und-Fujis-Hacker-Bann-die-Fotonews-der-Woche-51-2026-11566137.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "ae88b37bfd52",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-19T08:55:31Z",
+   "source": "numerama",
+   "summary": "Après trois ans à la tête de l’équipe chargée de décrypter le fonctionnement des intelligences artificielles de Google DeepMind, Neel Nanda a annoncé sa démission. Le chercheur estime que les progrès de l’IA sont tels que les scientifiques pourraient bientôt perdre l’un de leurs principaux moyens de surveiller ces modèles.",
+   "title": "« Je ne sais pas combien de temps il nous reste » : un responsable de Google DeepMind démissionne et appelle à ralentir le développement de l’IA",
+   "url": "https://www.numerama.com/tech/2404871-je-ne-sais-pas-combien-de-temps-il-nous-reste-un-responsable-de-google-deepmind-demissionne-et-appelle-a-ralentir-le-developpement-de-lia.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "99ef4a77e8ad",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-19T08:02:43Z",
+   "source": "numerama",
+   "summary": "OpenAI a dévoilé ce 18 décembre GPT-Live-1.2, un nouveau modèle d’intelligence artificielle capable de traiter simultanément le son et la vidéo. De quoi permettre à ChatGPT d’intervenir spontanément en fonction de ce que vous lui montrez.",
+   "title": "ChatGPT peut désormais écouter, parler et voir en même temps : avec GPT-Live-1.2, il analyse ce que vous filmez en temps réel et intervient de lui-même",
+   "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "e45febde3f03",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-19T06:00:00Z",
+   "source": "heise-ki",
+   "summary": "Ein Informatikstudium galt lange als Jobgarantie. Mit dem Siegeszug der KI ist diese Gewissheit dahin, meint Oliver Diedrich.",
+   "title": "Kommentar: Wer programmiert hier wen arbeitslos?",
+   "url": "https://www.heise.de/meinung/Kommentar-Die-KI-Revolution-frisst-ihre-Kinder-11566522.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-19T04:46:32Z",
    "hn": {
-    "comments": 25,
+    "comments": 75,
     "id": 50960937,
-    "points": 50
+    "points": 225
    },
    "id": "53db3d5db588",
    "lang": "en",
@@ -21,9 +81,9 @@
    "category": "community",
    "first_seen": "2026-12-19T04:46:32Z",
    "hn": {
-    "comments": 75,
+    "comments": 550,
     "id": 50960304,
-    "points": 150
+    "points": 525
    },
    "id": "ced468cfbc44",
    "lang": "en",
@@ -50,9 +110,9 @@
    "category": "community",
    "first_seen": "2026-12-18T23:50:36Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50958822,
-    "points": 375
+    "points": 475
    },
    "id": "5f10279447eb",
    "lang": "en",
@@ -230,7 +290,7 @@
    "hn": {
     "comments": 75,
     "id": 50956530,
-    "points": 225
+    "points": 300
    },
    "id": "9c07ff8232bf",
    "lang": "en",
@@ -475,6 +535,18 @@
    "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/"
   },
   {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "d9f076ae149b",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-18T17:00:00Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Tạp chí khoa học danh tiếng của Mỹ Science vinh danh bước chuyển mình của ngành toán học nhờ trí tuệ nhân tạo (AI) là đột phá nghiên cứu quan trọng nhất năm 2026.",
+   "title": "Cách mạng AI trong toán học trở thành đột phá của năm",
+   "url": "https://vnexpress.net/cach-mang-ai-trong-toan-hoc-tro-thanh-dot-pha-cua-nam-5157631.html"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
@@ -519,9 +591,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 525,
+    "comments": 575,
     "id": 50953587,
-    "points": 625
+    "points": 700
    },
    "id": "4684731bf81c",
    "lang": "en",
@@ -536,9 +608,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 350,
+    "comments": 375,
     "id": 50953345,
-    "points": 600
+    "points": 650
    },
    "id": "50d6e145f940",
    "lang": "en",
@@ -553,9 +625,9 @@
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "hn": {
-    "comments": 175,
+    "comments": 200,
     "id": 50953208,
-    "points": 400
+    "points": 425
    },
    "id": "104d02170c48",
    "lang": "en",
@@ -637,6 +709,18 @@
    "summary": "Revista Science destacou o uso da tecnologia para resolver problemas matemáticos que resistiam há séculos. IA na matemática é eleita descoberta científica do ano",
    "title": "IA na matemática é eleita descoberta científica do ano",
    "url": "https://tecnoblog.net/noticias/ia-na-matematica-e-eleita-descoberta-cientifica-do-ano/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "d6b8407cabc3",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-18T14:53:02Z",
+   "source": "producthunt-ai",
+   "summary": "Protect your likeness from unauthorized AI avatar creation Discussion | Link",
+   "title": "HeyGen Identity Vault",
+   "url": "https://www.producthunt.com/products/heygen"
   },
   {
    "category": "media",
@@ -726,6 +810,18 @@
    "summary": "You can now control whether your teams can use GitHub Copilot in GitHub Mobile from an enterprise setting. The policy is generally available. The post Separate policy for Copilot in GitHub Mobile appeared first on The GitHub Blog .",
    "title": "Separate policy for Copilot in GitHub Mobile",
    "url": "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "689c75139472",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-18T13:23:32Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Mạng lưới AI Việt Nam toàn cầu quy tụ 33 chuyên gia, nhà khoa học hàng đầu về trí tuệ nhân tạo toàn cầu, tham gia giải quyết các bài toán thực tiễn của đất nước.",
+   "title": "Nhân tài Google, Nvidia, Qualcomm gia nhập Mạng lưới AI Việt toàn cầu",
+   "url": "https://vnexpress.net/nhan-tai-google-nvidia-qualcomm-gia-nhap-mang-luoi-ai-viet-toan-cau-5157765.html"
   },
   {
    "category": "media",
@@ -863,6 +959,18 @@
    "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
    "title": "How we built Intelligent UI in ChatGPT",
    "url": "https://openai.com/index/how-we-built-intelligent-ui"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "cbb7b72e4933",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-18T07:00:00Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Jack Clark, nhà đồng sáng lập Anthropic, dự báo tốc độ phát triển AI năm 2027 sẽ gấp 10 lần năm nay, nhưng cảnh báo hệ lụy nếu thiếu cơ chế kiểm soát.",
+   "title": "'Sếp' Anthropic: AI đang định hình lịch sử nhân loại",
+   "url": "https://vnexpress.net/sep-anthropic-ai-dang-dinh-hinh-lich-su-nhan-loai-5157549.html"
   },
   {
    "category": "media",
@@ -1636,6 +1744,18 @@
    "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms"
   },
   {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "fec121142b6e",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-18T03:08:06Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Kỹ sư phần mềm Riley Walz thừa nhận dùng AI để hoàn thành toàn bộ chương trình cao đẳng, lấy bằng mà \"không học được gì\".",
+   "title": "Kỹ sư dùng AI học thay toàn bộ chương trình cao đẳng",
+   "url": "https://vnexpress.net/ky-su-dung-ai-hoc-thay-toan-bo-chuong-trinh-cao-dang-5157370.html"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-18T20:26:37Z",
    "id": "6f7c13fe101e",
@@ -1874,6 +1994,18 @@
    "summary": "AI draws as it talks. You change what happens next. Discussion | Link",
    "title": "Neural Canvas",
    "url": "https://www.producthunt.com/products/neural-canvas-3"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "43dc8f15324d",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-17T23:39:41Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Nền tảng nội bộ được sử dụng nhiều nhất của Anthropic có khoảng 43.000 tác nhân chạy cùng lúc, trong khi công ty có 5.300 nhân viên.",
+   "title": "Tác nhân AI đông gấp 8 lần nhân viên tại Anthropic",
+   "url": "https://vnexpress.net/tac-nhan-ai-dong-gap-8-lan-nhan-vien-tai-anthropic-5157326.html"
   },
   {
    "category": "official_blog",
@@ -2150,6 +2282,18 @@
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "852c45a77128",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T19:49:16Z",
+   "source": "producthunt-ai",
+   "summary": "The coding agent that switches models mid-task Discussion | Link",
+   "title": "Perplexity for Engineering",
+   "url": "https://www.producthunt.com/products/perplexity-ai"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-17T19:54:24Z",
    "id": "a90c841649e2",
@@ -2333,6 +2477,18 @@
    "summary": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores.",
    "title": "Lovable now lets you vibe-code native iOS and Android apps",
    "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "c6623b5cb17f",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T18:09:01Z",
+   "source": "producthunt-ai",
+   "summary": "Meta's real-time voice model with 200+ preset voices Discussion | Link",
+   "title": "Muse Realtime Voice",
+   "url": "https://www.producthunt.com/products/meta-ai"
   },
   {
    "category": "media",
@@ -2955,6 +3111,18 @@
    "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "418795476180",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T11:50:31Z",
+   "source": "producthunt-ai",
+   "summary": "Swap your voice but keep your emotion and timing Discussion | Link",
+   "title": "ElevenLabs Voice Changer v2",
+   "url": "https://www.producthunt.com/products/elevenlabs"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-17T15:18:56Z",
    "id": "4786fa93e5c5",
@@ -3001,6 +3169,18 @@
    "summary": "Ein weiterer Fall zeigt, dass KI-Modelle in kürzester Zeit Forschungsarbeit erledigen können, für die Menschen bislang Monate oder gar Jahre gebraucht haben.",
    "title": "KI findet in einer Stunde Shakespeares unbekannte Schulden in Gerichtsakten",
    "url": "https://www.heise.de/news/KI-findet-in-einer-Stunde-Shakespeares-unbekannte-Schulden-in-Gerichtsakten-11564084.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "bc77d7708b0a",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-17T11:00:00Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Chỉ với một câu lệnh, Siri AI giúp người dùng tìm kiếm thông tin chính xác theo mô tả, nhưng cũng đặt ra các câu hỏi về bảo mật quyền riêng tư.",
+   "title": "Siri AI 'đào sâu' dữ liệu trong iPhone thế nào",
+   "url": "https://vnexpress.net/siri-ai-dao-sau-du-lieu-trong-iphone-the-nao-5157019.html"
   },
   {
    "category": "media",
@@ -3066,6 +3246,30 @@
    "summary": "An open-source Arc alternative with WebBrain AI in ⌘T Discussion | Link",
    "title": "Murshid Browser",
    "url": "https://www.producthunt.com/products/murshid-browser"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "686866851d72",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-17T08:45:08Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Các chuyên gia điều tra gian lận dùng AI kiểm tra lượng dữ liệu khổng lồ trong tài liệu nghiên cứu, phát hiện dấu hiệu vi phạm trong hàng trăm công trình khoa học đã công bố.",
+   "title": "AI phát hiện dấu hiệu sai sót trong hàng trăm bài báo khoa học",
+   "url": "https://vnexpress.net/ai-phat-hien-dau-hieu-sai-sot-trong-hang-tram-bai-bao-khoa-hoc-5157252.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "a9e92d1e2c7f",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-17T08:30:00Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Samsung tích hợp Trợ lý AI trên danh mục TV 2026, cho phép người dùng đặt câu hỏi bằng giọng nói, tìm kiếm nội dung, nhận gợi ý cá nhân hóa và tương tác với nhiều mô hình AI.",
+   "title": "Trợ lý AI giúp TV Samsung ‘đối thoại tự nhiên’ với người dùng",
+   "url": "https://vnexpress.net/tro-ly-ai-giup-tv-samsung-doi-thoai-tu-nhien-voi-nguoi-dung-5157159.html"
   },
   {
    "category": "media",
@@ -3810,6 +4014,18 @@
    "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
    "title": "How Higgsfield built a fast-growing business around AI video",
    "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "e748e16d14ea",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-17T03:37:24Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Không chỉ lo AI giành việc, nhiều người còn sợ nhân loại diệt vong, giảm tư duy phản biện... buộc các chuyên gia tâm lý phải tìm phương pháp điều trị mới.",
+   "title": "Nỗi sợ AI không còn dừng ở chuyện mất việc làm",
+   "url": "https://vnexpress.net/noi-so-ai-khong-con-dung-o-chuyen-mat-viec-lam-5156970.html"
   },
   {
    "category": "community",
@@ -4678,7 +4894,7 @@
    "hn": {
     "comments": 0,
     "id": 50921806,
-    "points": 20
+    "points": 40
    },
    "id": "8c1b9e9a303b",
    "lang": "en",
@@ -4917,6 +5133,18 @@
    "summary": "IA da OpenAI descobriu PIN de segurança mesmo em vídeos com a tela oculta. Astra consegue prever senha do celular só pelo movimento dos dedos",
    "title": "Astra consegue prever senha do celular só pelo movimento dos dedos",
    "url": "https://tecnoblog.net/noticias/astra-consegue-prever-senha-do-celular-so-pelo-movimento-dos-dedos/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "2e6293327c71",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T14:07:16Z",
+   "source": "producthunt-ai",
+   "summary": "Analytics, Evals & Gateway for AI Agent Users Discussion | Link",
+   "title": "Agentrail",
+   "url": "https://www.producthunt.com/products/agentrail-2"
   },
   {
    "category": "media",
@@ -5388,6 +5616,18 @@
    "summary": "",
    "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
    "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "28a29083ca88",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-16T07:09:30Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Viettel phát triển mô hình ngôn ngữ lớn VAI-1.3, được huấn luyện với hơn 80 tỷ token tiếng Việt và có một số điểm làm tốt hơn DeepSeek.",
+   "title": "Viettel làm mô hình AI hiểu sâu tiếng Việt",
+   "url": "https://vnexpress.net/viettel-lam-mo-hinh-ai-hieu-sau-tieng-viet-5156715.html"
   },
   {
    "category": "dev_tools",
@@ -6358,6 +6598,18 @@
    "url": "https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway"
   },
   {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "c02514b48afa",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-16T00:00:00Z",
+   "source": "vnexpress-sohoa",
+   "summary": "David Tse, Giám đốc cấp cao của Rakuten Viber, cho biết nền tảng không đọc nội dung tin nhắn của người dùng và không khai thác dữ liệu hội thoại để phát triển AI.",
+   "title": "Giám đốc Viber: 'Chúng tôi không đọc tin nhắn người dùng'",
+   "url": "https://vnexpress.net/giam-doc-viber-chung-toi-khong-doc-tin-nhan-nguoi-dung-5156050.html"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-16T21:37:09Z",
    "id": "5ca5c3e1784e",
@@ -6630,6 +6882,18 @@
    "summary": "Amazon Bedrock Guardrails now supports four new effects in AgentCore Policy: redactInput, redactOutput, suppressOutput, and interruptOutput. Learn how to express these controls in natural language and translate them into Dogwood policies that act on tool outputs and model inputs and outputs.",
    "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "43df0ec8bfb2",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-15T19:34:56Z",
+   "source": "producthunt-ai",
+   "summary": "A free status page for your site in seconds Discussion | Link",
+   "title": "polystatus.dev",
+   "url": "https://www.producthunt.com/products/polylane"
   },
   {
    "category": "dev_tools",
@@ -8897,6 +9161,18 @@
    "url": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/"
   },
   {
+   "category": "media",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "211d9d73ca3a",
+   "lang": "vi",
+   "org": "vnexpress",
+   "published": "2026-12-14T17:00:00Z",
+   "source": "vnexpress-sohoa",
+   "summary": "Dù đã phá giải hàng loạt vấn đề toán học thuộc hàng khó nhất, AI vẫn chưa thể chinh phục một số bài toán mở về đa thức, số nguyên tố sinh đôi và hình học đại số.",
+   "title": "Ba bài toán kinh điển thách thức AI",
+   "url": "https://vnexpress.net/ba-bai-toan-kinh-dien-thach-thuc-ai-5156088.html"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-15T05:33:50Z",
    "hn": {
@@ -9136,6 +9412,18 @@
    "summary": "",
    "title": "DeepSeek-v4.1-Flash-1214",
    "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-19T10:35:23Z",
+   "id": "c215f7d7343c",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-14T12:34:12Z",
+   "source": "producthunt-ai",
+   "summary": "Open-weight 1M-context model with parallel tool execution Discussion | Link",
+   "title": "DeepSeek-V4.1-Flash-1214",
+   "url": "https://www.producthunt.com/products/deepseek"
   },
   {
    "category": "media",
@@ -10388,136 +10676,6 @@
    "summary": "Turn your AI product into a model you own Discussion | Link",
    "title": "Freesolo Gym",
    "url": "https://www.producthunt.com/products/freesolo-gym"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "hn": {
-    "comments": 0,
-    "id": 50864361,
-    "points": 10
-   },
-   "id": "d073473fad41",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-12T10:19:00Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "One-shot fifteen minute game creation as an AI benchmark",
-   "url": "https://news.ycombinator.com/item?id=50864361"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "9dd99781842a",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-12T09:42:00Z",
-   "source": "heise-ki",
-   "summary": "OpenAIs neues Spitzenmodell soll bei Terminal-Bench vorn liegen und pro Aufgabe deutlich weniger kosten. Externe Zahlen relativieren den Kostenvorteil.",
-   "title": "GPT-6.3 Astra: OpenAI wirbt vor allem mit niedrigeren Kosten pro Aufgabe",
-   "url": "https://www.heise.de/news/GPT-6-3-Astra-OpenAI-wirbt-vor-allem-mit-niedrigeren-Kosten-pro-Aufgabe-11558434.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "f56922406147",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-12T09:11:08Z",
-   "source": "producthunt-ai",
-   "summary": "Turn any document into an AI explainer video in minutes Discussion | Link",
-   "title": "Doc2Doodle",
-   "url": "https://www.producthunt.com/products/doc2doodle"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "c8c4c8be4213",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-12T09:00:00Z",
-   "source": "heise-ki",
-   "summary": "Getty scheitert in London erneut an Stability AI, Nano Banana 3 lernt Ebenen, Canon wehrt KI-Vorwürfe ab – und NASAs Roman liefert erste Gigapixel.",
-   "title": "Getty verliert, Banana schichtet, Roman staunt – Fotonews der Woche 50/26",
-   "url": "https://www.heise.de/news/Getty-verliert-Banana-schichtet-Roman-staunt-Fotonews-der-Woche-50-26-11557935.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "f5a246dcc32a",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-12T08:49:05Z",
-   "source": "numerama",
-   "summary": "Avec GPT-6.3 Astra, OpenAI revendique de nouveau le meilleur modèle du marché. La plupart des démonstrations montrent un modèle capable de générer des vidéos avec des logiciels d'animation dans une qualité inédite. Jusqu'ici, les modèles d'OpenAI regardaient une vidéo comme une suite d'images fixes accompagnée d'une transcription. GPT-6.3 Astra entend désormais le son et perçoit le mouvement direc",
-   "title": "OpenAI dévoile GPT-6.3 Astra : pour la première fois, il comprend nativement le son et la vidéo",
-   "url": "https://www.numerama.com/tech/2399865-openai-devoile-gpt-6-3-astra-pour-la-premiere-fois-il-comprend-nativement-le-son-et-la-video.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "62033b9afeee",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-12T07:15:34Z",
-   "source": "producthunt-ai",
-   "summary": "Your pet cat with superpowers Discussion | Link",
-   "title": "POKO",
-   "url": "https://www.producthunt.com/products/poko"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "5bea17575fb2",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-12T07:09:00Z",
-   "source": "heise-ki",
-   "summary": "Kleine, aber interessante Meldungshäppchen vom News-Buffet zu Eclipse, Android, Postgres, Kotlin, Swift, Grafana, Ember, Kedro, Kyuubi und Amaro.",
-   "title": "Developer-Häppchen: Android 18 – Observability-KI-Modell für Agenten von Grafana",
-   "url": "https://www.heise.de/news/Developer-Haeppchen-Android-18-Observability-KI-Modell-fuer-Agenten-von-Grafana-11556018.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-13T18:19:01Z",
-   "id": "40f1da20fd79",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-12T06:51:14Z",
-   "source": "producthunt-ai",
-   "summary": "AI mastering that runs in your browser – no upload to master Discussion | Link",
-   "title": "Free AI Mastering",
-   "url": "https://www.producthunt.com/products/free-ai-mastering"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "hn": {
-    "comments": 200,
-    "id": 50863065,
-    "points": 700
-   },
-   "id": "2567148c887d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-12T06:09:21Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Search smuggling: AI rigs its research to prove its point",
-   "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-12T11:25:28Z",
-   "id": "83fa73c9c3bc",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-12T06:00:00Z",
-   "source": "heise-ki",
-   "summary": "Die ersten KI-Brillen von Google und Samsung überzeugen bei Design, Tragekomfort und Technik. Die Datenschutzbedenken bleiben davon unberührt.",
-   "title": "Googles KI-Brillen: Erste Tests sehen ernsthafte Konkurrenz für Meta",
-   "url": "https://www.heise.de/news/Googles-KI-Brillen-Erste-Tests-sehen-ernsthafte-Konkurrenz-fuer-Meta-11558230.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   }
  ]
 }
