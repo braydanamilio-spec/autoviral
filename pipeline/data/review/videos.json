@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:05:04Z",
+ "updated": "2026-12-19T00:05:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17437,6 +17437,33 @@
     "alert": false
    },
    "updated": "2026-12-19T00:05:04Z"
+  },
+  {
+   "id": "ai-learning-plan.id",
+   "slug": "ai-learning-plan",
+   "lang": "id",
+   "kind": "long",
+   "title": "Belajar AI dalam 30 hari: rencana pemula, 15 menit sehari",
+   "stage": "draft_silent",
+   "script_sha": "74a94d3ed5feadfe",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50415319963,
+    "since": "2026-12-19T00:05:14Z",
+    "sig": "db798ebf14155ef2",
+    "sig_parts": {
+     "script": "74a94d3ed5feadfe",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "74a94d3ed5feadfe",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T00:05:14Z"
   }
  ]
 }
