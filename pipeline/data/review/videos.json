@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:09:41Z",
+ "updated": "2026-12-19T01:10:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17662,13 +17662,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Belajar AI dalam 30 hari: rencana pemula, 15 menit sehari",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "74a94d3ed5feadfe",
    "pipe": {
     "voiced": [
      "2026-12-19T00:34:48Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50419061118,
     "since": "2026-12-19T00:34:48Z",
@@ -17684,12 +17684,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.8
+     "draft": 91.8,
+     "post": 99.1
     },
     "fails": 0,
-    "updated": "2026-12-19T00:33:29Z"
+    "updated": "2026-12-19T01:10:11Z",
+    "stored": true
    },
-   "updated": "2026-12-19T00:34:48Z",
+   "updated": "2026-12-19T01:10:11Z",
    "qc": {
     "draft": {
      "total": 63.4,
@@ -17697,8 +17699,32 @@
      "pacing": 7.44,
      "run_id": "50415319963",
      "updated": "2026-12-19T00:32:01Z"
+    },
+    "post": {
+     "score": 99.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.978,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.985,
+      "pacing": 0.96
+     }
     }
-   }
+   },
+   "voiced_sha": "74a94d3ed5feadfe",
+   "voiced_at": "2026-12-19T01:10:11Z",
+   "run_id": "50419061118",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50419061118",
+   "artifact": "long-ai-learning-plan-id"
   },
   {
    "id": "ai-learning-plan.hi",
