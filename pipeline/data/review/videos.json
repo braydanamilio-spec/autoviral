@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:07:46Z",
+ "updated": "2026-12-19T01:09:39Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14836,20 +14836,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "Estudar com IA: tente antes, depois pergunte",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "31895ad48e436904",
-   "run_id": "49865598469",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49865598469",
+   "run_id": 50421547901,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50421547901",
    "artifact": "videos-ai-study-method",
    "drafted_at": "2026-12-16T18:00:53Z",
-   "updated": "2026-12-16T18:00:53Z",
+   "updated": "2026-12-19T01:09:39Z",
    "qc": {
     "pre": {
      "score": 93.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.962,
+      "pacing": 0.818
+     }
     }
-   }
+   },
+   "voiced_sha": "31895ad48e436904",
+   "voiced_at": "2026-12-19T01:09:39Z"
   },
   {
    "id": "ai-image-prompts.de",
