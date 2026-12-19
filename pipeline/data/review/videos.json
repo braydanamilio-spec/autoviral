@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T19:23:03Z",
+ "updated": "2026-12-19T19:23:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16615,7 +16615,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503472076",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-19T15:28:01Z",
+   "updated": "2026-12-19T19:23:06Z",
    "qc": {
     "pre": {
      "score": 94.5,
@@ -16643,7 +16643,14 @@
     }
    },
    "voiced_sha": "738177498d15ca1c",
-   "voiced_at": "2026-12-19T15:28:01Z"
+   "voiced_at": "2026-12-19T15:28:01Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-19T19:23:06Z",
+    "publish_at": "2026-12-23T13:30:00Z",
+    "fb_publish_at": "2026-12-23T22:00:00+07:00"
+   }
   },
   {
    "id": "claude-md-memory.pt-BR.v3",
