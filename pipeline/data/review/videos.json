@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:34:48Z",
+ "updated": "2026-12-19T00:35:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17576,6 +17576,33 @@
      "updated": "2026-12-19T00:32:01Z"
     }
    }
+  },
+  {
+   "id": "ai-learning-plan.hi",
+   "slug": "ai-learning-plan",
+   "lang": "hi",
+   "kind": "long",
+   "title": "30 दिन में AI सीखें: रोज़ 15 मिनट का शुरुआती प्लान",
+   "stage": "draft_silent",
+   "script_sha": "8e51d7dac58bec24",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50419082448,
+    "since": "2026-12-19T00:35:00Z",
+    "sig": "47194ea7cfa778e1",
+    "sig_parts": {
+     "script": "8e51d7dac58bec24",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8e51d7dac58bec24",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-19T00:35:00Z"
   }
  ]
 }
