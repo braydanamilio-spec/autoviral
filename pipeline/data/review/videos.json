@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:40:20Z",
+ "updated": "2026-12-19T01:40:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17898,13 +17898,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "AI miễn phí hay trả phí: quyết định không cần giá",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "39f36a2b73225248",
    "pipe": {
     "voiced": [
      "2026-12-19T01:11:12Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50423451933,
     "since": "2026-12-19T01:11:12Z",
@@ -17920,12 +17920,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.1
+     "draft": 98.1,
+     "post": 94.1
     },
     "fails": 0,
-    "updated": "2026-12-19T01:10:16Z"
+    "updated": "2026-12-19T01:40:48Z",
+    "stored": true
    },
-   "updated": "2026-12-19T01:11:12Z",
+   "updated": "2026-12-19T01:40:48Z",
    "qc": {
     "draft": {
      "total": 67.2,
@@ -17933,8 +17935,32 @@
      "pacing": 7.85,
      "run_id": "50419853173",
      "updated": "2026-12-19T01:07:46Z"
+    },
+    "post": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.95,
+      "loudness": 0.903,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.883,
+      "pacing": 0.83
+     }
     }
-   }
+   },
+   "voiced_sha": "39f36a2b73225248",
+   "voiced_at": "2026-12-19T01:40:48Z",
+   "run_id": "50423451933",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50423451933",
+   "artifact": "long-free-vs-paid-vi"
   },
   {
    "id": "free-vs-paid.en",
