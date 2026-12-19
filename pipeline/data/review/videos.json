@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:07:30Z",
+ "updated": "2026-12-19T01:07:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14794,20 +14794,41 @@
    "lang": "fr",
    "kind": "short",
    "title": "L'IA est-elle neutre ?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "57f8cc9b746bb078",
-   "run_id": "49865571434",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49865571434",
+   "run_id": 50421531889,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50421531889",
    "artifact": "videos-ai-bias-basics",
    "drafted_at": "2026-12-16T18:00:53Z",
-   "updated": "2026-12-16T18:00:53Z",
+   "updated": "2026-12-19T01:07:33Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.938,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.953,
+      "pacing": 0.926
+     }
     }
-   }
+   },
+   "voiced_sha": "57f8cc9b746bb078",
+   "voiced_at": "2026-12-19T01:07:33Z"
   },
   {
    "id": "ai-study-method.pt-BR.v3",
