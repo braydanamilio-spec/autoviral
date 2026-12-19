@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:52:54Z",
+ "updated": "2026-12-19T01:53:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18394,6 +18394,35 @@
     ]
    },
    "updated": "2026-12-19T01:47:25Z"
+  },
+  {
+   "id": "ai-learning-plan.id.v3",
+   "slug": "ai-learning-plan",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Belajar AI 15 menit sehari?",
+   "stage": "draft_silent",
+   "script_sha": "2037b0480afb5bcc",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50428096923,
+    "since": "2026-12-19T01:53:19Z",
+    "sig": "3e70a040cab9d615",
+    "sig_parts": {
+     "script": "2037b0480afb5bcc",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2037b0480afb5bcc",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-19T01:53:19Z"
+    ]
+   },
+   "updated": "2026-12-19T01:53:19Z"
   }
  ]
 }
