@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T12:52:21Z",
+ "updated": "2026-12-20T12:52:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13264,7 +13264,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49956846038",
    "artifact": "videos-ai-for-excel",
    "drafted_at": "2026-12-15T03:38:47Z",
-   "updated": "2026-12-20T05:39:05Z",
+   "updated": "2026-12-20T12:52:23Z",
    "qc": {
     "pre": {
      "score": 94.5,
@@ -13320,7 +13320,14 @@
     "store_note": "stored"
    },
    "voiced_sha": "025dc301ca9084aa",
-   "voiced_at": "2026-12-17T02:20:59Z"
+   "voiced_at": "2026-12-17T02:20:59Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-20T12:52:23Z",
+    "publish_at": "2026-12-23T10:00:00Z",
+    "fb_publish_at": "2026-12-23T08:30:00-03:00"
+   }
   },
   {
    "id": "ai-glossary.pt-BR.v3",
