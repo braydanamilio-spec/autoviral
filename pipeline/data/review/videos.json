@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:34:12Z",
+ "updated": "2026-12-20T01:34:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19814,6 +19814,33 @@
     "alert": false
    },
    "updated": "2026-12-20T01:23:32Z"
+  },
+  {
+   "id": "automation-basics.ja",
+   "slug": "automation-basics",
+   "lang": "ja",
+   "kind": "long",
+   "title": "退屈な作業を、安全に自動化する方法",
+   "stage": "draft_silent",
+   "script_sha": "e6ec929320492557",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50565644580,
+    "since": "2026-12-20T01:34:58Z",
+    "sig": "efb89115cce8bb35",
+    "sig_parts": {
+     "script": "e6ec929320492557",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e6ec929320492557",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-20T01:34:58Z"
   }
  ]
 }
