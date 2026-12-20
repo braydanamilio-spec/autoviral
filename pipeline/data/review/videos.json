@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T19:42:58Z",
+ "updated": "2026-12-20T19:43:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19724,20 +19724,41 @@
    "lang": "en",
    "kind": "short",
    "title": "Real or fake clip? Check the source first",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "bc9c5796d12ee6cf",
-   "run_id": "50545750393",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545750393",
+   "run_id": 50670655008,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50670655008",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-19T22:10:33Z",
-   "updated": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-20T19:43:00Z",
    "qc": {
     "pre": {
      "score": 94.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 91.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.973,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.83,
+      "pacing": 0.784
+     }
     }
-   }
+   },
+   "voiced_sha": "bc9c5796d12ee6cf",
+   "voiced_at": "2026-12-20T19:43:00Z"
   },
   {
    "id": "free-vs-paid.fr",
