@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T12:58:55Z",
+ "updated": "2026-12-20T13:02:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19598,20 +19598,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "Dán gì vào chatbot thì an toàn?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "a82e15c1afaaacda",
-   "run_id": "50545704631",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545704631",
+   "run_id": 50627808411,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50627808411",
    "artifact": "videos-ai-privacy-checklist",
    "drafted_at": "2026-12-19T22:10:33Z",
-   "updated": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-20T13:02:01Z",
    "qc": {
     "pre": {
      "score": 92.4,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.94,
+      "pacing": 0.75
+     }
     }
-   }
+   },
+   "voiced_sha": "a82e15c1afaaacda",
+   "voiced_at": "2026-12-20T13:02:01Z"
   },
   {
    "id": "ai-meeting-notes.vi.v3",
