@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T19:43:00Z",
+ "updated": "2026-12-20T20:17:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20088,7 +20088,7 @@
    "lang": "fr",
    "kind": "long",
    "title": "Automatisez une tâche ennuyeuse, sans risque",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "2515a15a295bf7f3",
    "pipe": {
     "voiced": [],
@@ -20113,7 +20113,7 @@
     "fails": 1,
     "updated": "2026-12-20T01:45:56Z"
    },
-   "updated": "2026-12-20T01:45:56Z",
+   "updated": "2026-12-20T20:17:46Z",
    "qc": {
     "draft": {
      "total": 63.6,
@@ -20121,8 +20121,31 @@
      "pacing": 5.59,
      "run_id": "50563485836",
      "updated": "2026-12-20T01:44:34Z"
+    },
+    "post": {
+     "score": 96.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.912,
+      "pacing": 0.897
+     }
     }
-   }
+   },
+   "run_id": 50670668684,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50670668684",
+   "voiced_sha": "2515a15a295bf7f3",
+   "voiced_at": "2026-12-20T20:17:46Z"
   },
   {
    "id": "automation-basics.es",
