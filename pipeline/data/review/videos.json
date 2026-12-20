@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:23:13Z",
+ "updated": "2026-12-20T02:28:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14676,7 +14676,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378396220",
    "artifact": "videos-ai-fact-check",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-20T02:16:34Z",
+   "updated": "2026-12-20T02:28:18Z",
    "qc": {
     "pre": {
      "score": 93.1,
@@ -14714,7 +14714,7 @@
     "[visual] repeated scene (same picture) at [(0.0, 30.6)] s: change the visual or merge"
    ],
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50569428163,
     "since": "2026-12-20T02:16:34Z",
@@ -14726,11 +14726,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "5cc924d3a69bdc82",
-    "reason": "",
+    "reason": "POST 89.6: pacing: picture static 5.5 s (> 5 s) at t=[23.2]; [voice_asr] numbers/abbreviations not heard as written: ['3', '3']: spell them out in `say` (vsay) or add a pronunciation; [visual] 2/29 scenes are mostly empty cards (t=[5.7, 35.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[16.5, 35.6] s; [visual] text",
     "alert": false,
     "voiced": [
      "2026-12-20T02:16:34Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 89.6
+    },
+    "fails": 1,
+    "updated": "2026-12-20T02:28:18Z"
    }
   },
   {
