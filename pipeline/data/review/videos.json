@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:35:08Z",
+ "updated": "2026-12-20T02:35:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20713,7 +20713,7 @@
    "stage": "draft_silent",
    "script_sha": "afc37fef40e99f22",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50570027619,
     "since": "2026-12-20T02:23:02Z",
@@ -20725,13 +20725,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "afc37fef40e99f22",
-    "reason": "",
+    "reason": "POST 91.4: pacing: picture static 5.2 s (> 5 s) at t=[24.0]; [voice_asr] numbers/abbreviations not heard as written: ['2023', '1', '1']: spell them out in `say` (vsay) or add a pronunciation; [visual] 2/31 scenes are mostly empty cards (t=[4.8, 23.7] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[4.8, 23.7] s; [pacin",
     "alert": false,
     "voiced": [
      "2026-12-20T02:23:02Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 91.4
+    },
+    "fails": 1,
+    "updated": "2026-12-20T02:35:11Z"
    },
-   "updated": "2026-12-20T02:23:02Z"
+   "updated": "2026-12-20T02:35:11Z"
   },
   {
    "id": "llm-explained.id.v3",
