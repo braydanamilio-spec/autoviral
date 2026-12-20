@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:04:50Z",
+ "updated": "2026-12-20T01:05:35Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19543,6 +19543,33 @@
     "alert": false
    },
    "updated": "2026-12-20T00:53:18Z"
+  },
+  {
+   "id": "free-vs-paid.ja",
+   "slug": "free-vs-paid",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIは無料で足りる？有料にする前の見極め方",
+   "stage": "draft_silent",
+   "script_sha": "bf900baabe9371a3",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50562926959,
+    "since": "2026-12-20T01:05:35Z",
+    "sig": "7782d72fedd24669",
+    "sig_parts": {
+     "script": "bf900baabe9371a3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "bf900baabe9371a3",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-20T01:05:35Z"
   }
  ]
 }
