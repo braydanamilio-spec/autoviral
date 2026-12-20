@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:35:51Z",
+ "updated": "2026-12-20T02:36:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13118,7 +13118,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173760278",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-15T03:38:47Z",
-   "updated": "2026-12-17T22:46:41Z",
+   "updated": "2026-12-20T02:36:02Z",
    "qc": {
     "pre": {
      "score": 93.9,
@@ -13154,7 +13154,26 @@
     "[visual] text smaller than 20 px at t=[31.6] s",
     "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.1, 'ein erfundenes beispiel', 'einerfundenes'), (21.2, 'ein erfundenes beispiel', 'einerfundenes')]): fix font/glyph fallback",
     "[pacing] still > 3.5 s at t=[(18.2, 6.0)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)"
-   ]
+   ],
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50571186594,
+    "since": "2026-12-20T02:36:02Z",
+    "sig": "8e4affd518f83684",
+    "sig_parts": {
+     "script": "af9a1b7c6eed5b94",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "af9a1b7c6eed5b94",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:36:02Z"
+    ]
+   }
   },
   {
    "id": "ai-image-prompts.fr.v3",
