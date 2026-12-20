@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:33:44Z",
+ "updated": "2026-12-20T00:34:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18609,13 +18609,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Tự động hóa một việc nhàm chán, an toàn",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0a089f4fd8718fe6",
    "pipe": {
     "voiced": [
      "2026-12-20T00:04:44Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50557234672,
     "since": "2026-12-20T00:04:44Z",
@@ -18631,12 +18631,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.9
+     "draft": 96.9,
+     "post": 92.6
     },
     "fails": 0,
-    "updated": "2026-12-19T01:46:45Z"
+    "updated": "2026-12-20T00:34:26Z",
+    "stored": true
    },
-   "updated": "2026-12-20T00:04:44Z",
+   "updated": "2026-12-20T00:34:26Z",
    "qc": {
     "draft": {
      "total": 66.5,
@@ -18644,8 +18646,32 @@
      "pacing": 7.87,
      "run_id": "50424194927",
      "updated": "2026-12-19T01:44:38Z"
+    },
+    "post": {
+     "score": 92.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.945,
+      "loudness": 0.973,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.795,
+      "pacing": 0.866
+     }
     }
-   }
+   },
+   "voiced_sha": "0a089f4fd8718fe6",
+   "voiced_at": "2026-12-20T00:34:26Z",
+   "run_id": "50557234672",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50557234672",
+   "artifact": "long-automation-basics-vi"
   },
   {
    "id": "automation-basics.pt-BR",
