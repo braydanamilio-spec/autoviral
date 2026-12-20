@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:15:56Z",
+ "updated": "2026-12-20T02:16:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20360,6 +20360,35 @@
     ]
    },
    "updated": "2026-12-20T02:10:33Z"
+  },
+  {
+   "id": "ai-fact-check.en.v3",
+   "slug": "ai-fact-check",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "AI sounds sure: is it right?",
+   "stage": "draft_silent",
+   "script_sha": "d56de580c8dd42e0",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50569411697,
+    "since": "2026-12-20T02:16:23Z",
+    "sig": "133f8e6a64fa9c73",
+    "sig_parts": {
+     "script": "d56de580c8dd42e0",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d56de580c8dd42e0",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:16:23Z"
+    ]
+   },
+   "updated": "2026-12-20T02:16:23Z"
   }
  ]
 }
