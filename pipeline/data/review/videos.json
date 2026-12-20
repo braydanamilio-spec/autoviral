@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:22:11Z",
+ "updated": "2026-12-20T02:22:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20512,7 +20512,7 @@
    "stage": "draft_silent",
    "script_sha": "5ba33342b406cefc",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50569443972,
     "since": "2026-12-20T02:16:45Z",
@@ -20524,13 +20524,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "5ba33342b406cefc",
-    "reason": "",
+    "reason": "POST 91.2: pacing: picture static 5.1 s (> 5 s) at t=[23.9]; [voice_asr] numbers/abbreviations not heard as written: ['3', '5000', '3']: spell them out in `say` (vsay) or add a pronunciation; [visual] 3 consecutive scenes share one layout near t=8.4 s: vary the visual type; [visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.4, 'de la resolución judicial', 'resolución')])",
     "alert": false,
     "voiced": [
      "2026-12-20T02:16:45Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 91.2
+    },
+    "fails": 1,
+    "updated": "2026-12-20T02:22:14Z"
    },
-   "updated": "2026-12-20T02:16:45Z"
+   "updated": "2026-12-20T02:22:14Z"
   }
  ]
 }
