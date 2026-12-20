@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:29:17Z",
+ "updated": "2026-12-20T02:29:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20760,6 +20760,35 @@
     ]
    },
    "updated": "2026-12-20T02:29:17Z"
+  },
+  {
+   "id": "llm-explained.ja.v3",
+   "slug": "llm-explained",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIは調べる？それとも当てる？",
+   "stage": "draft_silent",
+   "script_sha": "0c704d5c7936c73c",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50570593775,
+    "since": "2026-12-20T02:29:28Z",
+    "sig": "8de7addfde94684a",
+    "sig_parts": {
+     "script": "0c704d5c7936c73c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0c704d5c7936c73c",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:29:28Z"
+    ]
+   },
+   "updated": "2026-12-20T02:29:28Z"
   }
  ]
 }
