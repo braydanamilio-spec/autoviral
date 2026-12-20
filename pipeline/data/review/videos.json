@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:28:46Z",
+ "updated": "2026-12-20T02:28:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20589,10 +20589,10 @@
    "lang": "id.v3",
    "kind": "short",
    "title": "AI terdengar yakin: benarkah?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c3bda123129467f0",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50569993665,
     "since": "2026-12-20T02:22:40Z",
@@ -20604,13 +20604,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c3bda123129467f0",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T02:22:40Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.6
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:28:49Z",
+    "updated": "2026-12-20T02:28:49Z"
    },
-   "updated": "2026-12-20T02:22:40Z"
+   "updated": "2026-12-20T02:28:49Z",
+   "voiced_sha": "c3bda123129467f0",
+   "voiced_at": "2026-12-20T02:28:49Z",
+   "run_id": "50569993665",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50569993665",
+   "artifact": "videos-ai-fact-check",
+   "qc": {
+    "post": {
+     "score": 94.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.987,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.932,
+      "pacing": 0.704
+     }
+    }
+   }
   },
   {
    "id": "ai-fact-check.hi.v3",
