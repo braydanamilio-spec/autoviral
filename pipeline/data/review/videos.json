@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:46:44Z",
+ "updated": "2026-12-20T01:46:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19956,6 +19956,33 @@
     "alert": false
    },
    "updated": "2026-12-20T01:40:49Z"
+  },
+  {
+   "id": "ai-glossary.en",
+   "slug": "ai-glossary",
+   "lang": "en",
+   "kind": "long",
+   "title": "12 AI words, one picture each",
+   "stage": "draft_silent",
+   "script_sha": "1ab86537bda3ae72",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50566731817,
+    "since": "2026-12-20T01:46:54Z",
+    "sig": "1eecce3ca9a28d5c",
+    "sig_parts": {
+     "script": "1ab86537bda3ae72",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1ab86537bda3ae72",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-20T01:46:54Z"
   }
  ]
 }
