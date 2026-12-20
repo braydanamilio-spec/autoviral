@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T19:39:25Z",
+ "updated": "2026-12-20T19:42:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19682,20 +19682,41 @@
    "lang": "en",
    "kind": "short",
    "title": "Can an AI chat with wifi off?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "546d23d5079e2fec",
-   "run_id": "50545736038",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50545736038",
+   "run_id": 50670639815,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50670639815",
    "artifact": "videos-local-llm-intro",
    "drafted_at": "2026-12-19T22:10:33Z",
-   "updated": "2026-12-19T22:10:33Z",
+   "updated": "2026-12-20T19:42:58Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.981,
+      "pacing": 0.776
+     }
     }
-   }
+   },
+   "voiced_sha": "546d23d5079e2fec",
+   "voiced_at": "2026-12-20T19:42:58Z"
   },
   {
    "id": "deepfake-spotting.en.v3",
