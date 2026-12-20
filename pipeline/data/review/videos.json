@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:28:49Z",
+ "updated": "2026-12-20T02:29:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20731,6 +20731,35 @@
     ]
    },
    "updated": "2026-12-20T02:23:13Z"
+  },
+  {
+   "id": "llm-explained.hi.v3",
+   "slug": "llm-explained",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI ढूँढता है या अंदाज़ा लगाता है?",
+   "stage": "draft_silent",
+   "script_sha": "88e2989b15f3d050",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50570579331,
+    "since": "2026-12-20T02:29:17Z",
+    "sig": "ac512f3c9e5c9a72",
+    "sig_parts": {
+     "script": "88e2989b15f3d050",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "88e2989b15f3d050",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:29:17Z"
+    ]
+   },
+   "updated": "2026-12-20T02:29:17Z"
   }
  ]
 }
