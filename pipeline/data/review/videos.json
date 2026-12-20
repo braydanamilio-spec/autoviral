@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:41:21Z",
+ "updated": "2026-12-20T02:41:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20938,10 +20938,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIは調べる？それとも当てる？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0c704d5c7936c73c",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50570593775,
     "since": "2026-12-20T02:29:28Z",
@@ -20953,13 +20953,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "0c704d5c7936c73c",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T02:29:28Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 92.2
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:41:23Z",
+    "updated": "2026-12-20T02:41:24Z"
    },
-   "updated": "2026-12-20T02:29:28Z"
+   "updated": "2026-12-20T02:41:24Z",
+   "voiced_sha": "0c704d5c7936c73c",
+   "voiced_at": "2026-12-20T02:41:24Z",
+   "run_id": "50570593775",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50570593775",
+   "artifact": "videos-llm-explained",
+   "qc": {
+    "post": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.895,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.823,
+      "pacing": 0.887
+     }
+    }
+   }
   },
   {
    "id": "automation-basics.en.v3",
