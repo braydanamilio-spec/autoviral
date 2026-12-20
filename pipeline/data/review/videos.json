@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T20:18:24Z",
+ "updated": "2026-12-20T20:38:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20359,7 +20359,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "12 từ AI, mỗi từ một bức tranh",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "2f2faa6b57718740",
    "pipe": {
     "voiced": [],
@@ -20384,7 +20384,7 @@
     "fails": 0,
     "updated": "2026-12-20T02:03:45Z"
    },
-   "updated": "2026-12-20T02:03:45Z",
+   "updated": "2026-12-20T20:38:13Z",
    "qc": {
     "draft": {
      "total": 67.2,
@@ -20392,8 +20392,31 @@
      "pacing": 7.86,
      "run_id": "50566182985",
      "updated": "2026-12-20T02:03:06Z"
+    },
+    "post": {
+     "score": 93.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.953,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.897,
+      "pacing": 0.848
+     }
     }
-   }
+   },
+   "run_id": 50670682601,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50670682601",
+   "voiced_sha": "2f2faa6b57718740",
+   "voiced_at": "2026-12-20T20:38:13Z"
   },
   {
    "id": "ai-glossary.en",
