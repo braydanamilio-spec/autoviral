@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:35:13Z",
+ "updated": "2026-12-20T02:35:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20859,6 +20859,35 @@
     ]
    },
    "updated": "2026-12-20T02:29:28Z"
+  },
+  {
+   "id": "automation-basics.en.v3",
+   "slug": "automation-basics",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "Automate one boring task, safely",
+   "stage": "draft_silent",
+   "script_sha": "ad527b0beb8dd88a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50571154873,
+    "since": "2026-12-20T02:35:40Z",
+    "sig": "a6af96deaad39cc8",
+    "sig_parts": {
+     "script": "ad527b0beb8dd88a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ad527b0beb8dd88a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:35:40Z"
+    ]
+   },
+   "updated": "2026-12-20T02:35:40Z"
   }
  ]
 }
