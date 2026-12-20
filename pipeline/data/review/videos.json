@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:03:51Z",
+ "updated": "2026-12-20T02:04:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20129,6 +20129,35 @@
      }
     }
    }
+  },
+  {
+   "id": "free-vs-paid.es.v3",
+   "slug": "free-vs-paid",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Pagar por IA? Todavía no.",
+   "stage": "draft_silent",
+   "script_sha": "495278291c79aa78",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50568268225,
+    "since": "2026-12-20T02:04:19Z",
+    "sig": "669fbf884aaa3e7b",
+    "sig_parts": {
+     "script": "495278291c79aa78",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "495278291c79aa78",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:04:19Z"
+    ]
+   },
+   "updated": "2026-12-20T02:04:19Z"
   }
  ]
 }
