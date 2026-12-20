@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:15:53Z",
+ "updated": "2026-12-20T02:15:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20247,10 +20247,10 @@
    "lang": "id.v3",
    "kind": "short",
    "title": "Bayar AI? Belum tentu.",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "82c849ea5e6db283",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50568286737,
     "since": "2026-12-20T02:04:31Z",
@@ -20262,13 +20262,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "82c849ea5e6db283",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T02:04:31Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.2
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:15:55Z",
+    "updated": "2026-12-20T02:15:56Z"
    },
-   "updated": "2026-12-20T02:04:31Z"
+   "updated": "2026-12-20T02:15:56Z",
+   "voiced_sha": "82c849ea5e6db283",
+   "voiced_at": "2026-12-20T02:15:56Z",
+   "run_id": "50568286737",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50568286737",
+   "artifact": "videos-free-vs-paid",
+   "qc": {
+    "post": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.949,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.919,
+      "pacing": 0.894
+     }
+    }
+   }
   },
   {
    "id": "free-vs-paid.hi.v3",
