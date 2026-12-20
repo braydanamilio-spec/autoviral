@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:29:20Z",
+ "updated": "2026-12-20T00:33:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19332,7 +19332,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-20T00:05:41Z"
+   "updated": "2026-12-20T00:05:41Z",
+   "qc": {
+    "draft": {
+     "total": 67.2,
+     "visual": 27.35,
+     "pacing": 7.54,
+     "run_id": "50557329204",
+     "updated": "2026-12-20T00:33:44Z"
+    }
+   }
   },
   {
    "id": "free-vs-paid.es",
