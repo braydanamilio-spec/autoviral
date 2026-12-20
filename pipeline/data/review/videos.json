@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T19:38:56Z",
+ "updated": "2026-12-20T19:38:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -11982,7 +11982,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50121673085",
    "artifact": "videos-claude-md-memory",
    "drafted_at": "2026-12-14T08:40:31Z",
-   "updated": "2026-12-20T12:53:58Z",
+   "updated": "2026-12-20T19:38:58Z",
    "qc": {
     "pre": {
      "score": 94.3,
@@ -12010,7 +12010,14 @@
     }
    },
    "voiced_sha": "31a10153f06dcd47",
-   "voiced_at": "2026-12-17T18:20:03Z"
+   "voiced_at": "2026-12-17T18:20:03Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-20T19:38:58Z",
+    "publish_at": "2026-12-24T19:30:00Z",
+    "fb_publish_at": "2026-12-24T22:10:00+01:00"
+   }
   },
   {
    "id": "local-llm-intro.fr.v3",
