@@ -1,0 +1,76 @@
+{
+ "id": "ai-learning-plan.de",
+ "slug": "ai-learning-plan",
+ "lang": "de",
+ "site_lang": "de",
+ "created": "2026-12-20T06:21:48Z",
+ "social": {},
+ "url_slug": "ki-lernen-in-30-tagen-ein-einsteigerplan-15",
+ "article_id": "video-ai-learning-plan",
+ "post_url": "/de/guides/ki-lernen-in-30-tagen-ein-einsteigerplan-15/",
+ "run_id": 50587323544,
+ "qc": {
+  "post": {
+   "score": 92.6,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 1735,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://learningcenter.unc.edu/tips-and-tools/studying-101-study-smarter-not-harder/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-20",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.learningscientists.org/blog/2016/6/23-1",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-20",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-20"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "ok": true,
+   "status": 200,
+   "final": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+   "title": "Temporary chat in ChatGPT | OpenAI Help Center",
+   "verified": "2026-12-20"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-20T06:21:48Z",
+   "state": "draft_post",
+   "note": "built from run 50587323544"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-20T06:21:48Z"
+}

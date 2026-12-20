@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T06:21:11Z",
+ "updated": "2026-12-20T06:21:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18134,7 +18134,7 @@
     "fails": 1,
     "updated": "2026-12-19T00:40:14Z"
    },
-   "updated": "2026-12-20T06:21:06Z",
+   "updated": "2026-12-20T06:21:48Z",
    "qc": {
     "draft": {
      "total": 65.0,
@@ -18166,7 +18166,17 @@
    "run_id": 50587323544,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50587323544",
    "voiced_sha": "728a6b2b1aa9d818",
-   "voiced_at": "2026-12-20T06:21:06Z"
+   "voiced_at": "2026-12-20T06:21:06Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-learning-plan.de",
+    "url": "/de/guides/ki-lernen-in-30-tagen-ein-einsteigerplan-15/",
+    "words": 1735,
+    "links_ok": 2,
+    "links_dropped": 2,
+    "example": false,
+    "updated": "2026-12-20T06:21:48Z"
+   }
   },
   {
    "id": "ai-learning-plan.fr",
