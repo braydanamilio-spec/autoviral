@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T20:39:15Z",
+ "updated": "2026-12-20T22:25:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21445,6 +21445,90 @@
    "qc": {
     "pre": {
      "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "claude-md-memory.en.v3",
+   "slug": "claude-md-memory",
+   "lang": "en",
+   "kind": "short",
+   "title": "AI broke your rule: note or lock?",
+   "stage": "draft_silent",
+   "script_sha": "b38442556dacb1c4",
+   "run_id": "50687912959",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50687912959",
+   "artifact": "videos-claude-md-memory",
+   "drafted_at": "2026-12-20T22:25:27Z",
+   "updated": "2026-12-20T22:25:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.en.v3",
+   "slug": "voice-clone-scams",
+   "lang": "en",
+   "kind": "short",
+   "title": "That voice asking for money: real?",
+   "stage": "draft_silent",
+   "script_sha": "7ededc6b409ad6bb",
+   "run_id": "50687929068",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50687929068",
+   "artifact": "videos-voice-clone-scams",
+   "drafted_at": "2026-12-20T22:25:27Z",
+   "updated": "2026-12-20T22:25:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-summarize-pdf.en.v3",
+   "slug": "ai-summarize-pdf",
+   "lang": "en",
+   "kind": "short",
+   "title": "Summarize a PDF with AI, keep the facts",
+   "stage": "draft_silent",
+   "script_sha": "b8ca0aca8d91d654",
+   "run_id": "50687944697",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50687944697",
+   "artifact": "videos-ai-summarize-pdf",
+   "drafted_at": "2026-12-20T22:25:27Z",
+   "updated": "2026-12-20T22:25:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.en.v3",
+   "slug": "ai-small-business",
+   "lang": "en",
+   "kind": "short",
+   "title": "AI wrote a review: can you post it?",
+   "stage": "draft_silent",
+   "script_sha": "1b872979bb722c60",
+   "run_id": "50687960511",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50687960511",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-20T22:25:27Z",
+   "updated": "2026-12-20T22:25:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.2,
      "pass": true,
      "critical": 0
     }
