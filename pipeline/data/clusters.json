@@ -2,6 +2,66 @@
  "clusters": [
   {
    "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-20T21:05:06Z",
+   "id": "s-bf6839663c",
+   "items": [
+    "3b9104c86b9e"
+   ],
+   "last_seen": "2026-12-20T21:22:44Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "US Senate passes new chip export controls",
+   "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+  },
+  {
+   "domains": [
+    "koeck.dev"
+   ],
+   "first_published": "2026-12-20T19:52:05Z",
+   "id": "s-a0e914825c",
+   "items": [
+    "95b123179278"
+   ],
+   "last_seen": "2026-12-20T21:22:44Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+  },
+  {
+   "domains": [
+    "octopus-os.si"
+   ],
+   "first_published": "2026-12-20T18:09:31Z",
+   "id": "s-28d0b3c534",
+   "items": [
+    "025a36a66029"
+   ],
+   "last_seen": "2026-12-20T21:22:44Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "What models do when humanity disappears",
+   "url": "https://octopus-os.si/experiments/silent-earth/"
+  },
+  {
+   "domains": [
     "twitter.com"
    ],
    "first_published": "2026-12-20T17:35:58Z",
@@ -119,6 +179,26 @@
    ],
    "title": "« J’étais naïf, je pensais que ça allait prendre 10 jours » : cet étudiant niçois a gravé 180 DVD pour mettre à jour le GPS d’origine de sa Volvo de 2006",
    "url": "https://www.numerama.com/tech/2404363-jetais-naif-je-pensais-que-ca-allait-prendre-dix-jours-cet-etudiant-francais-a-grave-180-dvd-pour-mettre-a-jour-le-gps-dorigine-de-sa-volvo-de-2006.html"
+  },
+  {
+   "domains": [
+    "ycombinator.com"
+   ],
+   "first_published": "2026-12-20T14:12:38Z",
+   "id": "s-8bb62a1bcd",
+   "items": [
+    "fd75c63c9f40"
+   ],
+   "last_seen": "2026-12-20T21:22:44Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Ask HN: Future of AI?",
+   "url": "https://news.ycombinator.com/item?id=50977135"
   },
   {
    "domains": [
@@ -1741,6 +1821,26 @@
    ],
    "title": "HeyGen Identity Vault",
    "url": "https://www.producthunt.com/products/heygen"
+  },
+  {
+   "domains": [
+    "sebastianraschka.com"
+   ],
+   "first_published": "2026-12-18T14:51:24Z",
+   "id": "s-a219fa2fe8",
+   "items": [
+    "413fd187deda"
+   ],
+   "last_seen": "2026-12-20T21:22:44Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mistral 5 Architecture Notes",
+   "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html"
   },
   {
    "domains": [
@@ -16808,46 +16908,6 @@
    ],
    "title": "In 2027, Apple could launch smart glasses and so many iPhones",
    "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-13T19:33:17Z",
-   "id": "s-009ee34a54",
-   "items": [
-    "8c488379d4cd"
-   ],
-   "last_seen": "2026-12-14T08:11:26Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Claude users’ biggest request is AI safety",
-   "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
-  },
-  {
-   "domains": [
-    "sid.ai"
-   ],
-   "first_published": "2026-12-13T19:06:06Z",
-   "id": "s-fca28a214c",
-   "items": [
-    "389591095a95"
-   ],
-   "last_seen": "2026-12-14T08:11:26Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "AI is writing the equivalent of the public internet every 15 days",
-   "url": "https://www.sid.ai/research/llm-output-vs-human-text"
   }
  ]
 }
