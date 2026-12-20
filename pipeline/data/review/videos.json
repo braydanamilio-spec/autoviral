@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:35:40Z",
+ "updated": "2026-12-20T02:35:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15540,7 +15540,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50471931596",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-17T01:01:56Z",
-   "updated": "2026-12-19T09:54:11Z",
+   "updated": "2026-12-20T02:35:51Z",
    "qc": {
     "pre": {
      "score": 93.0,
@@ -15576,7 +15576,26 @@
     "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(21.7, 'um exemplo inventado', 'um exemplo')]): fix font/glyph fallback",
     "[pacing] still > 3.5 s at t=[(18.2, 6.8)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
     "[visual] repeated scene (same picture) at [(0.0, 17.833), (4.933, 17.833), (4.933, 25.033)] s: change the visual or merge"
-   ]
+   ],
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50571171088,
+    "since": "2026-12-20T02:35:51Z",
+    "sig": "45d4be0d7be7067d",
+    "sig_parts": {
+     "script": "b3f5465345b60a10",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b3f5465345b60a10",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:35:51Z"
+    ]
+   }
   },
   {
    "id": "ai-learning-plan.vi.v3",
