@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:52:21Z",
+ "updated": "2026-12-20T01:52:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20052,6 +20052,35 @@
     "alert": false
    },
    "updated": "2026-12-20T01:47:16Z"
+  },
+  {
+   "id": "free-vs-paid.en.v3",
+   "slug": "free-vs-paid",
+   "lang": "en.v3",
+   "kind": "short",
+   "title": "Pay for AI? Not yet.",
+   "stage": "draft_silent",
+   "script_sha": "3797304619f79f50",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50567253251,
+    "since": "2026-12-20T01:52:48Z",
+    "sig": "9e33070ca90e919d",
+    "sig_parts": {
+     "script": "3797304619f79f50",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3797304619f79f50",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T01:52:48Z"
+    ]
+   },
+   "updated": "2026-12-20T01:52:48Z"
   }
  ]
 }
