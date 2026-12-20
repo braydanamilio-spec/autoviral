@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:47:05Z",
+ "updated": "2026-12-20T01:47:16Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20010,6 +20010,33 @@
     "alert": false
    },
    "updated": "2026-12-20T01:47:05Z"
+  },
+  {
+   "id": "ai-glossary.de",
+   "slug": "ai-glossary",
+   "lang": "de",
+   "kind": "long",
+   "title": "12 KI-Begriffe, zu jedem ein Bild",
+   "stage": "draft_silent",
+   "script_sha": "cdad8813c3c089b7",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50566763732,
+    "since": "2026-12-20T01:47:16Z",
+    "sig": "1d47b83feba6889b",
+    "sig_parts": {
+     "script": "cdad8813c3c089b7",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "cdad8813c3c089b7",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-20T01:47:16Z"
   }
  ]
 }
