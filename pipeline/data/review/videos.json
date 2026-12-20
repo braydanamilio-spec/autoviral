@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T05:40:13Z",
+ "updated": "2026-12-20T05:40:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -7287,7 +7287,7 @@
     "updated": "2026-12-15T01:07:03Z",
     "stored": true
    },
-   "updated": "2026-12-20T00:06:36Z",
+   "updated": "2026-12-20T05:40:15Z",
    "qc": {
     "draft": {
      "total": 65.1,
@@ -7320,7 +7320,14 @@
    "voiced_at": "2026-12-15T01:07:03Z",
    "run_id": "49429619908",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49429619908",
-   "artifact": "long-prompt-injection-fr"
+   "artifact": "long-prompt-injection-fr",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-20T05:40:15Z",
+    "publish_at": "2026-12-24T10:50:00Z",
+    "fb_publish_at": "2026-12-24T13:20:00+01:00"
+   }
   },
   {
    "id": "prompt-injection.es",
