@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:08:02Z",
+ "updated": "2026-12-20T00:10:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17709,20 +17709,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "AI trò chuyện được khi tắt wifi không?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "eee70ef7bec1a158",
-   "run_id": "50308768540",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308768540",
+   "run_id": 50557157525,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50557157525",
    "artifact": "videos-local-llm-intro",
    "drafted_at": "2026-12-18T13:54:01Z",
-   "updated": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-20T00:10:29Z",
    "qc": {
     "pre": {
      "score": 94.0,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.934,
+      "pacing": 0.829
+     }
     }
-   }
+   },
+   "voiced_sha": "eee70ef7bec1a158",
+   "voiced_at": "2026-12-20T00:10:29Z"
   },
   {
    "id": "llm-explained.pt-BR.v3",
