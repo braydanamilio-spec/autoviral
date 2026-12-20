@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T06:21:06Z",
+ "updated": "2026-12-20T06:21:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19392,20 +19392,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "AI viết đánh giá: đăng được không?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "16bbf064dc32bc6f",
-   "run_id": "50491686227",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491686227",
+   "run_id": 50587335877,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50587335877",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-19T13:17:27Z",
-   "updated": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-20T06:21:11Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.862,
+      "pacing": 0.944
+     }
     }
-   }
+   },
+   "voiced_sha": "16bbf064dc32bc6f",
+   "voiced_at": "2026-12-20T06:21:11Z"
   },
   {
    "id": "ai-bias-basics.vi.v3",
