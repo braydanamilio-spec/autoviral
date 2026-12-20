@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:28:44Z",
+ "updated": "2026-12-20T02:28:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20491,10 +20491,10 @@
    "lang": "en.v3",
    "kind": "short",
    "title": "AI sounds sure: is it right?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d56de580c8dd42e0",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50569411697,
     "since": "2026-12-20T02:16:23Z",
@@ -20506,13 +20506,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "d56de580c8dd42e0",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T02:16:23Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 91.7
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:28:46Z",
+    "updated": "2026-12-20T02:28:46Z"
    },
-   "updated": "2026-12-20T02:16:23Z"
+   "updated": "2026-12-20T02:28:46Z",
+   "voiced_sha": "d56de580c8dd42e0",
+   "voiced_at": "2026-12-20T02:28:46Z",
+   "run_id": "50569411697",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50569411697",
+   "artifact": "videos-ai-fact-check",
+   "qc": {
+    "post": {
+     "score": 91.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.929,
+      "pacing": 0.667
+     }
+    }
+   }
   },
   {
    "id": "ai-fact-check.es.v3",
