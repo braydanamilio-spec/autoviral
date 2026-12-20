@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:22:14Z",
+ "updated": "2026-12-20T02:22:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20538,6 +20538,35 @@
     "updated": "2026-12-20T02:22:14Z"
    },
    "updated": "2026-12-20T02:22:14Z"
+  },
+  {
+   "id": "ai-fact-check.id.v3",
+   "slug": "ai-fact-check",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "AI terdengar yakin: benarkah?",
+   "stage": "draft_silent",
+   "script_sha": "c3bda123129467f0",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50569993665,
+    "since": "2026-12-20T02:22:40Z",
+    "sig": "6cd03ad4f8ebbd3c",
+    "sig_parts": {
+     "script": "c3bda123129467f0",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c3bda123129467f0",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:22:40Z"
+    ]
+   },
+   "updated": "2026-12-20T02:22:40Z"
   }
  ]
 }
