@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:18:41Z",
+ "updated": "2026-12-20T00:19:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17863,20 +17863,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "Resuma um PDF com IA sem perder fatos",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3f1972cec49f58b5",
-   "run_id": "50404439560",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404439560",
+   "run_id": 50557184811,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50557184811",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-18T22:50:05Z",
-   "updated": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-20T00:19:46Z",
    "qc": {
     "pre": {
      "score": 92.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 90.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.858,
+      "pacing": 0.675
+     }
     }
-   }
+   },
+   "voiced_sha": "3f1972cec49f58b5",
+   "voiced_at": "2026-12-20T00:19:46Z"
   },
   {
    "id": "free-vs-paid.vi.v3",
