@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:22:40Z",
+ "updated": "2026-12-20T02:22:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20567,6 +20567,35 @@
     ]
    },
    "updated": "2026-12-20T02:22:40Z"
+  },
+  {
+   "id": "ai-fact-check.hi.v3",
+   "slug": "ai-fact-check",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI पूरे यक़ीन से बोला: क्या सही है?",
+   "stage": "draft_silent",
+   "script_sha": "0db43110062be711",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50570010921,
+    "since": "2026-12-20T02:22:50Z",
+    "sig": "ef62619926f1d425",
+    "sig_parts": {
+     "script": "0db43110062be711",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0db43110062be711",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:22:50Z"
+    ]
+   },
+   "updated": "2026-12-20T02:22:50Z"
   }
  ]
 }
