@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:09:55Z",
+ "updated": "2026-12-20T02:10:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20246,6 +20246,35 @@
     ]
    },
    "updated": "2026-12-20T02:04:31Z"
+  },
+  {
+   "id": "free-vs-paid.hi.v3",
+   "slug": "free-vs-paid",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "पेड AI? अभी नहीं।",
+   "stage": "draft_silent",
+   "script_sha": "85db6e594cdac897",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50568838154,
+    "since": "2026-12-20T02:10:22Z",
+    "sig": "9a169f03ea9877b1",
+    "sig_parts": {
+     "script": "85db6e594cdac897",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "85db6e594cdac897",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:10:22Z"
+    ]
+   },
+   "updated": "2026-12-20T02:10:22Z"
   }
  ]
 }
