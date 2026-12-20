@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:52:25Z",
+ "updated": "2026-12-20T00:53:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19473,6 +19473,33 @@
     "alert": false
    },
    "updated": "2026-12-20T00:35:33Z"
+  },
+  {
+   "id": "free-vs-paid.hi",
+   "slug": "free-vs-paid",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI फ़्री या पेड: दाम देखे बिना फ़ैसला",
+   "stage": "draft_silent",
+   "script_sha": "3132248420e603e2",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50561801522,
+    "since": "2026-12-20T00:53:18Z",
+    "sig": "493441b888f4326b",
+    "sig_parts": {
+     "script": "3132248420e603e2",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3132248420e603e2",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-20T00:53:18Z"
   }
  ]
 }
