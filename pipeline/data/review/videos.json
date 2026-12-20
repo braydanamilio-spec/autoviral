@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T05:50:22Z",
+ "updated": "2026-12-20T06:21:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18109,7 +18109,7 @@
    "lang": "de",
    "kind": "long",
    "title": "KI lernen in 30 Tagen: ein Einsteigerplan, 15 Minuten am Tag",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "728a6b2b1aa9d818",
    "pipe": {
     "voiced": [],
@@ -18134,7 +18134,7 @@
     "fails": 1,
     "updated": "2026-12-19T00:40:14Z"
    },
-   "updated": "2026-12-19T00:40:14Z",
+   "updated": "2026-12-20T06:21:06Z",
    "qc": {
     "draft": {
      "total": 65.0,
@@ -18142,8 +18142,31 @@
      "pacing": 5.35,
      "run_id": "50415251097",
      "updated": "2026-12-19T00:33:46Z"
+    },
+    "post": {
+     "score": 92.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.756,
+      "pacing": 0.927
+     }
     }
-   }
+   },
+   "run_id": 50587323544,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50587323544",
+   "voiced_sha": "728a6b2b1aa9d818",
+   "voiced_at": "2026-12-20T06:21:06Z"
   },
   {
    "id": "ai-learning-plan.fr",
