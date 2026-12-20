@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:36:02Z",
+ "updated": "2026-12-20T02:41:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19376,22 +19376,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "Tự động hóa một việc, an toàn",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "1c268d7ae7e2829d",
-   "run_id": "50491725577",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491725577",
+   "run_id": "50570608930",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50570608930",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-19T13:17:27Z",
-   "updated": "2026-12-20T02:29:39Z",
+   "updated": "2026-12-20T02:41:08Z",
    "qc": {
     "pre": {
      "score": 92.5,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.925,
+      "pacing": 0.501
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50570608930,
     "since": "2026-12-20T02:29:39Z",
@@ -19403,12 +19422,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "1c268d7ae7e2829d",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T02:29:39Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 92.9
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:41:08Z",
+    "updated": "2026-12-20T02:41:08Z"
+   },
+   "voiced_sha": "1c268d7ae7e2829d",
+   "voiced_at": "2026-12-20T02:41:08Z"
   },
   {
    "id": "ai-privacy-checklist.vi.v3",
