@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:19:46Z",
+ "updated": "2026-12-20T00:19:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17905,20 +17905,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "Trả tiền cho AI? Chưa vội.",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "90dbf8a44fca9acb",
-   "run_id": "50404458162",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404458162",
+   "run_id": 50557198655,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50557198655",
    "artifact": "videos-free-vs-paid",
    "drafted_at": "2026-12-18T22:50:05Z",
-   "updated": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-20T00:19:49Z",
    "qc": {
     "pre": {
      "score": 93.1,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.948,
+      "pacing": 0.807
+     }
     }
-   }
+   },
+   "voiced_sha": "90dbf8a44fca9acb",
+   "voiced_at": "2026-12-20T00:19:49Z"
   },
   {
    "id": "ai-study-method.vi.v3",
