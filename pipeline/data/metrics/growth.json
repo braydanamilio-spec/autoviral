@@ -1367,7 +1367,7 @@
    "score": 97,
    "title": "هل تحتاج وكيل ذكاء اصطناعي؟ شجرة قرار",
    "url": "/ar/guides/wukala-al-dhaka-al-istinai/",
-   "views_28d": 670
+   "views_28d": 680
   },
   {
    "fixes": [
@@ -4405,7 +4405,7 @@
    "score": 100,
    "title": "Do You Need an AI Agent? A Decision Tree",
    "url": "/guides/ai-agents-explained/",
-   "views_28d": 770
+   "views_28d": 790
   },
   {
    "fixes": [],
@@ -11605,7 +11605,7 @@
    "score": 100,
    "title": "Bạn có cần AI agent không? Cây quyết định",
    "url": "/vi/guides/ai-agent-la-gi/",
-   "views_28d": 1490
+   "views_28d": 1520
   },
   {
    "fixes": [],
@@ -12463,7 +12463,7 @@
    "views_28d": 0
   }
  ],
- "generated_at": "2026-12-19T11:02:55Z",
+ "generated_at": "2026-12-20T11:13:32Z",
  "keywords": {
   "en": [
    {
@@ -12473,7 +12473,7 @@
     "hits": 2,
     "query": "context window full chatgpt",
     "seed": "context window",
-    "weight": 16
+    "weight": 14
    },
    {
     "action": "new_article",
@@ -12541,6 +12541,15 @@
    {
     "action": "new_article",
     "closest": "en/self-host-n8n-docker",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "n8n full course",
+    "seed": "n8n",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
     "query": "n8n login",
@@ -12570,17 +12579,17 @@
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n nod",
+    "query": "n8n node",
     "seed": "n8n",
     "weight": 6
    },
    {
     "action": "new_article",
-    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
-    "query": "claude code full course",
-    "seed": "claude code",
+    "query": "ai agents full course",
+    "seed": "ai agent",
     "weight": 5
    },
    {
@@ -12621,6 +12630,15 @@
    },
    {
     "action": "new_article",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code full course",
+    "seed": "claude code",
+    "weight": 4
+   },
+   {
+    "action": "new_article",
     "closest": "en/run-ai-model-offline-ollama",
     "coverage": 0.5,
     "hits": 1,
@@ -12640,11 +12658,20 @@
    {
     "action": "new_article",
     "closest": "en/self-host-n8n-docker",
-    "coverage": 0.33,
+    "coverage": 0.5,
     "hits": 1,
-    "query": "n8n full course",
+    "query": "n8n nod",
     "seed": "n8n",
     "weight": 4
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt vs google chess",
+    "seed": "chatgpt vs",
+    "weight": 3
    },
    {
     "action": "new_article",
@@ -12675,12 +12702,12 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
+    "closest": "en/llm-structured-json-output",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n careers",
-    "seed": "n8n",
-    "weight": 3
+    "query": "context window in llm",
+    "seed": "context window",
+    "weight": 2
    },
    {
     "action": "new_article",
@@ -12696,44 +12723,17 @@
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n node",
+    "query": "n8n academy",
     "seed": "n8n",
     "weight": 2
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-vs-gemini",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
     "coverage": 0.5,
     "hits": 1,
-    "query": "chatgpt vs stockfish gothamchess",
-    "seed": "chatgpt vs",
-    "weight": 1
-   },
-   {
-    "action": "new_article",
-    "closest": "en/llm-structured-json-output",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "context window in llm",
-    "seed": "context window",
-    "weight": 1
-   },
-   {
-    "action": "new_article",
-    "closest": "en/run-ai-model-offline-ollama",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "llm api cost meme",
-    "seed": "llm api cost",
-    "weight": 1
-   },
-   {
-    "action": "new_article",
-    "closest": "en/prompt-injection-defense",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "prompt engineering is dead",
-    "seed": "prompt engineering",
+    "query": "claude code free unlimited",
+    "seed": "claude code",
     "weight": 1
    }
   ],
@@ -13011,7 +13011,7 @@
   ]
  },
  "kind": "growth",
- "last_ok_at": "2026-12-19T11:02:55Z",
+ "last_ok_at": "2026-12-20T11:13:32Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
@@ -13078,7 +13078,7 @@
     "articles": 85,
     "avg_score": 99.9,
     "below_pass": 0,
-    "scheduled": 63
+    "scheduled": 62
    },
    "pt": {
     "articles": 85,
@@ -13113,29 +13113,29 @@
   }
  },
  "traffic": {
-  "last_ok_at": "2026-12-19T10:13:48Z",
+  "last_ok_at": "2026-12-20T10:18:26Z",
   "reason": null,
   "status": "ok",
   "top_pages": [
    {
     "path": "/",
-    "views": 2000,
-    "visits": 1940
+    "views": 2020,
+    "visits": 1960
    },
    {
     "path": "/ar/apps/",
-    "views": 1690,
-    "visits": 1690
+    "views": 1710,
+    "visits": 1710
    },
    {
     "path": "/apps/image-compressor/",
-    "views": 1620,
-    "visits": 1610
+    "views": 1650,
+    "visits": 1640
    },
    {
     "path": "/apps/",
-    "views": 1570,
-    "visits": 1510
+    "views": 1580,
+    "visits": 1520
    },
    {
     "path": "/ar/",
@@ -13144,32 +13144,32 @@
    },
    {
     "path": "/vi/guides/ai-agent-la-gi/",
-    "views": 1490,
-    "visits": 1480
+    "views": 1520,
+    "visits": 1510
    },
    {
     "path": "/apps/speech-to-text/",
-    "views": 1370,
-    "visits": 1340
+    "views": 1400,
+    "visits": 1360
    },
    {
     "path": "/vi/resources/cheat-sheet-claude-code/",
-    "views": 1340,
-    "visits": 1340
+    "views": 1360,
+    "visits": 1360
    },
    {
     "path": "/vi/",
-    "views": 810,
-    "visits": 760
+    "views": 820,
+    "visits": 770
    },
    {
     "path": "/guides/ai-agents-explained/",
-    "views": 770,
-    "visits": 730
+    "views": 790,
+    "visits": 750
    }
   ],
-  "views_28d": 60900,
-  "visits_28d": 56420
+  "views_28d": 61520,
+  "visits_28d": 57030
  },
  "translation_gaps": [
   {

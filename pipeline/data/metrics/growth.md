@@ -1,7 +1,7 @@
-# Growth report 2026-12-19
+# Growth report 2026-12-20
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 60900 views, 56420 visits
+- Traffic (28d): 61520 views, 57030 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -36,13 +36,13 @@
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
+| n8n full course | new_article | - |
 | n8n login | new_article | en/self-host-n8n-docker |
 | llm.api cost chart | new_article | en/run-ai-model-offline-ollama |
 | mcp server in telugu | new_article | en/mcp-server-tutorial |
-| n8n nod | new_article | en/self-host-n8n-docker |
-| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
+| n8n node | new_article | en/self-host-n8n-docker |
+| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | context window for chatgpt | new_article | en/what-is-mcp |
-| free ai tools for faceless youtube channel | new_article | en/free-ai-video-tools |
 
 ## Lowest scoring articles
 
