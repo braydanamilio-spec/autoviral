@@ -1,16 +1,16 @@
 {
  "dry_run": true,
- "generated": "2026-12-20T05:36:12Z",
+ "generated": "2026-12-20T12:49:39Z",
  "start": "2026-12-21",
  "days": 7,
  "ceiling_per_day": 36,
  "inventory": {
   "vi": {
    "approved_long": 12,
-   "approved_short": 14,
+   "approved_short": 17,
    "waiting_owner": 34,
    "days_of_long": 12,
-   "days_of_short": 4
+   "days_of_short": 5
   },
   "en": {
    "approved_long": 13,
@@ -27,10 +27,10 @@
    "days_of_short": 6
   },
   "de": {
-   "approved_long": 10,
+   "approved_long": 11,
    "approved_short": 18,
    "waiting_owner": 33,
-   "days_of_long": 10,
+   "days_of_long": 11,
    "days_of_short": 6
   },
   "fr": {
@@ -2043,8 +2043,8 @@
    "channel": "vi",
    "kind": "short",
    "n": 3,
-   "id": null,
-   "status": "empty",
+   "id": "ai-study-method.vi.v3",
+   "status": "approved",
    "publish_at": "2026-12-25T20:30:00+07:00",
    "fb_publish_at": "2026-12-25T22:00:00+07:00",
    "route": "grabcast",
@@ -2223,8 +2223,8 @@
    "channel": "vi",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "voice-clone-scams.vi.v3",
+   "status": "approved",
    "publish_at": "2026-12-26T07:00:00+07:00",
    "fb_publish_at": "2026-12-26T08:40:00+07:00",
    "route": "grabcast",
@@ -2367,8 +2367,8 @@
    "channel": "vi",
    "kind": "short",
    "n": 2,
-   "id": null,
-   "status": "empty",
+   "id": "ai-small-business.vi.v3",
+   "status": "approved",
    "publish_at": "2026-12-26T16:00:00+07:00",
    "fb_publish_at": "2026-12-26T17:30:00+07:00",
    "route": "grabcast",
