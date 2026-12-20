@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:52:50Z",
+ "updated": "2026-12-20T02:52:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15566,7 +15566,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50471931596",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-17T01:01:56Z",
-   "updated": "2026-12-20T02:35:51Z",
+   "updated": "2026-12-20T02:52:53Z",
    "qc": {
     "pre": {
      "score": 93.0,
@@ -15604,7 +15604,7 @@
     "[visual] repeated scene (same picture) at [(0.0, 17.833), (4.933, 17.833), (4.933, 25.033)] s: change the visual or merge"
    ],
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50571171088,
     "since": "2026-12-20T02:35:51Z",
@@ -15616,11 +15616,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "b3f5465345b60a10",
-    "reason": "",
+    "reason": "POST 94.2: pacing: picture static 6.8 s (> 5 s) at t=[18.2]; [visual] 1/29 scenes are mostly empty cards (t=[17.8] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[17.8] s; [visual] 3 consecutive scenes share one layout near t=34.7 s: vary the visual type; [visual] OCR does not read the on-screen text (stray marks / br",
     "alert": false,
     "voiced": [
      "2026-12-20T02:35:51Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 94.2
+    },
+    "fails": 1,
+    "updated": "2026-12-20T02:52:53Z"
    }
   },
   {
