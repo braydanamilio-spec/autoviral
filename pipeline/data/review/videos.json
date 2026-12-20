@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:47:30Z",
+ "updated": "2026-12-20T02:52:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13118,7 +13118,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173760278",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-15T03:38:47Z",
-   "updated": "2026-12-20T02:36:02Z",
+   "updated": "2026-12-20T02:52:50Z",
    "qc": {
     "pre": {
      "score": 93.9,
@@ -13156,7 +13156,7 @@
     "[pacing] still > 3.5 s at t=[(18.2, 6.0)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)"
    ],
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50571186594,
     "since": "2026-12-20T02:36:02Z",
@@ -13168,11 +13168,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "af9a1b7c6eed5b94",
-    "reason": "",
+    "reason": "POST 93.2: pacing: picture static 6.0 s (> 5 s) at t=[18.2]; [visual] 1/26 scenes are mostly empty cards (t=[31.6] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[31.6] s; [visual] text smaller than 20 px at t=[31.6] s; [visual] 3 consecutive scenes share one layout near t=26.9 s: vary the visual type; [visual] OCR do",
     "alert": false,
     "voiced": [
      "2026-12-20T02:36:02Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 93.2
+    },
+    "fails": 1,
+    "updated": "2026-12-20T02:52:50Z"
    }
   },
   {
