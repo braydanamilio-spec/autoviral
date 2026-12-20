@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:41:19Z",
+ "updated": "2026-12-20T02:41:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20876,10 +20876,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "AI ढूँढता है या अंदाज़ा लगाता है?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "88e2989b15f3d050",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50570579331,
     "since": "2026-12-20T02:29:17Z",
@@ -20891,13 +20891,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "88e2989b15f3d050",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T02:29:17Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.9
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:41:21Z",
+    "updated": "2026-12-20T02:41:21Z"
    },
-   "updated": "2026-12-20T02:29:17Z"
+   "updated": "2026-12-20T02:41:21Z",
+   "voiced_sha": "88e2989b15f3d050",
+   "voiced_at": "2026-12-20T02:41:21Z",
+   "run_id": "50570579331",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50570579331",
+   "artifact": "videos-llm-explained",
+   "qc": {
+    "post": {
+     "score": 96.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.944,
+      "pacing": 0.981
+     }
+    }
+   }
   },
   {
    "id": "llm-explained.ja.v3",
