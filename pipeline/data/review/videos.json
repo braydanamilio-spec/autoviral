@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T05:40:36Z",
+ "updated": "2026-12-20T05:50:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18025,20 +18025,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "Học cùng AI: thử trước, rồi hỏi",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d5eb7af26e5370a7",
-   "run_id": "50404481131",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50404481131",
+   "run_id": 50587299316,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50587299316",
    "artifact": "videos-ai-study-method",
    "drafted_at": "2026-12-18T22:50:05Z",
-   "updated": "2026-12-18T22:50:05Z",
+   "updated": "2026-12-20T05:50:19Z",
    "qc": {
     "pre": {
      "score": 92.9,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 91.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.939,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.806,
+      "pacing": 0.814
+     }
     }
-   }
+   },
+   "voiced_sha": "d5eb7af26e5370a7",
+   "voiced_at": "2026-12-20T05:50:19Z"
   },
   {
    "id": "voice-clone-scams.vi.v3",
