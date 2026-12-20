@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T12:58:52Z",
+ "updated": "2026-12-20T12:58:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19486,20 +19486,41 @@
    "lang": "en",
    "kind": "short",
    "title": "3 AI words people mix up",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3691061ba26c2dbd",
-   "run_id": "50491712590",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491712590",
+   "run_id": 50627795045,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50627795045",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-19T13:17:27Z",
-   "updated": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-20T12:58:55Z",
    "qc": {
     "pre": {
      "score": 95.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.889,
+      "pacing": 0.797
+     }
     }
-   }
+   },
+   "voiced_sha": "3691061ba26c2dbd",
+   "voiced_at": "2026-12-20T12:58:55Z"
   },
   {
    "id": "automation-basics.vi.v3",
