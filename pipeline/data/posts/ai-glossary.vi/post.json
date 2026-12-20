@@ -1,0 +1,74 @@
+{
+ "id": "ai-glossary.vi",
+ "slug": "ai-glossary",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-20T20:39:15Z",
+ "social": {},
+ "url_slug": "12-tu-ai-moi-tu-mot-buc-tranh",
+ "article_id": "video-ai-glossary",
+ "post_url": "/vi/guides/12-tu-ai-moi-tu-mot-buc-tranh/",
+ "run_id": 50670682601,
+ "qc": {
+  "post": {
+   "score": 93.3,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2317,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://developers.google.com/machine-learning/glossary",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.google.com/machine-learning/glossary",
+   "title": "Machine Learning Glossary | Google for Developers",
+   "verified": "2026-12-20"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "title": "Glossary - Claude Platform Docs",
+   "verified": "2026-12-20"
+  },
+  {
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "title": "LLMs: Fine-tuning, distillation, and prompt engineering | Machine Learning | Google for Developers",
+   "verified": "2026-12-20"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-20"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-20T20:39:15Z",
+   "state": "draft_post",
+   "note": "built from run 50670682601"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-20T20:39:15Z"
+}
