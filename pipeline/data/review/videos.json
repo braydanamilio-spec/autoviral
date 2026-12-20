@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:03:45Z",
+ "updated": "2026-12-20T02:03:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20074,10 +20074,10 @@
    "lang": "en.v3",
    "kind": "short",
    "title": "Pay for AI? Not yet.",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3797304619f79f50",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50567253251,
     "since": "2026-12-20T01:52:48Z",
@@ -20089,13 +20089,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "3797304619f79f50",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-20T01:52:48Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.4
+    },
+    "stored": false,
+    "store_since": "2026-12-20T02:03:51Z",
+    "updated": "2026-12-20T02:03:51Z"
    },
-   "updated": "2026-12-20T01:52:48Z"
+   "updated": "2026-12-20T02:03:51Z",
+   "voiced_sha": "3797304619f79f50",
+   "voiced_at": "2026-12-20T02:03:51Z",
+   "run_id": "50567253251",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50567253251",
+   "artifact": "videos-free-vs-paid",
+   "qc": {
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.979,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.916,
+      "pacing": 0.868
+     }
+    }
+   }
   }
  ]
 }
