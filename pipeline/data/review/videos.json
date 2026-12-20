@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:16:43Z",
+ "updated": "2026-12-20T01:16:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19487,13 +19487,13 @@
    "lang": "es",
    "kind": "long",
    "title": "¿IA gratis o de pago? Decide sin mirar precios",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4de0f60a622707d2",
    "pipe": {
     "voiced": [
      "2026-12-20T00:41:33Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50560690445,
     "since": "2026-12-20T00:41:33Z",
@@ -19509,12 +19509,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.2
+     "draft": 98.2,
+     "post": 94.0
     },
     "fails": 0,
-    "updated": "2026-12-20T00:40:41Z"
+    "updated": "2026-12-20T01:16:47Z",
+    "stored": true
    },
-   "updated": "2026-12-20T00:41:33Z",
+   "updated": "2026-12-20T01:16:47Z",
    "qc": {
     "draft": {
      "total": 67.2,
@@ -19522,8 +19524,32 @@
      "pacing": 7.6,
      "run_id": "50557347451",
      "updated": "2026-12-20T00:36:04Z"
+    },
+    "post": {
+     "score": 94.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.885,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.937,
+      "pacing": 0.901
+     }
     }
-   }
+   },
+   "voiced_sha": "4de0f60a622707d2",
+   "voiced_at": "2026-12-20T01:16:47Z",
+   "run_id": "50560690445",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50560690445",
+   "artifact": "long-free-vs-paid-es"
   },
   {
    "id": "free-vs-paid.id",
