@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:23:02Z",
+ "updated": "2026-12-20T02:23:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20625,6 +20625,35 @@
     ]
    },
    "updated": "2026-12-20T02:23:02Z"
+  },
+  {
+   "id": "llm-explained.id.v3",
+   "slug": "llm-explained",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "AI mencari jawaban atau menebak?",
+   "stage": "draft_silent",
+   "script_sha": "1057622c5ef987c9",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50570046682,
+    "since": "2026-12-20T02:23:13Z",
+    "sig": "ed9a6ee764784e39",
+    "sig_parts": {
+     "script": "1057622c5ef987c9",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1057622c5ef987c9",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:23:13Z"
+    ]
+   },
+   "updated": "2026-12-20T02:23:13Z"
   }
  ]
 }
