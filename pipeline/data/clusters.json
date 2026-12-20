@@ -2,6 +2,46 @@
  "clusters": [
   {
    "domains": [
+    "mdshare.online"
+   ],
+   "first_published": "2026-12-20T05:22:42Z",
+   "id": "s-74a4911755",
+   "items": [
+    "db3c13407d92"
+   ],
+   "last_seen": "2026-12-20T06:58:25Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "What If Friday Night Was Anthropic's Move 37?",
+   "url": "https://www.mdshare.online/s/9yhwjV1M1Ie1WGbYl_ZIy"
+  },
+  {
+   "domains": [
+    "daniellitt.com"
+   ],
+   "first_published": "2026-12-20T02:16:33Z",
+   "id": "s-a23db0bd84",
+   "items": [
+    "51cd215d1cac"
+   ],
+   "last_seen": "2026-12-20T06:58:25Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claudnt: A chatbot that refuses every request",
+   "url": "https://www.daniellitt.com/research-preview/"
+  },
+  {
+   "domains": [
     "lukasschwab.me"
    ],
    "first_published": "2026-12-19T22:47:07Z",
@@ -16358,6 +16398,7 @@
   },
   {
    "domains": [
+    "compute.cheap",
     "deepseek.com",
     "producthunt.com",
     "vercel.com"
@@ -16367,15 +16408,16 @@
    "items": [
     "de1e41cb6fbe",
     "c215f7d7343c",
-    "c4aedbc400ec"
+    "c4aedbc400ec",
+    "a766502bda51"
    ],
-   "last_seen": "2026-12-19T10:35:23Z",
+   "last_seen": "2026-12-20T06:58:25Z",
    "orgs": [
     "hackernews",
     "producthunt",
     "vercel"
    ],
-   "size": 3,
+   "size": 4,
    "sources": [
     "hn-top",
     "producthunt-ai",
@@ -16687,46 +16729,6 @@
    ],
    "title": "Muse en France, Kit 5G pour Freebox et Mozart des maths – le récap tech de la semaine",
    "url": "https://www.numerama.com/tech/2399639-muse-en-france-kit-5g-pour-freebox-et-mozart-des-maths-le-recap-tech-de-la-semaine.html"
-  },
-  {
-   "domains": [
-    "databricks.com"
-   ],
-   "first_published": "2026-12-13T05:19:24Z",
-   "id": "s-1b68820ebd",
-   "items": [
-    "9253f18b2e93"
-   ],
-   "last_seen": "2026-12-13T18:19:01Z",
-   "orgs": [
-    "databricks"
-   ],
-   "size": 1,
-   "sources": [
-    "databricks"
-   ],
-   "title": "Placer.ai goes real-time with Databricks",
-   "url": "https://www.databricks.com/blog/placerai-goes-real-time-databricks"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-13T01:28:47Z",
-   "id": "s-d2d334a528",
-   "items": [
-    "8a7e15203d54"
-   ],
-   "last_seen": "2026-12-13T03:12:40Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
   }
  ]
 }

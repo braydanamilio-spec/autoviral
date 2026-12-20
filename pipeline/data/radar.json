@@ -34,28 +34,31 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 325,
-   "id": "s-7bbd39d1de",
+   "hn_points": 450,
+   "id": "s-3aeade938f",
    "orgs": [
-    "hackernews"
+    "hackernews",
+    "openai"
    ],
    "parts": {
-    "fit": 0.5,
-    "fresh": 0.92,
-    "heat": 0.95,
-    "trust": 0.6
+    "fit": 1.0,
+    "fresh": 0.08,
+    "heat": 1.0,
+    "trust": 0.95
    },
-   "published": "2026-12-19T22:47:07Z",
-   "score": 81,
+   "published": "2026-12-18T08:00:00Z",
+   "score": 76,
    "sources": [
-    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+    "https://openai.com/index/introducing-gpt-live-1-2",
+    "https://openai.com/index/introducing-gpt-live-1-2/"
    ],
-   "title": "Don't pay Claude API rates",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video",
    "topics": [
-    "models"
+    "models",
+    "media"
    ],
-   "type": "community",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+   "type": "news",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
    "channels": [
@@ -71,31 +74,28 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 450,
-   "id": "s-3aeade938f",
+   "hn_points": 650,
+   "id": "s-7bbd39d1de",
    "orgs": [
-    "hackernews",
-    "openai"
+    "hackernews"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.17,
+    "fit": 0.5,
+    "fresh": 0.67,
     "heat": 1.0,
-    "trust": 0.95
+    "trust": 0.6
    },
-   "published": "2026-12-18T08:00:00Z",
-   "score": 78,
+   "published": "2026-12-19T22:47:07Z",
+   "score": 76,
    "sources": [
-    "https://openai.com/index/introducing-gpt-live-1-2",
-    "https://openai.com/index/introducing-gpt-live-1-2/"
+    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
    ],
-   "title": "Introducing GPT-Live-1.2 with full-duplex video",
+   "title": "Don't pay Claude API rates",
    "topics": [
-    "models",
-    "media"
+    "models"
    ],
-   "type": "news",
-   "url": "https://openai.com/index/introducing-gpt-live-1-2"
+   "type": "community",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
   },
   {
    "channels": [
@@ -159,19 +159,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 1650,
+   "hn_points": 1825,
    "id": "s-d608a5b048",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-19T16:14:51Z",
-   "score": 74,
+   "score": 69,
    "sources": [
     "https://github.com/the-shop/mitnc"
    ],
@@ -203,12 +203,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 0.63,
     "trust": 0.6
    },
    "published": "2026-12-19T16:58:16Z",
-   "score": 73,
+   "score": 68,
    "sources": [
     "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
    ],
@@ -219,43 +219,6 @@
    ],
    "type": "community",
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 125,
-   "id": "s-23904829fb",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.79,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T21:29:21Z",
-   "score": 71,
-   "sources": [
-    "https://dumpclaude.com/"
-   ],
-   "title": "Cancel Claude and Keep AI Research Open",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://dumpclaude.com/"
   },
   {
    "channels": [
@@ -314,6 +277,43 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 125,
+   "id": "s-23904829fb",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.58,
+    "heat": 0.79,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T21:29:21Z",
+   "score": 65,
+   "sources": [
+    "https://dumpclaude.com/"
+   ],
+   "title": "Cancel Claude and Keep AI Research Open",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://dumpclaude.com/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 725,
    "id": "s-6d1aade10c",
@@ -341,41 +341,6 @@
    ],
    "type": "news",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 50,
-   "id": "s-2a0b03d4cf",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.67,
-    "heat": 0.63,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T17:41:33Z",
-   "score": 63,
-   "sources": [
-    "https://www.manifold.security/blog/chicane-open-source-web-decoy"
-   ],
-   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-   "topics": [],
-   "type": "community",
-   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
   },
   {
    "channels": [
@@ -434,6 +399,43 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 50,
+   "id": "s-7517a86733",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.67,
+    "heat": 0.63,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T22:27:57Z",
+   "score": 63,
+   "sources": [
+    "https://sshu.sh/"
+   ],
+   "title": "SSHush – a policy-aware SSH agent",
+   "topics": [
+    "agents"
+   ],
+   "type": "community",
+   "url": "https://sshu.sh/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 325,
    "id": "s-46a107ca09",
@@ -476,52 +478,26 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 20,
-   "id": "s-7517a86733",
+   "hn_points": 75,
+   "id": "s-2a0b03d4cf",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.49,
+    "fresh": 0.5,
+    "heat": 0.7,
     "trust": 0.6
    },
-   "published": "2026-12-19T22:27:57Z",
-   "score": 62,
-   "sources": [
-    "https://sshu.sh/"
-   ],
-   "title": "SSHush – a policy-aware SSH agent",
-   "topics": [
-    "agents"
-   ],
-   "type": "community",
-   "url": "https://sshu.sh/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 1975,
-   "id": "s-c8674f293d",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.25,
-    "fresh": 0.58,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T14:06:24Z",
+   "published": "2026-12-19T17:41:33Z",
    "score": 60,
    "sources": [
-    "https://twitter.com/mark_k/status/2134189805395120497"
+    "https://www.manifold.security/blog/chicane-open-source-web-decoy"
    ],
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
    "topics": [],
    "type": "community",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497"
+   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
   },
   {
    "channels": [
@@ -555,7 +531,8 @@
    "sources": [
     "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
     "https://www.producthunt.com/products/deepseek",
-    "https://api-docs.deepseek.com/zh-cn/updates/"
+    "https://api-docs.deepseek.com/zh-cn/updates/",
+    "https://compute.cheap/models/deepseek-v4-1-flash"
    ],
    "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
    "topics": [
@@ -604,6 +581,30 @@
    "topics": [],
    "type": "news",
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+  },
+  {
+   "channels": [],
+   "draftable": false,
+   "hn_points": 2275,
+   "id": "s-c8674f293d",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.25,
+    "fresh": 0.42,
+    "heat": 1.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T14:06:24Z",
+   "score": 56,
+   "sources": [
+    "https://twitter.com/mark_k/status/2134189805395120497"
+   ],
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "topics": [],
+   "type": "community",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497"
   },
   {
    "channels": [

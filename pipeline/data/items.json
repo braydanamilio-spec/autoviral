@@ -2,11 +2,62 @@
  "items": [
   {
    "category": "community",
+   "first_seen": "2026-12-20T06:58:25Z",
+   "hn": {
+    "comments": 0,
+    "id": 50973739,
+    "points": 0
+   },
+   "id": "db3c13407d92",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T05:22:42Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "What If Friday Night Was Anthropic's Move 37?",
+   "url": "https://www.mdshare.online/s/9yhwjV1M1Ie1WGbYl_ZIy"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-20T06:58:25Z",
+   "hn": {
+    "comments": 100,
+    "id": 50972876,
+    "points": 225
+   },
+   "id": "a766502bda51",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T02:44:21Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+   "url": "https://compute.cheap/models/deepseek-v4-1-flash"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-20T06:58:25Z",
+   "hn": {
+    "comments": 25,
+    "id": 50972693,
+    "points": 225
+   },
+   "id": "51cd215d1cac",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T02:16:33Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Claudnt: A chatbot that refuses every request",
+   "url": "https://www.daniellitt.com/research-preview/"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-20T01:20:55Z",
    "hn": {
-    "comments": 175,
+    "comments": 275,
     "id": 50971112,
-    "points": 325
+    "points": 650
    },
    "id": "6fac35147dd4",
    "lang": "en",
@@ -23,7 +74,7 @@
    "hn": {
     "comments": 0,
     "id": 50970919,
-    "points": 20
+    "points": 50
    },
    "id": "3a1034609ca6",
    "lang": "en",
@@ -122,7 +173,7 @@
    "hn": {
     "comments": 0,
     "id": 50967788,
-    "points": 50
+    "points": 75
    },
    "id": "da2de73c4a35",
    "lang": "en",
@@ -166,9 +217,9 @@
    "category": "community",
    "first_seen": "2026-12-19T19:15:23Z",
    "hn": {
-    "comments": 400,
+    "comments": 425,
     "id": 50966598,
-    "points": 1650
+    "points": 1825
    },
    "id": "338a9b92c5d4",
    "lang": "en",
@@ -185,7 +236,7 @@
    "hn": {
     "comments": 0,
     "id": 50966500,
-    "points": 50
+    "points": 75
    },
    "id": "c0321ced41eb",
    "lang": "en",
@@ -212,9 +263,9 @@
    "category": "community",
    "first_seen": "2026-12-19T15:35:00Z",
    "hn": {
-    "comments": 700,
+    "comments": 750,
     "id": 50965083,
-    "points": 1975
+    "points": 2275
    },
    "id": "0d17fa5693ee",
    "lang": "en",
@@ -10836,30 +10887,6 @@
    "summary": "Cette semaine, les agents IA ont pris toute la place. Meta a lancé Muse en France, OpenAI a donné une adresse e-mail à ses dots avec Dotmail, Google a dégainé ses « minis » pour les entreprises et Anthropic a ouvert Claude Duet dans plus de 150 pays… sauf en Europe. En parallèle, Free a lancé un Kit 5G qui remplace la fibre pour ses Freebox et le « Mozart des maths », Terence Tao, a décortiqué en ",
    "title": "Muse en France, Kit 5G pour Freebox et Mozart des maths – le récap tech de la semaine",
    "url": "https://www.numerama.com/tech/2399639-muse-en-france-kit-5g-pour-freebox-et-mozart-des-maths-le-recap-tech-de-la-semaine.html"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-13T18:19:01Z",
-   "id": "9253f18b2e93",
-   "lang": "en",
-   "org": "databricks",
-   "published": "2026-12-13T05:19:24Z",
-   "source": "databricks",
-   "summary": "Placer.ai helps retailers, commercial real estate firms and local governments understand...",
-   "title": "Placer.ai goes real-time with Databricks",
-   "url": "https://www.databricks.com/blog/placerai-goes-real-time-databricks"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-13T03:12:40Z",
-   "id": "8a7e15203d54",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-13T01:28:47Z",
-   "source": "gemini-cli",
-   "summary": "Full Changelog : v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4",
-   "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
   }
  ]
 }
