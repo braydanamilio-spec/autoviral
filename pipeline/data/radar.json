@@ -85,12 +85,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.08,
+    "fresh": 0.0,
     "heat": 1.0,
     "trust": 0.85
    },
    "published": "2026-12-18T00:00:00Z",
-   "score": 74,
+   "score": 72,
    "sources": [
     "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
     "https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway",
@@ -122,19 +122,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 825,
+   "hn_points": 925,
    "id": "s-7bbd39d1de",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.5,
-    "fresh": 0.5,
+    "fresh": 0.42,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-19T22:47:07Z",
-   "score": 72,
+   "score": 70,
    "sources": [
     "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
    ],
@@ -144,6 +144,43 @@
    ],
    "type": "community",
    "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 10,
+   "id": "s-dfb80b5f59",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 1.0,
+    "heat": 0.39,
+    "trust": 0.6
+   },
+   "published": "2026-12-20T17:35:58Z",
+   "score": 69,
+   "sources": [
+    "https://twitter.com/IndieGameJoe/status/2134655237818294442"
+   ],
+   "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
   },
   {
    "channels": [
@@ -202,81 +239,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 1975,
-   "id": "s-d608a5b048",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T16:14:51Z",
-   "score": 65,
-   "sources": [
-    "https://github.com/the-shop/mitnc"
-   ],
-   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://github.com/the-shop/mitnc"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 50,
-   "id": "s-51792dbb71",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.33,
-    "heat": 0.63,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T16:58:16Z",
-   "score": 64,
-   "sources": [
-    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-   ],
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "topics": [
-    "agents",
-    "coding"
-   ],
-   "type": "community",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 725,
    "id": "s-6d1aade10c",
@@ -304,43 +266,6 @@
    ],
    "type": "news",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 125,
-   "id": "s-23904829fb",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.5,
-    "heat": 0.79,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T21:29:21Z",
-   "score": 63,
-   "sources": [
-    "https://dumpclaude.com/"
-   ],
-   "title": "Cancel Claude and Keep AI Research Open",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://dumpclaude.com/"
   },
   {
    "channels": [
@@ -440,6 +365,44 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 50,
+   "id": "s-51792dbb71",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.25,
+    "heat": 0.63,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T16:58:16Z",
+   "score": 62,
+   "sources": [
+    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+   ],
+   "title": "Google releases an open-source tool that reduces coding agent token usage",
+   "topics": [
+    "agents",
+    "coding"
+   ],
+   "type": "community",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 2000,
    "id": "s-6fde49b9b8",
@@ -509,34 +472,6 @@
    "topics": [],
    "type": "news",
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
-  },
-  {
-   "channels": [
-    "fr"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-b2bd48f021",
-   "orgs": [
-    "numerama"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.5
-   },
-   "published": "2026-12-20T10:40:00Z",
-   "score": 44,
-   "sources": [
-    "https://www.numerama.com/tech/2404481-mistral-5-widgets-claude-et-resolution-de-jepa-le-recap-tech-de-la-semaine.html"
-   ],
-   "title": "Mistral 5, widgets Claude et résolution de JEPA – le récap tech de la semaine",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://www.numerama.com/tech/2404481-mistral-5-widgets-claude-et-resolution-de-jepa-le-recap-tech-de-la-semaine.html"
   },
   {
    "channels": [
