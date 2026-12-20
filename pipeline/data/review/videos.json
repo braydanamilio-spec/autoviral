@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:59:44Z",
+ "updated": "2026-12-20T01:04:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -18565,13 +18565,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Gratis oder bezahlte KI: entscheide ohne Preise",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "caff875a538e96b7",
    "pipe": {
     "voiced": [
      "2026-12-20T00:23:22Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50558971667,
     "since": "2026-12-20T00:23:22Z",
@@ -18585,14 +18585,16 @@
     "script_sha": "caff875a538e96b7",
     "reason": "",
     "alert": false,
-    "tries": 1,
+    "tries": 0,
     "scores": {
-     "draft": 98.5
+     "draft": 98.5,
+     "post": 95.3
     },
     "fails": 0,
-    "updated": "2026-12-20T00:22:28Z"
+    "updated": "2026-12-20T01:04:50Z",
+    "stored": true
    },
-   "updated": "2026-12-20T00:23:22Z",
+   "updated": "2026-12-20T01:04:50Z",
    "qc": {
     "draft": {
      "total": 67.4,
@@ -18600,8 +18602,32 @@
      "pacing": 7.55,
      "run_id": "50423493716",
      "updated": "2026-12-19T01:39:07Z"
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.99,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.95,
+      "pacing": 0.887
+     }
     }
-   }
+   },
+   "voiced_sha": "caff875a538e96b7",
+   "voiced_at": "2026-12-20T01:04:50Z",
+   "run_id": "50558971667",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50558971667",
+   "artifact": "long-free-vs-paid-de"
   },
   {
    "id": "automation-basics.vi",
