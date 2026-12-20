@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T20:17:46Z",
+ "updated": "2026-12-20T20:18:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20113,7 +20113,7 @@
     "fails": 1,
     "updated": "2026-12-20T01:45:56Z"
    },
-   "updated": "2026-12-20T20:17:46Z",
+   "updated": "2026-12-20T20:18:24Z",
    "qc": {
     "draft": {
      "total": 63.6,
@@ -20145,7 +20145,17 @@
    "run_id": 50670668684,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50670668684",
    "voiced_sha": "2515a15a295bf7f3",
-   "voiced_at": "2026-12-20T20:17:46Z"
+   "voiced_at": "2026-12-20T20:17:46Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/automation-basics.fr",
+    "url": "/fr/guides/automatisez-une-tache-ennuyeuse-sans-risque/",
+    "words": 2170,
+    "links_ok": 7,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-20T20:18:24Z"
+   }
   },
   {
    "id": "automation-basics.es",
