@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:35:05Z",
+ "updated": "2026-12-20T02:35:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20677,7 +20677,7 @@
    "stage": "draft_silent",
    "script_sha": "0db43110062be711",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50570010921,
     "since": "2026-12-20T02:22:50Z",
@@ -20689,13 +20689,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "0db43110062be711",
-    "reason": "",
+    "reason": "POST 94.2: pacing: picture static 6.4 s (> 5 s) at t=[5.4, 26.6]; [visual] 1/31 scenes are mostly empty cards (t=[18.0] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[10.2] s; [visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.8, 'अदालत के आदेश से', 'के आदेश से'), (18.2, 'वही ai ",
     "alert": false,
     "voiced": [
      "2026-12-20T02:22:50Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 94.2
+    },
+    "fails": 1,
+    "updated": "2026-12-20T02:35:08Z"
    },
-   "updated": "2026-12-20T02:22:50Z"
+   "updated": "2026-12-20T02:35:08Z"
   },
   {
    "id": "ai-fact-check.ja.v3",
