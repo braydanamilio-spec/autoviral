@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T12:54:10Z",
+ "updated": "2026-12-20T12:58:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19444,20 +19444,41 @@
    "lang": "vi",
    "kind": "short",
    "title": "AI có trung lập không?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "7aba574376c3c028",
-   "run_id": "50491699145",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50491699145",
+   "run_id": 50627780914,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50627780914",
    "artifact": "videos-ai-bias-basics",
    "drafted_at": "2026-12-19T13:17:27Z",
-   "updated": "2026-12-19T13:17:27Z",
+   "updated": "2026-12-20T12:58:52Z",
    "qc": {
     "pre": {
      "score": 92.6,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.95,
+      "pacing": 0.868
+     }
     }
-   }
+   },
+   "voiced_sha": "7aba574376c3c028",
+   "voiced_at": "2026-12-20T12:58:52Z"
   },
   {
    "id": "ai-glossary.en.v3",
