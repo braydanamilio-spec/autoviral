@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:04:19Z",
+ "updated": "2026-12-20T02:04:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20158,6 +20158,35 @@
     ]
    },
    "updated": "2026-12-20T02:04:19Z"
+  },
+  {
+   "id": "free-vs-paid.id.v3",
+   "slug": "free-vs-paid",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Bayar AI? Belum tentu.",
+   "stage": "draft_silent",
+   "script_sha": "82c849ea5e6db283",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50568286737,
+    "since": "2026-12-20T02:04:31Z",
+    "sig": "2264c2ffd2783765",
+    "sig_parts": {
+     "script": "82c849ea5e6db283",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "82c849ea5e6db283",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:04:31Z"
+    ]
+   },
+   "updated": "2026-12-20T02:04:31Z"
   }
  ]
 }
