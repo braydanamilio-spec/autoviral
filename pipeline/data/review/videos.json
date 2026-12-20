@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:41:26Z",
+ "updated": "2026-12-20T02:46:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19382,7 +19382,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50570608930",
    "artifact": "videos-automation-basics",
    "drafted_at": "2026-12-19T13:17:27Z",
-   "updated": "2026-12-20T02:41:08Z",
+   "updated": "2026-12-20T02:46:54Z",
    "qc": {
     "pre": {
      "score": 92.5,
@@ -19410,7 +19410,7 @@
     }
    },
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 50570608930,
     "since": "2026-12-20T02:29:39Z",
@@ -19422,7 +19422,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "1c268d7ae7e2829d",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-20T02:29:39Z"
@@ -19431,9 +19431,11 @@
     "scores": {
      "post": 92.9
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-20T02:41:08Z",
-    "updated": "2026-12-20T02:41:08Z"
+    "updated": "2026-12-20T02:46:54Z",
+    "store_at": "2026-12-20T02:46:53Z",
+    "store_note": "stored"
    },
    "voiced_sha": "1c268d7ae7e2829d",
    "voiced_at": "2026-12-20T02:41:08Z"
