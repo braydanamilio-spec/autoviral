@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T13:02:04Z",
+ "updated": "2026-12-20T13:19:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21255,6 +21255,90 @@
       "visual": 0.991,
       "pacing": 0.451
      }
+    }
+   }
+  },
+  {
+   "id": "ai-study-method.en.v3",
+   "slug": "ai-study-method",
+   "lang": "en",
+   "kind": "short",
+   "title": "Study with AI: try first, then ask",
+   "stage": "draft_silent",
+   "script_sha": "7c6f0d6ce5ef2e62",
+   "run_id": "50630010171",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50630010171",
+   "artifact": "videos-ai-study-method",
+   "drafted_at": "2026-12-20T13:19:53Z",
+   "updated": "2026-12-20T13:19:53Z",
+   "qc": {
+    "pre": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-privacy-checklist.en.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "en",
+   "kind": "short",
+   "title": "What is safe to paste into a chatbot?",
+   "stage": "draft_silent",
+   "script_sha": "5cc1cd478d0698bd",
+   "run_id": "50630026052",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50630026052",
+   "artifact": "videos-ai-privacy-checklist",
+   "drafted_at": "2026-12-20T13:19:53Z",
+   "updated": "2026-12-20T13:19:53Z",
+   "qc": {
+    "pre": {
+     "score": 92.9,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-bias-basics.en.v3",
+   "slug": "ai-bias-basics",
+   "lang": "en",
+   "kind": "short",
+   "title": "Is AI neutral?",
+   "stage": "draft_silent",
+   "script_sha": "5510de7f8c8df757",
+   "run_id": "50630040918",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50630040918",
+   "artifact": "videos-ai-bias-basics",
+   "drafted_at": "2026-12-20T13:19:53Z",
+   "updated": "2026-12-20T13:19:53Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-meeting-notes.en.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "en",
+   "kind": "short",
+   "title": "AI in your meeting: who agreed?",
+   "stage": "draft_silent",
+   "script_sha": "dbbe8d825421f448",
+   "run_id": "50630055429",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50630055429",
+   "artifact": "videos-ai-meeting-notes",
+   "drafted_at": "2026-12-20T13:19:53Z",
+   "updated": "2026-12-20T13:19:53Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
     }
    }
   }
