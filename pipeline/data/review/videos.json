@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T01:17:33Z",
+ "updated": "2026-12-20T01:17:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -19728,6 +19728,33 @@
     "alert": false
    },
    "updated": "2026-12-20T01:17:33Z"
+  },
+  {
+   "id": "automation-basics.id",
+   "slug": "automation-basics",
+   "lang": "id",
+   "kind": "long",
+   "title": "Otomatiskan satu tugas membosankan dengan aman",
+   "stage": "draft_silent",
+   "script_sha": "a1c7b0b5e3819bf0",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50564067447,
+    "since": "2026-12-20T01:17:44Z",
+    "sig": "b10cf7fffe5b4edc",
+    "sig_parts": {
+     "script": "a1c7b0b5e3819bf0",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a1c7b0b5e3819bf0",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-20T01:17:44Z"
   }
  ]
 }
