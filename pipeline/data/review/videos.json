@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:07:55Z",
+ "updated": "2026-12-20T00:08:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12313,7 +12313,7 @@
     "updated": "2026-12-16T00:46:08Z",
     "stored": true
    },
-   "updated": "2026-12-16T00:46:08Z",
+   "updated": "2026-12-20T00:08:01Z",
    "qc": {
     "draft": {
      "total": 65.2,
@@ -12346,7 +12346,14 @@
    "voiced_at": "2026-12-16T00:46:08Z",
    "run_id": "49679649623",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49679649623",
-   "artifact": "long-ai-resume-fr"
+   "artifact": "long-ai-resume-fr",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-20T00:08:01Z",
+    "publish_at": "2026-12-24T10:50:00Z",
+    "fb_publish_at": "2026-12-24T13:20:00+01:00"
+   }
   },
   {
    "id": "ai-resume.es",
