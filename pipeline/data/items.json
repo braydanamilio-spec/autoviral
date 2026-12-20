@@ -2,6 +2,40 @@
  "items": [
   {
    "category": "community",
+   "first_seen": "2026-12-20T01:20:55Z",
+   "hn": {
+    "comments": 175,
+    "id": 50971112,
+    "points": 325
+   },
+   "id": "6fac35147dd4",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-19T22:47:07Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-20T01:20:55Z",
+   "hn": {
+    "comments": 0,
+    "id": 50970919,
+    "points": 20
+   },
+   "id": "3a1034609ca6",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-19T22:27:57Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "SSHush – a policy-aware SSH agent",
+   "url": "https://sshu.sh/"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-19T22:28:41Z",
    "hn": {
     "comments": 25,
@@ -132,9 +166,9 @@
    "category": "community",
    "first_seen": "2026-12-19T19:15:23Z",
    "hn": {
-    "comments": 375,
+    "comments": 400,
     "id": 50966598,
-    "points": 1450
+    "points": 1650
    },
    "id": "338a9b92c5d4",
    "lang": "en",
@@ -151,7 +185,7 @@
    "hn": {
     "comments": 0,
     "id": 50966500,
-    "points": 30
+    "points": 50
    },
    "id": "c0321ced41eb",
    "lang": "en",
@@ -178,9 +212,9 @@
    "category": "community",
    "first_seen": "2026-12-19T15:35:00Z",
    "hn": {
-    "comments": 625,
+    "comments": 700,
     "id": 50965083,
-    "points": 1700
+    "points": 1975
    },
    "id": "0d17fa5693ee",
    "lang": "en",
@@ -7289,6 +7323,23 @@
    "url": "https://www.theverge.com/games/1056824/meta-muse-windows-app"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-20T01:20:55Z",
+   "hn": {
+    "comments": 0,
+    "id": 50908800,
+    "points": 30
+   },
+   "id": "a72207eeb5f0",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-15T18:34:52Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "The Core Math Behind Transformers Was Invented in Soviet Georgia",
+   "url": "https://valeman.medium.com/the-core-math-behind-transformers-was-not-invented-at-google-it-was-published-53-years-earlier-in-a07b44f37e01"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-16T01:28:56Z",
    "id": "439d6066c418",
@@ -10809,23 +10860,6 @@
    "summary": "Full Changelog : v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4",
    "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-13T03:12:40Z",
-   "hn": {
-    "comments": 100,
-    "id": 50870672,
-    "points": 200
-   },
-   "id": "53cf9278edc6",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-12T22:48:46Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
-   "url": "https://math.mit.edu/~drew/erh/"
   }
  ]
 }

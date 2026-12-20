@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 46.5,
+   "age_hours": 49.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -52,7 +52,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 125.5,
+   "age_hours": 128.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -95,7 +95,7 @@
    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   },
   {
-   "age_hours": 118.5,
+   "age_hours": 121.4,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -136,7 +136,7 @@
    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
-   "age_hours": 38.5,
+   "age_hours": 41.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -173,40 +173,39 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 5.5,
+   "age_hours": 2.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.75,
-    "hn": 0.63,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.95,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T16:58:16Z",
+   "first_published": "2026-12-19T22:47:07Z",
    "fit_hits": [
-    "release",
-    "open-source",
-    "agent"
+    "claude",
+    "api"
    ],
-   "hn_points": 50,
-   "id": "s-51792dbb71",
+   "hn_points": 325,
+   "id": "s-7bbd39d1de",
    "items": [
-    "d65ccbe2bb16"
+    "6fac35147dd4"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 55,
+   "score": 57,
    "sources": [
     "hn-top"
    ],
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
   },
   {
-   "age_hours": 78.5,
+   "age_hours": 81.4,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -245,7 +244,7 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 94.5,
+   "age_hours": 97.4,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -282,12 +281,45 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 1.0,
+   "age_hours": 8.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.67,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T16:58:16Z",
+   "fit_hits": [
+    "release",
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 50,
+   "id": "s-51792dbb71",
+   "items": [
+    "d65ccbe2bb16"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 53,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Google releases an open-source tool that reduces coding agent token usage",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+  },
+  {
+   "age_hours": 3.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
+    "freshness": 0.83,
     "hn": 0.79,
     "trust": 0.6
    },
@@ -305,7 +337,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 52,
+   "score": 50,
    "sources": [
     "hn-top"
    ],
@@ -313,12 +345,12 @@
    "url": "https://dumpclaude.com/"
   },
   {
-   "age_hours": 6.3,
+   "age_hours": 9.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
+    "freshness": 0.67,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -326,7 +358,7 @@
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 1450,
+   "hn_points": 1650,
    "id": "s-d608a5b048",
    "items": [
     "338a9b92c5d4"
@@ -336,7 +368,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 51,
+   "score": 49,
    "sources": [
     "hn-top"
    ],
@@ -344,54 +376,23 @@
    "url": "https://github.com/the-shop/mitnc"
   },
   {
-   "age_hours": 8.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T14:06:24Z",
-   "fit_hits": [
-    "free"
-   ],
-   "hn_points": 1700,
-   "id": "s-c8674f293d",
-   "items": [
-    "0d17fa5693ee"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497"
-  },
-  {
-   "age_hours": 4.8,
+   "age_hours": 2.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.63,
+    "freshness": 0.83,
+    "hn": 0.49,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T17:41:33Z",
+   "first_published": "2026-12-19T22:27:57Z",
    "fit_hits": [
-    "open-source"
+    "agent"
    ],
-   "hn_points": 50,
-   "id": "s-2a0b03d4cf",
+   "hn_points": 20,
+   "id": "s-7517a86733",
    "items": [
-    "da2de73c4a35"
+    "3a1034609ca6"
    ],
    "n_sources": 1,
    "orgs": [
@@ -402,11 +403,42 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
+   "title": "SSHush – a policy-aware SSH agent",
+   "url": "https://sshu.sh/"
   },
   {
-   "age_hours": 142.5,
+   "age_hours": 11.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.58,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T14:06:24Z",
+   "fit_hits": [
+    "free"
+   ],
+   "hn_points": 1975,
+   "id": "s-c8674f293d",
+   "items": [
+    "0d17fa5693ee"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497"
+  },
+  {
+   "age_hours": 145.4,
    "breaking": false,
    "components": {
     "corroboration": 0.4,
@@ -443,7 +475,38 @@
    "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 100.5,
+   "age_hours": 7.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T17:41:33Z",
+   "fit_hits": [
+    "open-source"
+   ],
+   "hn_points": 50,
+   "id": "s-2a0b03d4cf",
+   "items": [
+    "da2de73c4a35"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
+  },
+  {
+   "age_hours": 103.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -483,40 +546,7 @@
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
   },
   {
-   "age_hours": 30.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-18T16:00:00Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-6bce76f242",
-   "items": [
-    "3edee6c4a3b2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
-  },
-  {
-   "age_hours": 70.5,
+   "age_hours": 73.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -550,38 +580,7 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 9.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.49,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T12:36:06Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 20,
-   "id": "s-a1a197df4e",
-   "items": [
-    "0d099b0d3cc5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude Conjectures copies unpublished results, and presents them as its own",
-   "url": "https://twitter.com/Jwestrob/status/2133940936669581496"
-  },
-  {
-   "age_hours": 26.6,
+   "age_hours": 29.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -612,7 +611,40 @@
    "url": "https://github.com/V3sr/chonk.cpp"
   },
   {
-   "age_hours": 77.6,
+   "age_hours": 33.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.92
+   },
+   "first_published": "2026-12-18T16:00:00Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-6bce76f242",
+   "items": [
+    "3edee6c4a3b2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "google-ai-blog"
+   ],
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+  },
+  {
+   "age_hours": 80.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -645,38 +677,38 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 4.3,
+   "age_hours": 12.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.5
+    "freshness": 0.5,
+    "hn": 0.49,
+    "trust": 0.6
    },
-   "first_published": "2026-12-19T18:15:00Z",
+   "first_published": "2026-12-19T12:36:06Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 0,
-   "id": "s-4cb9ee8b82",
+   "hn_points": 20,
+   "id": "s-a1a197df4e",
    "items": [
-    "a97da74f65eb"
+    "0d099b0d3cc5"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "hackernews"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 37,
    "sources": [
-    "numerama"
+    "hn-top"
    ],
-   "title": "Appel au boycott du mathématicien d’Anthropic, 2,3 millions d’hypothèses en biologie à vérifier, course au « Soleil artificiel » – le récap’ sciences de la semaine",
-   "url": "https://www.numerama.com/sciences/2404365-appel-au-boycott-du-mathematicien-danthropic-23-millions-dhypotheses-en-biologie-a-verifier-course-au-soleil-artificiel-le-recap-sciences-de-la-semaine.html"
+   "title": "Claude Conjectures copies unpublished results, and presents them as its own",
+   "url": "https://twitter.com/Jwestrob/status/2133940936669581496"
   },
   {
-   "age_hours": 46.5,
+   "age_hours": 49.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -710,103 +742,7 @@
    "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
   },
   {
-   "age_hours": 42.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.17,
-    "hn": 0.79,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T04:32:10Z",
-   "fit_hits": [
-    "new model"
-   ],
-   "hn_points": 125,
-   "id": "s-ed2847f19d",
-   "items": [
-    "d760f57c3d16"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Relic-Y2K is a new model trained with a knowledge cutoff of 31st December 1999",
-   "url": "https://www.gr.inc/releases/relic"
-  },
-  {
-   "age_hours": 41.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 0.9,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T05:30:04Z",
-   "fit_hits": [
-    "open-source"
-   ],
-   "hn_points": 250,
-   "id": "s-75dcf071e3",
-   "items": [
-    "0addca1ec369"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-   "url": "https://github.com/web-casa/divemakeup"
-  },
-  {
-   "age_hours": 23.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-18T23:04:08Z",
-   "fit_hits": [
-    "launch",
-    "chatgpt",
-    "gpt",
-    "voice"
-   ],
-   "hn_points": 0,
-   "id": "s-9b06f1bdb3",
-   "items": [
-    "54c70e60cb54"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "ChatGPT’s Skydive voice control is now on Windows",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
-  },
-  {
-   "age_hours": 27.8,
+   "age_hours": 30.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,

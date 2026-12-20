@@ -2,6 +2,46 @@
  "clusters": [
   {
    "domains": [
+    "lukasschwab.me"
+   ],
+   "first_published": "2026-12-19T22:47:07Z",
+   "id": "s-7bbd39d1de",
+   "items": [
+    "6fac35147dd4"
+   ],
+   "last_seen": "2026-12-20T01:20:55Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+  },
+  {
+   "domains": [
+    "sshu.sh"
+   ],
+   "first_published": "2026-12-19T22:27:57Z",
+   "id": "s-7517a86733",
+   "items": [
+    "3a1034609ca6"
+   ],
+   "last_seen": "2026-12-20T01:20:55Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "SSHush – a policy-aware SSH agent",
+   "url": "https://sshu.sh/"
+  },
+  {
+   "domains": [
     "dumpclaude.com"
    ],
    "first_published": "2026-12-19T21:29:21Z",
@@ -11150,6 +11190,26 @@
   },
   {
    "domains": [
+    "medium.com"
+   ],
+   "first_published": "2026-12-15T18:34:52Z",
+   "id": "s-a15cbb9cc7",
+   "items": [
+    "a72207eeb5f0"
+   ],
+   "last_seen": "2026-12-20T01:20:55Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "The Core Math Behind Transformers Was Invented in Soviet Georgia",
+   "url": "https://valeman.medium.com/the-core-math-behind-transformers-was-not-invented-at-google-it-was-published-53-years-earlier-in-a07b44f37e01"
+  },
+  {
+   "domains": [
     "tecnoblog.net"
    ],
    "first_published": "2026-12-15T18:12:58Z",
@@ -16667,26 +16727,6 @@
    ],
    "title": "Release v0.75.0-nightly.20261213.g2ecf9dce4",
    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261213.g2ecf9dce4"
-  },
-  {
-   "domains": [
-    "mit.edu"
-   ],
-   "first_published": "2026-12-12T22:48:46Z",
-   "id": "s-9bb58167b7",
-   "items": [
-    "53cf9278edc6"
-   ],
-   "last_seen": "2026-12-13T03:12:40Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
-   "url": "https://math.mit.edu/~drew/erh/"
   }
  ]
 }
