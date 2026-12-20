@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T00:10:29Z",
+ "updated": "2026-12-20T00:18:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -17751,20 +17751,41 @@
    "lang": "pt-BR",
    "kind": "short",
    "title": "A IA consulta ou chuta?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8d74e72b91808d80",
-   "run_id": "50308794273",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50308794273",
+   "run_id": 50557171191,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50557171191",
    "artifact": "videos-llm-explained",
    "drafted_at": "2026-12-18T13:54:01Z",
-   "updated": "2026-12-18T13:54:01Z",
+   "updated": "2026-12-20T00:18:41Z",
    "qc": {
     "pre": {
      "score": 92.6,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.977,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.994,
+      "pacing": 0.899
+     }
     }
-   }
+   },
+   "voiced_sha": "8d74e72b91808d80",
+   "voiced_at": "2026-12-20T00:18:41Z"
   },
   {
    "id": "ai-fact-check.vi.v3",
