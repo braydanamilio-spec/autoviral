@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T02:16:23Z",
+ "updated": "2026-12-20T02:16:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14676,7 +14676,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378396220",
    "artifact": "videos-ai-fact-check",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-18T20:20:48Z",
+   "updated": "2026-12-20T02:16:34Z",
    "qc": {
     "pre": {
      "score": 93.1,
@@ -14712,7 +14712,26 @@
     "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.2, 'réelle il a', 'de la')]): fix font/glyph fallback",
     "[pacing] still > 3.5 s at t=[(23.2, 5.5)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
     "[visual] repeated scene (same picture) at [(0.0, 30.6)] s: change the visual or merge"
-   ]
+   ],
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50569428163,
+    "since": "2026-12-20T02:16:34Z",
+    "sig": "fc4820661a43c0d7",
+    "sig_parts": {
+     "script": "5cc924d3a69bdc82",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5cc924d3a69bdc82",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-20T02:16:34Z"
+    ]
+   }
   },
   {
    "id": "ai-small-business.de.v3",
