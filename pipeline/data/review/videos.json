@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T21:22:50Z",
+ "updated": "2026-12-21T21:22:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14460,7 +14460,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50304763410",
    "artifact": "videos-free-vs-paid",
    "drafted_at": "2026-12-16T03:00:12Z",
-   "updated": "2026-12-21T11:16:37Z",
+   "updated": "2026-12-21T21:22:53Z",
    "qc": {
     "pre": {
      "score": 93.6,
@@ -14488,7 +14488,14 @@
     }
    },
    "voiced_sha": "5ea7b620f2924c88",
-   "voiced_at": "2026-12-18T13:38:08Z"
+   "voiced_at": "2026-12-18T13:38:08Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-21T21:22:53Z",
+    "publish_at": "2026-12-25T19:40:00Z",
+    "fb_publish_at": "2026-12-25T22:20:00+01:00"
+   }
   },
   {
    "id": "ai-study-method.de.v3",
