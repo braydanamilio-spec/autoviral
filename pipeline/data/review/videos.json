@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:13:54Z",
+ "updated": "2026-12-21T01:14:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20589,7 +20589,7 @@
     "updated": "2026-12-21T00:50:28Z",
     "stored": true
    },
-   "updated": "2026-12-21T00:50:28Z",
+   "updated": "2026-12-21T01:14:44Z",
    "qc": {
     "draft": {
      "total": 66.3,
@@ -20622,7 +20622,17 @@
    "voiced_at": "2026-12-21T00:50:28Z",
    "run_id": "50698383997",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50698383997",
-   "artifact": "long-ai-glossary-pt-BR"
+   "artifact": "long-ai-glossary-pt-BR",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-glossary.pt-BR",
+    "url": "/pt/guides/12-palavras-de-ia-uma-imagem-para-cada/",
+    "words": 1867,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-21T01:14:44Z"
+   }
   },
   {
    "id": "ai-glossary.de",
