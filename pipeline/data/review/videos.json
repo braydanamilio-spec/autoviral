@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:47:22Z",
+ "updated": "2026-12-21T01:47:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22585,6 +22585,35 @@
     ]
    },
    "updated": "2026-12-21T01:47:22Z"
+  },
+  {
+   "id": "ai-bias-basics.hi.v3",
+   "slug": "ai-bias-basics",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "क्या AI तटस्थ है?",
+   "stage": "draft_silent",
+   "script_sha": "5400604715e700fb",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50709799407,
+    "since": "2026-12-21T01:47:32Z",
+    "sig": "94992c17691a5009",
+    "sig_parts": {
+     "script": "5400604715e700fb",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5400604715e700fb",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:47:32Z"
+    ]
+   },
+   "updated": "2026-12-21T01:47:32Z"
   }
  ]
 }
