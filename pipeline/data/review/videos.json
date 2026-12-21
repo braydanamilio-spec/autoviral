@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T00:32:20Z",
+ "updated": "2026-12-21T00:32:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20464,13 +20464,13 @@
    "lang": "en",
    "kind": "long",
    "title": "12 AI words, one picture each",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "1ab86537bda3ae72",
    "pipe": {
     "voiced": [
      "2026-12-21T00:04:12Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50698366344,
     "since": "2026-12-21T00:04:12Z",
@@ -20486,12 +20486,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.8
+     "draft": 96.8,
+     "post": 95.4
     },
     "fails": 0,
-    "updated": "2026-12-20T02:15:39Z"
+    "updated": "2026-12-21T00:32:23Z",
+    "stored": true
    },
-   "updated": "2026-12-21T00:04:12Z",
+   "updated": "2026-12-21T00:32:23Z",
    "qc": {
     "draft": {
      "total": 66.4,
@@ -20499,8 +20501,32 @@
      "pacing": 7.64,
      "run_id": "50566731817",
      "updated": "2026-12-20T02:09:55Z"
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.866,
+      "pacing": 0.897
+     }
     }
-   }
+   },
+   "voiced_sha": "1ab86537bda3ae72",
+   "voiced_at": "2026-12-21T00:32:23Z",
+   "run_id": "50698366344",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50698366344",
+   "artifact": "long-ai-glossary-en"
   },
   {
    "id": "ai-glossary.pt-BR",
