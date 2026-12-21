@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:23:29Z",
+ "updated": "2026-12-21T16:46:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22180,7 +22180,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "Chạy mô hình AI trên máy của bạn",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "86e239f6689ef776",
    "pipe": {
     "voiced": [],
@@ -22205,7 +22205,7 @@
     "fails": 0,
     "updated": "2026-12-21T01:34:27Z"
    },
-   "updated": "2026-12-21T01:34:27Z",
+   "updated": "2026-12-21T16:46:58Z",
    "qc": {
     "draft": {
      "total": 64.5,
@@ -22213,8 +22213,31 @@
      "pacing": 7.27,
      "run_id": "50703568937",
      "updated": "2026-12-21T01:20:24Z"
+    },
+    "post": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.952,
+      "loudness": 0.998,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.889,
+      "pacing": 0.865
+     }
     }
-   }
+   },
+   "run_id": 50844251798,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50844251798",
+   "voiced_sha": "86e239f6689ef776",
+   "voiced_at": "2026-12-21T16:46:58Z"
   },
   {
    "id": "ai-glossary.es.v3",
