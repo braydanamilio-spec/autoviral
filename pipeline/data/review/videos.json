@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:46:33Z",
+ "updated": "2026-12-21T01:46:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22251,10 +22251,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "混ざりがちなAI用語3つ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "02549fb6fdaeecd9",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50708445439,
     "since": "2026-12-21T01:35:18Z",
@@ -22266,13 +22266,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "02549fb6fdaeecd9",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-21T01:35:18Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.5
+    },
+    "stored": false,
+    "store_since": "2026-12-21T01:46:35Z",
+    "updated": "2026-12-21T01:46:36Z"
    },
-   "updated": "2026-12-21T01:35:18Z"
+   "updated": "2026-12-21T01:46:36Z",
+   "voiced_sha": "02549fb6fdaeecd9",
+   "voiced_at": "2026-12-21T01:46:36Z",
+   "run_id": "50708445439",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50708445439",
+   "artifact": "videos-ai-glossary",
+   "qc": {
+    "post": {
+     "score": 96.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.892,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.971,
+      "pacing": 0.915
+     }
+    }
+   }
   },
   {
    "id": "automation-basics.es.v3",
