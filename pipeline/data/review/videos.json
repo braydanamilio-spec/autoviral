@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:53:19Z",
+ "updated": "2026-12-21T01:53:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22518,7 +22518,7 @@
    "stage": "draft_silent",
    "script_sha": "8f46e47d63f1f8d9",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50709127056,
     "since": "2026-12-21T01:41:30Z",
@@ -22530,13 +22530,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "8f46e47d63f1f8d9",
-    "reason": "",
+    "reason": "POST 92.5: pacing: picture static 5.1 s (> 5 s) at t=[21.9]; [sync] subtitle drift median 0.42 s / p90 0.55 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [visual] lopsided scenes (content crammed in one half) at t=[25.0] s; [visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(12.0, 'क़दम 1', 'क़दम'), (21.7, 'सेटअप के संदेश पढ़ें', 'सेटअप'), ",
     "alert": false,
     "voiced": [
      "2026-12-21T01:41:30Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 92.5
+    },
+    "fails": 1,
+    "updated": "2026-12-21T01:53:22Z"
    },
-   "updated": "2026-12-21T01:41:30Z"
+   "updated": "2026-12-21T01:53:22Z"
   },
   {
    "id": "local-llm-intro.ja.v3",
