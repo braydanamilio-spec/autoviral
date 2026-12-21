@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T11:13:26Z",
+ "updated": "2026-12-21T11:13:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6055,7 +6055,7 @@
     "fails": 1,
     "updated": "2026-12-09T08:16:18Z"
    },
-   "updated": "2026-12-21T00:47:15Z",
+   "updated": "2026-12-21T11:13:30Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -6097,6 +6097,13 @@
     "links_dropped": 0,
     "example": false,
     "updated": "2026-12-13T14:23:02Z"
+   },
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-21T11:13:30Z",
+    "publish_at": "2026-12-24T04:30:00Z",
+    "fb_publish_at": "2026-12-24T13:00:00+07:00"
    }
   },
   {
