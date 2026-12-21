@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:34:58Z",
+ "updated": "2026-12-21T01:35:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22168,6 +22168,35 @@
     ]
    },
    "updated": "2026-12-21T01:34:58Z"
+  },
+  {
+   "id": "ai-glossary.hi.v3",
+   "slug": "ai-glossary",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "3 AI शब्द जो लोग उलझा देते हैं",
+   "stage": "draft_silent",
+   "script_sha": "eb0c283d3288ce42",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50708425055,
+    "since": "2026-12-21T01:35:08Z",
+    "sig": "41e4b5d91f409f62",
+    "sig_parts": {
+     "script": "eb0c283d3288ce42",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "eb0c283d3288ce42",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:35:08Z"
+    ]
+   },
+   "updated": "2026-12-21T01:35:08Z"
   }
  ]
 }
