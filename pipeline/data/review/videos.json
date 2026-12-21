@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:35:08Z",
+ "updated": "2026-12-21T01:35:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22197,6 +22197,35 @@
     ]
    },
    "updated": "2026-12-21T01:35:08Z"
+  },
+  {
+   "id": "ai-glossary.ja.v3",
+   "slug": "ai-glossary",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "混ざりがちなAI用語3つ",
+   "stage": "draft_silent",
+   "script_sha": "02549fb6fdaeecd9",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50708445439,
+    "since": "2026-12-21T01:35:18Z",
+    "sig": "e2daa770e49577b6",
+    "sig_parts": {
+     "script": "02549fb6fdaeecd9",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "02549fb6fdaeecd9",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:35:18Z"
+    ]
+   },
+   "updated": "2026-12-21T01:35:18Z"
   }
  ]
 }
