@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 88.8,
+   "age_hours": 95.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -52,84 +52,47 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 167.8,
+   "age_hours": 23.5,
    "breaking": false,
    "components": {
-    "corroboration": 1.0,
+    "corroboration": 0.8,
     "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.6
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.85
    },
-   "first_published": "2026-12-14T17:00:00Z",
+   "first_published": "2026-12-21T00:00:00Z",
    "fit_hits": [
-    "free",
-    "agent",
+    "introduc",
     "claude",
-    "gemini"
+    "copilot",
+    "how to"
    ],
-   "hn_points": 475,
-   "id": "s-24c879cb55",
+   "hn_points": 0,
+   "id": "s-f8be2081af",
    "items": [
-    "8b9cd9e799f0",
-    "6c8313ab7acf",
-    "aebe8e137f00",
-    "06ab16f74180"
+    "9ad6427fbde9",
+    "bc3c26364370",
+    "b447a4892383"
    ],
-   "n_sources": 4,
+   "n_sources": 3,
    "orgs": [
-    "arstechnica",
-    "hackernews",
-    "heise",
-    "techcrunch"
+    "aws",
+    "github",
+    "vercel"
    ],
    "priority": "normal",
-   "score": 67,
+   "score": 60,
    "sources": [
-    "ars-ai",
-    "heise-ki",
-    "hn-top",
-    "techcrunch-ai"
+    "aws-ml",
+    "github-changelog",
+    "vercel"
    ],
-   "title": "Google’s new Gemini agent takes on Muse and Instinct",
-   "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 2.9,
-   "breaking": true,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.95,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-21T13:58:01Z",
-   "fit_hits": [
-    "introduc"
-   ],
-   "hn_points": 300,
-   "id": "s-6c6bf9729b",
-   "items": [
-    "f49e5ec37cba",
-    "736c79bf5e5b"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "priority": "breaking",
-   "score": 64,
-   "sources": [
-    "hn-top",
-    "openai-news"
-   ],
-   "title": "Introducing OpenAI Voyager",
-   "url": "https://openai.com/index/voyager"
-  },
-  {
-   "age_hours": 160.8,
+   "age_hours": 167.5,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -170,24 +133,24 @@
    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
-   "age_hours": 10.8,
+   "age_hours": 9.6,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
     "freshness": 0.58,
-    "hn": 0.81,
+    "hn": 1.0,
     "trust": 0.95
    },
-   "first_published": "2026-12-21T06:00:00Z",
+   "first_published": "2026-12-21T13:58:01Z",
    "fit_hits": [
-    "gpt"
+    "introduc"
    ],
-   "hn_points": 150,
-   "id": "s-161319e6b5",
+   "hn_points": 475,
+   "id": "s-6c6bf9729b",
    "items": [
-    "d6710ca00568",
-    "2aaddcd1e42e"
+    "f49e5ec37cba",
+    "736c79bf5e5b"
    ],
    "n_sources": 2,
    "orgs": [
@@ -195,16 +158,48 @@
     "openai"
    ],
    "priority": "normal",
-   "score": 56,
+   "score": 59,
    "sources": [
     "hn-top",
     "openai-news"
    ],
-   "title": "GPT-Ada helps physicists make progress on decades-old problems",
-   "url": "https://openai.com/index/gpt-ada-physics"
+   "title": "Introducing OpenAI Voyager",
+   "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 80.8,
+   "age_hours": 3.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.88,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T19:52:37Z",
+   "fit_hits": [
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 225,
+   "id": "s-27cc86e273",
+   "items": [
+    "2c6b3159b71d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Upload your agent logs to accelerate open-source LLM research",
+   "url": "https://commontraces.org/"
+  },
+  {
+   "age_hours": 87.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -241,7 +236,7 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 120.8,
+   "age_hours": 127.5,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -280,7 +275,41 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 136.8,
+   "age_hours": 17.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.93,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-21T06:00:00Z",
+   "fit_hits": [
+    "gpt"
+   ],
+   "hn_points": 300,
+   "id": "s-161319e6b5",
+   "items": [
+    "d6710ca00568",
+    "2aaddcd1e42e"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 53,
+   "sources": [
+    "hn-top",
+    "openai-news"
+   ],
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics"
+  },
+  {
+   "age_hours": 143.5,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -317,52 +346,117 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 2.1,
+   "age_hours": 2.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
     "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.75
    },
-   "first_published": "2026-12-21T14:43:59Z",
+   "first_published": "2026-12-21T21:16:51Z",
    "fit_hits": [
-    "gpt",
-    "copilot"
+    "agent",
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-c62bdb672c",
+   "id": "s-7be04bf959",
    "items": [
-    "b1790347ae22"
+    "9b24c74609e4"
    ],
    "n_sources": 1,
    "orgs": [
-    "github"
+    "openai"
    ],
    "priority": "normal",
-   "score": 50,
+   "score": 48,
    "sources": [
-    "github-changelog"
+    "openai-agents"
    ],
-   "title": "GPT-Ada is now in private preview for GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+   "title": "v0.29.0",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
   },
   {
-   "age_hours": 1.0,
+   "age_hours": 4.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T19:00:00Z",
+   "fit_hits": [
+    "release",
+    "introduc",
+    "new model",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-9fc23ffe2d",
+   "items": [
+    "905aea9d5229"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "normal",
+   "score": 48,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Anthropic debuts new models with controversial restrictions on AI research",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.92,
+    "hn": 0.55,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T21:46:34Z",
+   "fit_hits": [
+    "cursor"
+   ],
+   "hn_points": 30,
+   "id": "s-36e4185433",
+   "items": [
+    "33bf348dfa88"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 47,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+   "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+  },
+  {
+   "age_hours": 7.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.63,
+    "freshness": 0.67,
+    "hn": 0.9,
     "trust": 0.6
    },
    "first_published": "2026-12-21T15:50:02Z",
    "fit_hits": [
     "agent"
    ],
-   "hn_points": 50,
+   "hn_points": 250,
    "id": "s-515dc3851d",
    "items": [
     "9c87590a2e6d"
@@ -372,7 +466,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 47,
    "sources": [
     "hn-top"
    ],
@@ -380,7 +474,39 @@
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
   },
   {
-   "age_hours": 0.8,
+   "age_hours": 4.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-21T19:26:41Z",
+   "fit_hits": [
+    "release",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-10f7e4f301",
+   "items": [
+    "55cff52e184e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "technologyreview"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "mit-tr-ai"
+   ],
+   "title": "Why biologists sense an AI reckoning ahead",
+   "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
+  },
+  {
+   "age_hours": 0.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -389,29 +515,63 @@
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-21T16:00:00Z",
+   "first_published": "2026-12-21T23:29:58Z",
    "fit_hits": [
-    "copilot"
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-5ee45df49d",
+   "id": "s-dd4be7c3d2",
    "items": [
-    "2c2b627cf45b"
+    "0ff0bf205894"
    ],
    "n_sources": 1,
    "orgs": [
-    "github"
+    "google"
    ],
    "priority": "normal",
    "score": 46,
    "sources": [
-    "github-ai-blog"
+    "google-dev"
    ],
-   "title": "These are the Copilot skills GitHub employees use every day",
-   "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/"
+   "title": "Using decision models with A2UI",
+   "url": "https://developers.googleblog.com/using-decision-models-with-a2ui/"
   },
   {
-   "age_hours": 95.7,
+   "age_hours": 6.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T17:00:00Z",
+   "fit_hits": [
+    "release",
+    "launch",
+    "open source",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-20c8fe844b",
+   "items": [
+    "829d77908800"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Earendil releases Pi Roam, an open source agentic operating system",
+   "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+  },
+  {
+   "age_hours": 102.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -447,69 +607,167 @@
    "url": "https://www.anthropic.com/conjectures"
   },
   {
-   "age_hours": 15.3,
+   "age_hours": 4.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.97,
-    "trust": 0.6
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.8
    },
-   "first_published": "2026-12-21T01:30:52Z",
+   "first_published": "2026-12-21T19:31:37Z",
    "fit_hits": [
-    "claude"
+    "claude",
+    "api"
    ],
-   "hn_points": 400,
-   "id": "s-5839646788",
+   "hn_points": 0,
+   "id": "s-8afb29c53c",
    "items": [
-    "a9a3429560cd"
+    "ff221061295b"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "anthropic"
    ],
    "priority": "normal",
    "score": 44,
    "sources": [
-    "hn-top"
+    "anthropic-sdk"
    ],
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+   "title": "v2.24.0",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0"
   },
   {
-   "age_hours": 14.8,
+   "age_hours": 8.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-21T14:43:59Z",
+   "fit_hits": [
+    "gpt",
+    "copilot"
+   ],
+   "hn_points": 0,
+   "id": "s-c62bdb672c",
+   "items": [
+    "b1790347ae22"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "GPT-Ada is now in private preview for GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+  },
+  {
+   "age_hours": 6.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-21T16:51:56Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-ebea7bf4ca",
+   "items": [
+    "37739dc812e8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "tecnoblog"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "ChatGPT repete Gemini e ganha vídeo no modo Live",
+   "url": "https://tecnoblog.net/noticias/chatgpt-repete-gemini-e-ganha-video-no-modo-live/"
+  },
+  {
+   "age_hours": 3.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.87,
-    "trust": 0.6
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.85
    },
-   "first_published": "2026-12-21T01:58:31Z",
+   "first_published": "2026-12-21T19:35:06Z",
    "fit_hits": [
-    "agent"
+    "claude"
    ],
-   "hn_points": 200,
-   "id": "s-0bd5b6e3d3",
+   "hn_points": 0,
+   "id": "s-048c2f4d81",
    "items": [
-    "065228ea3517"
+    "0559447cd008"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "anthropic"
    ],
    "priority": "normal",
    "score": 43,
    "sources": [
-    "hn-top"
+    "claude-code"
    ],
-   "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
-   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned"
+   "title": "v2.1.354",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
   },
   {
-   "age_hours": 142.8,
+   "age_hours": 4.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T19:30:00Z",
+   "fit_hits": [
+    "release",
+    "pricing"
+   ],
+   "hn_points": 0,
+   "id": "s-353ec62059",
+   "items": [
+    "725d38c8b0a3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+  },
+  {
+   "age_hours": 149.5,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -549,85 +807,88 @@
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
   },
   {
-   "age_hours": 14.8,
+   "age_hours": 5.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.84,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-21T01:59:29Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 175,
-   "id": "s-6c93c0b996",
-   "items": [
-    "631b279437db"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
-   "url": "https://words.filippo.io/yubikey-agent-pqc/"
-  },
-  {
-   "age_hours": 15.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.83,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-21T01:45:19Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 150,
-   "id": "s-d80f0a2b81",
-   "items": [
-    "2db7467bc33b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
-  },
-  {
-   "age_hours": 0.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
+    "fit": 0.83,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.55
    },
-   "first_published": "2026-12-21T16:42:11Z",
+   "first_published": "2026-12-21T18:05:35Z",
    "fit_hits": [
-    "agent"
+    "release",
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-83ded02c4e",
+   "id": "s-4c66e0b85e",
    "items": [
-    "4cc8fd0d5592"
+    "4320f89bc564"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+  },
+  {
+   "age_hours": 6.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-21T17:03:15Z",
+   "fit_hits": [
+    "claude",
+    "mistral",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-f8f6b53121",
+   "items": [
+    "b7c614758f44"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Pas terrible pour rendre la pareille » : le patron de Mistral AI enfonce Anthropic, déjà menacé d’une hémorragie d’abonnés à Claude",
+   "url": "https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html"
+  },
+  {
+   "age_hours": 1.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T21:35:40Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 0,
+   "id": "s-6d7f51d51a",
+   "items": [
+    "76ee4da096f9"
    ],
    "n_sources": 1,
    "orgs": [
@@ -638,56 +899,58 @@
    "sources": [
     "techcrunch-ai"
    ],
-   "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
-   "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/"
+   "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+   "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
   },
   {
-   "age_hours": 2.0,
+   "age_hours": 6.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 1.0,
-    "trust": 0.6
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.85
    },
-   "first_published": "2026-12-21T14:47:45Z",
-   "fit_hits": [],
-   "hn_points": 500,
-   "id": "s-72623fe194",
+   "first_published": "2026-12-21T17:08:49Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-d7185ea5b9",
    "items": [
-    "01cdc9943fdb"
+    "cd6faed67998"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "huggingface"
    ],
    "priority": "normal",
-   "score": 40,
+   "score": 41,
    "sources": [
-    "hn-top"
+    "hf-blog"
    ],
-   "title": "Anthropic Wants to End Humanity's Good Fortunes",
-   "url": "https://simmsreeve.com/blog/lucky/"
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
   },
   {
-   "age_hours": 20.9,
+   "age_hours": 22.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
     "freshness": 0.33,
-    "hn": 1.0,
+    "hn": 0.97,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T19:52:05Z",
+   "first_published": "2026-12-21T01:30:52Z",
    "fit_hits": [
-    "gemini"
+    "claude"
    ],
-   "hn_points": 825,
-   "id": "s-a0e914825c",
+   "hn_points": 400,
+   "id": "s-5839646788",
    "items": [
-    "95b123179278"
+    "a9a3429560cd"
    ],
    "n_sources": 1,
    "orgs": [
@@ -698,42 +961,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
   },
   {
-   "age_hours": 1.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-21T14:52:36Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-239a2d3d90",
-   "items": [
-    "f4a8ff769778"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
-   "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/"
-  },
-  {
-   "age_hours": 112.8,
+   "age_hours": 119.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -767,7 +999,38 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 47.8,
+   "age_hours": 4.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-21T18:55:13Z",
+   "fit_hits": [
+    "open source"
+   ],
+   "hn_points": 0,
+   "id": "s-4b502bee87",
+   "items": [
+    "d8c902a71bc5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+   "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
+  },
+  {
+   "age_hours": 54.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -800,56 +1063,210 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 11.1,
+   "age_hours": 1.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
+    "fit": 0.25,
+    "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.95
+    "trust": 0.6
    },
-   "first_published": "2026-12-21T05:44:00Z",
+   "first_published": "2026-12-21T21:44:38Z",
    "fit_hits": [
-    "gpt"
+    "free"
    ],
    "hn_points": 0,
-   "id": "s-f63c4d8b71",
+   "id": "s-f1e5e454aa",
    "items": [
-    "974d4b44225e"
+    "367584d0ead3"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "arstechnica"
    ],
    "priority": "skip",
    "score": 39,
    "sources": [
-    "openai-news"
+    "ars-ai"
    ],
-   "title": "The next generation of game development",
-   "url": "https://openai.com/index/next-generation-game-development"
+   "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
+   "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/"
   },
   {
-   "age_hours": 11.6,
+   "age_hours": 3.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.58,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-21T19:48:44Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-f3f3be545e",
+   "items": [
+    "75bf9a199cb2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/"
+  },
+  {
+   "age_hours": 4.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-21T19:01:49Z",
+   "fit_hits": [
+    "introduc"
+   ],
+   "hn_points": 0,
+   "id": "s-fd5314a234",
+   "items": [
+    "8d0ace20a539"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/"
+  },
+  {
+   "age_hours": 21.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.87,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T01:58:31Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 200,
+   "id": "s-0bd5b6e3d3",
+   "items": [
+    "065228ea3517"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
+   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned"
+  },
+  {
+   "age_hours": 7.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-21T16:00:00Z",
+   "fit_hits": [
+    "copilot"
+   ],
+   "hn_points": 0,
+   "id": "s-5ee45df49d",
+   "items": [
+    "2c2b627cf45b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "These are the Copilot skills GitHub employees use every day",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/"
+  },
+  {
+   "age_hours": 21.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.84,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T01:59:29Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 175,
+   "id": "s-6c93c0b996",
+   "items": [
+    "631b279437db"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+   "url": "https://words.filippo.io/yubikey-agent-pqc/"
+  },
+  {
+   "age_hours": 6.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.55
    },
-   "first_published": "2026-12-21T05:15:00Z",
+   "first_published": "2026-12-21T17:01:00Z",
    "fit_hits": [
-    "chatgpt",
     "gpt",
-    "voice"
+    "rag"
    ],
    "hn_points": 0,
-   "id": "s-18212dc8f5",
+   "id": "s-851cd632fe",
    "items": [
-    "3a05aa737057"
+    "a6e3be880eff"
    ],
    "n_sources": 1,
    "orgs": [
@@ -860,137 +1277,73 @@
    "sources": [
     "heise-ki"
    ],
-   "title": "Montag: Zahlungsdienst Wero auf Wachstumskurs, ChatGPT Voice mit Videomodus",
-   "url": "https://www.heise.de/news/Montag-Zahlungsdienst-Wero-auf-Wachstumskurs-ChatGPT-Voice-mit-Videomodus-11567440.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "title": "GPT-Ada: OpenAI macht Spitzen-KI zum exklusiven Geschäft",
+   "url": "https://www.heise.de/news/OpenAI-will-mit-exklusiver-Spitzen-KI-Geld-verdienen-11568640.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 1.9,
+   "age_hours": 27.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-21T14:56:19Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-352eaeccf4",
-   "items": [
-    "8bc25d46f31d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "numerama"
-   ],
-   "title": "440 serveurs piratés par des agents IA : la réponse radicale des clouds coupés d’Internet [Sponso]",
-   "url": "https://www.numerama.com/tech/2403647-440-serveurs-pirates-par-des-agents-ia-la-reponse-radicale-des-clouds-coupes-dinternet.html"
-  },
-  {
-   "age_hours": 2.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
+    "freshness": 0.25,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-21T14:00:00Z",
+   "first_published": "2026-12-20T19:52:05Z",
    "fit_hits": [
-    "agent"
+    "gemini"
    ],
-   "hn_points": 0,
-   "id": "s-b720688acb",
+   "hn_points": 825,
+   "id": "s-a0e914825c",
    "items": [
-    "b724d73ac7a2"
+    "95b123179278"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "verge-ai"
+    "hn-top"
    ],
-   "title": "Instinct is the first AI agent given access to Amazon listings",
-   "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration"
+   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
   },
   {
-   "age_hours": 1.7,
+   "age_hours": 21.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.5
+    "freshness": 0.33,
+    "hn": 0.83,
+    "trust": 0.6
    },
-   "first_published": "2026-12-21T15:08:38Z",
+   "first_published": "2026-12-21T01:45:19Z",
    "fit_hits": [
     "agent"
    ],
-   "hn_points": 0,
-   "id": "s-e1e7758228",
+   "hn_points": 150,
+   "id": "s-d80f0a2b81",
    "items": [
-    "76bcf3dc5025"
+    "2db7467bc33b"
    ],
    "n_sources": 1,
    "orgs": [
-    "tecnoblog"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "tecnoblog"
+    "hn-top"
    ],
-   "title": "OpenAI encerra testes após IAs casarem e criarem uma “filha”",
-   "url": "https://tecnoblog.net/noticias/openai-encerra-testes-apos-ias-casarem-e-criarem-uma-filha/"
+   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
   },
   {
-   "age_hours": 11.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-21T05:00:00Z",
-   "fit_hits": [
-    "agent",
-    "deepseek",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-04d290c96b",
-   "items": [
-    "b6f552d14ccc"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Same Question, Different Fault: Testing Agent Failure Attribution on Matched Traces",
-   "url": "https://arxiv.org/abs/2612.30344"
-  },
-  {
-   "age_hours": 119.9,
+   "age_hours": 126.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1023,7 +1376,38 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 42.0,
+   "age_hours": 4.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T19:30:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-28f4ef715f",
+   "items": [
+    "4a5abf24f478"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "KI-Shopping: Stripe testet Provisionen für KI-Agenten",
+   "url": "https://www.heise.de/news/KI-Shopping-Stripe-testet-Provisionen-fuer-KI-Agenten-11568718.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 48.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1055,46 +1439,229 @@
    "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
   },
   {
-   "age_hours": 11.8,
+   "age_hours": 2.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
+    "fit": 0.08,
+    "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.35
+    "trust": 0.65
    },
-   "first_published": "2026-12-21T05:00:00Z",
+   "first_published": "2026-12-21T21:20:55Z",
    "fit_hits": [
-    "introduc",
     "agent",
-    "guide",
-    "benchmark"
+    "valuation"
    ],
    "hn_points": 0,
-   "id": "s-d21853e8a7",
+   "id": "s-83d30b4ca2",
    "items": [
-    "fdb7097b80b9"
+    "390463ed4de9"
    ],
    "n_sources": 1,
    "orgs": [
-    "arxiv"
+    "aws"
    ],
    "priority": "skip",
    "score": 37,
    "sources": [
-    "arxiv-cs-ai"
+    "aws-ml"
    ],
-   "title": "GEvol: Graph-Guided Benchmark Evolution for Terminal Agents",
-   "url": "https://arxiv.org/abs/2612.29820"
+   "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+   "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/"
   },
   {
-   "age_hours": 16.1,
+   "age_hours": 23.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-21T00:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "gpt"
+   ],
+   "hn_points": 0,
+   "id": "s-996a2b0ffa",
+   "items": [
+    "86ae11b19cf7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+  },
+  {
+   "age_hours": 0.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.42,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T22:56:11Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 0,
+   "id": "s-df811de4e4",
+   "items": [
+    "82a14c7f5ffa"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "IACR Board Statement on AI and the Future of Open Cryptographic Research",
+   "url": "https://iacr.org/policy/ai_statement.html"
+  },
+  {
+   "age_hours": 6.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T16:45:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-e0696dbbd6",
+   "items": [
+    "1625541c49c3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "databricks"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "databricks"
+   ],
+   "title": "Production ML for the agentic era: 2026 in review",
+   "url": "https://www.databricks.com/blog/production-ml-agentic-era-2026-review"
+  },
+  {
+   "age_hours": 8.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.67,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T14:47:45Z",
+   "fit_hits": [],
+   "hn_points": 500,
+   "id": "s-72623fe194",
+   "items": [
+    "01cdc9943fdb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic Wants to End Humanity's Good Fortunes",
+   "url": "https://simmsreeve.com/blog/lucky/"
+  },
+  {
+   "age_hours": 6.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T16:42:11Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-83ded02c4e",
+   "items": [
+    "4cc8fd0d5592"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
+   "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/"
+  },
+  {
+   "age_hours": 6.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-21T17:00:08Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 0,
+   "id": "s-d2eebd652e",
+   "items": [
+    "0cba77bdd6b3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "meta"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "meta-eng"
+   ],
+   "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+   "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+  },
+  {
+   "age_hours": 22.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.33,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -1112,7 +1679,7 @@
     "hackernews"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 35,
    "sources": [
     "hn-top"
    ],
@@ -1120,53 +1687,21 @@
    "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
   },
   {
-   "age_hours": 23.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-20T17:35:58Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 10,
-   "id": "s-dfb80b5f59",
-   "items": [
-    "191faac493a7"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
-   "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
-  },
-  {
-   "age_hours": 7.3,
+   "age_hours": 4.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 1.0,
+    "freshness": 0.83,
+    "hn": 0.71,
     "trust": 0.6
    },
-   "first_published": "2026-12-21T09:32:34Z",
+   "first_published": "2026-12-21T19:10:16Z",
    "fit_hits": [],
-   "hn_points": 1050,
-   "id": "s-61da5091a3",
+   "hn_points": 75,
+   "id": "s-eea8360e36",
    "items": [
-    "46b8f6ba1ca8"
+    "a96269a41a1c"
    ],
    "n_sources": 1,
    "orgs": [
@@ -1177,39 +1712,8 @@
    "sources": [
     "hn-top"
    ],
-   "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
-   "url": "https://twitter.com/arthurmensch/status/2134902728568774739"
-  },
-  {
-   "age_hours": 38.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 0.89,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-20T02:44:21Z",
-   "fit_hits": [
-    "deepseek"
-   ],
-   "hn_points": 225,
-   "id": "s-6fde49b9b8",
-   "items": [
-    "a766502bda51"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
-   "url": "https://compute.cheap/models/deepseek-v4-1-flash"
+   "title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+   "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/"
   }
  ]
 }
