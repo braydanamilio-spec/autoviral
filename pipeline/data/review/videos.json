@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:46:36Z",
+ "updated": "2026-12-21T01:46:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22352,7 +22352,7 @@
    "stage": "draft_silent",
    "script_sha": "2e814bf61c8ba14c",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50708486870,
     "since": "2026-12-21T01:35:39Z",
@@ -22364,13 +22364,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "2e814bf61c8ba14c",
-    "reason": "",
+    "reason": "POST 90.8: pacing: picture static 6.2 s (> 5 s) at t=[16.8]; [visual] 3/34 scenes are mostly empty cards (t=[8.7, 16.4, 37.5] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[8.7, 16.4, 20.9, 37.5] s; [visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(6.7, '作 り 話 の 例', '話 の 例'), (20.",
     "alert": false,
     "voiced": [
      "2026-12-21T01:35:39Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 90.8
+    },
+    "fails": 1,
+    "updated": "2026-12-21T01:46:38Z"
    },
-   "updated": "2026-12-21T01:35:39Z"
+   "updated": "2026-12-21T01:46:38Z"
   },
   {
    "id": "local-llm-intro.es.v3",
