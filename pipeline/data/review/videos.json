@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:53:48Z",
+ "updated": "2026-12-21T01:53:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22762,6 +22762,35 @@
     ]
    },
    "updated": "2026-12-21T01:53:48Z"
+  },
+  {
+   "id": "ai-privacy-checklist.es.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Qué es seguro pegar en un chatbot?",
+   "stage": "draft_silent",
+   "script_sha": "aaad3f55b200ea4a",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50710491191,
+    "since": "2026-12-21T01:53:58Z",
+    "sig": "4b9a560ba31e20f6",
+    "sig_parts": {
+     "script": "aaad3f55b200ea4a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "aaad3f55b200ea4a",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:53:58Z"
+    ]
+   },
+   "updated": "2026-12-21T01:53:58Z"
   }
  ]
 }
