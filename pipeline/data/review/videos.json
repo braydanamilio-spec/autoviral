@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:53:58Z",
+ "updated": "2026-12-21T01:54:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22791,6 +22791,35 @@
     ]
    },
    "updated": "2026-12-21T01:53:58Z"
+  },
+  {
+   "id": "ai-privacy-checklist.id.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Apa yang aman ditempel ke chatbot?",
+   "stage": "draft_silent",
+   "script_sha": "9af9439d06a613c0",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50710510568,
+    "since": "2026-12-21T01:54:08Z",
+    "sig": "6f22905840ecf8cb",
+    "sig_parts": {
+     "script": "9af9439d06a613c0",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "9af9439d06a613c0",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:54:08Z"
+    ]
+   },
+   "updated": "2026-12-21T01:54:08Z"
   }
  ]
 }
