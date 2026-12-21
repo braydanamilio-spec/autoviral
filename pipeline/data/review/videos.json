@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:47:52Z",
+ "updated": "2026-12-21T16:54:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23230,6 +23230,90 @@
       "visual": 0.807,
       "pacing": 0.873
      }
+    }
+   }
+  },
+  {
+   "id": "deepfake-spotting.es.v3",
+   "slug": "deepfake-spotting",
+   "lang": "es",
+   "kind": "short",
+   "title": "¿Video real o falso? Revisa primero la fuente",
+   "stage": "draft_silent",
+   "script_sha": "7ab63c4f4f73914c",
+   "run_id": "50850690628",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50850690628",
+   "artifact": "videos-deepfake-spotting",
+   "drafted_at": "2026-12-21T16:54:53Z",
+   "updated": "2026-12-21T16:54:53Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "choosing-a-model.hi.v3",
+   "slug": "choosing-a-model",
+   "lang": "hi",
+   "kind": "short",
+   "title": "AI मॉडल चुनें: रैंक नहीं, टेस्ट",
+   "stage": "draft_silent",
+   "script_sha": "c281b692e972934a",
+   "run_id": "50850719552",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50850719552",
+   "artifact": "videos-choosing-a-model",
+   "drafted_at": "2026-12-21T16:54:53Z",
+   "updated": "2026-12-21T16:54:53Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "choosing-a-model.id.v3",
+   "slug": "choosing-a-model",
+   "lang": "id",
+   "kind": "short",
+   "title": "Memilih model AI: uji, jangan urutkan",
+   "stage": "draft_silent",
+   "script_sha": "78e2b731765708d4",
+   "run_id": "50850749684",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50850749684",
+   "artifact": "videos-choosing-a-model",
+   "drafted_at": "2026-12-21T16:54:53Z",
+   "updated": "2026-12-21T16:54:53Z",
+   "qc": {
+    "pre": {
+     "score": 97.1,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "choosing-a-model.ja.v3",
+   "slug": "choosing-a-model",
+   "lang": "ja",
+   "kind": "short",
+   "title": "AIモデル選び：順位より実験",
+   "stage": "draft_silent",
+   "script_sha": "ce1ed06e1d26812a",
+   "run_id": "50850776371",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50850776371",
+   "artifact": "videos-choosing-a-model",
+   "drafted_at": "2026-12-21T16:54:53Z",
+   "updated": "2026-12-21T16:54:53Z",
+   "qc": {
+    "pre": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0
     }
    }
   }
