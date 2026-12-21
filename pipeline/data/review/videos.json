@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T21:19:47Z",
+ "updated": "2026-12-21T21:19:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8362,7 +8362,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678119741",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-11T00:08:18Z",
-   "updated": "2026-12-21T11:13:02Z",
+   "updated": "2026-12-21T21:19:50Z",
    "qc": {
     "pre": {
      "score": 95.3,
@@ -8390,7 +8390,14 @@
     }
    },
    "voiced_sha": "e327a9bc2a34c1e5",
-   "voiced_at": "2026-12-16T00:04:56Z"
+   "voiced_at": "2026-12-16T00:04:56Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-21T21:19:50Z",
+    "publish_at": "2026-12-23T19:30:00Z",
+    "fb_publish_at": "2026-12-23T22:10:00+01:00"
+   }
   },
   {
    "id": "rag.vi.v3",
