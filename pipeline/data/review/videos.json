@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:41:19Z",
+ "updated": "2026-12-21T01:41:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22363,6 +22363,35 @@
     ]
    },
    "updated": "2026-12-21T01:41:19Z"
+  },
+  {
+   "id": "local-llm-intro.hi.v3",
+   "slug": "local-llm-intro",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "क्या AI वाई-फ़ाई बंद होने पर चैट करता है?",
+   "stage": "draft_silent",
+   "script_sha": "8f46e47d63f1f8d9",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50709127056,
+    "since": "2026-12-21T01:41:30Z",
+    "sig": "903fb45b304c82cd",
+    "sig_parts": {
+     "script": "8f46e47d63f1f8d9",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8f46e47d63f1f8d9",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:41:30Z"
+    ]
+   },
+   "updated": "2026-12-21T01:41:30Z"
   }
  ]
 }
