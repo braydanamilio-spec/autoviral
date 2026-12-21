@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 72.7,
+   "age_hours": 79.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -52,7 +52,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 151.7,
+   "age_hours": 158.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -95,7 +95,7 @@
    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   },
   {
-   "age_hours": 144.7,
+   "age_hours": 151.1,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -136,7 +136,7 @@
    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
-   "age_hours": 64.7,
+   "age_hours": 71.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -173,7 +173,7 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 104.7,
+   "age_hours": 111.1,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -212,7 +212,7 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 120.7,
+   "age_hours": 127.1,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -249,23 +249,23 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 4.8,
+   "age_hours": 5.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
     "freshness": 0.75,
-    "hn": 0.96,
+    "hn": 0.97,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T19:52:05Z",
+   "first_published": "2026-12-21T01:30:52Z",
    "fit_hits": [
-    "gemini"
+    "claude"
    ],
-   "hn_points": 375,
-   "id": "s-a0e914825c",
+   "hn_points": 400,
+   "id": "s-5839646788",
    "items": [
-    "95b123179278"
+    "a9a3429560cd"
    ],
    "n_sources": 1,
    "orgs": [
@@ -276,59 +276,251 @@
    "sources": [
     "hn-top"
    ],
-   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
   },
   {
-   "age_hours": 7.1,
+   "age_hours": 5.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.39,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.87,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T17:35:58Z",
+   "first_published": "2026-12-21T01:58:31Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt"
+    "agent"
    ],
-   "hn_points": 10,
-   "id": "s-dfb80b5f59",
+   "hn_points": 200,
+   "id": "s-0bd5b6e3d3",
    "items": [
-    "191faac493a7"
+    "065228ea3517"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 49,
    "sources": [
     "hn-top"
    ],
-   "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
-   "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
+   "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
+   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned"
   },
   {
-   "age_hours": 1.2,
+   "age_hours": 5.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.92,
-    "hn": 0.39,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.83,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T23:28:01Z",
+   "first_published": "2026-12-21T01:45:19Z",
    "fit_hits": [
-    "api"
+    "agent"
    ],
-   "hn_points": 10,
-   "id": "s-35a737dd17",
+   "hn_points": 150,
+   "id": "s-d80f0a2b81",
    "items": [
-    "5f0848992dd4"
+    "2db7467bc33b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 48,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+  },
+  {
+   "age_hours": 11.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-20T19:52:05Z",
+   "fit_hits": [
+    "gemini"
+   ],
+   "hn_points": 625,
+   "id": "s-a0e914825c",
+   "items": [
+    "95b123179278"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 47,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T05:15:00Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt",
+    "voice"
+   ],
+   "hn_points": 0,
+   "id": "s-18212dc8f5",
+   "items": [
+    "3a05aa737057"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Montag: Zahlungsdienst Wero auf Wachstumskurs, ChatGPT Voice mit Videomodus",
+   "url": "https://www.heise.de/news/Montag-Zahlungsdienst-Wero-auf-Wachstumskurs-ChatGPT-Voice-mit-Videomodus-11567440.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 6.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T00:41:17Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 500,
+   "id": "s-eac6358bcb",
+   "items": [
+    "99e4a5e16749"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 46,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+   "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "deepseek",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-04d290c96b",
+   "items": [
+    "b6f552d14ccc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Same Question, Different Fault: Testing Agent Failure Attribution on Matched Traces",
+   "url": "https://arxiv.org/abs/2612.30344"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "guide",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-d21853e8a7",
+   "items": [
+    "fdb7097b80b9"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "GEvol: Graph-Guided Benchmark Evolution for Terminal Agents",
+   "url": "https://arxiv.org/abs/2612.29820"
+  },
+  {
+   "age_hours": 5.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.49,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T01:59:29Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 20,
+   "id": "s-6c93c0b996",
+   "items": [
+    "631b279437db"
    ],
    "n_sources": 1,
    "orgs": [
@@ -339,11 +531,76 @@
    "sources": [
     "hn-top"
    ],
-   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
-   "url": "https://peoplemakethings.com/diarize"
+   "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+   "url": "https://words.filippo.io/yubikey-agent-pqc/"
   },
   {
-   "age_hours": 126.7,
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "gpt",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-0a46f6e870",
+   "items": [
+    "d7397e20d5fc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Verify Before You Sign: Benchmark Sensitivity and Tool-Output Deference in LLM Portfolio Advice",
+   "url": "https://arxiv.org/abs/2612.29821"
+  },
+  {
+   "age_hours": 3.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-21T04:06:00Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 0,
+   "id": "s-2b20bbd32e",
+   "items": [
+    "15c16d8570c9"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "GPT-Live-1.2: Vollduplex-KI kann neben zuhören und sprechen nun auch sehen",
+   "url": "https://www.heise.de/news/GPT-Live-1-2-Vollduplex-KI-kann-neben-zuhoeren-und-sprechen-nun-auch-sehen-11567424.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 133.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -383,7 +640,39 @@
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
   },
   {
-   "age_hours": 31.7,
+   "age_hours": 2.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T04:46:38Z",
+   "fit_hits": [
+    "agent",
+    "voice"
+   ],
+   "hn_points": 0,
+   "id": "s-607baa03ae",
+   "items": [
+    "1cee45bc382f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Napster – Visible AI Agents with Voice, Video and Memory",
+   "url": "https://www.napster.com"
+  },
+  {
+   "age_hours": 38.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -416,39 +705,104 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 25.9,
+   "age_hours": 2.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.25,
-    "hn": 1.0,
+    "fit": 0.67,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "benchmark",
+    "voice"
+   ],
+   "hn_points": 0,
+   "id": "s-6affd76190",
+   "items": [
+    "302085144946"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?",
+   "url": "https://arxiv.org/abs/2612.30293"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-8c4a4ced7a",
+   "items": [
+    "8f8eed2cd419"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "DuoGate: Action and Context Control for Reliable Language Agents",
+   "url": "https://arxiv.org/abs/2612.29806"
+  },
+  {
+   "age_hours": 13.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.5,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T22:47:07Z",
+   "first_published": "2026-12-20T17:35:58Z",
    "fit_hits": [
-    "claude",
-    "api"
+    "chatgpt",
+    "gpt"
    ],
-   "hn_points": 925,
-   "id": "s-7bbd39d1de",
+   "hn_points": 10,
+   "id": "s-dfb80b5f59",
    "items": [
-    "6fac35147dd4"
+    "191faac493a7"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 41,
+   "score": 40,
    "sources": [
     "hn-top"
    ],
-   "title": "Don't pay Claude API rates",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+   "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
+   "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
   },
   {
-   "age_hours": 96.7,
+   "age_hours": 103.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -482,7 +836,39 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 103.8,
+   "age_hours": 32.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T22:47:07Z",
+   "fit_hits": [
+    "claude",
+    "api"
+   ],
+   "hn_points": 925,
+   "id": "s-7bbd39d1de",
+   "items": [
+    "6fac35147dd4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+  },
+  {
+   "age_hours": 110.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -515,21 +901,176 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 1.7,
+   "age_hours": 7.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.67,
+    "hn": 0.39,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-20T23:28:01Z",
+   "fit_hits": [
+    "api"
+   ],
+   "hn_points": 10,
+   "id": "s-35a737dd17",
+   "items": [
+    "5f0848992dd4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
+   "url": "https://peoplemakethings.com/diarize"
+  },
+  {
+   "age_hours": 6.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.67,
+    "freshness": 0.75,
+    "hn": 0.99,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T23:00:07Z",
+   "first_published": "2026-12-21T00:50:08Z",
    "fit_hits": [],
-   "hn_points": 50,
-   "id": "s-1cdcc8fd3a",
+   "hn_points": 425,
+   "id": "s-708d1046f0",
    "items": [
-    "c37f589de27f"
+    "5c288760f231"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic's developer backlash has officially broken a GitHub record",
+   "url": "https://twitter.com/hanoverr56/status/2134663585133412667"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-b8cbc89d03",
+   "items": [
+    "b6da8400eb3a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+   "url": "https://arxiv.org/abs/2612.29645"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 0,
+   "id": "s-d103b36986",
+   "items": [
+    "92c49cdc0317"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Shipped Cutoffs, Honest Writers: Auditing Released Text-Watermark Detectors on Student Essays and Code",
+   "url": "https://arxiv.org/abs/2612.29805"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-21T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-d2fceea450",
+   "items": [
+    "b121e7946ffe"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents",
+   "url": "https://arxiv.org/abs/2612.30413"
+  },
+  {
+   "age_hours": 3.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.84,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-21T03:09:08Z",
+   "fit_hits": [],
+   "hn_points": 175,
+   "id": "s-56d175c499",
+   "items": [
+    "4b81533dc2a2"
    ],
    "n_sources": 1,
    "orgs": [
@@ -540,11 +1081,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Unexpected goal drift during use of an internal model",
-   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+   "title": "Anthropic designed Rattle to prevent ML research",
+   "url": "https://twitter.com/macintogdev/status/2134722652149358923"
   },
   {
-   "age_hours": 32.4,
+   "age_hours": 38.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -575,23 +1116,21 @@
    "url": "https://github.com/the-shop/mitnc"
   },
   {
-   "age_hours": 27.2,
+   "age_hours": 7.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.79,
+    "fit": 0.0,
+    "freshness": 0.67,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T21:29:21Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 125,
-   "id": "s-23904829fb",
+   "first_published": "2026-12-20T23:50:36Z",
+   "fit_hits": [],
+   "hn_points": 1100,
+   "id": "s-35e85e6448",
    "items": [
-    "5256f14cbe6d"
+    "e8629e1da471"
    ],
    "n_sources": 1,
    "orgs": [
@@ -602,11 +1141,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Cancel Claude and Keep AI Research Open",
-   "url": "https://dumpclaude.com/"
+   "title": "Goodbye, Anthropic",
+   "url": "https://verne.sh/goodbye-anthropic/"
   },
   {
-   "age_hours": 56.7,
+   "age_hours": 63.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -639,7 +1178,7 @@
    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
   },
   {
-   "age_hours": 34.6,
+   "age_hours": 41.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
