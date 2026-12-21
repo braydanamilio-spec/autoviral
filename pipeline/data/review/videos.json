@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:46:58Z",
+ "updated": "2026-12-21T16:47:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22205,7 +22205,7 @@
     "fails": 0,
     "updated": "2026-12-21T01:34:27Z"
    },
-   "updated": "2026-12-21T16:46:58Z",
+   "updated": "2026-12-21T16:47:52Z",
    "qc": {
     "draft": {
      "total": 64.5,
@@ -22237,7 +22237,17 @@
    "run_id": 50844251798,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50844251798",
    "voiced_sha": "86e239f6689ef776",
-   "voiced_at": "2026-12-21T16:46:58Z"
+   "voiced_at": "2026-12-21T16:46:58Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/local-llm-intro.vi",
+    "url": "/vi/guides/chay-mo-hinh-ai-tren-may-cua-ban/",
+    "words": 2162,
+    "links_ok": 4,
+    "links_dropped": 4,
+    "example": false,
+    "updated": "2026-12-21T16:47:52Z"
+   }
   },
   {
    "id": "ai-glossary.es.v3",
