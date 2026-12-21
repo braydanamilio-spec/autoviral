@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:41:09Z",
+ "updated": "2026-12-21T01:41:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22334,6 +22334,35 @@
     ]
    },
    "updated": "2026-12-21T01:41:09Z"
+  },
+  {
+   "id": "local-llm-intro.id.v3",
+   "slug": "local-llm-intro",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Bisakah AI ngobrol tanpa WiFi?",
+   "stage": "draft_silent",
+   "script_sha": "cfa4d7affa865bf4",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50709107398,
+    "since": "2026-12-21T01:41:19Z",
+    "sig": "12d512dc21db8883",
+    "sig_parts": {
+     "script": "cfa4d7affa865bf4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "cfa4d7affa865bf4",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:41:19Z"
+    ]
+   },
+   "updated": "2026-12-21T01:41:19Z"
   }
  ]
 }
