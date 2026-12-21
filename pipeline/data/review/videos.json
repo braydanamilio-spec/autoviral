@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:54:08Z",
+ "updated": "2026-12-21T01:54:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22820,6 +22820,35 @@
     ]
    },
    "updated": "2026-12-21T01:54:08Z"
+  },
+  {
+   "id": "ai-privacy-checklist.hi.v3",
+   "slug": "ai-privacy-checklist",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "चैटबॉट में क्या चिपकाना सुरक्षित है?",
+   "stage": "draft_silent",
+   "script_sha": "fe49ad659e6210b0",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50710530082,
+    "since": "2026-12-21T01:54:19Z",
+    "sig": "e5182dd4888a3655",
+    "sig_parts": {
+     "script": "fe49ad659e6210b0",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fe49ad659e6210b0",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:54:19Z"
+    ]
+   },
+   "updated": "2026-12-21T01:54:19Z"
   }
  ]
 }
