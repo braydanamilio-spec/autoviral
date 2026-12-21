@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T00:45:22Z",
+ "updated": "2026-12-21T00:45:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21779,6 +21779,33 @@
     "alert": false
    },
    "updated": "2026-12-21T00:39:25Z"
+  },
+  {
+   "id": "ai-glossary.ja",
+   "slug": "ai-glossary",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIの12の用語を、絵で1つずつ",
+   "stage": "draft_silent",
+   "script_sha": "1a6ebe96a5af1099",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50702922768,
+    "since": "2026-12-21T00:45:24Z",
+    "sig": "3bf6beaae2001564",
+    "sig_parts": {
+     "script": "1a6ebe96a5af1099",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1a6ebe96a5af1099",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-21T00:45:24Z"
   }
  ]
 }
