@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:53:28Z",
+ "updated": "2026-12-21T01:53:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22733,6 +22733,35 @@
     "updated": "2026-12-21T01:53:28Z"
    },
    "updated": "2026-12-21T01:53:28Z"
+  },
+  {
+   "id": "ai-bias-basics.ja.v3",
+   "slug": "ai-bias-basics",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIは中立？",
+   "stage": "draft_silent",
+   "script_sha": "07d0f44efa894e1e",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50710471771,
+    "since": "2026-12-21T01:53:48Z",
+    "sig": "4c938e9d41ed067d",
+    "sig_parts": {
+     "script": "07d0f44efa894e1e",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "07d0f44efa894e1e",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:53:48Z"
+    ]
+   },
+   "updated": "2026-12-21T01:53:48Z"
   }
  ]
 }
