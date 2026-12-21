@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:59:49Z",
+ "updated": "2026-12-21T01:59:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22553,10 +22553,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "Wi-FiなしでAIと話せる？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9451a014fd4e2068",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50709741998,
     "since": "2026-12-21T01:47:01Z",
@@ -22568,13 +22568,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "9451a014fd4e2068",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-21T01:47:01Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 91.8
+    },
+    "stored": false,
+    "store_since": "2026-12-21T01:59:51Z",
+    "updated": "2026-12-21T01:59:51Z"
    },
-   "updated": "2026-12-21T01:47:01Z"
+   "updated": "2026-12-21T01:59:51Z",
+   "voiced_sha": "9451a014fd4e2068",
+   "voiced_at": "2026-12-21T01:59:51Z",
+   "run_id": "50709741998",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50709741998",
+   "artifact": "videos-local-llm-intro",
+   "qc": {
+    "post": {
+     "score": 91.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.86,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.876,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.826,
+      "pacing": 0.986
+     }
+    }
+   }
   },
   {
    "id": "ai-bias-basics.es.v3",
