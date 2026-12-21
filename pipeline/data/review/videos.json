@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T00:33:21Z",
+ "updated": "2026-12-21T00:38:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -20345,13 +20345,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "退屈な作業を、安全に自動化する方法",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "e6ec929320492557",
    "pipe": {
     "voiced": [
      "2026-12-21T00:04:01Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50698348251,
     "since": "2026-12-21T00:04:01Z",
@@ -20367,12 +20367,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.6
+     "draft": 97.6,
+     "post": 98.7
     },
     "fails": 0,
-    "updated": "2026-12-20T01:46:02Z"
+    "updated": "2026-12-21T00:38:25Z",
+    "stored": true
    },
-   "updated": "2026-12-21T00:04:01Z",
+   "updated": "2026-12-21T00:38:25Z",
    "qc": {
     "draft": {
      "total": 69.2,
@@ -20380,8 +20382,32 @@
      "pacing": 8.0,
      "run_id": "50565644580",
      "updated": "2026-12-20T01:45:16Z"
+    },
+    "post": {
+     "score": 98.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.967,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.972,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "e6ec929320492557",
+   "voiced_at": "2026-12-21T00:38:25Z",
+   "run_id": "50698348251",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50698348251",
+   "artifact": "long-automation-basics-ja"
   },
   {
    "id": "ai-glossary.vi",
