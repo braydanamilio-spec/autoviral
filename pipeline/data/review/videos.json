@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T02:06:24Z",
+ "updated": "2026-12-21T02:06:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22971,10 +22971,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "चैटबॉट में क्या चिपकाना सुरक्षित है?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fe49ad659e6210b0",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50710530082,
     "since": "2026-12-21T01:54:19Z",
@@ -22986,13 +22986,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "fe49ad659e6210b0",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-21T01:54:19Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 91.0
+    },
+    "stored": false,
+    "store_since": "2026-12-21T02:06:26Z",
+    "updated": "2026-12-21T02:06:26Z"
    },
-   "updated": "2026-12-21T01:54:19Z"
+   "updated": "2026-12-21T02:06:26Z",
+   "voiced_sha": "fe49ad659e6210b0",
+   "voiced_at": "2026-12-21T02:06:26Z",
+   "run_id": "50710530082",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50710530082",
+   "artifact": "videos-ai-privacy-checklist",
+   "qc": {
+    "post": {
+     "score": 91.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.905,
+      "silence": 1.0,
+      "voice_asr": 0.796,
+      "sync": 0.98,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.903,
+      "pacing": 0.931
+     }
+    }
+   }
   },
   {
    "id": "ai-privacy-checklist.ja.v3",
