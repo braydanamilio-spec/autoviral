@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:47:01Z",
+ "updated": "2026-12-21T01:47:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22527,6 +22527,35 @@
     ]
    },
    "updated": "2026-12-21T01:47:01Z"
+  },
+  {
+   "id": "ai-bias-basics.es.v3",
+   "slug": "ai-bias-basics",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Es neutral la IA?",
+   "stage": "draft_silent",
+   "script_sha": "52f5145262bd487f",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50709762331,
+    "since": "2026-12-21T01:47:11Z",
+    "sig": "906809ad7f451f52",
+    "sig_parts": {
+     "script": "52f5145262bd487f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "52f5145262bd487f",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:47:11Z"
+    ]
+   },
+   "updated": "2026-12-21T01:47:11Z"
   }
  ]
 }
