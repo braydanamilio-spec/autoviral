@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T06:36:26Z",
+ "updated": "2026-12-21T06:36:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21732,20 +21732,41 @@
    "lang": "en",
    "kind": "short",
    "title": "That voice asking for money: real?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "7ededc6b409ad6bb",
-   "run_id": "50687929068",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50687929068",
+   "run_id": 50743257432,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50743257432",
    "artifact": "videos-voice-clone-scams",
    "drafted_at": "2026-12-20T22:25:27Z",
-   "updated": "2026-12-20T22:25:27Z",
+   "updated": "2026-12-21T06:36:28Z",
    "qc": {
     "pre": {
      "score": 92.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.875,
+      "pacing": 0.818
+     }
     }
-   }
+   },
+   "voiced_sha": "7ededc6b409ad6bb",
+   "voiced_at": "2026-12-21T06:36:28Z"
   },
   {
    "id": "ai-summarize-pdf.en.v3",
