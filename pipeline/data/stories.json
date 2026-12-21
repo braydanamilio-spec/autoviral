@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 69.4,
+   "age_hours": 72.7,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -52,7 +52,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 148.4,
+   "age_hours": 151.7,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -95,7 +95,7 @@
    "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
   },
   {
-   "age_hours": 141.4,
+   "age_hours": 144.7,
    "breaking": false,
    "components": {
     "corroboration": 0.8,
@@ -136,12 +136,12 @@
    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
   },
   {
-   "age_hours": 61.4,
+   "age_hours": 64.7,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 1.0,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 1.0,
     "trust": 0.95
    },
@@ -164,7 +164,7 @@
     "openai"
    ],
    "priority": "normal",
-   "score": 56,
+   "score": 54,
    "sources": [
     "hn-top",
     "openai-news"
@@ -173,7 +173,7 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 101.4,
+   "age_hours": 104.7,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -212,7 +212,7 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 117.4,
+   "age_hours": 120.7,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -249,20 +249,20 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 1.5,
+   "age_hours": 4.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.63,
+    "freshness": 0.75,
+    "hn": 0.96,
     "trust": 0.6
    },
    "first_published": "2026-12-20T19:52:05Z",
    "fit_hits": [
     "gemini"
    ],
-   "hn_points": 50,
+   "hn_points": 375,
    "id": "s-a0e914825c",
    "items": [
     "95b123179278"
@@ -272,7 +272,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 50,
    "sources": [
     "hn-top"
    ],
@@ -280,12 +280,12 @@
    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
   },
   {
-   "age_hours": 3.8,
+   "age_hours": 7.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.83,
+    "freshness": 0.67,
     "hn": 0.39,
     "trust": 0.6
    },
@@ -304,7 +304,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 44,
    "sources": [
     "hn-top"
    ],
@@ -312,95 +312,23 @@
    "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
   },
   {
-   "age_hours": 165.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.4,
-    "fit": 0.33,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.7
-   },
-   "first_published": "2026-12-14T00:00:00Z",
-   "fit_hits": [
-    "deepseek"
-   ],
-   "hn_points": 2000,
-   "id": "s-6fde49b9b8",
-   "items": [
-    "de1e41cb6fbe",
-    "c215f7d7343c",
-    "c4aedbc400ec",
-    "a766502bda51"
-   ],
-   "n_sources": 3,
-   "orgs": [
-    "hackernews",
-    "producthunt",
-    "vercel"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "hn-top",
-    "producthunt-ai",
-    "vercel"
-   ],
-   "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
-  },
-  {
-   "age_hours": 28.4,
+   "age_hours": 1.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
-    "hn": 0.63,
+    "fit": 0.17,
+    "freshness": 0.92,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T16:58:16Z",
+   "first_published": "2026-12-20T23:28:01Z",
    "fit_hits": [
-    "release",
-    "open-source",
-    "agent"
-   ],
-   "hn_points": 50,
-   "id": "s-51792dbb71",
-   "items": [
-    "d65ccbe2bb16"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-  },
-  {
-   "age_hours": 22.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.33,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T22:47:07Z",
-   "fit_hits": [
-    "claude",
     "api"
    ],
-   "hn_points": 925,
-   "id": "s-7bbd39d1de",
+   "hn_points": 10,
+   "id": "s-35a737dd17",
    "items": [
-    "6fac35147dd4"
+    "5f0848992dd4"
    ],
    "n_sources": 1,
    "orgs": [
@@ -411,11 +339,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Don't pay Claude API rates",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
+   "url": "https://peoplemakethings.com/diarize"
   },
   {
-   "age_hours": 123.4,
+   "age_hours": 126.7,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -455,7 +383,72 @@
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
   },
   {
-   "age_hours": 93.4,
+   "age_hours": 31.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T16:58:16Z",
+   "fit_hits": [
+    "release",
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 50,
+   "id": "s-51792dbb71",
+   "items": [
+    "d65ccbe2bb16"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Google releases an open-source tool that reduces coding agent token usage",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+  },
+  {
+   "age_hours": 25.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.25,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T22:47:07Z",
+   "fit_hits": [
+    "claude",
+    "api"
+   ],
+   "hn_points": 925,
+   "id": "s-7bbd39d1de",
+   "items": [
+    "6fac35147dd4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+  },
+  {
+   "age_hours": 96.7,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -489,69 +482,7 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 29.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T16:14:51Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 2025,
-   "id": "s-d608a5b048",
-   "items": [
-    "338a9b92c5d4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-   "url": "https://github.com/the-shop/mitnc"
-  },
-  {
-   "age_hours": 23.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.79,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T21:29:21Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 125,
-   "id": "s-23904829fb",
-   "items": [
-    "5256f14cbe6d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Cancel Claude and Keep AI Research Open",
-   "url": "https://dumpclaude.com/"
-  },
-  {
-   "age_hours": 100.5,
+   "age_hours": 103.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -584,52 +515,83 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 31.3,
+   "age_hours": 1.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 0.25,
-    "hn": 1.0,
+    "fit": 0.0,
+    "freshness": 0.92,
+    "hn": 0.67,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T14:06:24Z",
-   "fit_hits": [
-    "free"
-   ],
-   "hn_points": 2825,
-   "id": "s-c8674f293d",
+   "first_published": "2026-12-20T23:00:07Z",
+   "fit_hits": [],
+   "hn_points": 50,
+   "id": "s-1cdcc8fd3a",
    "items": [
-    "0d17fa5693ee"
+    "c37f589de27f"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 36,
    "sources": [
     "hn-top"
    ],
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497"
+   "title": "Unexpected goal drift during use of an internal model",
+   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
   },
   {
-   "age_hours": 8.8,
+   "age_hours": 32.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.67,
+    "fit": 0.33,
+    "freshness": 0.17,
     "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T12:37:23Z",
-   "fit_hits": [],
-   "hn_points": 1275,
-   "id": "s-293a93e689",
+   "first_published": "2026-12-19T16:14:51Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 2025,
+   "id": "s-d608a5b048",
    "items": [
-    "de6a404d3b58"
+    "338a9b92c5d4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "url": "https://github.com/the-shop/mitnc"
+  },
+  {
+   "age_hours": 27.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
+    "hn": 0.79,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-19T21:29:21Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 125,
+   "id": "s-23904829fb",
+   "items": [
+    "5256f14cbe6d"
    ],
    "n_sources": 1,
    "orgs": [
@@ -640,11 +602,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Block Anthropic traffic from your websites",
-   "url": "https://github.com/LEXUGE/robotic"
+   "title": "Cancel Claude and Keep AI Research Open",
+   "url": "https://dumpclaude.com/"
   },
   {
-   "age_hours": 53.4,
+   "age_hours": 56.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -677,23 +639,23 @@
    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
   },
   {
-   "age_hours": 22.9,
+   "age_hours": 34.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.63,
+    "fit": 0.25,
+    "freshness": 0.17,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T22:27:57Z",
+   "first_published": "2026-12-19T14:06:24Z",
    "fit_hits": [
-    "agent"
+    "free"
    ],
-   "hn_points": 50,
-   "id": "s-7517a86733",
+   "hn_points": 2825,
+   "id": "s-c8674f293d",
    "items": [
-    "3a1034609ca6"
+    "0d17fa5693ee"
    ],
    "n_sources": 1,
    "orgs": [
@@ -704,40 +666,8 @@
    "sources": [
     "hn-top"
    ],
-   "title": "SSHush – a policy-aware SSH agent",
-   "url": "https://sshu.sh/"
-  },
-  {
-   "age_hours": 10.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-20T10:40:00Z",
-   "fit_hits": [
-    "claude",
-    "mistral"
-   ],
-   "hn_points": 0,
-   "id": "s-b2bd48f021",
-   "items": [
-    "a735ca6fb722"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Mistral 5, widgets Claude et résolution de JEPA – le récap tech de la semaine",
-   "url": "https://www.numerama.com/tech/2404481-mistral-5-widgets-claude-et-resolution-de-jepa-le-recap-tech-de-la-semaine.html"
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497"
   }
  ]
 }

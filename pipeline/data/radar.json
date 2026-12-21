@@ -42,12 +42,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.08,
+    "fresh": 0.0,
     "heat": 1.0,
     "trust": 0.95
    },
    "published": "2026-12-18T08:00:00Z",
-   "score": 76,
+   "score": 74,
    "sources": [
     "https://openai.com/index/introducing-gpt-live-1-2",
     "https://openai.com/index/introducing-gpt-live-1-2/"
@@ -59,6 +59,43 @@
    ],
    "type": "news",
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 375,
+   "id": "s-a0e914825c",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.75,
+    "heat": 0.96,
+    "trust": 0.6
+   },
+   "published": "2026-12-20T19:52:05Z",
+   "score": 74,
+   "sources": [
+    "https://paul.koeck.dev/writeups/gemini-chat-titles"
+   ],
+   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
   },
   {
    "channels": [
@@ -121,80 +158,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 50,
-   "id": "s-a0e914825c",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.63,
-    "trust": 0.6
-   },
-   "published": "2026-12-20T19:52:05Z",
-   "score": 69,
-   "sources": [
-    "https://paul.koeck.dev/writeups/gemini-chat-titles"
-   ],
-   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 925,
-   "id": "s-7bbd39d1de",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-19T22:47:07Z",
-   "score": 68,
-   "sources": [
-    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
-   ],
-   "title": "Don't pay Claude API rates",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 475,
    "id": "s-24c879cb55",
@@ -239,6 +202,43 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 925,
+   "id": "s-7bbd39d1de",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 0.25,
+    "heat": 1.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-19T22:47:07Z",
+   "score": 66,
+   "sources": [
+    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+   ],
+   "title": "Don't pay Claude API rates",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 725,
    "id": "s-6d1aade10c",
@@ -266,43 +266,6 @@
    ],
    "type": "news",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 10,
-   "id": "s-dfb80b5f59",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.39,
-    "trust": 0.6
-   },
-   "published": "2026-12-20T17:35:58Z",
-   "score": 64,
-   "sources": [
-    "https://twitter.com/IndieGameJoe/status/2134655237818294442"
-   ],
-   "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
   },
   {
    "channels": [
@@ -410,12 +373,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.25,
+    "fresh": 0.17,
     "heat": 0.63,
     "trust": 0.6
    },
    "published": "2026-12-19T16:58:16Z",
-   "score": 62,
+   "score": 60,
    "sources": [
     "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
    ],
@@ -440,34 +403,29 @@
     "hi",
     "ja"
    ],
-   "draftable": true,
-   "hn_points": 2000,
-   "id": "s-6fde49b9b8",
+   "draftable": false,
+   "hn_points": 10,
+   "id": "s-dfb80b5f59",
    "orgs": [
-    "hackernews",
-    "producthunt",
-    "vercel"
+    "hackernews"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.0,
-    "heat": 1.0,
-    "trust": 0.7
+    "fit": 0.67,
+    "fresh": 0.67,
+    "heat": 0.39,
+    "trust": 0.6
    },
-   "published": "2026-12-14T00:00:00Z",
-   "score": 59,
+   "published": "2026-12-20T17:35:58Z",
+   "score": 60,
    "sources": [
-    "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
-    "https://www.producthunt.com/products/deepseek",
-    "https://api-docs.deepseek.com/zh-cn/updates/",
-    "https://compute.cheap/models/deepseek-v4-1-flash"
+    "https://twitter.com/IndieGameJoe/status/2134655237818294442"
    ],
-   "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
+   "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game",
    "topics": [
     "models"
    ],
-   "type": "news",
-   "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
+   "type": "community",
+   "url": "https://twitter.com/IndieGameJoe/status/2134655237818294442"
   },
   {
    "channels": [
@@ -509,6 +467,32 @@
    "topics": [],
    "type": "news",
    "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+  },
+  {
+   "channels": [],
+   "draftable": false,
+   "hn_points": 10,
+   "id": "s-35a737dd17",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.17,
+    "fresh": 0.92,
+    "heat": 0.39,
+    "trust": 0.6
+   },
+   "published": "2026-12-20T23:28:01Z",
+   "score": 49,
+   "sources": [
+    "https://peoplemakethings.com/diarize"
+   ],
+   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://peoplemakethings.com/diarize"
   },
   {
    "channels": [

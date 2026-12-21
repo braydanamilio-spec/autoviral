@@ -2,6 +2,106 @@
  "clusters": [
   {
    "domains": [
+    "peoplemakethings.com"
+   ],
+   "first_published": "2026-12-20T23:28:01Z",
+   "id": "s-35a737dd17",
+   "items": [
+    "5f0848992dd4"
+   ],
+   "last_seen": "2026-12-21T00:38:51Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
+   "url": "https://peoplemakethings.com/diarize"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-20T23:00:07Z",
+   "id": "s-1cdcc8fd3a",
+   "items": [
+    "c37f589de27f"
+   ],
+   "last_seen": "2026-12-21T00:38:51Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Unexpected goal drift during use of an internal model",
+   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+  },
+  {
+   "domains": [
+    "arxiv.org"
+   ],
+   "first_published": "2026-12-20T22:37:03Z",
+   "id": "s-0701b63655",
+   "items": [
+    "93a723e0e3d4"
+   ],
+   "last_seen": "2026-12-21T00:38:51Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mixture-of-Loops Transformer",
+   "url": "https://arxiv.org/abs/2611.34923"
+  },
+  {
+   "domains": [
+    "theconversation.com"
+   ],
+   "first_published": "2026-12-20T22:35:00Z",
+   "id": "s-6f1e8c2eee",
+   "items": [
+    "c07fe5650443"
+   ],
+   "last_seen": "2026-12-21T00:38:51Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "'Strict liability': The legal standard states are using to try to rein in AI",
+   "url": "https://theconversation.com/strict-liability-the-legal-standard-several-states-are-using-to-try-to-rein-in-ai-299348"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-20T21:48:42Z",
+   "id": "s-bb3ff95e94",
+   "items": [
+    "d82b0a8d5635"
+   ],
+   "last_seen": "2026-12-21T00:38:51Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "‘Dune’ director says ‘there’s no AI in the film’",
+   "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
+  },
+  {
+   "domains": [
     "techcrunch.com"
    ],
    "first_published": "2026-12-20T21:05:06Z",
@@ -19,6 +119,26 @@
    ],
    "title": "US Senate passes new chip export controls",
    "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+  },
+  {
+   "domains": [
+    "tangenteffect.com"
+   ],
+   "first_published": "2026-12-20T20:59:09Z",
+   "id": "s-b70b272e83",
+   "items": [
+    "ddb6e34598ac"
+   ],
+   "last_seen": "2026-12-21T00:38:51Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "The Chefs Won: Why AI Made Generalists the Winners in Engineering",
+   "url": "https://tangenteffect.com/posts/the-chefs-won/"
   },
   {
    "domains": [
@@ -14205,6 +14325,26 @@
   },
   {
    "domains": [
+    "simonwillison.net"
+   ],
+   "first_published": "2026-12-15T00:41:50Z",
+   "id": "s-24c879cb55",
+   "items": [
+    "0111a5421c75"
+   ],
+   "last_seen": "2026-12-15T05:33:50Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+  },
+  {
+   "domains": [
     "mit.edu"
    ],
    "first_published": "2026-12-15T00:05:28Z",
@@ -15498,6 +15638,32 @@
   },
   {
    "domains": [
+    "compute.cheap",
+    "deepseek.com",
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-14T12:34:12Z",
+   "id": "s-6fde49b9b8",
+   "items": [
+    "c215f7d7343c",
+    "c4aedbc400ec",
+    "a766502bda51"
+   ],
+   "last_seen": "2026-12-20T06:58:25Z",
+   "orgs": [
+    "hackernews",
+    "producthunt"
+   ],
+   "size": 3,
+   "sources": [
+    "hn-top",
+    "producthunt-ai"
+   ],
+   "title": "DeepSeek-V4.1-Flash-1214",
+   "url": "https://www.producthunt.com/products/deepseek"
+  },
+  {
+   "domains": [
     "arstechnica.com"
    ],
    "first_published": "2026-12-14T12:00:59Z",
@@ -16775,139 +16941,6 @@
    ],
    "title": "Release v0.75.0-nightly.20261214.g1ae374fd5",
    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-14T00:00:00Z",
-   "id": "s-e7d1442e16",
-   "items": [
-    "d7d7b96558e1"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-   "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-14T00:00:00Z",
-   "id": "s-b14c2b6f42",
-   "items": [
-    "6f59214f36f0"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "How teams across MIXI build software with Codex",
-   "url": "https://openai.com/business/customer-stories/mixi-codex"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-14T00:00:00Z",
-   "id": "s-9c6dcac455",
-   "items": [
-    "af0dcd4767e9"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-   "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
-  },
-  {
-   "domains": [
-    "compute.cheap",
-    "deepseek.com",
-    "producthunt.com",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-14T00:00:00Z",
-   "id": "s-6fde49b9b8",
-   "items": [
-    "de1e41cb6fbe",
-    "c215f7d7343c",
-    "c4aedbc400ec",
-    "a766502bda51"
-   ],
-   "last_seen": "2026-12-20T06:58:25Z",
-   "orgs": [
-    "hackernews",
-    "producthunt",
-    "vercel"
-   ],
-   "size": 4,
-   "sources": [
-    "hn-top",
-    "producthunt-ai",
-    "vercel"
-   ],
-   "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "simonwillison.net"
-   ],
-   "first_published": "2026-12-13T22:16:51Z",
-   "id": "s-24c879cb55",
-   "items": [
-    "2cd77ec09dd5",
-    "0111a5421c75"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "hackernews",
-    "simonwillison"
-   ],
-   "size": 2,
-   "sources": [
-    "hn-top",
-    "simonw"
-   ],
-   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-13T21:51:05Z",
-   "id": "s-e92df6d024",
-   "items": [
-    "e421efebc202"
-   ],
-   "last_seen": "2026-12-14T08:11:26Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "In 2027, Apple could launch smart glasses and so many iPhones",
-   "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
   }
  ]
 }

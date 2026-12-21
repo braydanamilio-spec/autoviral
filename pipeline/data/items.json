@@ -1,6 +1,86 @@
 {
  "items": [
   {
+   "category": "community",
+   "first_seen": "2026-12-21T00:38:51Z",
+   "hn": {
+    "comments": 0,
+    "id": 50983059,
+    "points": 10
+   },
+   "id": "5f0848992dd4",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T23:28:01Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
+   "url": "https://peoplemakethings.com/diarize"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-21T00:38:51Z",
+   "hn": {
+    "comments": 50,
+    "id": 50982847,
+    "points": 50
+   },
+   "id": "c37f589de27f",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T23:00:07Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Unexpected goal drift during use of an internal model",
+   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-21T00:38:51Z",
+   "hn": {
+    "comments": 0,
+    "id": 50982646,
+    "points": 0
+   },
+   "id": "93a723e0e3d4",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T22:37:03Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Mixture-of-Loops Transformer",
+   "url": "https://arxiv.org/abs/2611.34923"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-21T00:38:51Z",
+   "hn": {
+    "comments": 0,
+    "id": 50982629,
+    "points": 10
+   },
+   "id": "c07fe5650443",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T22:35:00Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "'Strict liability': The legal standard states are using to try to rein in AI",
+   "url": "https://theconversation.com/strict-liability-the-legal-standard-several-states-are-using-to-try-to-rein-in-ai-299348"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-21T00:38:51Z",
+   "id": "d82b0a8d5635",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-20T21:48:42Z",
+   "source": "techcrunch-ai",
+   "summary": "\"If it replaces human creativity, then there's a problem.\"",
+   "title": "‘Dune’ director says ‘there’s no AI in the film’",
+   "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-20T21:22:44Z",
    "id": "3b9104c86b9e",
@@ -14,11 +94,28 @@
   },
   {
    "category": "community",
-   "first_seen": "2026-12-20T21:22:44Z",
+   "first_seen": "2026-12-21T00:38:51Z",
    "hn": {
     "comments": 0,
+    "id": 50981622,
+    "points": 10
+   },
+   "id": "ddb6e34598ac",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T20:59:09Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "The Chefs Won: Why AI Made Generalists the Winners in Engineering",
+   "url": "https://tangenteffect.com/posts/the-chefs-won/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-20T21:22:44Z",
+   "hn": {
+    "comments": 100,
     "id": 50980867,
-    "points": 50
+    "points": 375
    },
    "id": "95b123179278",
    "lang": "en",
@@ -33,9 +130,9 @@
    "category": "community",
    "first_seen": "2026-12-20T21:22:44Z",
    "hn": {
-    "comments": 0,
+    "comments": 25,
     "id": 50979732,
-    "points": 0
+    "points": 75
    },
    "id": "025a36a66029",
    "lang": "en",
@@ -127,9 +224,9 @@
    "category": "community",
    "first_seen": "2026-12-20T21:22:44Z",
    "hn": {
-    "comments": 250,
+    "comments": 325,
     "id": 50977135,
-    "points": 125
+    "points": 150
    },
    "id": "fd75c63c9f40",
    "lang": "en",
@@ -144,9 +241,9 @@
    "category": "community",
    "first_seen": "2026-12-20T13:09:31Z",
    "hn": {
-    "comments": 525,
+    "comments": 575,
     "id": 50976255,
-    "points": 1275
+    "points": 1350
    },
    "id": "de6a404d3b58",
    "lang": "en",
@@ -1366,9 +1463,9 @@
    "category": "community",
    "first_seen": "2026-12-20T21:22:44Z",
    "hn": {
-    "comments": 0,
+    "comments": 25,
     "id": 50952276,
-    "points": 200
+    "points": 300
    },
    "id": "413fd187deda",
    "lang": "en",
@@ -10936,78 +11033,6 @@
    "summary": "What's Changed fix(core): align shell comment and line-continuation parsing with bash word boundaries by @luisfelipe-alt in #30748 Full Changelog : v0.75.0-nightly.20261213.g2ecf9dce4...v0.75.0-nightly.20261214.g1ae374fd5",
    "title": "Release v0.75.0-nightly.20261214.g1ae374fd5",
    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "de1e41cb6fbe",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-14T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "d7d7b96558e1",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-14T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
-   "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-   "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "af0dcd4767e9",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-14T00:00:00Z",
-   "source": "openai-news",
-   "summary": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
-   "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-   "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "6f59214f36f0",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-14T00:00:00Z",
-   "source": "openai-news",
-   "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
-   "title": "How teams across MIXI build software with Codex",
-   "url": "https://openai.com/business/customer-stories/mixi-codex"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-14T08:11:26Z",
-   "id": "2cd77ec09dd5",
-   "lang": "en",
-   "org": "simonwillison",
-   "published": "2026-12-13T22:16:51Z",
-   "source": "simonw",
-   "summary": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video",
-   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-14T08:11:26Z",
-   "id": "e421efebc202",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-13T21:51:05Z",
-   "source": "techcrunch-ai",
-   "summary": "Apple will mark the 20-year anniversary of the iPhone with a barrage of new products.",
-   "title": "In 2027, Apple could launch smart glasses and so many iPhones",
-   "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
   }
  ]
 }
