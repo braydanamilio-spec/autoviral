@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:13:48Z",
+ "updated": "2026-12-21T01:13:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21554,20 +21554,41 @@
    "lang": "en",
    "kind": "short",
    "title": "What is safe to paste into a chatbot?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5cc1cd478d0698bd",
-   "run_id": "50630026052",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50630026052",
+   "run_id": 50703010951,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50703010951",
    "artifact": "videos-ai-privacy-checklist",
    "drafted_at": "2026-12-20T13:19:53Z",
-   "updated": "2026-12-20T13:19:53Z",
+   "updated": "2026-12-21T01:13:51Z",
    "qc": {
     "pre": {
      "score": 92.9,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.889,
+      "pacing": 0.787
+     }
     }
-   }
+   },
+   "voiced_sha": "5cc1cd478d0698bd",
+   "voiced_at": "2026-12-21T01:13:51Z"
   },
   {
    "id": "ai-bias-basics.en.v3",
