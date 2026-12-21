@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:34:47Z",
+ "updated": "2026-12-21T01:34:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22139,6 +22139,35 @@
     ]
    },
    "updated": "2026-12-21T01:34:47Z"
+  },
+  {
+   "id": "ai-glossary.id.v3",
+   "slug": "ai-glossary",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "3 istilah AI yang sering tertukar",
+   "stage": "draft_silent",
+   "script_sha": "44d5de457d76d4a6",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50708407623,
+    "since": "2026-12-21T01:34:58Z",
+    "sig": "f8a1eb61925c9c69",
+    "sig_parts": {
+     "script": "44d5de457d76d4a6",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "44d5de457d76d4a6",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:34:58Z"
+    ]
+   },
+   "updated": "2026-12-21T01:34:58Z"
   }
  ]
 }
