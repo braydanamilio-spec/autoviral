@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:41:30Z",
+ "updated": "2026-12-21T01:46:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22189,10 +22189,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "3 AI शब्द जो लोग उलझा देते हैं",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "eb0c283d3288ce42",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50708425055,
     "since": "2026-12-21T01:35:08Z",
@@ -22204,13 +22204,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "eb0c283d3288ce42",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-21T01:35:08Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 90.2
+    },
+    "stored": false,
+    "store_since": "2026-12-21T01:46:33Z",
+    "updated": "2026-12-21T01:46:33Z"
    },
-   "updated": "2026-12-21T01:35:08Z"
+   "updated": "2026-12-21T01:46:33Z",
+   "voiced_sha": "eb0c283d3288ce42",
+   "voiced_at": "2026-12-21T01:46:33Z",
+   "run_id": "50708425055",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50708425055",
+   "artifact": "videos-ai-glossary",
+   "qc": {
+    "post": {
+     "score": 90.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.856,
+      "sync": 0.98,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.929,
+      "pacing": 0.5
+     }
+    }
+   }
   },
   {
    "id": "ai-glossary.ja.v3",
