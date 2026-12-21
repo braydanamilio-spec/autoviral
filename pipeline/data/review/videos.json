@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:34:27Z",
+ "updated": "2026-12-21T01:34:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22110,6 +22110,35 @@
      "updated": "2026-12-21T01:20:24Z"
     }
    }
+  },
+  {
+   "id": "ai-glossary.es.v3",
+   "slug": "ai-glossary",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "3 palabras de IA que se confunden",
+   "stage": "draft_silent",
+   "script_sha": "84494e78d5067a86",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50708388764,
+    "since": "2026-12-21T01:34:47Z",
+    "sig": "41b3a03a26e308b7",
+    "sig_parts": {
+     "script": "84494e78d5067a86",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "84494e78d5067a86",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:34:47Z"
+    ]
+   },
+   "updated": "2026-12-21T01:34:47Z"
   }
  ]
 }
