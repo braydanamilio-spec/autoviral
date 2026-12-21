@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:40:48Z",
+ "updated": "2026-12-21T01:41:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22305,6 +22305,35 @@
     ]
    },
    "updated": "2026-12-21T01:35:39Z"
+  },
+  {
+   "id": "local-llm-intro.es.v3",
+   "slug": "local-llm-intro",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "¿Una IA conversa sin wifi?",
+   "stage": "draft_silent",
+   "script_sha": "77e1a283b492b152",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50709087830,
+    "since": "2026-12-21T01:41:09Z",
+    "sig": "5573b68b82f55772",
+    "sig_parts": {
+     "script": "77e1a283b492b152",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "77e1a283b492b152",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:41:09Z"
+    ]
+   },
+   "updated": "2026-12-21T01:41:09Z"
   }
  ]
 }
