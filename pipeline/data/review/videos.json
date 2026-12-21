@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T00:51:15Z",
+ "updated": "2026-12-21T00:54:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21797,7 +21797,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-21T00:39:25Z"
+   "updated": "2026-12-21T00:39:25Z",
+   "qc": {
+    "draft": {
+     "total": 66.3,
+     "visual": 25.97,
+     "pacing": 8.0,
+     "run_id": "50702263189",
+     "updated": "2026-12-21T00:54:22Z"
+    }
+   }
   },
   {
    "id": "ai-glossary.ja",
