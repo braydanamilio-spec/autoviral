@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:35:18Z",
+ "updated": "2026-12-21T01:35:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22226,6 +22226,35 @@
     ]
    },
    "updated": "2026-12-21T01:35:18Z"
+  },
+  {
+   "id": "automation-basics.es.v3",
+   "slug": "automation-basics",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "Automatiza una tarea aburrida, sin riesgos",
+   "stage": "draft_silent",
+   "script_sha": "ac3aab34a174f599",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50708466028,
+    "since": "2026-12-21T01:35:28Z",
+    "sig": "999c3eab2efd77b9",
+    "sig_parts": {
+     "script": "ac3aab34a174f599",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ac3aab34a174f599",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:35:28Z"
+    ]
+   },
+   "updated": "2026-12-21T01:35:28Z"
   }
  ]
 }
