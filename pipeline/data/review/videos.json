@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:35:39Z",
+ "updated": "2026-12-21T01:40:43Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22120,7 +22120,7 @@
    "stage": "draft_silent",
    "script_sha": "84494e78d5067a86",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50708388764,
     "since": "2026-12-21T01:34:47Z",
@@ -22132,13 +22132,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "84494e78d5067a86",
-    "reason": "",
+    "reason": "POST 93.6: pacing: picture static 5.1 s (> 5 s) at t=[11.2]; [visual] text smaller than 20 px at t=[10.9] s; [visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(10.1, 'definición del glosario', 'glosario'), (14.1, 'definición del glosario', 'definición del'), (22.2, 'definición del glosario', 'definición del')]): fix font/glyph fallback; [pacing] still > 3.5 s at t=[(11.2, ",
     "alert": false,
     "voiced": [
      "2026-12-21T01:34:47Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 93.6
+    },
+    "fails": 1,
+    "updated": "2026-12-21T01:40:43Z"
    },
-   "updated": "2026-12-21T01:34:47Z"
+   "updated": "2026-12-21T01:40:43Z"
   },
   {
    "id": "ai-glossary.id.v3",
