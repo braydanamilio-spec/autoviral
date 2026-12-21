@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:53:26Z",
+ "updated": "2026-12-21T01:53:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22707,7 +22707,7 @@
    "stage": "draft_silent",
    "script_sha": "5400604715e700fb",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50709799407,
     "since": "2026-12-21T01:47:32Z",
@@ -22719,13 +22719,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "5400604715e700fb",
-    "reason": "",
+    "reason": "POST 89.4: pacing: picture static 6.9 s (> 5 s) at t=[11.9]; [voice_asr] numbers/abbreviations not heard as written: ['NIST']: spell them out in `say` (vsay) or add a pronunciation; [voice_asr] CER 17.3% > 15%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [visual] 1/23 scenes are mostly empty cards (t=[32.3] s): fill the card (bigger type, add a diagram/number/example) or m",
     "alert": false,
     "voiced": [
      "2026-12-21T01:47:32Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 89.4
+    },
+    "fails": 1,
+    "updated": "2026-12-21T01:53:28Z"
    },
-   "updated": "2026-12-21T01:47:32Z"
+   "updated": "2026-12-21T01:53:28Z"
   }
  ]
 }
