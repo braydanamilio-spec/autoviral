@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T00:50:28Z",
+ "updated": "2026-12-21T00:51:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -21825,6 +21825,33 @@
     "alert": false
    },
    "updated": "2026-12-21T00:45:24Z"
+  },
+  {
+   "id": "local-llm-intro.vi",
+   "slug": "local-llm-intro",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Chạy mô hình AI trên máy của bạn",
+   "stage": "draft_silent",
+   "script_sha": "86e239f6689ef776",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50703568937,
+    "since": "2026-12-21T00:51:15Z",
+    "sig": "c2e05131a560633b",
+    "sig_parts": {
+     "script": "86e239f6689ef776",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "86e239f6689ef776",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-21T00:51:15Z"
   }
  ]
 }
