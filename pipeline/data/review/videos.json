@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T01:46:40Z",
+ "updated": "2026-12-21T01:47:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -22498,6 +22498,35 @@
     ]
    },
    "updated": "2026-12-21T01:41:30Z"
+  },
+  {
+   "id": "local-llm-intro.ja.v3",
+   "slug": "local-llm-intro",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "Wi-FiなしでAIと話せる？",
+   "stage": "draft_silent",
+   "script_sha": "9451a014fd4e2068",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50709741998,
+    "since": "2026-12-21T01:47:01Z",
+    "sig": "6ed1b942ed422946",
+    "sig_parts": {
+     "script": "9451a014fd4e2068",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "9451a014fd4e2068",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-21T01:47:01Z"
+    ]
+   },
+   "updated": "2026-12-21T01:47:01Z"
   }
  ]
 }
