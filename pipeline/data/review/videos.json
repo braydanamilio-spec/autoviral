@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T00:04:37Z",
+ "updated": "2026-12-22T00:04:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23426,6 +23426,33 @@
     "alert": false
    },
    "updated": "2026-12-22T00:04:37Z"
+  },
+  {
+   "id": "local-llm-intro.es",
+   "slug": "local-llm-intro",
+   "lang": "es",
+   "kind": "long",
+   "title": "Ejecutar un modelo de IA en tu propia computadora",
+   "stage": "draft_silent",
+   "script_sha": "48568e83a5e854d4",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50931388726,
+    "since": "2026-12-22T00:04:48Z",
+    "sig": "a5ae34dae5ae224a",
+    "sig_parts": {
+     "script": "48568e83a5e854d4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "48568e83a5e854d4",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T00:04:48Z"
   }
  ]
 }
