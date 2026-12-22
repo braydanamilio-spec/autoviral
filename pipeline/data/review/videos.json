@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:19:26Z",
+ "updated": "2026-12-22T11:20:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24009,7 +24009,7 @@
     "fails": 1,
     "updated": "2026-12-22T01:49:26Z"
    },
-   "updated": "2026-12-22T11:19:26Z",
+   "updated": "2026-12-22T11:20:13Z",
    "qc": {
     "draft": {
      "total": 61.4,
@@ -24041,7 +24041,17 @@
    "run_id": 51038674411,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038674411",
    "voiced_sha": "d0ef9f7862a46a7f",
-   "voiced_at": "2026-12-22T11:19:26Z"
+   "voiced_at": "2026-12-22T11:19:26Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-privacy-checklist.vi",
+    "url": "/vi/guides/dan-gi-vao-chatbot-ai-chat-di-dau/",
+    "words": 2413,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-22T11:20:13Z"
+   }
   },
   {
    "id": "ai-privacy-checklist.en",
