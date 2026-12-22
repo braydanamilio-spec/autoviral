@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:58:27Z",
+ "updated": "2026-12-22T02:01:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24181,7 +24181,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-22T01:38:29Z"
+   "updated": "2026-12-22T01:38:29Z",
+   "qc": {
+    "draft": {
+     "total": 63.8,
+     "visual": 23.7,
+     "pacing": 7.74,
+     "run_id": "50946468314",
+     "updated": "2026-12-22T02:01:40Z"
+    }
+   }
   },
   {
    "id": "voice-clone-scams.id.v3",
