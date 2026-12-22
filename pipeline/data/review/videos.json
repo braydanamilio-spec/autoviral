@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T00:31:32Z",
+ "updated": "2026-12-22T00:31:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23407,7 +23407,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-22T00:04:25Z"
+   "updated": "2026-12-22T00:04:25Z",
+   "qc": {
+    "draft": {
+     "total": 64.6,
+     "visual": 24.69,
+     "pacing": 7.54,
+     "run_id": "50931324307",
+     "updated": "2026-12-22T00:31:52Z"
+    }
+   }
   },
   {
    "id": "local-llm-intro.fr",
