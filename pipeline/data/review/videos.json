@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:14:57Z",
+ "updated": "2026-12-22T02:15:07Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24724,6 +24724,35 @@
     ]
    },
    "updated": "2026-12-22T02:14:57Z"
+  },
+  {
+   "id": "claude-md-memory.id.v3",
+   "slug": "claude-md-memory",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "AI melanggar aturanmu: catatan atau kunci?",
+   "stage": "draft_silent",
+   "script_sha": "38363db2a69b8222",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50952118431,
+    "since": "2026-12-22T02:15:07Z",
+    "sig": "e7dc03d8120fdd0a",
+    "sig_parts": {
+     "script": "38363db2a69b8222",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "38363db2a69b8222",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:15:07Z"
+    ]
+   },
+   "updated": "2026-12-22T02:15:07Z"
   }
  ]
 }
