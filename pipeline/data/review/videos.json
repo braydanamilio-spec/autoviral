@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T00:04:13Z",
+ "updated": "2026-12-22T00:04:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23372,6 +23372,33 @@
     "alert": false
    },
    "updated": "2026-12-22T00:04:13Z"
+  },
+  {
+   "id": "local-llm-intro.de",
+   "slug": "local-llm-intro",
+   "lang": "de",
+   "kind": "long",
+   "title": "Eine KI auf dem eigenen Rechner betreiben",
+   "stage": "draft_silent",
+   "script_sha": "d44a2ecfb009508b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50931324307,
+    "since": "2026-12-22T00:04:25Z",
+    "sig": "38b8189ec1b9d05b",
+    "sig_parts": {
+     "script": "d44a2ecfb009508b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d44a2ecfb009508b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T00:04:25Z"
   }
  ]
 }
