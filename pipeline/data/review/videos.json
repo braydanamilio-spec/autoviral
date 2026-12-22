@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:20:13Z",
+ "updated": "2026-12-22T11:35:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24154,7 +24154,7 @@
     "fails": 1,
     "updated": "2026-12-22T01:55:36Z"
    },
-   "updated": "2026-12-22T01:55:36Z",
+   "updated": "2026-12-22T11:35:52Z",
    "qc": {
     "draft": {
      "total": 63.6,
@@ -24162,8 +24162,36 @@
      "pacing": 4.5,
      "run_id": "50943767251",
      "updated": "2026-12-22T01:50:53Z"
+    },
+    "post": {
+     "score": 78.1,
+     "pass": false,
+     "critical": 0,
+     "incomplete": true,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.278,
+      "sync": 0.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.936,
+      "pacing": 0.932
+     }
     }
-   }
+   },
+   "run_id": 51038703254,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038703254",
+   "voice_failed_at": "2026-12-22T11:35:52Z",
+   "fixes": [
+    "[visual] 5/51 scenes are mostly empty cards (t=[3.2, 8.9, 15.9, 144.4, 270.7] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] lopsided scenes (content crammed in one half) at t=[3.2, 8.9] s",
+    "[visual] repeated scene (same picture) at [(23.792, 230.208), (34.333, 294.917), (182.625, 287.792), (329.75, 335.208)] s: change the visual or merge",
+    "[run] incomplete: voice_asr: ASR-vs-script CER (faster-whisper not installed); sync: subtitle sync (no ASR words (install faster-whisper or pass --words)) (publish requires a complete post-render QC run)"
+   ]
   },
   {
    "id": "ai-summarize-pdf.hi.v3",
