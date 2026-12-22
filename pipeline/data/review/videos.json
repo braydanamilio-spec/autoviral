@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:21:34Z",
+ "updated": "2026-12-22T02:21:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24979,6 +24979,35 @@
     ]
    },
    "updated": "2026-12-22T02:21:24Z"
+  },
+  {
+   "id": "ai-meeting-notes.es.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "La IA en tu reunión: ¿quién aceptó?",
+   "stage": "draft_silent",
+   "script_sha": "5525d279d2cfdc4d",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50953180994,
+    "since": "2026-12-22T02:21:45Z",
+    "sig": "4cb9001cafd8bd1a",
+    "sig_parts": {
+     "script": "5525d279d2cfdc4d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5525d279d2cfdc4d",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:21:45Z"
+    ]
+   },
+   "updated": "2026-12-22T02:21:45Z"
   }
  ]
 }
