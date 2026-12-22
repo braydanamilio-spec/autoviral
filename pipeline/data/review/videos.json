@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:45:14Z",
+ "updated": "2026-12-22T01:49:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23810,7 +23810,7 @@
     "voiced": [
      "2026-12-22T01:21:07Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50943735033,
     "since": "2026-12-22T01:21:07Z",
@@ -23822,16 +23822,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "573cdec212e6174c",
-    "reason": "",
+    "reason": "POST 92.5: pacing: picture static 6.9 s (> 5 s) at t=[246.8]; [voice_asr] numbers/abbreviations not heard as written: ['0', 'LM']: spell them out in `say` (vsay) or add a pronunciation; [visual] 1/46 scenes are mostly empty cards (t=[67.2] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[173.9, 191.2, 332.6, 345.2, 366",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.2
+     "draft": 98.2,
+     "post": 92.5
     },
-    "fails": 0,
-    "updated": "2026-12-22T01:20:24Z"
+    "fails": 1,
+    "updated": "2026-12-22T01:49:23Z",
+    "fail_kind": "visual"
    },
-   "updated": "2026-12-22T01:21:07Z",
+   "updated": "2026-12-22T01:49:23Z",
    "qc": {
     "draft": {
      "total": 67.3,
