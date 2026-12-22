@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:21:45Z",
+ "updated": "2026-12-22T02:21:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25008,6 +25008,35 @@
     ]
    },
    "updated": "2026-12-22T02:21:45Z"
+  },
+  {
+   "id": "ai-meeting-notes.id.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "AI di rapatmu: siapa yang setuju?",
+   "stage": "draft_silent",
+   "script_sha": "badd245d3e37cc83",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50953208607,
+    "since": "2026-12-22T02:21:55Z",
+    "sig": "1f5520dd26290243",
+    "sig_parts": {
+     "script": "badd245d3e37cc83",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "badd245d3e37cc83",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:21:55Z"
+    ]
+   },
+   "updated": "2026-12-22T02:21:55Z"
   }
  ]
 }
