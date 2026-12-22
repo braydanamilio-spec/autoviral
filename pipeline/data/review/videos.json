@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:08:11Z",
+ "updated": "2026-12-22T02:08:22Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24510,6 +24510,35 @@
     ]
    },
    "updated": "2026-12-22T02:02:10Z"
+  },
+  {
+   "id": "deepfake-spotting.id.v3",
+   "slug": "deepfake-spotting",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Klip asli atau palsu? Cek sumbernya dulu",
+   "stage": "draft_silent",
+   "script_sha": "fd2f8d259c7a41e3",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50951070724,
+    "since": "2026-12-22T02:08:22Z",
+    "sig": "1f28e042bd691d68",
+    "sig_parts": {
+     "script": "fd2f8d259c7a41e3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fd2f8d259c7a41e3",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:08:22Z"
+    ]
+   },
+   "updated": "2026-12-22T02:08:22Z"
   }
  ]
 }
