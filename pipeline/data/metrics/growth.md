@@ -1,7 +1,7 @@
-# Growth report 2026-12-21
+# Growth report 2026-12-22
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 63110 views, 58620 visits
+- Traffic (28d): 64560 views, 60070 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -30,19 +30,19 @@
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
+| n8n node | new_article | en/self-host-n8n-docker |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
+| ai agents plan wedding | new_article | en/make-flashcards-with-ai |
 | claude code for beginners | new_article | en/what-is-an-api |
-| n8n nod | new_article | en/self-host-n8n-docker |
+| n8n login | new_article | en/self-host-n8n-docker |
+| ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
+| claude code for free | new_article | en/vibe-coding-trust-check |
+| claude code holiday stickers | new_article | en/claude-code-vs-codex-vs-copilot |
 | llm api cost optimization | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
-| n8n node | new_article | en/self-host-n8n-docker |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
-| ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
-| mcp server in telugu | new_article | en/mcp-server-tutorial |
-| n8n full course | new_article | - |
 
 ## Lowest scoring articles
 
