@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:33:40Z",
+ "updated": "2026-12-22T02:33:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25078,10 +25078,10 @@
    "lang": "es.v3",
    "kind": "short",
    "title": "La IA en tu reunión: ¿quién aceptó?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5525d279d2cfdc4d",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50953180994,
     "since": "2026-12-22T02:21:45Z",
@@ -25093,13 +25093,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "5525d279d2cfdc4d",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-22T02:21:45Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.4
+    },
+    "stored": false,
+    "store_since": "2026-12-22T02:33:42Z",
+    "updated": "2026-12-22T02:33:42Z"
    },
-   "updated": "2026-12-22T02:21:45Z"
+   "updated": "2026-12-22T02:33:42Z",
+   "voiced_sha": "5525d279d2cfdc4d",
+   "voiced_at": "2026-12-22T02:33:42Z",
+   "run_id": "50953180994",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50953180994",
+   "artifact": "videos-ai-meeting-notes",
+   "qc": {
+    "post": {
+     "score": 94.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.947,
+      "pacing": 0.615
+     }
+    }
+   }
   },
   {
    "id": "ai-meeting-notes.id.v3",
