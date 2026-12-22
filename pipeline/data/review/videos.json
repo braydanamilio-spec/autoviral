@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:35:52Z",
+ "updated": "2026-12-22T11:35:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24381,7 +24381,7 @@
    "lang": "de",
    "kind": "long",
    "title": "Was gehört in einen KI-Chatbot? Wohin Chats gehen und eine Checkliste mit 5 Punkten",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "316bce70bd4c0594",
    "pipe": {
     "voiced": [],
@@ -24406,7 +24406,7 @@
     "fails": 0,
     "updated": "2026-12-22T01:55:38Z"
    },
-   "updated": "2026-12-22T01:55:38Z",
+   "updated": "2026-12-22T11:35:55Z",
    "qc": {
     "draft": {
      "total": 64.9,
@@ -24414,8 +24414,31 @@
      "pacing": 7.39,
      "run_id": "50944698685",
      "updated": "2026-12-22T01:50:23Z"
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.997,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.896,
+      "pacing": 0.935
+     }
     }
-   }
+   },
+   "run_id": 51038731946,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038731946",
+   "voiced_sha": "316bce70bd4c0594",
+   "voiced_at": "2026-12-22T11:35:55Z"
   },
   {
    "id": "ai-privacy-checklist.fr",
