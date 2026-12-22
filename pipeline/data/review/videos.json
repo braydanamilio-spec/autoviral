@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:37:36Z",
+ "updated": "2026-12-22T15:04:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25326,6 +25326,90 @@
       "visual": 0.899,
       "pacing": 0.76
      }
+    }
+   }
+  },
+  {
+   "id": "ai-meeting-notes.hi.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "hi",
+   "kind": "short",
+   "title": "मीटिंग में AI: सबकी हामी?",
+   "stage": "draft_silent",
+   "script_sha": "53de810040701e84",
+   "run_id": "51089047568",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089047568",
+   "artifact": "videos-ai-meeting-notes",
+   "drafted_at": "2026-12-22T15:04:27Z",
+   "updated": "2026-12-22T15:04:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-summarize-pdf.es.v3",
+   "slug": "ai-summarize-pdf",
+   "lang": "es",
+   "kind": "short",
+   "title": "Resume un PDF con IA sin perder datos",
+   "stage": "draft_silent",
+   "script_sha": "7aa1fef1a4cb92ce",
+   "run_id": "51089081251",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089081251",
+   "artifact": "videos-ai-summarize-pdf",
+   "drafted_at": "2026-12-22T15:04:27Z",
+   "updated": "2026-12-22T15:04:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.hi.v3",
+   "slug": "ai-small-business",
+   "lang": "hi",
+   "kind": "short",
+   "title": "AI ने रिव्यू लिखा: क्या डाल दें?",
+   "stage": "draft_silent",
+   "script_sha": "290601a350c42934",
+   "run_id": "51089110194",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089110194",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-22T15:04:27Z",
+   "updated": "2026-12-22T15:04:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.id.v3",
+   "slug": "ai-small-business",
+   "lang": "id",
+   "kind": "short",
+   "title": "AI menulis ulasan: boleh diposting?",
+   "stage": "draft_silent",
+   "script_sha": "7898d0e7c9926866",
+   "run_id": "51089139160",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089139160",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-22T15:04:27Z",
+   "updated": "2026-12-22T15:04:27Z",
+   "qc": {
+    "pre": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0
     }
    }
   }
