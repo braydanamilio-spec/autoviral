@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:02:20Z",
+ "updated": "2026-12-22T01:02:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23553,13 +23553,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Ejecutar un modelo de IA en tu propia computadora",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "48568e83a5e854d4",
    "pipe": {
     "voiced": [
      "2026-12-22T00:33:37Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50936162113,
     "since": "2026-12-22T00:33:37Z",
@@ -23575,12 +23575,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.4
+     "draft": 95.4,
+     "post": 96.3
     },
     "fails": 0,
-    "updated": "2026-12-22T00:32:23Z"
+    "updated": "2026-12-22T01:02:25Z",
+    "stored": true
    },
-   "updated": "2026-12-22T00:33:37Z",
+   "updated": "2026-12-22T01:02:25Z",
    "qc": {
     "draft": {
      "total": 65.6,
@@ -23588,8 +23590,32 @@
      "pacing": 7.7,
      "run_id": "50931388726",
      "updated": "2026-12-22T00:31:32Z"
+    },
+    "post": {
+     "score": 96.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.995,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.978,
+      "pacing": 0.91
+     }
     }
-   }
+   },
+   "voiced_sha": "48568e83a5e854d4",
+   "voiced_at": "2026-12-22T01:02:25Z",
+   "run_id": "50936162113",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50936162113",
+   "artifact": "long-local-llm-intro-es"
   },
   {
    "id": "local-llm-intro.id",
