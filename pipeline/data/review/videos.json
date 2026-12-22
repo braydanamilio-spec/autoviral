@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:15:03Z",
+ "updated": "2026-12-22T01:15:07Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23755,7 +23755,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-22T01:03:33Z"
+   "updated": "2026-12-22T01:03:33Z",
+   "qc": {
+    "draft": {
+     "total": 67.3,
+     "visual": 27.3,
+     "pacing": 8.0,
+     "run_id": "50940956264",
+     "updated": "2026-12-22T01:15:07Z"
+    }
+   }
   },
   {
    "id": "ai-privacy-checklist.vi",
