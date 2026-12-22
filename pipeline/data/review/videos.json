@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:15:07Z",
+ "updated": "2026-12-22T01:15:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23792,6 +23792,33 @@
     "alert": false
    },
    "updated": "2026-12-22T01:15:03Z"
+  },
+  {
+   "id": "ai-privacy-checklist.en",
+   "slug": "ai-privacy-checklist",
+   "lang": "en",
+   "kind": "long",
+   "title": "What to paste into an AI chatbot: where chats go and a 5 item checklist",
+   "stage": "draft_silent",
+   "script_sha": "068093ceabef5557",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50942802705,
+    "since": "2026-12-22T01:15:15Z",
+    "sig": "8a91458fed5119ad",
+    "sig_parts": {
+     "script": "068093ceabef5557",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "068093ceabef5557",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T01:15:15Z"
   }
  ]
 }
