@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:14:46Z",
+ "updated": "2026-12-22T02:14:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24695,6 +24695,35 @@
     ]
    },
    "updated": "2026-12-22T02:14:46Z"
+  },
+  {
+   "id": "claude-md-memory.es.v3",
+   "slug": "claude-md-memory",
+   "lang": "es.v3",
+   "kind": "short",
+   "title": "La IA rompió tu regla: ¿nota o candado?",
+   "stage": "draft_silent",
+   "script_sha": "0de1d0ba0cb504c1",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50952091288,
+    "since": "2026-12-22T02:14:57Z",
+    "sig": "3495038f4eaa87b9",
+    "sig_parts": {
+     "script": "0de1d0ba0cb504c1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "0de1d0ba0cb504c1",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:14:57Z"
+    ]
+   },
+   "updated": "2026-12-22T02:14:57Z"
   }
  ]
 }
