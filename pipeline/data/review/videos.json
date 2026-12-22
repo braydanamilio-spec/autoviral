@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:03:22Z",
+ "updated": "2026-12-22T01:03:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23677,6 +23677,33 @@
      "updated": "2026-12-22T01:00:17Z"
     }
    }
+  },
+  {
+   "id": "local-llm-intro.ja",
+   "slug": "local-llm-intro",
+   "lang": "ja",
+   "kind": "long",
+   "title": "自分のパソコンでAIモデルを動かす",
+   "stage": "draft_silent",
+   "script_sha": "573cdec212e6174c",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50940956264,
+    "since": "2026-12-22T01:03:33Z",
+    "sig": "d658c8abb167cfaf",
+    "sig_parts": {
+     "script": "573cdec212e6174c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "573cdec212e6174c",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T01:03:33Z"
   }
  ]
 }
