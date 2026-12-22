@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:01:49Z",
+ "updated": "2026-12-22T02:02:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24346,6 +24346,35 @@
     ]
    },
    "updated": "2026-12-22T01:56:02Z"
+  },
+  {
+   "id": "ai-study-method.ja.v3",
+   "slug": "ai-study-method",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIで勉強：先に解いてから聞く",
+   "stage": "draft_silent",
+   "script_sha": "3d06bd61f2953868",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50950084366,
+    "since": "2026-12-22T02:02:10Z",
+    "sig": "9da50ed4d4f371e8",
+    "sig_parts": {
+     "script": "3d06bd61f2953868",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3d06bd61f2953868",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:02:10Z"
+    ]
+   },
+   "updated": "2026-12-22T02:02:10Z"
   }
  ]
 }
