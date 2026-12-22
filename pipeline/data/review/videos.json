@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:27:02Z",
+ "updated": "2026-12-22T01:27:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23980,6 +23980,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-privacy-checklist.de",
+   "slug": "ai-privacy-checklist",
+   "lang": "de",
+   "kind": "long",
+   "title": "Was gehört in einen KI-Chatbot? Wohin Chats gehen und eine Checkliste mit 5 Punkten",
+   "stage": "draft_silent",
+   "script_sha": "316bce70bd4c0594",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50944698685,
+    "since": "2026-12-22T01:27:08Z",
+    "sig": "cc1d4076914bf0a4",
+    "sig_parts": {
+     "script": "316bce70bd4c0594",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "316bce70bd4c0594",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T01:27:08Z"
   }
  ]
 }
