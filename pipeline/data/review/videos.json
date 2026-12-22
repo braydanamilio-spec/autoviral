@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:07:40Z",
+ "updated": "2026-12-22T02:08:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14651,7 +14651,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378345986",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-18T20:08:29Z",
+   "updated": "2026-12-22T02:08:01Z",
    "qc": {
     "pre": {
      "score": 93.4,
@@ -14669,7 +14669,26 @@
    "voice_failed_at": "2026-12-18T20:08:29Z",
    "fixes": [
     "voiced render failed: see the run log"
-   ]
+   ],
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50951017583,
+    "since": "2026-12-22T02:08:01Z",
+    "sig": "2e044db7c1e9dd24",
+    "sig_parts": {
+     "script": "d5aa0634aade2f88",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d5aa0634aade2f88",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:08:01Z"
+    ]
+   }
   },
   {
    "id": "ai-meeting-notes.de.v3",
