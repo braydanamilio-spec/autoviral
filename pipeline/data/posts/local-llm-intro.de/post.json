@@ -1,0 +1,110 @@
+{
+ "id": "local-llm-intro.de",
+ "slug": "local-llm-intro",
+ "lang": "de",
+ "site_lang": "de",
+ "created": "2026-12-22T01:58:27Z",
+ "social": {},
+ "url_slug": "eine-ki-auf-dem-eigenen-rechner-betreiben",
+ "article_id": "video-local-llm-intro",
+ "post_url": "/de/guides/eine-ki-auf-dem-eigenen-rechner-betreiben/",
+ "run_id": 50940867088,
+ "qc": {
+  "post": {
+   "score": 93.3,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 1670,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://docs.ollama.com/quickstart",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.ollama.com/quickstart",
+   "title": "Quickstart - Ollama",
+   "verified": "2026-12-22"
+  },
+  {
+   "url": "https://docs.ollama.com/",
+   "ok": true,
+   "status": 200,
+   "final": "https://docs.ollama.com/",
+   "title": "Ollama documentation - Ollama",
+   "verified": "2026-12-22"
+  },
+  {
+   "url": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "ok": true,
+   "status": 200,
+   "final": "https://github.com/ollama/ollama/blob/main/LICENSE",
+   "title": "ollama/LICENSE at main · ollama/ollama · GitHub",
+   "verified": "2026-12-22"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/offline",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-22",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-22",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/system-requirements",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-22",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-22",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://github.com/ollama/ollama",
+   "ok": true,
+   "status": 200,
+   "final": "https://github.com/ollama/ollama",
+   "title": "GitHub - ollama/ollama: Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other mo",
+   "verified": "2026-12-22"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-22T01:58:27Z",
+   "state": "draft_post",
+   "note": "built from run 50940867088"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-22T01:58:27Z"
+}

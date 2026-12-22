@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:57:50Z",
+ "updated": "2026-12-22T01:58:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23563,7 +23563,7 @@
     "updated": "2026-12-22T01:14:15Z",
     "stored": true
    },
-   "updated": "2026-12-22T01:14:15Z",
+   "updated": "2026-12-22T01:58:27Z",
    "qc": {
     "draft": {
      "total": 64.6,
@@ -23596,7 +23596,17 @@
    "voiced_at": "2026-12-22T01:14:15Z",
    "run_id": "50936100930",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50936100930",
-   "artifact": "long-local-llm-intro-de"
+   "artifact": "long-local-llm-intro-de",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/local-llm-intro.de",
+    "url": "/de/guides/eine-ki-auf-dem-eigenen-rechner-betreiben/",
+    "words": 1670,
+    "links_ok": 4,
+    "links_dropped": 4,
+    "example": false,
+    "updated": "2026-12-22T01:58:27Z"
+   }
   },
   {
    "id": "local-llm-intro.fr",
