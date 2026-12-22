@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:03:33Z",
+ "updated": "2026-12-22T01:14:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23482,13 +23482,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Eine KI auf dem eigenen Rechner betreiben",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d44a2ecfb009508b",
    "pipe": {
     "voiced": [
      "2026-12-22T00:33:15Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50936100930,
     "since": "2026-12-22T00:33:15Z",
@@ -23504,12 +23504,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.7
+     "draft": 93.7,
+     "post": 93.0
     },
     "fails": 0,
-    "updated": "2026-12-22T00:32:17Z"
+    "updated": "2026-12-22T01:14:15Z",
+    "stored": true
    },
-   "updated": "2026-12-22T00:33:15Z",
+   "updated": "2026-12-22T01:14:15Z",
    "qc": {
     "draft": {
      "total": 64.6,
@@ -23517,8 +23519,32 @@
      "pacing": 7.54,
      "run_id": "50931324307",
      "updated": "2026-12-22T00:31:52Z"
+    },
+    "post": {
+     "score": 93.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.856,
+      "pacing": 0.907
+     }
     }
-   }
+   },
+   "voiced_sha": "d44a2ecfb009508b",
+   "voiced_at": "2026-12-22T01:14:15Z",
+   "run_id": "50936100930",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50936100930",
+   "artifact": "long-local-llm-intro-de"
   },
   {
    "id": "local-llm-intro.fr",
