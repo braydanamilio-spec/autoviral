@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:26:24Z",
+ "updated": "2026-12-22T01:27:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23896,6 +23896,90 @@
     "alert": false
    },
    "updated": "2026-12-22T01:21:18Z"
+  },
+  {
+   "id": "ai-summarize-pdf.hi.v3",
+   "slug": "ai-summarize-pdf",
+   "lang": "hi",
+   "kind": "short",
+   "title": "PDF का AI सारांश, तथ्य बचाकर",
+   "stage": "draft_silent",
+   "script_sha": "2413680ed77ca0bd",
+   "run_id": "50944071976",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50944071976",
+   "artifact": "videos-ai-summarize-pdf",
+   "drafted_at": "2026-12-22T01:27:02Z",
+   "updated": "2026-12-22T01:27:02Z",
+   "qc": {
+    "pre": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-study-method.es.v3",
+   "slug": "ai-study-method",
+   "lang": "es",
+   "kind": "short",
+   "title": "Estudia con IA: primero intenta, luego pregunta",
+   "stage": "draft_silent",
+   "script_sha": "cf870af003cc983c",
+   "run_id": "50944095209",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50944095209",
+   "artifact": "videos-ai-study-method",
+   "drafted_at": "2026-12-22T01:27:02Z",
+   "updated": "2026-12-22T01:27:02Z",
+   "qc": {
+    "pre": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-study-method.hi.v3",
+   "slug": "ai-study-method",
+   "lang": "hi",
+   "kind": "short",
+   "title": "AI से पढ़ाई: पहले कोशिश, फिर सवाल",
+   "stage": "draft_silent",
+   "script_sha": "02b2b37dd31428f0",
+   "run_id": "50944117312",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50944117312",
+   "artifact": "videos-ai-study-method",
+   "drafted_at": "2026-12-22T01:27:02Z",
+   "updated": "2026-12-22T01:27:02Z",
+   "qc": {
+    "pre": {
+     "score": 93.1,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-summarize-pdf.id.v3",
+   "slug": "ai-summarize-pdf",
+   "lang": "id",
+   "kind": "short",
+   "title": "Meringkas PDF dengan AI, jaga faktanya",
+   "stage": "draft_silent",
+   "script_sha": "d57a86e0810b57ca",
+   "run_id": "50944139621",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50944139621",
+   "artifact": "videos-ai-summarize-pdf",
+   "drafted_at": "2026-12-22T01:27:02Z",
+   "updated": "2026-12-22T01:27:02Z",
+   "qc": {
+    "pre": {
+     "score": 95.7,
+     "pass": true,
+     "critical": 0
+    }
+   }
   }
  ]
 }
