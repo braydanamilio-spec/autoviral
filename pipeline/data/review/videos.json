@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:28:09Z",
+ "updated": "2026-12-22T02:33:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16705,7 +16705,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503458196",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-22T02:21:34Z",
+   "updated": "2026-12-22T02:33:21Z",
    "qc": {
     "pre": {
      "score": 92.8,
@@ -16743,7 +16743,7 @@
     "[visual] repeated scene (same picture) at [(0.0, 5.433), (0.0, 25.467), (5.433, 15.4), (5.433, 25.467), (15.4, 25.467)] s: change the visual or merge"
    ],
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50953152474,
     "since": "2026-12-22T02:21:34Z",
@@ -16755,11 +16755,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "2e427ce2eac7fc2d",
-    "reason": "",
+    "reason": "POST 93.5: pacing: picture static 5.2 s (> 5 s) at t=[25.9]; [loudness] true peak -0.6 dBTP > -1.0 (clipping risk): lower TP target; [visual] 1/29 scenes are mostly empty cards (t=[25.5] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[25.5] s; [visual] OCR does not read the on-screen text (stray marks / broken diacrit",
     "alert": false,
     "voiced": [
      "2026-12-22T02:21:34Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 93.5
+    },
+    "fails": 1,
+    "updated": "2026-12-22T02:33:21Z"
    }
   },
   {
