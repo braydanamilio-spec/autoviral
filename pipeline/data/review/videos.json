@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:14:25Z",
+ "updated": "2026-12-22T02:14:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24666,6 +24666,35 @@
     ]
    },
    "updated": "2026-12-22T02:08:32Z"
+  },
+  {
+   "id": "deepfake-spotting.ja.v3",
+   "slug": "deepfake-spotting",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "本物か偽物か：まず出どころ",
+   "stage": "draft_silent",
+   "script_sha": "d9141034c729c600",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50952065316,
+    "since": "2026-12-22T02:14:46Z",
+    "sig": "d26db1d912cbbce5",
+    "sig_parts": {
+     "script": "d9141034c729c600",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d9141034c729c600",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:14:46Z"
+    ]
+   },
+   "updated": "2026-12-22T02:14:46Z"
   }
  ]
 }
