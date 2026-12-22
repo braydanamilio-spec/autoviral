@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:01:47Z",
+ "updated": "2026-12-22T02:01:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24262,10 +24262,10 @@
    "lang": "hi.v3",
    "kind": "short",
    "title": "पैसे माँगती वह आवाज़: असली?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c757c63446015168",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50948228289,
     "since": "2026-12-22T01:50:02Z",
@@ -24277,13 +24277,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c757c63446015168",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-22T01:50:02Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 89.4
+    },
+    "stored": false,
+    "store_since": "2026-12-22T02:01:49Z",
+    "updated": "2026-12-22T02:01:49Z"
    },
-   "updated": "2026-12-22T01:50:02Z"
+   "updated": "2026-12-22T02:01:49Z",
+   "voiced_sha": "c757c63446015168",
+   "voiced_at": "2026-12-22T02:01:49Z",
+   "run_id": "50948228289",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50948228289",
+   "artifact": "videos-voice-clone-scams",
+   "qc": {
+    "post": {
+     "score": 89.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.814,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.791,
+      "pacing": 0.766
+     }
+    }
+   }
   },
   {
    "id": "voice-clone-scams.ja.v3",
