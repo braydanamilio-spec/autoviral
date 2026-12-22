@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:02:10Z",
+ "updated": "2026-12-22T02:07:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24019,22 +24019,41 @@
    "lang": "es",
    "kind": "short",
    "title": "Estudia con IA: primero intenta, luego pregunta",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "cf870af003cc983c",
-   "run_id": "50944095209",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50944095209",
+   "run_id": "50949171858",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50949171858",
    "artifact": "videos-ai-study-method",
    "drafted_at": "2026-12-22T01:27:02Z",
-   "updated": "2026-12-22T01:56:13Z",
+   "updated": "2026-12-22T02:07:14Z",
    "qc": {
     "pre": {
      "score": 93.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.914,
+      "pacing": 0.896
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50949171858,
     "since": "2026-12-22T01:56:13Z",
@@ -24046,12 +24065,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "cf870af003cc983c",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-22T01:56:13Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.4
+    },
+    "stored": false,
+    "store_since": "2026-12-22T02:07:14Z",
+    "updated": "2026-12-22T02:07:14Z"
+   },
+   "voiced_sha": "cf870af003cc983c",
+   "voiced_at": "2026-12-22T02:07:14Z"
   },
   {
    "id": "ai-study-method.hi.v3",
