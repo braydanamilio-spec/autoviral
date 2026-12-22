@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:20:49Z",
+ "updated": "2026-12-22T02:20:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24756,10 +24756,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "本物か偽物か：まず出どころ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d9141034c729c600",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50952065316,
     "since": "2026-12-22T02:14:46Z",
@@ -24771,13 +24771,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "d9141034c729c600",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-22T02:14:46Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.7
+    },
+    "stored": false,
+    "store_since": "2026-12-22T02:20:51Z",
+    "updated": "2026-12-22T02:20:51Z"
    },
-   "updated": "2026-12-22T02:14:46Z"
+   "updated": "2026-12-22T02:20:51Z",
+   "voiced_sha": "d9141034c729c600",
+   "voiced_at": "2026-12-22T02:20:51Z",
+   "run_id": "50952065316",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50952065316",
+   "artifact": "videos-deepfake-spotting",
+   "qc": {
+    "post": {
+     "score": 94.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.833,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.932,
+      "pacing": 0.863
+     }
+    }
+   }
   },
   {
    "id": "claude-md-memory.es.v3",
