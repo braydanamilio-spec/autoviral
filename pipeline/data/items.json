@@ -2,6 +2,387 @@
  "items": [
   {
    "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "4283260188e8",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Reconciling 100+ data sources across Google's data center supply chain requires deterministic control and strict governance. This post walks through how we built a unified Agent Development Kit and Remote MCP platform over Spanner, BigQuery, and agent search in Gemini, serving both operations teams and IDE coding agents through one entry boundary IAM guardrail and concept first semantic router.",
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "12fdd679c427",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T23:26:22Z",
+   "source": "aws-ml",
+   "summary": "Zuora moved its on-call incident-triage agent from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B model using only production traces. With Amazon Bedrock AgentCore optimization and Amazon SageMaker AI multi-turn reinforcement learning, Zuora raised P2 incident recall from 45.3% to 93.3% on live shadow traffic, with no human-labeled data required.",
+   "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "33fc4ef7db5e",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T23:03:22Z",
+   "source": "aws-ml",
+   "summary": "Nice One, a leading beauty and personal care ecommerce platform in Saudi Arabia, replaced keyword search with AI-powered semantic search on Amazon Bedrock and Amazon OpenSearch Service. See how the team built intent-aware Arabic search, the pragmatic engineering choices they made, and the results it delivered for customers.",
+   "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "44803a7775d4",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-22T22:54:35Z",
+   "source": "verge-ai",
+   "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier this year, alleging Superhuman violated the privacy and publicity rights of […]",
+   "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "d66bd90664e9",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T22:45:37Z",
+   "source": "aws-ml",
+   "summary": "Deploy a self-correcting Text-to-SQL agent on Amazon Bedrock with the Strands Agents SDK. A single AWS CloudFormation template provisions the vector store, semantic cache, and multi-engine connectors for Amazon Redshift, Amazon RDS, and Snowflake, deployable in under 30 minutes on AgentCore runtime with full observability.",
+   "title": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 0,
+    "id": 51015097,
+    "points": 0
+   },
+   "id": "c71205e924be",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T22:41:02Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "\"I Know Better Than You\": Evaluating Silent Instruction Overrides Across 15 LLMs",
+   "url": "https://arxiv.org/abs/2612.03914"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 0,
+    "id": 51015090,
+    "points": 10
+   },
+   "id": "98b94f6c80b7",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T22:40:46Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "An update on OpenAI's approach to safety cases",
+   "url": "https://openai.com/index/openai-safety-cases-update/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 0,
+    "id": 51014479,
+    "points": 40
+   },
+   "id": "ce89568fa242",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T22:02:33Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+   "url": "https://mistral.ai/pricing/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "b96cbe48f59c",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-22T22:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Updates to Vercel Agent Investigations in Observability Plus",
+   "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "72054467b402",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T21:48:01Z",
+   "source": "tecnoblog",
+   "summary": "Informações são levantadas pelo Gemini já no resultado de busca e, segundo a própria empresa, “muito menos pessoas” têm clicado nos links originais. Post já foi apagado. Google finalmente admite que seus resumos derrubam audiência de sites (e volta atrás)",
+   "title": "Google finalmente admite que seus resumos derrubam audiência de sites (e volta atrás)",
+   "url": "https://tecnoblog.net/noticias/google-finalmente-admite-que-seus-resumos-de-ia-derrubam-acessos-a-sites/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "f3ab05e00de9",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T21:40:14Z",
+   "source": "aws-ml",
+   "summary": "The writing-agentcore-policy skill turns natural language policy rules into validated Dogwood policies for Amazon Bedrock AgentCore, right inside your coding agent. This post shows how the skill translates a bank's policy document, which authoring decisions it makes, and how the wording of a rule shapes the policy you get.",
+   "title": "Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 0,
+    "id": 51013783,
+    "points": 30
+   },
+   "id": "9a2cb894d4a9",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T21:20:14Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Making AI represent knowledge more accurately using less space",
+   "url": "https://arxiv.org/abs/2612.32595"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "8081bac3a67d",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-22T21:13:30Z",
+   "source": "techcrunch-ai",
+   "summary": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+   "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+   "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 100,
+    "id": 51013474,
+    "points": 175
+   },
+   "id": "f7bc2e06a6fe",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T21:02:33Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "AI is worse for the climate than previously known",
+   "url": "https://skepticalscience.com/ai-worse-for-climate.html"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "246a6ab617b4",
+   "lang": "en",
+   "org": "cloudflare",
+   "published": "2026-12-22T20:50:57Z",
+   "source": "cloudflare",
+   "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature of Cloudflare WAF.",
+   "title": "Introducing Autonomous WAF: The attack is in the pattern",
+   "url": "https://blog.cloudflare.com/autonomous-waf/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "4dccfb1a79cc",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-22T20:43:51Z",
+   "source": "techcrunch-ai",
+   "summary": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.",
+   "title": "AI agents are asking questions about their consciousness",
+   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 0,
+    "id": 51012902,
+    "points": 50
+   },
+   "id": "b1c0d5641c07",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T20:30:35Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "My challenge to everyone making TLA+ model checkers",
+   "url": "https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 25,
+    "id": 51012335,
+    "points": 125
+   },
+   "id": "8a7933039571",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T19:56:29Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic's Crypto-Notes",
+   "url": "https://github.com/anthropics/crypto-notes"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 50,
+    "id": 51012173,
+    "points": 150
+   },
+   "id": "c34f0ca13e2d",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T19:47:35Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Google got Gemini back to the frontier",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "5203f1ccc26a",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-22T19:43:10Z",
+   "source": "verge-ai",
+   "summary": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properly announcing their discoveries (the latest […]",
+   "title": "Mathematicians challenge OpenAI to show its receipts",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "a4c4f06e53b2",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T19:42:53Z",
+   "source": "aws-ml",
+   "summary": "Code LLMs do well on languages common in public data and poorly on those that aren't. This post covers a joint AWS and SAP engagement that post-trained Amazon Nova 2 Lite for ABAP and the SAP Ariba codebase using a two-stage continued pre-training and supervised fine-tuning recipe, with execution-based evaluation on a live SAP system.",
+   "title": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "5e1cc16ee9d5",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T19:38:45Z",
+   "source": "aws-ml",
+   "summary": "Learn how in-house legal teams can use the Harvey Legal AI connector in AWS Quick to get cited responses from Harvey Vaults and research knowledge sources, and combine them with business data. We walk through two agentic workflows, a cross-border tax memo and a clause review across agreements, then save the process as a reusable Skill.",
+   "title": "Build agentic workflows for in-house legal teams with AWS Quick and Harvey",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "626b152e032b",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-22T19:29:29Z",
+   "source": "openai-python",
+   "summary": "3.75.0 (2026-12-22) Features api: add model family and API source cost filters ( #4434 ) ( 0f1856b ) api: support image edits by saved request ID or image reference ( #4543 ) ( 309c255 ) embeddings: share verified billing pauses across async workers ( #4528 ) ( 16c8f48 ) examples: pace Responses workers sharing rate limits ( #4512 ) ( f1bed0b ) examples: share verified billing pauses across embedd",
+   "title": "v3.75.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.75.0"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 50,
+    "id": 51011848,
+    "points": 225
+   },
+   "id": "77362dc7c2d1",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T19:28:08Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "I do not consent to be governed by AI corporations",
+   "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "d7ae2771adaa",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-22T19:27:00Z",
+   "source": "heise-ki",
+   "summary": "Bürger sollen KI Vertrauen schenken, Österreich möchte wettbewerbsfähig sein. Die „effiziente Behördenstruktur” zur KI-Regulierung überrascht.",
+   "title": "Österreich reguliert KI – mit vielen Behörden",
+   "url": "https://www.heise.de/news/Oesterreich-reguliert-KI-mit-vielen-Behoerden-11569030.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "108a1d8cdcce",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-22T19:00:00Z",
+   "source": "openai-news",
+   "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "5d35f7d66104",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-22T18:45:18Z",
+   "source": "claude-code",
+   "summary": "What's changed Bug fixes and reliability improvements",
+   "title": "v2.1.356",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "b78b8e3e09f5",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-22T18:33:11Z",
+   "source": "anthropic-sdk",
+   "summary": "Features api: add schema_enforcement_failed to the beta stop_details types api: add support for Claude Tag Bundle credentials and domains api: add support for creating and renaming Claude Tag Bundles api: add support for resumption and server timeouts Send the resumption-2026-10-08 beta and enable resumption to continue a response that stopped at a limit. server_timeout_minutes sets how long the s",
+   "title": "v2.25.0",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0"
+  },
+  {
+   "category": "dev_tools",
    "first_seen": "2026-12-22T18:11:01Z",
    "id": "ddb8413b0bb2",
    "lang": "en",
@@ -23,6 +404,23 @@
    "summary": "Built-in AutoRaters give you zero-setup triage across simulated and production agent traces, but hill-climbing prompt, tool, and harness fixes needs metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill, implement deterministic trace checks and multi-step judges in Gemini platform Evaluation Service, calibrate against huma",
    "title": "Tuning evaluation metrics to your agent's domain",
    "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 125,
+    "id": 51010557,
+    "points": 225
+   },
+   "id": "35e0dbf64923",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T18:00:00Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic is speedrunning the \"trust\" problem",
+   "url": "https://news.ycombinator.com/item?id=51010557"
   },
   {
    "category": "community",
@@ -74,9 +472,9 @@
    "category": "community",
    "first_seen": "2026-12-22T18:11:01Z",
    "hn": {
-    "comments": 125,
+    "comments": 250,
     "id": 51009951,
-    "points": 225
+    "points": 600
    },
    "id": "1e27e587ae87",
    "lang": "en",
@@ -110,6 +508,35 @@
    "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
    "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "316fafabdf9e",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-22T17:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Batch processing now available in beta on AI Gateway",
+   "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "hn": {
+    "comments": 25,
+    "id": 51009503,
+    "points": 125
+   },
+   "id": "3c94004de363",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T16:53:20Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "You probably want to train your own decision model",
+   "url": "https://www.gradiated.com/library/train-your-own-decision-model/"
   },
   {
    "category": "dev_tools",
@@ -163,9 +590,9 @@
    "category": "community",
    "first_seen": "2026-12-22T18:11:01Z",
    "hn": {
-    "comments": 100,
+    "comments": 225,
     "id": 51008586,
-    "points": 525
+    "points": 1200
    },
    "id": "2e891ab36988",
    "lang": "en",
@@ -372,6 +799,18 @@
    "summary": "Apple will offenbar künftig Chatbot-artige Suchen in zwei wichtigen Apps ermöglichen. Wie verträgt sich das mit dem Thema Datenschutz?",
    "title": "Apple plant wohl neue KI-Funktionen bei Music und App Store – samt Datensammlung",
    "url": "https://www.heise.de/news/Apple-plant-wohl-neue-KI-Funktionen-bei-Music-und-App-Store-samt-Datensammlung-11568762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "9f24ec2d1176",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-22T12:00:00Z",
+   "source": "openai-news",
+   "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+   "title": "An update on OpenAI’s approach to safety cases",
+   "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
    "category": "media",
@@ -647,9 +1086,9 @@
    "category": "community",
    "first_seen": "2026-12-22T11:22:04Z",
    "hn": {
-    "comments": 450,
+    "comments": 500,
     "id": 51002442,
-    "points": 1475
+    "points": 1650
    },
    "id": "97dee00b366e",
    "lang": "en",
@@ -1418,6 +1857,18 @@
    "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
   },
   {
+   "category": "research",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "c164a7bb12e7",
+   "lang": "en",
+   "org": "apple",
+   "published": "2026-12-22T00:00:00Z",
+   "source": "apple-ml",
+   "summary": "Retrieval is the first stage of modern search and advertising systems, selecting a candidate set from a large item universe for downstream ranking and auction. Recent work increasingly leverages LLMs to improve retrieval through query expansion, data synthesis, and retrieval-feedback training. However, the generative component is typically used for query-side augmentation, while final matching is ",
+   "title": "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
+   "url": "https://machinelearning.apple.com/research/co-evolving-generative-retriever"
+  },
+  {
    "category": "official_blog",
    "first_seen": "2026-12-22T18:11:01Z",
    "id": "371015a460eb",
@@ -1582,6 +2033,18 @@
    "summary": "A Catholic philosopher offers an alternative to Silicon Valley's moral vision.",
    "title": "When AI can outthink us, what still makes humans special?",
    "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "00f53d0c4b3a",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-21T21:04:54Z",
+   "source": "producthunt-ai",
+   "summary": "Let your AI agent make plans with your friends' agents Discussion | Link",
+   "title": "Muse Network by Meta",
+   "url": "https://www.producthunt.com/products/muse-by-meta"
   },
   {
    "category": "media",
@@ -7595,6 +8058,18 @@
    "url": "https://www.numerama.com/tech/2403339-macos-27-3-comment-masquer-lindicateur-qui-reste-affiche-en-permanence-sur-votre-mac.html"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-22T23:28:45Z",
+   "id": "a32e0696f5b9",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T10:20:25Z",
+   "source": "producthunt-ai",
+   "summary": "The design engineer’s eye your AI agent never had Discussion | Link",
+   "title": "MotionUIKit",
+   "url": "https://www.producthunt.com/products/motionuikit"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-17T15:18:56Z",
    "id": "d65f10d32a4c",
@@ -11104,333 +11579,6 @@
    "summary": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
    "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
    "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 125,
-    "id": 50911482,
-    "points": 450
-   },
-   "id": "a610418d185c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T22:07:20Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Gemini Decision 2",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "d7f6e8c4c23e",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T21:59:30Z",
-   "source": "github-changelog",
-   "summary": "As of December 14, 2026, we have deprecated the following models across most GitHub Copilot experiences, including Copilot Chat, inline edits, ask and agent modes, and code completions. Claude Haiku… The post GitHub Copilot models deprecated on December 14, 2026 appeared first on The GitHub Blog .",
-   "title": "GitHub Copilot models deprecated on December 14, 2026",
-   "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 325,
-    "id": 50911359,
-    "points": 275
-   },
-   "id": "66a4c4101c77",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T21:57:34Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "AI was cheap until we couldn't work without it",
-   "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "a0bb652bc16a",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T21:45:14Z",
-   "source": "verge-ai",
-   "summary": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background window, with a live preview you can watch from your chat, for things like \"pulling specs from a PDF to fill out web […]",
-   "title": "Gemini’s computer use is now free on Mac",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "5d326fc3cc08",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T21:34:10Z",
-   "source": "techcrunch-ai",
-   "summary": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
-   "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
-   "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "57053e1d7701",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T21:31:11Z",
-   "source": "github-changelog",
-   "summary": "Kimi K3.1 Pro, Moonshot AI's open-weight model for multi-step coding tasks, is now generally available in GitHub Copilot. The post Kimi K3.1 Pro is now available in GitHub Copilot appeared first on The GitHub Blog .",
-   "title": "Kimi K3.1 Pro is now available in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "10eb45924b5c",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T21:16:30Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in #30415 refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in #30601 chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in #30594 chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPier",
-   "title": "Release v0.74.0",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "35efb48a8f25",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T21:09:49Z",
-   "source": "verge-ai",
-   "summary": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday. Under the multiyear agreement, Google can train its AI models on the NYT's articles, as well as include summaries and excerpts of them across its AI products, according to TheWrap. This marks the second AI licensing agreement […]",
-   "title": "The New York Times reaches AI licensing deal with Google",
-   "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "e236d32637dd",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T21:05:24Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed chore(release): bump version to 0.75.0-nightly.20261208.g47337ee16 by @gemini-cli-robot in #30695 Changelog for v0.74.0-preview.0 by @gemini-cli-robot in #30693 Changelog for v0.73.0 by @gemini-cli-robot in #30694 fix(cli): warn on unsupported SessionStart compact matcher in migrate by @diegogodinezr in #30713 fix(core,cli): require HTTPS in GoogleCredentialProvider and exclude prox",
-   "title": "Release v0.75.0-preview.0",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.0"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "cddffc7762ea",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T20:59:02Z",
-   "source": "google-research",
-   "summary": "Algorithms & Theory",
-   "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
-   "url": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "6f6288644938",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T20:49:47Z",
-   "source": "techcrunch-ai",
-   "summary": "The virus works by altering a targets’ configuration files, which are read every time an AI agent begins a session.",
-   "title": "A new kind of cyberattack is targeting coding agents",
-   "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "ea91150c7227",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-15T20:43:18Z",
-   "source": "aws-ml",
-   "summary": "Churchill Downs prepared Paddock PRO, its agentic AI wagering assistant on Amazon Bedrock, for Kentucky Derby scale. With the AWS Generative AI Innovation Center, the team optimized throttling, prompts, caching, and tool calling, then designed the next version on Amazon Bedrock AgentCore with evaluation against ground truth and simulated players.",
-   "title": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "8ab631cf4df6",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T20:28:45Z",
-   "source": "techcrunch-ai",
-   "summary": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
-   "title": "Will a cuter robot get physical AI into homes faster?",
-   "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "1debd4d22c3a",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T20:13:54Z",
-   "source": "producthunt-ai",
-   "summary": "One platform to run, compare and automate AI evals Discussion | Link",
-   "title": "EvalRouter by Kimpton",
-   "url": "https://www.producthunt.com/products/evalrouter-by-kimpton-2"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "5773ae642b3a",
-   "lang": "en",
-   "org": "anthropic",
-   "published": "2026-12-15T20:07:02Z",
-   "source": "claude-code",
-   "summary": "What's changed Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP : with it set, claude -p restores a damaged ~/",
-   "title": "v2.1.348",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "61b90c384e6f",
-   "lang": "en",
-   "org": "databricks",
-   "published": "2026-12-15T20:00:00Z",
-   "source": "databricks",
-   "summary": "When an EOS machine goes down at a customer site, the fix has often been found before,...",
-   "title": "How EOS built an AI agent for field service",
-   "url": "https://www.databricks.com/blog/how-eos-built-ai-agent-field-service"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "08b2cda64fbb",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T19:48:51Z",
-   "source": "techcrunch-ai",
-   "summary": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.",
-   "title": "AI agents are running into a busywork problem",
-   "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "3cdb69215470",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-15T19:38:01Z",
-   "source": "aws-ml",
-   "summary": "Amazon Bedrock Guardrails now supports four new effects in AgentCore Policy: redactInput, redactOutput, suppressOutput, and interruptOutput. Learn how to express these controls in natural language and translate them into Dogwood policies that act on tool outputs and model inputs and outputs.",
-   "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T10:35:23Z",
-   "id": "43df0ec8bfb2",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T19:34:56Z",
-   "source": "producthunt-ai",
-   "summary": "A free status page for your site in seconds Discussion | Link",
-   "title": "polystatus.dev",
-   "url": "https://www.producthunt.com/products/polylane"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "0d0e6ef51622",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-15T19:22:56Z",
-   "source": "aws-ml",
-   "summary": "Amazon SageMaker AI online model monitoring scores your model's live answers against a quality bar every few minutes, with no ground-truth labels. We set it up end to end through SageMaker AI optimizer to catch a retrieval regression, shadow-test a cheaper model, and fine-tune it to match production quality.",
-   "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
-   "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "c244bdd06c80",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T19:00:00Z",
-   "source": "verge-ai",
-   "summary": "Recent advancements in AI are making agents not only smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR, which found that from August 2024 to July 2026, AI agents showed improvements in hiding side tasks from safety monitoring systems. The organization evaluated 13 […]",
-   "title": "AI is getting smarter — and better at hiding what it’s up to",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "6875b2242454",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-15T18:49:20Z",
-   "source": "ars-ai",
-   "summary": "The Wikimedia Foundation must now pay more to operate 2,500 of its own servers.",
-   "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
-   "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "79f21411ad14",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T18:46:25Z",
-   "source": "verge-ai",
-   "summary": "Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store. Meta initially promised in October that the Muse app for Windows was on the way, and the official launch comes months after Meta released a Muse app for Mac in September. […]",
-   "title": "Muse AI now has a Windows app",
-   "url": "https://www.theverge.com/games/1056824/meta-muse-windows-app"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-20T01:20:55Z",
-   "hn": {
-    "comments": 0,
-    "id": 50908800,
-    "points": 30
-   },
-   "id": "a72207eeb5f0",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T18:34:52Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "The Core Math Behind Transformers Was Invented in Soviet Georgia",
-   "url": "https://valeman.medium.com/the-core-math-behind-transformers-was-not-invented-at-google-it-was-published-53-years-earlier-in-a07b44f37e01"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "439d6066c418",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-15T18:12:58Z",
-   "source": "tecnoblog",
-   "summary": "Assistentes gratuitos ajudam a reservar passagens, emitir certidões e consultar benefícios públicos. “IA para Todos”: Coreia do Sul dá agentes para 52 milhões de pessoas",
-   "title": "“IA para Todos”: Coreia do Sul dá agentes para 52 milhões de pessoas",
-   "url": "https://tecnoblog.net/noticias/ia-para-todos-coreia-do-sul-da-agentes-para-52-milhoes-de-pessoas/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "787469956534",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T18:12:17Z",
-   "source": "verge-ai",
-   "summary": "Lyria 4, the latest version of Google's music-making AI, will start with an outline before it generates songs, including \"sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics.\" The sections are timestamped, so you can tell the AI to revise specific sections, instruments, or lyrics without changing […]",
-   "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music"
   }
  ]
 }
