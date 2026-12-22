@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:21:13Z",
+ "updated": "2026-12-22T02:21:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24931,6 +24931,35 @@
     ]
    },
    "updated": "2026-12-22T02:21:13Z"
+  },
+  {
+   "id": "claude-md-memory.ja.v3",
+   "slug": "claude-md-memory",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "AIがルールを破った：メモか、鍵か",
+   "stage": "draft_silent",
+   "script_sha": "2187224c9e8d7b84",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50953123794,
+    "since": "2026-12-22T02:21:24Z",
+    "sig": "8d65f9a58de643be",
+    "sig_parts": {
+     "script": "2187224c9e8d7b84",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2187224c9e8d7b84",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:21:24Z"
+    ]
+   },
+   "updated": "2026-12-22T02:21:24Z"
   }
  ]
 }
