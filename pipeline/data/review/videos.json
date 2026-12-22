@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:21:24Z",
+ "updated": "2026-12-22T02:21:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -16703,7 +16703,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50503458196",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-17T22:52:25Z",
-   "updated": "2026-12-19T15:27:58Z",
+   "updated": "2026-12-22T02:21:34Z",
    "qc": {
     "pre": {
      "score": 92.8,
@@ -16739,7 +16739,26 @@
     "[pacing] still > 3.5 s at t=[(25.9, 5.2)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
     "[pacing] 36.0 visual beats/min: too busy (target 20-30)",
     "[visual] repeated scene (same picture) at [(0.0, 5.433), (0.0, 25.467), (5.433, 15.4), (5.433, 25.467), (15.4, 25.467)] s: change the visual or merge"
-   ]
+   ],
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50953152474,
+    "since": "2026-12-22T02:21:34Z",
+    "sig": "3114b431b83467d3",
+    "sig_parts": {
+     "script": "2e427ce2eac7fc2d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2e427ce2eac7fc2d",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:21:34Z"
+    ]
+   }
   },
   {
    "id": "deepfake-spotting.vi.v3",
