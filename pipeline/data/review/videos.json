@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:14:19Z",
+ "updated": "2026-12-22T01:15:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23756,6 +23756,33 @@
     "alert": false
    },
    "updated": "2026-12-22T01:03:33Z"
+  },
+  {
+   "id": "ai-privacy-checklist.vi",
+   "slug": "ai-privacy-checklist",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Dán gì vào chatbot AI? Chat đi đâu và danh sách 5 mục",
+   "stage": "draft_silent",
+   "script_sha": "d0ef9f7862a46a7f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50942766235,
+    "since": "2026-12-22T01:15:03Z",
+    "sig": "eecf964df34411cb",
+    "sig_parts": {
+     "script": "d0ef9f7862a46a7f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d0ef9f7862a46a7f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T01:15:03Z"
   }
  ]
 }
