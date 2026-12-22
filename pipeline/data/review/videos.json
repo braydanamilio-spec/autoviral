@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:33:36Z",
+ "updated": "2026-12-22T02:33:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24983,7 +24983,7 @@
    "stage": "draft_silent",
    "script_sha": "f7186d1c3f590993",
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 50953095897,
     "since": "2026-12-22T02:21:13Z",
@@ -24995,13 +24995,20 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "f7186d1c3f590993",
-    "reason": "",
+    "reason": "POST 87.4: pacing: picture static 5.1 s (> 5 s) at t=[26.5]; [loudness] true peak 1.8 dBTP > -1.0 (clipping risk): lower TP target; [voice_asr] CER 15.7% > 15%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice; [visual] 2/31 scenes are mostly empty cards (t=[6.6, 37.9] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (conten",
     "alert": false,
     "voiced": [
      "2026-12-22T02:21:13Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 87.4
+    },
+    "fails": 1,
+    "updated": "2026-12-22T02:33:38Z"
    },
-   "updated": "2026-12-22T02:21:13Z"
+   "updated": "2026-12-22T02:33:38Z"
   },
   {
    "id": "claude-md-memory.ja.v3",
