@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:00:17Z",
+ "updated": "2026-12-22T01:02:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23351,13 +23351,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Running an AI model on your own computer",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c1c67ef3f4168377",
    "pipe": {
     "voiced": [
      "2026-12-22T00:33:04Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50936069817,
     "since": "2026-12-22T00:33:04Z",
@@ -23373,12 +23373,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.1
+     "draft": 95.1,
+     "post": 94.7
     },
     "fails": 0,
-    "updated": "2026-12-22T00:32:14Z"
+    "updated": "2026-12-22T01:02:20Z",
+    "stored": true
    },
-   "updated": "2026-12-22T00:33:04Z",
+   "updated": "2026-12-22T01:02:20Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -23386,8 +23388,32 @@
      "pacing": 7.7,
      "run_id": "50931258378",
      "updated": "2026-12-22T00:27:39Z"
+    },
+    "post": {
+     "score": 94.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.844,
+      "pacing": 0.884
+     }
     }
-   }
+   },
+   "voiced_sha": "c1c67ef3f4168377",
+   "voiced_at": "2026-12-22T01:02:20Z",
+   "run_id": "50936069817",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50936069817",
+   "artifact": "long-local-llm-intro-en"
   },
   {
    "id": "local-llm-intro.pt-BR",
