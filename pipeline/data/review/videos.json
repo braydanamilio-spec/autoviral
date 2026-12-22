@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:08:32Z",
+ "updated": "2026-12-22T02:13:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23950,13 +23950,13 @@
    "lang": "en",
    "kind": "long",
    "title": "What to paste into an AI chatbot: where chats go and a 5 item checklist",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "068093ceabef5557",
    "pipe": {
     "voiced": [
      "2026-12-22T01:44:18Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50947369527,
     "since": "2026-12-22T01:44:18Z",
@@ -23972,12 +23972,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.8
+     "draft": 95.8,
+     "post": 89.0
     },
     "fails": 0,
-    "updated": "2026-12-22T01:43:35Z"
+    "updated": "2026-12-22T02:13:37Z",
+    "stored": true
    },
-   "updated": "2026-12-22T01:44:18Z",
+   "updated": "2026-12-22T02:13:37Z",
    "qc": {
     "draft": {
      "total": 65.8,
@@ -23985,8 +23987,32 @@
      "pacing": 7.64,
      "run_id": "50942802705",
      "updated": "2026-12-22T01:42:32Z"
+    },
+    "post": {
+     "score": 89.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.719,
+      "pacing": 0.891
+     }
     }
-   }
+   },
+   "voiced_sha": "068093ceabef5557",
+   "voiced_at": "2026-12-22T02:13:37Z",
+   "run_id": "50947369527",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50947369527",
+   "artifact": "long-ai-privacy-checklist-en"
   },
   {
    "id": "ai-privacy-checklist.pt-BR",
