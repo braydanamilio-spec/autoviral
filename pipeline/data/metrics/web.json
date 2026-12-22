@@ -2,112 +2,107 @@
  "daily": [
   {
    "d": "2026-12-02",
-   "views": 400,
-   "visits": 400
+   "views": 390,
+   "visits": 380
   },
   {
    "d": "2026-12-03",
-   "views": 10300,
-   "visits": 8500
+   "views": 9530,
+   "visits": 8010
   },
   {
    "d": "2026-12-04",
-   "views": 19500,
-   "visits": 17600
+   "views": 21130,
+   "visits": 19360
   },
   {
    "d": "2026-12-05",
-   "views": 5000,
-   "visits": 4600
+   "views": 5430,
+   "visits": 4720
   },
   {
    "d": "2026-12-06",
-   "views": 3900,
-   "visits": 3300
+   "views": 3780,
+   "visits": 3330
   },
   {
    "d": "2026-12-07",
-   "views": 2200,
-   "visits": 2200
+   "views": 2440,
+   "visits": 2440
   },
   {
    "d": "2026-12-08",
-   "views": 2600,
-   "visits": 2600
+   "views": 2020,
+   "visits": 2020
   },
   {
    "d": "2026-12-09",
-   "views": 2000,
-   "visits": 2000
+   "views": 2060,
+   "visits": 2060
   },
   {
    "d": "2026-12-10",
-   "views": 2200,
-   "visits": 2200
+   "views": 2320,
+   "visits": 2320
   },
   {
    "d": "2026-12-11",
-   "views": 1600,
-   "visits": 1600
+   "views": 1730,
+   "visits": 1710
   },
   {
    "d": "2026-12-12",
-   "views": 1200,
-   "visits": 1200
-  },
-  {
-   "d": "2026-12-13",
-   "views": 700,
-   "visits": 700
-  },
-  {
-   "d": "2026-12-14",
-   "views": 2400,
-   "visits": 2400
-  },
-  {
-   "d": "2026-12-15",
-   "views": 900,
-   "visits": 900
-  },
-  {
-   "d": "2026-12-16",
-   "views": 1900,
-   "visits": 1900
-  },
-  {
-   "d": "2026-12-17",
-   "views": 900,
-   "visits": 900
-  },
-  {
-   "d": "2026-12-18",
-   "views": 300,
-   "visits": 300
-  },
-  {
-   "d": "2026-12-19",
-   "views": 1900,
-   "visits": 1900
-  },
-  {
-   "d": "2026-12-20",
    "views": 400,
    "visits": 400
   },
   {
+   "d": "2026-12-13",
+   "views": 680,
+   "visits": 680
+  },
+  {
+   "d": "2026-12-14",
+   "views": 2120,
+   "visits": 2120
+  },
+  {
+   "d": "2026-12-15",
+   "views": 1470,
+   "visits": 1470
+  },
+  {
+   "d": "2026-12-16",
+   "views": 1770,
+   "visits": 1770
+  },
+  {
+   "d": "2026-12-17",
+   "views": 1060,
+   "visits": 1060
+  },
+  {
+   "d": "2026-12-18",
+   "views": 1030,
+   "visits": 1030
+  },
+  {
+   "d": "2026-12-19",
+   "views": 1670,
+   "visits": 1670
+  },
+  {
+   "d": "2026-12-20",
+   "views": 490,
+   "visits": 480
+  },
+  {
    "d": "2026-12-21",
-   "views": 2000,
-   "visits": 2000
+   "views": 2170,
+   "visits": 2170
   }
  ],
- "generated_at": "2026-12-21T22:37:00Z",
+ "generated_at": "2026-12-22T03:54:13Z",
  "hourly_48h": [
-  {
-   "t": "2026-12-20T02:00:00Z",
-   "views": 1,
-   "visits": 1
-  },
   {
    "t": "2026-12-20T06:00:00Z",
    "views": 9,
@@ -207,28 +202,33 @@
    "t": "2026-12-21T20:00:00Z",
    "views": 1,
    "visits": 1
+  },
+  {
+   "t": "2026-12-22T01:00:00Z",
+   "views": 1,
+   "visits": 1
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-21T22:37:00Z",
+ "last_ok_at": "2026-12-22T03:54:13Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
  "web_vitals_p75_28d": {
-  "cls": 0,
-  "fcp_ms": 292,
-  "inp_ms": 152,
-  "lcp_ms": 312,
-  "samples": 100600,
-  "ttfb_ms": 131
+  "cls": 0.001,
+  "fcp_ms": 288,
+  "inp_ms": 48,
+  "lcp_ms": 320,
+  "samples": 94540,
+  "ttfb_ms": 125
  },
  "windows": {
   "14": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 13950,
-     "visits": 13930
+     "views": 13810,
+     "visits": 13790
     },
     {
      "name": "Safari",
@@ -237,8 +237,8 @@
     },
     {
      "name": "ChromeMobile",
-     "views": 1960,
-     "visits": 1960
+     "views": 1890,
+     "visits": 1890
     },
     {
      "name": "ChromeDerivative",
@@ -259,8 +259,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 20740,
-     "visits": 20740
+     "views": 20530,
+     "visits": 20530
     },
     {
      "name": "CN",
@@ -296,13 +296,13 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 18970,
-     "visits": 18950
+     "views": 18830,
+     "visits": 18810
     },
     {
      "name": "mobile",
-     "views": 2020,
-     "visits": 2010
+     "views": 1950,
+     "visits": 1940
     }
    ],
    "os": [
@@ -313,13 +313,13 @@
     },
     {
      "name": "MacOSX",
-     "views": 6480,
-     "visits": 6480
+     "views": 6340,
+     "visits": 6340
     },
     {
      "name": "Android",
-     "views": 1950,
-     "visits": 1950
+     "views": 1880,
+     "visits": 1880
     },
     {
      "name": "Unknown",
@@ -345,28 +345,18 @@
     },
     {
      "path": "/apps/image-compressor/",
-     "views": 380,
-     "visits": 380
-    },
-    {
-     "path": "/ar/",
      "views": 370,
      "visits": 370
     },
     {
+     "path": "/ar/",
+     "views": 340,
+     "visits": 340
+    },
+    {
      "path": "/ar/apps/",
-     "views": 360,
-     "visits": 360
-    },
-    {
-     "path": "/vi/guides/ai-agent-la-gi/",
-     "views": 310,
-     "visits": 310
-    },
-    {
-     "path": "/vi/resources/cheat-sheet-claude-code/",
-     "views": 310,
-     "visits": 310
+     "views": 330,
+     "visits": 330
     },
     {
      "path": "/apps/speech-to-text/",
@@ -374,9 +364,19 @@
      "visits": 290
     },
     {
+     "path": "/vi/guides/ai-agent-la-gi/",
+     "views": 290,
+     "visits": 290
+    },
+    {
+     "path": "/vi/resources/cheat-sheet-claude-code/",
+     "views": 280,
+     "visits": 280
+    },
+    {
      "path": "/apps/",
-     "views": 260,
-     "visits": 260
+     "views": 250,
+     "visits": 250
     },
     {
      "path": "/apps/ai-token-counter/",
@@ -385,13 +385,8 @@
     },
     {
      "path": "/ar/apps/pdf-toolkit/",
-     "views": 150,
-     "visits": 150
-    },
-    {
-     "path": "/vi/",
-     "views": 130,
-     "visits": 130
+     "views": 140,
+     "visits": 140
     },
     {
      "path": "/vi/apps/subtitle-studio/",
@@ -399,19 +394,24 @@
      "visits": 130
     },
     {
-     "path": "/vi/guides/",
-     "views": 120,
-     "visits": 120
-    },
-    {
      "path": "/guides/ai-agents-explained/",
      "views": 120,
      "visits": 120
     },
     {
-     "path": "/ar/guides/wukala-al-dhaka-al-istinai/",
+     "path": "/vi/",
      "views": 110,
      "visits": 110
+    },
+    {
+     "path": "/vi/guides/",
+     "views": 110,
+     "visits": 110
+    },
+    {
+     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
+     "views": 100,
+     "visits": 100
     },
     {
      "path": "/apps/subtitle-studio/",
@@ -424,12 +424,7 @@
      "visits": 100
     },
     {
-     "path": "/apps/prompt-library/",
-     "views": 100,
-     "visits": 100
-    },
-    {
-     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
+     "path": "/ar/guides/wukala-al-dhaka-al-istinai/",
      "views": 100,
      "visits": 100
     },
@@ -439,12 +434,7 @@
      "visits": 90
     },
     {
-     "path": "/vi/apps/",
-     "views": 90,
-     "visits": 90
-    },
-    {
-     "path": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
+     "path": "/apps/prompt-library/",
      "views": 90,
      "visits": 90
     },
@@ -454,12 +444,22 @@
      "visits": 90
     },
     {
-     "path": "/ko/guides/ai-agent-biyong/",
+     "path": "/ar/resources/waraqat-ghish-claude-code/",
      "views": 80,
      "visits": 80
     },
     {
-     "path": "/ar/resources/waraqat-ghish-claude-code/",
+     "path": "/vi/apps/",
+     "views": 80,
+     "visits": 80
+    },
+    {
+     "path": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
+     "views": 80,
+     "visits": 80
+    },
+    {
+     "path": "/ko/guides/ai-agent-biyong/",
      "views": 80,
      "visits": 80
     }
@@ -467,8 +467,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 19930,
-     "visits": 19930
+     "views": 19720,
+     "visits": 19720
     },
     {
      "name": "www.google.com",
@@ -486,8 +486,8 @@
      "visits": 30
     }
    ],
-   "views": 23200,
-   "visits": 23200
+   "views": 20990,
+   "visits": 20960
   },
   "28": {
    "browsers": [
@@ -782,8 +782,8 @@
      "visits": 30
     }
    ],
-   "views": 62300,
-   "visits": 57600
+   "views": 63690,
+   "visits": 59200
   },
   "90": {
    "browsers": [
@@ -1078,8 +1078,8 @@
      "visits": 30
     }
    ],
-   "views": 62300,
-   "visits": 57600
+   "views": 63690,
+   "visits": 59200
   }
  }
 }
