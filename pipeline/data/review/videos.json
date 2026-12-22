@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:49:50Z",
+ "updated": "2026-12-22T01:50:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24123,6 +24123,35 @@
     ]
    },
    "updated": "2026-12-22T01:49:50Z"
+  },
+  {
+   "id": "voice-clone-scams.hi.v3",
+   "slug": "voice-clone-scams",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "पैसे माँगती वह आवाज़: असली?",
+   "stage": "draft_silent",
+   "script_sha": "c757c63446015168",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50948228289,
+    "since": "2026-12-22T01:50:02Z",
+    "sig": "6e288d9faaaa2a32",
+    "sig_parts": {
+     "script": "c757c63446015168",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c757c63446015168",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T01:50:02Z"
+    ]
+   },
+   "updated": "2026-12-22T01:50:02Z"
   }
  ]
 }
