@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:36:56Z",
+ "updated": "2026-12-22T11:37:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24481,7 +24481,7 @@
     "fails": 0,
     "updated": "2026-12-22T02:07:19Z"
    },
-   "updated": "2026-12-22T11:35:59Z",
+   "updated": "2026-12-22T11:37:36Z",
    "qc": {
     "draft": {
      "total": 63.8,
@@ -24513,7 +24513,17 @@
    "run_id": 51038759211,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038759211",
    "voiced_sha": "3765504f9e9c6fa9",
-   "voiced_at": "2026-12-22T11:35:59Z"
+   "voiced_at": "2026-12-22T11:35:59Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-privacy-checklist.fr",
+    "url": "/fr/guides/que-coller-dans-un-chatbot-ou-vont-vos/",
+    "words": 2178,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-22T11:37:36Z"
+   }
   },
   {
    "id": "voice-clone-scams.id.v3",
