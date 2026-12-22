@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:21:55Z",
+ "updated": "2026-12-22T02:27:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14651,7 +14651,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50951017583",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-16T09:00:21Z",
-   "updated": "2026-12-22T02:20:11Z",
+   "updated": "2026-12-22T02:27:15Z",
    "qc": {
     "pre": {
      "score": 93.4,
@@ -14680,7 +14680,7 @@
    },
    "voice_failed_at": "2026-12-18T20:08:29Z",
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 50951017583,
     "since": "2026-12-22T02:08:01Z",
@@ -14692,7 +14692,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "d5aa0634aade2f88",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-22T02:08:01Z"
@@ -14701,9 +14701,11 @@
     "scores": {
      "post": 90.7
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-22T02:20:11Z",
-    "updated": "2026-12-22T02:20:11Z"
+    "updated": "2026-12-22T02:27:15Z",
+    "store_at": "2026-12-22T02:27:14Z",
+    "store_note": "stored"
    },
    "voiced_sha": "d5aa0634aade2f88",
    "voiced_at": "2026-12-22T02:20:11Z"
