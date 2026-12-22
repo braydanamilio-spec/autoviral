@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:33:38Z",
+ "updated": "2026-12-22T02:33:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25016,10 +25016,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIがルールを破った：メモか、鍵か",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "2187224c9e8d7b84",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50953123794,
     "since": "2026-12-22T02:21:24Z",
@@ -25031,13 +25031,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "2187224c9e8d7b84",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-22T02:21:24Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.6
+    },
+    "stored": false,
+    "store_since": "2026-12-22T02:33:40Z",
+    "updated": "2026-12-22T02:33:40Z"
    },
-   "updated": "2026-12-22T02:21:24Z"
+   "updated": "2026-12-22T02:33:40Z",
+   "voiced_sha": "2187224c9e8d7b84",
+   "voiced_at": "2026-12-22T02:33:40Z",
+   "run_id": "50953123794",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50953123794",
+   "artifact": "videos-claude-md-memory",
+   "qc": {
+    "post": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.927,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.991,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.904,
+      "pacing": 0.766
+     }
+    }
+   }
   },
   {
    "id": "ai-meeting-notes.es.v3",
