@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T00:33:37Z",
+ "updated": "2026-12-22T00:33:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23547,6 +23547,33 @@
      "updated": "2026-12-22T00:31:32Z"
     }
    }
+  },
+  {
+   "id": "local-llm-intro.id",
+   "slug": "local-llm-intro",
+   "lang": "id",
+   "kind": "long",
+   "title": "Menjalankan model AI di komputermu sendiri",
+   "stage": "draft_silent",
+   "script_sha": "958e21ab627359eb",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50936192253,
+    "since": "2026-12-22T00:33:48Z",
+    "sig": "6692482f3ac83a01",
+    "sig_parts": {
+     "script": "958e21ab627359eb",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "958e21ab627359eb",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T00:33:48Z"
   }
  ]
 }
