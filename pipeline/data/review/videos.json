@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:35:59Z",
+ "updated": "2026-12-22T11:36:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24406,7 +24406,7 @@
     "fails": 0,
     "updated": "2026-12-22T01:55:38Z"
    },
-   "updated": "2026-12-22T11:35:55Z",
+   "updated": "2026-12-22T11:36:56Z",
    "qc": {
     "draft": {
      "total": 64.9,
@@ -24438,7 +24438,17 @@
    "run_id": 51038731946,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038731946",
    "voiced_sha": "316bce70bd4c0594",
-   "voiced_at": "2026-12-22T11:35:55Z"
+   "voiced_at": "2026-12-22T11:35:55Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-privacy-checklist.de",
+    "url": "/de/guides/was-gehort-in-einen-ki-chatbot-wohin-chats/",
+    "words": 1804,
+    "links_ok": 4,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-22T11:36:56Z"
+   }
   },
   {
    "id": "ai-privacy-checklist.fr",

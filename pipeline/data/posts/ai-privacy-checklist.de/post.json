@@ -1,0 +1,74 @@
+{
+ "id": "ai-privacy-checklist.de",
+ "slug": "ai-privacy-checklist",
+ "lang": "de",
+ "site_lang": "de",
+ "created": "2026-12-22T11:36:56Z",
+ "social": {},
+ "url_slug": "was-gehort-in-einen-ki-chatbot-wohin-chats",
+ "article_id": "video-ai-privacy-checklist",
+ "post_url": "/de/guides/was-gehort-in-einen-ki-chatbot-wohin-chats/",
+ "run_id": 51038731946,
+ "qc": {
+  "post": {
+   "score": 94.3,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 1804,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "ok": true,
+   "status": 200,
+   "final": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "title": "How your data is used to improve model performance | OpenAI Help Center",
+   "verified": "2026-12-22"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq",
+   "ok": true,
+   "status": 200,
+   "final": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+   "title": "Temporary chat in ChatGPT | OpenAI Help Center",
+   "verified": "2026-12-22"
+  },
+  {
+   "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "ok": true,
+   "status": 200,
+   "final": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+   "title": "Is my data used for model training? | Anthropic Privacy Center",
+   "verified": "2026-12-22"
+  },
+  {
+   "url": "https://support.google.com/gemini/answer/13594961",
+   "ok": true,
+   "status": 200,
+   "final": "https://support.google.com/gemini/answer/13594961",
+   "title": "Gemini Apps Privacy Hub - Gemini Apps Help",
+   "verified": "2026-12-22"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-22T11:36:56Z",
+   "state": "draft_post",
+   "note": "built from run 51038731946"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-22T11:36:56Z"
+}
