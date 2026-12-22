@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:49:26Z",
+ "updated": "2026-12-22T01:49:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24094,6 +24094,35 @@
     "alert": false
    },
    "updated": "2026-12-22T01:38:29Z"
+  },
+  {
+   "id": "voice-clone-scams.id.v3",
+   "slug": "voice-clone-scams",
+   "lang": "id.v3",
+   "kind": "short",
+   "title": "Suara minta uang itu: asli?",
+   "stage": "draft_silent",
+   "script_sha": "3fcdf05b772c95d3",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50948199315,
+    "since": "2026-12-22T01:49:50Z",
+    "sig": "ab526f7a0074d36b",
+    "sig_parts": {
+     "script": "3fcdf05b772c95d3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "3fcdf05b772c95d3",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T01:49:50Z"
+    ]
+   },
+   "updated": "2026-12-22T01:49:50Z"
   }
  ]
 }
