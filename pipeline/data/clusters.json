@@ -2,6 +2,109 @@
  "clusters": [
   {
    "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-22T03:39:25Z",
+   "id": "s-fd53a814b1",
+   "items": [
+    "4cdcda52f001"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+   "url": "https://github.com/day50-dev/unrefuse"
+  },
+  {
+   "domains": [
+    "github.io"
+   ],
+   "first_published": "2026-12-22T03:33:41Z",
+   "id": "s-dabee13d68",
+   "items": [
+    "5ea025ec9dd0"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Sitting Congress members have ties to Anthropic",
+   "url": "https://kevinnbass.github.io/anthropic-network-money-congress/"
+  },
+  {
+   "domains": [
+    "ycombinator.com"
+   ],
+   "first_published": "2026-12-22T02:25:42Z",
+   "id": "s-beabcd4d73",
+   "items": [
+    "9f1af41f2c56"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+   "url": "https://news.ycombinator.com/item?id=51000903"
+  },
+  {
+   "domains": [
+    "mutable.cc"
+   ],
+   "first_published": "2026-12-22T02:18:16Z",
+   "id": "s-73ecc1a3f7",
+   "items": [
+    "0982cd528eb2"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+  },
+  {
+   "domains": [
+    "simonwillison.net"
+   ],
+   "first_published": "2026-12-21T23:47:39Z",
+   "id": "s-7f261ffd79",
+   "items": [
+    "592cdb48ef9c",
+    "2dd537aedd82"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "hackernews",
+    "simonwillison"
+   ],
+   "size": 2,
+   "sources": [
+    "hn-top",
+    "simonw"
+   ],
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
+   "domains": [
     "googleblog.com"
    ],
    "first_published": "2026-12-21T23:29:58Z",
@@ -2728,6 +2831,26 @@
   },
   {
    "domains": [
+    "vercel.com"
+   ],
+   "first_published": "2026-12-21T00:00:00Z",
+   "id": "s-f8c8fe5a51",
+   "items": [
+    "f32a0f8ca461"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "vercel"
+   ],
+   "size": 1,
+   "sources": [
+    "vercel"
+   ],
+   "title": "GPT-Live 1.2 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/gpt-live-1-2-now-available-on-ai-gateway"
+  },
+  {
+   "domains": [
     "amazon.com",
     "github.com",
     "vercel.com"
@@ -2853,6 +2976,26 @@
    ],
    "title": "Chat SDK now supports OpenTelemetry",
    "url": "https://vercel.com/changelog/chat-sdk-opentelemetry"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-21T00:00:00Z",
+   "id": "s-1c9692f315",
+   "items": [
+    "fe1542c0eea3"
+   ],
+   "last_seen": "2026-12-22T04:05:10Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
   },
   {
    "domains": [
@@ -16065,6 +16208,35 @@
   },
   {
    "domains": [
+    "blog.google",
+    "deepmind.google",
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-15T09:55:26Z",
+   "id": "s-653d7435c8",
+   "items": [
+    "3e43c22f4d07",
+    "a610418d185c",
+    "3687bd16d5e4",
+    "7842432b576b"
+   ],
+   "last_seen": "2026-12-17T23:29:03Z",
+   "orgs": [
+    "google",
+    "hackernews",
+    "producthunt"
+   ],
+   "size": 4,
+   "sources": [
+    "deepmind",
+    "hn-top",
+    "producthunt-ai"
+   ],
+   "title": "Gemini Decision 2: A frontier decision model",
+   "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-15T09:14:00Z",
@@ -17302,279 +17474,6 @@
    ],
    "title": "Beyond Task Completion: Measuring AI's Ability to Anticipate Human Work",
    "url": "https://arxiv.org/abs/2612.19590"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-15T02:46:41Z",
-   "id": "s-de8f650b34",
-   "items": [
-    "6e12592f854c"
-   ],
-   "last_seen": "2026-12-18T15:54:59Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Wandeo",
-   "url": "https://www.producthunt.com/products/wandeo"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-15T02:32:07Z",
-   "id": "s-1f26da5caa",
-   "items": [
-    "ca2699f6671e"
-   ],
-   "last_seen": "2026-12-18T09:21:43Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "KADS",
-   "url": "https://www.producthunt.com/products/kads"
-  },
-  {
-   "domains": [
-    "microsoft.com"
-   ],
-   "first_published": "2026-12-15T02:05:21Z",
-   "id": "s-60f975da26",
-   "items": [
-    "4f88d18fc08e"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "microsoft"
-   ],
-   "size": 1,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "Foundry Local and ONNX Runtime repository update",
-   "url": "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/"
-  },
-  {
-   "domains": [
-    "nu-mcp.nubank.com.br"
-   ],
-   "first_published": "2026-12-15T01:24:02Z",
-   "id": "s-2d99a31436",
-   "items": [
-    "a008a3b88c50"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Brazil's Nubank will provide an MCP server for AI agents",
-   "url": "https://nu-mcp.nubank.com.br/?lang=en"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T01:21:43Z",
-   "id": "s-15841d52c6",
-   "items": [
-    "423bc6e18895"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.75.0-nightly.20261215.ga637190d5",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261215.ga637190d5"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T00:47:53Z",
-   "id": "s-cf46d22421",
-   "items": [
-    "16dd0abc09b3"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.74.0-preview.1",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0-preview.1"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T00:46:47Z",
-   "id": "s-375bba7ee0",
-   "items": [
-    "e191d0be8e6b"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build out",
-   "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
-  },
-  {
-   "domains": [
-    "simonwillison.net"
-   ],
-   "first_published": "2026-12-15T00:41:50Z",
-   "id": "s-24c879cb55",
-   "items": [
-    "0111a5421c75"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-  },
-  {
-   "domains": [
-    "mit.edu"
-   ],
-   "first_published": "2026-12-15T00:05:28Z",
-   "id": "s-d1f8de2d41",
-   "items": [
-    "26f845b050d6"
-   ],
-   "last_seen": "2026-12-15T05:33:50Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
-   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-15T00:00:00Z",
-   "id": "s-a914997cff",
-   "items": [
-    "b07bce58a058"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-   "url": "https://huggingface.co/blog/phonon-small"
-  },
-  {
-   "domains": [
-    "blog.google",
-    "deepmind.google",
-    "producthunt.com",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-15T00:00:00Z",
-   "id": "s-653d7435c8",
-   "items": [
-    "7375d8556c3e",
-    "3e43c22f4d07",
-    "a610418d185c",
-    "3687bd16d5e4",
-    "7842432b576b"
-   ],
-   "last_seen": "2026-12-17T23:29:03Z",
-   "orgs": [
-    "google",
-    "hackernews",
-    "producthunt",
-    "vercel"
-   ],
-   "size": 5,
-   "sources": [
-    "deepmind",
-    "hn-top",
-    "producthunt-ai",
-    "vercel"
-   ],
-   "title": "Gemini Decision 2: A frontier decision model",
-   "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-15T00:00:00Z",
-   "id": "s-5eda160f99",
-   "items": [
-    "3f74d2772253"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-15T00:00:00Z",
-   "id": "s-1c1029e3ac",
-   "items": [
-    "cc83ef0b7ca2"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-   "url": "https://huggingface.co/blog/diffusersjs"
   }
  ]
 }

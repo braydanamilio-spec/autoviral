@@ -34,15 +34,53 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 225,
+   "hn_points": 175,
+   "id": "s-7f261ffd79",
+   "orgs": [
+    "hackernews",
+    "simonwillison"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.83,
+    "heat": 0.84,
+    "trust": 0.75
+   },
+   "published": "2026-12-21T23:47:39Z",
+   "score": 86,
+   "sources": [
+    "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+   ],
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 525,
    "id": "s-27cc86e273",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.88,
+    "fresh": 0.67,
+    "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-21T19:52:37Z",
@@ -72,7 +110,7 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 475,
+   "hn_points": 550,
    "id": "s-6c6bf9729b",
    "orgs": [
     "hackernews",
@@ -80,12 +118,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.58,
+    "fresh": 0.5,
     "heat": 1.0,
     "trust": 0.95
    },
    "published": "2026-12-21T13:58:01Z",
-   "score": 78,
+   "score": 76,
    "sources": [
     "https://openai.com/index/voyager",
     "https://openai.com/index/voyager/"
@@ -148,74 +186,29 @@
     "hi",
     "ja"
    ],
-   "draftable": true,
-   "hn_points": 0,
-   "id": "s-f8be2081af",
-   "orgs": [
-    "aws",
-    "github",
-    "vercel"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.33,
-    "heat": 0.8,
-    "trust": 0.85
-   },
-   "published": "2026-12-21T00:00:00Z",
-   "score": 74,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
-    "https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway",
-    "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/"
-   ],
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
-   "topics": [
-    "models",
-    "coding",
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": false,
-   "hn_points": 300,
-   "id": "s-161319e6b5",
+   "hn_points": 125,
+   "id": "s-73ecc1a3f7",
    "orgs": [
-    "hackernews",
-    "openai"
+    "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.42,
-    "heat": 0.93,
-    "trust": 0.95
+    "fresh": 0.92,
+    "heat": 0.79,
+    "trust": 0.6
    },
-   "published": "2026-12-21T06:00:00Z",
-   "score": 72,
+   "published": "2026-12-22T02:18:16Z",
+   "score": 74,
    "sources": [
-    "https://openai.com/index/gpt-ada-physics",
-    "https://openai.com/index/gpt-ada-physics/"
+    "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
    ],
-   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
    "topics": [
     "models"
    ],
-   "type": "news",
-   "url": "https://openai.com/index/gpt-ada-physics"
+   "type": "community",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
   },
   {
    "channels": [
@@ -278,20 +271,102 @@
     "hi",
     "ja"
    ],
+   "draftable": true,
+   "hn_points": 0,
+   "id": "s-f8be2081af",
+   "orgs": [
+    "aws",
+    "github",
+    "vercel"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.25,
+    "heat": 0.8,
+    "trust": 0.85
+   },
+   "published": "2026-12-21T00:00:00Z",
+   "score": 72,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+    "https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/"
+   ],
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+   "topics": [
+    "models",
+    "coding",
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": false,
-   "hn_points": 250,
+   "hn_points": 325,
+   "id": "s-161319e6b5",
+   "orgs": [
+    "hackernews",
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.33,
+    "heat": 0.95,
+    "trust": 0.95
+   },
+   "published": "2026-12-21T06:00:00Z",
+   "score": 71,
+   "sources": [
+    "https://openai.com/index/gpt-ada-physics",
+    "https://openai.com/index/gpt-ada-physics/"
+   ],
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://openai.com/index/gpt-ada-physics"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 275,
    "id": "s-515dc3851d",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.67,
-    "heat": 0.9,
+    "fresh": 0.58,
+    "heat": 0.91,
     "trust": 0.6
    },
    "published": "2026-12-21T15:50:02Z",
-   "score": 71,
+   "score": 69,
    "sources": [
     "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
    ],
@@ -354,43 +429,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 400,
-   "id": "s-5839646788",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 0.97,
-    "trust": 0.6
-   },
-   "published": "2026-12-21T01:30:52Z",
-   "score": 64,
-   "sources": [
-    "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
-   ],
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 725,
    "id": "s-6d1aade10c",
@@ -438,8 +476,7 @@
    "orgs": [
     "google",
     "hackernews",
-    "producthunt",
-    "vercel"
+    "producthunt"
    ],
    "parts": {
     "fit": 0.33,
@@ -447,11 +484,10 @@
     "heat": 0.99,
     "trust": 0.93
    },
-   "published": "2026-12-15T00:00:00Z",
+   "published": "2026-12-15T09:55:26Z",
    "score": 63,
    "sources": [
     "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-    "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
     "https://www.producthunt.com/products/gemini-decision-2",
     "https://www.producthunt.com/products/gemini-6"
@@ -517,81 +553,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-7be04bf959",
-   "orgs": [
-    "openai"
-   ],
-   "parts": {
-    "fit": 0.67,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-21T21:16:51Z",
-   "score": 58,
-   "sources": [
-    "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
-   ],
-   "title": "v0.29.0",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-9fc23ffe2d",
-   "orgs": [
-    "theverge"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-21T19:00:00Z",
-   "score": 58,
-   "sources": [
-    "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
-   ],
-   "title": "Anthropic debuts new models with controversial restrictions on AI research",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 0,
    "id": "s-45fba608bd",
@@ -635,18 +596,93 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-7be04bf959",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-21T21:16:51Z",
+   "score": 54,
+   "sources": [
+    "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
+   ],
+   "title": "v0.29.0",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-9fc23ffe2d",
+   "orgs": [
+    "theverge"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.67,
+    "heat": 0.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-21T19:00:00Z",
+   "score": 54,
+   "sources": [
+    "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+   ],
+   "title": "Anthropic debuts new models with controversial restrictions on AI research",
+   "topics": [
+    "models"
+   ],
+   "type": "news",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-10f7e4f301",
    "orgs": [
     "technologyreview"
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.65
    },
    "published": "2026-12-21T19:26:41Z",
-   "score": 56,
+   "score": 52,
    "sources": [
     "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
    ],
@@ -678,12 +714,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 1.0,
+    "fresh": 0.83,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-21T23:29:58Z",
-   "score": 56,
+   "score": 52,
    "sources": [
     "https://developers.googleblog.com/using-decision-models-with-a2ui/"
    ],
@@ -710,27 +746,28 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-20c8fe844b",
+   "id": "s-fd53a814b1",
    "orgs": [
-    "techcrunch"
+    "hackernews"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.75,
+    "fit": 0.33,
+    "fresh": 1.0,
     "heat": 0.0,
-    "trust": 0.55
+    "trust": 0.6
    },
-   "published": "2026-12-21T17:00:00Z",
-   "score": 55,
+   "published": "2026-12-22T03:39:25Z",
+   "score": 52,
    "sources": [
-    "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+    "https://github.com/day50-dev/unrefuse"
    ],
-   "title": "Earendil releases Pi Roam, an open source agentic operating system",
+   "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
    "topics": [
-    "agents"
+    "models",
+    "coding"
    ],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+   "type": "community",
+   "url": "https://github.com/day50-dev/unrefuse"
   },
   {
    "channels": [],
@@ -742,12 +779,12 @@
    ],
    "parts": {
     "fit": 0.25,
-    "fresh": 0.92,
+    "fresh": 0.75,
     "heat": 0.55,
     "trust": 0.6
    },
    "published": "2026-12-21T21:46:34Z",
-   "score": 55,
+   "score": 51,
    "sources": [
     "https://pluto.security/blog/ai-ides-zero-click-rce/"
    ],
@@ -773,18 +810,55 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-20c8fe844b",
+   "orgs": [
+    "techcrunch"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.58,
+    "heat": 0.0,
+    "trust": 0.55
+   },
+   "published": "2026-12-21T17:00:00Z",
+   "score": 50,
+   "sources": [
+    "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+   ],
+   "title": "Earendil releases Pi Roam, an open source agentic operating system",
+   "topics": [
+    "agents"
+   ],
+   "type": "news",
+   "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-8afb29c53c",
    "orgs": [
     "anthropic"
    ],
    "parts": {
     "fit": 0.5,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-21T19:31:37Z",
-   "score": 54,
+   "score": 50,
    "sources": [
     "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0"
    ],
@@ -816,12 +890,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 0.0,
     "trust": 0.85
    },
    "published": "2026-12-21T14:43:59Z",
-   "score": 54,
+   "score": 50,
    "sources": [
     "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
    ],
@@ -835,192 +909,6 @@
   },
   {
    "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-048c2f4d81",
-   "orgs": [
-    "anthropic"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-21T19:35:06Z",
-   "score": 53,
-   "sources": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
-   ],
-   "title": "v2.1.354",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-353ec62059",
-   "orgs": [
-    "techcrunch"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-21T19:30:00Z",
-   "score": 53,
-   "sources": [
-    "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
-   ],
-   "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-4c66e0b85e",
-   "orgs": [
-    "techcrunch"
-   ],
-   "parts": {
-    "fit": 0.83,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-21T18:05:35Z",
-   "score": 52,
-   "sources": [
-    "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
-   ],
-   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-6d7f51d51a",
-   "orgs": [
-    "techcrunch"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-21T21:35:40Z",
-   "score": 52,
-   "sources": [
-    "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
-   ],
-   "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-d7185ea5b9",
-   "orgs": [
-    "huggingface"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-21T17:08:49Z",
-   "score": 51,
-   "sources": [
-    "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
-   ],
-   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-   "topics": [
-    "agents",
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
-  },
-  {
-   "channels": [
     "pt-BR"
    ],
    "draftable": false,
@@ -1031,12 +919,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-21T16:51:56Z",
-   "score": 45,
+   "score": 40,
    "sources": [
     "https://tecnoblog.net/noticias/chatgpt-repete-gemini-e-ganha-video-no-modo-live/"
    ],
@@ -1047,35 +935,6 @@
    ],
    "type": "news",
    "url": "https://tecnoblog.net/noticias/chatgpt-repete-gemini-e-ganha-video-no-modo-live/"
-  },
-  {
-   "channels": [
-    "fr"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-f8f6b53121",
-   "orgs": [
-    "numerama"
-   ],
-   "parts": {
-    "fit": 0.92,
-    "fresh": 0.75,
-    "heat": 0.0,
-    "trust": 0.5
-   },
-   "published": "2026-12-21T17:03:15Z",
-   "score": 44,
-   "sources": [
-    "https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html"
-   ],
-   "title": "« Pas terrible pour rendre la pareille » : le patron de Mistral AI enfonce Anthropic, déjà menacé d’une hémorragie d’abonnés à Claude",
-   "topics": [
-    "models",
-    "rag"
-   ],
-   "type": "news",
-   "url": "https://www.numerama.com/tech/2405701-pas-terrible-pour-rendre-la-pareille-le-patron-de-mistral-ai-enfonce-anthropic-deja-menace-dune-hemorragie-dabonnes-a-claude.html"
   },
   {
    "channels": [

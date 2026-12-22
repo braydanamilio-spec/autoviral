@@ -1,6 +1,103 @@
 {
  "items": [
   {
+   "category": "community",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "hn": {
+    "comments": 0,
+    "id": 51001491,
+    "points": 0
+   },
+   "id": "4cdcda52f001",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T03:39:25Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+   "url": "https://github.com/day50-dev/unrefuse"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "hn": {
+    "comments": 0,
+    "id": 51001448,
+    "points": 10
+   },
+   "id": "5ea025ec9dd0",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T03:33:41Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Sitting Congress members have ties to Anthropic",
+   "url": "https://kevinnbass.github.io/anthropic-network-money-congress/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "hn": {
+    "comments": 0,
+    "id": 51000903,
+    "points": 30
+   },
+   "id": "9f1af41f2c56",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T02:25:42Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+   "url": "https://news.ycombinator.com/item?id=51000903"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "hn": {
+    "comments": 50,
+    "id": 51000839,
+    "points": 125
+   },
+   "id": "0982cd528eb2",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T02:18:16Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "hn": {
+    "comments": 25,
+    "id": 50999634,
+    "points": 175
+   },
+   "id": "2dd537aedd82",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T00:09:39Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "id": "592cdb48ef9c",
+   "lang": "en",
+   "org": "simonwillison",
+   "published": "2026-12-21T23:47:39Z",
+   "source": "simonw",
+   "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period. The release is overshadowed by Anthropic's recent anno",
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-21T23:29:58Z",
    "id": "0ff0bf205894",
@@ -30,7 +127,7 @@
    "hn": {
     "comments": 0,
     "id": 50998800,
-    "points": 0
+    "points": 50
    },
    "id": "82a14c7f5ffa",
    "lang": "en",
@@ -182,9 +279,9 @@
    "category": "community",
    "first_seen": "2026-12-21T23:29:58Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 50996047,
-    "points": 225
+    "points": 525
    },
    "id": "2c6b3159b71d",
    "lang": "en",
@@ -271,9 +368,9 @@
    "category": "community",
    "first_seen": "2026-12-21T23:29:58Z",
    "hn": {
-    "comments": 25,
+    "comments": 75,
     "id": 50995231,
-    "points": 75
+    "points": 125
    },
    "id": "a96269a41a1c",
    "lang": "en",
@@ -619,7 +716,7 @@
    "hn": {
     "comments": 75,
     "id": 50992330,
-    "points": 250
+    "points": 275
    },
    "id": "9c87590a2e6d",
    "lang": "en",
@@ -819,9 +916,9 @@
    "category": "community",
    "first_seen": "2026-12-21T16:47:15Z",
    "hn": {
-    "comments": 350,
+    "comments": 400,
     "id": 50990681,
-    "points": 475
+    "points": 550
    },
    "id": "f49e5ec37cba",
    "lang": "en",
@@ -836,9 +933,9 @@
    "category": "community",
    "first_seen": "2026-12-21T16:47:15Z",
    "hn": {
-    "comments": 125,
+    "comments": 150,
     "id": 50990663,
-    "points": 300
+    "points": 325
    },
    "id": "2aaddcd1e42e",
    "lang": "en",
@@ -1783,6 +1880,18 @@
    "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
   },
   {
+   "category": "official_blog",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "id": "fe1542c0eea3",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-21T00:00:00Z",
+   "source": "openai-news",
+   "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-21T23:29:58Z",
    "id": "f42c89c3942f",
@@ -1793,6 +1902,18 @@
    "summary": "",
    "title": "SubQ Savant 1.5 now available on AI Gateway",
    "url": "https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T04:05:10Z",
+   "id": "f32a0f8ca461",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-21T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "GPT-Live 1.2 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/gpt-live-1-2-now-available-on-ai-gateway"
   },
   {
    "category": "dev_tools",
@@ -11265,177 +11386,6 @@
    "summary": "arXiv:2612.19405v1 Announce Type: new Abstract: How can we measure the similarity of two occupations? This question is relevant for a wide range of applications in vocational education and training (VET) and labor-market research. Methods for the automatic classification of job titles, the extraction of occupations from textual documents, or the analysis of vocational terminology all require a sim",
    "title": "On the Similarity of Occupations",
    "url": "https://arxiv.org/abs/2612.19405"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T15:54:59Z",
-   "id": "6e12592f854c",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T02:46:41Z",
-   "source": "producthunt-ai",
-   "summary": "Your end-to-end AI director for product videos Discussion | Link",
-   "title": "Wandeo",
-   "url": "https://www.producthunt.com/products/wandeo"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "ca2699f6671e",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T02:32:07Z",
-   "source": "producthunt-ai",
-   "summary": "Turn your AI into a top 1% performance marketer Discussion | Link",
-   "title": "KADS",
-   "url": "https://www.producthunt.com/products/kads"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "4f88d18fc08e",
-   "lang": "en",
-   "org": "microsoft",
-   "published": "2026-12-15T02:05:21Z",
-   "source": "ms-devblogs-ai",
-   "summary": "Foundry Local and ONNX Runtime repositories are restored. The post Foundry Local and ONNX Runtime repository update appeared first on Microsoft Foundry Blog .",
-   "title": "Foundry Local and ONNX Runtime repository update",
-   "url": "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "hn": {
-    "comments": 0,
-    "id": 50899739,
-    "points": 20
-   },
-   "id": "a008a3b88c50",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T01:24:02Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Brazil's Nubank will provide an MCP server for AI agents",
-   "url": "https://nu-mcp.nubank.com.br/?lang=en"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "423bc6e18895",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T01:21:43Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed fix(core): show either exit code or signal in list_background_processes by @luisfelipe-alt in #30802 fix(core): validate base64 options and paths in command safety by @jvargassanchez-dot in #30738 fix(core,cli): include bounded sanitized subagent context in /bug reports by @ssabat94 in #30736 New Contributors @ssabat94 made their first contribution in #30736 Full Changelog : v0.75.0",
-   "title": "Release v0.75.0-nightly.20261215.ga637190d5",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261215.ga637190d5"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "16dd0abc09b3",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T00:47:53Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1 by @gemini-cli-robot in #30836 Full Changelog : v0.74.0-preview.0...v0.74.0-preview.1",
-   "title": "Release v0.74.0-preview.1",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0-preview.1"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "id": "e191d0be8e6b",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T00:46:47Z",
-   "source": "techcrunch-ai",
-   "summary": "Still, Oracle's remaining performance obligations illustrate the gap between capital expenditures and revenue.",
-   "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build out",
-   "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "hn": {
-    "comments": 150,
-    "id": 50899404,
-    "points": 350
-   },
-   "id": "0111a5421c75",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T00:41:50Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-   "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-15T05:33:50Z",
-   "hn": {
-    "comments": 50,
-    "id": 50899093,
-    "points": 50
-   },
-   "id": "26f845b050d6",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T00:05:28Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
-   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "cc83ef0b7ca2",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-15T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-   "url": "https://huggingface.co/blog/diffusersjs"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "b07bce58a058",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-15T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-   "url": "https://huggingface.co/blog/phonon-small"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "7375d8556c3e",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-15T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Gemini Decision 2 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "3f74d2772253",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-15T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free"
   }
  ]
 }
