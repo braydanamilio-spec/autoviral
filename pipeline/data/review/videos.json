@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T00:03:48Z",
+ "updated": "2026-12-22T00:04:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23318,6 +23318,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "local-llm-intro.en",
+   "slug": "local-llm-intro",
+   "lang": "en",
+   "kind": "long",
+   "title": "Running an AI model on your own computer",
+   "stage": "draft_silent",
+   "script_sha": "c1c67ef3f4168377",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 50931258378,
+    "since": "2026-12-22T00:04:01Z",
+    "sig": "86b71409f6bdd855",
+    "sig_parts": {
+     "script": "c1c67ef3f4168377",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c1c67ef3f4168377",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-22T00:04:01Z"
   }
  ]
 }
