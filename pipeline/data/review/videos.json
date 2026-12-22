@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:20:54Z",
+ "updated": "2026-12-22T02:21:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24902,6 +24902,35 @@
      }
     }
    }
+  },
+  {
+   "id": "claude-md-memory.hi.v3",
+   "slug": "claude-md-memory",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "AI ने नियम तोड़ा: नोट या ताला?",
+   "stage": "draft_silent",
+   "script_sha": "f7186d1c3f590993",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50953095897,
+    "since": "2026-12-22T02:21:13Z",
+    "sig": "25ceb6a919697620",
+    "sig_parts": {
+     "script": "f7186d1c3f590993",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f7186d1c3f590993",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:21:13Z"
+    ]
+   },
+   "updated": "2026-12-22T02:21:13Z"
   }
  ]
 }
