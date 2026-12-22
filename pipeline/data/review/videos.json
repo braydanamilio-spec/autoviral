@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:56:23Z",
+ "updated": "2026-12-22T01:57:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23483,7 +23483,7 @@
     "updated": "2026-12-22T01:26:24Z",
     "stored": true
    },
-   "updated": "2026-12-22T01:26:24Z",
+   "updated": "2026-12-22T01:57:50Z",
    "qc": {
     "draft": {
      "total": 64.3,
@@ -23516,7 +23516,17 @@
    "voiced_at": "2026-12-22T01:26:24Z",
    "run_id": "50937136362",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50937136362",
-   "artifact": "long-local-llm-intro-pt-BR"
+   "artifact": "long-local-llm-intro-pt-BR",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/local-llm-intro.pt-BR",
+    "url": "/pt/guides/rodando-um-modelo-de-ia-no-seu-proprio/",
+    "words": 1812,
+    "links_ok": 4,
+    "links_dropped": 4,
+    "example": false,
+    "updated": "2026-12-22T01:57:50Z"
+   }
   },
   {
    "id": "local-llm-intro.de",
