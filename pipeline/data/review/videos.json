@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:14:15Z",
+ "updated": "2026-12-22T01:14:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23552,13 +23552,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Faire tourner une IA sur votre propre ordinateur",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "866a921d06e76b18",
    "pipe": {
     "voiced": [
      "2026-12-22T00:33:26Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50936131091,
     "since": "2026-12-22T00:33:26Z",
@@ -23574,12 +23574,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.0
+     "draft": 95.0,
+     "post": 91.6
     },
     "fails": 0,
-    "updated": "2026-12-22T00:32:20Z"
+    "updated": "2026-12-22T01:14:19Z",
+    "stored": true
    },
-   "updated": "2026-12-22T00:33:26Z",
+   "updated": "2026-12-22T01:14:19Z",
    "qc": {
     "draft": {
      "total": 65.3,
@@ -23587,8 +23589,32 @@
      "pacing": 7.88,
      "run_id": "50931356485",
      "updated": "2026-12-22T00:29:11Z"
+    },
+    "post": {
+     "score": 91.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.805,
+      "pacing": 0.914
+     }
     }
-   }
+   },
+   "voiced_sha": "866a921d06e76b18",
+   "voiced_at": "2026-12-22T01:14:19Z",
+   "run_id": "50936131091",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50936131091",
+   "artifact": "long-local-llm-intro-fr"
   },
   {
    "id": "local-llm-intro.es",
