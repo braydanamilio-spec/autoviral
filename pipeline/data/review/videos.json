@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T19:43:30Z",
+ "updated": "2026-12-22T23:53:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25408,6 +25408,90 @@
    "qc": {
     "pre": {
      "score": 92.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.es.v3",
+   "slug": "ai-small-business",
+   "lang": "es",
+   "kind": "short",
+   "title": "La IA escribió una reseña: ¿puedes publicarla?",
+   "stage": "draft_silent",
+   "script_sha": "f17fc85a8a4258c7",
+   "run_id": "51201601006",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201601006",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-22T23:53:41Z",
+   "updated": "2026-12-22T23:53:41Z",
+   "qc": {
+    "pre": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-summarize-pdf.ja.v3",
+   "slug": "ai-summarize-pdf",
+   "lang": "ja",
+   "kind": "short",
+   "title": "PDF要約：事実を守る",
+   "stage": "draft_silent",
+   "script_sha": "0e98679bf599e415",
+   "run_id": "51201625625",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201625625",
+   "artifact": "videos-ai-summarize-pdf",
+   "drafted_at": "2026-12-22T23:53:42Z",
+   "updated": "2026-12-22T23:53:42Z",
+   "qc": {
+    "pre": {
+     "score": 94.8,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-meeting-notes.ja.v3",
+   "slug": "ai-meeting-notes",
+   "lang": "ja",
+   "kind": "short",
+   "title": "会議にAI：誰が同意した？",
+   "stage": "draft_silent",
+   "script_sha": "22eafd146296fad6",
+   "run_id": "51201651749",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201651749",
+   "artifact": "videos-ai-meeting-notes",
+   "drafted_at": "2026-12-22T23:53:42Z",
+   "updated": "2026-12-22T23:53:42Z",
+   "qc": {
+    "pre": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0
+    }
+   }
+  },
+  {
+   "id": "ai-small-business.ja.v3",
+   "slug": "ai-small-business",
+   "lang": "ja",
+   "kind": "short",
+   "title": "AIが書いたレビュー、投稿していい？",
+   "stage": "draft_silent",
+   "script_sha": "0837a46f4a5ede7a",
+   "run_id": "51201678287",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201678287",
+   "artifact": "videos-ai-small-business",
+   "drafted_at": "2026-12-22T23:53:42Z",
+   "updated": "2026-12-22T23:53:42Z",
+   "qc": {
+    "pre": {
+     "score": 93.4,
      "pass": true,
      "critical": 0
     }
