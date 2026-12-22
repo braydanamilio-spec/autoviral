@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:14:20Z",
+ "updated": "2026-12-22T02:14:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24520,10 +24520,10 @@
    "lang": "ja.v3",
    "kind": "short",
    "title": "AIで勉強：先に解いてから聞く",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3d06bd61f2953868",
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 50950084366,
     "since": "2026-12-22T02:02:10Z",
@@ -24535,13 +24535,46 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "3d06bd61f2953868",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-22T02:02:10Z"
-    ]
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 94.7
+    },
+    "stored": false,
+    "store_since": "2026-12-22T02:14:23Z",
+    "updated": "2026-12-22T02:14:23Z"
    },
-   "updated": "2026-12-22T02:02:10Z"
+   "updated": "2026-12-22T02:14:23Z",
+   "voiced_sha": "3d06bd61f2953868",
+   "voiced_at": "2026-12-22T02:14:23Z",
+   "run_id": "50950084366",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50950084366",
+   "artifact": "videos-ai-study-method",
+   "qc": {
+    "post": {
+     "score": 94.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.945,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.809,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.959,
+      "pacing": 0.885
+     }
+    }
+   }
   },
   {
    "id": "deepfake-spotting.id.v3",
