@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:27:08Z",
+ "updated": "2026-12-22T01:37:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23734,13 +23734,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Menjalankan model AI di komputermu sendiri",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "958e21ab627359eb",
    "pipe": {
     "voiced": [
      "2026-12-22T01:03:11Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50940896141,
     "since": "2026-12-22T01:03:11Z",
@@ -23756,12 +23756,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.8
+     "draft": 97.8,
+     "post": 95.0
     },
     "fails": 0,
-    "updated": "2026-12-22T01:02:29Z"
+    "updated": "2026-12-22T01:37:46Z",
+    "stored": true
    },
-   "updated": "2026-12-22T01:03:11Z",
+   "updated": "2026-12-22T01:37:46Z",
    "qc": {
     "draft": {
      "total": 67.0,
@@ -23769,8 +23771,32 @@
      "pacing": 7.53,
      "run_id": "50936192253",
      "updated": "2026-12-22T01:00:17Z"
+    },
+    "post": {
+     "score": 95.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.928,
+      "pacing": 0.911
+     }
     }
-   }
+   },
+   "voiced_sha": "958e21ab627359eb",
+   "voiced_at": "2026-12-22T01:37:46Z",
+   "run_id": "50940896141",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50940896141",
+   "artifact": "long-local-llm-intro-id"
   },
   {
    "id": "local-llm-intro.ja",
