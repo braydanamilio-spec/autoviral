@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:55:41Z",
+ "updated": "2026-12-22T01:56:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24215,6 +24215,35 @@
     ]
    },
    "updated": "2026-12-22T01:50:02Z"
+  },
+  {
+   "id": "voice-clone-scams.ja.v3",
+   "slug": "voice-clone-scams",
+   "lang": "ja.v3",
+   "kind": "short",
+   "title": "お金を求めるその声、本物？",
+   "stage": "draft_silent",
+   "script_sha": "5c18d985fa97e1f1",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50949145148,
+    "since": "2026-12-22T01:56:02Z",
+    "sig": "e7412aeb7ad21c53",
+    "sig_parts": {
+     "script": "5c18d985fa97e1f1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5c18d985fa97e1f1",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T01:56:02Z"
+    ]
+   },
+   "updated": "2026-12-22T01:56:02Z"
   }
  ]
 }
