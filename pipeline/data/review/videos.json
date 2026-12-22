@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T11:35:55Z",
+ "updated": "2026-12-22T11:35:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24446,7 +24446,7 @@
    "lang": "fr",
    "kind": "long",
    "title": "Que coller dans un chatbot : où vont vos conversations et une liste de 5 choses",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3765504f9e9c6fa9",
    "pipe": {
     "voiced": [],
@@ -24471,7 +24471,7 @@
     "fails": 0,
     "updated": "2026-12-22T02:07:19Z"
    },
-   "updated": "2026-12-22T02:07:19Z",
+   "updated": "2026-12-22T11:35:59Z",
    "qc": {
     "draft": {
      "total": 63.8,
@@ -24479,8 +24479,31 @@
      "pacing": 7.74,
      "run_id": "50946468314",
      "updated": "2026-12-22T02:01:40Z"
+    },
+    "post": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.819,
+      "pacing": 0.896
+     }
     }
-   }
+   },
+   "run_id": 51038759211,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038759211",
+   "voiced_sha": "3765504f9e9c6fa9",
+   "voiced_at": "2026-12-22T11:35:59Z"
   },
   {
    "id": "voice-clone-scams.id.v3",
