@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:24:12Z",
+ "updated": "2026-12-22T01:26:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23454,13 +23454,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Rodando um modelo de IA no seu próprio computador",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "eae8d1ad9bf5b9fa",
    "pipe": {
     "voiced": [
      "2026-12-22T00:39:38Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 50937136362,
     "since": "2026-12-22T00:39:38Z",
@@ -23476,12 +23476,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.3
+     "draft": 93.3,
+     "post": 94.5
     },
     "fails": 0,
-    "updated": "2026-12-22T00:38:53Z"
+    "updated": "2026-12-22T01:26:24Z",
+    "stored": true
    },
-   "updated": "2026-12-22T00:39:38Z",
+   "updated": "2026-12-22T01:26:24Z",
    "qc": {
     "draft": {
      "total": 64.3,
@@ -23489,8 +23491,32 @@
      "pacing": 7.72,
      "run_id": "50931291254",
      "updated": "2026-12-22T00:36:04Z"
+    },
+    "post": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.819,
+      "pacing": 0.941
+     }
     }
-   }
+   },
+   "voiced_sha": "eae8d1ad9bf5b9fa",
+   "voiced_at": "2026-12-22T01:26:24Z",
+   "run_id": "50937136362",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50937136362",
+   "artifact": "long-local-llm-intro-pt-BR"
   },
   {
    "id": "local-llm-intro.de",
