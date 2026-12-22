@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T19:38:11Z",
+ "updated": "2026-12-22T19:38:13Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6367,7 +6367,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49054232103",
    "artifact": "videos-hallucination",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-22T10:44:41Z",
+   "updated": "2026-12-22T19:38:13Z",
    "qc": {
     "pre": {
      "score": 97.4,
@@ -6423,7 +6423,14 @@
     "store_note": "stored"
    },
    "voiced_sha": "bcc326b3e97d4fb3",
-   "voiced_at": "2026-12-13T02:14:24Z"
+   "voiced_at": "2026-12-13T02:14:24Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-22T19:38:13Z",
+    "publish_at": "2026-12-23T06:20:00Z",
+    "fb_publish_at": "2026-12-23T08:50:00+01:00"
+   }
   },
   {
    "id": "mcp.en",
