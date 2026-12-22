@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T02:08:22Z",
+ "updated": "2026-12-22T02:08:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24539,6 +24539,35 @@
     ]
    },
    "updated": "2026-12-22T02:08:22Z"
+  },
+  {
+   "id": "deepfake-spotting.hi.v3",
+   "slug": "deepfake-spotting",
+   "lang": "hi.v3",
+   "kind": "short",
+   "title": "असली या नक़ली क्लिप? पहले स्रोत देखें",
+   "stage": "draft_silent",
+   "script_sha": "732b05d56cbe23e7",
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 50951096436,
+    "since": "2026-12-22T02:08:32Z",
+    "sig": "fc4e7216889d4348",
+    "sig_parts": {
+     "script": "732b05d56cbe23e7",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "732b05d56cbe23e7",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-22T02:08:32Z"
+    ]
+   },
+   "updated": "2026-12-22T02:08:32Z"
   }
  ]
 }
