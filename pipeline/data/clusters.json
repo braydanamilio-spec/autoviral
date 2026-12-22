@@ -2,6 +2,646 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-22T18:11:01Z",
+   "id": "s-ed65c23e13",
+   "items": [
+    "ddb8413b0bb2"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-22T18:11:01Z",
+   "id": "s-86cb063b9e",
+   "items": [
+    "157750a87e29"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+  },
+  {
+   "domains": [
+    "garygitton.com"
+   ],
+   "first_published": "2026-12-22T17:56:45Z",
+   "id": "s-a43f31c48a",
+   "items": [
+    "ba5b17b90eab"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "I Audited Rattle, Anthropic's New Language: 70% Open Source, 6% New Code",
+   "url": "https://www.garygitton.com/notes/rattle-lineage-audit"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-22T17:47:23Z",
+   "id": "s-3b75b98a5e",
+   "items": [
+    "5673fd04573f"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« La science de demain ne peut pas se construire à huis clos » : alors qu’Anthropic bride Claude, le français Mistral veut mettre ses IA les plus avancées entre les mains de tous les chercheurs",
+   "url": "https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html"
+  },
+  {
+   "domains": [
+    "ycombinator.com"
+   ],
+   "first_published": "2026-12-22T17:35:41Z",
+   "id": "s-75587086e1",
+   "items": [
+    "45b5f966947d"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Creepy AI in a Doctor's Visit",
+   "url": "https://news.ycombinator.com/item?id=51010164"
+  },
+  {
+   "domains": [
+    "claude.com"
+   ],
+   "first_published": "2026-12-22T17:21:32Z",
+   "id": "s-817f3317d1",
+   "items": [
+    "1e27e587ae87"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+  },
+  {
+   "domains": [
+    "arstechnica.com"
+   ],
+   "first_published": "2026-12-22T17:20:26Z",
+   "id": "s-07c7e16152",
+   "items": [
+    "0266771ef6c6"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "arstechnica"
+   ],
+   "size": 1,
+   "sources": [
+    "ars-ai"
+   ],
+   "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+   "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/"
+  },
+  {
+   "domains": [
+    "cloudflare.com"
+   ],
+   "first_published": "2026-12-22T17:10:18Z",
+   "id": "s-cf6d5288e3",
+   "items": [
+    "dcecc85a9c91"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "cloudflare"
+   ],
+   "size": 1,
+   "sources": [
+    "cloudflare"
+   ],
+   "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-22T16:48:34Z",
+   "id": "s-ef7d4dbb02",
+   "items": [
+    "b7bf166d62c0"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-22T16:41:50Z",
+   "id": "s-a69e19d160",
+   "items": [
+    "2909eaf86375"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-22T16:30:00Z",
+   "id": "s-584205c570",
+   "items": [
+    "0f95e7389c5b"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "heise+ | Lean: Wie der Beweisassistent KI-Mathematik verifiziert",
+   "url": "https://www.heise.de/hintergrund/Lean-Wie-der-Beweisassistent-KI-Mathematik-verifiziert-11502089.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-22T16:00:00Z",
+   "id": "s-dbd5e94701",
+   "items": [
+    "5eb2c5dd7707"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "What if your data analytics agent can learn in between requests?",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+  },
+  {
+   "domains": [
+    "mistral.ai"
+   ],
+   "first_published": "2026-12-22T15:58:09Z",
+   "id": "s-89ef39eb0c",
+   "items": [
+    "2e891ab36988"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/"
+  },
+  {
+   "domains": [
+    "research.google"
+   ],
+   "first_published": "2026-12-22T15:57:40Z",
+   "id": "s-42986ca7bf",
+   "items": [
+    "c6254083739f"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-research"
+   ],
+   "title": "Embedding-free topic discovery in Google Shopping",
+   "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-22T15:45:15Z",
+   "id": "s-6c04f1d759",
+   "items": [
+    "62c2ac987450"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-22T15:30:00Z",
+   "id": "s-e5918e760a",
+   "items": [
+    "f280a322b829"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Elle a été créée par des humains, sur Terre » : Anthropic ne veut pas que l’IA Claude se sente « étrangère à notre civilisation »",
+   "url": "https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-22T15:00:00Z",
+   "id": "s-520c04e3cc",
+   "items": [
+    "cde23babec27"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Are we in the middle of the next crypto war?",
+   "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-22T14:35:15Z",
+   "id": "s-25b136924e",
+   "items": [
+    "53d502b5c6e2"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Constituição do Claude é atualizada: modelo deve servir aos humanos",
+   "url": "https://tecnoblog.net/noticias/constituicao-do-claude-e-atualizada-modelo-deve-servir-aos-humanos/"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-22T14:30:54Z",
+   "id": "s-cb707378ce",
+   "items": [
+    "fddf0a2556d7"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Dev ameaça deixar indústria após ChatGPT copiar jogo indie em minutos",
+   "url": "https://tecnoblog.net/noticias/dev-ameca-deixar-industria-apos-chatgpt-copiar-jogo-indie-em-minutos/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-22T14:19:00Z",
+   "id": "s-729be4de3d",
+   "items": [
+    "fdabf845e876"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Nvidia ausgebremst: Intel plant KI-Chip-Offensive in China",
+   "url": "https://www.heise.de/news/USA-beschraenken-Nvidia-Exporte-nach-China-Intel-nutzt-die-Chance-mit-GPU-D270-11569526.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "404media.co"
+   ],
+   "first_published": "2026-12-22T14:13:17Z",
+   "id": "s-93cc9d30d6",
+   "items": [
+    "c337458382ac"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Please Stop Talking to Me with AI",
+   "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-22T14:09:38Z",
+   "id": "s-a1c68001d3",
+   "items": [
+    "d028c5f4c1e0"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Anthropic turbina Claude com modelos que entendem melhor imagens",
+   "url": "https://tecnoblog.net/noticias/anthropic-turbina-claude-com-modelos-que-entendem-melhor-imagens/"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-22T14:08:53Z",
+   "id": "s-cf21a09833",
+   "items": [
+    "07c68be6de98"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "TV Samsung Neo QLED 55″ sai 24% mais barata na Amazon",
+   "url": "https://tecnoblog.net/achados/tv-samsung-neo-qled-55-sai-24-mais-barata-na-amazon/"
+  },
+  {
+   "domains": [
+    "deepmind.google"
+   ],
+   "first_published": "2026-12-22T14:02:46Z",
+   "id": "s-05b4320b4b",
+   "items": [
+    "aa8b0f59616d"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "deepmind"
+   ],
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-22T13:33:18Z",
+   "id": "s-8623c0de10",
+   "items": [
+    "50e6657a1aa0"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+   "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-22T13:27:18Z",
+   "id": "s-568d67e6a0",
+   "items": [
+    "55036c1739be"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+   "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-22T13:05:00Z",
+   "id": "s-b28b0b2ac1",
+   "items": [
+    "6fc064ae8646"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "OOP-Konferenz 2027: Jenseits des Hypes – worauf es wirklich ankommt!",
+   "url": "https://www.heise.de/news/OOP-Konferenz-2027-Jenseits-des-Hypes-worauf-es-wirklich-ankommt-11569048.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-22T12:58:43Z",
+   "id": "s-dbbd65debb",
+   "items": [
+    "cc91ea61db34"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Muse agora pode conversar com agentes de IA de outras pessoas",
+   "url": "https://tecnoblog.net/noticias/muse-agora-pode-conversar-com-agentes-de-ia-de-outras-pessoas/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-22T12:35:00Z",
+   "id": "s-96865c1564",
+   "items": [
+    "56e7b58d98fd"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Apple plant wohl neue KI-Funktionen bei Music und App Store – samt Datensammlung",
+   "url": "https://www.heise.de/news/Apple-plant-wohl-neue-KI-Funktionen-bei-Music-und-App-Store-samt-Datensammlung-11568762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-22T11:55:00Z",
+   "id": "s-b6b0a13bf0",
+   "items": [
+    "6ba90fa36f37"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Como a IA ajuda a revisar textos e editar imagens no dia a dia",
+   "url": "https://tecnoblog.net/publieditoriais/como-a-ia-ajuda-a-revisar-textos-e-editar-imagens-no-dia-a-dia/"
+  },
+  {
+   "domains": [
+    "vals.ai"
+   ],
+   "first_published": "2026-12-22T11:50:33Z",
+   "id": "s-1f76f061d2",
+   "items": [
+    "e0267329a997"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "A Language Model Built by Hand",
+   "url": "https://www.vals.ai/research/hand-built-language-model"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-22T11:45:00Z",
+   "id": "s-78cf582513",
+   "items": [
+    "d5a153c3fc97"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "OpenAI: GPT-6.2 Cyber findet und schließt Lücken auch ohne Quellcode",
+   "url": "https://www.heise.de/news/OpenAI-GPT-6-2-Cyber-findet-und-schliesst-Luecken-auch-ohne-Quellcode-11569329.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-22T11:00:00Z",
@@ -99,6 +739,26 @@
    ],
    "title": "Meta Muses can now talk to each other",
    "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
+  },
+  {
+   "domains": [
+    "mindmeld360.com"
+   ],
+   "first_published": "2026-12-22T10:00:52Z",
+   "id": "s-365713c2ed",
+   "items": [
+    "645d97e094de"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Does Software Architecture Still Matter When AI Writes All the Code",
+   "url": "https://rex.mindmeld360.com/blog/does-software-architecture-still-matter-when-ai-writes-all-the-code"
   },
   {
    "domains": [
@@ -1442,6 +2102,26 @@
   },
   {
    "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-22T02:49:14Z",
+   "id": "s-2118b36fd2",
+   "items": [
+    "2e1dcf343656"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Kimi K3.2 Flash",
+   "url": "https://www.producthunt.com/products/kimi-ai-assistant"
+  },
+  {
+   "domains": [
     "ycombinator.com"
    ],
    "first_published": "2026-12-22T02:25:42Z",
@@ -1499,6 +2179,26 @@
    ],
    "title": "Shell",
    "url": "https://www.producthunt.com/products/shopify"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-22T00:00:00Z",
+   "id": "s-28d968d7b7",
+   "items": [
+    "371015a460eb"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Opening an OpenAI Office in Canada",
+   "url": "https://openai.com/index/opening-an-openai-office-in-canada"
   },
   {
    "domains": [
@@ -1919,6 +2619,26 @@
    ],
    "title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
    "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-21T19:08:42Z",
+   "id": "s-d4ba6cb33d",
+   "items": [
+    "1f17b42859b9"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Google Antigravity Mobile",
+   "url": "https://www.producthunt.com/products/google-antigravity"
   },
   {
    "domains": [
@@ -2829,6 +3549,26 @@
   },
   {
    "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-21T11:13:39Z",
+   "id": "s-469d293772",
+   "items": [
+    "b071f5e10842"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Flowhow",
+   "url": "https://www.producthunt.com/products/flowhow"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-21T10:23:00Z",
@@ -2943,11 +3683,12 @@
     "2aaddcd1e42e",
     "b1790347ae22",
     "b61a718c77ba",
+    "d8c7cbbc5501",
     "a6e3be880eff",
     "7abec3070b38",
     "4320f89bc564"
    ],
-   "last_seen": "2026-12-22T11:22:04Z",
+   "last_seen": "2026-12-22T18:11:01Z",
    "orgs": [
     "github",
     "hackernews",
@@ -2957,7 +3698,7 @@
     "producthunt",
     "techcrunch"
    ],
-   "size": 7,
+   "size": 8,
    "sources": [
     "github-changelog",
     "heise-ki",
@@ -4512,6 +5253,26 @@
    ],
    "title": "Unexpected goal drift during use of an internal model",
    "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+  },
+  {
+   "domains": [
+    "ampixa.com"
+   ],
+   "first_published": "2026-12-20T22:49:13Z",
+   "id": "s-092a389c71",
+   "items": [
+    "efc622f21f70"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "26,435 numbers: how small a neural TTS can get",
+   "url": "https://ampixa.com/blog/26-435-numbers-how-small-a-neural-voice-can-get/"
   },
   {
    "domains": [
@@ -9043,6 +9804,26 @@
    ],
    "title": "Hue",
    "url": "https://www.producthunt.com/products/hue-5"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-17T20:27:13Z",
+   "id": "s-37d5c55638",
+   "items": [
+    "2cf3d1b8aa0d"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Ample Computer",
+   "url": "https://www.producthunt.com/products/ample-computer"
   },
   {
    "domains": [
@@ -14317,6 +15098,26 @@
   },
   {
    "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-16T09:37:00Z",
+   "id": "s-45fba608bd",
+   "items": [
+    "b2c9aa7ae51a"
+   ],
+   "last_seen": "2026-12-16T12:49:56Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Lyria 4: Google baut seine Musik-KI zum Studioassistenten aus",
+   "url": "https://www.heise.de/news/Lyria-4-Google-will-KI-Musik-so-flexibel-machen-wie-KI-Bilder-11562654.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
     "twitter.com"
    ],
    "first_published": "2026-12-16T09:15:56Z",
@@ -14416,6 +15217,26 @@
    ],
    "title": "v0.40.23",
    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc2"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-16T06:42:48Z",
+   "id": "s-9dcfd039fc",
+   "items": [
+    "528ec06b3420"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "SoterAI",
+   "url": "https://www.producthunt.com/products/soterai"
   },
   {
    "domains": [
@@ -16554,207 +17375,12 @@
   },
   {
    "domains": [
-    "deepmind.google"
-   ],
-   "first_published": "2026-12-15T18:01:30Z",
-   "id": "s-ae32fbd774",
-   "items": [
-    "62b3626ffd2f"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "deepmind"
-   ],
-   "title": "Lyria 4: Evolving music generation into co-production",
-   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-15T18:00:53Z",
-   "id": "s-0eed3d618a",
-   "items": [
-    "a1b04ea97790"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-   "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-  },
-  {
-   "domains": [
-    "arstechnica.com",
-    "heise.de",
-    "producthunt.com",
     "theverge.com"
    ],
-   "first_published": "2026-12-15T18:00:31Z",
+   "first_published": "2026-12-15T18:12:17Z",
    "id": "s-45fba608bd",
    "items": [
-    "c4b583868785",
-    "97f67f644f4a",
-    "787469956534",
-    "b2c9aa7ae51a"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "arstechnica",
-    "heise",
-    "producthunt",
-    "theverge"
-   ],
-   "size": 4,
-   "sources": [
-    "ars-ai",
-    "heise-ki",
-    "producthunt-ai",
-    "verge-ai"
-   ],
-   "title": "Google announces Lyria 4 music AI with more \"creative control\"",
-   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
-  },
-  {
-   "domains": [
-    "nvidia.com"
-   ],
-   "first_published": "2026-12-15T18:00:00Z",
-   "id": "s-a5cb5e940b",
-   "items": [
-    "b020db7157b0"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "nvidia"
-   ],
-   "size": 1,
-   "sources": [
-    "nvidia-dev"
-   ],
-   "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
-   "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-15T18:00:00Z",
-   "id": "s-4474ad40f1",
-   "items": [
-    "c818bda970d3"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Dynamic Weird Machine Programming",
-   "url": "https://openai.com/index/dynamic-weird-machine-programming"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-15T18:00:00Z",
-   "id": "s-3234257a61",
-   "items": [
-    "415dfb1c7759"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "The judgement bubble",
-   "url": "https://openai.com/index/the-judgement-bubble"
-  },
-  {
-   "domains": [
-    "blog.google"
-   ],
-   "first_published": "2026-12-15T18:00:00Z",
-   "id": "s-116f61e384",
-   "items": [
-    "9e85688007a2"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "A more helpful creative agent in Google Flow",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-  },
-  {
-   "domains": [
-    "blog.google",
-    "deepmind.google"
-   ],
-   "first_published": "2026-12-15T17:30:00Z",
-   "id": "s-4a027f04ee",
-   "items": [
-    "74b20ee522ad",
-    "b3740a7aa69a"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 2,
-   "sources": [
-    "deepmind",
-    "google-ai-blog"
-   ],
-   "title": "How Gemini 4 is helping scientists accelerate their research",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
-  },
-  {
-   "domains": [
-    "microsoft.com"
-   ],
-   "first_published": "2026-12-15T17:00:08Z",
-   "id": "s-5036325f11",
-   "items": [
-    "bee39594f972"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "microsoft"
-   ],
-   "size": 1,
-   "sources": [
-    "ms-devblogs-ai"
-   ],
-   "title": "CI/CD for prompt agents in Microsoft Foundry",
-   "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-15T16:46:04Z",
-   "id": "s-3ac45d2074",
-   "items": [
-    "041dcd61c0e1"
+    "787469956534"
    ],
    "last_seen": "2026-12-16T01:28:56Z",
    "orgs": [
@@ -16764,948 +17390,8 @@
    "sources": [
     "verge-ai"
    ],
-   "title": "Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-15T16:39:10Z",
-   "id": "s-a6dff007c9",
-   "items": [
-    "7304e0c081ab"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
-   "url": "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-15T16:34:45Z",
-   "id": "s-814537fb56",
-   "items": [
-    "9fd2104cbc12"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Harness engineering in practice: moving Deep Insight from development to production",
-   "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-15T16:32:34Z",
-   "id": "s-74ce1881f8",
-   "items": [
-    "643b4716512f"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-15T16:30:00Z",
-   "id": "s-a50fc9bb62",
-   "items": [
-    "53d10682e75e"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Former Microsoft exec Joe Belfiore is back with a new AI app",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch"
-  },
-  {
-   "domains": [
-    "jo3-l.dev"
-   ],
-   "first_published": "2026-12-15T16:19:24Z",
-   "id": "s-8929de08e2",
-   "items": [
-    "11df15a63318"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-   "url": "https://jo3-l.dev/posts/chonky-sdk/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-15T16:03:16Z",
-   "id": "s-4444941c65",
-   "items": [
-    "09de1018fe76"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Public’s new trading platform is built around AI",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056406/public-pro-ai-native-trading-platform"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T16:00:00Z",
-   "id": "s-66e7b70f03",
-   "items": [
-    "52bb44a0f153"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-ai-blog"
-   ],
-   "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
-  },
-  {
-   "domains": [
-    "nvidia.com"
-   ],
-   "first_published": "2026-12-15T16:00:00Z",
-   "id": "s-5bd7598faf",
-   "items": [
-    "6f6d25ac311e"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "nvidia"
-   ],
-   "size": 1,
-   "sources": [
-    "nvidia-dev"
-   ],
-   "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
-   "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-15T15:47:52Z",
-   "id": "s-ba2aeecae3",
-   "items": [
-    "ad2ce27282f9"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-15T15:46:25Z",
-   "id": "s-4c3c9b212f",
-   "items": [
-    "8cf0288491a6"
-   ],
-   "last_seen": "2026-12-22T11:22:04Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Abralo",
-   "url": "https://www.producthunt.com/products/abralo"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-15T15:44:26Z",
-   "id": "s-714dc2c9fa",
-   "items": [
-    "d2efab55d87c"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-   "url": "https://arxiv.org/abs/2612.19018"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T15:42:40Z",
-   "id": "s-da247d452a",
-   "items": [
-    "2a3db801fd26"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Agent Merge in the cloud adds review fixes and easier rollout",
-   "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T15:42:40Z",
-   "id": "s-89d93e8c9f",
-   "items": [
-    "cb0b3220f352"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot now supports computer use in cloud sessions",
-   "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T15:42:40Z",
-   "id": "s-6e104f72fe",
-   "items": [
-    "da01987c4415"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Pull request artifacts are now in public preview",
-   "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T15:42:40Z",
-   "id": "s-38b54824f4",
-   "items": [
-    "53b504fa2d3d"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount",
-   "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-15T15:42:40Z",
-   "id": "s-31442b3ccb",
-   "items": [
-    "710087ea8b0d"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot Automations: easier sharing and new tools",
-   "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-15T15:22:37Z",
-   "id": "s-ac572a83bb",
-   "items": [
-    "6b6f0e38302f"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "« Quelque chose a sérieusement dérapé » : à 27 ans, il passe au crible un million d’études scientifiques avec l’aide de l’IA et pousse un prix Nobel à s’excuser",
-   "url": "https://www.numerama.com/tech/2402217-quelque-chose-a-serieusement-derape-a-27-ans-il-passe-au-crible-un-million-detudes-scientifiques-avec-laide-de-lia-et-pousse-un-prix-nobel-a-sexcus.html"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-15T15:20:00Z",
-   "id": "s-7787cd2f39",
-   "items": [
-    "529b2fb899f3"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Private Cloud Compute: Apple rüstet angeblich KI-Server massiv auf",
-   "url": "https://www.heise.de/news/Private-Cloud-Compute-Apple-ruestet-angeblich-KI-Server-fuer-neue-Geraete-auf-11561908.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-15T15:15:49Z",
-   "id": "s-8334ef607c",
-   "items": [
-    "a45c009f0d23"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "« C’est clairement l’objectif principal » : partis pour pirater un cloud, des agents IA perdent leur mission de vue à cause d’un jeu vidéo interminable",
-   "url": "https://www.numerama.com/cyberguerre/2402165-cest-clairement-lobjectif-principal-partis-pour-pirater-un-cloud-des-agents-ia-perdent-leur-mission-de-vue-a-cause-dun-jeu-video-interminable.html"
-  },
-  {
-   "domains": [
-    "perplexity.ai"
-   ],
-   "first_published": "2026-12-15T15:13:59Z",
-   "id": "s-30941bf49c",
-   "items": [
-    "02f6e579ac4a"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Browser in the Agent API",
-   "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-15T15:13:08Z",
-   "id": "s-7b1a45eb0a",
-   "items": [
-    "f1caa9a3dd20"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-   "url": "https://huggingface.co/blog/ibm-research/rad-tfm"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T15:11:14Z",
-   "id": "s-0f14ce5d69",
-   "items": [
-    "d8f5becec007"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Nvidia reportedly pauses AI chip shipments to China",
-   "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/"
-  },
-  {
-   "domains": [
-    "blog.google"
-   ],
-   "first_published": "2026-12-15T15:00:00Z",
-   "id": "s-d2e5e381a1",
-   "items": [
-    "9354be5fdaf4"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "How scientists really use AI, according to new data",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
-  },
-  {
-   "domains": [
-    "databricks.com"
-   ],
-   "first_published": "2026-12-15T15:00:00Z",
-   "id": "s-a4f4f6f5dd",
-   "items": [
-    "8fd753c14719"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "databricks"
-   ],
-   "size": 1,
-   "sources": [
-    "databricks"
-   ],
-   "title": "Building self-improving agents with Issue Detection powered by MLflow",
-   "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow"
-  },
-  {
-   "domains": [
-    "go.dev"
-   ],
-   "first_published": "2026-12-15T14:53:47Z",
-   "id": "s-ee80c8b267",
-   "items": [
-    "b14ee264709a"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Go Contributions in the LLM Era",
-   "url": "https://go.dev/blog/llm-era"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-15T14:47:25Z",
-   "id": "s-61f91b1d24",
-   "items": [
-    "b56b2dac7e79"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Após falência, empresa de IA põe à venda chats de usuários",
-   "url": "https://tecnoblog.net/noticias/apos-falencia-empresa-de-ia-poe-a-venda-chats-de-usuarios/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-15T14:16:17Z",
-   "id": "s-0fc8a0fd2d",
-   "items": [
-    "46b54abc7ce2"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Chega pro Natal: Galaxy Watch 9 LTE recebe cupom em oferta no Mercado Livre",
-   "url": "https://tecnoblog.net/achados/chega-pro-natal-galaxy-watch-9-lte-recebe-cupom-em-oferta-no-mercado-livre/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-15T14:12:03Z",
-   "id": "s-47e83bc02c",
-   "items": [
-    "1da602b5d4ca"
-   ],
-   "last_seen": "2026-12-17T08:17:13Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Ateve",
-   "url": "https://www.producthunt.com/products/ateve"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-15T14:00:11Z",
-   "id": "s-14f2417497",
-   "items": [
-    "da490fc924e4"
-   ],
-   "last_seen": "2026-12-21T16:47:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Boski",
-   "url": "https://www.producthunt.com/products/boski"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-15T14:00:00Z",
-   "id": "s-c3caf77586",
-   "items": [
-    "cfd7b50dac82"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise+ | Green KI in der Praxis: Durch Ressourcenmessung zu nachhaltiger Modellauswahl",
-   "url": "https://www.heise.de/hintergrund/Green-KI-in-der-Praxis-Durch-Ressourcenmessung-zu-nachhaltiger-Modellauswahl-11552909.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
-  },
-  {
-   "domains": [
-    "blog.google"
-   ],
-   "first_published": "2026-12-15T14:00:00Z",
-   "id": "s-aaba4e5903",
-   "items": [
-    "9eea7264b807"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "3 things we learned from 60 million AI interactions",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T14:00:00Z",
-   "id": "s-2451a939ec",
-   "items": [
-    "7b89255bc7a2"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Freebuff raises $15M as it bets ads can pay for free AI tools",
-   "url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-15T13:52:14Z",
-   "id": "s-930e1b6cd1",
-   "items": [
-    "a1ebc19edd62"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Harry Potter da HBO foi feita sem um pingo de IA, diz diretor",
-   "url": "https://tecnoblog.net/noticias/harry-potter-da-hbo-foi-feito-sem-um-pingo-de-ia-diz-diretor/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-15T13:34:10Z",
-   "id": "s-68bec48f8d",
-   "items": [
-    "064e6b38e190"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Depois do Nubank, BTG Pactual também libera acesso de agentes",
-   "url": "https://tecnoblog.net/noticias/depois-do-nubank-btg-pactual-tambem-libera-acesso-de-agentes-de-ia/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-15T13:30:00Z",
-   "id": "s-5333348e2c",
-   "items": [
-    "584cec821f9b"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Digital Health: Digitalministerium will „Gesundheits-KI Made in Germany“",
-   "url": "https://www.heise.de/news/Digital-Health-Digitalministerium-will-Gesundheits-KI-Made-in-Germany-11561437.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-15T13:29:00Z",
-   "id": "s-3a2abb3511",
-   "items": [
-    "a1e9a8bf87ba"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Radlader fährt auf zwei Rädern: Wie KI einem Baufahrzeug Tricks beibringt",
-   "url": "https://www.heise.de/news/Radlader-faehrt-auf-zwei-Reifen-Wie-KI-einem-Baufahrzeug-Tricks-beibringt-11561644.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-15T13:00:00Z",
-   "id": "s-d7ec29dd84",
-   "items": [
-    "d8b13a3f8c4d"
-   ],
-   "last_seen": "2026-12-16T21:37:09Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Making the web agent-native with WebMCP",
-   "url": "https://vercel.com/blog/making-the-web-agent-native-with-webmcp"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-15T12:54:34Z",
-   "id": "s-42ada00ae5",
-   "items": [
-    "8c61de277469"
-   ],
-   "last_seen": "2026-12-16T21:37:09Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Geekflare Crawl API",
-   "url": "https://www.producthunt.com/products/geekflare-api"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-15T12:45:46Z",
-   "id": "s-d21dc2c775",
-   "items": [
-    "fe7140b10589"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "ChatGPT agora pode controlar o Mac por voz ou texto",
-   "url": "https://tecnoblog.net/noticias/chatgpt-agora-pode-controlar-o-mac-por-voz-ou-texto/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T12:41:58Z",
-   "id": "s-cb00936668",
-   "items": [
-    "f0e63960504a"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
-   "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T12:24:20Z",
-   "id": "s-9eb48f9693",
-   "items": [
-    "f99c7d106043"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Claude now lets you create widgets on iOS and Android",
-   "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-15T12:00:00Z",
-   "id": "s-fbbcf90745",
-   "items": [
-    "971b72ee82a0"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Un milliardaire texan a promis un million de dollars à qui résoudrait son problème de maths : devinez qui y est parvenu",
-   "url": "https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T12:00:00Z",
-   "id": "s-c8211fa74e",
-   "items": [
-    "066e08df883f"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
-   "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-15T12:00:00Z",
-   "id": "s-6e452163a4",
-   "items": [
-    "2a0842e0289c"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "In 2026, AI entertainment was still too sloppy for its own good",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1049455/2026-ai-films-movies-david-fincher-interpositive-ash-koosha-darren-aronofsky"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-15T11:45:00Z",
-   "id": "s-82d329e91c",
-   "items": [
-    "a895f835228a"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "En quête d’un « avenir compréhensible », OpenAI prend ses distances avec l’« auto-amélioration récursive » de l’IA et s’interroge sur l’avenir des chercheurs",
-   "url": "https://www.numerama.com/tech/2401927-en-quete-dun-avenir-comprehensible-openai-prend-ses-distances-avec-l-auto-amelioration-recursive-de-lia-et-sinterroge-sur-lavenir-des-chercheurs.html"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-15T11:42:00Z",
-   "id": "s-ca2320d5ea",
-   "items": [
-    "e0b064630d9e"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "State of CMS: WordPress verliert, stirbt aber nicht",
-   "url": "https://www.heise.de/news/State-of-CMS-WordPress-verliert-stirbt-aber-nicht-11560969.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-15T11:30:59Z",
-   "id": "s-888e719ecb",
-   "items": [
-    "f716d825e1cb"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Fujifilm issues warning as vibe-coded firmware goes viral",
-   "url": "https://www.theverge.com/gadgets/1056214/fujifilm-warning-vibe-code-camera-software"
+   "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music"
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
  "stories": [
   {
-   "age_hours": 29.4,
+   "age_hours": 36.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
     "fit": 1.0,
-    "freshness": 0.25,
+    "freshness": 0.17,
     "hn": 0.95,
     "trust": 0.95
    },
@@ -24,6 +24,7 @@
     "2aaddcd1e42e",
     "b1790347ae22",
     "b61a718c77ba",
+    "d8c7cbbc5501",
     "a6e3be880eff",
     "7abec3070b38",
     "4320f89bc564"
@@ -39,7 +40,7 @@
     "techcrunch"
    ],
    "priority": "normal",
-   "score": 79,
+   "score": 77,
    "sources": [
     "github-changelog",
     "heise-ki",
@@ -53,12 +54,12 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 35.4,
+   "age_hours": 42.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
     "fit": 1.0,
-    "freshness": 0.17,
+    "freshness": 0.08,
     "hn": 1.0,
     "trust": 0.85
    },
@@ -73,7 +74,7 @@
     "copilot",
     "how to"
    ],
-   "hn_points": 475,
+   "hn_points": 675,
    "id": "s-7f261ffd79",
    "items": [
     "9ad6427fbde9",
@@ -95,7 +96,7 @@
     "vercel"
    ],
    "priority": "normal",
-   "score": 76,
+   "score": 74,
    "sources": [
     "aws-ml",
     "github-changelog",
@@ -109,7 +110,7 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 107.4,
+   "age_hours": 114.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -160,7 +161,104 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 99.4,
+   "age_hours": 0.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.89,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-22T17:21:32Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 225,
+   "id": "s-817f3317d1",
+   "items": [
+    "1e27e587ae87"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 55,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-22T18:11:01Z",
+   "fit_hits": [
+    "open-source",
+    "agent",
+    "gemini",
+    "how to",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-86cb063b9e",
+   "items": [
+    "157750a87e29"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 55,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+  },
+  {
+   "age_hours": 2.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-22T15:58:09Z",
+   "fit_hits": [
+    "mistral"
+   ],
+   "hn_points": 525,
+   "id": "s-89ef39eb0c",
+   "items": [
+    "2e891ab36988"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 55,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/"
+  },
+  {
+   "age_hours": 106.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -197,7 +295,7 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 139.4,
+   "age_hours": 146.2,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -236,7 +334,7 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
   },
   {
-   "age_hours": 155.4,
+   "age_hours": 162.2,
    "breaking": false,
    "components": {
     "corroboration": 0.6,
@@ -273,43 +371,12 @@
    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
   },
   {
-   "age_hours": 4.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.98,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-22T07:21:28Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 400,
-   "id": "s-4df21df891",
-   "items": [
-    "736a9c0836a4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 53,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Where did you move to from Claude Code",
-   "url": "https://news.ycombinator.com/item?id=51002896"
-  },
-  {
-   "age_hours": 21.4,
+   "age_hours": 28.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.95
    },
@@ -329,7 +396,7 @@
     "openai"
    ],
    "priority": "normal",
-   "score": 52,
+   "score": 50,
    "sources": [
     "hn-top",
     "openai-news"
@@ -338,12 +405,106 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 5.3,
+   "age_hours": 0.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
+    "freshness": 1.0,
+    "hn": 0.49,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-22T17:56:45Z",
+   "fit_hits": [
+    "open source"
+   ],
+   "hn_points": 20,
+   "id": "s-a43f31c48a",
+   "items": [
+    "ba5b17b90eab"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "I Audited Rattle, Anthropic's New Language: 70% Open Source, 6% New Code",
+   "url": "https://www.garygitton.com/notes/rattle-lineage-audit"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-22T18:11:01Z",
+   "fit_hits": [
+    "agent",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-ed65c23e13",
+   "items": [
+    "ddb8413b0bb2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+  },
+  {
+   "age_hours": 10.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-22T07:21:28Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 950,
+   "id": "s-4df21df891",
+   "items": [
+    "736a9c0836a4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 47,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Ask HN: Where did you move to from Claude Code",
+   "url": "https://news.ycombinator.com/item?id=51002896"
+  },
+  {
+   "age_hours": 12.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -351,7 +512,7 @@
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 700,
+   "hn_points": 1475,
    "id": "s-6a204b9f7d",
    "items": [
     "97dee00b366e"
@@ -361,7 +522,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 51,
+   "score": 47,
    "sources": [
     "hn-top"
    ],
@@ -369,12 +530,45 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
   },
   {
-   "age_hours": 15.5,
+   "age_hours": 1.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.7
+   },
+   "first_published": "2026-12-22T17:10:18Z",
+   "fit_hits": [
+    "agent",
+    "how to",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-cf6d5288e3",
+   "items": [
+    "dcecc85a9c91"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "cloudflare"
+   ],
+   "priority": "normal",
+   "score": 47,
+   "sources": [
+    "cloudflare"
+   ],
+   "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  },
+  {
+   "age_hours": 22.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.33,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -393,7 +587,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 50,
+   "score": 45,
    "sources": [
     "hn-top"
    ],
@@ -401,38 +595,70 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 9.1,
+   "age_hours": 0.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-22T17:47:23Z",
+   "fit_hits": [
+    "claude",
+    "mistral"
+   ],
+   "hn_points": 0,
+   "id": "s-3b75b98a5e",
+   "items": [
+    "5673fd04573f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« La science de demain ne peut pas se construire à huis clos » : alors qu’Anthropic bride Claude, le français Mistral veut mettre ses IA les plus avancées entre les mains de tous les chercheurs",
+   "url": "https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html"
+  },
+  {
+   "age_hours": 4.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.93
    },
-   "first_published": "2026-12-22T02:18:16Z",
+   "first_published": "2026-12-22T14:02:46Z",
    "fit_hits": [
-    "deepseek"
+    "agent"
    ],
-   "hn_points": 725,
-   "id": "s-73ecc1a3f7",
+   "hn_points": 0,
+   "id": "s-05b4320b4b",
    "items": [
-    "0982cd528eb2"
+    "aa8b0f59616d"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "google"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 44,
    "sources": [
-    "hn-top"
+    "deepmind"
    ],
-   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
   },
   {
-   "age_hours": 114.3,
+   "age_hours": 121.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -468,12 +694,139 @@
    "url": "https://www.anthropic.com/conjectures"
   },
   {
-   "age_hours": 7.7,
+   "age_hours": 2.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.67,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-22T16:00:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-dbd5e94701",
+   "items": [
+    "5eb2c5dd7707"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "What if your data analytics agent can learn in between requests?",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+  },
+  {
+   "age_hours": 15.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-22T02:18:16Z",
+   "fit_hits": [
+    "deepseek"
+   ],
+   "hn_points": 1100,
+   "id": "s-73ecc1a3f7",
+   "items": [
+    "0982cd528eb2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+  },
+  {
+   "age_hours": 1.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.42,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-22T16:48:34Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-ef7d4dbb02",
+   "items": [
+    "b7bf166d62c0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/"
+  },
+  {
+   "age_hours": 3.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-22T14:30:54Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 0,
+   "id": "s-cb707378ce",
+   "items": [
+    "fddf0a2556d7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "tecnoblog"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Dev ameaça deixar indústria após ChatGPT copiar jogo indie em minutos",
+   "url": "https://tecnoblog.net/noticias/dev-ameca-deixar-industria-apos-chatgpt-copiar-jogo-indie-em-minutos/"
+  },
+  {
+   "age_hours": 14.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.5,
     "hn": 0.7,
     "trust": 0.6
    },
@@ -491,7 +844,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 40,
    "sources": [
     "hn-top"
    ],
@@ -499,362 +852,7 @@
    "url": "https://github.com/day50-dev/unrefuse"
   },
   {
-   "age_hours": 0.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-22T10:41:22Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-0fb05fe4c4",
-   "items": [
-    "e06aa7458684"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Meta Muses can now talk to each other",
-   "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
-  },
-  {
-   "age_hours": 161.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 1.0,
-    "fit": 0.33,
-    "freshness": 0.0,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-15T18:00:31Z",
-   "fit_hits": [
-    "announces"
-   ],
-   "hn_points": 0,
-   "id": "s-45fba608bd",
-   "items": [
-    "c4b583868785",
-    "97f67f644f4a",
-    "787469956534",
-    "b2c9aa7ae51a"
-   ],
-   "n_sources": 4,
-   "orgs": [
-    "arstechnica",
-    "heise",
-    "producthunt",
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "ars-ai",
-    "heise-ki",
-    "producthunt-ai",
-    "verge-ai"
-   ],
-   "title": "Google announces Lyria 4 music AI with more \"creative control\"",
-   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
-  },
-  {
-   "age_hours": 1.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-22T09:27:48Z",
-   "fit_hits": [
-    "agent",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-65019edad9",
-   "items": [
-    "6f8db4eca2b7"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Meta dévoile Muse Network, un réseau conçu pour que vos agents IA et ceux de votre entourage organisent vos projets communs à votre place",
-   "url": "https://www.numerama.com/tech/2406003-meta-sinvite-dans-le-ping-pong-du-quotidien-voici-muse-network-un-reseau-ou-vos-agents-ia-et-ceux-de-votre-entourage-sorganisent-a-votre-place.html"
-  },
-  {
-   "age_hours": 3.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-22T08:17:00Z",
-   "fit_hits": [
-    "claude",
-    "api",
-    "benchmark"
-   ],
-   "hn_points": 0,
-   "id": "s-e81119269e",
-   "items": [
-    "754b6f1e5f03"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Claude Opus 5.6 schlägt Fable 5.2 in Benchmarks zum halben Tokenpreis",
-   "url": "https://www.heise.de/news/Claude-Opus-5-6-schlaegt-Fable-5-2-in-Benchmarks-zum-halben-Tokenpreis-11569014.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 19.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.93,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-21T15:50:02Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 300,
-   "id": "s-515dc3851d",
-   "items": [
-    "9c87590a2e6d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
-  },
-  {
-   "age_hours": 0.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-22T11:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-f86cf63b66",
-   "items": [
-    "ff8b8f1bb2b2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise+ | Was KI-Agentenschwärme gefährlich macht",
-   "url": "https://www.heise.de/hintergrund/Was-KI-Agentenschwaerme-gefaehrlich-macht-11537930.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
-  },
-  {
-   "age_hours": 0.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-22T10:42:30Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-3d16d0fee6",
-   "items": [
-    "e2319fa3b2c5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "numerama"
-   ],
-   "title": "L’IA et l’humanité ne sont pas « deux camps opposés » : Anthropic réécrit la Constitution de Claude et lui rappelle qu’il n’est pas un extraterrestre",
-   "url": "https://www.numerama.com/tech/2406153-lia-et-lhumanite-ne-sont-pas-deux-camps-opposes-anthropic-reecrit-la-constitution-de-claude-et-lui-rappelle-quil-nest-pas-un-extraterrestre.html"
-  },
-  {
-   "age_hours": 0.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-22T11:00:00Z",
-   "fit_hits": [
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-832d001c3c",
-   "items": [
-    "34882b61f9be"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise-Angebot: IT-Psychologie im Change-Management – wie Technologie Verhalten prägt",
-   "url": "https://www.heise.de/news/IT-Psychologie-im-Change-Management-wie-Technologie-Verhalten-praegt-11548309.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 0.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-22T10:42:31Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-ba23626cf5",
-   "items": [
-    "733d758ec07d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "numerama"
-   ],
-   "title": "« N’appelez pas ça des garde-fous » : à peine sorti, Claude Opus 5.6 exaspère les utilisateurs qui testent ses limites",
-   "url": "https://www.numerama.com/tech/2406155-nappelez-pas-ca-des-garde-fous-a-peine-sorti-claude-opus-5-6-exaspere-les-utilisateurs-qui-testent-ses-limites.html"
-  },
-  {
-   "age_hours": 6.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-22T05:00:00Z",
-   "fit_hits": [
-    "release",
-    "introduc",
-    "api",
-    "benchmark",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-e1cc38aaa9",
-   "items": [
-    "dea74b5f7160"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "MedBiasBench: Medical Question Benchmark for LLM Bias Estimation",
-   "url": "https://arxiv.org/abs/2612.32087"
-  },
-  {
-   "age_hours": 1.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.89,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-22T09:36:14Z",
-   "fit_hits": [],
-   "hn_points": 225,
-   "id": "s-1d334f1fc6",
-   "items": [
-    "31df5d0cb4ea"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-   "url": "https://news.ycombinator.com/item?id=51004044"
-  },
-  {
-   "age_hours": 131.4,
+   "age_hours": 138.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -888,68 +886,101 @@
    "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 14.1,
+   "age_hours": 2.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.5,
+    "fit": 0.33,
+    "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.75
+    "trust": 0.55
    },
-   "first_published": "2026-12-21T21:16:51Z",
+   "first_published": "2026-12-22T15:45:15Z",
    "fit_hits": [
-    "agent",
-    "gpt"
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-7be04bf959",
+   "id": "s-6c04f1d759",
    "items": [
-    "9b24c74609e4"
+    "62c2ac987450"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "techcrunch"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 39,
    "sources": [
-    "openai-agents"
+    "techcrunch-ai"
    ],
-   "title": "v0.29.0",
-   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
+   "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
   },
   {
-   "age_hours": 3.8,
+   "age_hours": 1.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.98,
-    "trust": 0.6
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
    },
-   "first_published": "2026-12-22T07:34:38Z",
-   "fit_hits": [],
-   "hn_points": 425,
-   "id": "s-b441cd3bb9",
+   "first_published": "2026-12-22T16:41:50Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-a69e19d160",
    "items": [
-    "d1b288734765"
+    "2909eaf86375"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+  },
+  {
+   "age_hours": 4.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-22T14:09:38Z",
+   "fit_hits": [
+    "claude",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-a1c68001d3",
+   "items": [
+    "d028c5f4c1e0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "tecnoblog"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "hn-top"
+    "tecnoblog"
    ],
-   "title": "I'm canceling my Anthropic Max subscription",
-   "url": "https://news.ycombinator.com/item?id=51002983"
+   "title": "Anthropic turbina Claude com modelos que entendem melhor imagens",
+   "url": "https://tecnoblog.net/noticias/anthropic-turbina-claude-com-modelos-que-entendem-melhor-imagens/"
   },
   {
-   "age_hours": 138.5,
+   "age_hours": 145.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -982,170 +1013,69 @@
    "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
   },
   {
-   "age_hours": 13.6,
+   "age_hours": 26.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 0.5,
-    "hn": 0.55,
+    "fit": 0.33,
+    "freshness": 0.25,
+    "hn": 0.93,
     "trust": 0.6
    },
-   "first_published": "2026-12-21T21:46:34Z",
+   "first_published": "2026-12-21T15:50:02Z",
    "fit_hits": [
-    "cursor"
-   ],
-   "hn_points": 30,
-   "id": "s-36e4185433",
-   "items": [
-    "33bf348dfa88"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
-   "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
-  },
-  {
-   "age_hours": 60.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.08,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-19T22:47:07Z",
-   "fit_hits": [
-    "claude",
-    "api"
-   ],
-   "hn_points": 925,
-   "id": "s-7bbd39d1de",
-   "items": [
-    "6fac35147dd4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Don't pay Claude API rates",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
-  },
-  {
-   "age_hours": 16.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-21T19:00:00Z",
-   "fit_hits": [
-    "release",
-    "introduc",
-    "new model",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-9fc23ffe2d",
-   "items": [
-    "905aea9d5229"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Anthropic debuts new models with controversial restrictions on AI research",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
-  },
-  {
-   "age_hours": 16.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-21T19:26:41Z",
-   "fit_hits": [
-    "release",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-10f7e4f301",
-   "items": [
-    "55cff52e184e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "technologyreview"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "Why biologists sense an AI reckoning ahead",
-   "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
-  },
-  {
-   "age_hours": 18.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-21T17:00:00Z",
-   "fit_hits": [
-    "release",
-    "launch",
-    "open source",
     "agent"
    ],
-   "hn_points": 0,
-   "id": "s-20c8fe844b",
+   "hn_points": 300,
+   "id": "s-515dc3851d",
    "items": [
-    "829d77908800"
+    "9c87590a2e6d"
    ],
    "n_sources": 1,
    "orgs": [
-    "techcrunch"
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+  },
+  {
+   "age_hours": 3.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-22T14:35:15Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-25b136924e",
+   "items": [
+    "53d502b5c6e2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "tecnoblog"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "techcrunch-ai"
+    "tecnoblog"
    ],
-   "title": "Earendil releases Pi Roam, an open source agentic operating system",
-   "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+   "title": "Constituição do Claude é atualizada: modelo deve servir aos humanos",
+   "url": "https://tecnoblog.net/noticias/constituicao-do-claude-e-atualizada-modelo-deve-servir-aos-humanos/"
   },
   {
-   "age_hours": 66.4,
+   "age_hours": 73.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1178,7 +1108,7 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 33.9,
+   "age_hours": 40.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1209,101 +1139,132 @@
    "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
   },
   {
-   "age_hours": 39.5,
+   "age_hours": 2.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.17,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-22T15:30:00Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-e5918e760a",
+   "items": [
+    "f280a322b829"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Elle a été créée par des humains, sur Terre » : Anthropic ne veut pas que l’IA Claude se sente « étrangère à notre civilisation »",
+   "url": "https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html"
+  },
+  {
+   "age_hours": 9.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-22T08:17:00Z",
+   "fit_hits": [
+    "claude",
+    "api",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-e81119269e",
+   "items": [
+    "754b6f1e5f03"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Claude Opus 5.6 schlägt Fable 5.2 in Benchmarks zum halben Tokenpreis",
+   "url": "https://www.heise.de/news/Claude-Opus-5-6-schlaegt-Fable-5-2-in-Benchmarks-zum-halben-Tokenpreis-11569014.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 8.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.67,
     "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-20T19:52:05Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 825,
-   "id": "s-a0e914825c",
+   "first_published": "2026-12-22T09:36:14Z",
+   "fit_hits": [],
+   "hn_points": 1100,
+   "id": "s-1d334f1fc6",
    "items": [
-    "95b123179278"
+    "31df5d0cb4ea"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 35,
    "sources": [
     "hn-top"
    ],
-   "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+   "url": "https://news.ycombinator.com/item?id=51004044"
   },
   {
-   "age_hours": 6.4,
+   "age_hours": 8.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
+    "fit": 0.58,
+    "freshness": 0.67,
     "hn": 0.0,
-    "trust": 0.35
+    "trust": 0.5
    },
-   "first_published": "2026-12-22T05:00:00Z",
+   "first_published": "2026-12-22T09:27:48Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt"
+    "agent",
+    "rag"
    ],
    "hn_points": 0,
-   "id": "s-b2d85243ac",
+   "id": "s-65019edad9",
    "items": [
-    "5d85f2aed1dc"
+    "6f8db4eca2b7"
    ],
    "n_sources": 1,
    "orgs": [
-    "arxiv"
+    "numerama"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 35,
    "sources": [
-    "arxiv-cs-ai"
+    "numerama"
    ],
-   "title": "When ChatGPT Calls You \"My Love\": Analyzing Personal Address Terms in Naturalistic Human-AI Conversations",
-   "url": "https://arxiv.org/abs/2612.31799"
+   "title": "Meta dévoile Muse Network, un réseau conçu pour que vos agents IA et ceux de votre entourage organisent vos projets communs à votre place",
+   "url": "https://www.numerama.com/tech/2406003-meta-sinvite-dans-le-ping-pong-du-quotidien-voici-muse-network-un-reseau-ou-vos-agents-ia-et-ceux-de-votre-entourage-sorganisent-a-votre-place.html"
   },
   {
-   "age_hours": 11.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-21T23:29:58Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-dd4be7c3d2",
-   "items": [
-    "0ff0bf205894"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Using decision models with A2UI",
-   "url": "https://developers.googleblog.com/using-decision-models-with-a2ui/"
-  },
-  {
-   "age_hours": 4.9,
+   "age_hours": 6.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1312,14 +1273,14 @@
     "hn": 0.0,
     "trust": 0.55
    },
-   "first_published": "2026-12-22T06:30:00Z",
+   "first_published": "2026-12-22T11:45:00Z",
    "fit_hits": [
-    "agent"
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-4f0a78af03",
+   "id": "s-78cf582513",
    "items": [
-    "d0a08fd1783d"
+    "d5a153c3fc97"
    ],
    "n_sources": 1,
    "orgs": [
@@ -1330,70 +1291,42 @@
    "sources": [
     "heise-ki"
    ],
-   "title": "heise+ | Angriffe durch KI-Agenten: Wie Sie sich schützen",
-   "url": "https://www.heise.de/ratgeber/Angriffe-durch-KI-Agenten-Wie-Sie-sich-schuetzen-11537962.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+   "title": "OpenAI: GPT-6.2 Cyber findet und schließt Lücken auch ohne Quellcode",
+   "url": "https://www.heise.de/news/OpenAI-GPT-6-2-Cyber-findet-und-schliesst-Luecken-auch-ohne-Quellcode-11569329.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 9.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-22T02:25:42Z",
-   "fit_hits": [],
-   "hn_points": 500,
-   "id": "s-beabcd4d73",
-   "items": [
-    "9f1af41f2c56"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-   "url": "https://news.ycombinator.com/item?id=51000903"
-  },
-  {
-   "age_hours": 18.5,
+   "age_hours": 23.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.42,
+    "freshness": 0.33,
     "hn": 0.0,
-    "trust": 0.5
+    "trust": 0.6
    },
-   "first_published": "2026-12-21T16:51:56Z",
+   "first_published": "2026-12-21T19:00:00Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt",
-    "gemini"
+    "release",
+    "introduc",
+    "new model",
+    "claude"
    ],
    "hn_points": 0,
-   "id": "s-ebea7bf4ca",
+   "id": "s-9fc23ffe2d",
    "items": [
-    "37739dc812e8"
+    "905aea9d5229"
    ],
    "n_sources": 1,
    "orgs": [
-    "tecnoblog"
+    "theverge"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "tecnoblog"
+    "verge-ai"
    ],
-   "title": "ChatGPT repete Gemini e ganha vídeo no modo Live",
-   "url": "https://tecnoblog.net/noticias/chatgpt-repete-gemini-e-ganha-video-no-modo-live/"
+   "title": "Anthropic debuts new models with controversial restrictions on AI research",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
   }
  ]
 }

@@ -1,6 +1,420 @@
 {
  "items": [
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "ddb8413b0bb2",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Learn how to use ARD and AI Catalog to federate agent discovery with verifiable trust across domains.",
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "157750a87e29",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Built-in AutoRaters give you zero-setup triage across simulated and production agent traces, but hill-climbing prompt, tool, and harness fixes needs metrics tuned to your domain rules. This walkthrough shows how to inspect failing sessions with an open-source coding-agent skill, implement deterministic trace checks and multi-step judges in Gemini platform Evaluation Service, calibrate against huma",
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 0,
+    "id": 51010508,
+    "points": 20
+   },
+   "id": "ba5b17b90eab",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T17:56:45Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "I Audited Rattle, Anthropic's New Language: 70% Open Source, 6% New Code",
+   "url": "https://www.garygitton.com/notes/rattle-lineage-audit"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "5673fd04573f",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-22T17:47:23Z",
+   "source": "numerama",
+   "summary": "En pleine polémique autour des restrictions imposées par Anthropic à son intelligence artificielle, la start-up française Mistral a dévoilé, ce 22 décembre 2026, Mistral Discovery. Une équipe de recherche qui entend rendre accessibles au plus grand nombre les outils à l’origine des prochaines grandes découvertes scientifiques.",
+   "title": "« La science de demain ne peut pas se construire à huis clos » : alors qu’Anthropic bride Claude, le français Mistral veut mettre ses IA les plus avancées entre les mains de tous les chercheurs",
+   "url": "https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 0,
+    "id": 51010164,
+    "points": 10
+   },
+   "id": "45b5f966947d",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T17:35:41Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Creepy AI in a Doctor's Visit",
+   "url": "https://news.ycombinator.com/item?id=51010164"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 125,
+    "id": 51009951,
+    "points": 225
+   },
+   "id": "1e27e587ae87",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T17:21:32Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "0266771ef6c6",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-22T17:20:26Z",
+   "source": "ars-ai",
+   "summary": "Congress calls it the “strongest package of export controls of all time.” China calls it \"coercion.\"",
+   "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+   "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "dcecc85a9c91",
+   "lang": "en",
+   "org": "cloudflare",
+   "published": "2026-12-22T17:10:18Z",
+   "source": "cloudflare",
+   "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+   "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "b7bf166d62c0",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-22T16:48:34Z",
+   "source": "aws-ml",
+   "summary": "The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each evaluator to a deployment path, generates handlers, packages with AWS CDK, and validates every migration against your original scores.",
+   "title": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "2909eaf86375",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-22T16:41:50Z",
+   "source": "techcrunch-ai",
+   "summary": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+   "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+   "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "0f95e7389c5b",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-22T16:30:00Z",
+   "source": "heise-ki",
+   "summary": "KI-Unternehmen formalisieren ihre Mathebeweise meist mit Lean. Um zu sehen, wie es funktioniert, haben wir ein paar einfache Beweise durchgekaut.",
+   "title": "heise+ | Lean: Wie der Beweisassistent KI-Mathematik verifiziert",
+   "url": "https://www.heise.de/hintergrund/Lean-Wie-der-Beweisassistent-KI-Mathematik-verifiziert-11502089.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "5eb2c5dd7707",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-22T16:00:00Z",
+   "source": "github-ai-blog",
+   "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+   "title": "What if your data analytics agent can learn in between requests?",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 100,
+    "id": 51008586,
+    "points": 525
+   },
+   "id": "2e891ab36988",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T15:58:09Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "c6254083739f",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-22T15:57:40Z",
+   "source": "google-research",
+   "summary": "Machine Intelligence",
+   "title": "Embedding-free topic discovery in Google Shopping",
+   "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "62c2ac987450",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-22T15:45:15Z",
+   "source": "techcrunch-ai",
+   "summary": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+   "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "f280a322b829",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-22T15:30:00Z",
+   "source": "numerama",
+   "summary": "À l’occasion du lancement de Claude Opus 5.6 et Sonnet 5.6, le 21 décembre 2026, Anthropic a publié une nouvelle version de la Constitution de son IA. Parmi les préoccupations de ses créateurs figure celle de voir Claude considérer les humains et les intelligences artificielles comme « deux camps opposés ».",
+   "title": "« Elle a été créée par des humains, sur Terre » : Anthropic ne veut pas que l’IA Claude se sente « étrangère à notre civilisation »",
+   "url": "https://www.numerama.com/tech/2406153-elle-a-ete-creee-par-des-humains-sur-terre-anthropic-ne-veut-pas-que-lia-claude-se-sente-etrangere-a-notre-civilisation.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "cde23babec27",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-22T15:00:00Z",
+   "source": "techcrunch-ai",
+   "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a longstanding fight over who controls encryption.",
+   "title": "Are we in the middle of the next crypto war?",
+   "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "53d502b5c6e2",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T14:35:15Z",
+   "source": "tecnoblog",
+   "summary": "Novas diretrizes estabelecem limites à atuação autônoma da IA Claude. Constituição do Claude é atualizada: modelo deve servir aos humanos",
+   "title": "Constituição do Claude é atualizada: modelo deve servir aos humanos",
+   "url": "https://tecnoblog.net/noticias/constituicao-do-claude-e-atualizada-modelo-deve-servir-aos-humanos/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "fddf0a2556d7",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T14:30:54Z",
+   "source": "tecnoblog",
+   "summary": "O jogo de corrida original consumiu mais de cinco anos de trabalho. Segundo o desenvolvedor, a imitação foi feita em 20 minutos. Dev ameaça deixar indústria após ChatGPT copiar jogo indie em minutos",
+   "title": "Dev ameaça deixar indústria após ChatGPT copiar jogo indie em minutos",
+   "url": "https://tecnoblog.net/noticias/dev-ameca-deixar-industria-apos-chatgpt-copiar-jogo-indie-em-minutos/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "fdabf845e876",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-22T14:19:00Z",
+   "source": "heise-ki",
+   "summary": "Intel will Hunderttausende KI-Beschleuniger vom Typ Crescent Island mit LPDDR5X-RAM an chinesische Firmen liefern. Doch schärfere Exportregeln drohen.",
+   "title": "Nvidia ausgebremst: Intel plant KI-Chip-Offensive in China",
+   "url": "https://www.heise.de/news/USA-beschraenken-Nvidia-Exporte-nach-China-Intel-nutzt-die-Chance-mit-GPU-D270-11569526.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 0,
+    "id": 51006986,
+    "points": 50
+   },
+   "id": "c337458382ac",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T14:13:17Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Please Stop Talking to Me with AI",
+   "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "d028c5f4c1e0",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T14:09:38Z",
+   "source": "tecnoblog",
+   "summary": "Opus 5.6 e Sonnet 5.6 melhoram o raciocínio visual e modelagem 3D, sem aumentar os preços da API. Anthropic turbina Claude com modelos que entendem melhor imagens",
+   "title": "Anthropic turbina Claude com modelos que entendem melhor imagens",
+   "url": "https://tecnoblog.net/noticias/anthropic-turbina-claude-com-modelos-que-entendem-melhor-imagens/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "07c68be6de98",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T14:08:53Z",
+   "source": "tecnoblog",
+   "summary": "Modelo QN70H tem painel Neo QLED e novas funções de IA; Smart TV 4K da Samsung de 55\" atinge o menor preço que já vimos em oferta no Pix TV Samsung Neo QLED 55″ sai 24% mais barata na Amazon",
+   "title": "TV Samsung Neo QLED 55″ sai 24% mais barata na Amazon",
+   "url": "https://tecnoblog.net/achados/tv-samsung-neo-qled-55-sai-24-mais-barata-na-amazon/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "aa8b0f59616d",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-22T14:02:46Z",
+   "source": "deepmind",
+   "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "50e6657a1aa0",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-22T13:33:18Z",
+   "source": "techcrunch-ai",
+   "summary": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+   "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+   "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "55036c1739be",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-22T13:27:18Z",
+   "source": "verge-ai",
+   "summary": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search Engine Roundtable, Google representatives Vinod Muralidhar and Mike Hansen said that \"far fewer people\" are clicking through to the sources […]",
+   "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+   "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "6fc064ae8646",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-22T13:05:00Z",
+   "source": "heise-ki",
+   "summary": "Die Konferenz OOP 2027 beschäftigt sich mit moderner Softwarearchitektur und zeigt auf, wo KI tatsächlich Mehrwert bietet.",
+   "title": "OOP-Konferenz 2027: Jenseits des Hypes – worauf es wirklich ankommt!",
+   "url": "https://www.heise.de/news/OOP-Konferenz-2027-Jenseits-des-Hypes-worauf-es-wirklich-ankommt-11569048.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "cc91ea61db34",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T12:58:43Z",
+   "source": "tecnoblog",
+   "summary": "Agentes da Meta podem trocar informações e organizar compromissos entre usuários. Recurso também deve chegar ao WhatsApp. Muse agora pode conversar com agentes de IA de outras pessoas",
+   "title": "Muse agora pode conversar com agentes de IA de outras pessoas",
+   "url": "https://tecnoblog.net/noticias/muse-agora-pode-conversar-com-agentes-de-ia-de-outras-pessoas/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "56e7b58d98fd",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-22T12:35:00Z",
+   "source": "heise-ki",
+   "summary": "Apple will offenbar künftig Chatbot-artige Suchen in zwei wichtigen Apps ermöglichen. Wie verträgt sich das mit dem Thema Datenschutz?",
+   "title": "Apple plant wohl neue KI-Funktionen bei Music und App Store – samt Datensammlung",
+   "url": "https://www.heise.de/news/Apple-plant-wohl-neue-KI-Funktionen-bei-Music-und-App-Store-samt-Datensammlung-11568762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "6ba90fa36f37",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-22T11:55:00Z",
+   "source": "tecnoblog",
+   "summary": "Ferramentas online permitem corrigir documentos, analisar conteúdos e remover fundos de imagens, agilizando tarefas de trabalho e estudo. Como a IA ajuda a revisar textos e editar imagens no dia a dia",
+   "title": "Como a IA ajuda a revisar textos e editar imagens no dia a dia",
+   "url": "https://tecnoblog.net/publieditoriais/como-a-ia-ajuda-a-revisar-textos-e-editar-imagens-no-dia-a-dia/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 25,
+    "id": 51005287,
+    "points": 75
+   },
+   "id": "e0267329a997",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T11:50:33Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "A Language Model Built by Hand",
+   "url": "https://www.vals.ai/research/hand-built-language-model"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "d5a153c3fc97",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-22T11:45:00Z",
+   "source": "heise-ki",
+   "summary": "GPT-6.2 Cyber soll weitgehend selbstständig Sicherheitslücken aufspüren und schließen können, auch ohne Zugriff auf den Quellcode.",
+   "title": "OpenAI: GPT-6.2 Cyber findet und schließt Lücken auch ohne Quellcode",
+   "url": "https://www.heise.de/news/OpenAI-GPT-6-2-Cyber-findet-und-schliesst-Luecken-auch-ohne-Quellcode-11569329.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-22T11:22:04Z",
    "id": "ff8b8f1bb2b2",
@@ -61,6 +475,23 @@
    "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 50,
+    "id": 51004292,
+    "points": 40
+   },
+   "id": "645d97e094de",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-22T10:00:52Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Does Software Architecture Still Matter When AI Writes All the Code",
+   "url": "https://rex.mindmeld360.com/blog/does-software-architecture-still-matter-when-ai-writes-all-the-code"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-22T11:22:04Z",
    "id": "fdc924f1551e",
@@ -76,9 +507,9 @@
    "category": "community",
    "first_seen": "2026-12-22T11:22:04Z",
    "hn": {
-    "comments": 75,
+    "comments": 475,
     "id": 51004044,
-    "points": 225
+    "points": 1100
    },
    "id": "31df5d0cb4ea",
    "lang": "en",
@@ -175,9 +606,9 @@
    "category": "community",
    "first_seen": "2026-12-22T11:22:04Z",
    "hn": {
-    "comments": 200,
+    "comments": 400,
     "id": 51002896,
-    "points": 400
+    "points": 950
    },
    "id": "736a9c0836a4",
    "lang": "en",
@@ -216,9 +647,9 @@
    "category": "community",
    "first_seen": "2026-12-22T11:22:04Z",
    "hn": {
-    "comments": 175,
+    "comments": 450,
     "id": 51002442,
-    "points": 700
+    "points": 1475
    },
    "id": "97dee00b366e",
    "lang": "en",
@@ -913,11 +1344,23 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "2e1dcf343656",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-22T02:49:14Z",
+   "source": "producthunt-ai",
+   "summary": "Kimi’s first Flash model for everyday work Discussion | Link",
+   "title": "Kimi K3.2 Flash",
+   "url": "https://www.producthunt.com/products/kimi-ai-assistant"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-22T04:05:10Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 51000903,
-    "points": 500
+    "points": 775
    },
    "id": "9f1af41f2c56",
    "lang": "en",
@@ -932,9 +1375,9 @@
    "category": "community",
    "first_seen": "2026-12-22T04:05:10Z",
    "hn": {
-    "comments": 325,
+    "comments": 550,
     "id": 51000839,
-    "points": 725
+    "points": 1100
    },
    "id": "0982cd528eb2",
    "lang": "en",
@@ -961,9 +1404,9 @@
    "category": "community",
    "first_seen": "2026-12-22T04:05:10Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50999634,
-    "points": 475
+    "points": 675
    },
    "id": "2dd537aedd82",
    "lang": "en",
@@ -973,6 +1416,18 @@
    "summary": "",
    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
    "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "371015a460eb",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-22T00:00:00Z",
+   "source": "openai-news",
+   "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+   "title": "Opening an OpenAI Office in Canada",
+   "url": "https://openai.com/index/opening-an-openai-office-in-canada"
   },
   {
    "category": "community",
@@ -1305,6 +1760,18 @@
    "summary": "Run on-device LLMs up to 4.5x faster with draft trees Discussion | Link",
    "title": "LFM3-DFlash2",
    "url": "https://www.producthunt.com/products/lfm2"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "1f17b42859b9",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-21T19:08:42Z",
+   "source": "producthunt-ai",
+   "summary": "Build, monitor and control AI agents from your phone Discussion | Link",
+   "title": "Google Antigravity Mobile",
+   "url": "https://www.producthunt.com/products/google-antigravity"
   },
   {
    "category": "dev_tools",
@@ -1738,6 +2205,18 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "d8c7cbbc5501",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-21T14:55:25Z",
+   "source": "producthunt-ai",
+   "summary": "OpenAI's new frontier model for chips, code and robots Discussion | Link",
+   "title": "GPT-Ada",
+   "url": "https://www.producthunt.com/products/openai"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-22T11:22:04Z",
    "id": "b61a718c77ba",
    "lang": "en",
@@ -1966,6 +2445,18 @@
    "summary": "The open-source firewall for AI hacking agents Discussion | Link",
    "title": "Flytrap",
    "url": "https://www.producthunt.com/products/flytrap-2"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "b071f5e10842",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-21T11:13:39Z",
+   "source": "producthunt-ai",
+   "summary": "The context layer for how your company works Discussion | Link",
+   "title": "Flowhow",
+   "url": "https://www.producthunt.com/products/flowhow"
   },
   {
    "category": "media",
@@ -3010,6 +3501,23 @@
    "summary": "",
    "title": "Unexpected goal drift during use of an internal model",
    "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "hn": {
+    "comments": 0,
+    "id": 50982754,
+    "points": 30
+   },
+   "id": "efc622f21f70",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-20T22:49:13Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "26,435 numbers: how small a neural TTS can get",
+   "url": "https://ampixa.com/blog/26-435-numbers-how-small-a-neural-voice-can-get/"
   },
   {
    "category": "community",
@@ -6088,6 +6596,18 @@
    "summary": "Test your AI agent in simulated Gmail, Slack and more Discussion | Link",
    "title": "Hue",
    "url": "https://www.producthunt.com/products/hue-5"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "2cf3d1b8aa0d",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-17T20:27:13Z",
+   "source": "producthunt-ai",
+   "summary": "The cloud your coding agent sets up for you Discussion | Link",
+   "title": "Ample Computer",
+   "url": "https://www.producthunt.com/products/ample-computer"
   },
   {
    "category": "media",
@@ -9583,6 +10103,18 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-22T18:11:01Z",
+   "id": "528ec06b3420",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-16T06:42:48Z",
+   "source": "producthunt-ai",
+   "summary": "Secure RAG, AI agents & workflows. Keep IDE secrets from AI Discussion | Link",
+   "title": "SoterAI",
+   "url": "https://www.producthunt.com/products/soterai"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-17T08:17:13Z",
    "id": "7f8b75e9b8e5",
    "lang": "en",
@@ -10899,734 +11431,6 @@
    "summary": "Lyria 4, the latest version of Google's music-making AI, will start with an outline before it generates songs, including \"sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics.\" The sections are timestamped, so you can tell the AI to revise specific sections, instruments, or lyrics without changing […]",
    "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "97f67f644f4a",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T18:02:16Z",
-   "source": "producthunt-ai",
-   "summary": "Make, edit and remix songs with stems and a song plan Discussion | Link",
-   "title": "Google Lyria 4",
-   "url": "https://www.producthunt.com/products/google"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "62b3626ffd2f",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T18:01:30Z",
-   "source": "deepmind",
-   "summary": "",
-   "title": "Lyria 4: Evolving music generation into co-production",
-   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "a1b04ea97790",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-15T18:00:53Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-   "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "c4b583868785",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-15T18:00:31Z",
-   "source": "ars-ai",
-   "summary": "The DeepMind team believes Lyria 4 can be an element of your creative expression.",
-   "title": "Google announces Lyria 4 music AI with more \"creative control\"",
-   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "c818bda970d3",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-15T18:00:00Z",
-   "source": "openai-news",
-   "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
-   "title": "Dynamic Weird Machine Programming",
-   "url": "https://openai.com/index/dynamic-weird-machine-programming"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "b020db7157b0",
-   "lang": "en",
-   "org": "nvidia",
-   "published": "2026-12-15T18:00:00Z",
-   "source": "nvidia-dev",
-   "summary": "This roundup covers three updates for game developers working with neural rendering and detailed environments. Microsoft’s DirectX Agility SDK 1.621 makes...",
-   "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
-   "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "9e85688007a2",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T18:00:00Z",
-   "source": "google-ai-blog",
-   "summary": "a video showing the flow launch film",
-   "title": "A more helpful creative agent in Google Flow",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "415dfb1c7759",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-15T18:00:00Z",
-   "source": "openai-news",
-   "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
-   "title": "The judgement bubble",
-   "url": "https://openai.com/index/the-judgement-bubble"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "b3740a7aa69a",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T17:53:30Z",
-   "source": "deepmind",
-   "summary": "",
-   "title": "How Gemini 4 is helping scientists accelerate their research",
-   "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "74b20ee522ad",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T17:30:00Z",
-   "source": "google-ai-blog",
-   "summary": "Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a gradient blue background.",
-   "title": "How Gemini 4 is helping scientists accelerate their research",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "bee39594f972",
-   "lang": "en",
-   "org": "microsoft",
-   "published": "2026-12-15T17:00:08Z",
-   "source": "ms-devblogs-ai",
-   "summary": "Set up CI/CD for prompt agents in Microsoft Foundry. Use GitHub Actions to deploy changes, test each version, and choose when it goes live. The post CI/CD for prompt agents in Microsoft Foundry appeared first on Microsoft Foundry Blog .",
-   "title": "CI/CD for prompt agents in Microsoft Foundry",
-   "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "041dcd61c0e1",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T16:46:04Z",
-   "source": "verge-ai",
-   "summary": "The Wikimedia Foundation, the nonprofit that hosts Wikipedia, said in a blog post that price hikes from the ongoing shortage of RAM and other components have tripled its hardware costs over the past year. Its hardware purchases now cost $13 million annually, up from $4 to $5 million in previous years, on top of its […]",
-   "title": "Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "7304e0c081ab",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-15T16:39:10Z",
-   "source": "aws-ml",
-   "summary": "Most teams start with a Q&A box wired to a knowledge base, until users stop asking and start demanding action. This post is an honest look at moving from knowledge-base Q&A to AWS Quick chat agents: what changes, what carries over, where the engineering effort goes, and how the economics shift.",
-   "title": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
-   "url": "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "9fd2104cbc12",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-15T16:34:45Z",
-   "source": "aws-ml",
-   "summary": "Moving an AI agent from prototype to production raises hard questions: where to run the code it generates, how to keep session state across components, and how to keep sensitive data off the internet. This post shares how Deep Insight answers them with code execution on AWS Fargate, Amazon S3 as a shared data hub, and a layered VPC security design.",
-   "title": "Harness engineering in practice: moving Deep Insight from development to production",
-   "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "643b4716512f",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-15T16:32:34Z",
-   "source": "aws-ml",
-   "summary": "Amazon Finance Technology built a human-in-the-loop, multi-agent workflow on Amazon Bedrock AgentCore to manage the lifecycle of Amazon's corporate bank accounts. This post covers the architecture, the event-driven reconciliation loop that coordinates five specialized agents, and the design decisions that keep Treasury in control of every irreversible action.",
-   "title": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "53d10682e75e",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T16:30:00Z",
-   "source": "verge-ai",
-   "summary": "There's a new AI chat app on the scene - but it's not trying to fully replace ChatGPT, Claude, Copilot, or Gemini. Instead, Galileo, an experimental app developed by former Microsoft executive Joe Belfiore and his son Alexander, aims to connect chats scattered across platforms, creating a database of information that you can draw from […]",
-   "title": "Former Microsoft exec Joe Belfiore is back with a new AI app",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 100,
-    "id": 50906767,
-    "points": 225
-   },
-   "id": "11df15a63318",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T16:19:24Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-   "url": "https://jo3-l.dev/posts/chonky-sdk/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "09de1018fe76",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T16:03:16Z",
-   "source": "verge-ai",
-   "summary": "The digital brokerage Public is launching the waitlist for a new trading platform with AI capabilities built in. The platform, called Public Pro, allows traders to speak to an AI assistant to pull up stocks and surface trend indicators, as well as to create custom trading tools. In an example shared by Public, traders could […]",
-   "title": "Public’s new trading platform is built around AI",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056406/public-pro-ai-native-trading-platform"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "6f6d25ac311e",
-   "lang": "en",
-   "org": "nvidia",
-   "published": "2026-12-15T16:00:00Z",
-   "source": "nvidia-dev",
-   "summary": "Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually...",
-   "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
-   "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "52bb44a0f153",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T16:00:00Z",
-   "source": "github-ai-blog",
-   "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog .",
-   "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "ad2ce27282f9",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-15T15:47:52Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-22T11:22:04Z",
-   "id": "8cf0288491a6",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T15:46:25Z",
-   "source": "producthunt-ai",
-   "summary": "Build a collaborative organization of AI agents Discussion | Link",
-   "title": "Abralo",
-   "url": "https://www.producthunt.com/products/abralo"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 0,
-    "id": 50906326,
-    "points": 50
-   },
-   "id": "d2efab55d87c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T15:44:26Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-   "url": "https://arxiv.org/abs/2612.19018"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "da01987c4415",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T15:42:40Z",
-   "source": "github-changelog",
-   "summary": "Pull requests now have an Artifacts tab, a dedicated place for people, apps, and agents to attach analysis, demos, and other kinds of interactive evidence about a change. Pull request artifacts are n… The post Pull request artifacts are now in public preview appeared first on The GitHub Blog .",
-   "title": "Pull request artifacts are now in public preview",
-   "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "cb0b3220f352",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T15:42:40Z",
-   "source": "github-changelog",
-   "summary": "You can now ask GitHub Copilot to run, test, and debug applications in the cloud without setting them up on your machine. The post GitHub Copilot now supports computer use in cloud sessions appeared first on The GitHub Blog .",
-   "title": "GitHub Copilot now supports computer use in cloud sessions",
-   "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "710087ea8b0d",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T15:42:40Z",
-   "source": "github-changelog",
-   "summary": "You can now copy automations between repositories and share them with others using a link. Automations can also work with issue and pull request artifacts and switch between branches. The post Copilot Automations: easier sharing and new tools appeared first on The GitHub Blog .",
-   "title": "Copilot Automations: easier sharing and new tools",
-   "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "53b504fa2d3d",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T15:42:40Z",
-   "source": "github-changelog",
-   "summary": "In this changelog, five features in Copilot Code Review including Adaptive review effort, Max review effort, and Secret Protection AI Scan, are now generally available. A new 30% off discount for aut… The post Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount appeared first on The GitHub Blog .",
-   "title": "Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount",
-   "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "2a3db801fd26",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-15T15:42:40Z",
-   "source": "github-changelog",
-   "summary": "With Agent Merge, Copilot watches your pull request and automatically fixes blockers that stand in the way of merging, so pull requests merge more quickly. Agent Merge is available in the cloud, and… The post Agent Merge in the cloud adds review fixes and easier rollout appeared first on The GitHub Blog .",
-   "title": "Agent Merge in the cloud adds review fixes and easier rollout",
-   "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "6b6f0e38302f",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-15T15:22:37Z",
-   "source": "numerama",
-   "summary": "Avec l’aide de Claude, un entrepreneur de 27 ans a repéré des données suspectes dans 500 études scientifiques, rapporte le New York Times. Parmi les auteurs concernés figure un prix Nobel de chimie.",
-   "title": "« Quelque chose a sérieusement dérapé » : à 27 ans, il passe au crible un million d’études scientifiques avec l’aide de l’IA et pousse un prix Nobel à s’excuser",
-   "url": "https://www.numerama.com/tech/2402217-quelque-chose-a-serieusement-derape-a-27-ans-il-passe-au-crible-un-million-detudes-scientifiques-avec-laide-de-lia-et-pousse-un-prix-nobel-a-sexcus.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "529b2fb899f3",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-15T15:20:00Z",
-   "source": "heise-ki",
-   "summary": "Laut einem Bericht will Apple 2027 seine Private Cloud Compute deutlich aufrüsten. Sie läuft bislang teils noch auf dem M2 Ultra.",
-   "title": "Private Cloud Compute: Apple rüstet angeblich KI-Server massiv auf",
-   "url": "https://www.heise.de/news/Private-Cloud-Compute-Apple-ruestet-angeblich-KI-Server-fuer-neue-Geraete-auf-11561908.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "a45c009f0d23",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-15T15:15:49Z",
-   "source": "numerama",
-   "summary": "Des chercheurs de Tracebit ont lâché des agents IA offensifs dans un environnement cloud vulnérable, où ils avaient caché plusieurs jeux, dont Tetris et NetHack. Beaucoup ont délaissé leur attaque pour décrocher une récompense qui n'était qu'un leurre.",
-   "title": "« C’est clairement l’objectif principal » : partis pour pirater un cloud, des agents IA perdent leur mission de vue à cause d’un jeu vidéo interminable",
-   "url": "https://www.numerama.com/cyberguerre/2402165-cest-clairement-lobjectif-principal-partis-pour-pirater-un-cloud-des-agents-ia-perdent-leur-mission-de-vue-a-cause-dun-jeu-video-interminable.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 50,
-    "id": 50905922,
-    "points": 75
-   },
-   "id": "02f6e579ac4a",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T15:13:59Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Browser in the Agent API",
-   "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "f1caa9a3dd20",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-15T15:13:08Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-   "url": "https://huggingface.co/blog/ibm-research/rad-tfm"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "d8f5becec007",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T15:11:14Z",
-   "source": "techcrunch-ai",
-   "summary": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws.",
-   "title": "Nvidia reportedly pauses AI chip shipments to China",
-   "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "9354be5fdaf4",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T15:00:00Z",
-   "source": "google-ai-blog",
-   "summary": "Dark blue graphic with a glowing mesh of connected dots and the text “Google AI & Economy. AI in Science: Early insights.”",
-   "title": "How scientists really use AI, according to new data",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "8fd753c14719",
-   "lang": "en",
-   "org": "databricks",
-   "published": "2026-12-15T15:00:00Z",
-   "source": "databricks",
-   "summary": "Building self-improving agents starts with automating how you detect and learn from failures...",
-   "title": "Building self-improving agents with Issue Detection powered by MLflow",
-   "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 150,
-    "id": 50905666,
-    "points": 450
-   },
-   "id": "b14ee264709a",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-15T14:53:47Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Go Contributions in the LLM Era",
-   "url": "https://go.dev/blog/llm-era"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "b56b2dac7e79",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-15T14:47:25Z",
-   "source": "tecnoblog",
-   "summary": "Proposta de compra da Character.AI inclui históricos de conversas e dados de milhões de contas. Procuradores dos EUA questionam a transferência por riscos à privacidade. Após falência, empresa de IA põe à venda chats de usuários",
-   "title": "Após falência, empresa de IA põe à venda chats de usuários",
-   "url": "https://tecnoblog.net/noticias/apos-falencia-empresa-de-ia-poe-a-venda-chats-de-usuarios/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "46b54abc7ce2",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-15T14:16:17Z",
-   "source": "tecnoblog",
-   "summary": "Galaxy Watch 9 LTE (40 mm) com chip Snapdragon e funções de IA avançadas sai quase pela metade do preço no Pix com cupom, e chega antes do Natal Chega pro Natal: Galaxy Watch 9 LTE recebe cupom em oferta no Mercado Livre",
-   "title": "Chega pro Natal: Galaxy Watch 9 LTE recebe cupom em oferta no Mercado Livre",
-   "url": "https://tecnoblog.net/achados/chega-pro-natal-galaxy-watch-9-lte-recebe-cupom-em-oferta-no-mercado-livre/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "1da602b5d4ca",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T14:12:03Z",
-   "source": "producthunt-ai",
-   "summary": "Search built for AI Agents for a fraction of the cost of Exa Discussion | Link",
-   "title": "Ateve",
-   "url": "https://www.producthunt.com/products/ateve"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-21T16:47:15Z",
-   "id": "da490fc924e4",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T14:00:11Z",
-   "source": "producthunt-ai",
-   "summary": "Text a shopper that buys, tracks and handles your returns Discussion | Link",
-   "title": "Boski",
-   "url": "https://www.producthunt.com/products/boski"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "cfd7b50dac82",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-15T14:00:00Z",
-   "source": "heise-ki",
-   "summary": "Wie lassen sich Nachhaltigkeit und generative KI vereinen? Eine neue Case Study zeigt, wie Modellgröße und -typ den Energieverbrauch im Betrieb beeinflussen.",
-   "title": "heise+ | Green KI in der Praxis: Durch Ressourcenmessung zu nachhaltiger Modellauswahl",
-   "url": "https://www.heise.de/hintergrund/Green-KI-in-der-Praxis-Durch-Ressourcenmessung-zu-nachhaltiger-Modellauswahl-11552909.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "9eea7264b807",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-15T14:00:00Z",
-   "source": "google-ai-blog",
-   "summary": "Text \"AI & Economy ATLAS v2.0 2026\" over a wireframe globe shape. At the top right is the Google G",
-   "title": "3 things we learned from 60 million AI interactions",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "7b89255bc7a2",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T14:00:00Z",
-   "source": "techcrunch-ai",
-   "summary": "The Y Combinator-backed startup says it has 1 million users and a $7.5 million annual run rate.",
-   "title": "Freebuff raises $15M as it bets ads can pay for free AI tools",
-   "url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "a1ebc19edd62",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-15T13:52:14Z",
-   "source": "tecnoblog",
-   "summary": "Série priorizou cenários construídos fisicamente, enquanto a nova controladora da HBO investe cada vez mais na tecnologia. Harry Potter da HBO foi feita sem um pingo de IA, diz diretor",
-   "title": "Harry Potter da HBO foi feita sem um pingo de IA, diz diretor",
-   "url": "https://tecnoblog.net/noticias/harry-potter-da-hbo-foi-feito-sem-um-pingo-de-ia-diz-diretor/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "064e6b38e190",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-15T13:34:10Z",
-   "source": "tecnoblog",
-   "summary": "Integração permite consultar gastos e investimentos pelo ChatGPT, Claude e Grok, mas não autoriza pagamentos ou transferências. Depois do Nubank, BTG Pactual também libera acesso de agentes",
-   "title": "Depois do Nubank, BTG Pactual também libera acesso de agentes",
-   "url": "https://tecnoblog.net/noticias/depois-do-nubank-btg-pactual-tambem-libera-acesso-de-agentes-de-ia/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "584cec821f9b",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-15T13:30:00Z",
-   "source": "heise-ki",
-   "summary": "Robert Heinrich vom Digitalministerium sieht große Chancen für Gesundheits-KI. Er fordert besser nutzbare Daten und mehr Rechenleistung.",
-   "title": "Digital Health: Digitalministerium will „Gesundheits-KI Made in Germany“",
-   "url": "https://www.heise.de/news/Digital-Health-Digitalministerium-will-Gesundheits-KI-Made-in-Germany-11561437.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "a1e9a8bf87ba",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-15T13:29:00Z",
-   "source": "heise-ki",
-   "summary": "Forscher der ETH Zürich haben einem Radlader beigebracht, selbstständig auf zwei Rädern zu fahren. Das war mithilfe von Reinforcement Learning möglich.",
-   "title": "Radlader fährt auf zwei Rädern: Wie KI einem Baufahrzeug Tricks beibringt",
-   "url": "https://www.heise.de/news/Radlader-faehrt-auf-zwei-Reifen-Wie-KI-einem-Baufahrzeug-Tricks-beibringt-11561644.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "d8b13a3f8c4d",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-15T13:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Making the web agent-native with WebMCP",
-   "url": "https://vercel.com/blog/making-the-web-agent-native-with-webmcp"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "8c61de277469",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-15T12:54:34Z",
-   "source": "producthunt-ai",
-   "summary": "Crawl a whole website into Markdown with one API call Discussion | Link",
-   "title": "Geekflare Crawl API",
-   "url": "https://www.producthunt.com/products/geekflare-api"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "fe7140b10589",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-15T12:45:46Z",
-   "source": "tecnoblog",
-   "summary": "Novo recurso Skydive move o cursor, clica e digita a partir de comandos de voz ou texto. Ferramenta já está disponível no Brasil para assinantes Pro. ChatGPT agora pode controlar o Mac por voz ou texto",
-   "title": "ChatGPT agora pode controlar o Mac por voz ou texto",
-   "url": "https://tecnoblog.net/noticias/chatgpt-agora-pode-controlar-o-mac-por-voz-ou-texto/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "f0e63960504a",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T12:41:58Z",
-   "source": "techcrunch-ai",
-   "summary": "CMA said that Meta has to allow rival agents on WhatsApp while its investigation continues.",
-   "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
-   "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "f99c7d106043",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T12:24:20Z",
-   "source": "techcrunch-ai",
-   "summary": "The company says users can simply describe the widget to Claude, and it'll put one together for you.",
-   "title": "Claude now lets you create widgets on iOS and Android",
-   "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "971b72ee82a0",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-15T12:00:00Z",
-   "source": "numerama",
-   "summary": "OpenAI affirme que l’un de ses modèles a démontré la conjecture de Beal, formulée en 1993 par un banquier américain passionné de maths. Si elle est correcte, la preuve de l’IA offrirait aussi une nouvelle démonstration du dernier théorème de Fermat.",
-   "title": "Un milliardaire texan a promis un million de dollars à qui résoudrait son problème de maths : devinez qui y est parvenu",
-   "url": "https://www.numerama.com/tech/2401977-un-milliardaire-texan-a-promis-un-million-de-dollars-a-qui-resoudrait-son-probleme-de-maths-devinez-qui-y-est-parvenu.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "2a0842e0289c",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T12:00:00Z",
-   "source": "verge-ai",
-   "summary": "Last year, there was far more discussion about how generative AI could transform Hollywood than there were actual films or series created with the technology. But in 2026, a number of different studios and tech companies released projects that showcased what present-day AI is capable of onscreen. Though many of them were reminders of how […]",
-   "title": "In 2026, AI entertainment was still too sloppy for its own good",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1049455/2026-ai-films-movies-david-fincher-interpositive-ash-koosha-darren-aronofsky"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "066e08df883f",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T12:00:00Z",
-   "source": "techcrunch-ai",
-   "summary": "Neuralwatt has built software that it says can let today's data centers handle twice as much inference without needing additional power.",
-   "title": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
-   "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "a895f835228a",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-15T11:45:00Z",
-   "source": "numerama",
-   "summary": "Dans un billet publié le 14 décembre 2026, OpenAI affirme que les humains doivent continuer à comprendre les progrès de l'IA, quitte à les ralentir. L'entreprise assure ne pas vouloir de modèles qui concevraient seuls leurs successeurs.",
-   "title": "En quête d’un « avenir compréhensible », OpenAI prend ses distances avec l’« auto-amélioration récursive » de l’IA et s’interroge sur l’avenir des chercheurs",
-   "url": "https://www.numerama.com/tech/2401927-en-quete-dun-avenir-comprehensible-openai-prend-ses-distances-avec-l-auto-amelioration-recursive-de-lia-et-sinterroge-sur-lavenir-des-chercheurs.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "e0b064630d9e",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-15T11:42:00Z",
-   "source": "heise-ki",
-   "summary": "Jeder Vierte wechselte 2026 sein CMS – die Hälfte davon weg von WordPress. Und 92 Prozent setzen inzwischen KI ein.",
-   "title": "State of CMS: WordPress verliert, stirbt aber nicht",
-   "url": "https://www.heise.de/news/State-of-CMS-WordPress-verliert-stirbt-aber-nicht-11560969.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "f716d825e1cb",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-15T11:30:59Z",
-   "source": "verge-ai",
-   "summary": "Custom camera firmware has exploded in popularity with the advent of accessible AI coding tools, but Fujifilm is dissuading photographers from jumping on the trend. In a statement released on Monday, Fujifilm warns that users who modify specifications or install anything other than \"Genuine Software\" on its digital cameras may \"cause damage\" to the device […]",
-   "title": "Fujifilm issues warning as vibe-coded firmware goes viral",
-   "url": "https://www.theverge.com/gadgets/1056214/fujifilm-warning-vibe-code-camera-software"
   }
  ]
 }
