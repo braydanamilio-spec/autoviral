@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T10:48:51Z",
+ "updated": "2026-12-22T11:19:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23984,7 +23984,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "Dán gì vào chatbot AI? Chat đi đâu và danh sách 5 mục",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d0ef9f7862a46a7f",
    "pipe": {
     "voiced": [],
@@ -24009,7 +24009,7 @@
     "fails": 1,
     "updated": "2026-12-22T01:49:26Z"
    },
-   "updated": "2026-12-22T01:49:26Z",
+   "updated": "2026-12-22T11:19:26Z",
    "qc": {
     "draft": {
      "total": 61.4,
@@ -24017,8 +24017,31 @@
      "pacing": 4.88,
      "run_id": "50942766235",
      "updated": "2026-12-22T01:45:14Z"
+    },
+    "post": {
+     "score": 94.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.95,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.835,
+      "pacing": 0.88
+     }
     }
-   }
+   },
+   "run_id": 51038674411,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51038674411",
+   "voiced_sha": "d0ef9f7862a46a7f",
+   "voiced_at": "2026-12-22T11:19:26Z"
   },
   {
    "id": "ai-privacy-checklist.en",
