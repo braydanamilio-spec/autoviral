@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:21:18Z",
+ "updated": "2026-12-22T01:24:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23403,7 +23403,7 @@
     "updated": "2026-12-22T01:02:20Z",
     "stored": true
    },
-   "updated": "2026-12-22T01:02:20Z",
+   "updated": "2026-12-22T01:24:12Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -23436,7 +23436,17 @@
    "voiced_at": "2026-12-22T01:02:20Z",
    "run_id": "50936069817",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50936069817",
-   "artifact": "long-local-llm-intro-en"
+   "artifact": "long-local-llm-intro-en",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/local-llm-intro.en",
+    "url": "/guides/running-an-ai-model-on-your-own-computer/",
+    "words": 1818,
+    "links_ok": 4,
+    "links_dropped": 4,
+    "example": false,
+    "updated": "2026-12-22T01:24:12Z"
+   }
   },
   {
    "id": "local-llm-intro.pt-BR",
