@@ -1,0 +1,83 @@
+{
+ "id": "ai-bias-basics.pt-BR",
+ "slug": "ai-bias-basics",
+ "lang": "pt-BR",
+ "site_lang": "pt",
+ "created": "2026-12-23T11:43:14Z",
+ "social": {},
+ "url_slug": "por-que-a-ia-responde-diferente-em-cada",
+ "article_id": "video-ai-bias-basics",
+ "post_url": "/pt/guides/por-que-a-ia-responde-diferente-em-cada/",
+ "run_id": 51315130078,
+ "qc": {
+  "post": {
+   "score": 92.5,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2052,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "ok": true,
+   "status": 200,
+   "final": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+   "title": "AI Risks and Trustworthiness - AIRC",
+   "verified": "2026-12-23"
+  },
+  {
+   "url": "https://arxiv.org/abs/2311.14096",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2311.14096",
+   "title": "[2311.14096] Cultural Bias and Cultural Alignment of Large Language Models",
+   "verified": "2026-12-23"
+  },
+  {
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-23",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2305.15425",
+   "title": "[2305.15425] Language Model Tokenizers Introduce Unfairness Between Languages",
+   "verified": "2026-12-23"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.14165",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2005.14165",
+   "title": "[2005.14165] Language Models are Few-Shot Learners",
+   "verified": "2026-12-23"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-23T11:43:14Z",
+   "state": "draft_post",
+   "note": "built from run 51315130078"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-23T11:43:14Z"
+}

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T11:42:41Z",
+ "updated": "2026-12-23T11:43:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27122,7 +27122,7 @@
     "fails": 0,
     "updated": "2026-12-23T02:21:48Z"
    },
-   "updated": "2026-12-23T11:42:41Z",
+   "updated": "2026-12-23T11:43:14Z",
    "qc": {
     "draft": {
      "total": 63.0,
@@ -27154,7 +27154,17 @@
    "run_id": 51315130078,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51315130078",
    "voiced_sha": "04ecc1c322485656",
-   "voiced_at": "2026-12-23T11:42:41Z"
+   "voiced_at": "2026-12-23T11:42:41Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-bias-basics.pt-BR",
+    "url": "/pt/guides/por-que-a-ia-responde-diferente-em-cada/",
+    "words": 2052,
+    "links_ok": 4,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-23T11:43:14Z"
+   }
   }
  ]
 }
