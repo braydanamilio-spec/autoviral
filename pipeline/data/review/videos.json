@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:27:46Z",
+ "updated": "2026-12-23T02:27:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25580,22 +25580,41 @@
    "lang": "es",
    "kind": "short",
    "title": "Resume un PDF con IA sin perder datos",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "7aa1fef1a4cb92ce",
-   "run_id": "51089081251",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089081251",
+   "run_id": "51226333224",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51226333224",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-22T15:04:27Z",
-   "updated": "2026-12-23T02:16:08Z",
+   "updated": "2026-12-23T02:27:49Z",
    "qc": {
     "pre": {
      "score": 92.3,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.958,
+      "pacing": 0.728
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51226333224,
     "since": "2026-12-23T02:16:08Z",
@@ -25607,12 +25626,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "7aa1fef1a4cb92ce",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:16:08Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.4
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:27:48Z",
+    "updated": "2026-12-23T02:27:49Z"
+   },
+   "voiced_sha": "7aa1fef1a4cb92ce",
+   "voiced_at": "2026-12-23T02:27:49Z"
   },
   {
    "id": "ai-small-business.hi.v3",
