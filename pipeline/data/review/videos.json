@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T10:54:30Z",
+ "updated": "2026-12-23T10:54:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12116,7 +12116,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50173684976",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-14T08:40:31Z",
-   "updated": "2026-12-23T01:46:39Z",
+   "updated": "2026-12-23T10:54:32Z",
    "qc": {
     "pre": {
      "score": 94.8,
@@ -12144,7 +12144,14 @@
     }
    },
    "voiced_sha": "9e32854749680a2d",
-   "voiced_at": "2026-12-17T22:43:28Z"
+   "voiced_at": "2026-12-17T22:43:28Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-23T10:54:32Z",
+    "publish_at": "2026-12-26T23:30:00Z",
+    "fb_publish_at": "2026-12-26T22:00:00-03:00"
+   }
   },
   {
    "id": "ai-privacy-checklist.de.v3",
