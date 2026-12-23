@@ -45,12 +45,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.08,
+    "fresh": 0.0,
     "heat": 1.0,
     "trust": 0.95
    },
    "published": "2026-12-21T06:00:00Z",
-   "score": 76,
+   "score": 74,
    "sources": [
     "https://openai.com/index/gpt-ada-physics",
     "https://openai.com/index/gpt-ada-physics/",
@@ -67,43 +67,6 @@
    ],
    "type": "news",
    "url": "https://openai.com/index/gpt-ada-physics"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 375,
-   "id": "s-a1fa4feb96",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.96,
-    "trust": 0.6
-   },
-   "published": "2026-12-23T13:19:20Z",
-   "score": 76,
-   "sources": [
-    "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-   ],
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
   },
   {
    "channels": [
@@ -255,6 +218,43 @@
     "ja"
    ],
    "draftable": false,
+   "hn_points": 375,
+   "id": "s-a1fa4feb96",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.67,
+    "heat": 0.96,
+    "trust": 0.6
+   },
+   "published": "2026-12-23T13:19:20Z",
+   "score": 72,
+   "sources": [
+    "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+   ],
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
    "hn_points": 1350,
    "id": "s-1dbe473a80",
    "orgs": [
@@ -262,12 +262,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.58,
+    "fresh": 0.5,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-23T08:07:08Z",
-   "score": 71,
+   "score": 69,
    "sources": [
     "https://news.ycombinator.com/item?id=51019938"
    ],
@@ -292,6 +292,80 @@
     "ja"
    ],
    "draftable": false,
+   "hn_points": 75,
+   "id": "s-3ac06279d1",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.83,
+    "heat": 0.71,
+    "trust": 0.6
+   },
+   "published": "2026-12-23T19:56:25Z",
+   "score": 69,
+   "sources": [
+    "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+   ],
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "topics": [
+    "agents"
+   ],
+   "type": "community",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 50,
+   "id": "s-ed787b9694",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.92,
+    "heat": 0.65,
+    "trust": 0.6
+   },
+   "published": "2026-12-23T20:58:30Z",
+   "score": 69,
+   "sources": [
+    "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+   ],
+   "title": "Anthropic's \"shadow company\" of AI agents",
+   "topics": [
+    "agents"
+   ],
+   "type": "community",
+   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
    "hn_points": 325,
    "id": "s-b25022c876",
    "orgs": [
@@ -299,12 +373,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.42,
+    "fresh": 0.33,
     "heat": 0.94,
     "trust": 0.6
    },
    "published": "2026-12-22T22:02:33Z",
-   "score": 71,
+   "score": 68,
    "sources": [
     "https://mistral.ai/pricing/"
    ],
@@ -329,19 +403,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 125,
+   "hn_points": 175,
    "id": "s-82987d83eb",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.75,
-    "heat": 0.81,
+    "fresh": 0.58,
+    "heat": 0.85,
     "trust": 0.6
    },
    "published": "2026-12-23T11:29:39Z",
-   "score": 70,
+   "score": 67,
    "sources": [
     "https://news.ycombinator.com/item?id=51021542"
    ],
@@ -402,154 +476,6 @@
     "hi",
     "ja"
    ],
-   "draftable": false,
-   "hn_points": 125,
-   "id": "s-f73cadd1f1",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.58,
-    "heat": 0.81,
-    "trust": 0.6
-   },
-   "published": "2026-12-23T06:40:37Z",
-   "score": 66,
-   "sources": [
-    "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
-   ],
-   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-   "topics": [
-    "agents"
-   ],
-   "type": "community",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 600,
-   "id": "s-817f3317d1",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-22T17:21:32Z",
-   "score": 65,
-   "sources": [
-    "https://claude.com/changelog/claude-opus-5-6-data-retention"
-   ],
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 30,
-   "id": "s-af21fd9b94",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.58,
-    "trust": 0.6
-   },
-   "published": "2026-12-23T14:08:29Z",
-   "score": 65,
-   "sources": [
-    "https://compilecad.com/claude-3d-builds"
-   ],
-   "title": "What Claude 3D Builds produces",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://compilecad.com/claude-3d-builds"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 425,
-   "id": "s-bc5ac5f251",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 0.99,
-    "trust": 0.6
-   },
-   "published": "2026-12-22T19:47:35Z",
-   "score": 65,
-   "sources": [
-    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
-   ],
-   "title": "Google got Gemini back to the frontier",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
    "draftable": true,
    "hn_points": 650,
    "id": "s-50a40c75ee",
@@ -589,31 +515,103 @@
     "hi",
     "ja"
    ],
-   "draftable": true,
-   "hn_points": 325,
-   "id": "s-46a107ca09",
+   "draftable": false,
+   "hn_points": 10,
+   "id": "s-cba8da7caf",
    "orgs": [
-    "google",
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.0,
-    "heat": 0.95,
-    "trust": 0.93
+    "fresh": 0.92,
+    "heat": 0.39,
+    "trust": 0.6
    },
-   "published": "2026-12-16T20:03:38Z",
+   "published": "2026-12-23T20:23:53Z",
    "score": 62,
    "sources": [
-    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    "https://news.ycombinator.com/item?id=51028412"
    ],
-   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "title": "Tell HN: You can't use Claude to improve your SaaS security",
    "topics": [
     "models"
    ],
-   "type": "news",
-   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+   "type": "community",
+   "url": "https://news.ycombinator.com/item?id=51028412"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 125,
+   "id": "s-f73cadd1f1",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.42,
+    "heat": 0.81,
+    "trust": 0.6
+   },
+   "published": "2026-12-23T06:40:37Z",
+   "score": 62,
+   "sources": [
+    "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+   ],
+   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+   "topics": [
+    "agents"
+   ],
+   "type": "community",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 30,
+   "id": "s-af21fd9b94",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.67,
+    "heat": 0.58,
+    "trust": 0.6
+   },
+   "published": "2026-12-23T14:08:29Z",
+   "score": 61,
+   "sources": [
+    "https://compilecad.com/claude-3d-builds"
+   ],
+   "title": "What Claude 3D Builds produces",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://compilecad.com/claude-3d-builds"
   },
   {
    "channels": [
@@ -636,12 +634,12 @@
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.92,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.6
    },
    "published": "2026-12-23T15:13:22Z",
-   "score": 57,
+   "score": 51,
    "sources": [
     "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
    ],
@@ -667,84 +665,7 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-b175221c2e",
-   "orgs": [
-    "technologyreview"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-23T17:00:00Z",
-   "score": 53,
-   "sources": [
-    "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
-   ],
-   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-   "topics": [
-    "agents",
-    "media",
-    "local"
-   ],
-   "type": "news",
-   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-9148e31342",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.42,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-22T23:28:45Z",
-   "score": 52,
-   "sources": [
-    "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-   ],
-   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-9160d05c2d",
+   "id": "s-921e8d3603",
    "orgs": [
     "aws"
    ],
@@ -754,17 +675,69 @@
     "heat": 0.0,
     "trust": 0.65
    },
-   "published": "2026-12-23T16:21:50Z",
+   "published": "2026-12-23T21:52:19Z",
    "score": 51,
    "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+    "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
    ],
-   "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
+   "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
    "topics": [
     "agents"
    ],
    "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+   "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
+  },
+  {
+   "channels": [],
+   "draftable": false,
+   "hn_points": 10,
+   "id": "s-05de8e1071",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.0,
+    "fresh": 0.92,
+    "heat": 0.39,
+    "trust": 0.6
+   },
+   "published": "2026-12-23T20:32:09Z",
+   "score": 47,
+   "sources": [
+    "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
+   ],
+   "title": "UK Judiciary Shares AI Prompts for Litigants in Person",
+   "topics": [
+    "learn"
+   ],
+   "type": "community",
+   "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
+  },
+  {
+   "channels": [],
+   "draftable": false,
+   "hn_points": 50,
+   "id": "s-c0efd3bb69",
+   "orgs": [
+    "hackernews",
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.17,
+    "fresh": 0.17,
+    "heat": 0.63,
+    "trust": 0.95
+   },
+   "published": "2026-12-22T12:00:00Z",
+   "score": 45,
+   "sources": [
+    "https://openai.com/index/openai-safety-cases-update",
+    "https://openai.com/index/openai-safety-cases-update/"
+   ],
+   "title": "An update on OpenAI’s approach to safety cases",
+   "topics": [],
+   "type": "news",
+   "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
    "channels": [
@@ -778,12 +751,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-23T14:28:06Z",
-   "score": 47,
+   "score": 43,
    "sources": [
     "https://tecnoblog.net/noticias/claude-copia-chatgpt-e-agora-salva-senhas-de-sites/"
    ],
@@ -793,61 +766,6 @@
    ],
    "type": "news",
    "url": "https://tecnoblog.net/noticias/claude-copia-chatgpt-e-agora-salva-senhas-de-sites/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 50,
-   "id": "s-c0efd3bb69",
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "parts": {
-    "fit": 0.17,
-    "fresh": 0.25,
-    "heat": 0.63,
-    "trust": 0.95
-   },
-   "published": "2026-12-22T12:00:00Z",
-   "score": 47,
-   "sources": [
-    "https://openai.com/index/openai-safety-cases-update",
-    "https://openai.com/index/openai-safety-cases-update/"
-   ],
-   "title": "An update on OpenAI’s approach to safety cases",
-   "topics": [],
-   "type": "news",
-   "url": "https://openai.com/index/openai-safety-cases-update"
-  },
-  {
-   "channels": [
-    "de"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-e28bc31bff",
-   "orgs": [
-    "heise"
-   ],
-   "parts": {
-    "fit": 0.58,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-23T16:50:00Z",
-   "score": 44,
-   "sources": [
-    "https://www.heise.de/news/Klage-gescheitert-KI-Assistenten-duerfen-keine-Behoerdenantraege-stellen-11571021.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-   ],
-   "title": "Klage gescheitert: KI-Assistenten dürfen keine Behördenanträge stellen",
-   "topics": [
-    "agents",
-    "rag"
-   ],
-   "type": "news",
-   "url": "https://www.heise.de/news/Klage-gescheitert-KI-Assistenten-duerfen-keine-Behoerdenantraege-stellen-11571021.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
    "channels": [

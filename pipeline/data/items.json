@@ -2,6 +2,204 @@
  "items": [
   {
    "category": "media",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "6dee6f47b6af",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-23T22:19:38Z",
+   "source": "techcrunch-ai",
+   "summary": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+   "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+   "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "e59e3d4bb3b8",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-23T21:52:19Z",
+   "source": "aws-ml",
+   "summary": "A recap of the inaugural Seattle AWS Quick User Group meetup, where more than 120 attendees learned and built with agentic AI using AWS Quick, including a personal \"second brain\" that runs on your calendar and email and an app built and published in a single session.",
+   "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "3eea417b6061",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-23T21:33:33Z",
+   "source": "tecnoblog",
+   "summary": "Soundbar LG S40T com potência de 300W RS, modos Jogo e Cinema e inteligência artificial integrada está com 34% OFF no Mercado Livre Custo-benefício: Soundbar LG de 300 W com IA tem melhor preço no Meli",
+   "title": "Custo-benefício: Soundbar LG de 300 W com IA tem melhor preço no Meli",
+   "url": "https://tecnoblog.net/achados/custo-beneficio-soundbar-lg-de-300-w-com-ia-tem-melhor-preco-no-meli/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "hn": {
+    "comments": 25,
+    "id": 51028795,
+    "points": 50
+   },
+   "id": "04bdf42f637e",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T20:58:30Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic's \"shadow company\" of AI agents",
+   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "hn": {
+    "comments": 0,
+    "id": 51028508,
+    "points": 10
+   },
+   "id": "1440fa9d88fc",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T20:32:09Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "UK Judiciary Shares AI Prompts for Litigants in Person",
+   "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "hn": {
+    "comments": 0,
+    "id": 51028412,
+    "points": 10
+   },
+   "id": "8c48bc908fc2",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T20:23:53Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Tell HN: You can't use Claude to improve your SaaS security",
+   "url": "https://news.ycombinator.com/item?id=51028412"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "02500cdc88a8",
+   "lang": "en",
+   "org": "cloudflare",
+   "published": "2026-12-23T20:11:04Z",
+   "source": "cloudflare",
+   "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+   "url": "https://blog.cloudflare.com/tepd-disaggregation/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "hn": {
+    "comments": 25,
+    "id": 51028083,
+    "points": 75
+   },
+   "id": "91f48fc9d510",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T19:56:25Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "hn": {
+    "comments": 100,
+    "id": 51027707,
+    "points": 225
+   },
+   "id": "285a7f0daf0a",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T19:26:21Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "url": "https://news.ycombinator.com/item?id=51027707"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "410f1abbdcd6",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-23T18:51:10Z",
+   "source": "techcrunch-ai",
+   "summary": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "b7118e90174a",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-23T18:36:35Z",
+   "source": "tecnoblog",
+   "summary": "Ferramenta usa IA para cruzar o perfil acadêmico de pesquisadores com chamadas de financiamento. Governo lança plataforma gratuita para encontrar editais de pesquisa",
+   "title": "Governo lança plataforma gratuita para encontrar editais de pesquisa",
+   "url": "https://tecnoblog.net/noticias/governo-lanca-plataforma-gratuita-para-encontrar-editais-de-pesquisa/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "4d5faa956d59",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-23T18:30:32Z",
+   "source": "ars-ai",
+   "summary": "Without good prompts, AI writes too many words too quickly.",
+   "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+   "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "23dac93298fc",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-23T17:56:29Z",
+   "source": "tecnoblog",
+   "summary": "Pedido de patente descreve controle capaz de enviar comandos ao console antes de o jogador terminar de apertar um botão. Ideia seria reduzir o tempo de resposta. Sony pode usar IA para antecipar comandos no PlayStation",
+   "title": "Sony pode usar IA para antecipar comandos no PlayStation",
+   "url": "https://tecnoblog.net/noticias/sony-pode-usar-ia-para-antecipar-comandos-no-playstation/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "hn": {
+    "comments": 125,
+    "id": 51026332,
+    "points": 275
+   },
+   "id": "f8929be2240e",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T17:46:50Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+  },
+  {
+   "category": "media",
    "first_seen": "2026-12-23T17:48:13Z",
    "id": "0cc78ac8586c",
    "lang": "en",
@@ -18,7 +216,7 @@
    "hn": {
     "comments": 0,
     "id": 51025904,
-    "points": 0
+    "points": 75
    },
    "id": "445778499a86",
    "lang": "en",
@@ -223,9 +421,9 @@
    "category": "community",
    "first_seen": "2026-12-23T17:48:13Z",
    "hn": {
-    "comments": 50,
+    "comments": 75,
     "id": 51022963,
-    "points": 200
+    "points": 275
    },
    "id": "c21888923342",
    "lang": "en",
@@ -348,7 +546,7 @@
    "hn": {
     "comments": 100,
     "id": 51021542,
-    "points": 125
+    "points": 175
    },
    "id": "6f3f11132fc5",
    "lang": "en",
@@ -3221,6 +3419,18 @@
    "summary": "",
    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
    "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-23T22:45:37Z",
+   "id": "fa4984cefbb1",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-22T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Seedance 2.6 Flash now available on AI Gateway",
+   "url": "https://vercel.com/changelog/seedance-2-6-flash-now-available-on-ai-gateway"
   },
   {
    "category": "research",
@@ -10589,482 +10799,6 @@
    "summary": "",
    "title": "Show HN: I'm 80 and built a wisdom playground with AI",
    "url": "https://wisdomtable.ai/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "79130412840b",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-16T22:29:46Z",
-   "source": "openai-python",
-   "summary": "3.72.0 (2026-12-16) Features api: expose agent session outcome status ( #4426 ) ( 43ed97a ) api: support agent session outcome commands and events ( #4435 ) ( 5a4c302 )",
-   "title": "v3.72.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "1e8e4acf3593",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-16T22:02:53Z",
-   "source": "producthunt-ai",
-   "summary": "RL environments that train AI on 3D CAD and real physics Discussion | Link",
-   "title": "Habit Spatial",
-   "url": "https://www.producthunt.com/products/rtrvr-ai"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "444bb05016b7",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-16T22:01:11Z",
-   "source": "techcrunch-ai",
-   "summary": "Google's first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says.",
-   "title": "Google launches Titanium, its first dedicated frontier cyber model",
-   "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T15:35:00Z",
-   "id": "bdfc51d37565",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-16T21:56:57Z",
-   "source": "producthunt-ai",
-   "summary": "Easily create and edit realistic 3D simulation environments Discussion | Link",
-   "title": "Infinomni",
-   "url": "https://www.producthunt.com/products/infinomni"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "f75aeeb9df19",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-16T21:50:44Z",
-   "source": "google-research",
-   "summary": "Earth AI",
-   "title": "Building planetary resilience against disease outbreaks",
-   "url": "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "e6673a02cdfc",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-16T21:45:31Z",
-   "source": "tecnoblog",
-   "summary": "Guia reúne os melhores aparelhos de ar-condicionado smart com Wi-Fi nativo e recursos de IA em 2026; modelos têm controle remoto e rotinas no app Ar-condicionado inteligente: 10 modelos com Wi-Fi, IA e controle por aplicativo",
-   "title": "Ar-condicionado inteligente: 10 modelos com Wi-Fi, IA e controle por aplicativo",
-   "url": "https://tecnoblog.net/guias/melhor-ar-condicionado-inteligente/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "e6094ba521d5",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Agent Development Kit (ADK) for Java 2.0 brings graph-based workflow orchestration to Java with a fluent builder DSL, strongly typed function and tool nodes, ClassifierNode routing, declarative retries, and human-in-the-loop pause and resume. Alongside workflow graphs, the release builds on recent enterprise additions including Spring AI and Spring Boot integration that works both ways (use Spring",
-   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
-   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "d660137b659e",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datase",
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "1ffeeaa2e60d",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-16T21:35:00Z",
-   "source": "heise-ki",
-   "summary": "Google hat Kindern ungefragt KI zugeschoben, bei der Suchmaschine und dem Chatbot Gemini. Das setzt die bislang höchste US-Strafe nach Kinderdatenschutz.",
-   "title": "Kindern KI aufgezwungen: Google zahlt 1 Milliarde US-Dollar Strafe",
-   "url": "https://www.heise.de/news/Kindern-KI-aufgezwungen-Google-zahlt-1-Milliarde-US-Dollar-Strafe-11563762.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "d9729d79376c",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-16T21:24:56Z",
-   "source": "github-changelog",
-   "summary": "You can now manage access and assign GitHub Copilot seats to larger groups without splitting them across multiple enterprise teams. On GitHub Enterprise Cloud, the default limit has tripled from 5,00… The post Enterprise teams now support up to 15,000 members appeared first on The GitHub Blog .",
-   "title": "Enterprise teams now support up to 15,000 members",
-   "url": "https://blog.github.com/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "2d8b00eeb8ef",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-16T21:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Agent Plugins 1.1 brings portable hooks to agents",
-   "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "d3a91603c85c",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-16T20:50:00Z",
-   "source": "ollama",
-   "summary": "What's Changed docs: add 5 additional errors and improve context by @anra8571 in #20368 mlxrunner: stage Qwen4 and 3.8 flash next PLE rows from host files off the MLX thread by @dhiltgen in #20343 docs: add missing fields to ChatStreamEvent in openapi.yaml by @ltianyi992 in #16218 docs: adding Teams documentation by @anra8571 in #20395 docs: adding Audio capability page by @anra8571 in #20369 mlxr",
-   "title": "v0.40.23",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc3"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "ccaf1420bad9",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-16T20:48:54Z",
-   "source": "techcrunch-ai",
-   "summary": "Four state attorneys general are invoking longstanding negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation.",
-   "title": "State AGs say they don’t need new laws to rein in frontier AI",
-   "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "048af6dd617c",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-16T20:40:00Z",
-   "source": "techcrunch-ai",
-   "summary": "Our updated timeline of what's occurred since Nvidia co-founder and CEO Jensen Huang's resignation and reinstatement.",
-   "title": "The unfolding Jensen Huang scandal: a timeline",
-   "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "ff907019e3ec",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-16T20:38:07Z",
-   "source": "techcrunch-ai",
-   "summary": "The upgrade will let wearers access Muse's connected apps and services, continue conversations across devices, and use a custom wake word.",
-   "title": "Muse arrives on Meta AI glasses in the US",
-   "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "f96a7ed4be42",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-16T20:36:31Z",
-   "source": "aws-ml",
-   "summary": "Connect the Listen Labs MCP server to AWS Quick to run customer research from goal to findings in one conversation. This post walks through designing and launching an AI-moderated concept test with a human approval step, turning finished interviews into a findings brief, and saving the process as a reusable Skill.",
-   "title": "Build agentic customer research workflows with AWS Quick and Listen Labs",
-   "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "6e869d6e745b",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-16T20:31:46Z",
-   "source": "ollama",
-   "summary": "Loading weights can retain the same data in the filesystem cache and in MLX buffers. Near capacity, the extra copy can drive macOS into memory compression before inference starts. Use the Metal working-set limit and host memory headroom to select aligned uncached reads for large weight blobs. Use buffered reads when the estimated budget can cover both copies.",
-   "title": "v0.40.23-rc4: mlxrunner: bypass the file cache for near-capacity Metal loads (#20593)",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc4"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "hn": {
-    "comments": 0,
-    "id": 50925606,
-    "points": 10
-   },
-   "id": "b0ba6297c34e",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T20:28:57Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "You have to be disagreeable to use AI well",
-   "url": "https://www.seangoedecke.com/you-have-to-be-disagreeable-to-use-ai-well/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "hn": {
-    "comments": 0,
-    "id": 50925475,
-    "points": 10
-   },
-   "id": "2e5997676d96",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T20:19:19Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Evaluating AI agents on open-ended computer architecture design",
-   "url": "https://arxiv.org/abs/2612.21142"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "hn": {
-    "comments": 125,
-    "id": 50925298,
-    "points": 325
-   },
-   "id": "58e8b33f7035",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T20:07:25Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Gemini Live 1 and Gemini Live Duplex 1",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "20aa581d04c7",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-16T20:03:38Z",
-   "source": "deepmind",
-   "summary": "",
-   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "d3698e58ac17",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-16T19:53:32Z",
-   "source": "aws-ml",
-   "summary": "Sevii built an Autonomous Defense and Remediation (ADR) platform on AWS, using Amazon Bedrock to power autonomous Cyber Warrior agents that hunt, investigate, and remediate threats at machine speed. This post explores Sevii's AWS architecture, a customer deployment, and the security controls to consider when evaluating autonomous remediation.",
-   "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "9ee09eb7e1ca",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-16T19:53:14Z",
-   "source": "tecnoblog",
-   "summary": "Publicidade chega aos resumos de IA e ao Modo IA da Busca, com links patrocinados e produtos do Shopping integrados às respostas. Google começa a exibir anúncios nos resumos de IA no Brasil",
-   "title": "Google começa a exibir anúncios nos resumos de IA no Brasil",
-   "url": "https://tecnoblog.net/noticias/google-comeca-a-exibir-anuncios-nos-resumos-de-ia-no-brasil/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "2ae78edce3d2",
-   "lang": "en",
-   "org": "anthropic",
-   "published": "2026-12-16T19:45:09Z",
-   "source": "claude-code",
-   "summary": "What's changed Bug fixes and reliability improvements",
-   "title": "v2.1.350",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "beaa16f5eb15",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-16T19:42:21Z",
-   "source": "github-changelog",
-   "summary": "You can now use the GitHub REST API to assign up to 25 GitHub code scanning alerts from the same repository to a single agentic autofix session. This lets you automate the same workflow as selecting… The post Assign code scanning alerts to agentic autofix via REST API appeared first on The GitHub Blog .",
-   "title": "Assign code scanning alerts to agentic autofix via REST API",
-   "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "hn": {
-    "comments": 100,
-    "id": 50924467,
-    "points": 150
-   },
-   "id": "5acfc3147394",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T19:15:05Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
-   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "4688d5cd3d04",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-16T19:14:02Z",
-   "source": "tecnoblog",
-   "summary": "Conversa em tempo real permite fazer pedidos ao agente de IA enquanto ele executa tarefas em segundo plano. Liberação é gradual e deve ser concluída nesta quinta-feira (17). Meta libera modo de voz do Muse para brasileiros",
-   "title": "Meta libera modo de voz do Muse para brasileiros",
-   "url": "https://tecnoblog.net/noticias/meta-libera-modo-de-voz-do-muse-para-brasileiros/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "c23e5c02af16",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-16T19:13:34Z",
-   "source": "techcrunch-ai",
-   "summary": "Cyera, which sells a software platform designed to help companies monitor and approve agent behavior, is now valued at $20 billion.",
-   "title": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
-   "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "1945ab23214b",
-   "lang": "en",
-   "org": "meta",
-   "published": "2026-12-16T18:50:09Z",
-   "source": "pytorch",
-   "summary": "If you tune performance in SGLang, TensorRT-LLM, or vLLM, you’ve probably seen a profiler trace full of kernels with no hint of which PyTorch layer each one came from. This... The post Performant Profiling: Mapping CUDA Graph Kernels to Fully Qualified PyTorch Layer Names appeared first on PyTorch .",
-   "title": "Performant Profiling: Mapping CUDA Graph Kernels to Fully Qualified PyTorch Layer Names",
-   "url": "https://pytorch.org/blog/performant-profiling-mapping-cuda-graph-kernels-to-fully-qualified-pytorch-layer-names/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "bf40c6d50a33",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-16T18:47:34Z",
-   "source": "ars-ai",
-   "summary": "US tech firms found Russian recruiters using their AI and social media tools.",
-   "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
-   "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "da7effb34f2e",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-16T18:30:00Z",
-   "source": "verge-ai",
-   "summary": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name. Meta says you can use it on compatible glasses for things like setting a sale reminder for something you see while you're shopping, asking for […]",
-   "title": "You can talk to Muse on Meta’s AI smart glasses now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "18dffd0549bf",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-16T18:20:59Z",
-   "source": "verge-ai",
-   "summary": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC). On Wednesday, Google VP and General Manager of Education Chris Phillips wrote in a blog post that Google would soon let school administrators \"choose a version of Search that does not have […]",
-   "title": "Google scraps plan to force schools to allow AI summaries to use search",
-   "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "f20050a3854c",
-   "lang": "en",
-   "org": "anthropic",
-   "published": "2026-12-16T18:15:07Z",
-   "source": "claude-code",
-   "summary": "What's changed Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp , and share feedback at https://github.com/anthropics/claude-code/issues Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in /plugin Added a sign-in prompt",
-   "title": "v2.1.349",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "151b87d16b8f",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-16T18:12:52Z",
-   "source": "tecnoblog",
-   "summary": "Gemini Titanium ajudou pesquisadores a identificar mais de 100 falhas desconhecidas em 48 horas, segundo a empresa. Google lança IA de cibersegurança com acesso restrito",
-   "title": "Google lança IA de cibersegurança com acesso restrito",
-   "url": "https://tecnoblog.net/noticias/google-lanca-ia-de-ciberseguranca-com-acesso-restrito/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "2f6f96f09f9c",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-16T18:00:00Z",
-   "source": "techcrunch-ai",
-   "summary": "The maker of the AI coding agent Devin has acquired another startup as it builds out its cybersecurity offerings.",
-   "title": "Cognition acquires Zellic, its second cyber acquisition in as many months",
-   "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T15:18:56Z",
-   "id": "1cb71565d82d",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-16T17:50:12Z",
-   "source": "producthunt-ai",
-   "summary": "A free, open source voice model that sounds very human Discussion | Link",
-   "title": "Caramel-2",
-   "url": "https://www.producthunt.com/products/caramel-2-3"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "64e0c9cfb480",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-16T17:49:10Z",
-   "source": "ars-ai",
-   "summary": "FTC gets Google to cave to parents’ demands on AI search in schools.",
-   "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
-   "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "820a7d2e49c5",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-16T17:48:48Z",
-   "source": "tecnoblog",
-   "summary": "Recurso está em beta para assinantes Pro, Max e Ultra. Widgets que consultam a IA consomem a cota do plano. Claude permite criar widgets personalizados no iPhone e Android",
-   "title": "Claude permite criar widgets personalizados no iPhone e Android",
-   "url": "https://tecnoblog.net/noticias/claude-permite-criar-widgets-personalizados-no-iphone-e-android/"
   }
  ]
 }
