@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:46:14Z",
+ "updated": "2026-12-23T01:46:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25824,13 +25824,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Como saber se imagem ou vídeo é falso: origem primeiro, pixels por último",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "b8831dfa95e9b248",
    "pipe": {
     "voiced": [
      "2026-12-23T01:00:40Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51213983886,
     "since": "2026-12-23T01:00:40Z",
@@ -25846,12 +25846,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.6
+     "draft": 97.6,
+     "post": 96.8
     },
     "fails": 0,
-    "updated": "2026-12-23T01:00:05Z"
+    "updated": "2026-12-23T01:46:18Z",
+    "stored": true
    },
-   "updated": "2026-12-23T01:00:40Z",
+   "updated": "2026-12-23T01:46:18Z",
    "qc": {
     "draft": {
      "total": 66.9,
@@ -25859,8 +25861,32 @@
      "pacing": 7.75,
      "run_id": "51208036766",
      "updated": "2026-12-23T00:58:39Z"
+    },
+    "post": {
+     "score": 96.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.989,
+      "pacing": 0.924
+     }
     }
-   }
+   },
+   "voiced_sha": "b8831dfa95e9b248",
+   "voiced_at": "2026-12-23T01:46:18Z",
+   "run_id": "51213983886",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51213983886",
+   "artifact": "long-deepfake-spotting-pt-BR"
   },
   {
    "id": "deepfake-spotting.de",
