@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T10:55:42Z",
+ "updated": "2026-12-23T11:42:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27097,7 +27097,7 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Por que a IA responde diferente em cada idioma",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "04ecc1c322485656",
    "pipe": {
     "voiced": [],
@@ -27122,7 +27122,7 @@
     "fails": 0,
     "updated": "2026-12-23T02:21:48Z"
    },
-   "updated": "2026-12-23T02:21:48Z",
+   "updated": "2026-12-23T11:42:41Z",
    "qc": {
     "draft": {
      "total": 63.0,
@@ -27130,8 +27130,31 @@
      "pacing": 7.64,
      "run_id": "51221806021",
      "updated": "2026-12-23T02:17:41Z"
+    },
+    "post": {
+     "score": 92.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.999,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.863,
+      "pacing": 0.539
+     }
     }
-   }
+   },
+   "run_id": 51315130078,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51315130078",
+   "voiced_sha": "04ecc1c322485656",
+   "voiced_at": "2026-12-23T11:42:41Z"
   }
  ]
 }
