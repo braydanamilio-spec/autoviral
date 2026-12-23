@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:22:37Z",
+ "updated": "2026-12-23T02:23:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26324,7 +26324,7 @@
    "lang": "de",
    "kind": "long",
    "title": "Gefälschte Bilder und Videos erkennen: erst die Quelle, Pixel zuletzt",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "58289049e277944b",
    "pipe": {
     "voiced": [],
@@ -26349,7 +26349,7 @@
     "fails": 1,
     "updated": "2026-12-23T00:54:20Z"
    },
-   "updated": "2026-12-23T00:54:20Z",
+   "updated": "2026-12-23T02:23:33Z",
    "qc": {
     "draft": {
      "total": 60.7,
@@ -26357,8 +26357,31 @@
      "pacing": 4.21,
      "run_id": "51209021080",
      "updated": "2026-12-23T00:50:01Z"
+    },
+    "post": {
+     "score": 95.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.877,
+      "pacing": 0.909
+     }
     }
-   }
+   },
+   "run_id": 51221879568,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51221879568",
+   "voiced_sha": "58289049e277944b",
+   "voiced_at": "2026-12-23T02:23:33Z"
   },
   {
    "id": "deepfake-spotting.fr",
