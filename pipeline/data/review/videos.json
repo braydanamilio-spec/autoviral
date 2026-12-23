@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:24:16Z",
+ "updated": "2026-12-23T02:24:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26428,7 +26428,7 @@
     "updated": "2026-12-23T01:58:27Z",
     "stored": true
    },
-   "updated": "2026-12-23T01:58:27Z",
+   "updated": "2026-12-23T02:24:50Z",
    "qc": {
     "draft": {
      "total": 67.5,
@@ -26461,7 +26461,17 @@
    "voiced_at": "2026-12-23T01:58:27Z",
    "run_id": "51216905858",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51216905858",
-   "artifact": "long-deepfake-spotting-fr"
+   "artifact": "long-deepfake-spotting-fr",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/deepfake-spotting.fr",
+    "url": "/fr/guides/reperer-les-fausses-images-et-videos-la-source/",
+    "words": 1983,
+    "links_ok": 2,
+    "links_dropped": 5,
+    "example": false,
+    "updated": "2026-12-23T02:24:50Z"
+   }
   },
   {
    "id": "deepfake-spotting.es",
