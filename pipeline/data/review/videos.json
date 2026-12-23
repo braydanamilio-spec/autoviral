@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:43:09Z",
+ "updated": "2026-12-23T00:43:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25793,6 +25793,33 @@
     "alert": false
    },
    "updated": "2026-12-23T00:31:38Z"
+  },
+  {
+   "id": "deepfake-spotting.fr",
+   "slug": "deepfake-spotting",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Repérer les fausses images et vidéos : la source d'abord, les pixels en dernier",
+   "stage": "draft_silent",
+   "script_sha": "8e1b84e4fb67f46f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51211130313,
+    "since": "2026-12-23T00:43:46Z",
+    "sig": "c540838292ee22c1",
+    "sig_parts": {
+     "script": "8e1b84e4fb67f46f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8e1b84e4fb67f46f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T00:43:46Z"
   }
  ]
 }
