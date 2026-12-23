@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:14:32Z",
+ "updated": "2026-12-23T00:15:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2704,7 +2704,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47672653597",
    "artifact": "long-ai-privacy-checklist-ja",
    "drafted_at": "2026-12-06T16:52:27Z",
-   "updated": "2026-12-23T00:14:32Z",
+   "updated": "2026-12-23T00:15:01Z",
    "qc": {
     "pre": {
      "score": 99.5,
@@ -2720,11 +2720,13 @@
     }
    },
    "pipe": {
-    "voiced": [],
-    "state": "draft_ok",
-    "step": "draft",
-    "run": 51204075294,
-    "since": "2026-12-23T00:03:47Z",
+    "voiced": [
+     "2026-12-23T00:15:01Z"
+    ],
+    "state": "voice_running",
+    "step": "voice",
+    "run": 51206089321,
+    "since": "2026-12-23T00:15:01Z",
     "sig": "f77cec19fab43bca",
     "sig_parts": {
      "script": "31343e5e87d17236",
