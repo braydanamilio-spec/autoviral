@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:01:55Z",
+ "updated": "2026-12-23T02:04:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25387,7 +25387,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089047568",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-22T15:04:27Z",
-   "updated": "2026-12-23T01:53:21Z",
+   "updated": "2026-12-23T02:04:05Z",
    "qc": {
     "pre": {
      "score": 92.8,
@@ -25396,7 +25396,7 @@
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 51222664542,
     "since": "2026-12-23T01:53:21Z",
@@ -25408,11 +25408,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "53de810040701e84",
-    "reason": "",
+    "reason": "POST 89.8: pacing: picture static 5.1 s (> 5 s) at t=[28.6]; [visual] 2/29 scenes are mostly empty cards (t=[6.6, 28.5] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half) at t=[6.6, 9.3, 28.5, 32.7, 43.6, 45.0] s; [visual] 3 consecutive scenes share one layout near t=3.8 s: vary the visual type; [visual] OCR does not read the ",
     "alert": false,
     "voiced": [
      "2026-12-23T01:53:21Z"
-    ]
+    ],
+    "fail_kind": "visual",
+    "tries": 0,
+    "scores": {
+     "post": 89.8
+    },
+    "fails": 1,
+    "updated": "2026-12-23T02:04:05Z"
    }
   },
   {
