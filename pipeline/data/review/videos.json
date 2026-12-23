@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:47:57Z",
+ "updated": "2026-12-23T01:53:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25980,13 +25980,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Cómo detectar imágenes y videos falsos: primero la fuente, los píxeles al final",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ed6a9f11e33b72d6",
    "pipe": {
     "voiced": [
      "2026-12-23T01:23:45Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51217900704,
     "since": "2026-12-23T01:23:45Z",
@@ -26002,12 +26002,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.8
+     "draft": 93.8,
+     "post": 95.2
     },
     "fails": 0,
-    "updated": "2026-12-23T01:23:04Z"
+    "updated": "2026-12-23T01:53:03Z",
+    "stored": true
    },
-   "updated": "2026-12-23T01:23:45Z",
+   "updated": "2026-12-23T01:53:03Z",
    "qc": {
     "draft": {
      "total": 64.6,
@@ -26015,8 +26017,32 @@
      "pacing": 7.65,
      "run_id": "51213039594",
      "updated": "2026-12-23T01:22:44Z"
+    },
+    "post": {
+     "score": 95.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.998,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.934,
+      "pacing": 0.917
+     }
     }
-   }
+   },
+   "voiced_sha": "ed6a9f11e33b72d6",
+   "voiced_at": "2026-12-23T01:53:03Z",
+   "run_id": "51217900704",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51217900704",
+   "artifact": "long-deepfake-spotting-es"
   },
   {
    "id": "deepfake-spotting.id",
