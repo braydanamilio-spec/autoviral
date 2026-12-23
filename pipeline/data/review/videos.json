@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:21:39Z",
+ "updated": "2026-12-23T02:21:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25783,22 +25783,41 @@
    "lang": "ja",
    "kind": "short",
    "title": "AIが書いたレビュー、投稿していい？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0837a46f4a5ede7a",
-   "run_id": "51201678287",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201678287",
+   "run_id": "51225363892",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51225363892",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-22T23:53:42Z",
-   "updated": "2026-12-23T02:10:13Z",
+   "updated": "2026-12-23T02:21:41Z",
    "qc": {
     "pre": {
      "score": 93.4,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.937,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.958,
+      "pacing": 0.885
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51225363892,
     "since": "2026-12-23T02:10:13Z",
@@ -25810,12 +25829,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "0837a46f4a5ede7a",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:10:13Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.2
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:21:41Z",
+    "updated": "2026-12-23T02:21:41Z"
+   },
+   "voiced_sha": "0837a46f4a5ede7a",
+   "voiced_at": "2026-12-23T02:21:41Z"
   },
   {
    "id": "ai-privacy-checklist.es",
