@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T23:53:42Z",
+ "updated": "2026-12-23T00:03:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25496,6 +25496,33 @@
      "critical": 0
     }
    }
+  },
+  {
+   "id": "ai-privacy-checklist.es",
+   "slug": "ai-privacy-checklist",
+   "lang": "es",
+   "kind": "long",
+   "title": "Qué pegar en un chatbot de IA: adónde van tus chats y una lista de 5 puntos",
+   "stage": "draft_silent",
+   "script_sha": "20a4132295a2506f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51203981070,
+    "since": "2026-12-23T00:03:15Z",
+    "sig": "c013ca0d8817a95b",
+    "sig_parts": {
+     "script": "20a4132295a2506f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "20a4132295a2506f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T00:03:15Z"
   }
  ]
 }
