@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:40:50Z",
+ "updated": "2026-12-23T03:27:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -23523,7 +23523,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51228368645",
    "artifact": "videos-choosing-a-model",
    "drafted_at": "2026-12-21T16:54:53Z",
-   "updated": "2026-12-23T02:40:20Z",
+   "updated": "2026-12-23T03:27:12Z",
    "qc": {
     "pre": {
      "score": 96.2,
@@ -23551,7 +23551,7 @@
     }
    },
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 51228368645,
     "since": "2026-12-23T02:28:34Z",
@@ -23563,7 +23563,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "c281b692e972934a",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-23T02:28:34Z"
@@ -23572,9 +23572,11 @@
     "scores": {
      "post": 94.5
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-23T02:40:20Z",
-    "updated": "2026-12-23T02:40:20Z"
+    "updated": "2026-12-23T03:27:12Z",
+    "store_at": "2026-12-23T03:27:11Z",
+    "store_note": "stored"
    },
    "voiced_sha": "c281b692e972934a",
    "voiced_at": "2026-12-23T02:40:20Z"
