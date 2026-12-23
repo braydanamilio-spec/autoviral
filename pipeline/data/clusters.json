@@ -2,6 +2,107 @@
  "clusters": [
   {
    "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-23T03:05:04Z",
+   "id": "s-521a7ef8dc",
+   "items": [
+    "b09e55f3c972"
+   ],
+   "last_seen": "2026-12-23T03:33:30Z",
+   "orgs": [
+    "anthropic"
+   ],
+   "size": 1,
+   "sources": [
+    "claude-code"
+   ],
+   "title": "v2.1.357",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-23T03:00:31Z",
+   "id": "s-e83cff7b3e",
+   "items": [
+    "8623b6230302"
+   ],
+   "last_seen": "2026-12-23T03:33:30Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Freehands – Minimal harness unleashes frontier models via code modes",
+   "url": "https://github.com/zachgrayio/freehands"
+  },
+  {
+   "domains": [
+    "ycombinator.com"
+   ],
+   "first_published": "2026-12-23T02:26:06Z",
+   "id": "s-ca38dfe0e5",
+   "items": [
+    "f81920b9d625"
+   ],
+   "last_seen": "2026-12-23T03:33:30Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Ask HN: AI Labs, are there adults in the room?",
+   "url": "https://news.ycombinator.com/item?id=51017485"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-23T00:37:11Z",
+   "id": "s-b63c75331f",
+   "items": [
+    "c989e3312e61",
+    "1914ee1d6863"
+   ],
+   "last_seen": "2026-12-23T03:33:30Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 2,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.76.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.76.0"
+  },
+  {
+   "domains": [
+    "ycombinator.com"
+   ],
+   "first_published": "2026-12-23T00:28:03Z",
+   "id": "s-1f2a872a86",
+   "items": [
+    "43c1c11bca22"
+   ],
+   "last_seen": "2026-12-23T03:33:30Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+   "url": "https://news.ycombinator.com/item?id=51016411"
+  },
+  {
+   "domains": [
     "googleblog.com"
    ],
    "first_published": "2026-12-22T23:28:45Z",
@@ -14171,6 +14272,30 @@
   },
   {
    "domains": [
+    "blog.google",
+    "deepmind.google"
+   ],
+   "first_published": "2026-12-16T20:03:38Z",
+   "id": "s-46a107ca09",
+   "items": [
+    "20aa581d04c7",
+    "58e8b33f7035"
+   ],
+   "last_seen": "2026-12-17T01:54:25Z",
+   "orgs": [
+    "google",
+    "hackernews"
+   ],
+   "size": 2,
+   "sources": [
+    "deepmind",
+    "hn-top"
+   ],
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+  },
+  {
+   "domains": [
     "amazon.com"
    ],
    "first_published": "2026-12-16T19:53:32Z",
@@ -17125,474 +17250,6 @@
    ],
    "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
-  },
-  {
-   "domains": [
-    "krebsonsecurity.com"
-   ],
-   "first_published": "2026-12-16T03:26:39Z",
-   "id": "s-69aa693c4a",
-   "items": [
-    "2e2aaac7ab58"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "AI attack tools are making margin calls on tech debt",
-   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-16T03:22:52Z",
-   "id": "s-8a13b6a2fb",
-   "items": [
-    "75b0ecce5516"
-   ],
-   "last_seen": "2026-12-17T08:17:13Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Vocci",
-   "url": "https://www.producthunt.com/products/vocci"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-16T03:12:05Z",
-   "id": "s-92d7c4c539",
-   "items": [
-    "e0d9878409d4"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Willow Notetaker",
-   "url": "https://www.producthunt.com/products/willow-voice"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-16T02:28:57Z",
-   "id": "s-846f40549f",
-   "items": [
-    "7140db511319"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Astra consegue identificar a escrita apenas pelo movimento da sua mão",
-   "url": "https://tecnoblog.net/noticias/astra-consegue-identificar-a-escrita-apenas-pelo-movimento-da-sua-mao/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-16T02:12:13Z",
-   "id": "s-7d3070a693",
-   "items": [
-    "b77c4bab39fa"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "On-demand secret scanning expands to VS Code Chat",
-   "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-16T01:52:35Z",
-   "id": "s-ff7596b9f9",
-   "items": [
-    "89eb4f171fe0"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-python"
-   ],
-   "title": "v3.70.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.70.0"
-  },
-  {
-   "domains": [
-    "voyageai.com"
-   ],
-   "first_published": "2026-12-16T01:42:12Z",
-   "id": "s-1137d186a2",
-   "items": [
-    "c79ddf6534fd"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Way faster lossless compression with LLMs",
-   "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-16T01:28:56Z",
-   "id": "s-bee7e85c6e",
-   "items": [
-    "f95cf55939bd"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Longitudinal simulations for evaluating AI health agents",
-   "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-16T01:28:56Z",
-   "id": "s-6ca1d01471",
-   "items": [
-    "018470c11660"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Google AI Studio: Publish more, see your data, track usage",
-   "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-16T01:12:04Z",
-   "id": "s-a11a966eee",
-   "items": [
-    "bff3f8df4652"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20261216.g92fd5619b",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261216.g92fd5619b"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-16T01:09:55Z",
-   "id": "s-f578a2cda4",
-   "items": [
-    "a670c99c33fe"
-   ],
-   "last_seen": "2026-12-18T09:21:43Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Nabbra",
-   "url": "https://www.producthunt.com/products/nabbra"
-  },
-  {
-   "domains": [
-    "simonsfoundation.org"
-   ],
-   "first_published": "2026-12-16T01:02:34Z",
-   "id": "s-27b7def14c",
-   "items": [
-    "45a754f163b6"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Can AI Models Think Creatively? Scientists Fed Them Fake Universes to Find Out",
-   "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-f258e33b5e",
-   "items": [
-    "5ca5c3e1784e"
-   ],
-   "last_seen": "2026-12-16T21:37:09Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-   "url": "https://huggingface.co/blog/tokenizers-v1-release"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-e8399ea0b1",
-   "items": [
-    "ebefbe794b37"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway",
-   "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-cd88e12292",
-   "items": [
-    "c02514b48afa"
-   ],
-   "last_seen": "2026-12-19T10:35:23Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "Giám đốc Viber: 'Chúng tôi không đọc tin nhắn người dùng'",
-   "url": "https://vnexpress.net/giam-doc-viber-chung-toi-khong-doc-tin-nhan-nguoi-dung-5156050.html"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-bab42aca15",
-   "items": [
-    "f313e3e26704"
-   ],
-   "last_seen": "2026-12-16T12:49:56Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "How Deutsche Telekom turns conversation into connection",
-   "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-a6fe074053",
-   "items": [
-    "fefc36cbdb72"
-   ],
-   "last_seen": "2026-12-16T21:37:09Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Raven 1 now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-5c739b7dc5",
-   "items": [
-    "d2e9af396876"
-   ],
-   "last_seen": "2026-12-17T08:17:13Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Muse Image 2.0 and Muse Video 2.0 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/muse-image-2-0-and-muse-video-2-0-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-4c652b4198",
-   "items": [
-    "d177097e2d60"
-   ],
-   "last_seen": "2026-12-16T21:37:09Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "How Brex is testing Daybreak to speed up security reviews",
-   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
-  },
-  {
-   "domains": [
-    "blog.google",
-    "deepmind.google",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-46a107ca09",
-   "items": [
-    "cf5716c54261",
-    "20aa581d04c7",
-    "58e8b33f7035"
-   ],
-   "last_seen": "2026-12-17T08:17:13Z",
-   "orgs": [
-    "google",
-    "hackernews",
-    "vercel"
-   ],
-   "size": 3,
-   "sources": [
-    "deepmind",
-    "hn-top",
-    "vercel"
-   ],
-   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-  },
-  {
-   "domains": [
-    "apple.com"
-   ],
-   "first_published": "2026-12-16T00:00:00Z",
-   "id": "s-3981d5143f",
-   "items": [
-    "38a7009cb43b"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "apple"
-   ],
-   "size": 1,
-   "sources": [
-    "apple-ml"
-   ],
-   "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
-   "url": "https://machinelearning.apple.com/research/photopeel-layer-decomposition"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T23:48:41Z",
-   "id": "s-6e041aacb5",
-   "items": [
-    "8ed8a4b0cc99"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
-   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-15T23:35:00Z",
-   "id": "s-8d295b7ed0",
-   "items": [
-    "10c5406cfefd"
-   ],
-   "last_seen": "2026-12-16T01:28:56Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-   "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/"
   }
  ]
 }

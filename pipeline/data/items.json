@@ -1,6 +1,93 @@
 {
  "items": [
   {
+   "category": "release_notes",
+   "first_seen": "2026-12-23T03:33:30Z",
+   "id": "1914ee1d6863",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-23T03:12:19Z",
+   "source": "openai-python",
+   "summary": "3.76.1 (2026-12-23) Bug Fixes api: remove source fields from project rate limits ( #4549 ) ( bd0b6f5 )",
+   "title": "v3.76.1",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.76.1"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-23T03:33:30Z",
+   "id": "b09e55f3c972",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-23T03:05:04Z",
+   "source": "claude-code",
+   "summary": "What's changed Bug fixes and reliability improvements",
+   "title": "v2.1.357",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T03:33:30Z",
+   "hn": {
+    "comments": 0,
+    "id": 51017780,
+    "points": 0
+   },
+   "id": "8623b6230302",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T03:00:31Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: Freehands – Minimal harness unleashes frontier models via code modes",
+   "url": "https://github.com/zachgrayio/freehands"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T03:33:30Z",
+   "hn": {
+    "comments": 25,
+    "id": 51017485,
+    "points": 20
+   },
+   "id": "f81920b9d625",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T02:26:06Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ask HN: AI Labs, are there adults in the room?",
+   "url": "https://news.ycombinator.com/item?id=51017485"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-23T03:33:30Z",
+   "id": "c989e3312e61",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-23T00:37:11Z",
+   "source": "openai-python",
+   "summary": "3.76.0 (2026-12-23) Features api: show which project rate limits inherit organization defaults ( #4547 ) ( 11629a3 )",
+   "title": "v3.76.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.76.0"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-23T03:33:30Z",
+   "hn": {
+    "comments": 0,
+    "id": 51016411,
+    "points": 200
+   },
+   "id": "43c1c11bca22",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T00:28:03Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+   "url": "https://news.ycombinator.com/item?id=51016411"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-22T23:28:45Z",
    "id": "4283260188e8",
@@ -83,7 +170,7 @@
    "hn": {
     "comments": 0,
     "id": 51015090,
-    "points": 10
+    "points": 50
    },
    "id": "98b94f6c80b7",
    "lang": "en",
@@ -98,9 +185,9 @@
    "category": "community",
    "first_seen": "2026-12-22T23:28:45Z",
    "hn": {
-    "comments": 0,
+    "comments": 25,
     "id": 51014479,
-    "points": 40
+    "points": 175
    },
    "id": "ce89568fa242",
    "lang": "en",
@@ -223,7 +310,7 @@
    "hn": {
     "comments": 0,
     "id": 51012902,
-    "points": 50
+    "points": 100
    },
    "id": "b1c0d5641c07",
    "lang": "en",
@@ -238,9 +325,9 @@
    "category": "community",
    "first_seen": "2026-12-22T23:28:45Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 51012335,
-    "points": 125
+    "points": 150
    },
    "id": "8a7933039571",
    "lang": "en",
@@ -255,9 +342,9 @@
    "category": "community",
    "first_seen": "2026-12-22T23:28:45Z",
    "hn": {
-    "comments": 50,
+    "comments": 100,
     "id": 51012173,
-    "points": 150
+    "points": 275
    },
    "id": "c34f0ca13e2d",
    "lang": "en",
@@ -409,9 +496,9 @@
    "category": "community",
    "first_seen": "2026-12-22T23:28:45Z",
    "hn": {
-    "comments": 125,
+    "comments": 150,
     "id": 51010557,
-    "points": 225
+    "points": 300
    },
    "id": "35e0dbf64923",
    "lang": "en",
@@ -527,7 +614,7 @@
    "hn": {
     "comments": 25,
     "id": 51009503,
-    "points": 125
+    "points": 150
    },
    "id": "3c94004de363",
    "lang": "en",
@@ -590,9 +677,9 @@
    "category": "community",
    "first_seen": "2026-12-22T18:11:01Z",
    "hn": {
-    "comments": 225,
+    "comments": 250,
     "id": 51008586,
-    "points": 1200
+    "points": 1325
    },
    "id": "2e891ab36988",
    "lang": "en",
@@ -11288,297 +11375,6 @@
    "summary": "Muse app will be available only on iOS in India at launch",
    "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "hn": {
-    "comments": 175,
-    "id": 50914441,
-    "points": 275
-   },
-   "id": "2e2aaac7ab58",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T03:26:39Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "AI attack tools are making margin calls on tech debt",
-   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "75b0ecce5516",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-16T03:22:52Z",
-   "source": "producthunt-ai",
-   "summary": "Turn conversations into tasks for Claude or Codex Discussion | Link",
-   "title": "Vocci",
-   "url": "https://www.producthunt.com/products/vocci"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "e0d9878409d4",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-16T03:12:05Z",
-   "source": "producthunt-ai",
-   "summary": "Take meeting notes without inviting a bot Discussion | Link",
-   "title": "Willow Notetaker",
-   "url": "https://www.producthunt.com/products/willow-voice"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "7140db511319",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-16T02:28:57Z",
-   "source": "tecnoblog",
-   "summary": "Usuários repercutem nova capacidade do modelo da OpenAI na internet. Versão foi anunciada no último dia 11 de dezembro. Astra consegue identificar a escrita apenas pelo movimento da sua mão",
-   "title": "Astra consegue identificar a escrita apenas pelo movimento da sua mão",
-   "url": "https://tecnoblog.net/noticias/astra-consegue-identificar-a-escrita-apenas-pelo-movimento-da-sua-mao/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "b77c4bab39fa",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-16T02:12:13Z",
-   "source": "github-changelog",
-   "summary": "On-demand secret scanning now extends to VS Code Chat’s Copilot harness sessions, alongside existing support in Copilot CLI, the Copilot app, and supported Copilot SDK integrations. It remains opt-in… The post On-demand secret scanning expands to VS Code Chat appeared first on The GitHub Blog .",
-   "title": "On-demand secret scanning expands to VS Code Chat",
-   "url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "89eb4f171fe0",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-16T01:52:35Z",
-   "source": "openai-python",
-   "summary": "3.70.0 (2026-12-16) Features api: add agent session budget warning event ( #4427 ) ( 9007279 ) api: add gpt-6.3-astra-law to Responses models ( #4417 ) ( 2119cf4 ) api: filter agent sessions by fleet ( #4425 ) ( 5e953c8 ) api: support image results in web search ( #4416 ) ( 80da6b4 ) api: support prompt cache breakpoints for video inputs ( #4421 ) ( 81866b1 ) Chores api: clarify session review fie",
-   "title": "v3.70.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.70.0"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "hn": {
-    "comments": 75,
-    "id": 50913660,
-    "points": 150
-   },
-   "id": "c79ddf6534fd",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T01:42:12Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Way faster lossless compression with LLMs",
-   "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "f95cf55939bd",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "This post explores an evaluation framework for personal AI health agents that runs unmodified production code across simulated weeks and months using virtual clocks and stateful simulated users. Developers can leverage code-blind agentic judges guided by product guidelines to audit multi-week agent behavior, catch complex regressions, and link findings directly to saved timeline snapshots.",
-   "title": "Longitudinal simulations for evaluating AI health agents",
-   "url": "https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "018470c11660",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics.",
-   "title": "Google AI Studio: Publish more, see your data, track usage",
-   "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "bff3f8df4652",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-16T01:12:04Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed Changelog for v0.75.0-preview.0 by @gemini-cli-robot in #30852 Changelog for v0.74.0 by @gemini-cli-robot in #30853 chore(release): bump version to 0.76.0-nightly.20261215.ga637190d5 by @gemini-cli-robot in #30854 Full Changelog : v0.75.0-nightly.20261215.ga637190d5...v0.76.0-nightly.20261216.g92fd5619b",
-   "title": "Release v0.76.0-nightly.20261216.g92fd5619b",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261216.g92fd5619b"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "a670c99c33fe",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-16T01:09:55Z",
-   "source": "producthunt-ai",
-   "summary": "Clearer speech for people with hearing loss, on your phone Discussion | Link",
-   "title": "Nabbra",
-   "url": "https://www.producthunt.com/products/nabbra"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "hn": {
-    "comments": 75,
-    "id": 50913292,
-    "points": 75
-   },
-   "id": "45a754f163b6",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T01:02:34Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Can AI Models Think Creatively? Scientists Fed Them Fake Universes to Find Out",
-   "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "fefc36cbdb72",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Raven 1 now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T12:49:56Z",
-   "id": "f313e3e26704",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-   "title": "How Deutsche Telekom turns conversation into connection",
-   "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "ebefbe794b37",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway",
-   "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "d2e9af396876",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Muse Image 2.0 and Muse Video 2.0 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/muse-image-2-0-and-muse-video-2-0-now-available-on-ai-gateway"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "d177097e2d60",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-   "title": "How Brex is testing Daybreak to speed up security reviews",
-   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "cf5716c54261",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Gemini Live 1 and Gemini Live Duplex 1 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T10:35:23Z",
-   "id": "c02514b48afa",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "David Tse, Giám đốc cấp cao của Rakuten Viber, cho biết nền tảng không đọc nội dung tin nhắn của người dùng và không khai thác dữ liệu hội thoại để phát triển AI.",
-   "title": "Giám đốc Viber: 'Chúng tôi không đọc tin nhắn người dùng'",
-   "url": "https://vnexpress.net/giam-doc-viber-chung-toi-khong-doc-tin-nhan-nguoi-dung-5156050.html"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-16T21:37:09Z",
-   "id": "5ca5c3e1784e",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-   "url": "https://huggingface.co/blog/tokenizers-v1-release"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "38a7009cb43b",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-16T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "Image layer decomposition converts an image into editable RGBA foreground layers and a background image. However, pretrained diffusion models typically use VAEs that encode only RGB images. Most decomposition methods therefore train a specialized RGBA-VAE or an additional alpha decoder, which adds a separate training stage before adapting the diffusion backbone. We introduce PhotoPeel, which adapt",
-   "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
-   "url": "https://machinelearning.apple.com/research/photopeel-layer-decomposition"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "8ed8a4b0cc99",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T23:48:41Z",
-   "source": "techcrunch-ai",
-   "summary": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
-   "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
-   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-16T01:28:56Z",
-   "id": "10c5406cfefd",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-15T23:35:00Z",
-   "source": "techcrunch-ai",
-   "summary": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
-   "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-   "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/"
   }
  ]
 }
