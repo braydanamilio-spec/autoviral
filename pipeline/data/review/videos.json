@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:47:45Z",
+ "updated": "2026-12-23T01:47:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26216,6 +26216,33 @@
      "updated": "2026-12-23T01:46:14Z"
     }
    }
+  },
+  {
+   "id": "ai-bias-basics.pt-BR",
+   "slug": "ai-bias-basics",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Por que a IA responde diferente em cada idioma",
+   "stage": "draft_silent",
+   "script_sha": "04ecc1c322485656",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51221806021,
+    "since": "2026-12-23T01:47:57Z",
+    "sig": "1da97ab05a071332",
+    "sig_parts": {
+     "script": "04ecc1c322485656",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "04ecc1c322485656",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T01:47:57Z"
   }
  ]
 }
