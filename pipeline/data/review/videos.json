@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:25:53Z",
+ "updated": "2026-12-23T00:26:04Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25697,6 +25697,33 @@
      "updated": "2026-12-23T00:25:39Z"
     }
    }
+  },
+  {
+   "id": "deepfake-spotting.pt-BR",
+   "slug": "deepfake-spotting",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Como saber se imagem ou vídeo é falso: origem primeiro, pixels por último",
+   "stage": "draft_silent",
+   "script_sha": "b8831dfa95e9b248",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51208036766,
+    "since": "2026-12-23T00:26:04Z",
+    "sig": "41057760abeacc33",
+    "sig_parts": {
+     "script": "b8831dfa95e9b248",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b8831dfa95e9b248",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T00:26:04Z"
   }
  ]
 }
