@@ -1,43 +1,43 @@
 {
  "dry_run": true,
- "generated": "2026-12-23T01:42:56Z",
+ "generated": "2026-12-23T10:50:42Z",
  "start": "2026-12-24",
  "days": 7,
  "ceiling_per_day": 36,
  "inventory": {
   "vi": {
-   "approved_long": 16,
+   "approved_long": 17,
    "approved_short": 20,
    "waiting_owner": 38,
-   "days_of_long": 16,
+   "days_of_long": 17,
    "days_of_short": 6
   },
   "en": {
-   "approved_long": 16,
+   "approved_long": 18,
    "approved_short": 22,
    "waiting_owner": 42,
-   "days_of_long": 16,
+   "days_of_long": 18,
    "days_of_short": 7
   },
   "pt-BR": {
-   "approved_long": 15,
+   "approved_long": 16,
    "approved_short": 18,
-   "waiting_owner": 38,
-   "days_of_long": 15,
+   "waiting_owner": 39,
+   "days_of_long": 16,
    "days_of_short": 6
   },
   "de": {
-   "approved_long": 14,
-   "approved_short": 18,
+   "approved_long": 15,
+   "approved_short": 19,
    "waiting_owner": 36,
-   "days_of_long": 14,
+   "days_of_long": 15,
    "days_of_short": 6
   },
   "fr": {
-   "approved_long": 15,
+   "approved_long": 16,
    "approved_short": 19,
    "waiting_owner": 39,
-   "days_of_long": 15,
+   "days_of_long": 16,
    "days_of_short": 6
   },
   "es": {
@@ -2751,8 +2751,8 @@
    "channel": "de",
    "kind": "short",
    "n": 1,
-   "id": null,
-   "status": "empty",
+   "id": "ai-small-business.de.v3",
+   "status": "approved",
    "publish_at": "2026-12-30T07:10:00+01:00",
    "fb_publish_at": "2026-12-30T08:40:00+01:00",
    "route": "grabcast",
