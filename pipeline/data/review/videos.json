@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:27:42Z",
+ "updated": "2026-12-23T02:27:46Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -24511,22 +24511,41 @@
    "lang": "id",
    "kind": "short",
    "title": "Meringkas PDF dengan AI, jaga faktanya",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d57a86e0810b57ca",
-   "run_id": "50944139621",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50944139621",
+   "run_id": "51227309102",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51227309102",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-22T01:27:02Z",
-   "updated": "2026-12-23T02:22:04Z",
+   "updated": "2026-12-23T02:27:46Z",
    "qc": {
     "pre": {
      "score": 95.7,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.909,
+      "pacing": 0.876
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51227309102,
     "since": "2026-12-23T02:22:04Z",
@@ -24538,12 +24557,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "d57a86e0810b57ca",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:22:04Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.2
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:27:46Z",
+    "updated": "2026-12-23T02:27:46Z"
+   },
+   "voiced_sha": "d57a86e0810b57ca",
+   "voiced_at": "2026-12-23T02:27:46Z"
   },
   {
    "id": "ai-privacy-checklist.de",
