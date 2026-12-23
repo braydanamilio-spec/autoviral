@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:54:20Z",
+ "updated": "2026-12-23T00:54:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25835,6 +25835,33 @@
     "alert": false
    },
    "updated": "2026-12-23T00:43:46Z"
+  },
+  {
+   "id": "deepfake-spotting.es",
+   "slug": "deepfake-spotting",
+   "lang": "es",
+   "kind": "long",
+   "title": "Cómo detectar imágenes y videos falsos: primero la fuente, los píxeles al final",
+   "stage": "draft_silent",
+   "script_sha": "ed6a9f11e33b72d6",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51213039594,
+    "since": "2026-12-23T00:54:55Z",
+    "sig": "c501b457b4018521",
+    "sig_parts": {
+     "script": "ed6a9f11e33b72d6",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ed6a9f11e33b72d6",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T00:54:55Z"
   }
  ]
 }
