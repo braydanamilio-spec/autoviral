@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:58:31Z",
+ "updated": "2026-12-23T01:58:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25513,13 +25513,32 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201651749",
    "artifact": "videos-ai-meeting-notes",
    "drafted_at": "2026-12-22T23:53:42Z",
-   "updated": "2026-12-22T23:53:42Z",
+   "updated": "2026-12-23T01:58:49Z",
    "qc": {
     "pre": {
      "score": 94.5,
      "pass": true,
      "critical": 0
     }
+   },
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 51223509265,
+    "since": "2026-12-23T01:58:49Z",
+    "sig": "b18500b0ac01ebb6",
+    "sig_parts": {
+     "script": "22eafd146296fad6",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "22eafd146296fad6",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-23T01:58:49Z"
+    ]
    }
   },
   {
