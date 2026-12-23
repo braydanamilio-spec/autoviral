@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:35:07Z",
+ "updated": "2026-12-23T02:35:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25937,22 +25937,41 @@
    "lang": "ja",
    "kind": "short",
    "title": "PDF要約：事実を守る",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0e98679bf599e415",
-   "run_id": "51201625625",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201625625",
+   "run_id": "51227371976",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51227371976",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-22T23:53:42Z",
-   "updated": "2026-12-23T02:22:26Z",
+   "updated": "2026-12-23T02:35:10Z",
    "qc": {
     "pre": {
      "score": 94.8,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.89,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.911,
+      "pacing": 0.936
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51227371976,
     "since": "2026-12-23T02:22:26Z",
@@ -25964,12 +25983,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "0e98679bf599e415",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:22:26Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.0
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:35:09Z",
+    "updated": "2026-12-23T02:35:10Z"
+   },
+   "voiced_sha": "0e98679bf599e415",
+   "voiced_at": "2026-12-23T02:35:10Z"
   },
   {
    "id": "ai-meeting-notes.ja.v3",
