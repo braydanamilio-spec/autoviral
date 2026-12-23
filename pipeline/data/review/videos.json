@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:03:58Z",
+ "updated": "2026-12-23T00:04:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25621,6 +25621,33 @@
     "alert": false
    },
    "updated": "2026-12-23T00:03:58Z"
+  },
+  {
+   "id": "deepfake-spotting.en",
+   "slug": "deepfake-spotting",
+   "lang": "en",
+   "kind": "long",
+   "title": "Spotting fake images and videos: source first, pixels last",
+   "stage": "draft_silent",
+   "script_sha": "1ad76fd59cd6d77a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51204137226,
+    "since": "2026-12-23T00:04:08Z",
+    "sig": "8c01159e2e91524d",
+    "sig_parts": {
+     "script": "1ad76fd59cd6d77a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1ad76fd59cd6d77a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T00:04:08Z"
   }
  ]
 }
