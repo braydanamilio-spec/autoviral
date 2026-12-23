@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:16:05Z",
+ "updated": "2026-12-23T02:16:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25471,13 +25471,32 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089081251",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-22T15:04:27Z",
-   "updated": "2026-12-22T15:04:27Z",
+   "updated": "2026-12-23T02:16:08Z",
    "qc": {
     "pre": {
      "score": 92.3,
      "pass": true,
      "critical": 0
     }
+   },
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 51226333224,
+    "since": "2026-12-23T02:16:08Z",
+    "sig": "0301fe256611e173",
+    "sig_parts": {
+     "script": "7aa1fef1a4cb92ce",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7aa1fef1a4cb92ce",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-23T02:16:08Z"
+    ]
    }
   },
   {
