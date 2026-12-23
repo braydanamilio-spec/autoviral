@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:23:41Z",
+ "updated": "2026-12-23T02:24:16Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26349,7 +26349,7 @@
     "fails": 1,
     "updated": "2026-12-23T00:54:20Z"
    },
-   "updated": "2026-12-23T02:23:33Z",
+   "updated": "2026-12-23T02:24:16Z",
    "qc": {
     "draft": {
      "total": 60.7,
@@ -26381,7 +26381,17 @@
    "run_id": 51221879568,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51221879568",
    "voiced_sha": "58289049e277944b",
-   "voiced_at": "2026-12-23T02:23:33Z"
+   "voiced_at": "2026-12-23T02:23:33Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/deepfake-spotting.de",
+    "url": "/de/guides/gefalschte-bilder-und-videos-erkennen-erst-die-quelle/",
+    "words": 1630,
+    "links_ok": 2,
+    "links_dropped": 5,
+    "example": false,
+    "updated": "2026-12-23T02:24:16Z"
+   }
   },
   {
    "id": "deepfake-spotting.fr",

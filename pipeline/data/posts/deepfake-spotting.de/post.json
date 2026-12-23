@@ -1,0 +1,103 @@
+{
+ "id": "deepfake-spotting.de",
+ "slug": "deepfake-spotting",
+ "lang": "de",
+ "site_lang": "de",
+ "created": "2026-12-23T02:24:16Z",
+ "social": {},
+ "url_slug": "gefalschte-bilder-und-videos-erkennen-erst-die-quelle",
+ "article_id": "video-deepfake-spotting",
+ "post_url": "/de/guides/gefalschte-bilder-und-videos-erkennen-erst-die-quelle/",
+ "run_id": 51221879568,
+ "qc": {
+  "post": {
+   "score": 95.8,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 1630,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://support.google.com/websearch/answer/14177408",
+   "ok": true,
+   "status": 200,
+   "final": "https://support.google.com/websearch/answer/14177408",
+   "title": "Learn more about an image - Google Search Help",
+   "verified": "2026-12-23"
+  },
+  {
+   "url": "https://support.google.com/websearch/answer/1325808",
+   "ok": true,
+   "status": 200,
+   "final": "https://support.google.com/websearch/answer/1325808",
+   "title": "Search with an image on Google - Computer - Google Search Help",
+   "verified": "2026-12-23"
+  },
+  {
+   "url": "https://c2pa.org/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-23",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://c2pa.org/faq",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-23",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://spec.c2pa.org/specifications/specifications/2.2/explainer/_attachments/Explainer.pdf",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-23",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.media.mit.edu/projects/detect-fakes/overview/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-23",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2023/PSA230605",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-23",
+   "why": "not https / host not in allowlist"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-23T02:24:16Z",
+   "state": "draft_post",
+   "note": "built from run 51221879568"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-23T02:24:16Z"
+}
