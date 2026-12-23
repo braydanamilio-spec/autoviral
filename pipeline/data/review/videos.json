@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:21:41Z",
+ "updated": "2026-12-23T02:21:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26626,13 +26626,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Why AI answers differ by language",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ef2648e6ad619cf4",
    "pipe": {
     "voiced": [
      "2026-12-23T01:47:45Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51221777576,
     "since": "2026-12-23T01:47:45Z",
@@ -26648,12 +26648,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.9
+     "draft": 93.9,
+     "post": 91.2
     },
     "fails": 0,
-    "updated": "2026-12-23T01:47:19Z"
+    "updated": "2026-12-23T02:21:45Z",
+    "stored": true
    },
-   "updated": "2026-12-23T01:47:45Z",
+   "updated": "2026-12-23T02:21:45Z",
    "qc": {
     "draft": {
      "total": 64.7,
@@ -26661,8 +26663,32 @@
      "pacing": 7.69,
      "run_id": "51217963092",
      "updated": "2026-12-23T01:46:14Z"
+    },
+    "post": {
+     "score": 91.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.717,
+      "pacing": 0.894
+     }
     }
-   }
+   },
+   "voiced_sha": "ef2648e6ad619cf4",
+   "voiced_at": "2026-12-23T02:21:45Z",
+   "run_id": "51221777576",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51221777576",
+   "artifact": "long-ai-bias-basics-en"
   },
   {
    "id": "ai-bias-basics.pt-BR",
