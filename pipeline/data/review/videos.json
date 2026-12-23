@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:17:41Z",
+ "updated": "2026-12-23T02:21:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14867,7 +14867,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51223536927",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-16T18:00:52Z",
-   "updated": "2026-12-23T02:15:17Z",
+   "updated": "2026-12-23T02:21:23Z",
    "qc": {
     "pre": {
      "score": 92.2,
@@ -14896,7 +14896,7 @@
    },
    "voice_failed_at": "2026-12-18T20:20:51Z",
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 51223536927,
     "since": "2026-12-23T01:59:00Z",
@@ -14908,7 +14908,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "3e513cfd74539f04",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-23T01:59:00Z"
@@ -14917,9 +14917,11 @@
     "scores": {
      "post": 96.7
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-23T02:15:17Z",
-    "updated": "2026-12-23T02:15:17Z"
+    "updated": "2026-12-23T02:21:23Z",
+    "store_at": "2026-12-23T02:21:22Z",
+    "store_note": "stored"
    },
    "voiced_sha": "3e513cfd74539f04",
    "voiced_at": "2026-12-23T02:15:17Z"
