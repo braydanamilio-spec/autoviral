@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:15:57Z",
+ "updated": "2026-12-23T02:16:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26049,7 +26049,7 @@
     "fails": 1,
     "updated": "2026-12-23T00:31:09Z"
    },
-   "updated": "2026-12-23T02:15:16Z",
+   "updated": "2026-12-23T02:16:05Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -26081,7 +26081,17 @@
    "run_id": 51221856454,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51221856454",
    "voiced_sha": "1ad76fd59cd6d77a",
-   "voiced_at": "2026-12-23T02:15:16Z"
+   "voiced_at": "2026-12-23T02:15:16Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/deepfake-spotting.en",
+    "url": "/guides/spotting-fake-images-and-videos-source-first-pixels/",
+    "words": 1855,
+    "links_ok": 2,
+    "links_dropped": 5,
+    "example": false,
+    "updated": "2026-12-23T02:16:05Z"
+   }
   },
   {
    "id": "deepfake-spotting.pt-BR",
