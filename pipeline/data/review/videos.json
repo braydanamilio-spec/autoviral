@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:21:23Z",
+ "updated": "2026-12-23T02:21:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25507,22 +25507,41 @@
    "lang": "hi",
    "kind": "short",
    "title": "AI ने रिव्यू लिखा: क्या डाल दें?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "290601a350c42934",
-   "run_id": "51089110194",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089110194",
+   "run_id": "51225333630",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51225333630",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-22T15:04:27Z",
-   "updated": "2026-12-23T02:10:02Z",
+   "updated": "2026-12-23T02:21:27Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 96.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 0.865,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.979,
+      "pacing": 0.853
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51225333630,
     "since": "2026-12-23T02:10:02Z",
@@ -25534,12 +25553,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "290601a350c42934",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:10:02Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.2
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:21:26Z",
+    "updated": "2026-12-23T02:21:27Z"
+   },
+   "voiced_sha": "290601a350c42934",
+   "voiced_at": "2026-12-23T02:21:27Z"
   },
   {
    "id": "ai-small-business.id.v3",
