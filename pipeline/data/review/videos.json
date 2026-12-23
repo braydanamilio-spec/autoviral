@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:12:25Z",
+ "updated": "2026-12-23T01:17:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25530,13 +25530,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Qué pegar en un chatbot de IA: adónde van tus chats y una lista de 5 puntos",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "20a4132295a2506f",
    "pipe": {
     "voiced": [
      "2026-12-23T00:37:52Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51210101699,
     "since": "2026-12-23T00:37:52Z",
@@ -25552,12 +25552,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.8
+     "draft": 95.8,
+     "post": 95.5
     },
     "fails": 0,
-    "updated": "2026-12-23T00:37:13Z"
+    "updated": "2026-12-23T01:17:06Z",
+    "stored": true
    },
-   "updated": "2026-12-23T00:37:52Z",
+   "updated": "2026-12-23T01:17:06Z",
    "qc": {
     "draft": {
      "total": 65.8,
@@ -25565,8 +25567,32 @@
      "pacing": 7.35,
      "run_id": "51203981070",
      "updated": "2026-12-23T00:32:23Z"
+    },
+    "post": {
+     "score": 95.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.864,
+      "pacing": 0.912
+     }
     }
-   }
+   },
+   "voiced_sha": "20a4132295a2506f",
+   "voiced_at": "2026-12-23T01:17:06Z",
+   "run_id": "51210101699",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51210101699",
+   "artifact": "long-ai-privacy-checklist-es"
   },
   {
    "id": "ai-privacy-checklist.id",
