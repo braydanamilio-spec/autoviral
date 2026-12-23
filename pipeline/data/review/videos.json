@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:04:37Z",
+ "updated": "2026-12-23T02:09:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25470,22 +25470,41 @@
    "lang": "id",
    "kind": "short",
    "title": "AI menulis ulasan: boleh diposting?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "7898d0e7c9926866",
-   "run_id": "51089139160",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51089139160",
+   "run_id": "51224455782",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51224455782",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-22T15:04:27Z",
-   "updated": "2026-12-23T02:04:37Z",
+   "updated": "2026-12-23T02:09:42Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 95.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.662,
+      "visual": 0.933,
+      "pacing": 0.816
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51224455782,
     "since": "2026-12-23T02:04:37Z",
@@ -25497,12 +25516,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "7898d0e7c9926866",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:04:37Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 95.3
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:09:42Z",
+    "updated": "2026-12-23T02:09:42Z"
+   },
+   "voiced_sha": "7898d0e7c9926866",
+   "voiced_at": "2026-12-23T02:09:42Z"
   },
   {
    "id": "ai-small-business.es.v3",
