@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:15:39Z",
+ "updated": "2026-12-23T02:15:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -15838,7 +15838,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50471944995",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-17T01:01:56Z",
-   "updated": "2026-12-19T09:55:16Z",
+   "updated": "2026-12-23T02:15:57Z",
    "qc": {
     "pre": {
      "score": 92.8,
@@ -15875,7 +15875,26 @@
     "[visual] 4 consecutive scenes share one layout near t=23.0 s: vary the visual type",
     "[visual] OCR does not read the on-screen text (stray marks / broken diacritics, e.g. [(7.7, 'dis le', 'modèle'), (12.9, 'une étude de', 'un modèle'), (18.1, 'le document', '20 documents')]): fix font/glyph fallback",
     "[pacing] still > 3.5 s at t=[(13.2, 7.9)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)"
-   ]
+   ],
+   "pipe": {
+    "state": "voice_running",
+    "step": "voice",
+    "run": 51226304615,
+    "since": "2026-12-23T02:15:57Z",
+    "sig": "a4699fa115ad4e9a",
+    "sig_parts": {
+     "script": "e1949c98566f44a3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e1949c98566f44a3",
+    "reason": "",
+    "alert": false,
+    "voiced": [
+     "2026-12-23T02:15:57Z"
+    ]
+   }
   },
   {
    "id": "ai-for-excel.en",
