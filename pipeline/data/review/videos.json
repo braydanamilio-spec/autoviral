@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:46:29Z",
+ "updated": "2026-12-23T01:46:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -12074,7 +12074,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50121703063",
    "artifact": "videos-local-llm-intro",
    "drafted_at": "2026-12-14T08:40:31Z",
-   "updated": "2026-12-22T19:41:44Z",
+   "updated": "2026-12-23T01:46:31Z",
    "qc": {
     "pre": {
      "score": 95.3,
@@ -12102,7 +12102,14 @@
     }
    },
    "voiced_sha": "0c715555b7463ea3",
-   "voiced_at": "2026-12-17T18:20:06Z"
+   "voiced_at": "2026-12-17T18:20:06Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-23T01:46:31Z",
+    "publish_at": "2026-12-26T19:40:00Z",
+    "fb_publish_at": "2026-12-26T22:20:00+01:00"
+   }
   },
   {
    "id": "deepfake-spotting.pt-BR.v3",
