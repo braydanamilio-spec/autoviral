@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:23:33Z",
+ "updated": "2026-12-23T02:23:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26683,7 +26683,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "Vì sao câu trả lời của AI có thể lệch",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "4471814f12cad89c",
    "pipe": {
     "voiced": [],
@@ -26708,7 +26708,7 @@
     "fails": 1,
     "updated": "2026-12-23T02:04:08Z"
    },
-   "updated": "2026-12-23T02:04:08Z",
+   "updated": "2026-12-23T02:23:41Z",
    "qc": {
     "draft": {
      "total": 62.6,
@@ -26716,8 +26716,31 @@
      "pacing": 5.32,
      "run_id": "51217932521",
      "updated": "2026-12-23T02:01:55Z"
+    },
+    "post": {
+     "score": 91.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.942,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.841,
+      "pacing": 0.866
+     }
     }
-   }
+   },
+   "run_id": 51221923773,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51221923773",
+   "voiced_sha": "4471814f12cad89c",
+   "voiced_at": "2026-12-23T02:23:41Z"
   },
   {
    "id": "ai-bias-basics.en",
