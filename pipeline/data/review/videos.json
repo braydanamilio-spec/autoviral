@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:00:40Z",
+ "updated": "2026-12-23T01:00:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25905,6 +25905,33 @@
     "alert": false
    },
    "updated": "2026-12-23T00:54:55Z"
+  },
+  {
+   "id": "deepfake-spotting.id",
+   "slug": "deepfake-spotting",
+   "lang": "id",
+   "kind": "long",
+   "title": "Mengenali gambar dan video palsu: sumber dulu, piksel terakhir",
+   "stage": "draft_silent",
+   "script_sha": "edc2d9bb09187132",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51214018932,
+    "since": "2026-12-23T01:00:51Z",
+    "sig": "36330d461ec79c3b",
+    "sig_parts": {
+     "script": "edc2d9bb09187132",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "edc2d9bb09187132",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T01:00:51Z"
   }
  ]
 }
