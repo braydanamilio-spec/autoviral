@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:43:46Z",
+ "updated": "2026-12-23T00:50:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25792,7 +25792,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-23T00:31:38Z"
+   "updated": "2026-12-23T00:31:38Z",
+   "qc": {
+    "draft": {
+     "total": 60.7,
+     "visual": 24.12,
+     "pacing": 4.21,
+     "run_id": "51209021080",
+     "updated": "2026-12-23T00:50:01Z"
+    }
+   }
   },
   {
    "id": "deepfake-spotting.fr",
