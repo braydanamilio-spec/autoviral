@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:34:54Z",
+ "updated": "2026-12-23T02:35:07Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25663,7 +25663,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51226333224",
    "artifact": "videos-ai-summarize-pdf",
    "drafted_at": "2026-12-22T15:04:27Z",
-   "updated": "2026-12-23T02:27:49Z",
+   "updated": "2026-12-23T02:35:07Z",
    "qc": {
     "pre": {
      "score": 92.3,
@@ -25691,7 +25691,7 @@
     }
    },
    "pipe": {
-    "state": "store_pending",
+    "state": "done",
     "step": "voice",
     "run": 51226333224,
     "since": "2026-12-23T02:16:08Z",
@@ -25703,7 +25703,7 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "7aa1fef1a4cb92ce",
-    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
+    "reason": "",
     "alert": false,
     "voiced": [
      "2026-12-23T02:16:08Z"
@@ -25712,9 +25712,11 @@
     "scores": {
      "post": 93.4
     },
-    "stored": false,
+    "stored": true,
     "store_since": "2026-12-23T02:27:48Z",
-    "updated": "2026-12-23T02:27:49Z"
+    "updated": "2026-12-23T02:35:07Z",
+    "store_at": "2026-12-23T02:35:06Z",
+    "store_note": "stored"
    },
    "voiced_sha": "7aa1fef1a4cb92ce",
    "voiced_at": "2026-12-23T02:27:49Z"
