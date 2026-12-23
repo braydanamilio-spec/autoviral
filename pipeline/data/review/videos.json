@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:15:36Z",
+ "updated": "2026-12-23T02:15:39Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25577,22 +25577,41 @@
    "lang": "es",
    "kind": "short",
    "title": "La IA escribió una reseña: ¿puedes publicarla?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "f17fc85a8a4258c7",
-   "run_id": "51201601006",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51201601006",
+   "run_id": "51224426203",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51224426203",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-22T23:53:41Z",
-   "updated": "2026-12-23T02:04:26Z",
+   "updated": "2026-12-23T02:15:39Z",
    "qc": {
     "pre": {
      "score": 92.2,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 93.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.833,
+      "pacing": 0.828
+     }
     }
    },
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51224426203,
     "since": "2026-12-23T02:04:26Z",
@@ -25604,12 +25623,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "f17fc85a8a4258c7",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T02:04:26Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 93.0
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:15:39Z",
+    "updated": "2026-12-23T02:15:39Z"
+   },
+   "voiced_sha": "f17fc85a8a4258c7",
+   "voiced_at": "2026-12-23T02:15:39Z"
   },
   {
    "id": "ai-summarize-pdf.ja.v3",
