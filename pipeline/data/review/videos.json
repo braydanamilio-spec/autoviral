@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T00:03:26Z",
+ "updated": "2026-12-23T00:03:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25550,6 +25550,33 @@
     "alert": false
    },
    "updated": "2026-12-23T00:03:26Z"
+  },
+  {
+   "id": "ai-privacy-checklist.hi",
+   "slug": "ai-privacy-checklist",
+   "lang": "hi",
+   "kind": "long",
+   "title": "चैटबॉट में क्या चिपकाएँ: आपकी चैट कहाँ जाती है और 5 बातों की सूची",
+   "stage": "draft_silent",
+   "script_sha": "969f9af6027f5fd1",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51204043342,
+    "since": "2026-12-23T00:03:37Z",
+    "sig": "98c6eb429fffa5d6",
+    "sig_parts": {
+     "script": "969f9af6027f5fd1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "969f9af6027f5fd1",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T00:03:37Z"
   }
  ]
 }
