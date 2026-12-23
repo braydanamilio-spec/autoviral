@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:05:57Z",
+ "updated": "2026-12-23T01:06:35Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25958,6 +25958,33 @@
     "alert": false
    },
    "updated": "2026-12-23T01:00:51Z"
+  },
+  {
+   "id": "deepfake-spotting.hi",
+   "slug": "deepfake-spotting",
+   "lang": "hi",
+   "kind": "long",
+   "title": "नक़ली तस्वीर और वीडियो की पहचान: पहले स्रोत, पिक्सल सबसे आख़िर में",
+   "stage": "draft_silent",
+   "script_sha": "7ad6449fcda4bb39",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51214999444,
+    "since": "2026-12-23T01:06:35Z",
+    "sig": "496b333b69d7a046",
+    "sig_parts": {
+     "script": "7ad6449fcda4bb39",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7ad6449fcda4bb39",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T01:06:35Z"
   }
  ]
 }
