@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:10:13Z",
+ "updated": "2026-12-23T02:15:16Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -25957,7 +25957,7 @@
    "lang": "en",
    "kind": "long",
    "title": "Spotting fake images and videos: source first, pixels last",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "1ad76fd59cd6d77a",
    "pipe": {
     "voiced": [],
@@ -25982,7 +25982,7 @@
     "fails": 1,
     "updated": "2026-12-23T00:31:09Z"
    },
-   "updated": "2026-12-23T00:31:09Z",
+   "updated": "2026-12-23T02:15:16Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -25990,8 +25990,31 @@
      "pacing": 5.19,
      "run_id": "51204137226",
      "updated": "2026-12-23T00:25:39Z"
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.96,
+      "pacing": 0.848
+     }
     }
-   }
+   },
+   "run_id": 51221856454,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51221856454",
+   "voiced_sha": "1ad76fd59cd6d77a",
+   "voiced_at": "2026-12-23T02:15:16Z"
   },
   {
    "id": "deepfake-spotting.pt-BR",
