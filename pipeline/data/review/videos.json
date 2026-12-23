@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T01:17:47Z",
+ "updated": "2026-12-23T01:17:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -26028,6 +26028,33 @@
     "alert": false
    },
    "updated": "2026-12-23T01:06:35Z"
+  },
+  {
+   "id": "deepfake-spotting.ja",
+   "slug": "deepfake-spotting",
+   "lang": "ja",
+   "kind": "long",
+   "title": "偽の画像・動画の見分け方：まず出どころ、ピクセルは最後",
+   "stage": "draft_silent",
+   "script_sha": "c7a462ff3797075b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51216936520,
+    "since": "2026-12-23T01:17:58Z",
+    "sig": "e2d9c17d36a6d980",
+    "sig_parts": {
+     "script": "c7a462ff3797075b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c7a462ff3797075b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-23T01:17:58Z"
   }
  ]
 }
