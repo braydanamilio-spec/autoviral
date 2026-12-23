@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T02:15:16Z",
+ "updated": "2026-12-23T02:15:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14861,13 +14861,13 @@
    "lang": "de",
    "kind": "short",
    "title": "KI schrieb eine Bewertung: posten?",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3e513cfd74539f04",
-   "run_id": 50378419318,
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50378419318",
+   "run_id": "51223536927",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51223536927",
    "artifact": "videos-ai-small-business",
    "drafted_at": "2026-12-16T18:00:52Z",
-   "updated": "2026-12-23T01:59:00Z",
+   "updated": "2026-12-23T02:15:17Z",
    "qc": {
     "pre": {
      "score": 92.2,
@@ -14875,19 +14875,28 @@
      "critical": 0
     },
     "post": {
-     "score": null,
-     "pass": false,
+     "score": 96.7,
+     "pass": true,
      "critical": 0,
-     "incomplete": true,
-     "criteria": {}
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.75,
+      "visual": 0.983,
+      "pacing": 0.771
+     }
     }
    },
    "voice_failed_at": "2026-12-18T20:20:51Z",
-   "fixes": [
-    "voiced render failed: see the run log"
-   ],
    "pipe": {
-    "state": "voice_running",
+    "state": "store_pending",
     "step": "voice",
     "run": 51223536927,
     "since": "2026-12-23T01:59:00Z",
@@ -14899,12 +14908,21 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "3e513cfd74539f04",
-    "reason": "",
+    "reason": "passed POST QC, not on Drive yet, retrying from the render artifact: see the run",
     "alert": false,
     "voiced": [
      "2026-12-23T01:59:00Z"
-    ]
-   }
+    ],
+    "tries": 0,
+    "scores": {
+     "post": 96.7
+    },
+    "stored": false,
+    "store_since": "2026-12-23T02:15:17Z",
+    "updated": "2026-12-23T02:15:17Z"
+   },
+   "voiced_sha": "3e513cfd74539f04",
+   "voiced_at": "2026-12-23T02:15:17Z"
   },
   {
    "id": "automation-basics.fr.v3",
