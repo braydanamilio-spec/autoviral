@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:39:21Z",
+ "updated": "2026-12-24T01:42:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27785,7 +27785,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-24T01:12:17Z"
+   "updated": "2026-12-24T01:12:17Z",
+   "qc": {
+    "draft": {
+     "total": 65.5,
+     "visual": 25.39,
+     "pacing": 7.8,
+     "run_id": "51480151641",
+     "updated": "2026-12-24T01:42:19Z"
+    }
+   }
   },
   {
    "id": "ai-small-business.es",
