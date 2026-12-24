@@ -1,0 +1,85 @@
+{
+ "id": "ai-small-business.fr",
+ "slug": "ai-small-business",
+ "lang": "fr",
+ "site_lang": "fr",
+ "created": "2026-12-24T02:43:17Z",
+ "social": {},
+ "url_slug": "3-facons-sures-d-utiliser-l-ia-dans",
+ "article_id": "video-ai-small-business",
+ "post_url": "/fr/guides/3-facons-sures-d-utiliser-l-ia-dans/",
+ "run_id": 51487102725,
+ "qc": {
+  "post": {
+   "score": 97.2,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 1963,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-24",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-24",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-24",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://support.google.com/youtube/answer/14328491",
+   "ok": true,
+   "status": 200,
+   "final": "https://support.google.com/youtube/answer/14328491",
+   "title": "Disclosing use of GenAI content - Android phone & tablet - YouTube Help",
+   "verified": "2026-12-24"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-24"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-24T02:43:17Z",
+   "state": "draft_post",
+   "note": "built from run 51487102725"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-24T02:43:17Z"
+}

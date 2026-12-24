@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T02:42:36Z",
+ "updated": "2026-12-24T02:43:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27912,7 +27912,7 @@
     "fails": 0,
     "updated": "2026-12-24T01:44:36Z"
    },
-   "updated": "2026-12-24T02:40:58Z",
+   "updated": "2026-12-24T02:43:17Z",
    "qc": {
     "draft": {
      "total": 65.5,
@@ -27944,7 +27944,17 @@
    "run_id": 51487102725,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51487102725",
    "voiced_sha": "04b373d7752df40d",
-   "voiced_at": "2026-12-24T02:40:58Z"
+   "voiced_at": "2026-12-24T02:40:58Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-small-business.fr",
+    "url": "/fr/guides/3-facons-sures-d-utiliser-l-ia-dans/",
+    "words": 1963,
+    "links_ok": 2,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-24T02:43:17Z"
+   }
   },
   {
    "id": "ai-small-business.es",
