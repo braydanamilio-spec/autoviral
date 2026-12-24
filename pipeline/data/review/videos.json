@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T02:41:57Z",
+ "updated": "2026-12-24T02:42:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27837,7 +27837,7 @@
     "fails": 0,
     "updated": "2026-12-24T01:39:21Z"
    },
-   "updated": "2026-12-24T02:40:54Z",
+   "updated": "2026-12-24T02:42:36Z",
    "qc": {
     "draft": {
      "total": 65.2,
@@ -27869,7 +27869,17 @@
    "run_id": 51487083173,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51487083173",
    "voiced_sha": "870dd5591800333b",
-   "voiced_at": "2026-12-24T02:40:54Z"
+   "voiced_at": "2026-12-24T02:40:54Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-small-business.de",
+    "url": "/de/guides/3-sichere-wege-ki-im-kleinen-laden-zu/",
+    "words": 1710,
+    "links_ok": 2,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-24T02:42:36Z"
+   }
   },
   {
    "id": "ai-small-business.fr",
