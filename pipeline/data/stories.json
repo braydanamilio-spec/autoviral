@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 64.8,
+   "age_hours": 69.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 142.8,
+   "age_hours": 147.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -105,7 +105,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 70.8,
+   "age_hours": 75.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -161,7 +161,7 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 134.8,
+   "age_hours": 139.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -198,51 +198,86 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 1.8,
+   "age_hours": 0.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.65,
-    "trust": 0.6
+    "fit": 0.83,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
    },
-   "first_published": "2026-12-23T20:58:30Z",
+   "first_published": "2026-12-24T03:06:18Z",
    "fit_hits": [
+    "release",
     "agent"
    ],
-   "hn_points": 50,
-   "id": "s-ed787b9694",
+   "hn_points": 0,
+   "id": "s-7a7688b6aa",
    "items": [
-    "04bdf42f637e"
+    "e6094ba521d5"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "google"
    ],
    "priority": "normal",
-   "score": 50,
+   "score": 54,
    "sources": [
-    "hn-top"
+    "google-dev"
    ],
-   "title": "Anthropic's \"shadow company\" of AI agents",
-   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
   },
   {
-   "age_hours": 2.8,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-24T03:06:18Z",
+   "fit_hits": [
+    "open-source",
+    "agent",
+    "gemini",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-c25210c46c",
+   "items": [
+    "d660137b659e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 52,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+  },
+  {
+   "age_hours": 7.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.71,
+    "freshness": 0.67,
+    "hn": 0.79,
     "trust": 0.6
    },
    "first_published": "2026-12-23T19:56:25Z",
    "fit_hits": [
     "agent"
    ],
-   "hn_points": 75,
+   "hn_points": 125,
    "id": "s-3ac06279d1",
    "items": [
     "91f48fc9d510"
@@ -252,7 +287,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 48,
+   "score": 46,
    "sources": [
     "hn-top"
    ],
@@ -260,38 +295,7 @@
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
   },
   {
-   "age_hours": 9.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.96,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T13:19:20Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 375,
-   "id": "s-a1fa4feb96",
-   "items": [
-    "2a6a9216cfa5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-  },
-  {
-   "age_hours": 56.8,
+   "age_hours": 61.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -325,23 +329,23 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 2.4,
+   "age_hours": 6.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.39,
+    "freshness": 0.75,
+    "hn": 0.65,
     "trust": 0.6
    },
-   "first_published": "2026-12-23T20:23:53Z",
+   "first_published": "2026-12-23T20:58:30Z",
    "fit_hits": [
-    "claude"
+    "agent"
    ],
-   "hn_points": 10,
-   "id": "s-cba8da7caf",
+   "hn_points": 50,
+   "id": "s-ed787b9694",
    "items": [
-    "8c48bc908fc2"
+    "04bdf42f637e"
    ],
    "n_sources": 1,
    "orgs": [
@@ -352,42 +356,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Tell HN: You can't use Claude to improve your SaaS security",
-   "url": "https://news.ycombinator.com/item?id=51028412"
+   "title": "Anthropic's \"shadow company\" of AI agents",
+   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
   },
   {
-   "age_hours": 14.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T08:07:08Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 1350,
-   "id": "s-1dbe473a80",
-   "items": [
-    "8f801153c9bc"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Tell HN: Claude Is Stopping My Everything",
-   "url": "https://news.ycombinator.com/item?id=51019938"
-  },
-  {
-   "age_hours": 149.7,
+   "age_hours": 154.0,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -423,12 +396,74 @@
    "url": "https://www.anthropic.com/conjectures"
   },
   {
-   "age_hours": 11.3,
+   "age_hours": 13.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.58,
+    "freshness": 0.5,
+    "hn": 0.96,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-23T13:19:20Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 375,
+   "id": "s-a1fa4feb96",
+   "items": [
+    "2a6a9216cfa5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+  },
+  {
+   "age_hours": 19.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-23T08:07:08Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 1350,
+   "id": "s-1dbe473a80",
+   "items": [
+    "8f801153c9bc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Tell HN: Claude Is Stopping My Everything",
+   "url": "https://news.ycombinator.com/item?id=51019938"
+  },
+  {
+   "age_hours": 15.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.5,
     "hn": 0.85,
     "trust": 0.6
    },
@@ -446,7 +481,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 42,
    "sources": [
     "hn-top"
    ],
@@ -454,12 +489,12 @@
    "url": "https://news.ycombinator.com/item?id=51021542"
   },
   {
-   "age_hours": 24.7,
+   "age_hours": 29.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 0.94,
     "trust": 0.6
    },
@@ -478,7 +513,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 42,
    "sources": [
     "hn-top"
    ],
@@ -486,56 +521,23 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 8.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-23T14:28:06Z",
-   "fit_hits": [
-    "claude",
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-1614dcde47",
-   "items": [
-    "8d36afd406d2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Claude copia ChatGPT e agora salva senhas de sites",
-   "url": "https://tecnoblog.net/noticias/claude-copia-chatgpt-e-agora-salva-senhas-de-sites/"
-  },
-  {
-   "age_hours": 8.6,
+   "age_hours": 6.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.58,
+    "freshness": 0.75,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-23T14:08:29Z",
+   "first_published": "2026-12-23T20:23:53Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 30,
-   "id": "s-af21fd9b94",
+   "hn_points": 10,
+   "id": "s-cba8da7caf",
    "items": [
-    "7f3009582143"
+    "8c48bc908fc2"
    ],
    "n_sources": 1,
    "orgs": [
@@ -546,74 +548,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "What Claude 3D Builds produces",
-   "url": "https://compilecad.com/claude-3d-builds"
+   "title": "Tell HN: You can't use Claude to improve your SaaS security",
+   "url": "https://news.ycombinator.com/item?id=51028412"
   },
   {
-   "age_hours": 2.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T20:32:09Z",
-   "fit_hits": [
-    "shares"
-   ],
-   "hn_points": 10,
-   "id": "s-05de8e1071",
-   "items": [
-    "1440fa9d88fc"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "UK Judiciary Shares AI Prompts for Litigants in Person",
-   "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
-  },
-  {
-   "age_hours": 7.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T15:13:22Z",
-   "fit_hits": [
-    "release",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-634cdff1e0",
-   "items": [
-    "ad7d65712aa8"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Claude is refusing to do a ton of math now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
-  },
-  {
-   "age_hours": 0.9,
+   "age_hours": 1.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -622,14 +561,14 @@
     "hn": 0.0,
     "trust": 0.65
    },
-   "first_published": "2026-12-23T21:52:19Z",
+   "first_published": "2026-12-24T01:38:04Z",
    "fit_hits": [
     "agent"
    ],
    "hn_points": 0,
-   "id": "s-921e8d3603",
+   "id": "s-387e9364dd",
    "items": [
-    "e59e3d4bb3b8"
+    "21d3a8feb805"
    ],
    "n_sources": 1,
    "orgs": [
@@ -640,11 +579,11 @@
    "sources": [
     "aws-ml"
    ],
-   "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
-   "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
+   "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
   },
   {
-   "age_hours": 34.8,
+   "age_hours": 39.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -678,38 +617,7 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 16.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.81,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T06:40:37Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 125,
-   "id": "s-f73cadd1f1",
-   "items": [
-    "8d596d8c37e9"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
-  },
-  {
-   "age_hours": 50.9,
+   "age_hours": 55.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -741,90 +649,88 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 166.8,
+   "age_hours": 11.9,
    "breaking": false,
    "components": {
-    "corroboration": 0.2,
-    "fit": 0.33,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.7
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.6
    },
-   "first_published": "2026-12-17T00:00:00Z",
+   "first_published": "2026-12-23T15:13:22Z",
    "fit_hits": [
-    "mistral"
+    "release",
+    "claude"
    ],
-   "hn_points": 1625,
-   "id": "s-329aa05784",
+   "hn_points": 0,
+   "id": "s-634cdff1e0",
    "items": [
-    "f982d0229e8f",
-    "bad633019b11"
+    "ad7d65712aa8"
    ],
-   "n_sources": 2,
+   "n_sources": 1,
    "orgs": [
-    "hackernews",
-    "vercel"
+    "theverge"
    ],
    "priority": "skip",
    "score": 39,
    "sources": [
-    "hn-top",
-    "vercel"
+    "verge-ai"
    ],
-   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
-   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
+   "title": "Claude is refusing to do a ton of math now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
   },
   {
-   "age_hours": 23.3,
+   "age_hours": 12.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.33,
+    "freshness": 0.5,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.5
    },
-   "first_published": "2026-12-22T23:28:45Z",
+   "first_published": "2026-12-23T14:28:06Z",
    "fit_hits": [
-    "agent",
-    "mcp",
-    "gemini"
+    "claude",
+    "chatgpt",
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-9148e31342",
+   "id": "s-1614dcde47",
    "items": [
-    "4283260188e8"
+    "8d36afd406d2"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "tecnoblog"
    ],
    "priority": "skip",
-   "score": 39,
+   "score": 38,
    "sources": [
-    "google-dev"
+    "tecnoblog"
    ],
-   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+   "title": "Claude copia ChatGPT e agora salva senhas de sites",
+   "url": "https://tecnoblog.net/noticias/claude-copia-chatgpt-e-agora-salva-senhas-de-sites/"
   },
   {
-   "age_hours": 29.4,
+   "age_hours": 13.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
+    "freshness": 0.5,
+    "hn": 0.58,
     "trust": 0.6
    },
-   "first_published": "2026-12-22T17:21:32Z",
+   "first_published": "2026-12-23T14:08:29Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 600,
-   "id": "s-817f3317d1",
+   "hn_points": 30,
+   "id": "s-af21fd9b94",
    "items": [
-    "1e27e587ae87"
+    "7f3009582143"
    ],
    "n_sources": 1,
    "orgs": [
@@ -835,42 +741,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+   "title": "What Claude 3D Builds produces",
+   "url": "https://compilecad.com/claude-3d-builds"
   },
   {
-   "age_hours": 30.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-22T15:58:09Z",
-   "fit_hits": [
-    "mistral"
-   ],
-   "hn_points": 1525,
-   "id": "s-89ef39eb0c",
-   "items": [
-    "2e891ab36988"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/"
-  },
-  {
-   "age_hours": 27.0,
+   "age_hours": 31.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -901,70 +776,100 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
   },
   {
-   "age_hours": 6.0,
+   "age_hours": 6.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.58,
+    "fit": 0.0,
     "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.55
+    "hn": 0.39,
+    "trust": 0.6
    },
-   "first_published": "2026-12-23T16:50:00Z",
+   "first_published": "2026-12-23T20:32:09Z",
    "fit_hits": [
-    "agent",
-    "rag"
+    "shares"
    ],
-   "hn_points": 0,
-   "id": "s-e28bc31bff",
+   "hn_points": 10,
+   "id": "s-05de8e1071",
    "items": [
-    "434bd4f80e37"
+    "1440fa9d88fc"
    ],
    "n_sources": 1,
    "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Klage gescheitert: KI-Assistenten dürfen keine Behördenanträge stellen",
-   "url": "https://www.heise.de/news/Klage-gescheitert-KI-Assistenten-duerfen-keine-Behoerdenantraege-stellen-11571021.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 3.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-23T18:51:10Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-7961b417b7",
-   "items": [
-    "410f1abbdcd6"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 37,
    "sources": [
-    "techcrunch-ai"
+    "hn-top"
    ],
-   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+   "title": "UK Judiciary Shares AI Prompts for Litigants in Person",
+   "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
   },
   {
-   "age_hours": 6.4,
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.91,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-23T23:53:32Z",
+   "fit_hits": [],
+   "hn_points": 250,
+   "id": "s-73a1428e16",
+   "items": [
+    "63f33561d49b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+   "url": "https://micjm.com/blog/opus-5.6-most-condescending/"
+  },
+  {
+   "age_hours": 27.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.25,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-22T23:28:45Z",
+   "fit_hits": [
+    "agent",
+    "mcp",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-9148e31342",
+   "items": [
+    "4283260188e8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  },
+  {
+   "age_hours": 5.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -973,14 +878,14 @@
     "hn": 0.0,
     "trust": 0.65
    },
-   "first_published": "2026-12-23T16:21:50Z",
+   "first_published": "2026-12-23T21:52:19Z",
    "fit_hits": [
     "agent"
    ],
    "hn_points": 0,
-   "id": "s-9160d05c2d",
+   "id": "s-921e8d3603",
    "items": [
-    "de273f5ff224"
+    "e59e3d4bb3b8"
    ],
    "n_sources": 1,
    "orgs": [
@@ -991,87 +896,27 @@
    "sources": [
     "aws-ml"
    ],
-   "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
-   "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+   "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/"
   },
   {
-   "age_hours": 3.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.89,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T19:26:21Z",
-   "fit_hits": [],
-   "hn_points": 225,
-   "id": "s-a2b4d40c2b",
-   "items": [
-    "285a7f0daf0a"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
-   "url": "https://news.ycombinator.com/item?id=51027707"
-  },
-  {
-   "age_hours": 5.8,
+   "age_hours": 20.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.65
+    "freshness": 0.33,
+    "hn": 0.81,
+    "trust": 0.6
    },
-   "first_published": "2026-12-23T17:00:00Z",
+   "first_published": "2026-12-23T06:40:37Z",
    "fit_hits": [
     "agent"
    ],
-   "hn_points": 0,
-   "id": "s-b175221c2e",
+   "hn_points": 125,
+   "id": "s-f73cadd1f1",
    "items": [
-    "89b647e202f8"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "technologyreview"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
-  },
-  {
-   "age_hours": 9.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.58,
-    "hn": 0.71,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T12:58:14Z",
-   "fit_hits": [
-    "crypto"
-   ],
-   "hn_points": 75,
-   "id": "s-dfab52972b",
-   "items": [
-    "538ab51e3beb"
+    "8d596d8c37e9"
    ],
    "n_sources": 1,
    "orgs": [
@@ -1082,71 +927,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Making sense of Anthropic's crypto dump",
-   "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"
+   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
   },
   {
-   "age_hours": 5.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.75,
-    "hn": 0.92,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T17:46:50Z",
-   "fit_hits": [],
-   "hn_points": 275,
-   "id": "s-2e81f23ff3",
-   "items": [
-    "f8929be2240e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
-  },
-  {
-   "age_hours": 39.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-22T07:21:28Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 950,
-   "id": "s-4df21df891",
-   "items": [
-    "736a9c0836a4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Where did you move to from Claude Code",
-   "url": "https://news.ycombinator.com/item?id=51002896"
-  },
-  {
-   "age_hours": 101.8,
+   "age_hours": 106.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1179,7 +964,7 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 40.7,
+   "age_hours": 33.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -1188,14 +973,14 @@
     "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-22T06:05:14Z",
+   "first_published": "2026-12-22T17:21:32Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 1650,
-   "id": "s-6a204b9f7d",
+   "hn_points": 600,
+   "id": "s-817f3317d1",
    "items": [
-    "97dee00b366e"
+    "1e27e587ae87"
    ],
    "n_sources": 1,
    "orgs": [
@@ -1206,75 +991,99 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
   },
   {
-   "age_hours": 28.6,
+   "age_hours": 35.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.8
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
    },
-   "first_published": "2026-12-22T18:11:01Z",
+   "first_published": "2026-12-22T15:58:09Z",
    "fit_hits": [
-    "open-source",
-    "agent",
-    "gemini",
-    "how to",
-    "valuation"
+    "mistral"
    ],
-   "hn_points": 0,
-   "id": "s-86cb063b9e",
+   "hn_points": 1525,
+   "id": "s-89ef39eb0c",
    "items": [
-    "157750a87e29"
+    "2e891ab36988"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "google-dev"
+    "hn-top"
    ],
-   "title": "Tuning evaluation metrics to your agent's domain",
-   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/"
   },
   {
-   "age_hours": 27.8,
+   "age_hours": 7.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.95
+    "fit": 0.0,
+    "freshness": 0.67,
+    "hn": 1.0,
+    "trust": 0.6
    },
-   "first_published": "2026-12-22T19:00:00Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-aeb6ccc70b",
+   "first_published": "2026-12-23T19:26:21Z",
+   "fit_hits": [],
+   "hn_points": 450,
+   "id": "s-a2b4d40c2b",
    "items": [
-    "108a1d8cdcce"
+    "285a7f0daf0a"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "openai-news"
+    "hn-top"
    ],
-   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-   "url": "https://openai.com/index/chatgpt-financial-services-updates"
+   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "url": "https://news.ycombinator.com/item?id=51027707"
+  },
+  {
+   "age_hours": 14.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.5,
+    "hn": 0.71,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-23T12:58:14Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 75,
+   "id": "s-dfab52972b",
+   "items": [
+    "538ab51e3beb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Making sense of Anthropic's crypto dump",
+   "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"
   }
  ]
 }

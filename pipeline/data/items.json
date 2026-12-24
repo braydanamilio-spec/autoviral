@@ -1,6 +1,88 @@
 {
  "items": [
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "id": "e6094ba521d5",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Agent Development Kit (ADK) for Java 2.0 brings graph-based workflow orchestration to Java with a fluent builder DSL, strongly typed function and tool nodes, ClassifierNode routing, declarative retries, and human-in-the-loop pause and resume. Alongside workflow graphs, the release builds on recent enterprise additions including Spring AI and Spring Boot integration that works both ways (use Spring",
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "id": "d660137b659e",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "When an agent modifies files, databases, or services, checking only its final reply or trajectory cannot prove the resulting state is right. Managed Harbor sandbox evaluation, now in Public Preview in Gemini platform's evaluation service, runs open-source Harbor tasks inside gVisor sandboxes in your Google Cloud project and pairs deterministic test scripts with trajectory metrics, versioned datase",
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "id": "21d3a8feb805",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-24T01:38:04Z",
+   "source": "aws-ml",
+   "summary": "Amazon Bedrock AgentCore now supports third-party guardrails, so you can apply security checks from providers you already use to agent prompts, model responses, and tool interactions. AgentCore policy makes the final allow or deny decision outside the agent's code.",
+   "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "id": "7e6a8316aec1",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-23T23:54:25Z",
+   "source": "aws-ml",
+   "summary": "HPE's FinOps team made multicloud cost management self-service by building an AI-powered semantic layer on AWS Quick. Engineers and executives can now ask natural language questions about AWS and other cloud provider costs and get fast, trustworthy answers in seconds, instead of filing a ticket and waiting for the FinOps team.",
+   "title": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "hn": {
+    "comments": 150,
+    "id": 51030873,
+    "points": 250
+   },
+   "id": "63f33561d49b",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T23:53:32Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+   "url": "https://micjm.com/blog/opus-5.6-most-condescending/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "hn": {
+    "comments": 0,
+    "id": 51030392,
+    "points": 30
+   },
+   "id": "35045bdcdb3a",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-23T23:06:06Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ono-Sendai Model 7",
+   "url": "https://runbeyondreality.com/"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-23T22:45:37Z",
    "id": "6dee6f47b6af",
@@ -103,9 +185,9 @@
    "category": "community",
    "first_seen": "2026-12-23T22:45:37Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 51028083,
-    "points": 75
+    "points": 125
    },
    "id": "91f48fc9d510",
    "lang": "en",
@@ -120,9 +202,9 @@
    "category": "community",
    "first_seen": "2026-12-23T22:45:37Z",
    "hn": {
-    "comments": 100,
+    "comments": 175,
     "id": 51027707,
-    "points": 225
+    "points": 450
    },
    "id": "285a7f0daf0a",
    "lang": "en",
@@ -185,9 +267,9 @@
    "category": "community",
    "first_seen": "2026-12-23T22:45:37Z",
    "hn": {
-    "comments": 125,
+    "comments": 150,
     "id": 51026332,
-    "points": 275
+    "points": 350
    },
    "id": "f8929be2240e",
    "lang": "en",
@@ -216,7 +298,7 @@
    "hn": {
     "comments": 0,
     "id": 51025904,
-    "points": 75
+    "points": 100
    },
    "id": "445778499a86",
    "lang": "en",
@@ -423,7 +505,7 @@
    "hn": {
     "comments": 75,
     "id": 51022963,
-    "points": 275
+    "points": 300
    },
    "id": "c21888923342",
    "lang": "en",
@@ -1467,6 +1549,18 @@
    "summary": "",
    "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
    "url": "https://news.ycombinator.com/item?id=51016411"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-24T03:06:18Z",
+   "id": "b0632bb35391",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-23T00:00:00Z",
+   "source": "openai-news",
+   "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+   "title": "A Sonnet for Another Machine",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
   },
   {
    "category": "official_blog",
@@ -10585,220 +10679,6 @@
    "summary": "Không chỉ lo AI giành việc, nhiều người còn sợ nhân loại diệt vong, giảm tư duy phản biện... buộc các chuyên gia tâm lý phải tìm phương pháp điều trị mới.",
    "title": "Nỗi sợ AI không còn dừng ở chuyện mất việc làm",
    "url": "https://vnexpress.net/noi-so-ai-khong-con-dung-o-chuyen-mat-viec-lam-5156970.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T08:17:13Z",
-   "id": "8960ad941920",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-17T02:43:15Z",
-   "source": "producthunt-ai",
-   "summary": "The official Hermes Agent app for iOS and Android Discussion | Link",
-   "title": "Hermes Mobile",
-   "url": "https://www.producthunt.com/products/hermes-4"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T15:18:56Z",
-   "id": "1a1c1d8508d8",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-17T01:31:27Z",
-   "source": "producthunt-ai",
-   "summary": "Fine-tune open-weight models on your production traces Discussion | Link",
-   "title": "Metergraph Fine Tuned Models",
-   "url": "https://www.producthunt.com/products/metergraph"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "79c8c257ae7e",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-17T01:16:32Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed fix(core): make older tool response collapsing idempotent and batch-gated by @whosedream in #30597 fix(ci): scope linter cache by runtime and ignore .gemini-linters by @DavidAPierce in #30871 fix(core): fail closed on unclosed untrusted_context tags and preserve delimiters on truncation by @ssabat94 in #30870 fix(core,cli): add directory content signatures and filter CLI-managed fil",
-   "title": "Release v0.76.0-nightly.20261217.g34a994f4e",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "50ae2c52f7a1",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-17T01:09:56Z",
-   "source": "github-changelog",
-   "summary": "With Xcode 27.3, you can use GitHub Copilot directly in Xcode's built-in coding assistant without installing a beta version of Xcode. This integration brings Copilot's agentic coding capabilities int… The post GitHub Copilot is now generally available in Xcode appeared first on The GitHub Blog .",
-   "title": "GitHub Copilot is now generally available in Xcode",
-   "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "bffa7d7175d5",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-17T01:09:22Z",
-   "source": "techcrunch-ai",
-   "summary": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
-   "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-   "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "bbf3a0c5ebbd",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-17T01:05:10Z",
-   "source": "ollama",
-   "summary": "Nemotron 3.5 Decision 8B NVIDIA's nemotron-3.5-decision is now supported locally in Ollama. It is NVIDIA's first open decision model. It takes text and returns choices, yes/no probabilities and scores for the questions you supply. It is a 7.2 GB download. ollama run nemotron-3.5-decision \"Our checkout is down.\" --ask \"Is this urgent?\" Clef 2 Cloudflare's clef-2 is now supported locally in Ollama. ",
-   "title": "v0.40.23",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "472c4d9ae033",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-17T00:21:58Z",
-   "source": "techcrunch-ai",
-   "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety practices.",
-   "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-   "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "f982d0229e8f",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
-   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "eaeada1d26c3",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Muse Realtime Voice 1.0 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/muse-realtime-voice-1-0-now-available-on-ai-gateway"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-17T23:29:03Z",
-   "id": "c4fc46b87b12",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires no separate user tower or additional training. A relevance-gated score combines user features with t",
-   "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
-   "url": "https://machinelearning.apple.com/research/relevance-gated-personalization"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T15:18:56Z",
-   "id": "c0354fca394c",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-   "title": "PerfectTed is making AI everyone’s advantage",
-   "url": "https://openai.com/business/customer-stories/perfectted"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-17T23:29:03Z",
-   "id": "60d8ee8a1412",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs depends heavily on the number of tokens being verified. Using more verification tokens results in more e",
-   "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
-   "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T19:54:24Z",
-   "id": "57b9e19e9f84",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-   "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T19:54:24Z",
-   "id": "4559b19632c9",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-17T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "SmolSwarm: learning to collaborate through self-distillation",
-   "url": "https://huggingface.co/blog/smolswarm"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "hn": {
-    "comments": 650,
-    "id": 50927814,
-    "points": 1475
-   },
-   "id": "4b536e819a07",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T23:28:40Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "I don't want your goddamn Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "id": "70a3af0190c0",
-   "lang": "en",
-   "org": "anthropic",
-   "published": "2026-12-16T23:15:14Z",
-   "source": "claude-code",
-   "summary": "What's changed Bug fixes and reliability improvements",
-   "title": "v2.1.351",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T01:54:25Z",
-   "hn": {
-    "comments": 125,
-    "id": 50927560,
-    "points": 450
-   },
-   "id": "b095661dcaee",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-16T23:02:25Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-   "url": "https://wisdomtable.ai/"
   }
  ]
 }

@@ -2,6 +2,126 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-24T03:06:18Z",
+   "id": "s-c25210c46c",
+   "items": [
+    "d660137b659e"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-24T03:06:18Z",
+   "id": "s-7a7688b6aa",
+   "items": [
+    "e6094ba521d5"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-24T01:38:04Z",
+   "id": "s-387e9364dd",
+   "items": [
+    "21d3a8feb805"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-23T23:54:25Z",
+   "id": "s-f893644184",
+   "items": [
+    "7e6a8316aec1"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/"
+  },
+  {
+   "domains": [
+    "micjm.com"
+   ],
+   "first_published": "2026-12-23T23:53:32Z",
+   "id": "s-73a1428e16",
+   "items": [
+    "63f33561d49b"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+   "url": "https://micjm.com/blog/opus-5.6-most-condescending/"
+  },
+  {
+   "domains": [
+    "runbeyondreality.com"
+   ],
+   "first_published": "2026-12-23T23:06:06Z",
+   "id": "s-eff1e3cd28",
+   "items": [
+    "35045bdcdb3a"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Ono-Sendai Model 7",
+   "url": "https://runbeyondreality.com/"
+  },
+  {
+   "domains": [
     "techcrunch.com"
    ],
    "first_published": "2026-12-23T22:19:38Z",
@@ -2260,6 +2380,26 @@
    ],
    "title": "Animating worlds",
    "url": "https://openai.com/index/animating-worlds"
+  },
+  {
+   "domains": [
+    "openai.com"
+   ],
+   "first_published": "2026-12-23T00:00:00Z",
+   "id": "s-11af01232a",
+   "items": [
+    "b0632bb35391"
+   ],
+   "last_seen": "2026-12-24T03:06:18Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "A Sonnet for Another Machine",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
   },
   {
    "domains": [
@@ -13324,6 +13464,26 @@
   },
   {
    "domains": [
+    "mistral.ai"
+   ],
+   "first_published": "2026-12-17T18:33:57Z",
+   "id": "s-329aa05784",
+   "items": [
+    "bad633019b11"
+   ],
+   "last_seen": "2026-12-17T19:54:24Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mistral 5 Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/"
+  },
+  {
+   "domains": [
     "amazon.com"
    ],
    "first_published": "2026-12-17T18:31:34Z",
@@ -13461,6 +13621,26 @@
    ],
    "title": "Lovable now lets you vibe-code native iOS and Android apps",
    "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-17T18:09:01Z",
+   "id": "s-1775fe1f02",
+   "items": [
+    "c6623b5cb17f"
+   ],
+   "last_seen": "2026-12-19T10:35:23Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Muse Realtime Voice",
+   "url": "https://www.producthunt.com/products/meta-ai"
   },
   {
    "domains": [
@@ -16030,354 +16210,6 @@
    ],
    "title": "Nỗi sợ AI không còn dừng ở chuyện mất việc làm",
    "url": "https://vnexpress.net/noi-so-ai-khong-con-dung-o-chuyen-mat-viec-lam-5156970.html"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-17T02:43:15Z",
-   "id": "s-f6084e2e99",
-   "items": [
-    "8960ad941920"
-   ],
-   "last_seen": "2026-12-17T08:17:13Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Hermes Mobile",
-   "url": "https://www.producthunt.com/products/hermes-4"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-17T01:31:27Z",
-   "id": "s-89f884df67",
-   "items": [
-    "1a1c1d8508d8"
-   ],
-   "last_seen": "2026-12-17T15:18:56Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Metergraph Fine Tuned Models",
-   "url": "https://www.producthunt.com/products/metergraph"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-17T01:16:32Z",
-   "id": "s-70f2d1a0b9",
-   "items": [
-    "79c8c257ae7e"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20261217.g34a994f4e",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-17T01:09:56Z",
-   "id": "s-d685a3546b",
-   "items": [
-    "50ae2c52f7a1"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot is now generally available in Xcode",
-   "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-17T01:09:22Z",
-   "id": "s-9c9a7a4a94",
-   "items": [
-    "bffa7d7175d5"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-   "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-17T01:05:10Z",
-   "id": "s-8374b7b150",
-   "items": [
-    "bbf3a0c5ebbd"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "ollama"
-   ],
-   "size": 1,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.23",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-17T00:21:58Z",
-   "id": "s-578819d008",
-   "items": [
-    "472c4d9ae033"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-   "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-824bc94222",
-   "items": [
-    "4559b19632c9"
-   ],
-   "last_seen": "2026-12-17T19:54:24Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "SmolSwarm: learning to collaborate through self-distillation",
-   "url": "https://huggingface.co/blog/smolswarm"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-3bf7f4bcff",
-   "items": [
-    "c0354fca394c"
-   ],
-   "last_seen": "2026-12-17T15:18:56Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "PerfectTed is making AI everyone’s advantage",
-   "url": "https://openai.com/business/customer-stories/perfectted"
-  },
-  {
-   "domains": [
-    "mistral.ai",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-329aa05784",
-   "items": [
-    "f982d0229e8f",
-    "bad633019b11"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "hackernews",
-    "vercel"
-   ],
-   "size": 2,
-   "sources": [
-    "hn-top",
-    "vercel"
-   ],
-   "title": "Mistral 5 Flash and Nano now available on AI Gateway",
-   "url": "https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-2521eacaea",
-   "items": [
-    "57b9e19e9f84"
-   ],
-   "last_seen": "2026-12-17T19:54:24Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-   "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
-  },
-  {
-   "domains": [
-    "producthunt.com",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-1775fe1f02",
-   "items": [
-    "eaeada1d26c3",
-    "c6623b5cb17f"
-   ],
-   "last_seen": "2026-12-19T10:35:23Z",
-   "orgs": [
-    "producthunt",
-    "vercel"
-   ],
-   "size": 2,
-   "sources": [
-    "producthunt-ai",
-    "vercel"
-   ],
-   "title": "Muse Realtime Voice 1.0 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/muse-realtime-voice-1-0-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "apple.com"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-0c76e26323",
-   "items": [
-    "60d8ee8a1412"
-   ],
-   "last_seen": "2026-12-17T23:29:03Z",
-   "orgs": [
-    "apple"
-   ],
-   "size": 1,
-   "sources": [
-    "apple-ml"
-   ],
-   "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
-   "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding"
-  },
-  {
-   "domains": [
-    "apple.com"
-   ],
-   "first_published": "2026-12-17T00:00:00Z",
-   "id": "s-00e6f8ce9d",
-   "items": [
-    "c4fc46b87b12"
-   ],
-   "last_seen": "2026-12-17T23:29:03Z",
-   "orgs": [
-    "apple"
-   ],
-   "size": 1,
-   "sources": [
-    "apple-ml"
-   ],
-   "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
-   "url": "https://machinelearning.apple.com/research/relevance-gated-personalization"
-  },
-  {
-   "domains": [
-    "ycombinator.com"
-   ],
-   "first_published": "2026-12-16T23:28:40Z",
-   "id": "s-ae943c8f3d",
-   "items": [
-    "4b536e819a07"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "I don't want your goddamn Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-16T23:15:14Z",
-   "id": "s-c4b45c593d",
-   "items": [
-    "70a3af0190c0"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "anthropic"
-   ],
-   "size": 1,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.351",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351"
-  },
-  {
-   "domains": [
-    "wisdomtable.ai"
-   ],
-   "first_published": "2026-12-16T23:02:25Z",
-   "id": "s-7ae2946bb0",
-   "items": [
-    "b095661dcaee"
-   ],
-   "last_seen": "2026-12-17T01:54:25Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-   "url": "https://wisdomtable.ai/"
   }
  ]
 }
