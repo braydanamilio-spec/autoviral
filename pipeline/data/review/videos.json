@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T02:40:58Z",
+ "updated": "2026-12-24T02:41:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27761,7 +27761,7 @@
     "updated": "2026-12-24T02:15:24Z",
     "stored": true
    },
-   "updated": "2026-12-24T02:15:24Z",
+   "updated": "2026-12-24T02:41:57Z",
    "qc": {
     "draft": {
      "total": 65.9,
@@ -27794,7 +27794,17 @@
    "voiced_at": "2026-12-24T02:15:24Z",
    "run_id": "51482696340",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51482696340",
-   "artifact": "long-ai-small-business-pt-BR"
+   "artifact": "long-ai-small-business-pt-BR",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-small-business.pt-BR",
+    "url": "/pt/guides/3-jeitos-seguros-de-usar-ia-numa-lojinha/",
+    "words": 1906,
+    "links_ok": 2,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-24T02:41:57Z"
+   }
   },
   {
    "id": "ai-small-business.de",
