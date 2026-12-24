@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:56:22Z",
+ "updated": "2026-12-24T02:00:03Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27662,13 +27662,13 @@
    "lang": "en",
    "kind": "long",
    "title": "3 safe ways to use AI in a small shop",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "dda041c676b0c2c7",
    "pipe": {
     "voiced": [
      "2026-12-24T01:28:29Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51482672283,
     "since": "2026-12-24T01:28:29Z",
@@ -27684,12 +27684,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.4
+     "draft": 93.4,
+     "post": 93.3
     },
     "fails": 0,
-    "updated": "2026-12-24T01:28:04Z"
+    "updated": "2026-12-24T02:00:03Z",
+    "stored": true
    },
-   "updated": "2026-12-24T01:28:29Z",
+   "updated": "2026-12-24T02:00:03Z",
    "qc": {
     "draft": {
      "total": 64.4,
@@ -27697,8 +27699,32 @@
      "pacing": 7.67,
      "run_id": "51478353423",
      "updated": "2026-12-24T01:22:39Z"
+    },
+    "post": {
+     "score": 93.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.802,
+      "pacing": 0.856
+     }
     }
-   }
+   },
+   "voiced_sha": "dda041c676b0c2c7",
+   "voiced_at": "2026-12-24T02:00:03Z",
+   "run_id": "51482672283",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51482672283",
+   "artifact": "long-ai-small-business-en"
   },
   {
    "id": "ai-small-business.pt-BR",
