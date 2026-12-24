@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:06:12Z",
+ "updated": "2026-12-24T01:06:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27614,6 +27614,33 @@
     "alert": false
    },
    "updated": "2026-12-24T01:01:07Z"
+  },
+  {
+   "id": "ai-small-business.de",
+   "slug": "ai-small-business",
+   "lang": "de",
+   "kind": "long",
+   "title": "3 sichere Wege, KI im kleinen Laden zu nutzen",
+   "stage": "draft_silent",
+   "script_sha": "870dd5591800333b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51479254717,
+    "since": "2026-12-24T01:06:36Z",
+    "sig": "da44fe7e4a4f59de",
+    "sig_parts": {
+     "script": "870dd5591800333b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "870dd5591800333b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-24T01:06:36Z"
   }
  ]
 }
