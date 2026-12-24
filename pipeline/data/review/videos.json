@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T02:40:54Z",
+ "updated": "2026-12-24T02:40:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27867,7 +27867,7 @@
    "lang": "fr",
    "kind": "long",
    "title": "3 façons sûres d'utiliser l'IA dans une petite boutique",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "04b373d7752df40d",
    "pipe": {
     "voiced": [],
@@ -27892,7 +27892,7 @@
     "fails": 0,
     "updated": "2026-12-24T01:44:36Z"
    },
-   "updated": "2026-12-24T01:44:36Z",
+   "updated": "2026-12-24T02:40:58Z",
    "qc": {
     "draft": {
      "total": 65.5,
@@ -27900,8 +27900,31 @@
      "pacing": 7.8,
      "run_id": "51480151641",
      "updated": "2026-12-24T01:42:19Z"
+    },
+    "post": {
+     "score": 97.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.933,
+      "pacing": 0.881
+     }
     }
-   }
+   },
+   "run_id": 51487102725,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51487102725",
+   "voiced_sha": "04b373d7752df40d",
+   "voiced_at": "2026-12-24T02:40:58Z"
   },
   {
    "id": "ai-small-business.es",
