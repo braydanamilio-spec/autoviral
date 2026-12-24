@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T19:19:39Z",
+ "updated": "2026-12-24T19:19:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -14594,7 +14594,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50304812607",
    "artifact": "videos-claude-md-memory",
    "drafted_at": "2026-12-16T03:00:13Z",
-   "updated": "2026-12-23T19:26:40Z",
+   "updated": "2026-12-24T19:19:41Z",
    "qc": {
     "pre": {
      "score": 93.4,
@@ -14622,7 +14622,14 @@
     }
    },
    "voiced_sha": "72eb584d00425b01",
-   "voiced_at": "2026-12-18T13:40:17Z"
+   "voiced_at": "2026-12-18T13:40:17Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-24T19:19:41Z",
+    "publish_at": "2026-12-29T06:20:00Z",
+    "fb_publish_at": "2026-12-29T08:50:00+01:00"
+   }
   },
   {
    "id": "ai-bias-basics.de.v3",
