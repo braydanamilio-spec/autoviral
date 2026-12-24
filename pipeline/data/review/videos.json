@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:08:44Z",
+ "updated": "2026-12-24T01:11:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27172,13 +27172,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Warum KI-Antworten je nach Sprache abweichen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c70e2987a49b3f77",
    "pipe": {
     "voiced": [
      "2026-12-24T00:33:14Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51474019636,
     "since": "2026-12-24T00:33:14Z",
@@ -27194,12 +27194,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.5
+     "draft": 94.5,
+     "post": 95.4
     },
     "fails": 0,
-    "updated": "2026-12-24T00:32:32Z"
+    "updated": "2026-12-24T01:11:40Z",
+    "stored": true
    },
-   "updated": "2026-12-24T00:33:14Z",
+   "updated": "2026-12-24T01:11:40Z",
    "qc": {
     "draft": {
      "total": 65.0,
@@ -27207,8 +27209,32 @@
      "pacing": 7.51,
      "run_id": "51469293185",
      "updated": "2026-12-24T00:27:52Z"
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.861,
+      "pacing": 0.909
+     }
     }
-   }
+   },
+   "voiced_sha": "c70e2987a49b3f77",
+   "voiced_at": "2026-12-24T01:11:40Z",
+   "run_id": "51474019636",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51474019636",
+   "artifact": "long-ai-bias-basics-de"
   },
   {
    "id": "ai-bias-basics.fr",
