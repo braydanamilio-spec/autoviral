@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T00:21:21Z",
+ "updated": "2026-12-24T00:22:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27299,7 +27299,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-24T00:04:29Z"
+   "updated": "2026-12-24T00:04:29Z",
+   "qc": {
+    "draft": {
+     "total": 61.5,
+     "visual": 23.04,
+     "pacing": 6.13,
+     "run_id": "51469429406",
+     "updated": "2026-12-24T00:22:18Z"
+    }
+   }
   },
   {
    "id": "ai-bias-basics.ja",
