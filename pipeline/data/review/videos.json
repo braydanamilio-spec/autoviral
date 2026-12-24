@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:00:30Z",
+ "updated": "2026-12-24T01:00:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27374,13 +27374,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "भाषा बदलने पर AI के जवाब क्यों बदलते हैं",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "af6771389ce31144",
    "pipe": {
     "voiced": [
      "2026-12-24T00:27:24Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51473084509,
     "since": "2026-12-24T00:27:24Z",
@@ -27396,12 +27396,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 88.6
+     "draft": 88.6,
+     "post": 93.8
     },
     "fails": 0,
-    "updated": "2026-12-24T00:26:36Z"
+    "updated": "2026-12-24T01:00:33Z",
+    "stored": true
    },
-   "updated": "2026-12-24T00:27:24Z",
+   "updated": "2026-12-24T01:00:33Z",
    "qc": {
     "draft": {
      "total": 61.5,
@@ -27409,8 +27411,32 @@
      "pacing": 6.13,
      "run_id": "51469429406",
      "updated": "2026-12-24T00:22:18Z"
+    },
+    "post": {
+     "score": 93.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.974,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.867,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "af6771389ce31144",
+   "voiced_at": "2026-12-24T01:00:33Z",
+   "run_id": "51473084509",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51473084509",
+   "artifact": "long-ai-bias-basics-hi"
   },
   {
    "id": "ai-bias-basics.ja",
