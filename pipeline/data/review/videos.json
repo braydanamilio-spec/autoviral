@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T00:44:55Z",
+ "updated": "2026-12-24T01:00:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27304,13 +27304,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Kenapa jawaban AI berbeda tergantung bahasa",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "dc3f0f51c9533e89",
    "pipe": {
     "voiced": [
      "2026-12-24T00:27:10Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51473050721,
     "since": "2026-12-24T00:27:10Z",
@@ -27326,12 +27326,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.5
+     "draft": 94.5,
+     "post": 95.4
     },
     "fails": 0,
-    "updated": "2026-12-24T00:26:31Z"
+    "updated": "2026-12-24T01:00:30Z",
+    "stored": true
    },
-   "updated": "2026-12-24T00:27:10Z",
+   "updated": "2026-12-24T01:00:30Z",
    "qc": {
     "draft": {
      "total": 65.0,
@@ -27339,8 +27341,32 @@
      "pacing": 7.48,
      "run_id": "51469395308",
      "updated": "2026-12-24T00:24:47Z"
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.858,
+      "pacing": 0.924
+     }
     }
-   }
+   },
+   "voiced_sha": "dc3f0f51c9533e89",
+   "voiced_at": "2026-12-24T01:00:30Z",
+   "run_id": "51473050721",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51473050721",
+   "artifact": "long-ai-bias-basics-id"
   },
   {
    "id": "ai-bias-basics.hi",
