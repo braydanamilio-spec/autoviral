@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T19:19:03Z",
+ "updated": "2026-12-24T19:19:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -13384,7 +13384,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/50236073149",
    "artifact": "videos-ai-glossary",
    "drafted_at": "2026-12-15T14:45:12Z",
-   "updated": "2026-12-24T11:00:04Z",
+   "updated": "2026-12-24T19:19:06Z",
    "qc": {
     "pre": {
      "score": 93.7,
@@ -13412,7 +13412,14 @@
     }
    },
    "voiced_sha": "cbb5dac9c58ad436",
-   "voiced_at": "2026-12-18T06:07:33Z"
+   "voiced_at": "2026-12-18T06:07:33Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-24T19:19:06Z",
+    "publish_at": "2026-12-28T19:00:00Z",
+    "fb_publish_at": "2026-12-28T17:30:00-03:00"
+   }
   },
   {
    "id": "ai-email-writer.de.v3",
