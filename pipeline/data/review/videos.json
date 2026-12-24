@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T10:57:37Z",
+ "updated": "2026-12-24T10:57:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10235,7 +10235,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49955023094",
    "artifact": "videos-ai-learning-plan",
    "drafted_at": "2026-12-12T23:08:49Z",
-   "updated": "2026-12-24T01:54:08Z",
+   "updated": "2026-12-24T10:57:40Z",
    "qc": {
     "pre": {
      "score": 95.7,
@@ -10263,7 +10263,14 @@
     }
    },
    "voiced_sha": "f21bac238bc0f073",
-   "voiced_at": "2026-12-17T02:09:23Z"
+   "voiced_at": "2026-12-17T02:09:23Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-24T10:57:40Z",
+    "publish_at": "2026-12-27T06:20:00Z",
+    "fb_publish_at": "2026-12-27T08:50:00+01:00"
+   }
   },
   {
    "id": "ai-learning-plan.pt-BR.v3",
