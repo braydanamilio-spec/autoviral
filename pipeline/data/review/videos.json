@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T00:39:26Z",
+ "updated": "2026-12-24T00:44:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27392,13 +27392,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIの答えが、言語で変わるのはなぜ？",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "0099959983502847",
    "pipe": {
     "voiced": [
      "2026-12-24T00:21:21Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51472138342,
     "since": "2026-12-24T00:21:21Z",
@@ -27414,12 +27414,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 99.1
+     "draft": 99.1,
+     "post": 96.5
     },
     "fails": 0,
-    "updated": "2026-12-24T00:20:47Z"
+    "updated": "2026-12-24T00:44:32Z",
+    "stored": true
    },
-   "updated": "2026-12-24T00:21:21Z",
+   "updated": "2026-12-24T00:44:32Z",
    "qc": {
     "draft": {
      "total": 70.1,
@@ -27427,8 +27429,32 @@
      "pacing": 8.0,
      "run_id": "51469463089",
      "updated": "2026-12-24T00:16:30Z"
+    },
+    "post": {
+     "score": 96.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.977,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.975,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.981,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "0099959983502847",
+   "voiced_at": "2026-12-24T00:44:32Z",
+   "run_id": "51472138342",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51472138342",
+   "artifact": "long-ai-bias-basics-ja"
   }
  ]
 }
