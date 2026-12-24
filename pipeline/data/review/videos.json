@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:50:54Z",
+ "updated": "2026-12-24T01:50:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -2346,7 +2346,7 @@
     },
     "fail_kind": "visual"
    },
-   "updated": "2026-12-23T19:18:15Z",
+   "updated": "2026-12-24T01:50:57Z",
    "run_id": 49223106842,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49223106842",
    "artifact": "videos-context-windows",
@@ -2378,7 +2378,14 @@
     }
    },
    "voiced_sha": "8d9b32df41f0ee5d",
-   "voiced_at": "2026-12-14T06:01:32Z"
+   "voiced_at": "2026-12-14T06:01:32Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-24T01:50:57Z",
+    "publish_at": "2026-12-25T09:00:00Z",
+    "fb_publish_at": "2026-12-25T17:30:00+07:00"
+   }
   },
   {
    "id": "context-windows.en.v3",
