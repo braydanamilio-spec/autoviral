@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T00:44:32Z",
+ "updated": "2026-12-24T00:44:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27455,6 +27455,33 @@
    "run_id": "51472138342",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51472138342",
    "artifact": "long-ai-bias-basics-ja"
+  },
+  {
+   "id": "ai-small-business.vi",
+   "slug": "ai-small-business",
+   "lang": "vi",
+   "kind": "long",
+   "title": "3 cách dùng AI an toàn cho cửa hàng nhỏ",
+   "stage": "draft_silent",
+   "script_sha": "85be6ab0f4b874e3",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51475859139,
+    "since": "2026-12-24T00:44:55Z",
+    "sig": "5d8cf3ff3e68276f",
+    "sig_parts": {
+     "script": "85be6ab0f4b874e3",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "85be6ab0f4b874e3",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-24T00:44:55Z"
   }
  ]
 }
