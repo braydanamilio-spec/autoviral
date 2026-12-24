@@ -107,17 +107,12 @@
   },
   {
    "d": "2026-12-23",
-   "views": 1380,
+   "views": 1390,
    "visits": 1380
   }
  ],
- "generated_at": "2026-12-23T19:56:55Z",
+ "generated_at": "2026-12-24T00:17:43Z",
  "hourly_48h": [
-  {
-   "t": "2026-12-21T20:00:00Z",
-   "views": 1,
-   "visits": 1
-  },
   {
    "t": "2026-12-22T01:00:00Z",
    "views": 1,
@@ -252,27 +247,42 @@
    "t": "2026-12-23T18:00:00Z",
    "views": 1,
    "visits": 1
+  },
+  {
+   "t": "2026-12-23T21:00:00Z",
+   "views": 4,
+   "visits": 3
+  },
+  {
+   "t": "2026-12-23T22:00:00Z",
+   "views": 5,
+   "visits": 4
+  },
+  {
+   "t": "2026-12-23T23:00:00Z",
+   "views": 1,
+   "visits": 1
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-23T19:56:55Z",
+ "last_ok_at": "2026-12-24T00:17:43Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
  "web_vitals_p75_28d": {
   "cls": 0.001,
-  "fcp_ms": 280,
-  "inp_ms": 152,
-  "lcp_ms": 284,
-  "samples": 101000,
-  "ttfb_ms": 118
+  "fcp_ms": 284,
+  "inp_ms": 48,
+  "lcp_ms": 320,
+  "samples": 97170,
+  "ttfb_ms": 123
  },
  "windows": {
   "14": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 12430,
+     "views": 12440,
      "visits": 12400
     },
     {
@@ -323,6 +333,11 @@
      "visits": 0
     },
     {
+     "name": "BR",
+     "views": 20,
+     "visits": 10
+    },
+    {
      "name": "JP",
      "views": 20,
      "visits": 20
@@ -336,11 +351,6 @@
      "name": "KR",
      "views": 10,
      "visits": 0
-    },
-    {
-     "name": "BR",
-     "views": 10,
-     "visits": 10
     },
     {
      "name": "AR",
@@ -361,7 +371,7 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 17610,
+     "views": 17620,
      "visits": 17580
     },
     {
@@ -393,7 +403,7 @@
     },
     {
      "name": "Linux",
-     "views": 100,
+     "views": 110,
      "visits": 90
     },
     {
@@ -425,7 +435,7 @@
     },
     {
      "path": "/apps/speech-to-text/",
-     "views": 310,
+     "views": 320,
      "visits": 290
     },
     {
@@ -542,7 +552,7 @@
     },
     {
      "name": "aistepguide.com",
-     "views": 40,
+     "views": 50,
      "visits": 0
     },
     {
@@ -551,14 +561,14 @@
      "visits": 30
     }
    ],
-   "views": 21640,
-   "visits": 21600
+   "views": 19590,
+   "visits": 19540
   },
   "28": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 29180,
+     "views": 29190,
      "visits": 28980
     },
     {
@@ -619,6 +629,11 @@
      "visits": 30
     },
     {
+     "name": "BR",
+     "views": 20,
+     "visits": 10
+    },
+    {
      "name": "JP",
      "views": 20,
      "visits": 20
@@ -635,11 +650,6 @@
     },
     {
      "name": "IL",
-     "views": 10,
-     "visits": 10
-    },
-    {
-     "name": "BR",
      "views": 10,
      "visits": 10
     },
@@ -672,7 +682,7 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 54720,
+     "views": 54730,
      "visits": 51570
     },
     {
@@ -704,7 +714,7 @@
     },
     {
      "name": "Linux",
-     "views": 160,
+     "views": 170,
      "visits": 150
     },
     {
@@ -746,7 +756,7 @@
     },
     {
      "path": "/apps/speech-to-text/",
-     "views": 1490,
+     "views": 1500,
      "visits": 1440
     },
     {
@@ -848,7 +858,7 @@
     },
     {
      "name": "aistepguide.com",
-     "views": 4500,
+     "views": 4510,
      "visits": 0
     },
     {
@@ -862,14 +872,14 @@
      "visits": 30
     }
    ],
-   "views": 66360,
+   "views": 66370,
    "visits": 61860
   },
   "90": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 29180,
+     "views": 29190,
      "visits": 28980
     },
     {
@@ -930,6 +940,11 @@
      "visits": 30
     },
     {
+     "name": "BR",
+     "views": 20,
+     "visits": 10
+    },
+    {
      "name": "JP",
      "views": 20,
      "visits": 20
@@ -951,11 +966,6 @@
     },
     {
      "name": "TW",
-     "views": 10,
-     "visits": 10
-    },
-    {
-     "name": "BR",
      "views": 10,
      "visits": 10
     },
@@ -983,7 +993,7 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 54720,
+     "views": 54730,
      "visits": 51570
     },
     {
@@ -1015,7 +1025,7 @@
     },
     {
      "name": "Linux",
-     "views": 160,
+     "views": 170,
      "visits": 150
     },
     {
@@ -1057,7 +1067,7 @@
     },
     {
      "path": "/apps/speech-to-text/",
-     "views": 1490,
+     "views": 1500,
      "visits": 1440
     },
     {
@@ -1159,7 +1169,7 @@
     },
     {
      "name": "aistepguide.com",
-     "views": 4500,
+     "views": 4510,
      "visits": 0
     },
     {
@@ -1173,7 +1183,7 @@
      "visits": 30
     }
    ],
-   "views": 66360,
+   "views": 66370,
    "visits": 61860
   }
  }
