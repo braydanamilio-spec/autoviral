@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:42:19Z",
+ "updated": "2026-12-24T01:44:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27592,13 +27592,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "3 cách dùng AI an toàn cho cửa hàng nhỏ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "85be6ab0f4b874e3",
    "pipe": {
     "voiced": [
      "2026-12-24T01:12:06Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51480122855,
     "since": "2026-12-24T01:12:06Z",
@@ -27614,12 +27614,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.8
+     "draft": 95.8,
+     "post": 94.6
     },
     "fails": 0,
-    "updated": "2026-12-24T01:11:43Z"
+    "updated": "2026-12-24T01:44:32Z",
+    "stored": true
    },
-   "updated": "2026-12-24T01:12:06Z",
+   "updated": "2026-12-24T01:44:32Z",
    "qc": {
     "draft": {
      "total": 65.8,
@@ -27627,8 +27629,32 @@
      "pacing": 6.27,
      "run_id": "51475859139",
      "updated": "2026-12-24T01:08:44Z"
+    },
+    "post": {
+     "score": 94.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.943,
+      "loudness": 0.998,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.867,
+      "pacing": 0.829
+     }
     }
-   }
+   },
+   "voiced_sha": "85be6ab0f4b874e3",
+   "voiced_at": "2026-12-24T01:44:32Z",
+   "run_id": "51480122855",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51480122855",
+   "artifact": "long-ai-small-business-vi"
   },
   {
    "id": "ai-small-business.en",
