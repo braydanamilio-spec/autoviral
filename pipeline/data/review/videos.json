@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T19:26:40Z",
+ "updated": "2026-12-24T00:03:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27165,6 +27165,33 @@
     "example": false,
     "updated": "2026-12-23T11:43:14Z"
    }
+  },
+  {
+   "id": "ai-bias-basics.de",
+   "slug": "ai-bias-basics",
+   "lang": "de",
+   "kind": "long",
+   "title": "Warum KI-Antworten je nach Sprache abweichen",
+   "stage": "draft_silent",
+   "script_sha": "c70e2987a49b3f77",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51469293185,
+    "since": "2026-12-24T00:03:38Z",
+    "sig": "2568084788713ee0",
+    "sig_parts": {
+     "script": "c70e2987a49b3f77",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c70e2987a49b3f77",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-24T00:03:38Z"
   }
  ]
 }
