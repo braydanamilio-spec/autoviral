@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:22:39Z",
+ "updated": "2026-12-24T01:23:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27746,6 +27746,33 @@
     "alert": false
    },
    "updated": "2026-12-24T01:12:17Z"
+  },
+  {
+   "id": "ai-small-business.es",
+   "slug": "ai-small-business",
+   "lang": "es",
+   "kind": "long",
+   "title": "3 formas seguras de usar IA en una tienda pequeña",
+   "stage": "draft_silent",
+   "script_sha": "6c2c7a2ed4801222",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51481838048,
+    "since": "2026-12-24T01:23:00Z",
+    "sig": "5fe710efb554eb5f",
+    "sig_parts": {
+     "script": "6c2c7a2ed4801222",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "6c2c7a2ed4801222",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-24T01:23:00Z"
   }
  ]
 }
