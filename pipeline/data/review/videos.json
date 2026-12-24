@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T00:04:17Z",
+ "updated": "2026-12-24T00:04:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27273,6 +27273,33 @@
     "alert": false
    },
    "updated": "2026-12-24T00:04:17Z"
+  },
+  {
+   "id": "ai-bias-basics.hi",
+   "slug": "ai-bias-basics",
+   "lang": "hi",
+   "kind": "long",
+   "title": "भाषा बदलने पर AI के जवाब क्यों बदलते हैं",
+   "stage": "draft_silent",
+   "script_sha": "af6771389ce31144",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51469429406,
+    "since": "2026-12-24T00:04:29Z",
+    "sig": "09906ee62468054e",
+    "sig_parts": {
+     "script": "af6771389ce31144",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "af6771389ce31144",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-24T00:04:29Z"
   }
  ]
 }
