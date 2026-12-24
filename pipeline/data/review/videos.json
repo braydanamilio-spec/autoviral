@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:12:17Z",
+ "updated": "2026-12-24T01:22:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27242,13 +27242,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Pourquoi l'IA répond autrement selon la langue",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d93f1febdadd3418",
    "pipe": {
     "voiced": [
      "2026-12-24T00:39:26Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51474998651,
     "since": "2026-12-24T00:39:26Z",
@@ -27264,12 +27264,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 88.3
+     "draft": 88.3,
+     "post": 91.4
     },
     "fails": 0,
-    "updated": "2026-12-24T00:39:02Z"
+    "updated": "2026-12-24T01:22:36Z",
+    "stored": true
    },
-   "updated": "2026-12-24T00:39:26Z",
+   "updated": "2026-12-24T01:22:36Z",
    "qc": {
     "draft": {
      "total": 61.3,
@@ -27277,8 +27279,32 @@
      "pacing": 7.46,
      "run_id": "51469328562",
      "updated": "2026-12-24T00:37:32Z"
+    },
+    "post": {
+     "score": 91.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.998,
+      "loudness": 0.995,
+      "silence": 0.833,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.764,
+      "pacing": 0.887
+     }
     }
-   }
+   },
+   "voiced_sha": "d93f1febdadd3418",
+   "voiced_at": "2026-12-24T01:22:36Z",
+   "run_id": "51474998651",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51474998651",
+   "artifact": "long-ai-bias-basics-fr"
   },
   {
    "id": "ai-bias-basics.es",
