@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T02:15:24Z",
+ "updated": "2026-12-24T02:40:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27802,7 +27802,7 @@
    "lang": "de",
    "kind": "long",
    "title": "3 sichere Wege, KI im kleinen Laden zu nutzen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "870dd5591800333b",
    "pipe": {
     "voiced": [],
@@ -27827,7 +27827,7 @@
     "fails": 0,
     "updated": "2026-12-24T01:39:21Z"
    },
-   "updated": "2026-12-24T01:39:21Z",
+   "updated": "2026-12-24T02:40:54Z",
    "qc": {
     "draft": {
      "total": 65.2,
@@ -27835,8 +27835,31 @@
      "pacing": 7.48,
      "run_id": "51479254717",
      "updated": "2026-12-24T01:35:38Z"
+    },
+    "post": {
+     "score": 95.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.925,
+      "pacing": 0.917
+     }
     }
-   }
+   },
+   "run_id": 51487083173,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51487083173",
+   "voiced_sha": "870dd5591800333b",
+   "voiced_at": "2026-12-24T02:40:54Z"
   },
   {
    "id": "ai-small-business.fr",
