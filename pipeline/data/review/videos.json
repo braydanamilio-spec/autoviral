@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T01:00:33Z",
+ "updated": "2026-12-24T01:00:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27534,6 +27534,33 @@
     "alert": false
    },
    "updated": "2026-12-24T00:44:55Z"
+  },
+  {
+   "id": "ai-small-business.en",
+   "slug": "ai-small-business",
+   "lang": "en",
+   "kind": "long",
+   "title": "3 safe ways to use AI in a small shop",
+   "stage": "draft_silent",
+   "script_sha": "dda041c676b0c2c7",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51478353423,
+    "since": "2026-12-24T01:00:56Z",
+    "sig": "03738a8cab6c08ba",
+    "sig_parts": {
+     "script": "dda041c676b0c2c7",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "dda041c676b0c2c7",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-24T01:00:56Z"
   }
  ]
 }
