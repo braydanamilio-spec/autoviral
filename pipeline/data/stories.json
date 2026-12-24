@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 83.2,
+   "age_hours": 88.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 161.2,
+   "age_hours": 166.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -105,7 +105,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 89.2,
+   "age_hours": 94.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -161,40 +161,7 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-24T17:13:05Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 56,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 153.2,
+   "age_hours": 158.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -231,12 +198,109 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 4.5,
+   "age_hours": 2.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.83,
+    "freshness": 0.92,
+    "hn": 0.9,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-24T20:02:13Z",
+   "fit_hits": [
+    "codex"
+   ],
+   "hn_points": 250,
+   "id": "s-b37816112f",
+   "items": [
+    "2f1bf5f2fea6"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 53,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+   "url": "https://github.com/openai/codex/issues/70477"
+  },
+  {
+   "age_hours": 2.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-24T19:35:18Z",
+   "fit_hits": [
+    "mcp",
+    "copilot",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-5fd8303f08",
+   "items": [
+    "24951b41ee3b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 52,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Automations cron trigger and more in Copilot for JetBrains",
+   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+  },
+  {
+   "age_hours": 5.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-24T17:13:05Z",
+   "fit_hits": [
+    "release",
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
+   "items": [
+    "2bea34403959"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+  },
+  {
+   "age_hours": 9.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
     "hn": 0.92,
     "trust": 0.6
    },
@@ -254,7 +318,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 52,
+   "score": 47,
    "sources": [
     "hn-top"
    ],
@@ -262,40 +326,40 @@
    "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
   },
   {
-   "age_hours": 2.2,
+   "age_hours": 4.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.92,
+    "fit": 0.83,
+    "freshness": 0.83,
     "hn": 0.0,
-    "trust": 0.55
+    "trust": 0.6
    },
-   "first_published": "2026-12-24T15:00:00Z",
+   "first_published": "2026-12-24T18:00:00Z",
    "fit_hits": [
-    "claude",
-    "chatgpt",
-    "gpt"
+    "launch",
+    "agent",
+    "update"
    ],
    "hn_points": 0,
-   "id": "s-030bc2c4c8",
+   "id": "s-6d367b67e2",
    "items": [
-    "8601c956e2b7"
+    "99fbb3ce4660"
    ],
    "n_sources": 1,
    "orgs": [
-    "techcrunch"
+    "theverge"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 45,
    "sources": [
-    "techcrunch-ai"
+    "verge-ai"
    ],
-   "title": "Popular to-do app Things now works with ChatGPT and Claude",
-   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
   },
   {
-   "age_hours": 75.3,
+   "age_hours": 80.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -329,43 +393,45 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 11.9,
+   "age_hours": 7.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.75,
-    "trust": 0.6
+    "fit": 1.0,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.55
    },
-   "first_published": "2026-12-24T05:23:39Z",
+   "first_published": "2026-12-24T15:00:00Z",
    "fit_hits": [
-    "codex"
+    "claude",
+    "chatgpt",
+    "gpt"
    ],
-   "hn_points": 100,
-   "id": "s-8d4483d5f3",
+   "hn_points": 0,
+   "id": "s-030bc2c4c8",
    "items": [
-    "2dc0577079f2"
+    "8601c956e2b7"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "techcrunch"
    ],
    "priority": "normal",
    "score": 43,
    "sources": [
-    "hn-top"
+    "techcrunch-ai"
    ],
-   "title": "Did OpenAI just ban Codex from composing music through code?",
-   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
+   "title": "Popular to-do app Things now works with ChatGPT and Claude",
+   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
   },
   {
-   "age_hours": 14.1,
+   "age_hours": 19.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.5,
+    "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -383,8 +449,8 @@
    "orgs": [
     "google"
    ],
-   "priority": "normal",
-   "score": 41,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "google-dev"
    ],
@@ -392,134 +458,38 @@
    "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
   },
   {
-   "age_hours": 14.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.75,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-24T03:06:18Z",
-   "fit_hits": [
-    "open-source",
-    "agent",
-    "gemini",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-c25210c46c",
-   "items": [
-    "d660137b659e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
-  },
-  {
-   "age_hours": 2.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-24T14:36:00Z",
-   "fit_hits": [
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-299b4c2310",
-   "items": [
-    "ec9f4ab2f5ab"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Kommentar zur KI-Kryptoanalyse: Nichts Genaues weiß man immer noch nicht",
-   "url": "https://www.heise.de/meinung/Kommentar-zur-KI-Kryptoanalyse-Nichts-Genaues-weiss-man-immer-noch-nicht-11570649.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 21.3,
+   "age_hours": 16.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.87,
+    "freshness": 0.42,
+    "hn": 0.75,
     "trust": 0.6
    },
-   "first_published": "2026-12-23T19:56:25Z",
+   "first_published": "2026-12-24T05:23:39Z",
    "fit_hits": [
-    "agent"
+    "codex"
    ],
-   "hn_points": 200,
-   "id": "s-3ac06279d1",
+   "hn_points": 100,
+   "id": "s-8d4483d5f3",
    "items": [
-    "91f48fc9d510"
+    "2dc0577079f2"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 39,
    "sources": [
     "hn-top"
    ],
-   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
-   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+   "title": "Did OpenAI just ban Codex from composing music through code?",
+   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
   },
   {
-   "age_hours": 27.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.96,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T13:19:20Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 375,
-   "id": "s-a1fa4feb96",
-   "items": [
-    "2a6a9216cfa5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-  },
-  {
-   "age_hours": 43.2,
+   "age_hours": 48.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -551,7 +521,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 53.2,
+   "age_hours": 58.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -585,7 +555,72 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 69.4,
+   "age_hours": 19.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-24T03:06:18Z",
+   "fit_hits": [
+    "open-source",
+    "agent",
+    "gemini",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-c25210c46c",
+   "items": [
+    "d660137b659e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+  },
+  {
+   "age_hours": 26.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-23T19:17:45Z",
+   "fit_hits": [
+    "open-source"
+   ],
+   "hn_points": 650,
+   "id": "s-debce99268",
+   "items": [
+    "9f7bbe70c686"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Open-source AI backers are organizing for a Washington fight",
+   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+  },
+  {
+   "age_hours": 74.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -617,134 +652,7 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 9.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T07:32:26Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 10,
-   "id": "s-340dca1f8d",
-   "items": [
-    "3f3ee4e30741"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic filed patent applications for 8 of Claude's 270 biological conjectures",
-   "url": "https://twitter.com/choblin29/status/2135375741286338975"
-  },
-  {
-   "age_hours": 5.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.75,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T11:33:09Z",
-   "fit_hits": [],
-   "hn_points": 700,
-   "id": "s-d259095bd8",
-   "items": [
-    "28933bd86def"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-   "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
-  },
-  {
-   "age_hours": 7.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-24T09:43:00Z",
-   "fit_hits": [
-    "agent",
-    "guide",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-db000e2d72",
-   "items": [
-    "7ac89f414b0f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Vous n'arrivez pas à emballer vos cadeaux ? Ce site vous fait des tutos sur mesure",
-   "url": "https://www.numerama.com/tech/2407877-vous-narrivez-pas-a-emballer-vos-cadeaux-ce-site-vous-fait-des-tutos-sur-mesure.html"
-  },
-  {
-   "age_hours": 12.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-24T05:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "open-source",
-    "agent",
-    "benchmark"
-   ],
-   "hn_points": 0,
-   "id": "s-f2b65fbecf",
-   "items": [
-    "7e367ef68394"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics",
-   "url": "https://arxiv.org/abs/2612.38051"
-  },
-  {
-   "age_hours": 33.1,
+   "age_hours": 38.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -775,7 +683,38 @@
    "url": "https://news.ycombinator.com/item?id=51019938"
   },
   {
-   "age_hours": 120.3,
+   "age_hours": 26.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
+    "hn": 0.87,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-23T19:56:25Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 200,
+   "id": "s-3ac06279d1",
+   "items": [
+    "91f48fc9d510"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+  },
+  {
+   "age_hours": 125.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -808,211 +747,54 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 6.4,
+   "age_hours": 32.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
+    "freshness": 0.17,
+    "hn": 0.96,
     "trust": 0.6
    },
-   "first_published": "2026-12-24T10:50:37Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-6cf65b4ea4",
-   "items": [
-    "22a693a8244d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
-  },
-  {
-   "age_hours": 29.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.85,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T11:29:39Z",
-   "fit_hits": [
-    "deepseek"
-   ],
-   "hn_points": 175,
-   "id": "s-82987d83eb",
-   "items": [
-    "6f3f11132fc5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: What is your experience with DeepSeek harness?",
-   "url": "https://news.ycombinator.com/item?id=51021542"
-  },
-  {
-   "age_hours": 1.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.67,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T15:58:39Z",
-   "fit_hits": [],
-   "hn_points": 50,
-   "id": "s-d2d3b7129b",
-   "items": [
-    "a5819bc8ce9d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-   "url": "https://news.ycombinator.com/item?id=51039208"
-  },
-  {
-   "age_hours": 12.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-24T05:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "pricing"
-   ],
-   "hn_points": 0,
-   "id": "s-129fd909f8",
-   "items": [
-    "f9da9e94833d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
-   "url": "https://arxiv.org/abs/2612.37911"
-  },
-  {
-   "age_hours": 7.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-24T10:00:00Z",
+   "first_published": "2026-12-23T13:19:20Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 0,
-   "id": "s-1b4114ac26",
+   "hn_points": 375,
+   "id": "s-a1fa4feb96",
    "items": [
-    "c831626c29e8"
+    "2a6a9216cfa5"
    ],
    "n_sources": 1,
    "orgs": [
-    "technologyreview"
+    "hackernews"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 36,
    "sources": [
-    "mit-tr-ai"
+    "hn-top"
    ],
-   "title": "AI is giving people an extreme case of future shock",
-   "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
   },
   {
-   "age_hours": 41.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.17,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-22T23:28:45Z",
-   "fit_hits": [
-    "agent",
-    "mcp",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-9148e31342",
-   "items": [
-    "4283260188e8"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-  },
-  {
-   "age_hours": 20.3,
+   "age_hours": 14.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.65,
+    "freshness": 0.5,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-23T20:58:30Z",
+   "first_published": "2026-12-24T07:32:26Z",
    "fit_hits": [
-    "agent"
+    "claude"
    ],
-   "hn_points": 50,
-   "id": "s-ed787b9694",
+   "hn_points": 10,
+   "id": "s-340dca1f8d",
    "items": [
-    "04bdf42f637e"
+    "3f3ee4e30741"
    ],
    "n_sources": 1,
    "orgs": [
@@ -1023,8 +805,8 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Anthropic's \"shadow company\" of AI agents",
-   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
+   "title": "Anthropic filed patent applications for 8 of Claude's 270 biological conjectures",
+   "url": "https://twitter.com/choblin29/status/2135375741286338975"
   }
  ]
 }

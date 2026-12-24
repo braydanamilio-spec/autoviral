@@ -34,28 +34,28 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 275,
-   "id": "s-22c048dda3",
+   "hn_points": 250,
+   "id": "s-b37816112f",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.92,
+    "fresh": 0.92,
+    "heat": 0.9,
     "trust": 0.6
    },
-   "published": "2026-12-24T12:47:51Z",
-   "score": 75,
+   "published": "2026-12-24T20:02:13Z",
+   "score": 77,
    "sources": [
-    "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
+    "https://github.com/openai/codex/issues/70477"
    ],
-   "title": "OpenAI has banned composing music in Codex",
+   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
    "topics": [
     "coding"
    ],
    "type": "community",
-   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
+   "url": "https://github.com/openai/codex/issues/70477"
   },
   {
    "channels": [
@@ -255,29 +255,28 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
+   "hn_points": 275,
+   "id": "s-22c048dda3",
    "orgs": [
-    "google"
+    "hackernews"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
+    "fit": 0.33,
+    "fresh": 0.67,
+    "heat": 0.92,
+    "trust": 0.6
    },
-   "published": "2026-12-24T17:13:05Z",
-   "score": 66,
+   "published": "2026-12-24T12:47:51Z",
+   "score": 71,
    "sources": [
-    "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+    "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
    ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "title": "OpenAI has banned composing music in Codex",
    "topics": [
-    "agents",
-    "models"
+    "coding"
    ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+   "type": "community",
+   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
   },
   {
    "channels": [
@@ -330,28 +329,104 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 100,
-   "id": "s-8d4483d5f3",
+   "hn_points": 0,
+   "id": "s-5fd8303f08",
    "orgs": [
-    "hackernews"
+    "github"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.58,
-    "heat": 0.75,
-    "trust": 0.6
+    "fit": 0.83,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.85
    },
-   "published": "2026-12-24T05:23:39Z",
-   "score": 64,
+   "published": "2026-12-24T19:35:18Z",
+   "score": 62,
    "sources": [
-    "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
+    "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
    ],
-   "title": "Did OpenAI just ban Codex from composing music through code?",
+   "title": "Automations cron trigger and more in Copilot for JetBrains",
    "topics": [
+    "agents",
     "coding"
    ],
-   "type": "community",
-   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-24T17:13:05Z",
+   "score": 60,
+   "sources": [
+    "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+   ],
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "topics": [
+    "agents",
+    "models"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-6d367b67e2",
+   "orgs": [
+    "theverge"
+   ],
+   "parts": {
+    "fit": 0.83,
+    "fresh": 0.83,
+    "heat": 0.0,
+    "trust": 0.6
+   },
+   "published": "2026-12-24T18:00:00Z",
+   "score": 55,
+   "sources": [
+    "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+   ],
+   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+   "topics": [
+    "agents"
+   ],
+   "type": "news",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
   },
   {
    "channels": [
@@ -374,12 +449,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.92,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.55
    },
    "published": "2026-12-24T15:00:00Z",
-   "score": 59,
+   "score": 53,
    "sources": [
     "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
    ],
@@ -389,82 +464,6 @@
    ],
    "type": "news",
    "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-7a7688b6aa",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.83,
-    "fresh": 0.5,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-24T03:06:18Z",
-   "score": 51,
-   "sources": [
-    "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-   ],
-   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-c25210c46c",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 0.5,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-24T03:06:18Z",
-   "score": 50,
-   "sources": [
-    "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
-   ],
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "topics": [
-    "agents",
-    "models",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
   },
   {
    "channels": [
