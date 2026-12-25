@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:42:30Z",
+ "updated": "2026-12-25T00:52:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4904,13 +4904,13 @@
    "lang": "id",
    "kind": "long",
    "title": "3 cara aman memakai AI di toko kecil",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "de9243e98dfaac33",
-   "run_id": "48143001648",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143001648",
+   "run_id": "51693697419",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51693697419",
    "artifact": "long-ai-small-business-id",
    "drafted_at": "2026-12-08T20:14:48Z",
-   "updated": "2026-12-25T00:25:28Z",
+   "updated": "2026-12-25T00:52:55Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -4923,13 +4923,32 @@
      "pacing": 6.59,
      "run_id": "51690796029",
      "updated": "2026-12-25T00:22:34Z"
+    },
+    "post": {
+     "score": 97.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.93,
+      "pacing": 0.922
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-25T00:25:28Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51693697419,
     "since": "2026-12-25T00:25:28Z",
@@ -4945,11 +4964,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.1
+     "draft": 96.1,
+     "post": 97.4
     },
     "fails": 0,
-    "updated": "2026-12-25T00:25:05Z"
-   }
+    "updated": "2026-12-25T00:52:55Z",
+    "stored": true
+   },
+   "voiced_sha": "de9243e98dfaac33",
+   "voiced_at": "2026-12-25T00:52:55Z"
   },
   {
    "id": "ai-fact-check.ja",
