@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:04:45Z",
+ "updated": "2026-12-25T01:04:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28378,6 +28378,33 @@
      "updated": "2026-12-25T01:02:03Z"
     }
    }
+  },
+  {
+   "id": "voice-clone-scams.id",
+   "slug": "voice-clone-scams",
+   "lang": "id",
+   "kind": "long",
+   "title": "Penipuan suara tiruan AI: 3 langkah menghentikan teleponnya",
+   "stage": "draft_silent",
+   "script_sha": "fbf3f1112bc67b75",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51698804468,
+    "since": "2026-12-25T01:04:56Z",
+    "sig": "23a17f8727c5d5bf",
+    "sig_parts": {
+     "script": "fbf3f1112bc67b75",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fbf3f1112bc67b75",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-25T01:04:56Z"
   }
  ]
 }
