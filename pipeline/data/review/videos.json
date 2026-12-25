@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:10:01Z",
+ "updated": "2026-12-25T01:10:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28431,6 +28431,33 @@
     "alert": false
    },
    "updated": "2026-12-25T01:04:56Z"
+  },
+  {
+   "id": "voice-clone-scams.hi",
+   "slug": "voice-clone-scams",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI आवाज़ की नकल वाली ठगी: कॉल रोकने के 3 कदम",
+   "stage": "draft_silent",
+   "script_sha": "fc9cc88bccdc7136",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51699526818,
+    "since": "2026-12-25T01:10:29Z",
+    "sig": "22ae80b0c66a1469",
+    "sig_parts": {
+     "script": "fc9cc88bccdc7136",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fc9cc88bccdc7136",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-25T01:10:29Z"
   }
  ]
 }
