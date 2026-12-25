@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:03:23Z",
+ "updated": "2026-12-25T00:03:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28043,6 +28043,33 @@
     "alert": false
    },
    "updated": "2026-12-25T00:03:23Z"
+  },
+  {
+   "id": "ai-small-business.ja",
+   "slug": "ai-small-business",
+   "lang": "ja",
+   "kind": "long",
+   "title": "小さなお店でAIを安全に使う3つの方法",
+   "stage": "draft_silent",
+   "script_sha": "77f5867308bcebd5",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51690841227,
+    "since": "2026-12-25T00:03:33Z",
+    "sig": "740bf7e69caab9a6",
+    "sig_parts": {
+     "script": "77f5867308bcebd5",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "77f5867308bcebd5",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-25T00:03:33Z"
   }
  ]
 }
