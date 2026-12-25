@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:36:22Z",
+ "updated": "2026-12-25T00:42:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28012,13 +28012,13 @@
    "lang": "es",
    "kind": "long",
    "title": "3 formas seguras de usar IA en una tienda pequeña",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6c2c7a2ed4801222",
    "pipe": {
     "voiced": [
      "2026-12-25T00:03:02Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51690773018,
     "since": "2026-12-25T00:03:02Z",
@@ -28034,12 +28034,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.6
+     "draft": 94.6,
+     "post": 93.8
     },
     "fails": 0,
-    "updated": "2026-12-24T01:49:47Z"
+    "updated": "2026-12-25T00:42:01Z",
+    "stored": true
    },
-   "updated": "2026-12-25T00:03:02Z",
+   "updated": "2026-12-25T00:42:01Z",
    "qc": {
     "draft": {
      "total": 65.1,
@@ -28047,8 +28049,32 @@
      "pacing": 7.83,
      "run_id": "51481838048",
      "updated": "2026-12-24T01:48:37Z"
+    },
+    "post": {
+     "score": 93.8,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.892,
+      "pacing": 0.605
+     }
     }
-   }
+   },
+   "voiced_sha": "6c2c7a2ed4801222",
+   "voiced_at": "2026-12-25T00:42:01Z",
+   "run_id": "51690773018",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51690773018",
+   "artifact": "long-ai-small-business-es"
   },
   {
    "id": "ai-small-business.hi",
