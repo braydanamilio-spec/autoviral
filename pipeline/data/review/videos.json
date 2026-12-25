@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:25:05Z",
+ "updated": "2026-12-25T00:25:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -4902,7 +4902,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/48143001648",
    "artifact": "long-ai-small-business-id",
    "drafted_at": "2026-12-08T20:14:48Z",
-   "updated": "2026-12-25T00:25:05Z",
+   "updated": "2026-12-25T00:25:28Z",
    "qc": {
     "pre": {
      "score": 98.2,
@@ -4918,11 +4918,13 @@
     }
    },
    "pipe": {
-    "voiced": [],
-    "state": "draft_ok",
-    "step": "draft",
-    "run": 51690796029,
-    "since": "2026-12-25T00:03:13Z",
+    "voiced": [
+     "2026-12-25T00:25:28Z"
+    ],
+    "state": "voice_running",
+    "step": "voice",
+    "run": 51693697419,
+    "since": "2026-12-25T00:25:28Z",
     "sig": "7b24dbd5b22d5581",
     "sig_parts": {
      "script": "de9243e98dfaac33",
