@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:02:03Z",
+ "updated": "2026-12-25T01:04:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1087,7 +1087,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541512679",
    "artifact": "long-voice-clone-scams-en",
    "drafted_at": "2026-12-05T16:47:21Z",
-   "updated": "2026-12-25T00:36:22Z",
+   "updated": "2026-12-25T01:04:14Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -1106,7 +1106,7 @@
     "voiced": [
      "2026-12-25T00:36:22Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 51695115516,
     "since": "2026-12-25T00:36:22Z",
@@ -1118,14 +1118,16 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "a306a7d9198dd3b0",
-    "reason": "",
+    "reason": "POST 85.6: visual: 10/32 scenes are mostly empty; [voice_asr] numbers/abbreviations not heard as written: ['3']: spell them out in `say` (vsay) or add a pronunciation; [visual] 10/32 scenes are mostly empty cards (t=[3.2, 7.8, 14.8, 62.3, 90.3, 97.3, 172.9, 217.1, 224.1, 249.9] s): fill the card (bigger type, add a diagram/number/example) or merge scenes; [visual] lopsided scenes (content crammed in one half",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 89.9
+     "draft": 89.9,
+     "post": 85.6
     },
-    "fails": 0,
-    "updated": "2026-12-25T00:35:45Z"
+    "fails": 1,
+    "updated": "2026-12-25T01:04:14Z",
+    "fail_kind": "visual"
    }
   },
   {
