@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:03:33Z",
+ "updated": "2026-12-25T00:03:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28070,6 +28070,33 @@
     "alert": false
    },
    "updated": "2026-12-25T00:03:33Z"
+  },
+  {
+   "id": "voice-clone-scams.vi",
+   "slug": "voice-clone-scams",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Giả giọng người thân bằng AI: 3 bước chặn cuộc gọi lừa",
+   "stage": "draft_silent",
+   "script_sha": "ea7b17dd9332138c",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51690863092,
+    "since": "2026-12-25T00:03:44Z",
+    "sig": "8010cd12a3e66d9a",
+    "sig_parts": {
+     "script": "ea7b17dd9332138c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "ea7b17dd9332138c",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-25T00:03:44Z"
   }
  ]
 }
