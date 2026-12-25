@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:31:59Z",
+ "updated": "2026-12-25T01:42:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28339,13 +28339,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Golpe com voz clonada por IA: 3 passos para barrar",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "18e923e1c7d0ef0e",
    "pipe": {
     "voiced": [
      "2026-12-25T00:59:10Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51698048719,
     "since": "2026-12-25T00:59:10Z",
@@ -28361,12 +28361,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 90.2
+     "draft": 90.2,
+     "post": 93.4
     },
     "fails": 0,
-    "updated": "2026-12-25T00:58:42Z"
+    "updated": "2026-12-25T01:42:45Z",
+    "stored": true
    },
-   "updated": "2026-12-25T00:59:10Z",
+   "updated": "2026-12-25T01:42:45Z",
    "qc": {
     "draft": {
      "total": 62.4,
@@ -28374,8 +28376,32 @@
      "pacing": 7.67,
      "run_id": "51692984539",
      "updated": "2026-12-25T00:54:58Z"
+    },
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.864,
+      "pacing": 0.938
+     }
     }
-   }
+   },
+   "voiced_sha": "18e923e1c7d0ef0e",
+   "voiced_at": "2026-12-25T01:42:45Z",
+   "run_id": "51698048719",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51698048719",
+   "artifact": "long-voice-clone-scams-pt-BR"
   },
   {
    "id": "voice-clone-scams.de",
