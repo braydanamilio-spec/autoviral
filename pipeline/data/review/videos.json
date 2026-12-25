@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T11:06:45Z",
+ "updated": "2026-12-25T11:06:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -10322,7 +10322,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49954984980",
    "artifact": "videos-deepfake-spotting",
    "drafted_at": "2026-12-12T23:08:49Z",
-   "updated": "2026-12-25T01:48:20Z",
+   "updated": "2026-12-25T11:06:48Z",
    "qc": {
     "pre": {
      "score": 94.8,
@@ -10350,7 +10350,14 @@
     }
    },
    "voiced_sha": "c804891b70c991a0",
-   "voiced_at": "2026-12-17T02:09:18Z"
+   "voiced_at": "2026-12-17T02:09:18Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-25T11:06:48Z",
+    "publish_at": "2026-12-28T19:30:00Z",
+    "fb_publish_at": "2026-12-28T22:10:00+01:00"
+   }
   },
   {
    "id": "ai-learning-plan.en.v3",
