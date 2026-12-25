@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:47:03Z",
+ "updated": "2026-12-25T01:47:06Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -3004,7 +3004,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49046117545",
    "artifact": "long-prompt-writing-en",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-24T19:16:17Z",
+   "updated": "2026-12-25T01:47:06Z",
    "qc": {
     "pre": {
      "score": 98.5,
@@ -3066,7 +3066,14 @@
     "stored": true
    },
    "voiced_sha": "e95ab89f494cf0ff",
-   "voiced_at": "2026-12-13T01:03:09Z"
+   "voiced_at": "2026-12-13T01:03:09Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-25T01:47:06Z",
+    "publish_at": "2026-12-27T16:30:00Z",
+    "fb_publish_at": "2026-12-27T13:00:00-05:00"
+   }
   },
   {
    "id": "caching.vi",
