@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:04:56Z",
+ "updated": "2026-12-25T01:10:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28253,13 +28253,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Giả giọng người thân bằng AI: 3 bước chặn cuộc gọi lừa",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "ea7b17dd9332138c",
    "pipe": {
     "voiced": [
      "2026-12-25T00:36:11Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51695094157,
     "since": "2026-12-25T00:36:11Z",
@@ -28275,12 +28275,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.4
+     "draft": 94.4,
+     "post": 90.5
     },
     "fails": 0,
-    "updated": "2026-12-25T00:35:49Z"
+    "updated": "2026-12-25T01:10:01Z",
+    "stored": true
    },
-   "updated": "2026-12-25T00:36:11Z",
+   "updated": "2026-12-25T01:10:01Z",
    "qc": {
     "draft": {
      "total": 65.0,
@@ -28288,8 +28290,32 @@
      "pacing": 7.87,
      "run_id": "51690863092",
      "updated": "2026-12-25T00:30:47Z"
+    },
+    "post": {
+     "score": 90.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.937,
+      "loudness": 0.99,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.725,
+      "pacing": 0.841
+     }
     }
-   }
+   },
+   "voiced_sha": "ea7b17dd9332138c",
+   "voiced_at": "2026-12-25T01:10:01Z",
+   "run_id": "51695094157",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51695094157",
+   "artifact": "long-voice-clone-scams-vi"
   },
   {
    "id": "voice-clone-scams.pt-BR",
