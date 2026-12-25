@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:58:15Z",
+ "updated": "2026-12-25T02:03:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1212,13 +1212,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Arnaque à la voix clonée : 3 étapes qui stoppent l'appel",
-   "stage": "draft_silent",
-   "script_sha": "00504a3942b303a2",
-   "run_id": "47541540563",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541540563",
+   "stage": "final_review",
+   "script_sha": "3d73246f16bbe05c",
+   "run_id": "51701653566",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51701653566",
    "artifact": "long-voice-clone-scams-fr",
    "drafted_at": "2026-12-05T16:47:21Z",
-   "updated": "2026-12-25T01:26:41Z",
+   "updated": "2026-12-25T02:03:27Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -1231,13 +1231,32 @@
      "pacing": 7.82,
      "run_id": "51697341506",
      "updated": "2026-12-25T01:23:01Z"
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.821,
+      "pacing": 0.904
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-25T01:26:41Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51701653566,
     "since": "2026-12-25T01:26:41Z",
@@ -1253,11 +1272,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.3
+     "draft": 91.3,
+     "post": 94.2
     },
     "fails": 0,
-    "updated": "2026-12-25T01:26:13Z"
-   }
+    "updated": "2026-12-25T02:03:27Z",
+    "stored": true
+   },
+   "voiced_sha": "3d73246f16bbe05c",
+   "voiced_at": "2026-12-25T02:03:27Z"
   },
   {
    "id": "prompt-writing.hi",
