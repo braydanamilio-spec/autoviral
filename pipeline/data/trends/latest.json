@@ -1,104 +1,8 @@
 {
- "clusters": 94,
+ "clusters": 85,
  "feedback_status": "ok",
- "generated_at": "2026-12-24T11:58:45Z",
+ "generated_at": "2026-12-25T11:50:55Z",
  "ideas": [
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "The Open-Source argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
-   "feedback": null,
-   "hook": {
-    "en": "Everyone is arguing about Open-Source. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Open-Source. Đây là bài thử để phân xử."
-   },
-   "id": "t-7e589b0c",
-   "keyword": "open-source",
-   "keywords_secondary": [
-    "open-source ai",
-    "open-source ai models",
-    "open-source ai github",
-    "open-source ai video generator github",
-    "open-source ai assistant github",
-    "open-source ai leadership act"
-   ],
-   "newest": "2026-12-23T05:00:00Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 92,
-   "scores": {
-    "breadth": 3,
-    "competition": 0.12,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 1.0,
-    "heat": 0.61,
-    "recent_24h": 0,
-    "score": 92,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-23T05:00:00Z",
-     "source": "arxiv-cs-cl",
-     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-     "url": "https://arxiv.org/abs/2612.35593"
-    },
-    {
-     "kind": "media",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-22T18:00:43Z",
-     "source": "wired-ai",
-     "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
-     "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 250,
-     "published": "2026-12-18T05:30:04Z",
-     "source": "hn-top",
-     "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-     "url": "https://github.com/web-casa/divemakeup"
-    },
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-18T05:00:00Z",
-     "source": "arxiv-cs-cl",
-     "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
-     "url": "https://arxiv.org/abs/2612.27322"
-    }
-   ],
-   "sources_n": 3,
-   "status": "new",
-   "title": "Open-Source explained: the two sides and a test you can run",
-   "video": "short"
-  },
   {
    "all_langs": [
     "en",
@@ -129,30 +33,39 @@
     "deepseek ai",
     "deepseek api",
     "deepseek v4.1 flash",
-    "deepseek v4.1 flash 1214",
     "deepseek harness desktop",
-    "deepseek login"
+    "deepseek v4.1 flash 1214",
+    "deepseek chat"
    ],
-   "newest": "2026-12-23T11:29:39Z",
+   "newest": "2026-12-25T11:42:17Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "repo",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 90,
+   "score": 93,
    "scores": {
-    "breadth": 2,
-    "competition": 0.0,
+    "breadth": 3,
+    "competition": 0.42,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 1.0,
-    "heat": 0.64,
-    "recent_24h": 0,
-    "score": 90,
+    "heat": 0.82,
+    "recent_24h": 1,
+    "score": 93,
     "trending_in": []
    },
    "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T11:42:17Z",
+     "source": "devto-ai",
+     "title": "I Told an Uncensored DeepSeek It Was Wrong. It Gave May 34 Days Just to Agree With Me.",
+     "url": "https://dev.to/marupxyyz01/i-told-an-uncensored-deepseek-it-was-wrong-it-gave-may-34-days-just-to-agree-with-me-2f1i"
+    },
     {
      "kind": "community",
      "lang": "en",
@@ -181,15 +94,6 @@
      "url": "https://compute.cheap/models/deepseek-v4-1-flash"
     },
     {
-     "kind": "community",
-     "lang": "en",
-     "points": 30,
-     "published": "2026-12-17T22:30:17Z",
-     "source": "hn-top",
-     "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
-     "url": "https://lukstei.com/dsh-plugins/"
-    },
-    {
      "kind": "repo",
      "lang": "en",
      "points": 0,
@@ -199,9 +103,105 @@
      "url": "https://github.com/deepseek-ai/deepseek-harness"
     }
    ],
-   "sources_n": 2,
+   "sources_n": 3,
    "status": "new",
    "title": "Deepseek: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Open-Source, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Open-Source just changed. One thing in it affects your bill.",
+    "vi": "Open-Source vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-7e589b0c",
+   "keyword": "open-source",
+   "keywords_secondary": [
+    "open-source ai",
+    "open-source ai models",
+    "open-source ai github",
+    "open-source ai leadership act",
+    "open-source ai video generator github",
+    "open-source ai assistant github"
+   ],
+   "newest": "2026-12-23T19:17:45Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 93,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.63,
+    "recent_24h": 0,
+    "score": 93,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1550,
+     "published": "2026-12-23T19:17:45Z",
+     "source": "hn-top",
+     "title": "Open-source AI backers are organizing for a Washington fight",
+     "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-23T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+     "url": "https://arxiv.org/abs/2612.35593"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-22T18:00:43Z",
+     "source": "wired-ai",
+     "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+     "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 50,
+     "published": "2026-12-19T16:58:16Z",
+     "source": "hn-top",
+     "title": "Google releases an open-source tool that reduces coding agent token usage",
+     "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Open-Source: what changed and what to check before you switch",
    "video": "short"
   },
   {
@@ -236,7 +236,7 @@
     "agentic ai definition",
     "agentic ai vs generative ai",
     "agenticks",
-    "agentic coding"
+    "agentic commerce"
    ],
    "newest": "2026-12-24T07:43:04Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
@@ -246,16 +246,16 @@
     "en",
     "vi"
    ],
-   "score": 88,
+   "score": 80,
    "scores": {
     "breadth": 11,
     "competition": 0.7,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 1.0,
-    "heat": 0.83,
-    "recent_24h": 5,
-    "score": 88,
+    "heat": 0.6,
+    "recent_24h": 0,
+    "score": 80,
     "trending_in": []
    },
    "signals": [
@@ -269,6 +269,33 @@
      "url": "https://www.unite.ai/microsoft-details-agentic-attack-costs-and-operational-failures/"
     },
     {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-24T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
+     "url": "https://arxiv.org/abs/2612.37911"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-24T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification",
+     "url": "https://arxiv.org/abs/2612.37895"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-24T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "BG-AGT: Natural Language Driven Agentic Orchestration for End to End Bacterial Comparative Genomics",
+     "url": "https://arxiv.org/abs/2612.38052"
+    },
+    {
      "kind": "news",
      "lang": "en",
      "points": 0,
@@ -280,162 +307,16 @@
     {
      "kind": "community",
      "lang": "en",
-     "points": 39,
+     "points": 42,
      "published": "2026-12-23T19:56:05Z",
      "source": "hn-algolia",
      "title": "Ask HN: How are you staying sane with Agentic coding?",
      "url": "https://news.ycombinator.com/item?id=51028081"
-    },
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-23T16:21:50Z",
-     "source": "aws-ml",
-     "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
-     "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
-    },
-    {
-     "kind": "news",
-     "lang": "de",
-     "points": 0,
-     "published": "2026-12-23T13:00:00Z",
-     "source": "heise-ki",
-     "title": "heise-Angebot: Agentic AI mit Spring: Online-Konferenz betterCode() Spring 2027 am 22. April",
-     "url": "https://www.heise.de/news/Agentic-AI-mit-Spring-Online-Konferenz-betterCode-Spring-2027-am-22-April-11568980.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-    },
-    {
-     "kind": "research",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-23T05:00:00Z",
-     "source": "arxiv-cs-ai",
-     "title": "Towards a Broad View on Meaningful Data Context for Agentic AI",
-     "url": "https://arxiv.org/abs/2612.35735"
     }
    ],
    "sources_n": 11,
    "status": "new",
    "title": "Agentic: what changed and what to check before you switch",
-   "video": "both"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "Token - the questions the top guides skip: cost, limits and failure modes, answered with a reproducible example",
-   "feedback": {
-    "action": "update",
-    "path": "/vi/apps/ai-token-counter/",
-    "views": 160
-   },
-   "hook": {
-    "en": "Every Token guide skips this part.",
-    "vi": "Mọi hướng dẫn Token đều bỏ qua phần này."
-   },
-   "id": "t-ee977806",
-   "keyword": "token",
-   "keywords_secondary": [
-    "token maker",
-    "token fortnite",
-    "token meaning",
-    "token south park",
-    "token stamp",
-    "tokenization"
-   ],
-   "newest": "2026-12-24T11:53:09Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "gap",
-   "priority_langs": [
-    "de",
-    "en",
-    "vi"
-   ],
-   "score": 88,
-   "scores": {
-    "breadth": 5,
-    "competition": 0.77,
-    "covered_by_us": true,
-    "demand_suggestions": 8,
-    "fit": 1.0,
-    "heat": 0.85,
-    "recent_24h": 3,
-    "score": 88,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-24T11:53:09Z",
-     "source": "devto-ai",
-     "title": "Your AI Chat Forgot Your Constraints? Python Chat Memory Compression That Pins Facts and Trims to a Token Budget",
-     "url": "https://dev.to/zsjd666/your-ai-chat-forgot-your-constraints-python-chat-memory-compression-that-pins-facts-and-trims-to-a-4col"
-    },
-    {
-     "kind": "media",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-23T16:29:25Z",
-     "source": "unite-ai",
-     "title": "Fortytwo Launches Laser Blue, Reporting Gains in GPU Optimization and Token Efficiency",
-     "url": "https://www.unite.ai/fortytwo-launches-laser-blue-gpu-optimization-token-efficiency/"
-    },
-    {
-     "kind": "media",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-23T12:30:04Z",
-     "source": "unite-ai",
-     "title": "Shanghai Outlines Monthly AI Token Subsidies for Microenterprises",
-     "url": "https://www.unite.ai/shanghai-outlines-monthly-ai-token-subsidies-for-microenterprises/"
-    },
-    {
-     "kind": "news",
-     "lang": "de",
-     "points": 0,
-     "published": "2026-12-23T09:00:00Z",
-     "source": "heise-ki",
-     "title": "heise-Angebot: c’t-Sonderheft: Lokale KI statt Token aus der Cloud",
-     "url": "https://www.heise.de/news/c-t-Sonderheft-Lokale-KI-statt-Token-aus-der-Cloud-11569239.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 50,
-     "published": "2026-12-19T16:58:16Z",
-     "source": "hn-top",
-     "title": "Google releases an open-source tool that reduces coding agent token usage",
-     "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-    },
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-15T19:16:43Z",
-     "source": "freecodecamp",
-     "title": "How Rate Limiting Works: Token Bucket, Leaky Bucket, and Sliding Window Explained",
-     "url": "https://www.freecodecamp.org/news/how-rate-limiting-works-token-bucket-leaky-bucket-and-sliding-window-explained/"
-    }
-   ],
-   "sources_n": 5,
-   "status": "new",
-   "title": "Token: the questions other guides skip",
    "video": "both"
   },
   {
@@ -466,13 +347,13 @@
    "keyword": "claude opus",
    "keywords_secondary": [
     "claude opus 5.6",
-    "claude opus 5.6 benchmark",
     "claude opus 5.5",
-    "claude opus 5.6 3d modeling",
     "claude opus vs sonnet",
-    "claude opus 5.6 video editing"
+    "claude opus 5",
+    "claude opus 5.6 3d modeling",
+    "claude opus 5.5 price"
    ],
-   "newest": "2026-12-24T01:19:05Z",
+   "newest": "2026-12-23T16:24:10Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "release",
    "priority_langs": [
@@ -483,26 +364,17 @@
    ],
    "score": 79,
    "scores": {
-    "breadth": 9,
-    "competition": 1.0,
+    "breadth": 7,
+    "competition": 0.58,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.75,
-    "heat": 0.95,
-    "recent_24h": 3,
+    "heat": 0.71,
+    "recent_24h": 0,
     "score": 79,
     "trending_in": []
    },
    "signals": [
-    {
-     "kind": "competitor",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-24T01:19:05Z",
-     "source": "devto-prompt",
-     "title": "Why Stronger Models Need Shorter Prompts: Empirical Evidence from Freehand, ETH Zurich, Vercel, and Claude Opus 5.6",
-     "url": "https://dev.to/folkbench/why-stronger-models-need-shorter-prompts-empirical-evidence-from-freehand-eth-zurich-vercel-and-49dp"
-    },
     {
      "kind": "media",
      "lang": "en",
@@ -511,15 +383,6 @@
      "source": "anthropic-sitemap",
      "title": "claude opus 5 6 and sonnet 5 6",
      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 114,
-     "published": "2026-12-23T14:17:17Z",
-     "source": "hn-algolia",
-     "title": "Anthropic removed criticism of the company from Claude's pretraining data [pdf]",
-     "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=149"
     },
     {
      "kind": "community",
@@ -547,81 +410,30 @@
      "source": "heise-ki",
      "title": "Claude Opus 5.6 schlägt Fable 5.2 in Benchmarks zum halben Tokenpreis",
      "url": "https://www.heise.de/news/Claude-Opus-5-6-schlaegt-Fable-5-2-in-Benchmarks-zum-halben-Tokenpreis-11569014.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-    }
-   ],
-   "sources_n": 9,
-   "status": "new",
-   "title": "Claude Opus: what changed and what to check before you switch",
-   "video": "both"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "Agent Control in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
-   "feedback": null,
-   "hook": {
-    "en": "Agent Control in plain words. One idea, one example.",
-    "vi": "Agent Control nói đơn giản: một ý, một ví dụ."
-   },
-   "id": "t-465a59d1",
-   "keyword": "agent control",
-   "keywords_secondary": [
-    "agent control plane",
-    "agent control protocol",
-    "agent control specification",
-    "agent control standard",
-    "agent control tower",
-    "agent control plane github"
-   ],
-   "newest": "2026-12-23T06:40:37Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "default",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 75,
-   "scores": {
-    "breadth": 1,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.8,
-    "heat": 0.5,
-    "recent_24h": 0,
-    "score": 75,
-    "trending_in": []
-   },
-   "signals": [
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-21T19:58:28Z",
+     "source": "aws-ml",
+     "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/"
+    },
     {
      "kind": "community",
      "lang": "en",
-     "points": 125,
-     "published": "2026-12-23T06:40:37Z",
-     "source": "hn-top",
-     "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+     "points": 0,
+     "published": "2026-12-21T19:39:42Z",
+     "source": "producthunt-ai",
+     "title": "Claude Opus 5.6 and Sonnet 5.6",
+     "url": "https://www.producthunt.com/products/claude"
     }
    ],
-   "sources_n": 1,
+   "sources_n": 7,
    "status": "new",
-   "title": "Agent Control in plain words, with a worked example",
-   "video": "long"
+   "title": "Claude Opus: what changed and what to check before you switch",
+   "video": "both"
   },
   {
    "all_langs": [
@@ -664,23 +476,23 @@
     "en",
     "vi"
    ],
-   "score": 75,
+   "score": 74,
    "scores": {
     "breadth": 3,
     "competition": 0.12,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.7,
-    "heat": 0.52,
+    "heat": 0.49,
     "recent_24h": 0,
-    "score": 75,
+    "score": 74,
     "trending_in": []
    },
    "signals": [
     {
      "kind": "community",
      "lang": "en",
-     "points": 90,
+     "points": 96,
      "published": "2026-12-22T18:44:32Z",
      "source": "hn-algolia",
      "title": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive",
@@ -728,38 +540,38 @@
     "th",
     "ar"
    ],
-   "angle": "The Anthropic Doesn argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "angle": "Agent Control in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
    "feedback": null,
    "hook": {
-    "en": "Everyone is arguing about Anthropic Doesn. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Anthropic Doesn. Đây là bài thử để phân xử."
+    "en": "Agent Control in plain words. One idea, one example.",
+    "vi": "Agent Control nói đơn giản: một ý, một ví dụ."
    },
-   "id": "t-c5f65e42",
-   "keyword": "anthropic doesn",
+   "id": "t-465a59d1",
+   "keyword": "agent control",
    "keywords_secondary": [
-    "anthropic doesn't make money",
-    "anthropic doesn't know how ai works",
-    "anthropic doesn't use git anymore",
-    "anthropic doesn't use git",
-    "anthropic doesn't use nvidia",
-    "what is claude anthropic doesn't know"
+    "agent control plane",
+    "agent control protocol",
+    "agent control standard",
+    "agent control specification",
+    "agent control tower",
+    "agent control plane github"
    ],
-   "newest": "2026-12-23T16:13:27Z",
+   "newest": "2026-12-23T06:40:37Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
+   "pattern": "default",
    "priority_langs": [
     "en",
     "vi"
    ],
    "score": 73,
    "scores": {
-    "breadth": 2,
+    "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
-    "fit": 0.45,
-    "heat": 0.75,
-    "recent_24h": 2,
+    "fit": 0.8,
+    "heat": 0.45,
+    "recent_24h": 0,
     "score": 73,
     "trending_in": []
    },
@@ -767,113 +579,17 @@
     {
      "kind": "community",
      "lang": "en",
-     "points": 255,
-     "published": "2026-12-23T16:13:27Z",
-     "source": "hn-algolia",
-     "title": "Tell HN: Anthropic doesn't need you forever",
-     "url": "https://news.ycombinator.com/item?id=51025030"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 10,
-     "published": "2026-12-23T16:13:27Z",
+     "points": 125,
+     "published": "2026-12-23T06:40:37Z",
      "source": "hn-top",
-     "title": "Anthropic doesn't need you forever",
-     "url": "https://news.ycombinator.com/item?id=51025030"
+     "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
     }
    ],
-   "sources_n": 2,
+   "sources_n": 1,
    "status": "new",
-   "title": "Anthropic Doesn explained: the two sides and a test you can run",
-   "video": "short"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "What actually changed in claude 5.6, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
-   "feedback": null,
-   "hook": {
-    "en": "claude 5.6 just changed. One thing in it affects your bill.",
-    "vi": "claude 5.6 vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
-   },
-   "id": "t-7b36044e",
-   "keyword": "claude 5.6",
-   "keywords_secondary": [
-    "claude 5.6 opus",
-    "claude 5.6 vs astra 6.3",
-    "claude 5.6 vs 5.5",
-    "claude 5.6 release date",
-    "claude 5.6 games",
-    "claude 5.6 cad"
-   ],
-   "newest": "2026-12-23T13:19:20Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "release",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 71,
-   "scores": {
-    "breadth": 2,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.45,
-    "heat": 0.69,
-    "recent_24h": 1,
-    "score": 71,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 375,
-     "published": "2026-12-23T13:19:20Z",
-     "source": "hn-top",
-     "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-     "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 23,
-     "published": "2026-12-23T06:37:11Z",
-     "source": "hn-algolia",
-     "title": "Anthropic announced Claude 5.6 kills guaranteed JSON outputs",
-     "url": "https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 675,
-     "published": "2026-12-22T00:09:39Z",
-     "source": "hn-top",
-     "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
-    }
-   ],
-   "sources_n": 2,
-   "status": "new",
-   "title": "claude 5.6: what changed and what to check before you switch",
-   "video": "short"
+   "title": "Agent Control in plain words, with a worked example",
+   "video": "long"
   },
   {
    "all_langs": [
@@ -904,8 +620,8 @@
    "keywords_secondary": [
     "openai halts frontier model training",
     "openai halts training",
-    "openai halts release",
     "openai halts model",
+    "openai halts release",
     "openai halts new model",
     "openai halts ai training"
    ],
@@ -923,7 +639,7 @@
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.8,
-    "heat": 0.41,
+    "heat": 0.4,
     "recent_24h": 0,
     "score": 71,
     "trending_in": []
@@ -971,12 +687,12 @@
    "id": "t-1b03c368",
    "keyword": "mistral",
    "keywords_secondary": [
+    "mistral ai",
     "mistral 5 nano",
     "mistral meaning",
-    "mistral ai",
+    "mistral boston",
     "mistral 5 flash",
-    "mistral 5",
-    "mistral 5 nano 95b"
+    "mistral 5"
    ],
    "newest": "2026-12-22T22:02:33Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
@@ -987,16 +703,16 @@
     "en",
     "vi"
    ],
-   "score": 70,
+   "score": 69,
    "scores": {
-    "breadth": 5,
-    "competition": 0.35,
+    "breadth": 4,
+    "competition": 0.23,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.45,
-    "heat": 0.72,
+    "heat": 0.64,
     "recent_24h": 0,
-    "score": 70,
+    "score": 69,
     "trending_in": []
    },
    "signals": [
@@ -1055,97 +771,10 @@
      "url": "https://www.heise.de/news/KI-Update-kompakt-Mistral-Datenschutz-Claude-Conjectures-PIN-Diebstahl-11566133.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
     }
    ],
-   "sources_n": 5,
+   "sources_n": 4,
    "status": "new",
    "title": "Mistral: what changed and what to check before you switch",
    "video": "both"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "Use Claude in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
-   "feedback": null,
-   "hook": {
-    "en": "Use Claude in plain words. One idea, one example.",
-    "vi": "Use Claude nói đơn giản: một ý, một ví dụ."
-   },
-   "id": "t-ed5722da",
-   "keyword": "use claude",
-   "keywords_secondary": [
-    "use claude for free",
-    "use claude code with local model",
-    "use claude ai",
-    "use claude to make money",
-    "use claude in vscode",
-    "use claude without signing in"
-   ],
-   "newest": "2026-12-23T20:23:53Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "default",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 70,
-   "scores": {
-    "breadth": 3,
-    "competition": 0.23,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.45,
-    "heat": 0.51,
-    "recent_24h": 1,
-    "score": 70,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 10,
-     "published": "2026-12-23T20:23:53Z",
-     "source": "hn-top",
-     "title": "Tell HN: You can't use Claude to improve your SaaS security",
-     "url": "https://news.ycombinator.com/item?id=51028412"
-    },
-    {
-     "kind": "media",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-18T20:06:18Z",
-     "source": "anthropic-sitemap",
-     "title": "how researchers use claude",
-     "url": "https://www.anthropic.com/research/how-researchers-use-claude"
-    },
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-17T18:12:25Z",
-     "source": "verge-ai",
-     "title": "You can use Claude to dictate text in other apps and websites now",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation"
-    }
-   ],
-   "sources_n": 3,
-   "status": "new",
-   "title": "Use Claude in plain words, with a worked example",
-   "video": "long"
   },
   {
    "all_langs": [
@@ -1186,16 +815,16 @@
     "en",
     "vi"
    ],
-   "score": 69,
+   "score": 68,
    "scores": {
     "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 3,
     "fit": 0.8,
-    "heat": 0.48,
+    "heat": 0.46,
     "recent_24h": 0,
-    "score": 69,
+    "score": 68,
     "trending_in": []
    },
    "signals": [
@@ -1232,64 +861,151 @@
     "th",
     "ar"
    ],
-   "angle": "What actually changed in Openai Voyager, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "angle": "What actually changed in claude 5.6, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
    "feedback": null,
    "hook": {
-    "en": "Openai Voyager just changed. One thing in it affects your bill.",
-    "vi": "Openai Voyager vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+    "en": "claude 5.6 just changed. One thing in it affects your bill.",
+    "vi": "claude 5.6 vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
    },
-   "id": "t-c2ad4a1c",
-   "keyword": "openai voyager",
+   "id": "t-7b36044e",
+   "keyword": "claude 5.6",
    "keywords_secondary": [
-    "openai voyager program",
-    "openai voyager apply",
-    "openai voyager model",
-    "openai voyager reddit",
-    "openai voyager gpt ada",
-    "openai examples"
+    "claude 5.6 opus",
+    "claude 5.6 vs astra 6.3",
+    "claude 5.6 vs 5.5",
+    "claude 5.6 release date",
+    "claude 5.6 release",
+    "claude 5.6 presentation"
    ],
-   "newest": "2026-12-21T14:00:00Z",
+   "newest": "2026-12-23T13:19:20Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "release",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 68,
+   "score": 67,
    "scores": {
     "breadth": 2,
-    "competition": 0.12,
+    "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.45,
-    "heat": 0.54,
+    "heat": 0.58,
     "recent_24h": 0,
-    "score": 68,
+    "score": 67,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "news",
+     "kind": "community",
      "lang": "en",
-     "points": 0,
-     "published": "2026-12-21T14:00:00Z",
-     "source": "openai-news",
-     "title": "Introducing OpenAI Voyager",
-     "url": "https://openai.com/index/voyager"
+     "points": 375,
+     "published": "2026-12-23T13:19:20Z",
+     "source": "hn-top",
+     "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+     "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
     },
     {
      "kind": "community",
      "lang": "en",
-     "points": 550,
-     "published": "2026-12-21T13:58:01Z",
+     "points": 23,
+     "published": "2026-12-23T06:37:11Z",
+     "source": "hn-algolia",
+     "title": "Anthropic announced Claude 5.6 kills guaranteed JSON outputs",
+     "url": "https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 675,
+     "published": "2026-12-22T00:09:39Z",
      "source": "hn-top",
-     "title": "OpenAI Voyager announced",
-     "url": "https://openai.com/index/voyager/"
+     "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
     }
    ],
    "sources_n": 2,
    "status": "new",
-   "title": "Openai Voyager: what changed and what to check before you switch",
+   "title": "claude 5.6: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Anthropic Doesn argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Anthropic Doesn. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Anthropic Doesn. Đây là bài thử để phân xử."
+   },
+   "id": "t-c5f65e42",
+   "keyword": "anthropic doesn",
+   "keywords_secondary": [
+    "anthropic doesn't make money",
+    "anthropic doesn't know how ai works",
+    "anthropic doesn't use git anymore",
+    "anthropic doesn't use git",
+    "anthropic doesn't use nvidia",
+    "what is claude anthropic doesn't know"
+   ],
+   "newest": "2026-12-23T16:13:27Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 67,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.59,
+    "recent_24h": 0,
+    "score": 67,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 261,
+     "published": "2026-12-23T16:13:27Z",
+     "source": "hn-algolia",
+     "title": "Tell HN: Anthropic doesn't need you forever",
+     "url": "https://news.ycombinator.com/item?id=51025030"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 10,
+     "published": "2026-12-23T16:13:27Z",
+     "source": "hn-top",
+     "title": "Anthropic doesn't need you forever",
+     "url": "https://news.ycombinator.com/item?id=51025030"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Anthropic Doesn explained: the two sides and a test you can run",
    "video": "short"
   },
   {
@@ -1383,8 +1099,8 @@
    "keywords_secondary": [
     "anthropic wants you to be nice to claude",
     "anthropic wants regulation",
-    "anthropic wants to slow down",
     "anthropic wants drug data",
+    "anthropic wants to slow down",
     "anthropic wants biotech data",
     "anthropic wants to pause ai development"
    ],
@@ -1402,7 +1118,7 @@
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.45,
-    "heat": 0.63,
+    "heat": 0.6,
     "recent_24h": 0,
     "score": 66,
     "trending_in": []
@@ -1468,110 +1184,64 @@
     "th",
     "ar"
    ],
-   "angle": "Run Caveman in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "angle": "What actually changed in Openai Voyager, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
    "feedback": null,
    "hook": {
-    "en": "This free tool does in 10 minutes what takes an hour.",
-    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+    "en": "Openai Voyager just changed. One thing in it affects your bill.",
+    "vi": "Openai Voyager vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
    },
-   "id": "t-31fc2df2",
-   "keyword": "caveman",
-   "keywords_secondary": [],
-   "newest": "2026-04-04T10:03:00Z",
+   "id": "t-c2ad4a1c",
+   "keyword": "openai voyager",
+   "keywords_secondary": [
+    "openai voyager program",
+    "openai voyager apply",
+    "openai examples",
+    "openai phone number",
+    "openai contact",
+    "openai location"
+   ],
+   "newest": "2026-12-21T14:00:00Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "repo",
+   "pattern": "release",
    "priority_langs": [
     "en",
     "vi"
    ],
    "score": 66,
    "scores": {
-    "breadth": 1,
-    "competition": 0.0,
+    "breadth": 2,
+    "competition": 0.12,
     "covered_by_us": false,
-    "demand_suggestions": 0,
-    "fit": 0.95,
-    "heat": 0.35,
+    "demand_suggestions": 7,
+    "fit": 0.45,
+    "heat": 0.52,
     "recent_24h": 0,
     "score": 66,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "repo",
+     "kind": "news",
      "lang": "en",
      "points": 0,
-     "published": "2026-04-04T10:03:00Z",
-     "source": "github",
-     "title": "caveman agents models coding local",
-     "url": "https://github.com/JuliusBrussee/caveman"
-    }
-   ],
-   "sources_n": 1,
-   "status": "new",
-   "title": "Caveman: a 10-minute hands-on, and when not to use it",
-   "video": "short"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "Run Career Ops in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
-   "feedback": null,
-   "hook": {
-    "en": "This free tool does in 10 minutes what takes an hour.",
-    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
-   },
-   "id": "t-6dadee88",
-   "keyword": "career ops",
-   "keywords_secondary": [],
-   "newest": "2026-04-04T18:21:18Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "repo",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 66,
-   "scores": {
-    "breadth": 1,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 0,
-    "fit": 0.95,
-    "heat": 0.35,
-    "recent_24h": 0,
-    "score": 66,
-    "trending_in": []
-   },
-   "signals": [
+     "published": "2026-12-21T14:00:00Z",
+     "source": "openai-news",
+     "title": "Introducing OpenAI Voyager",
+     "url": "https://openai.com/index/voyager"
+    },
     {
-     "kind": "repo",
+     "kind": "community",
      "lang": "en",
-     "points": 0,
-     "published": "2026-04-04T18:21:18Z",
-     "source": "github",
-     "title": "career ops agents models coding local",
-     "url": "https://github.com/career-ops-hq/career-ops"
+     "points": 550,
+     "published": "2026-12-21T13:58:01Z",
+     "source": "hn-top",
+     "title": "OpenAI Voyager announced",
+     "url": "https://openai.com/index/voyager/"
     }
    ],
-   "sources_n": 1,
+   "sources_n": 2,
    "status": "new",
-   "title": "Career Ops: a 10-minute hands-on, and when not to use it",
+   "title": "Openai Voyager: what changed and what to check before you switch",
    "video": "short"
   },
   {
@@ -1635,11 +1305,213 @@
    "status": "new",
    "title": "Omniroute: a 10-minute hands-on, and when not to use it",
    "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Dsh Our Free Model in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-18a09be7",
+   "keyword": "dsh our free model",
+   "keywords_secondary": [],
+   "newest": "2026-09-24T16:17:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.9,
+    "heat": 0.37,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-09-24T16:17:19Z",
+     "source": "github",
+     "title": "dsh our free model agents models media local",
+     "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Dsh Our Free Model: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Caveman in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-31fc2df2",
+   "keyword": "caveman",
+   "keywords_secondary": [],
+   "newest": "2026-04-04T10:03:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.34,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-04T10:03:00Z",
+     "source": "github",
+     "title": "caveman agents models coding local",
+     "url": "https://github.com/JuliusBrussee/caveman"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Caveman: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Llama in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Llama in plain words. One idea, one example.",
+    "vi": "Llama nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-ad4ba4cc",
+   "keyword": "llama",
+   "keywords_secondary": [
+    "llama llama red pajama",
+    "llama tama",
+    "llama vs alpaca",
+    "llama relative",
+    "llama llama red pajama lyrics",
+    "llama relative nyt"
+   ],
+   "newest": "2026-12-25T11:42:13Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.42,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.75,
+    "heat": 0.38,
+    "recent_24h": 1,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T11:42:13Z",
+     "source": "devto-ai",
+     "title": "Kenapa llama-server hanya memberi tiap request sepertiga context window?",
+     "url": "https://dev.to/bestaitools-id/kenapa-llama-server-hanya-memberi-tiap-request-sepertiga-context-window-4g4e"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-22T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Efficient Serbian Language and Question Answering Adaptation of LLaMA 3.2 model",
+     "url": "https://arxiv.org/abs/2612.32210"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Llama in plain words, with a worked example",
+   "video": "long"
   }
  ],
  "limits": "Scores are heuristics from public titles/counts; competition and demand are proxies, not search volumes.",
  "schema": 1,
- "signals": 497,
+ "signals": 449,
  "sources": {
   "failed": [
    {
@@ -1658,7 +1530,7 @@
   "health": [
    {
     "id": "news-crawl",
-    "items": 785,
+    "items": 690,
     "kind": "internal",
     "ok": true
    },
@@ -1769,7 +1641,7 @@
    },
    {
     "id": "hn-algolia",
-    "items": 74,
+    "items": 62,
     "kind": "api",
     "ok": true,
     "ok_queries": 8,
