@@ -1,12 +1,72 @@
 {
  "items": [
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-25T02:43:49Z",
+   "id": "6c95ee5bb025",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "LiteRT is expanding Gemma 4 acceleration on desktop across three vendor-native backends: NVIDIA TensorRT RTX, Apple Core AI, and OpenVINO™. Desktop-grade models are now available on Hugging Face and runnable with the Google AI Edge stack. Read on for hardware benchmarks and demos in the Antigravity SDK, Foresight, and Eloquent.",
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-25T02:43:49Z",
+   "id": "0b1ad93ac756",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Learn how to invoke custom ADK, A2A, Dialogflow, and Workflow Builder chat agents registered in Gemini Enterprise from external apps, custom portals, and multi-agent orchestrators without standing up a standalone A2A server. This guide covers the managed A2A 0.3.0 (HTTP+JSON) proxy architecture, when to pick A2A versus streamAssist, least-privilege IAM, and runnable curl, Python, and ADK code.",
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-25T02:43:49Z",
+   "id": "53557c48fa9b",
+   "lang": "en",
+   "org": "ollama",
+   "published": "2026-12-25T00:38:52Z",
+   "source": "ollama",
+   "summary": "What's Changed More reliable tool calling with Muse Glimmer 1.0 and 1.5 ( #20728 , #20855 ) Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back ( #20855 ) Faster streaming of long responses through the OpenAI-compatible Responses API ( #20733 ) /v1/chat/completions no longer returns an error when an earlier tool call ha",
+   "title": "v0.40.26",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-25T02:43:49Z",
+   "id": "fc4ab5cd6d2b",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-24T23:00:00Z",
+   "source": "heise-ki",
+   "summary": "Ramen VR sammelte für ein VR-MMO Millionen ein und versprach eine Super-App. Während für die Spieler eine Welt zusammenbricht, setzt das Studio längst auf KI.",
+   "title": "Nach knapp fünf Jahren geht eine millionenschwere VR-Welt offline",
+   "url": "https://www.heise.de/hintergrund/Zenith-VR-Was-aus-der-45-Millionen-Dollar-Wette-auf-das-Metaverse-wurde-11565062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-25T02:43:49Z",
+   "id": "1763b7757018",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-24T22:32:42Z",
+   "source": "techcrunch-ai",
+   "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-24T22:09:01Z",
    "hn": {
-    "comments": 75,
+    "comments": 175,
     "id": 51042083,
-    "points": 250
+    "points": 450
    },
    "id": "2f1bf5f2fea6",
    "lang": "en",
@@ -199,9 +259,9 @@
    "category": "community",
    "first_seen": "2026-12-24T17:13:05Z",
    "hn": {
-    "comments": 600,
+    "comments": 650,
     "id": 51036170,
-    "points": 1000
+    "points": 1100
    },
    "id": "28933bd86def",
    "lang": "en",
@@ -1221,9 +1281,9 @@
    "category": "community",
    "first_seen": "2026-12-24T22:09:01Z",
    "hn": {
-    "comments": 250,
+    "comments": 375,
     "id": 51027595,
-    "points": 650
+    "points": 1075
    },
    "id": "9f7bbe70c686",
    "lang": "en",
@@ -5453,9 +5513,9 @@
    "category": "community",
    "first_seen": "2026-12-24T22:09:01Z",
    "hn": {
-    "comments": 25,
+    "comments": 100,
     "id": 50991550,
-    "points": 350
+    "points": 725
    },
    "id": "136f7ea486ad",
    "lang": "en",
@@ -9441,359 +9501,6 @@
    "summary": "Your second set of eyes at every garage sale. Discussion | Link",
    "title": "FindMeProfit",
    "url": "https://www.producthunt.com/products/findmeprofit"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "8f7870d97b2b",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-18T02:19:08Z",
-   "source": "ollama",
-   "summary": "MolmoWeb2 Ai2's molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. ollama pull molmoweb2:9b Note: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page. What's Changed Clef 2 now runs on Windows and Linux by @dhiltgen in #20602 oll",
-   "title": "v0.40.24",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc2"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "933f3e32a61d",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-18T02:10:14Z",
-   "source": "producthunt-ai",
-   "summary": "Your always-on software factory. You approve what ships. Discussion | Link",
-   "title": "Revolte 2.0",
-   "url": "https://www.producthunt.com/products/revolte"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-22T11:22:04Z",
-   "id": "5cb4acdaebb7",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-18T02:05:17Z",
-   "source": "producthunt-ai",
-   "summary": "Generative physics for sim-ready objects Discussion | Link",
-   "title": "Rumio Assets",
-   "url": "https://www.producthunt.com/products/rumio-assets"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "e3964cb24b50",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-18T02:01:55Z",
-   "source": "verge-ai",
-   "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new infrastructure. The Louisiana Public Service Commission (LPSC) approved Entergy's […]",
-   "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "90de1aa64e0f",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-18T01:32:25Z",
-   "source": "techcrunch-ai",
-   "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-   "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
-   "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "d6becf83a815",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-18T01:11:33Z",
-   "source": "gemini-cli",
-   "summary": "What's Changed fix(core): fail fast on MCP discovery error and separate discovery timeout by @urielefrenvirtusa in #30835 fix(core): enforce tool output byte cap on JSON-escaped UTF-8 length by @ssabat94 in #30893 fix(core): honor settings.json overrides for Browser Agent by @duvanka-prasad in #30894 fix(cli): handle registry ports when deriving sandbox container names by @luisfelipe-alt in #30909",
-   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "52a1d2664c9f",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-18T01:10:03Z",
-   "source": "producthunt-ai",
-   "summary": "Turn a song into sheet music for every instrument Discussion | Link",
-   "title": "Suzu Transcribe",
-   "url": "https://www.producthunt.com/products/suzu-transcribe"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "cb5f56b7569b",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-18T01:03:13Z",
-   "source": "producthunt-ai",
-   "summary": "Live AI tutors who talk, sketch & teach from your textbooks Discussion | Link",
-   "title": "YoLearn Live Tutor",
-   "url": "https://www.producthunt.com/products/yolearn-voice-tutor"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "836467fbd438",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-18T01:02:00Z",
-   "source": "techcrunch-ai",
-   "summary": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
-   "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-   "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "b45774dc7f39",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-18T00:58:37Z",
-   "source": "github-changelog",
-   "summary": "We fixed a bug in Copilot usage metrics that counted Copilot agent activity in Visual Studio Code twice. Your developers' actual Copilot usage hasn't changed. Only how it's counted has. The post Corrected VS Code agent counts in Copilot usage metrics appeared first on The GitHub Blog .",
-   "title": "Corrected VS Code agent counts in Copilot usage metrics",
-   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "1c1876f2ffaa",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-18T00:46:43Z",
-   "source": "github-changelog",
-   "summary": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports. The post GitHub Copilot app versions now available in the usage metrics API appeared first on The GitHub Blog .",
-   "title": "GitHub Copilot app versions now available in the usage metrics API",
-   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "6ad9723ca262",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-18T00:39:27Z",
-   "source": "ollama",
-   "summary": "server: abort interrupted cloud responses after gin recovery server: combine early cloud response failure tests Co-authored-by: milennalim 6766266+milennalim@users.noreply.github.com",
-   "title": "v0.40.24-rc1: server: abort interrupted cloud responses after gin recovery (#20566)",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-18T20:26:37Z",
-   "id": "ff7c9af376f5",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Gemini Helium now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gemini-helium-now-available-on-ai-gateway"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "fefc36cbdb72",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "raven-1 now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-18T15:54:59Z",
-   "id": "f9bbd4cff6fc",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-   "url": "https://huggingface.co/blog/qwen4-harness-adapters"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-18T20:26:37Z",
-   "id": "eec4564878e0",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
-   "title": "Market beyond your means",
-   "url": "https://openai.com/index/market-beyond-your-means"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-18T20:26:37Z",
-   "id": "e3b27e1c2313",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Seedance 2.6 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-18T20:26:37Z",
-   "id": "d2aa13816779",
-   "lang": "en",
-   "org": "apple",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "apple-ml",
-   "summary": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must jointly model multiple scales of abstraction, from local acoustics to global linguistic structure, it remai",
-   "title": "Scaling Laws for Speech-Only Language Models",
-   "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-19T22:28:41Z",
-   "id": "a7be3a841500",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "Kling 4.5 Preview now available on AI Gateway",
-   "url": "https://vercel.com/changelog/kling-4-5-preview-now-available-on-ai-gateway"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-18T23:50:36Z",
-   "id": "8bcf73872bac",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "openai-news",
-   "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
-   "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-   "url": "https://openai.com/business/customer-stories/qodo"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-18T23:50:36Z",
-   "id": "65e64a28d1e0",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "openai-news",
-   "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
-   "title": "From better models to faster inference with Etched",
-   "url": "https://openai.com/index/faster-inference-with-etched"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-19T04:46:32Z",
-   "id": "01873545111f",
-   "lang": "en",
-   "org": "openai",
-   "published": "2026-12-18T00:00:00Z",
-   "source": "openai-news",
-   "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
-   "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-   "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T09:21:43Z",
-   "id": "34d64ca1a929",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-17T23:41:09Z",
-   "source": "producthunt-ai",
-   "summary": "AI draws as it talks. You change what happens next. Discussion | Link",
-   "title": "Neural Canvas",
-   "url": "https://www.producthunt.com/products/neural-canvas-3"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T10:35:23Z",
-   "id": "43dc8f15324d",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-17T23:39:41Z",
-   "source": "vnexpress-sohoa",
-   "summary": "Nền tảng nội bộ được sử dụng nhiều nhất của Anthropic có khoảng 43.000 tác nhân chạy cùng lúc, trong khi công ty có 5.300 nhân viên.",
-   "title": "Tác nhân AI đông gấp 8 lần nhân viên tại Anthropic",
-   "url": "https://vnexpress.net/tac-nhan-ai-dong-gap-8-lan-nhan-vien-tai-anthropic-5157326.html"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-18T02:38:08Z",
-   "id": "9f1d37df111d",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-17T23:34:10Z",
-   "source": "github-ai-blog",
-   "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day appeared first on The GitHub Blog .",
-   "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
-   "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-17T23:29:03Z",
-   "id": "5b79ae41007b",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-12-17T22:51:03Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
-   "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-18T15:54:59Z",
-   "id": "aeeb68462406",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-17T22:35:20Z",
-   "source": "producthunt-ai",
-   "summary": "A world for builders to showcase, explore, and connect Discussion | Link",
-   "title": "Cubicles",
-   "url": "https://www.producthunt.com/products/cubicles-lol"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-17T23:29:03Z",
-   "hn": {
-    "comments": 0,
-    "id": 50943885,
-    "points": 30
-   },
-   "id": "9ccfcbfbce9d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-17T22:30:17Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
-   "url": "https://lukstei.com/dsh-plugins/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-17T23:29:03Z",
-   "id": "9d3e19aee70e",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-17T22:16:36Z",
-   "source": "techcrunch-ai",
-   "summary": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
-   "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-   "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
   }
  ]
 }

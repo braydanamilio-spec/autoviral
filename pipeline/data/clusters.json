@@ -2,6 +2,86 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-25T02:43:49Z",
+   "id": "s-e8fe24fe37",
+   "items": [
+    "0b1ad93ac756"
+   ],
+   "last_seen": "2026-12-25T02:43:49Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-25T02:43:49Z",
+   "id": "s-2955448204",
+   "items": [
+    "6c95ee5bb025"
+   ],
+   "last_seen": "2026-12-25T02:43:49Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-24T23:00:00Z",
+   "id": "s-20af5604ac",
+   "items": [
+    "fc4ab5cd6d2b"
+   ],
+   "last_seen": "2026-12-25T02:43:49Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Nach knapp fünf Jahren geht eine millionenschwere VR-Welt offline",
+   "url": "https://www.heise.de/hintergrund/Zenith-VR-Was-aus-der-45-Millionen-Dollar-Wette-auf-das-Metaverse-wurde-11565062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-24T22:32:42Z",
+   "id": "s-95c68ee570",
+   "items": [
+    "1763b7757018"
+   ],
+   "last_seen": "2026-12-25T02:43:49Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+  },
+  {
+   "domains": [
     "github.com"
    ],
    "first_published": "2026-12-24T20:02:13Z",
@@ -527,13 +607,14 @@
    "first_published": "2026-12-24T05:32:16Z",
    "id": "s-3ecf475c1c",
    "items": [
-    "c84f23dfc674"
+    "c84f23dfc674",
+    "53557c48fa9b"
    ],
-   "last_seen": "2026-12-24T10:07:15Z",
+   "last_seen": "2026-12-25T02:43:49Z",
    "orgs": [
     "ollama"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
     "ollama"
    ],
@@ -12235,6 +12316,46 @@
   },
   {
    "domains": [
+    "arstechnica.com",
+    "blog.google",
+    "github.com",
+    "googleblog.com",
+    "heise.de",
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-18T16:33:12Z",
+   "id": "s-2c11aa75d6",
+   "items": [
+    "4684731bf81c",
+    "85d8f32ebae6",
+    "7128abe2afc3",
+    "5db7594573e3",
+    "610a6e6ddc1c",
+    "a4c3703c0965"
+   ],
+   "last_seen": "2026-12-19T15:35:00Z",
+   "orgs": [
+    "arstechnica",
+    "github",
+    "google",
+    "hackernews",
+    "heise",
+    "tecnoblog"
+   ],
+   "size": 6,
+   "sources": [
+    "ars-ai",
+    "github-changelog",
+    "google-dev",
+    "heise-ki",
+    "hn-top",
+    "tecnoblog"
+   ],
+   "title": "Gemini Helium in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+  },
+  {
+   "domains": [
     "github.com"
    ],
    "first_published": "2026-12-18T16:15:01Z",
@@ -12895,6 +13016,26 @@
    ],
    "title": "'Sếp' Anthropic: AI đang định hình lịch sử nhân loại",
    "url": "https://vnexpress.net/sep-anthropic-ai-dang-dinh-hinh-lich-su-nhan-loai-5157549.html"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-18T06:35:52Z",
+   "id": "s-1466a80195",
+   "items": [
+    "b2c32743372c"
+   ],
+   "last_seen": "2026-12-18T09:21:43Z",
+   "orgs": [
+    "ollama"
+   ],
+   "size": 1,
+   "sources": [
+    "ollama"
+   ],
+   "title": "v0.40.24",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24"
   },
   {
    "domains": [
@@ -14175,611 +14316,6 @@
    ],
    "title": "FindMeProfit",
    "url": "https://www.producthunt.com/products/findmeprofit"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T02:19:08Z",
-   "id": "s-1466a80195",
-   "items": [
-    "8f7870d97b2b",
-    "b2c32743372c"
-   ],
-   "last_seen": "2026-12-18T09:21:43Z",
-   "orgs": [
-    "ollama"
-   ],
-   "size": 2,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.24",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc2"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-18T02:10:14Z",
-   "id": "s-a8809108f7",
-   "items": [
-    "933f3e32a61d"
-   ],
-   "last_seen": "2026-12-18T09:21:43Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Revolte 2.0",
-   "url": "https://www.producthunt.com/products/revolte"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-18T02:05:17Z",
-   "id": "s-761324cdc1",
-   "items": [
-    "5cb4acdaebb7"
-   ],
-   "last_seen": "2026-12-22T11:22:04Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Rumio Assets",
-   "url": "https://www.producthunt.com/products/rumio-assets"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-18T02:01:55Z",
-   "id": "s-2da4bde09f",
-   "items": [
-    "e3964cb24b50"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-18T01:32:25Z",
-   "id": "s-34127d6aef",
-   "items": [
-    "90de1aa64e0f"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
-   "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T01:11:33Z",
-   "id": "s-40da420b4f",
-   "items": [
-    "d6becf83a815"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20261218.gd2cc59adf",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-18T01:10:03Z",
-   "id": "s-6c8cbdb5f1",
-   "items": [
-    "52a1d2664c9f"
-   ],
-   "last_seen": "2026-12-18T09:21:43Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Suzu Transcribe",
-   "url": "https://www.producthunt.com/products/suzu-transcribe"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-18T01:03:13Z",
-   "id": "s-d84eeda3ca",
-   "items": [
-    "cb5f56b7569b"
-   ],
-   "last_seen": "2026-12-23T10:45:49Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "YoLearn Live Tutor",
-   "url": "https://www.producthunt.com/products/yolearn-voice-tutor"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-18T01:02:00Z",
-   "id": "s-c58dc2e61b",
-   "items": [
-    "836467fbd438"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-   "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T00:58:37Z",
-   "id": "s-1938c173d8",
-   "items": [
-    "b45774dc7f39"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Corrected VS Code agent counts in Copilot usage metrics",
-   "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T00:46:43Z",
-   "id": "s-6ec8930205",
-   "items": [
-    "1c1876f2ffaa"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot app versions now available in the usage metrics API",
-   "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T00:39:27Z",
-   "id": "s-b1747b1e3a",
-   "items": [
-    "6ad9723ca262"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "ollama"
-   ],
-   "size": 1,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.24-rc1: server: abort interrupted cloud responses after gin recovery (#20566)",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-d89c0cd582",
-   "items": [
-    "65e64a28d1e0"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "From better models to faster inference with Etched",
-   "url": "https://openai.com/index/faster-inference-with-etched"
-  },
-  {
-   "domains": [
-    "apple.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-d0dae09765",
-   "items": [
-    "d2aa13816779"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "apple"
-   ],
-   "size": 1,
-   "sources": [
-    "apple-ml"
-   ],
-   "title": "Scaling Laws for Speech-Only Language Models",
-   "url": "https://machinelearning.apple.com/research/scaling-laws-speech-models"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-d0c14dbf5a",
-   "items": [
-    "8bcf73872bac"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-   "url": "https://openai.com/business/customer-stories/qodo"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-cb2b70f356",
-   "items": [
-    "a7be3a841500"
-   ],
-   "last_seen": "2026-12-19T22:28:41Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Kling 4.5 Preview now available on AI Gateway",
-   "url": "https://vercel.com/changelog/kling-4-5-preview-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-a6fe074053",
-   "items": [
-    "fefc36cbdb72"
-   ],
-   "last_seen": "2026-12-23T10:45:49Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "raven-1 now available on AI Gateway for free",
-   "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-9401fcae47",
-   "items": [
-    "e3b27e1c2313"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Seedance 2.6 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-82e2ef08ec",
-   "items": [
-    "01873545111f"
-   ],
-   "last_seen": "2026-12-19T04:46:32Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-   "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-73dd2a7b88",
-   "items": [
-    "eec4564878e0"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Market beyond your means",
-   "url": "https://openai.com/index/market-beyond-your-means"
-  },
-  {
-   "domains": [
-    "arstechnica.com",
-    "blog.google",
-    "github.com",
-    "googleblog.com",
-    "heise.de",
-    "tecnoblog.net",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-2c11aa75d6",
-   "items": [
-    "ff7c9af376f5",
-    "4684731bf81c",
-    "85d8f32ebae6",
-    "7128abe2afc3",
-    "5db7594573e3",
-    "610a6e6ddc1c",
-    "a4c3703c0965"
-   ],
-   "last_seen": "2026-12-19T15:35:00Z",
-   "orgs": [
-    "arstechnica",
-    "github",
-    "google",
-    "hackernews",
-    "heise",
-    "tecnoblog",
-    "vercel"
-   ],
-   "size": 7,
-   "sources": [
-    "ars-ai",
-    "github-changelog",
-    "google-dev",
-    "heise-ki",
-    "hn-top",
-    "tecnoblog",
-    "vercel"
-   ],
-   "title": "Gemini Helium in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-18T00:00:00Z",
-   "id": "s-2bce7c1a02",
-   "items": [
-    "f9bbd4cff6fc"
-   ],
-   "last_seen": "2026-12-18T15:54:59Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-   "url": "https://huggingface.co/blog/qwen4-harness-adapters"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-17T23:41:09Z",
-   "id": "s-9967bff529",
-   "items": [
-    "34d64ca1a929"
-   ],
-   "last_seen": "2026-12-18T09:21:43Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Neural Canvas",
-   "url": "https://www.producthunt.com/products/neural-canvas-3"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-17T23:39:41Z",
-   "id": "s-b428ce2c66",
-   "items": [
-    "43dc8f15324d"
-   ],
-   "last_seen": "2026-12-19T10:35:23Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "Tác nhân AI đông gấp 8 lần nhân viên tại Anthropic",
-   "url": "https://vnexpress.net/tac-nhan-ai-dong-gap-8-lan-nhan-vien-tai-anthropic-5157326.html"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-17T23:34:10Z",
-   "id": "s-91706a6749",
-   "items": [
-    "9f1d37df111d"
-   ],
-   "last_seen": "2026-12-18T02:38:08Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-ai-blog"
-   ],
-   "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
-   "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/"
-  },
-  {
-   "domains": [
-    "huggingface.co"
-   ],
-   "first_published": "2026-12-17T22:51:03Z",
-   "id": "s-bb6f3f5d47",
-   "items": [
-    "5b79ae41007b"
-   ],
-   "last_seen": "2026-12-17T23:29:03Z",
-   "orgs": [
-    "huggingface"
-   ],
-   "size": 1,
-   "sources": [
-    "hf-blog"
-   ],
-   "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
-   "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-17T22:35:20Z",
-   "id": "s-87fde15f47",
-   "items": [
-    "aeeb68462406"
-   ],
-   "last_seen": "2026-12-18T15:54:59Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Cubicles",
-   "url": "https://www.producthunt.com/products/cubicles-lol"
-  },
-  {
-   "domains": [
-    "lukstei.com"
-   ],
-   "first_published": "2026-12-17T22:30:17Z",
-   "id": "s-c2ba6bfb72",
-   "items": [
-    "9ccfcbfbce9d"
-   ],
-   "last_seen": "2026-12-17T23:29:03Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows",
-   "url": "https://lukstei.com/dsh-plugins/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-17T22:16:36Z",
-   "id": "s-65e6816bf0",
-   "items": [
-    "9d3e19aee70e"
-   ],
-   "last_seen": "2026-12-17T23:29:03Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-   "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
   }
  ]
 }

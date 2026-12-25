@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 88.2,
+   "age_hours": 92.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 166.2,
+   "age_hours": 154.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -63,7 +63,7 @@
     "hn": 1.0,
     "trust": 0.85
    },
-   "first_published": "2026-12-18T00:00:00Z",
+   "first_published": "2026-12-18T16:33:12Z",
    "fit_hits": [
     "agent",
     "gemini",
@@ -72,7 +72,6 @@
    "hn_points": 775,
    "id": "s-2c11aa75d6",
    "items": [
-    "ff7c9af376f5",
     "4684731bf81c",
     "85d8f32ebae6",
     "7128abe2afc3",
@@ -80,15 +79,14 @@
     "610a6e6ddc1c",
     "a4c3703c0965"
    ],
-   "n_sources": 7,
+   "n_sources": 6,
    "orgs": [
     "arstechnica",
     "github",
     "google",
     "hackernews",
     "heise",
-    "tecnoblog",
-    "vercel"
+    "tecnoblog"
    ],
    "priority": "normal",
    "score": 72,
@@ -98,14 +96,13 @@
     "google-dev",
     "heise-ki",
     "hn-top",
-    "tecnoblog",
-    "vercel"
+    "tecnoblog"
    ],
    "title": "Gemini Helium in GitHub Copilot",
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 94.2,
+   "age_hours": 98.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -161,7 +158,41 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 158.2,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T02:43:49Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-e8fe24fe37",
+   "items": [
+    "0b1ad93ac756"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+  },
+  {
+   "age_hours": 162.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -198,20 +229,20 @@
    "url": "https://openai.com/index/introducing-gpt-live-1-2"
   },
   {
-   "age_hours": 2.1,
+   "age_hours": 6.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.9,
+    "freshness": 0.75,
+    "hn": 1.0,
     "trust": 0.6
    },
    "first_published": "2026-12-24T20:02:13Z",
    "fit_hits": [
     "codex"
    ],
-   "hn_points": 250,
+   "hn_points": 450,
    "id": "s-b37816112f",
    "items": [
     "2f1bf5f2fea6"
@@ -221,7 +252,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 53,
+   "score": 51,
    "sources": [
     "hn-top"
    ],
@@ -229,12 +260,44 @@
    "url": "https://github.com/openai/codex/issues/70477"
   },
   {
-   "age_hours": 2.6,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T02:43:49Z",
+   "fit_hits": [
+    "benchmark",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-2955448204",
+   "items": [
+    "6c95ee5bb025"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+  },
+  {
+   "age_hours": 7.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.92,
+    "freshness": 0.67,
     "hn": 0.0,
     "trust": 0.85
    },
@@ -254,7 +317,7 @@
     "github"
    ],
    "priority": "normal",
-   "score": 52,
+   "score": 46,
    "sources": [
     "github-changelog"
    ],
@@ -262,12 +325,12 @@
    "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
   },
   {
-   "age_hours": 5.0,
+   "age_hours": 9.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.75,
+    "freshness": 0.58,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -287,7 +350,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 50,
+   "score": 46,
    "sources": [
     "google-dev"
    ],
@@ -295,71 +358,7 @@
    "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
   },
   {
-   "age_hours": 9.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.92,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T12:47:51Z",
-   "fit_hits": [
-    "codex"
-   ],
-   "hn_points": 275,
-   "id": "s-22c048dda3",
-   "items": [
-    "a194f3f26cad"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI has banned composing music in Codex",
-   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
-  },
-  {
-   "age_hours": 4.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T18:00:00Z",
-   "fit_hits": [
-    "launch",
-    "agent",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-6d367b67e2",
-   "items": [
-    "99fbb3ce4660"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
-  },
-  {
-   "age_hours": 80.2,
+   "age_hours": 84.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -393,12 +392,43 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 7.2,
+   "age_hours": 14.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.5,
+    "hn": 0.92,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-24T12:47:51Z",
+   "fit_hits": [
+    "codex"
+   ],
+   "hn_points": 275,
+   "id": "s-22c048dda3",
+   "items": [
+    "a194f3f26cad"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI has banned composing music in Codex",
+   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
+  },
+  {
+   "age_hours": 11.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.67,
+    "freshness": 0.58,
     "hn": 0.0,
     "trust": 0.55
    },
@@ -418,7 +448,7 @@
     "techcrunch"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 41,
    "sources": [
     "techcrunch-ai"
    ],
@@ -426,70 +456,72 @@
    "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
   },
   {
-   "age_hours": 19.1,
+   "age_hours": 8.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.42,
+    "freshness": 0.67,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.6
    },
-   "first_published": "2026-12-24T03:06:18Z",
+   "first_published": "2026-12-24T18:00:00Z",
    "fit_hits": [
-    "release",
-    "agent"
+    "launch",
+    "agent",
+    "update"
    ],
    "hn_points": 0,
-   "id": "s-7a7688b6aa",
+   "id": "s-6d367b67e2",
    "items": [
-    "e6094ba521d5"
+    "99fbb3ce4660"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "theverge"
    ],
-   "priority": "skip",
-   "score": 39,
+   "priority": "normal",
+   "score": 41,
    "sources": [
-    "google-dev"
+    "verge-ai"
    ],
-   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
-   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
   },
   {
-   "age_hours": 16.8,
+   "age_hours": 4.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.75,
-    "trust": 0.6
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.55
    },
-   "first_published": "2026-12-24T05:23:39Z",
+   "first_published": "2026-12-24T22:32:42Z",
    "fit_hits": [
-    "codex"
+    "agent",
+    "api"
    ],
-   "hn_points": 100,
-   "id": "s-8d4483d5f3",
+   "hn_points": 0,
+   "id": "s-95c68ee570",
    "items": [
-    "2dc0577079f2"
+    "1763b7757018"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "techcrunch"
    ],
    "priority": "skip",
    "score": 39,
    "sources": [
-    "hn-top"
+    "techcrunch-ai"
    ],
-   "title": "Did OpenAI just ban Codex from composing music through code?",
-   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
+   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
   },
   {
-   "age_hours": 48.1,
+   "age_hours": 52.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -521,7 +553,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 58.2,
+   "age_hours": 62.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -555,41 +587,7 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 19.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.75,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-24T03:06:18Z",
-   "fit_hits": [
-    "open-source",
-    "agent",
-    "gemini",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-c25210c46c",
-   "items": [
-    "d660137b659e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
-  },
-  {
-   "age_hours": 26.9,
+   "age_hours": 31.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -602,7 +600,7 @@
    "fit_hits": [
     "open-source"
    ],
-   "hn_points": 650,
+   "hn_points": 1075,
    "id": "s-debce99268",
    "items": [
     "9f7bbe70c686"
@@ -620,7 +618,7 @@
    "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
   },
   {
-   "age_hours": 74.3,
+   "age_hours": 78.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -652,38 +650,70 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 38.1,
+   "age_hours": 23.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-24T03:06:18Z",
+   "fit_hits": [
+    "release",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-7a7688b6aa",
+   "items": [
+    "e6094ba521d5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+  },
+  {
+   "age_hours": 21.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
+    "freshness": 0.33,
+    "hn": 0.75,
     "trust": 0.6
    },
-   "first_published": "2026-12-23T08:07:08Z",
+   "first_published": "2026-12-24T05:23:39Z",
    "fit_hits": [
-    "claude"
+    "codex"
    ],
-   "hn_points": 1350,
-   "id": "s-1dbe473a80",
+   "hn_points": 100,
+   "id": "s-8d4483d5f3",
    "items": [
-    "8f801153c9bc"
+    "2dc0577079f2"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 37,
    "sources": [
     "hn-top"
    ],
-   "title": "Tell HN: Claude Is Stopping My Everything",
-   "url": "https://news.ycombinator.com/item?id=51019938"
+   "title": "Did OpenAI just ban Codex from composing music through code?",
+   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
   },
   {
-   "age_hours": 26.2,
+   "age_hours": 30.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -714,7 +744,7 @@
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
   },
   {
-   "age_hours": 125.2,
+   "age_hours": 129.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -747,7 +777,7 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 32.9,
+   "age_hours": 37.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -778,35 +808,38 @@
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
   },
   {
-   "age_hours": 14.6,
+   "age_hours": 23.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.39,
-    "trust": 0.6
+    "fit": 0.75,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.8
    },
-   "first_published": "2026-12-24T07:32:26Z",
+   "first_published": "2026-12-24T03:06:18Z",
    "fit_hits": [
-    "claude"
+    "open-source",
+    "agent",
+    "gemini",
+    "valuation"
    ],
-   "hn_points": 10,
-   "id": "s-340dca1f8d",
+   "hn_points": 0,
+   "id": "s-c25210c46c",
    "items": [
-    "3f3ee4e30741"
+    "d660137b659e"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "google"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 36,
    "sources": [
-    "hn-top"
+    "google-dev"
    ],
-   "title": "Anthropic filed patent applications for 8 of Claude's 270 biological conjectures",
-   "url": "https://twitter.com/choblin29/status/2135375741286338975"
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
   }
  ]
 }
