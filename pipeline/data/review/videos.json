@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:19:50Z",
+ "updated": "2026-12-25T00:20:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28146,6 +28146,33 @@
     "alert": false
    },
    "updated": "2026-12-25T00:03:44Z"
+  },
+  {
+   "id": "voice-clone-scams.pt-BR",
+   "slug": "voice-clone-scams",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Golpe com voz clonada por IA: 3 passos para barrar",
+   "stage": "draft_silent",
+   "script_sha": "18e923e1c7d0ef0e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51692984539,
+    "since": "2026-12-25T00:20:00Z",
+    "sig": "8c184d98c6b1e46f",
+    "sig_parts": {
+     "script": "18e923e1c7d0ef0e",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "18e923e1c7d0ef0e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-25T00:20:00Z"
   }
  ]
 }
