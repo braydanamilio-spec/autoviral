@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T11:03:44Z",
+ "updated": "2026-12-25T11:03:47Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -6453,7 +6453,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49118211504",
    "artifact": "videos-ai-resume",
    "drafted_at": "2026-12-09T22:29:45Z",
-   "updated": "2026-12-25T01:46:14Z",
+   "updated": "2026-12-25T11:03:47Z",
    "qc": {
     "pre": {
      "score": 97.1,
@@ -6481,7 +6481,14 @@
     }
    },
    "voiced_sha": "c1d1a82693364729",
-   "voiced_at": "2026-12-13T14:22:22Z"
+   "voiced_at": "2026-12-13T14:22:22Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-25T11:03:47Z",
+    "publish_at": "2026-12-26T21:00:00Z",
+    "fb_publish_at": "2026-12-26T17:30:00-05:00"
+   }
   },
   {
    "id": "ai-for-excel.es.v3",
