@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:42:01Z",
+ "updated": "2026-12-25T00:42:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28232,6 +28232,33 @@
     "alert": false
    },
    "updated": "2026-12-25T00:20:00Z"
+  },
+  {
+   "id": "voice-clone-scams.de",
+   "slug": "voice-clone-scams",
+   "lang": "de",
+   "kind": "long",
+   "title": "Betrug mit KI-Stimmen: 3 Schritte, die den Anruf stoppen",
+   "stage": "draft_silent",
+   "script_sha": "f33ea49392b86204",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51695911028,
+    "since": "2026-12-25T00:42:30Z",
+    "sig": "f5f2d907790aeaee",
+    "sig_parts": {
+     "script": "f33ea49392b86204",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f33ea49392b86204",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-25T00:42:30Z"
   }
  ]
 }
