@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 107.4,
+   "age_hours": 112.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 113.4,
+   "age_hours": 118.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -110,20 +110,54 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 1.8,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T22:07:17Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "age_hours": 6.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.72,
+    "freshness": 0.75,
+    "hn": 0.88,
     "trust": 0.6
    },
    "first_published": "2026-12-25T15:34:21Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 75,
+   "hn_points": 200,
    "id": "s-4f2ac1f041",
    "items": [
     "68be765ae0f6"
@@ -133,7 +167,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 51,
+   "score": 49,
    "sources": [
     "hn-top"
    ],
@@ -141,12 +175,12 @@
    "url": "https://news.ycombinator.com/item?id=51050528"
   },
   {
-   "age_hours": 1.8,
+   "age_hours": 6.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.92,
+    "freshness": 0.75,
     "hn": 0.39,
     "trust": 0.6
    },
@@ -166,7 +200,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 51,
+   "score": 47,
    "sources": [
     "hn-top"
    ],
@@ -174,7 +208,69 @@
    "url": "https://twitter.com/MistralAI/status/2136113685974421903"
   },
   {
-   "age_hours": 99.4,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T22:07:17Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-8429f668af",
+   "items": [
+    "9350f380d576"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "age_hours": 5.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.55,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-25T17:03:56Z",
+   "fit_hits": [
+    "mcp"
+   ],
+   "hn_points": 30,
+   "id": "s-63d5c09d54",
+   "items": [
+    "793677b4d8b5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+   "url": "https://microsprite.com/"
+  },
+  {
+   "age_hours": 104.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -208,12 +304,48 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 14.6,
+   "age_hours": 70.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 1.0,
+    "freshness": 0.0,
+    "hn": 0.49,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-22T23:28:45Z",
+   "fit_hits": [
+    "agent",
+    "mcp",
+    "gemini"
+   ],
+   "hn_points": 20,
+   "id": "s-9148e31342",
+   "items": [
+    "4283260188e8",
+    "af8d55c780f6"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "google",
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "google-dev",
+    "hn-top"
+   ],
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  },
+  {
+   "age_hours": 19.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.5,
+    "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -234,7 +366,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 41,
    "sources": [
     "google-dev"
    ],
@@ -242,12 +374,12 @@
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   },
   {
-   "age_hours": 21.3,
+   "age_hours": 26.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -264,8 +396,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -273,104 +405,7 @@
    "url": "https://github.com/openai/codex/issues/70477"
   },
   {
-   "age_hours": 24.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-24T17:13:05Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 21.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-24T19:35:18Z",
-   "fit_hits": [
-    "mcp",
-    "copilot",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-5fd8303f08",
-   "items": [
-    "24951b41ee3b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Automations cron trigger and more in Copilot for JetBrains",
-   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
-  },
-  {
-   "age_hours": 28.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.92,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T12:47:51Z",
-   "fit_hits": [
-    "codex"
-   ],
-   "hn_points": 275,
-   "id": "s-22c048dda3",
-   "items": [
-    "a194f3f26cad"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI has banned composing music in Codex",
-   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
-  },
-  {
-   "age_hours": 93.5,
+   "age_hours": 98.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -402,73 +437,40 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 12.4,
+   "age_hours": 28.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-25T05:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "benchmark",
-    "voice"
-   ],
-   "hn_points": 0,
-   "id": "s-3b68e81b3f",
-   "items": [
-    "abb61932ff0d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents",
-   "url": "https://arxiv.org/abs/2612.40235"
-  },
-  {
-   "age_hours": 14.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.5,
+    "freshness": 0.25,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-25T02:43:49Z",
+   "first_published": "2026-12-24T17:13:05Z",
    "fit_hits": [
-    "benchmark",
-    "gemma"
+    "release",
+    "agent",
+    "claude"
    ],
    "hn_points": 0,
-   "id": "s-2955448204",
+   "id": "s-f79dc7a5da",
    "items": [
-    "6c95ee5bb025"
+    "2bea34403959"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 37,
    "sources": [
     "google-dev"
    ],
-   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
   },
   {
-   "age_hours": 144.4,
+   "age_hours": 149.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -501,7 +503,40 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 67.3,
+   "age_hours": 26.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.25,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-24T19:35:18Z",
+   "fit_hits": [
+    "mcp",
+    "copilot",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-5fd8303f08",
+   "items": [
+    "24951b41ee3b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Automations cron trigger and more in Copilot for JetBrains",
+   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+  },
+  {
+   "age_hours": 72.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -533,7 +568,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 77.4,
+   "age_hours": 82.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -567,21 +602,23 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 2.4,
+   "age_hours": 33.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.6,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 0.92,
     "trust": 0.6
    },
-   "first_published": "2026-12-25T14:59:14Z",
-   "fit_hits": [],
-   "hn_points": 40,
-   "id": "s-2f7888b380",
+   "first_published": "2026-12-24T12:47:51Z",
+   "fit_hits": [
+    "codex"
+   ],
+   "hn_points": 275,
+   "id": "s-22c048dda3",
    "items": [
-    "835c30fe4a27"
+    "a194f3f26cad"
    ],
    "n_sources": 1,
    "orgs": [
@@ -592,37 +629,8 @@
    "sources": [
     "hn-top"
    ],
-   "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
-   "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a"
-  },
-  {
-   "age_hours": 1.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.6,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-25T15:49:54Z",
-   "fit_hits": [],
-   "hn_points": 40,
-   "id": "s-b6e88a2398",
-   "items": [
-    "8042f17d4b88"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Inference Cooperative is AI under users' control",
-   "url": "https://docs.inference.coop/"
+   "title": "OpenAI has banned composing music in Codex",
+   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
   }
  ]
 }

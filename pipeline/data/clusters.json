@@ -2,6 +2,86 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-25T22:07:17Z",
+   "id": "s-8429f668af",
+   "items": [
+    "9350f380d576"
+   ],
+   "last_seen": "2026-12-25T22:07:17Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-25T22:07:17Z",
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "last_seen": "2026-12-25T22:07:17Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-25T17:48:18Z",
+   "id": "s-43919d1760",
+   "items": [
+    "8df5f84cca83"
+   ],
+   "last_seen": "2026-12-25T22:07:17Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+   "url": "https://github.com/italianconcerto/roguelm"
+  },
+  {
+   "domains": [
+    "microsprite.com"
+   ],
+   "first_published": "2026-12-25T17:03:56Z",
+   "id": "s-63d5c09d54",
+   "items": [
+    "793677b4d8b5"
+   ],
+   "last_seen": "2026-12-25T22:07:17Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+   "url": "https://microsprite.com/"
+  },
+  {
+   "domains": [
     "jairajdevadiga.com"
    ],
    "first_published": "2026-12-25T16:21:01Z",
@@ -5810,15 +5890,18 @@
    "first_published": "2026-12-22T23:28:45Z",
    "id": "s-9148e31342",
    "items": [
-    "4283260188e8"
+    "4283260188e8",
+    "af8d55c780f6"
    ],
-   "last_seen": "2026-12-22T23:28:45Z",
+   "last_seen": "2026-12-25T22:07:17Z",
    "orgs": [
-    "google"
+    "google",
+    "hackernews"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
-    "google-dev"
+    "google-dev",
+    "hn-top"
    ],
    "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
@@ -8677,20 +8760,24 @@
   },
   {
    "domains": [
-    "producthunt.com"
+    "producthunt.com",
+    "vercel.com"
    ],
    "first_published": "2026-12-22T02:49:14Z",
    "id": "s-2118b36fd2",
    "items": [
-    "2e1dcf343656"
+    "2e1dcf343656",
+    "02eb579111b4"
    ],
-   "last_seen": "2026-12-22T18:11:01Z",
+   "last_seen": "2026-12-25T22:07:17Z",
    "orgs": [
-    "producthunt"
+    "producthunt",
+    "vercel"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
-    "producthunt-ai"
+    "producthunt-ai",
+    "vercel"
    ],
    "title": "Kimi K3.2 Flash",
    "url": "https://www.producthunt.com/products/kimi-ai-assistant"
@@ -13373,526 +13460,6 @@
    ],
    "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
    "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
-  },
-  {
-   "domains": [
-    "research.google"
-   ],
-   "first_published": "2026-12-18T22:05:00Z",
-   "id": "s-d78bbcf7d2",
-   "items": [
-    "aa2e02529120"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-research"
-   ],
-   "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
-   "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-18T21:59:31Z",
-   "id": "s-1d8802d127",
-   "items": [
-    "e33d9135e35d"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Mom sues Google, says Gemini urged teen daughter to run away",
-   "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/"
-  },
-  {
-   "domains": [
-    "pytorch.org"
-   ],
-   "first_published": "2026-12-18T21:55:35Z",
-   "id": "s-dee5254195",
-   "items": [
-    "dac5f2326e3c"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "meta"
-   ],
-   "size": 1,
-   "sources": [
-    "pytorch"
-   ],
-   "title": "Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service",
-   "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T21:48:54Z",
-   "id": "s-a6eef6c901",
-   "items": [
-    "f4beb4f109aa"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-python"
-   ],
-   "title": "v3.74.1",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.74.1"
-  },
-  {
-   "domains": [
-    "meidasplus.com"
-   ],
-   "first_published": "2026-12-18T21:36:10Z",
-   "id": "s-0cb3dd2134",
-   "items": [
-    "26990d752fce"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "The Issue with Nvidia No One Is Talking About",
-   "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-18T20:48:26Z",
-   "id": "s-3b71120326",
-   "items": [
-    "35688af39d6a"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
-   "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T20:34:55Z",
-   "id": "s-673d1ec282",
-   "items": [
-    "51c3b6e2802f"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "anthropic"
-   ],
-   "size": 1,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.353",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-18T20:26:37Z",
-   "id": "s-f36ac60bb0",
-   "items": [
-    "501b392a9295"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-18T20:26:37Z",
-   "id": "s-3d7ea05cc5",
-   "items": [
-    "59c6913d76a0"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
-   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-18T20:26:37Z",
-   "id": "s-2c11aa75d6",
-   "items": [
-    "610a6e6ddc1c"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
-   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T19:57:18Z",
-   "id": "s-4dd9438ca9",
-   "items": [
-    "9c07ff8232bf"
-   ],
-   "last_seen": "2026-12-18T23:50:36Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-   "url": "https://github.com/V3sr/chonk.cpp"
-  },
-  {
-   "domains": [
-    "research.google"
-   ],
-   "first_published": "2026-12-18T19:40:00Z",
-   "id": "s-31f53144ef",
-   "items": [
-    "9b4d28d9a7ca"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-research"
-   ],
-   "title": "Mathematical proof discovery with Gemini",
-   "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-18T19:30:00Z",
-   "id": "s-ffc4416bc3",
-   "items": [
-    "d1ae65d7dba4"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Brasileiros querem tirar o Muse do WhatsApp, mas a Meta não deixa",
-   "url": "https://tecnoblog.net/noticias/brasileiros-querem-tirar-o-muse-do-whatsapp-mas-a-meta-nao-deixa/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T19:18:01Z",
-   "id": "s-75a9bf7d06",
-   "items": [
-    "82f00a1f3d34"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot models deprecated on December 18, 2026",
-   "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-18T19:10:24Z",
-   "id": "s-e8a3a402c6",
-   "items": [
-    "265d4d2fe21b"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Introducing GLM 5.4 on Amazon Bedrock",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-18T19:00:00Z",
-   "id": "s-5dc581cfb0",
-   "items": [
-    "6741009046a5"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI ohne Cloud: Agenten, Fotobearbeitung & große LLMs jetzt lokal & ohne Abo",
-   "url": "https://www.heise.de/bestenlisten/ratgeber/ki-ohne-cloud-agenten-fotobearbeitung-und-grosse-llms-jetzt-lokal-und-ohne-abo/dc486xv?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-18T18:59:33Z",
-   "id": "s-2c11aa75d6",
-   "items": [
-    "5db7594573e3"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Gemini Helium: Google troca modelo de IA padrão após apenas cinco semanas",
-   "url": "https://tecnoblog.net/noticias/gemini-helium-google-troca-modelo-de-ia-padrao-apos-apenas-cinco-semanas/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T18:58:43Z",
-   "id": "s-2c11aa75d6",
-   "items": [
-    "7128abe2afc3"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "github"
-   ],
-   "size": 1,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Gemini Helium in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
-  },
-  {
-   "domains": [
-    "pytorch.org"
-   ],
-   "first_published": "2026-12-18T18:57:04Z",
-   "id": "s-304640e1e3",
-   "items": [
-    "bd53a458d6bc"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "meta"
-   ],
-   "size": 1,
-   "sources": [
-    "pytorch"
-   ],
-   "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
-   "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-18T18:44:55Z",
-   "id": "s-f297deb1ca",
-   "items": [
-    "1b917e42ffb5"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
-   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-18T18:43:12Z",
-   "id": "s-e05c5016c9",
-   "items": [
-    "d1eb8a50071f"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "anthropic"
-   ],
-   "size": 1,
-   "sources": [
-    "anthropic-sdk"
-   ],
-   "title": "v2.23.0",
-   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-18T18:17:12Z",
-   "id": "s-892b550766",
-   "items": [
-    "d9bf63a05b6f"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "domains": [
-    "apnews.com"
-   ],
-   "first_published": "2026-12-18T18:16:57Z",
-   "id": "s-056f282c45",
-   "items": [
-    "0e54c5d3086d"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Major US retailers pull AI chatbot toys after troubling consumer tests",
-   "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-18T18:06:25Z",
-   "id": "s-e77e087e37",
-   "items": [
-    "455bda70ee30"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "ChatGPT chega ao Apple Watch para disputar com a Siri",
-   "url": "https://tecnoblog.net/noticias/chatgpt-chega-ao-apple-watch-para-disputar-com-a-siri/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-18T18:05:00Z",
-   "id": "s-d0162e9f45",
-   "items": [
-    "244db5060bed"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Faktencheck: Neues OpenAI-Modell Astra erkennt Geschriebenes, ohne es zu sehen",
-   "url": "https://www.heise.de/news/Faktencheck-Neues-OpenAI-Modell-Astra-erkennt-Geschriebenes-ohne-es-zu-sehen-11566492.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-18T17:59:32Z",
-   "id": "s-0f252200e3",
-   "items": [
-    "8dba184ba9d3"
-   ],
-   "last_seen": "2026-12-18T20:26:37Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Drone swarm talks like dolphins to hide military comms while hunting subs",
-   "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/"
   }
  ]
 }
