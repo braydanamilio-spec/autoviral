@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T01:49:07Z",
+ "updated": "2026-12-25T01:58:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1136,13 +1136,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Estafa con voz clonada por IA: 3 pasos para frenarla",
-   "stage": "draft_silent",
-   "script_sha": "711addbb896e773a",
-   "run_id": "47727589392",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727589392",
+   "stage": "final_review",
+   "script_sha": "7225b2a6da0e6b53",
+   "run_id": "51701674577",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51701674577",
    "artifact": "long-voice-clone-scams-es",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-25T01:26:52Z",
+   "updated": "2026-12-25T01:58:15Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -1155,13 +1155,32 @@
      "pacing": 7.76,
      "run_id": "51697363477",
      "updated": "2026-12-25T01:22:34Z"
+    },
+    "post": {
+     "score": 92.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.754,
+      "pacing": 0.925
+     }
     }
    },
    "pipe": {
     "voiced": [
      "2026-12-25T01:26:52Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51701674577,
     "since": "2026-12-25T01:26:52Z",
@@ -1177,11 +1196,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.8
+     "draft": 91.8,
+     "post": 92.5
     },
     "fails": 0,
-    "updated": "2026-12-25T01:26:11Z"
-   }
+    "updated": "2026-12-25T01:58:15Z",
+    "stored": true
+   },
+   "voiced_sha": "7225b2a6da0e6b53",
+   "voiced_at": "2026-12-25T01:58:15Z"
   },
   {
    "id": "voice-clone-scams.fr",
