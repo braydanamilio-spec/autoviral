@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T00:53:26Z",
+ "updated": "2026-12-25T00:53:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1140,7 +1140,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47727589392",
    "artifact": "long-voice-clone-scams-es",
    "drafted_at": "2026-12-07T01:42:31Z",
-   "updated": "2026-12-07T01:42:31Z",
+   "updated": "2026-12-25T00:53:37Z",
    "qc": {
     "pre": {
      "score": 98.4,
@@ -1154,6 +1154,23 @@
      "run_id": "47727589392",
      "updated": "2026-12-07T01:42:31Z"
     }
+   },
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51697363477,
+    "since": "2026-12-25T00:53:37Z",
+    "sig": "47d360bb61dcef56",
+    "sig_parts": {
+     "script": "7225b2a6da0e6b53",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "7225b2a6da0e6b53",
+    "reason": "",
+    "alert": false
    }
   },
   {
