@@ -121,23 +121,8 @@
    "visits": 2080
   }
  ],
- "generated_at": "2026-12-25T11:42:18Z",
+ "generated_at": "2026-12-25T16:32:40Z",
  "hourly_48h": [
-  {
-   "t": "2026-12-23T13:00:00Z",
-   "views": 258,
-   "visits": 258
-  },
-  {
-   "t": "2026-12-23T14:00:00Z",
-   "views": 10,
-   "visits": 10
-  },
-  {
-   "t": "2026-12-23T15:00:00Z",
-   "views": 16,
-   "visits": 16
-  },
   {
    "t": "2026-12-23T18:00:00Z",
    "views": 1,
@@ -322,28 +307,43 @@
    "t": "2026-12-25T10:00:00Z",
    "views": 884,
    "visits": 884
+  },
+  {
+   "t": "2026-12-25T13:00:00Z",
+   "views": 2,
+   "visits": 2
+  },
+  {
+   "t": "2026-12-25T14:00:00Z",
+   "views": 1,
+   "visits": 1
+  },
+  {
+   "t": "2026-12-25T15:00:00Z",
+   "views": 1,
+   "visits": 1
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-25T11:42:18Z",
+ "last_ok_at": "2026-12-25T16:32:40Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
  "web_vitals_p75_28d": {
   "cls": 0.001,
-  "fcp_ms": 284,
-  "inp_ms": 48,
-  "lcp_ms": 320,
-  "samples": 99960,
-  "ttfb_ms": 122
+  "fcp_ms": 285,
+  "inp_ms": 40,
+  "lcp_ms": 316,
+  "samples": 96080,
+  "ttfb_ms": 121
  },
  "windows": {
   "14": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 12490,
-     "visits": 12470
+     "views": 12190,
+     "visits": 12170
     },
     {
      "name": "Safari",
@@ -362,8 +362,8 @@
     },
     {
      "name": "ChromeDerivative",
-     "views": 310,
-     "visits": 310
+     "views": 300,
+     "visits": 300
     },
     {
      "name": "MobileSafari",
@@ -374,8 +374,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 19220,
-     "visits": 19220
+     "views": 18910,
+     "visits": 18910
     },
     {
      "name": "CN",
@@ -431,25 +431,25 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 18460,
-     "visits": 18440
+     "views": 18250,
+     "visits": 18240
     },
     {
      "name": "mobile",
-     "views": 1700,
-     "visits": 1690
+     "views": 1900,
+     "visits": 1900
     },
     {
      "name": "tablet",
-     "views": 10,
-     "visits": 10
+     "views": 30,
+     "visits": 30
     }
    ],
    "os": [
     {
      "name": "Windows",
-     "views": 11040,
-     "visits": 11040
+     "views": 10740,
+     "visits": 10740
     },
     {
      "name": "MacOSX",
@@ -468,8 +468,8 @@
     },
     {
      "name": "Linux",
-     "views": 120,
-     "visits": 100
+     "views": 110,
+     "visits": 90
     },
     {
      "name": "iOS",
@@ -485,8 +485,8 @@
     },
     {
      "path": "/",
-     "views": 320,
-     "visits": 320
+     "views": 310,
+     "visits": 310
     },
     {
      "path": "/apps/image-compressor/",
@@ -584,16 +584,6 @@
      "visits": 90
     },
     {
-     "path": "/ar/apps/ai-token-counter/",
-     "views": 80,
-     "visits": 80
-    },
-    {
-     "path": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
-     "views": 80,
-     "visits": 80
-    },
-    {
      "path": "/hi/apps/subtitle-studio/",
      "views": 80,
      "visits": 80
@@ -602,13 +592,23 @@
      "path": "/de/",
      "views": 80,
      "visits": 80
+    },
+    {
+     "path": "/ar/apps/ai-token-counter/",
+     "views": 80,
+     "visits": 80
+    },
+    {
+     "path": "/apps/prompt-library/",
+     "views": 80,
+     "visits": 80
     }
    ],
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 19340,
-     "visits": 19340
+     "views": 19030,
+     "visits": 19030
     },
     {
      "name": "www.google.com",
@@ -1100,33 +1100,33 @@
    "os": [
     {
      "name": "MacOSX",
-     "views": 36300,
-     "visits": 33200
+     "views": 37440,
+     "visits": 34380
     },
     {
      "name": "Windows",
-     "views": 21000,
-     "visits": 20960
+     "views": 21430,
+     "visits": 21400
     },
     {
      "name": "Android",
-     "views": 11760,
-     "visits": 10420
+     "views": 11750,
+     "visits": 10600
     },
     {
      "name": "Unknown",
-     "views": 710,
-     "visits": 710
+     "views": 720,
+     "visits": 720
     },
     {
      "name": "Linux",
-     "views": 180,
-     "visits": 160
+     "views": 90,
+     "visits": 80
     },
     {
      "name": "iOS",
-     "views": 150,
-     "visits": 140
+     "views": 70,
+     "visits": 70
     }
    ],
    "pages": [
@@ -1136,14 +1136,14 @@
      "visits": 2110
     },
     {
-     "path": "/ar/apps/",
-     "views": 1790,
-     "visits": 1790
-    },
-    {
      "path": "/apps/image-compressor/",
      "views": 1790,
      "visits": 1780
+    },
+    {
+     "path": "/ar/apps/",
+     "views": 1790,
+     "visits": 1790
     },
     {
      "path": "/ar/",
@@ -1251,7 +1251,7 @@
      "visits": 180
     },
     {
-     "path": "/hi/guides/ai-agents-kya-hain/",
+     "path": "/apps/subtitle-studio/",
      "views": 250,
      "visits": 220
     }
