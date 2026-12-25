@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 92.8,
+   "age_hours": 100.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 154.2,
+   "age_hours": 161.6,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -102,7 +102,7 @@
    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
   },
   {
-   "age_hours": 98.8,
+   "age_hours": 106.2,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -158,12 +158,12 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 0.0,
+   "age_hours": 7.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 1.0,
+    "freshness": 0.67,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -184,7 +184,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 56,
+   "score": 48,
    "sources": [
     "google-dev"
    ],
@@ -192,173 +192,7 @@
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   },
   {
-   "age_hours": 162.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-18T08:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "chatgpt",
-    "gpt",
-    "api"
-   ],
-   "hn_points": 450,
-   "id": "s-3aeade938f",
-   "items": [
-    "ebb0764a3f68",
-    "104d02170c48"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "priority": "normal",
-   "score": 54,
-   "sources": [
-    "hn-top",
-    "openai-news"
-   ],
-   "title": "Introducing GPT-Live-1.2 with full-duplex video",
-   "url": "https://openai.com/index/introducing-gpt-live-1-2"
-  },
-  {
-   "age_hours": 6.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T20:02:13Z",
-   "fit_hits": [
-    "codex"
-   ],
-   "hn_points": 450,
-   "id": "s-b37816112f",
-   "items": [
-    "2f1bf5f2fea6"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 51,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-   "url": "https://github.com/openai/codex/issues/70477"
-  },
-  {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-25T02:43:49Z",
-   "fit_hits": [
-    "benchmark",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-2955448204",
-   "items": [
-    "6c95ee5bb025"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-  },
-  {
-   "age_hours": 7.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-24T19:35:18Z",
-   "fit_hits": [
-    "mcp",
-    "copilot",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-5fd8303f08",
-   "items": [
-    "24951b41ee3b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Automations cron trigger and more in Copilot for JetBrains",
-   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
-  },
-  {
-   "age_hours": 9.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-24T17:13:05Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 84.8,
+   "age_hours": 92.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -392,12 +226,141 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 14.0,
+   "age_hours": 14.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
     "freshness": 0.5,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-24T20:02:13Z",
+   "fit_hits": [
+    "codex"
+   ],
+   "hn_points": 450,
+   "id": "s-b37816112f",
+   "items": [
+    "2f1bf5f2fea6"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+   "url": "https://github.com/openai/codex/issues/70477"
+  },
+  {
+   "age_hours": 14.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-24T19:35:18Z",
+   "fit_hits": [
+    "mcp",
+    "copilot",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-5fd8303f08",
+   "items": [
+    "24951b41ee3b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "Automations cron trigger and more in Copilot for JetBrains",
+   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+  },
+  {
+   "age_hours": 16.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-24T17:13:05Z",
+   "fit_hits": [
+    "release",
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
+   "items": [
+    "2bea34403959"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+  },
+  {
+   "age_hours": 7.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T02:43:49Z",
+   "fit_hits": [
+    "benchmark",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-2955448204",
+   "items": [
+    "6c95ee5bb025"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+  },
+  {
+   "age_hours": 21.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
     "hn": 0.92,
     "trust": 0.6
    },
@@ -414,8 +377,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 43,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "hn-top"
    ],
@@ -423,105 +386,7 @@
    "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
   },
   {
-   "age_hours": 11.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-24T15:00:00Z",
-   "fit_hits": [
-    "claude",
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-030bc2c4c8",
-   "items": [
-    "8601c956e2b7"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Popular to-do app Things now works with ChatGPT and Claude",
-   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
-  },
-  {
-   "age_hours": 8.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T18:00:00Z",
-   "fit_hits": [
-    "launch",
-    "agent",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-6d367b67e2",
-   "items": [
-    "99fbb3ce4660"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
-  },
-  {
-   "age_hours": 4.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-24T22:32:42Z",
-   "fit_hits": [
-    "agent",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-95c68ee570",
-   "items": [
-    "1763b7757018"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
-  },
-  {
-   "age_hours": 52.7,
+   "age_hours": 60.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -553,72 +418,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 62.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 0.17,
-    "freshness": 0.08,
-    "hn": 0.63,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-22T12:00:00Z",
-   "fit_hits": [
-    "update"
-   ],
-   "hn_points": 50,
-   "id": "s-c0efd3bb69",
-   "items": [
-    "9f24ec2d1176",
-    "98b94f6c80b7"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "openai"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top",
-    "openai-news"
-   ],
-   "title": "An update on OpenAI’s approach to safety cases",
-   "url": "https://openai.com/index/openai-safety-cases-update"
-  },
-  {
-   "age_hours": 31.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T19:17:45Z",
-   "fit_hits": [
-    "open-source"
-   ],
-   "hn_points": 1075,
-   "id": "s-debce99268",
-   "items": [
-    "9f7bbe70c686"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Open-source AI backers are organizing for a Washington fight",
-   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
-  },
-  {
-   "age_hours": 78.9,
+   "age_hours": 86.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -650,101 +450,40 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 23.7,
+   "age_hours": 19.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.33,
+    "fit": 1.0,
+    "freshness": 0.42,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.55
    },
-   "first_published": "2026-12-24T03:06:18Z",
+   "first_published": "2026-12-24T15:00:00Z",
    "fit_hits": [
-    "release",
-    "agent"
+    "claude",
+    "chatgpt",
+    "gpt"
    ],
    "hn_points": 0,
-   "id": "s-7a7688b6aa",
+   "id": "s-030bc2c4c8",
    "items": [
-    "e6094ba521d5"
+    "8601c956e2b7"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
-   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-  },
-  {
-   "age_hours": 21.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.75,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T05:23:39Z",
-   "fit_hits": [
-    "codex"
-   ],
-   "hn_points": 100,
-   "id": "s-8d4483d5f3",
-   "items": [
-    "2dc0577079f2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Did OpenAI just ban Codex from composing music through code?",
-   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
-  },
-  {
-   "age_hours": 30.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.87,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-23T19:56:25Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 200,
-   "id": "s-3ac06279d1",
-   "items": [
-    "91f48fc9d510"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
+    "techcrunch"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "hn-top"
+    "techcrunch-ai"
    ],
-   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
-   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+   "title": "Popular to-do app Things now works with ChatGPT and Claude",
+   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
   },
   {
-   "age_hours": 129.8,
+   "age_hours": 137.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -777,23 +516,57 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 37.4,
+   "age_hours": 70.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.17,
+    "freshness": 0.0,
+    "hn": 0.63,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-22T12:00:00Z",
+   "fit_hits": [
+    "update"
+   ],
+   "hn_points": 50,
+   "id": "s-c0efd3bb69",
+   "items": [
+    "9f24ec2d1176",
+    "98b94f6c80b7"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "openai"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top",
+    "openai-news"
+   ],
+   "title": "An update on OpenAI’s approach to safety cases",
+   "url": "https://openai.com/index/openai-safety-cases-update"
+  },
+  {
+   "age_hours": 38.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
     "freshness": 0.17,
-    "hn": 0.96,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-23T13:19:20Z",
+   "first_published": "2026-12-23T19:17:45Z",
    "fit_hits": [
-    "claude"
+    "open-source"
    ],
-   "hn_points": 375,
-   "id": "s-a1fa4feb96",
+   "hn_points": 1550,
+   "id": "s-debce99268",
    "items": [
-    "2a6a9216cfa5"
+    "9f7bbe70c686"
    ],
    "n_sources": 1,
    "orgs": [
@@ -804,42 +577,104 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+   "title": "Open-source AI backers are organizing for a Washington fight",
+   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
   },
   {
-   "age_hours": 23.7,
+   "age_hours": 16.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.75,
-    "freshness": 0.33,
+    "fit": 0.83,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-24T18:00:00Z",
+   "fit_hits": [
+    "launch",
+    "agent",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-6d367b67e2",
+   "items": [
+    "99fbb3ce4660"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+  },
+  {
+   "age_hours": 31.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.25,
     "hn": 0.0,
     "trust": 0.8
    },
    "first_published": "2026-12-24T03:06:18Z",
    "fit_hits": [
-    "open-source",
-    "agent",
-    "gemini",
-    "valuation"
+    "release",
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-c25210c46c",
+   "id": "s-7a7688b6aa",
    "items": [
-    "d660137b659e"
+    "e6094ba521d5"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 35,
    "sources": [
     "google-dev"
    ],
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+  },
+  {
+   "age_hours": 28.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
+    "hn": 0.75,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-24T05:23:39Z",
+   "fit_hits": [
+    "codex"
+   ],
+   "hn_points": 100,
+   "id": "s-8d4483d5f3",
+   "items": [
+    "2dc0577079f2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Did OpenAI just ban Codex from composing music through code?",
+   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
   }
  ]
 }
