@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:15:47Z",
+ "updated": "2026-12-26T01:20:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28851,13 +28851,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Estudar com IA sem se enganar: tente primeiro, depois pergunte",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "548dc25a2451a633",
    "pipe": {
     "voiced": [
      "2026-12-26T00:36:22Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51871784235,
     "since": "2026-12-26T00:36:22Z",
@@ -28873,12 +28873,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.0
+     "draft": 95.0,
+     "post": 92.7
     },
     "fails": 0,
-    "updated": "2026-12-26T00:36:02Z"
+    "updated": "2026-12-26T01:20:18Z",
+    "stored": true
    },
-   "updated": "2026-12-26T00:36:22Z",
+   "updated": "2026-12-26T01:20:18Z",
    "qc": {
     "draft": {
      "total": 65.4,
@@ -28886,8 +28888,32 @@
      "pacing": 7.83,
      "run_id": "51868205431",
      "updated": "2026-12-26T00:33:50Z"
+    },
+    "post": {
+     "score": 92.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.841,
+      "pacing": 0.93
+     }
     }
-   }
+   },
+   "voiced_sha": "548dc25a2451a633",
+   "voiced_at": "2026-12-26T01:20:18Z",
+   "run_id": "51871784235",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51871784235",
+   "artifact": "long-ai-study-method-pt-BR"
   },
   {
    "id": "ai-study-method.de",
