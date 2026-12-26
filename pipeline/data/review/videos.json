@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:55:26Z",
+ "updated": "2026-12-26T01:58:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29075,13 +29075,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Belajar dengan AI tanpa merugikan diri sendiri: 5 kebiasaan",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "da6e08748075467e",
    "pipe": {
     "voiced": [
      "2026-12-26T01:26:29Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51877365088,
     "since": "2026-12-26T01:26:29Z",
@@ -29097,12 +29097,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.0
+     "draft": 97.0,
+     "post": 96.7
     },
     "fails": 0,
-    "updated": "2026-12-26T01:26:03Z"
+    "updated": "2026-12-26T01:58:20Z",
+    "stored": true
    },
-   "updated": "2026-12-26T01:26:29Z",
+   "updated": "2026-12-26T01:58:20Z",
    "qc": {
     "draft": {
      "total": 66.6,
@@ -29110,8 +29112,32 @@
      "pacing": 7.62,
      "run_id": "51874261496",
      "updated": "2026-12-26T01:21:21Z"
+    },
+    "post": {
+     "score": 96.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.96,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 1.0,
+      "pacing": 0.926
+     }
     }
-   }
+   },
+   "voiced_sha": "da6e08748075467e",
+   "voiced_at": "2026-12-26T01:58:20Z",
+   "run_id": "51877365088",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51877365088",
+   "artifact": "long-ai-study-method-id"
   },
   {
    "id": "ai-study-method.hi",
