@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:48:09Z",
+ "updated": "2026-12-26T01:48:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29277,7 +29277,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-26T01:26:40Z"
+   "updated": "2026-12-26T01:26:40Z",
+   "qc": {
+    "draft": {
+     "total": 63.5,
+     "visual": 23.71,
+     "pacing": 7.44,
+     "run_id": "51877383824",
+     "updated": "2026-12-26T01:48:11Z"
+    }
+   }
   },
   {
    "id": "claude-md-memory.pt-BR",
