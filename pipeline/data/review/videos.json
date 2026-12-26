@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:04:18Z",
+ "updated": "2026-12-26T01:04:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29038,6 +29038,33 @@
     "alert": false
    },
    "updated": "2026-12-26T01:04:18Z"
+  },
+  {
+   "id": "ai-study-method.ja",
+   "slug": "ai-study-method",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIで勉強して自分をだまさない：5つの習慣",
+   "stage": "draft_silent",
+   "script_sha": "8308580e2f469a74",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51874910621,
+    "since": "2026-12-26T01:04:29Z",
+    "sig": "7d6175c54c6144ac",
+    "sig_parts": {
+     "script": "8308580e2f469a74",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8308580e2f469a74",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T01:04:29Z"
   }
  ]
 }
