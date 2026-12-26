@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:58:21Z",
+ "updated": "2026-12-26T00:58:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28943,6 +28943,33 @@
     "alert": false
    },
    "updated": "2026-12-26T00:48:01Z"
+  },
+  {
+   "id": "ai-study-method.id",
+   "slug": "ai-study-method",
+   "lang": "id",
+   "kind": "long",
+   "title": "Belajar dengan AI tanpa merugikan diri sendiri: 5 kebiasaan",
+   "stage": "draft_silent",
+   "script_sha": "da6e08748075467e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51874261496,
+    "since": "2026-12-26T00:58:45Z",
+    "sig": "f1d005bf652a4c87",
+    "sig_parts": {
+     "script": "da6e08748075467e",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "da6e08748075467e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T00:58:45Z"
   }
  ]
 }
