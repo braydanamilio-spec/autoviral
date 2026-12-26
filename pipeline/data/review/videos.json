@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:32:50Z",
+ "updated": "2026-12-26T02:33:29Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29445,7 +29445,7 @@
     "fails": 0,
     "updated": "2026-12-26T02:08:40Z"
    },
-   "updated": "2026-12-26T02:32:50Z",
+   "updated": "2026-12-26T02:33:29Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -29477,7 +29477,17 @@
    "run_id": 51879876052,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51879876052",
    "voiced_sha": "db464ba9e0abe392",
-   "voiced_at": "2026-12-26T02:32:50Z"
+   "voiced_at": "2026-12-26T02:32:50Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/claude-md-memory.pt-BR",
+    "url": "/pt/guides/de-uma-memoria-de-projeto-a-sua-ia/",
+    "words": 2071,
+    "links_ok": 4,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-26T02:33:29Z"
+   }
   }
  ]
 }

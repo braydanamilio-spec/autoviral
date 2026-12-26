@@ -1,0 +1,83 @@
+{
+ "id": "claude-md-memory.pt-BR",
+ "slug": "claude-md-memory",
+ "lang": "pt-BR",
+ "site_lang": "pt",
+ "created": "2026-12-26T02:33:29Z",
+ "social": {},
+ "url_slug": "de-uma-memoria-de-projeto-a-sua-ia",
+ "article_id": "video-claude-md-memory",
+ "post_url": "/pt/guides/de-uma-memoria-de-projeto-a-sua-ia/",
+ "run_id": 51879876052,
+ "qc": {
+  "post": {
+   "score": 95.0,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2071,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "ok": true,
+   "status": 200,
+   "final": "https://code.claude.com/docs/en/memory",
+   "title": "How Claude remembers your project - Claude Code Docs",
+   "verified": "2026-12-26"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "ok": true,
+   "status": 200,
+   "final": "https://code.claude.com/docs/en/best-practices",
+   "title": "Best practices for Claude Code - Claude Code Docs",
+   "verified": "2026-12-26"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "ok": true,
+   "status": 200,
+   "final": "https://code.claude.com/docs/en/hooks-guide",
+   "title": "Automate actions with hooks - Claude Code Docs",
+   "verified": "2026-12-26"
+  },
+  {
+   "url": "https://agents.md",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-26",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://github.com/agentsmd/agents.md",
+   "ok": true,
+   "status": 200,
+   "final": "https://github.com/agentsmd/agents.md",
+   "title": "GitHub - agentsmd/agents.md: AGENTS.md — a simple, open format for guiding coding agents · GitHub",
+   "verified": "2026-12-26"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-26T02:33:29Z",
+   "state": "draft_post",
+   "note": "built from run 51879876052"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-26T02:33:29Z"
+}
