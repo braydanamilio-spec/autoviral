@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:28:18Z",
+ "updated": "2026-12-26T02:32:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29420,7 +29420,7 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Dê uma memória de projeto à sua IA",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "db464ba9e0abe392",
    "pipe": {
     "voiced": [],
@@ -29445,7 +29445,7 @@
     "fails": 0,
     "updated": "2026-12-26T02:08:40Z"
    },
-   "updated": "2026-12-26T02:08:40Z",
+   "updated": "2026-12-26T02:32:50Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -29453,8 +29453,31 @@
      "pacing": 7.55,
      "run_id": "51877402856",
      "updated": "2026-12-26T02:05:16Z"
+    },
+    "post": {
+     "score": 95.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.923,
+      "pacing": 0.925
+     }
     }
-   }
+   },
+   "run_id": 51879876052,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51879876052",
+   "voiced_sha": "db464ba9e0abe392",
+   "voiced_at": "2026-12-26T02:32:50Z"
   }
  ]
 }
