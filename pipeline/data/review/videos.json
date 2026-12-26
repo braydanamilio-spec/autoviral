@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:27:41Z",
+ "updated": "2026-12-26T02:28:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28946,7 +28946,7 @@
     "fails": 1,
     "updated": "2026-12-26T01:03:54Z"
    },
-   "updated": "2026-12-26T02:27:34Z",
+   "updated": "2026-12-26T02:28:18Z",
    "qc": {
     "draft": {
      "total": 59.1,
@@ -28978,7 +28978,17 @@
    "run_id": 51879834324,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51879834324",
    "voiced_sha": "3889f27a674b9f83",
-   "voiced_at": "2026-12-26T02:27:34Z"
+   "voiced_at": "2026-12-26T02:27:34Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-study-method.de",
+    "url": "/de/guides/mit-ki-lernen-ohne-sich-selbst-auszutricksen-5/",
+    "words": 1689,
+    "links_ok": 0,
+    "links_dropped": 5,
+    "example": false,
+    "updated": "2026-12-26T02:28:18Z"
+   }
   },
   {
    "id": "ai-study-method.fr",
