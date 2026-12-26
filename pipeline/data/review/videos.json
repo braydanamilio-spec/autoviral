@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:48:01Z",
+ "updated": "2026-12-26T00:58:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28755,13 +28755,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Studying with AI without cheating yourself: 5 habits",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d8f800e0cd630b5d",
    "pipe": {
     "voiced": [
      "2026-12-26T00:30:54Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51871161211,
     "since": "2026-12-26T00:30:54Z",
@@ -28777,12 +28777,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 92.8
+     "draft": 92.8,
+     "post": 93.4
     },
     "fails": 0,
-    "updated": "2026-12-26T00:30:22Z"
+    "updated": "2026-12-26T00:58:21Z",
+    "stored": true
    },
-   "updated": "2026-12-26T00:30:54Z",
+   "updated": "2026-12-26T00:58:21Z",
    "qc": {
     "draft": {
      "total": 64.0,
@@ -28790,8 +28792,32 @@
      "pacing": 7.71,
      "run_id": "51868185170",
      "updated": "2026-12-26T00:27:34Z"
+    },
+    "post": {
+     "score": 93.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.881,
+      "pacing": 0.874
+     }
     }
-   }
+   },
+   "voiced_sha": "d8f800e0cd630b5d",
+   "voiced_at": "2026-12-26T00:58:21Z",
+   "run_id": "51871161211",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51871161211",
+   "artifact": "long-ai-study-method-en"
   },
   {
    "id": "ai-study-method.pt-BR",
