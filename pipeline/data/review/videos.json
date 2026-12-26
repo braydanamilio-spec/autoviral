@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:03:30Z",
+ "updated": "2026-12-26T00:03:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28633,6 +28633,33 @@
     "alert": false
    },
    "updated": "2026-12-26T00:03:30Z"
+  },
+  {
+   "id": "ai-study-method.vi",
+   "slug": "ai-study-method",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Học cùng AI mà không tự lừa mình: 5 thói quen",
+   "stage": "draft_silent",
+   "script_sha": "8205bebaf2adb9cc",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51868165433,
+    "since": "2026-12-26T00:03:41Z",
+    "sig": "254a43ec4f1bdd61",
+    "sig_parts": {
+     "script": "8205bebaf2adb9cc",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "8205bebaf2adb9cc",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T00:03:41Z"
   }
  ]
 }
