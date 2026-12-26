@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:27:37Z",
+ "updated": "2026-12-26T02:27:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29345,7 +29345,7 @@
    "lang": "en",
    "kind": "long",
    "title": "Give your AI a project memory",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "f6db27fe26ae2aab",
    "pipe": {
     "voiced": [],
@@ -29370,7 +29370,7 @@
     "fails": 0,
     "updated": "2026-12-26T01:53:09Z"
    },
-   "updated": "2026-12-26T01:53:09Z",
+   "updated": "2026-12-26T02:27:41Z",
    "qc": {
     "draft": {
      "total": 63.5,
@@ -29378,8 +29378,31 @@
      "pacing": 7.44,
      "run_id": "51877383824",
      "updated": "2026-12-26T01:48:11Z"
+    },
+    "post": {
+     "score": 91.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.998,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.758,
+      "pacing": 0.841
+     }
     }
-   }
+   },
+   "run_id": 51879862525,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51879862525",
+   "voiced_sha": "f6db27fe26ae2aab",
+   "voiced_at": "2026-12-26T02:27:41Z"
   },
   {
    "id": "claude-md-memory.pt-BR",
