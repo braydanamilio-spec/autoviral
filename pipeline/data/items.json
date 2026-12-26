@@ -2,6 +2,18 @@
  "items": [
   {
    "category": "media",
+   "first_seen": "2026-12-26T23:29:56Z",
+   "id": "8487e4daf6dc",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-26T21:30:32Z",
+   "source": "techcrunch-ai",
+   "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
+   "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+   "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+  },
+  {
+   "category": "media",
    "first_seen": "2026-12-26T19:39:47Z",
    "id": "17ab26802ee0",
    "lang": "en",
@@ -16,9 +28,9 @@
    "category": "community",
    "first_seen": "2026-12-26T19:39:47Z",
    "hn": {
-    "comments": 25,
+    "comments": 175,
     "id": 51063812,
-    "points": 40
+    "points": 150
    },
    "id": "bdf615035e41",
    "lang": "en",
@@ -45,9 +57,9 @@
    "category": "community",
    "first_seen": "2026-12-26T19:39:47Z",
    "hn": {
-    "comments": 150,
+    "comments": 275,
     "id": 51062875,
-    "points": 400
+    "points": 675
    },
    "id": "c6e59c203ae0",
    "lang": "en",
@@ -156,9 +168,9 @@
    "category": "community",
    "first_seen": "2026-12-26T08:58:15Z",
    "hn": {
-    "comments": 125,
+    "comments": 175,
     "id": 51058031,
-    "points": 125
+    "points": 150
    },
    "id": "585b5e82168f",
    "lang": "en",
@@ -8748,93 +8760,6 @@
    "summary": "",
    "title": "Claudnt: A chatbot that refuses every request",
    "url": "https://www.daniellitt.com/research-preview/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-20T01:20:55Z",
-   "hn": {
-    "comments": 400,
-    "id": 50971112,
-    "points": 925
-   },
-   "id": "6fac35147dd4",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T22:47:07Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Don't pay Claude API rates",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-20T01:20:55Z",
-   "hn": {
-    "comments": 0,
-    "id": 50970919,
-    "points": 50
-   },
-   "id": "3a1034609ca6",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T22:27:57Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "SSHush – a policy-aware SSH agent",
-   "url": "https://sshu.sh/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T22:28:41Z",
-   "hn": {
-    "comments": 25,
-    "id": 50970379,
-    "points": 125
-   },
-   "id": "5256f14cbe6d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T21:29:21Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Cancel Claude and Keep AI Research Open",
-   "url": "https://dumpclaude.com/"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-19T22:28:41Z",
-   "id": "cb963857f55b",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-12-19T21:04:12Z",
-   "source": "ollama",
-   "summary": "What's Changed mlxrunner: draft the next block behind a lone verification by @jaingaurav in #20590 mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in #20649 cmd: skip opening a browser for signin on headless Linux by @BruceMacD in #20662 mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in #20661 llama.cpp: version bump b13494 by @p",
-   "title": "v0.40.25",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T22:28:41Z",
-   "id": "b19e89c58f4a",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-19T20:43:28Z",
-   "source": "techcrunch-ai",
-   "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
-   "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-   "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T22:28:41Z",
-   "id": "74c849b644e7",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-19T20:05:57Z",
-   "source": "techcrunch-ai",
-   "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
-   "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-   "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
   }
  ]
 }
