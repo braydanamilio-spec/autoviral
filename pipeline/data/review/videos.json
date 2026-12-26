@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:02:13Z",
+ "updated": "2026-12-26T01:03:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28711,13 +28711,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Học cùng AI mà không tự lừa mình: 5 thói quen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "8205bebaf2adb9cc",
    "pipe": {
     "voiced": [
      "2026-12-26T00:30:43Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51871138802,
     "since": "2026-12-26T00:30:43Z",
@@ -28733,12 +28733,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.8
+     "draft": 93.8,
+     "post": 93.5
     },
     "fails": 0,
-    "updated": "2026-12-26T00:30:19Z"
+    "updated": "2026-12-26T01:03:50Z",
+    "stored": true
    },
-   "updated": "2026-12-26T00:30:43Z",
+   "updated": "2026-12-26T01:03:50Z",
    "qc": {
     "draft": {
      "total": 64.6,
@@ -28746,8 +28748,32 @@
      "pacing": 7.76,
      "run_id": "51868165433",
      "updated": "2026-12-26T00:28:36Z"
+    },
+    "post": {
+     "score": 93.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.947,
+      "loudness": 0.987,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.918,
+      "pacing": 0.821
+     }
     }
-   }
+   },
+   "voiced_sha": "8205bebaf2adb9cc",
+   "voiced_at": "2026-12-26T01:03:50Z",
+   "run_id": "51871138802",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51871138802",
+   "artifact": "long-ai-study-method-vi"
   },
   {
    "id": "ai-study-method.en",
