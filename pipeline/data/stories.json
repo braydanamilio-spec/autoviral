@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 129.6,
+   "age_hours": 133.7,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 135.6,
+   "age_hours": 139.7,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -110,38 +110,7 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 0.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-26T15:20:23Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 10,
-   "id": "s-b22f0f4dfc",
-   "items": [
-    "0c1746207af4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
-   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
-  },
-  {
-   "age_hours": 88.2,
+   "age_hours": 92.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -177,7 +146,7 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 121.7,
+   "age_hours": 125.7,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -211,43 +180,43 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 15.2,
+   "age_hours": 4.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.67,
+    "freshness": 0.83,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-26T00:25:10Z",
+   "first_published": "2026-12-26T15:20:23Z",
    "fit_hits": [
     "agent"
    ],
-   "hn_points": 50,
-   "id": "s-16fc53a67e",
+   "hn_points": 10,
+   "id": "s-b22f0f4dfc",
    "items": [
-    "eec4e9dd129d"
+    "0c1746207af4"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 40,
+   "score": 44,
    "sources": [
     "hn-top"
    ],
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only"
+   "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
   },
   {
-   "age_hours": 24.1,
+   "age_hours": 28.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 0.96,
     "trust": 0.6
    },
@@ -264,8 +233,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -273,39 +242,98 @@
    "url": "https://news.ycombinator.com/item?id=51050528"
   },
   {
-   "age_hours": 13.1,
+   "age_hours": 3.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.98,
+    "trust": 0.6
    },
-   "first_published": "2026-12-26T02:34:14Z",
-   "fit_hits": [
-    "agent",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-f33a122529",
+   "first_published": "2026-12-26T16:19:19Z",
+   "fit_hits": [],
+   "hn_points": 400,
+   "id": "s-a9af9ae659",
    "items": [
-    "610a6e6ddc1c"
+    "c6e59c203ae0"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "google-dev"
+    "hn-top"
    ],
-   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
-   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
   },
   {
-   "age_hours": 115.8,
+   "age_hours": 2.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-26T17:05:00Z",
+   "fit_hits": [
+    "mistral"
+   ],
+   "hn_points": 0,
+   "id": "s-f0dfdfc710",
+   "items": [
+    "a19b8b09b687"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Une énigme mathématique vacille, SpaceX récupère le booster du Starship, Mistral met ses IA au service des chercheurs – le récap’ sciences de la semaine",
+   "url": "https://www.numerama.com/sciences/2407587-une-enigme-mathematique-vacille-spacex-recupere-le-booster-du-starship-mistral-met-ses-ia-au-service-des-chercheurs-le-recap-sciences-de-la-semaine.html"
+  },
+  {
+   "age_hours": 19.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.67,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-26T00:25:10Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 50,
+   "id": "s-16fc53a67e",
+   "items": [
+    "eec4e9dd129d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only"
+  },
+  {
+   "age_hours": 119.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -337,57 +365,21 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 13.1,
+   "age_hours": 4.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-26T02:34:14Z",
-   "fit_hits": [
-    "rag",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-f36ac60bb0",
-   "items": [
-    "501b392a9295"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-  },
-  {
-   "age_hours": 166.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 0.63,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.83,
     "trust": 0.6
    },
-   "first_published": "2026-12-19T16:58:16Z",
-   "fit_hits": [
-    "release",
-    "open-source",
-    "agent"
-   ],
-   "hn_points": 50,
-   "id": "s-51792dbb71",
+   "first_published": "2026-12-26T15:29:30Z",
+   "fit_hits": [],
+   "hn_points": 150,
+   "id": "s-2dd5cb59a3",
    "items": [
-    "d65ccbe2bb16"
+    "9b68f7e21985"
    ],
    "n_sources": 1,
    "orgs": [
@@ -398,44 +390,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+   "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+   "url": "https://github.com/CyberTofue/Superintelligence-1"
   },
   {
-   "age_hours": 24.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-25T15:36:31Z",
-   "fit_hits": [
-    "mistral",
-    "update",
-    "benchmark"
-   ],
-   "hn_points": 10,
-   "id": "s-8f6e3795ad",
-   "items": [
-    "b7170f1ebf66"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
-   "url": "https://twitter.com/MistralAI/status/2136113685974421903"
-  },
-  {
-   "age_hours": 89.6,
+   "age_hours": 93.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -467,7 +426,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 99.6,
+   "age_hours": 103.7,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -501,72 +460,68 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 17.5,
+   "age_hours": 17.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.58,
+    "fit": 0.67,
     "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-25T22:07:17Z",
+   "first_published": "2026-12-26T02:34:14Z",
    "fit_hits": [
     "agent",
-    "gemini",
-    "how to",
-    "valuation"
+    "gemini"
    ],
    "hn_points": 0,
-   "id": "s-3d084c0d77",
+   "id": "s-f33a122529",
    "items": [
-    "faab8ad8c9c8"
+    "610a6e6ddc1c"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
    ],
    "priority": "skip",
-   "score": 35,
+   "score": 36,
    "sources": [
     "google-dev"
    ],
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
   },
   {
-   "age_hours": 6.6,
+   "age_hours": 2.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.55
+    "fit": 0.0,
+    "freshness": 0.92,
+    "hn": 0.62,
+    "trust": 0.6
    },
-   "first_published": "2026-12-26T09:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-c10e3986a4",
+   "first_published": "2026-12-26T17:23:59Z",
+   "fit_hits": [],
+   "hn_points": 40,
+   "id": "s-cba9a4f4f7",
    "items": [
-    "fe2cb04e4e06"
+    "bdf615035e41"
    ],
    "n_sources": 1,
    "orgs": [
-    "heise"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "heise-ki"
+    "hn-top"
    ],
-   "title": "heise-Angebot: iX-Workshop: Multiagentensysteme entwickeln und in eigene Software integrieren",
-   "url": "https://www.heise.de/news/iX-Workshop-Multiagentensysteme-entwickeln-und-in-eigene-Software-integrieren-11544060.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+   "title": "Ask HN: How are you hoping build a business in the AI era?",
+   "url": "https://news.ycombinator.com/item?id=51063812"
   },
   {
-   "age_hours": 36.9,
+   "age_hours": 41.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -598,6 +553,38 @@
    ],
    "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+  },
+  {
+   "age_hours": 17.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-26T02:34:14Z",
+   "fit_hits": [
+    "rag",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-f36ac60bb0",
+   "items": [
+    "501b392a9295"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
   }
  ]
 }

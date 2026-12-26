@@ -1,12 +1,70 @@
 {
  "items": [
   {
+   "category": "media",
+   "first_seen": "2026-12-26T19:39:47Z",
+   "id": "17ab26802ee0",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-26T18:25:12Z",
+   "source": "techcrunch-ai",
+   "summary": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+   "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+   "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-26T19:39:47Z",
+   "hn": {
+    "comments": 25,
+    "id": 51063812,
+    "points": 40
+   },
+   "id": "bdf615035e41",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-26T17:23:59Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ask HN: How are you hoping build a business in the AI era?",
+   "url": "https://news.ycombinator.com/item?id=51063812"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-26T19:39:47Z",
+   "id": "a19b8b09b687",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-26T17:05:00Z",
+   "source": "numerama",
+   "summary": "OpenAI affirme que son IA a démontré un problème mathématique vieux de plus de 60 ans. SpaceX a rattrapé le Super Heavy, le propulseur du Starship, juste après le 16e lancement de la fusée. Mistral veut mettre ses IA les plus avancées entre les mains de tous les chercheurs. C'est le récap' sciences de la semaine sur Numerama.",
+   "title": "Une énigme mathématique vacille, SpaceX récupère le booster du Starship, Mistral met ses IA au service des chercheurs – le récap’ sciences de la semaine",
+   "url": "https://www.numerama.com/sciences/2407587-une-enigme-mathematique-vacille-spacex-recupere-le-booster-du-starship-mistral-met-ses-ia-au-service-des-chercheurs-le-recap-sciences-de-la-semaine.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-26T19:39:47Z",
+   "hn": {
+    "comments": 150,
+    "id": 51062875,
+    "points": 400
+   },
+   "id": "c6e59c203ae0",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-26T16:19:19Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-26T15:37:14Z",
    "hn": {
-    "comments": 0,
+    "comments": 100,
     "id": 51062125,
-    "points": 0
+    "points": 150
    },
    "id": "9b68f7e21985",
    "lang": "en",
@@ -267,6 +325,23 @@
    "summary": "",
    "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
    "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-26T19:39:47Z",
+   "hn": {
+    "comments": 0,
+    "id": 51053076,
+    "points": 40
+   },
+   "id": "b97c7a71bf05",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-25T19:46:29Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Building a Private AI Homelab",
+   "url": "https://www.warman.life/blog/2026-12-25-private-ai-homelab/"
   },
   {
    "category": "community",
@@ -8760,115 +8835,6 @@
    "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
    "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
    "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T19:15:23Z",
-   "hn": {
-    "comments": 0,
-    "id": 50968446,
-    "points": 0
-   },
-   "id": "7c82154a1cbf",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T18:37:48Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "US retail investors' exposure to AI stocks grows to more than a third",
-   "url": "https://www.ft.com/content/c089cba1-d02f-4198-b13a-80534995808b"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T19:15:23Z",
-   "id": "a97da74f65eb",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-19T18:15:00Z",
-   "source": "numerama",
-   "summary": "Plus de 300 signataires appellent au boycott des travaux du mathématicien Levent Alpöge, membre d'Anthropic. Anthropic, justement, propose jusqu’à 100 millions de dollars pour vérifier des millions de pistes de recherche en biologie identifiées par Claude. La course au « Soleil artificiel » s'accélère en France et en Chine. C'est le récap' sciences de la semaine sur Numerama !",
-   "title": "Appel au boycott du mathématicien d’Anthropic, 2,3 millions d’hypothèses en biologie à vérifier, course au « Soleil artificiel » – le récap’ sciences de la semaine",
-   "url": "https://www.numerama.com/sciences/2404365-appel-au-boycott-du-mathematicien-danthropic-23-millions-dhypotheses-en-biologie-a-verifier-course-au-soleil-artificiel-le-recap-sciences-de-la-semaine.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T19:15:23Z",
-   "hn": {
-    "comments": 0,
-    "id": 50967788,
-    "points": 75
-   },
-   "id": "da2de73c4a35",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T17:41:33Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T19:15:23Z",
-   "id": "775454ef8f1b",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-19T17:00:00Z",
-   "source": "numerama",
-   "summary": "Trois actualités à retenir cette semaine dans le cyberespace, des agents IA offensifs détournés de leur attaque par un jeu de donjon piégé, un chercheur qui a retrouvé grâce à l'IA les clés secrètes de la protection anticopie HDCP dans des centaines de mises à jour d'écrans, et l'une des plus grandes bibliothèques clandestines du web qui a annoncé sa fermeture sans que l'on sache qui a coupé ses s",
-   "title": "Des agents IA ratent leur piratage à cause d’un jeu de donjon, des écrans Samsung et LG laissent traîner de quoi intercepter Netflix, Anna’s Archive annonce sa fermeture : on vous raconte la semaine C",
-   "url": "https://www.numerama.com/cyberguerre/2404737-des-agents-ia-ratent-leur-piratage-a-cause-dun-jeu-de-donjon-des-ecrans-samsung-et-lg-laissent-trainer-de-quoi-intercepter-netflix-annas-archive-annonce-sa-fermeture-on-vous-raconte-la-semaine.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T19:15:23Z",
-   "hn": {
-    "comments": 0,
-    "id": 50967147,
-    "points": 50
-   },
-   "id": "d65ccbe2bb16",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T16:58:16Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Google releases an open-source tool that reduces coding agent token usage",
-   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T19:15:23Z",
-   "hn": {
-    "comments": 475,
-    "id": 50966598,
-    "points": 2025
-   },
-   "id": "338a9b92c5d4",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T16:14:51Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-   "url": "https://github.com/the-shop/mitnc"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T22:28:41Z",
-   "hn": {
-    "comments": 0,
-    "id": 50966500,
-    "points": 75
-   },
-   "id": "c0321ced41eb",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T16:08:32Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Linux in the Land of LLMs [video]",
-   "url": "https://www.youtube.com/watch?v=YGoV73qx12c"
   }
  ]
 }
