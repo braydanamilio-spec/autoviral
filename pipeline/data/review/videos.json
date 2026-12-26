@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:26:29Z",
+ "updated": "2026-12-26T01:26:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29199,6 +29199,33 @@
     "alert": false
    },
    "updated": "2026-12-26T01:20:55Z"
+  },
+  {
+   "id": "claude-md-memory.en",
+   "slug": "claude-md-memory",
+   "lang": "en",
+   "kind": "long",
+   "title": "Give your AI a project memory",
+   "stage": "draft_silent",
+   "script_sha": "f6db27fe26ae2aab",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51877383824,
+    "since": "2026-12-26T01:26:40Z",
+    "sig": "63bb8cf0c7322209",
+    "sig_parts": {
+     "script": "f6db27fe26ae2aab",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f6db27fe26ae2aab",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T01:26:40Z"
   }
  ]
 }
