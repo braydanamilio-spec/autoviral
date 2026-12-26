@@ -1,6 +1,23 @@
 {
  "items": [
   {
+   "category": "community",
+   "first_seen": "2026-12-26T08:58:15Z",
+   "hn": {
+    "comments": 0,
+    "id": 51058031,
+    "points": 10
+   },
+   "id": "585b5e82168f",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-26T06:21:09Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+   "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-26T02:34:14Z",
    "id": "610a6e6ddc1c",
@@ -76,7 +93,7 @@
    "hn": {
     "comments": 0,
     "id": 51055548,
-    "points": 10
+    "points": 20
    },
    "id": "3479a196ee6e",
    "lang": "en",
@@ -103,9 +120,9 @@
    "category": "community",
    "first_seen": "2026-12-26T02:34:14Z",
    "hn": {
-    "comments": 25,
+    "comments": 100,
     "id": 51054983,
-    "points": 75
+    "points": 175
    },
    "id": "8be878c310cb",
    "lang": "en",
@@ -144,9 +161,9 @@
    "category": "community",
    "first_seen": "2026-12-26T02:34:14Z",
    "hn": {
-    "comments": 125,
+    "comments": 225,
     "id": 51053188,
-    "points": 225
+    "points": 350
    },
    "id": "d6121f4dbed0",
    "lang": "en",
@@ -163,7 +180,7 @@
    "hn": {
     "comments": 0,
     "id": 51051890,
-    "points": 50
+    "points": 75
    },
    "id": "8df5f84cca83",
    "lang": "en",
@@ -263,9 +280,9 @@
    "category": "community",
    "first_seen": "2026-12-25T17:20:56Z",
    "hn": {
-    "comments": 150,
+    "comments": 200,
     "id": 51050528,
-    "points": 250
+    "points": 300
    },
    "id": "68be765ae0f6",
    "lang": "en",
@@ -340,6 +357,18 @@
    "summary": "Desenvolvedor compara o uso da tecnologia às canetinhas emagrecedoras usadas ‘no sigilo’ por famosos de Hollywood. IA é o “Ozempic” dos videogames, diz criador de Gears of War",
    "title": "IA é o “Ozempic” dos videogames, diz criador de Gears of War",
    "url": "https://tecnoblog.net/noticias/ia-e-o-ozempic-dos-videogames-diz-criador-de-gears-of-war/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-26T08:58:15Z",
+   "id": "97f67f644f4a",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-25T12:39:59Z",
+   "source": "producthunt-ai",
+   "summary": "Make a 60-second video with voice and music in one chat Discussion | Link",
+   "title": "Google Flow Agent",
+   "url": "https://www.producthunt.com/products/google"
   },
   {
    "category": "media",
@@ -2440,7 +2469,7 @@
    "hn": {
     "comments": 675,
     "id": 51027595,
-    "points": 1875
+    "points": 1925
    },
    "id": "9f7bbe70c686",
    "lang": "en",
@@ -2628,6 +2657,18 @@
    "summary": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that data accessible for others to analyze and build upon. We believe this information could be broadly useful to a variety of…",
    "title": "See the data behind our investigation of deaths at the border",
    "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-26T08:58:15Z",
+   "id": "43df0ec8bfb2",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-23T16:50:35Z",
+   "source": "producthunt-ai",
+   "summary": "OpenTelemetry observability for you and your agents Discussion | Link",
+   "title": "Loglane",
+   "url": "https://www.producthunt.com/products/polylane"
   },
   {
    "category": "media",
@@ -3775,6 +3816,18 @@
    "summary": "arXiv:2612.35764v1 Announce Type: new Abstract: Products that deploy conversational AI for or around minors face a maintenance gap: youth language, trends, and probing behavior can shift quickly, while retraining, blocklists, and hand-tuned guardrails update over weeks to months. We present a human-supervised framework that semi-automates the maintenance of guardrail policy text, applied here to a",
    "title": "Toward Adaptive Safety Policy Enforcement for Self-Harm Risk in Conversations with Minors",
    "url": "https://arxiv.org/abs/2612.35764"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-26T08:58:15Z",
+   "id": "f9b08b5c16d6",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-23T04:26:12Z",
+   "source": "producthunt-ai",
+   "summary": "One open-source memory for Claude, ChatGPT and Cursor Discussion | Link",
+   "title": "Second Brain for AI 4.2",
+   "url": "https://www.producthunt.com/products/second-brain-cloudflare"
   },
   {
    "category": "community",
@@ -8881,59 +8934,6 @@
    "summary": "Adobe baut einen KI-Schalter ein, Fujifilm warnt vor Hack-Firmware, Timex wirbt mit KI fürs Analoge, Nan Goldin erobert britische Plakatwände.",
    "title": "KI-Notaus bei Adobe und Fujis Hacker-Bann – die Fotonews der Woche 51/2026",
    "url": "https://www.heise.de/news/KI-Notaus-bei-Adobe-und-Fujis-Hacker-Bann-die-Fotonews-der-Woche-51-2026-11566137.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T10:35:23Z",
-   "id": "ae88b37bfd52",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-19T08:55:31Z",
-   "source": "numerama",
-   "summary": "Après trois ans à la tête de l’équipe chargée de décrypter le fonctionnement des intelligences artificielles de Google DeepMind, Neel Nanda a annoncé sa démission. Le chercheur estime que les progrès de l’IA sont tels que les scientifiques pourraient bientôt perdre l’un de leurs principaux moyens de surveiller ces modèles.",
-   "title": "« Je ne sais pas combien de temps il nous reste » : un responsable de Google DeepMind démissionne et appelle à ralentir le développement de l’IA",
-   "url": "https://www.numerama.com/tech/2404871-je-ne-sais-pas-combien-de-temps-il-nous-reste-un-responsable-de-google-deepmind-demissionne-et-appelle-a-ralentir-le-developpement-de-lia.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T10:35:23Z",
-   "id": "99ef4a77e8ad",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-19T08:02:43Z",
-   "source": "numerama",
-   "summary": "OpenAI a dévoilé ce 18 décembre GPT-Live-1.2, un nouveau modèle d’intelligence artificielle capable de traiter simultanément le son et la vidéo. De quoi permettre à ChatGPT d’intervenir spontanément en fonction de ce que vous lui montrez.",
-   "title": "ChatGPT peut désormais écouter, parler et voir en même temps : avec GPT-Live-1.2, il analyse ce que vous filmez en temps réel et intervient de lui-même",
-   "url": "https://www.numerama.com/tech/2404857-chatgpt-peut-desormais-ecouter-parler-et-voir-en-meme-temps-avec-gpt-live-1-2-il-analyse-ce-que-vous-filmez-en-temps-reel-et-intervient-de-lui-meme.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-19T10:35:23Z",
-   "id": "e45febde3f03",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-19T06:00:00Z",
-   "source": "heise-ki",
-   "summary": "Ein Informatikstudium galt lange als Jobgarantie. Mit dem Siegeszug der KI ist diese Gewissheit dahin, meint Oliver Diedrich.",
-   "title": "Kommentar: Wer programmiert hier wen arbeitslos?",
-   "url": "https://www.heise.de/meinung/Kommentar-Die-KI-Revolution-frisst-ihre-Kinder-11566522.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-19T04:46:32Z",
-   "hn": {
-    "comments": 125,
-    "id": 50960937,
-    "points": 375
-   },
-   "id": "53db3d5db588",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-19T03:07:18Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Ask HN: How can one help improve open models?",
-   "url": "https://news.ycombinator.com/item?id=50960937"
   }
  ]
 }
