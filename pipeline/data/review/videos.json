@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:20:45Z",
+ "updated": "2026-12-26T01:20:55Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29125,6 +29125,33 @@
      "updated": "2026-12-26T01:15:47Z"
     }
    }
+  },
+  {
+   "id": "claude-md-memory.vi",
+   "slug": "claude-md-memory",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Cho AI một trí nhớ cho dự án",
+   "stage": "draft_silent",
+   "script_sha": "5503110c941d8882",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51876758904,
+    "since": "2026-12-26T01:20:55Z",
+    "sig": "2d8e46d575ac0019",
+    "sig_parts": {
+     "script": "5503110c941d8882",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5503110c941d8882",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T01:20:55Z"
   }
  ]
 }
