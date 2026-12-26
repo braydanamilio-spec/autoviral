@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:42:05Z",
+ "updated": "2026-12-26T00:42:31Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28837,6 +28837,33 @@
     "alert": false
    },
    "updated": "2026-12-26T00:36:33Z"
+  },
+  {
+   "id": "ai-study-method.fr",
+   "slug": "ai-study-method",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Étudier avec l'IA sans se tromper soi-même : 5 habitudes",
+   "stage": "draft_silent",
+   "script_sha": "83b7c29a208dda67",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51872462768,
+    "since": "2026-12-26T00:42:31Z",
+    "sig": "483df9447b7300f1",
+    "sig_parts": {
+     "script": "83b7c29a208dda67",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "83b7c29a208dda67",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T00:42:31Z"
   }
  ]
 }
