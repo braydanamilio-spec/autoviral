@@ -122,41 +122,16 @@
   },
   {
    "d": "2026-12-26",
-   "views": 1960,
-   "visits": 1960
+   "views": 2030,
+   "visits": 2030
   }
  ],
- "generated_at": "2026-12-26T11:11:38Z",
+ "generated_at": "2026-12-26T16:20:29Z",
  "hourly_48h": [
   {
-   "t": "2026-12-24T11:00:00Z",
-   "views": 13,
-   "visits": 13
-  },
-  {
-   "t": "2026-12-24T12:00:00Z",
+   "t": "2026-12-24T16:00:00Z",
    "views": 16,
    "visits": 16
-  },
-  {
-   "t": "2026-12-24T13:00:00Z",
-   "views": 17,
-   "visits": 17
-  },
-  {
-   "t": "2026-12-24T14:00:00Z",
-   "views": 18,
-   "visits": 18
-  },
-  {
-   "t": "2026-12-24T15:00:00Z",
-   "views": 17,
-   "visits": 17
-  },
-  {
-   "t": "2026-12-24T16:00:00Z",
-   "views": 23,
-   "visits": 23
   },
   {
    "t": "2026-12-24T17:00:00Z",
@@ -332,28 +307,58 @@
    "t": "2026-12-26T10:00:00Z",
    "views": 19,
    "visits": 6
+  },
+  {
+   "t": "2026-12-26T11:00:00Z",
+   "views": 25,
+   "visits": 25
+  },
+  {
+   "t": "2026-12-26T12:00:00Z",
+   "views": 14,
+   "visits": 14
+  },
+  {
+   "t": "2026-12-26T13:00:00Z",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "t": "2026-12-26T14:00:00Z",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "t": "2026-12-26T15:00:00Z",
+   "views": 5,
+   "visits": 5
+  },
+  {
+   "t": "2026-12-26T16:00:00Z",
+   "views": 9,
+   "visits": 9
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-26T11:11:38Z",
+ "last_ok_at": "2026-12-26T16:20:29Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
  "web_vitals_p75_28d": {
-  "cls": 0.001,
-  "fcp_ms": 284,
-  "inp_ms": 48,
-  "lcp_ms": 320,
-  "samples": 101410,
-  "ttfb_ms": 122
+  "cls": 0,
+  "fcp_ms": 292,
+  "inp_ms": 152,
+  "lcp_ms": 316,
+  "samples": 106600,
+  "ttfb_ms": 128
  },
  "windows": {
   "14": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 13350,
-     "visits": 13330
+     "views": 13360,
+     "visits": 13340
     },
     {
      "name": "Safari",
@@ -367,8 +372,8 @@
     },
     {
      "name": "Unknown",
-     "views": 740,
-     "visits": 740
+     "views": 800,
+     "visits": 800
     },
     {
      "name": "ChromeDerivative",
@@ -389,8 +394,8 @@
     },
     {
      "name": "CN",
-     "views": 910,
-     "visits": 910
+     "views": 980,
+     "visits": 980
     },
     {
      "name": "CA",
@@ -441,8 +446,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 19430,
-     "visits": 19410
+     "views": 19500,
+     "visits": 19480
     },
     {
      "name": "mobile",
@@ -458,8 +463,8 @@
    "os": [
     {
      "name": "Windows",
-     "views": 11870,
-     "visits": 11870
+     "views": 11880,
+     "visits": 11880
     },
     {
      "name": "MacOSX",
@@ -473,8 +478,8 @@
     },
     {
      "name": "Unknown",
-     "views": 740,
-     "visits": 740
+     "views": 800,
+     "visits": 800
     },
     {
      "name": "Linux",
@@ -534,12 +539,12 @@
      "visits": 170
     },
     {
-     "path": "/ar/apps/pdf-toolkit/",
+     "path": "/apps/ai-token-counter/",
      "views": 160,
      "visits": 160
     },
     {
-     "path": "/apps/ai-token-counter/",
+     "path": "/ar/apps/pdf-toolkit/",
      "views": 160,
      "visits": 160
     },
@@ -559,12 +564,12 @@
      "visits": 130
     },
     {
-     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
+     "path": "/resources/claude-code-cheat-sheet/",
      "views": 120,
      "visits": 120
     },
     {
-     "path": "/resources/claude-code-cheat-sheet/",
+     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
      "views": 120,
      "visits": 120
     },
@@ -574,12 +579,7 @@
      "visits": 110
     },
     {
-     "path": "/guides/ai-agents-explained/",
-     "views": 90,
-     "visits": 90
-    },
-    {
-     "path": "/vi/apps/qr-code/",
+     "path": "/ko/guides/ai-agent-biyong/",
      "views": 90,
      "visits": 90
     },
@@ -589,7 +589,7 @@
      "visits": 90
     },
     {
-     "path": "/ko/guides/ai-agent-biyong/",
+     "path": "/guides/ai-agents-explained/",
      "views": 90,
      "visits": 90
     },
@@ -599,17 +599,22 @@
      "visits": 90
     },
     {
+     "path": "/vi/apps/qr-code/",
+     "views": 90,
+     "visits": 90
+    },
+    {
      "path": "/hi/apps/subtitle-studio/",
      "views": 90,
      "visits": 90
     },
     {
-     "path": "/de/",
+     "path": "/apps/prompt-library/",
      "views": 80,
      "visits": 80
     },
     {
-     "path": "/apps/subtitle-studio/",
+     "path": "/de/",
      "views": 80,
      "visits": 80
     }
@@ -617,8 +622,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 20410,
-     "visits": 20410
+     "views": 20480,
+     "visits": 20480
     },
     {
      "name": "www.google.com",
@@ -641,15 +646,15 @@
      "visits": 10
     }
    ],
-   "views": 21240,
-   "visits": 21210
+   "views": 21310,
+   "visits": 21280
   },
   "28": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 32710,
-     "visits": 32500
+     "views": 32720,
+     "visits": 32510
     },
     {
      "name": "Safari",
@@ -668,8 +673,8 @@
     },
     {
      "name": "Unknown",
-     "views": 770,
-     "visits": 770
+     "views": 830,
+     "visits": 830
     },
     {
      "name": "MobileSafari",
@@ -695,8 +700,8 @@
     },
     {
      "name": "CN",
-     "views": 910,
-     "visits": 910
+     "views": 980,
+     "visits": 980
     },
     {
      "name": "CA",
@@ -767,8 +772,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 59970,
-     "visits": 56810
+     "views": 60040,
+     "visits": 56880
     },
     {
      "name": "mobile",
@@ -789,8 +794,8 @@
     },
     {
      "name": "Windows",
-     "views": 22200,
-     "visits": 22160
+     "views": 22210,
+     "visits": 22170
     },
     {
      "name": "Android",
@@ -799,8 +804,8 @@
     },
     {
      "name": "Unknown",
-     "views": 770,
-     "visits": 770
+     "views": 830,
+     "visits": 830
     },
     {
      "name": "Linux",
@@ -935,16 +940,16 @@
      "visits": 270
     },
     {
-     "path": "/it/",
+     "path": "/hi/guides/ai-agents-kya-hain/",
      "views": 260,
-     "visits": 190
+     "visits": 230
     }
    ],
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 66520,
-     "visits": 66520
+     "views": 66590,
+     "visits": 66590
     },
     {
      "name": "aistepguide.com",
@@ -967,15 +972,15 @@
      "visits": 10
     }
    ],
-   "views": 72070,
-   "visits": 67560
+   "views": 72140,
+   "visits": 67630
   },
   "90": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 32710,
-     "visits": 32500
+     "views": 32720,
+     "visits": 32510
     },
     {
      "name": "Safari",
@@ -994,8 +999,8 @@
     },
     {
      "name": "Unknown",
-     "views": 770,
-     "visits": 770
+     "views": 830,
+     "visits": 830
     },
     {
      "name": "MobileSafari",
@@ -1021,8 +1026,8 @@
     },
     {
      "name": "CN",
-     "views": 910,
-     "visits": 910
+     "views": 980,
+     "visits": 980
     },
     {
      "name": "CA",
@@ -1093,8 +1098,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 59970,
-     "visits": 56810
+     "views": 60040,
+     "visits": 56880
     },
     {
      "name": "mobile",
@@ -1115,8 +1120,8 @@
     },
     {
      "name": "Windows",
-     "views": 22200,
-     "visits": 22160
+     "views": 22210,
+     "visits": 22170
     },
     {
      "name": "Android",
@@ -1125,8 +1130,8 @@
     },
     {
      "name": "Unknown",
-     "views": 770,
-     "visits": 770
+     "views": 830,
+     "visits": 830
     },
     {
      "name": "Linux",
@@ -1261,16 +1266,16 @@
      "visits": 270
     },
     {
-     "path": "/it/",
+     "path": "/hi/guides/ai-agents-kya-hain/",
      "views": 260,
-     "visits": 190
+     "visits": 230
     }
    ],
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 66520,
-     "visits": 66520
+     "views": 66590,
+     "visits": 66590
     },
     {
      "name": "aistepguide.com",
@@ -1293,8 +1298,8 @@
      "visits": 10
     }
    ],
-   "views": 72070,
-   "visits": 67560
+   "views": 72140,
+   "visits": 67630
   }
  }
 }
