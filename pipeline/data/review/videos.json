@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:03:54Z",
+ "updated": "2026-12-26T01:04:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29011,6 +29011,33 @@
     "alert": false
    },
    "updated": "2026-12-26T00:58:45Z"
+  },
+  {
+   "id": "ai-study-method.hi",
+   "slug": "ai-study-method",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI से पढ़ाई, पर ख़ुद को धोखा दिए बिना: 5 आदतें",
+   "stage": "draft_silent",
+   "script_sha": "c4f9987694fc5fcb",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51874890145,
+    "since": "2026-12-26T01:04:18Z",
+    "sig": "e020484189b35f3c",
+    "sig_parts": {
+     "script": "c4f9987694fc5fcb",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "c4f9987694fc5fcb",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T01:04:18Z"
   }
  ]
 }
