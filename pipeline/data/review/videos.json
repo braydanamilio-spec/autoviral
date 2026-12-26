@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:21:21Z",
+ "updated": "2026-12-26T01:23:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29026,7 +29026,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-26T00:48:01Z"
+   "updated": "2026-12-26T00:48:01Z",
+   "qc": {
+    "draft": {
+     "total": 59.0,
+     "visual": 21.94,
+     "pacing": 4.7,
+     "run_id": "51873089576",
+     "updated": "2026-12-26T01:23:54Z"
+    }
+   }
   },
   {
    "id": "ai-study-method.id",
