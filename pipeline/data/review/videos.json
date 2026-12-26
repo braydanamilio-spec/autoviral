@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:08:40Z",
+ "updated": "2026-12-26T02:27:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28921,7 +28921,7 @@
    "lang": "de",
    "kind": "long",
    "title": "Mit KI lernen, ohne sich selbst auszutricksen: 5 Gewohnheiten",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3889f27a674b9f83",
    "pipe": {
     "voiced": [],
@@ -28946,7 +28946,7 @@
     "fails": 1,
     "updated": "2026-12-26T01:03:54Z"
    },
-   "updated": "2026-12-26T01:03:54Z",
+   "updated": "2026-12-26T02:27:34Z",
    "qc": {
     "draft": {
      "total": 59.1,
@@ -28954,8 +28954,31 @@
      "pacing": 7.54,
      "run_id": "51871803116",
      "updated": "2026-12-26T01:02:13Z"
+    },
+    "post": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.828,
+      "pacing": 0.916
+     }
     }
-   }
+   },
+   "run_id": 51879834324,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51879834324",
+   "voiced_sha": "3889f27a674b9f83",
+   "voiced_at": "2026-12-26T02:27:34Z"
   },
   {
    "id": "ai-study-method.fr",
