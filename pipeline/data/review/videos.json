@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:27:34Z",
+ "updated": "2026-12-26T02:27:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29280,7 +29280,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "Cho AI một trí nhớ cho dự án",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "5503110c941d8882",
    "pipe": {
     "voiced": [],
@@ -29305,7 +29305,7 @@
     "fails": 0,
     "updated": "2026-12-26T01:58:23Z"
    },
-   "updated": "2026-12-26T01:58:23Z",
+   "updated": "2026-12-26T02:27:37Z",
    "qc": {
     "draft": {
      "total": 63.9,
@@ -29313,8 +29313,31 @@
      "pacing": 7.22,
      "run_id": "51876758904",
      "updated": "2026-12-26T01:55:26Z"
+    },
+    "post": {
+     "score": 91.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.955,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.815,
+      "pacing": 0.841
+     }
     }
-   }
+   },
+   "run_id": 51879848799,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51879848799",
+   "voiced_sha": "5503110c941d8882",
+   "voiced_at": "2026-12-26T02:27:37Z"
   },
   {
    "id": "claude-md-memory.en",
