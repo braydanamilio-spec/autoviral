@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 123.0,
+   "age_hours": 129.6,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 129.0,
+   "age_hours": 135.6,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -110,7 +110,38 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 81.5,
+   "age_hours": 0.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.39,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-26T15:20:23Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 10,
+   "id": "s-b22f0f4dfc",
+   "items": [
+    "0c1746207af4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 48,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
+  },
+  {
+   "age_hours": 88.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -146,70 +177,7 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 6.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-26T02:34:14Z",
-   "fit_hits": [
-    "agent",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-f33a122529",
-   "items": [
-    "610a6e6ddc1c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
-   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
-  },
-  {
-   "age_hours": 8.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.67,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-26T00:25:10Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 50,
-   "id": "s-16fc53a67e",
-   "items": [
-    "eec4e9dd129d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only"
-  },
-  {
-   "age_hours": 115.0,
+   "age_hours": 121.7,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -243,52 +211,51 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 6.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-26T02:34:14Z",
-   "fit_hits": [
-    "rag",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-f36ac60bb0",
-   "items": [
-    "501b392a9295"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-  },
-  {
-   "age_hours": 17.4,
+   "age_hours": 15.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.94,
+    "freshness": 0.5,
+    "hn": 0.67,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-26T00:25:10Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 50,
+   "id": "s-16fc53a67e",
+   "items": [
+    "eec4e9dd129d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only"
+  },
+  {
+   "age_hours": 24.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.96,
     "trust": 0.6
    },
    "first_published": "2026-12-25T15:34:21Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 300,
+   "hn_points": 325,
    "id": "s-4f2ac1f041",
    "items": [
     "68be765ae0f6"
@@ -298,7 +265,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 42,
+   "score": 40,
    "sources": [
     "hn-top"
    ],
@@ -306,106 +273,39 @@
    "url": "https://news.ycombinator.com/item?id=51050528"
   },
   {
-   "age_hours": 6.4,
+   "age_hours": 13.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
+    "fit": 0.67,
+    "freshness": 0.5,
     "hn": 0.0,
     "trust": 0.8
    },
    "first_published": "2026-12-26T02:34:14Z",
    "fit_hits": [
-    "guide",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-3d7ea05cc5",
-   "items": [
-    "59c6913d76a0"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
-   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-  },
-  {
-   "age_hours": 10.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.58,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-25T22:07:17Z",
-   "fit_hits": [
     "agent",
-    "gemini",
-    "how to",
-    "valuation"
+    "gemini"
    ],
    "hn_points": 0,
-   "id": "s-3d084c0d77",
+   "id": "s-f33a122529",
    "items": [
-    "faab8ad8c9c8"
+    "610a6e6ddc1c"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
-  },
-  {
-   "age_hours": 17.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.42,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-25T15:36:31Z",
-   "fit_hits": [
-    "mistral",
-    "update",
-    "benchmark"
-   ],
-   "hn_points": 10,
-   "id": "s-8f6e3795ad",
-   "items": [
-    "b7170f1ebf66"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
    ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "hn-top"
+    "google-dev"
    ],
-   "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
-   "url": "https://twitter.com/MistralAI/status/2136113685974421903"
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
   },
   {
-   "age_hours": 109.1,
+   "age_hours": 115.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -437,26 +337,24 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 30.3,
+   "age_hours": 13.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
+    "fit": 0.58,
+    "freshness": 0.5,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-25T02:43:49Z",
+   "first_published": "2026-12-26T02:34:14Z",
    "fit_hits": [
-    "agent",
-    "gemini",
-    "how to",
-    "guide"
+    "rag",
+    "gemma"
    ],
    "hn_points": 0,
-   "id": "s-e8fe24fe37",
+   "id": "s-f36ac60bb0",
    "items": [
-    "0b1ad93ac756"
+    "501b392a9295"
    ],
    "n_sources": 1,
    "orgs": [
@@ -467,11 +365,11 @@
    "sources": [
     "google-dev"
    ],
-   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
-   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
   },
   {
-   "age_hours": 160.0,
+   "age_hours": 166.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -504,23 +402,25 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 15.9,
+   "age_hours": 24.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.55,
+    "fit": 0.67,
+    "freshness": 0.33,
+    "hn": 0.39,
     "trust": 0.6
    },
-   "first_published": "2026-12-25T17:03:56Z",
+   "first_published": "2026-12-25T15:36:31Z",
    "fit_hits": [
-    "mcp"
+    "mistral",
+    "update",
+    "benchmark"
    ],
-   "hn_points": 30,
-   "id": "s-63d5c09d54",
+   "hn_points": 10,
+   "id": "s-8f6e3795ad",
    "items": [
-    "793677b4d8b5"
+    "b7170f1ebf66"
    ],
    "n_sources": 1,
    "orgs": [
@@ -531,42 +431,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
-   "url": "https://microsprite.com/"
+   "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
+   "url": "https://twitter.com/MistralAI/status/2136113685974421903"
   },
   {
-   "age_hours": 10.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-25T22:07:17Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-8429f668af",
-   "items": [
-    "9350f380d576"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
-   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
-  },
-  {
-   "age_hours": 83.0,
+   "age_hours": 89.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -598,38 +467,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 37.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-24T20:02:13Z",
-   "fit_hits": [
-    "codex"
-   ],
-   "hn_points": 450,
-   "id": "s-b37816112f",
-   "items": [
-    "2f1bf5f2fea6"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-   "url": "https://github.com/openai/codex/issues/70477"
-  },
-  {
-   "age_hours": 93.0,
+   "age_hours": 99.6,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -663,25 +501,26 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 39.8,
+   "age_hours": 17.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.17,
+    "fit": 0.58,
+    "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-24T17:13:05Z",
+   "first_published": "2026-12-25T22:07:17Z",
    "fit_hits": [
-    "release",
     "agent",
-    "claude"
+    "gemini",
+    "how to",
+    "valuation"
    ],
    "hn_points": 0,
-   "id": "s-f79dc7a5da",
+   "id": "s-3d084c0d77",
    "items": [
-    "2bea34403959"
+    "faab8ad8c9c8"
    ],
    "n_sources": 1,
    "orgs": [
@@ -692,8 +531,73 @@
    "sources": [
     "google-dev"
    ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "age_hours": 6.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-26T09:00:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-c10e3986a4",
+   "items": [
+    "fe2cb04e4e06"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "heise-Angebot: iX-Workshop: Multiagentensysteme entwickeln und in eigene Software integrieren",
+   "url": "https://www.heise.de/news/iX-Workshop-Multiagentensysteme-entwickeln-und-in-eigene-Software-integrieren-11544060.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 36.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T02:43:49Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-e8fe24fe37",
+   "items": [
+    "0b1ad93ac756"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   }
  ]
 }
