@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 112.1,
+   "age_hours": 116.6,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 118.1,
+   "age_hours": 122.6,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -114,8 +114,103 @@
    "breaking": false,
    "components": {
     "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-26T02:34:14Z",
+   "fit_hits": [
+    "agent",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-f33a122529",
+   "items": [
+    "610a6e6ddc1c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 51,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
+  },
+  {
+   "age_hours": 2.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.67,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-26T00:25:10Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 50,
+   "id": "s-16fc53a67e",
+   "items": [
+    "eec4e9dd129d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
     "fit": 0.58,
     "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-26T02:34:14Z",
+   "fit_hits": [
+    "rag",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-f36ac60bb0",
+   "items": [
+    "501b392a9295"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
+  },
+  {
+   "age_hours": 4.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.83,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -136,76 +231,12 @@
     "google"
    ],
    "priority": "normal",
-   "score": 50,
+   "score": 46,
    "sources": [
     "google-dev"
    ],
    "title": "Self evolving AI in practice: Six emerging enterprise patterns",
    "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
-  },
-  {
-   "age_hours": 6.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.88,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-25T15:34:21Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 200,
-   "id": "s-4f2ac1f041",
-   "items": [
-    "68be765ae0f6"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-   "url": "https://news.ycombinator.com/item?id=51050528"
-  },
-  {
-   "age_hours": 6.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-25T15:36:31Z",
-   "fit_hits": [
-    "mistral",
-    "update",
-    "benchmark"
-   ],
-   "hn_points": 10,
-   "id": "s-8f6e3795ad",
-   "items": [
-    "b7170f1ebf66"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
-   "url": "https://twitter.com/MistralAI/status/2136113685974421903"
   },
   {
    "age_hours": 0.0,
@@ -217,14 +248,15 @@
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-25T22:07:17Z",
+   "first_published": "2026-12-26T02:34:14Z",
    "fit_hits": [
-    "agent"
+    "guide",
+    "api"
    ],
    "hn_points": 0,
-   "id": "s-8429f668af",
+   "id": "s-3d7ea05cc5",
    "items": [
-    "9350f380d576"
+    "59c6913d76a0"
    ],
    "n_sources": 1,
    "orgs": [
@@ -235,42 +267,78 @@
    "sources": [
     "google-dev"
    ],
-   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
-   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
   },
   {
-   "age_hours": 5.1,
+   "age_hours": 11.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.55,
+    "freshness": 0.58,
+    "hn": 0.91,
     "trust": 0.6
    },
-   "first_published": "2026-12-25T17:03:56Z",
+   "first_published": "2026-12-25T15:34:21Z",
    "fit_hits": [
-    "mcp"
+    "claude"
    ],
-   "hn_points": 30,
-   "id": "s-63d5c09d54",
+   "hn_points": 250,
+   "id": "s-4f2ac1f041",
    "items": [
-    "793677b4d8b5"
+    "68be765ae0f6"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 44,
+   "score": 45,
    "sources": [
     "hn-top"
    ],
-   "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
-   "url": "https://microsprite.com/"
+   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "url": "https://news.ycombinator.com/item?id=51050528"
   },
   {
-   "age_hours": 104.2,
+   "age_hours": 75.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 1.0,
+    "freshness": 0.0,
+    "hn": 0.63,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-22T23:28:45Z",
+   "fit_hits": [
+    "agent",
+    "mcp",
+    "gemini"
+   ],
+   "hn_points": 50,
+   "id": "s-9148e31342",
+   "items": [
+    "4283260188e8",
+    "af8d55c780f6"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "google",
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "google-dev",
+    "hn-top"
+   ],
+   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  },
+  {
+   "age_hours": 108.6,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -304,48 +372,138 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 70.7,
+   "age_hours": 4.5,
    "breaking": false,
    "components": {
-    "corroboration": 0.2,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 0.49,
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-22T23:28:45Z",
+   "first_published": "2026-12-25T22:07:17Z",
    "fit_hits": [
-    "agent",
-    "mcp",
-    "gemini"
+    "agent"
    ],
-   "hn_points": 20,
-   "id": "s-9148e31342",
+   "hn_points": 0,
+   "id": "s-8429f668af",
    "items": [
-    "4283260188e8",
-    "af8d55c780f6"
+    "9350f380d576"
    ],
-   "n_sources": 2,
+   "n_sources": 1,
    "orgs": [
-    "google",
+    "google"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "age_hours": 11.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.58,
+    "hn": 0.39,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-25T15:36:31Z",
+   "fit_hits": [
+    "mistral",
+    "update",
+    "benchmark"
+   ],
+   "hn_points": 10,
+   "id": "s-8f6e3795ad",
+   "items": [
+    "b7170f1ebf66"
+   ],
+   "n_sources": 1,
+   "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 42,
    "sources": [
-    "google-dev",
     "hn-top"
    ],
-   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+   "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
+   "url": "https://twitter.com/MistralAI/status/2136113685974421903"
   },
   {
-   "age_hours": 19.4,
+   "age_hours": 0.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-26T01:55:21Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-fd1532bd72",
+   "items": [
+    "6b432429fd22"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "age_hours": 9.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.55,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-25T17:03:56Z",
+   "fit_hits": [
+    "mcp"
+   ],
+   "hn_points": 30,
+   "id": "s-63d5c09d54",
+   "items": [
+    "793677b4d8b5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+   "url": "https://microsprite.com/"
+  },
+  {
+   "age_hours": 23.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.42,
+    "freshness": 0.33,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -365,8 +523,8 @@
    "orgs": [
     "google"
    ],
-   "priority": "normal",
-   "score": 41,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "google-dev"
    ],
@@ -374,7 +532,7 @@
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   },
   {
-   "age_hours": 26.1,
+   "age_hours": 30.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -405,7 +563,7 @@
    "url": "https://github.com/openai/codex/issues/70477"
   },
   {
-   "age_hours": 98.3,
+   "age_hours": 102.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -437,40 +595,7 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 28.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-24T17:13:05Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 149.2,
+   "age_hours": 153.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -503,7 +628,7 @@
    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
   },
   {
-   "age_hours": 26.6,
+   "age_hours": 31.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -536,7 +661,7 @@
    "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
   },
   {
-   "age_hours": 72.1,
+   "age_hours": 76.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -568,7 +693,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 82.1,
+   "age_hours": 86.6,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -602,7 +727,38 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 33.4,
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-25T23:25:29Z",
+   "fit_hits": [
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-c29ce0efef",
+   "items": [
+    "f77ccfc07c9f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "2026 was the year AI pace-quitting became a thing",
+   "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+  },
+  {
+   "age_hours": 37.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -631,6 +787,97 @@
    ],
    "title": "OpenAI has banned composing music in Codex",
    "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
+  },
+  {
+   "age_hours": 3.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.71,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-25T23:17:07Z",
+   "fit_hits": [],
+   "hn_points": 75,
+   "id": "s-c95cdd6caf",
+   "items": [
+    "8be878c310cb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Evil Attractor States in LLMs",
+   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms"
+  },
+  {
+   "age_hours": 6.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 0.89,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-25T19:58:31Z",
+   "fit_hits": [],
+   "hn_points": 225,
+   "id": "s-ed76c0b96e",
+   "items": [
+    "d6121f4dbed0"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+  },
+  {
+   "age_hours": 33.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-24T17:13:05Z",
+   "fit_hits": [
+    "release",
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
+   "items": [
+    "2bea34403959"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
   }
  ]
 }
