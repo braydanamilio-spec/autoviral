@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:47:36Z",
+ "updated": "2026-12-26T00:48:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28890,6 +28890,33 @@
     "alert": false
    },
    "updated": "2026-12-26T00:42:31Z"
+  },
+  {
+   "id": "ai-study-method.es",
+   "slug": "ai-study-method",
+   "lang": "es",
+   "kind": "long",
+   "title": "Estudiar con IA sin engañarte: primero intenta, luego pregunta",
+   "stage": "draft_silent",
+   "script_sha": "5c05ac37a0946ffd",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51873089576,
+    "since": "2026-12-26T00:48:01Z",
+    "sig": "7195df2c929c5373",
+    "sig_parts": {
+     "script": "5c05ac37a0946ffd",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5c05ac37a0946ffd",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T00:48:01Z"
   }
  ]
 }
