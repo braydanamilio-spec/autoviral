@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:42:31Z",
+ "updated": "2026-12-26T00:47:36Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28641,13 +28641,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AI声まね詐欺：電話を止める3つの手順",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9ee1956eb5d40cbd",
    "pipe": {
     "voiced": [
      "2026-12-26T00:20:00Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51869955091,
     "since": "2026-12-26T00:20:00Z",
@@ -28663,12 +28663,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.2
+     "draft": 96.2,
+     "post": 96.1
     },
     "fails": 0,
-    "updated": "2026-12-26T00:19:37Z"
+    "updated": "2026-12-26T00:47:36Z",
+    "stored": true
    },
-   "updated": "2026-12-26T00:20:00Z",
+   "updated": "2026-12-26T00:47:36Z",
    "qc": {
     "draft": {
      "total": 68.3,
@@ -28676,8 +28678,32 @@
      "pacing": 8.0,
      "run_id": "51868145768",
      "updated": "2026-12-26T00:15:37Z"
+    },
+    "post": {
+     "score": 96.1,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.97,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.963,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "9ee1956eb5d40cbd",
+   "voiced_at": "2026-12-26T00:47:36Z",
+   "run_id": "51869955091",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51869955091",
+   "artifact": "long-voice-clone-scams-ja"
   },
   {
    "id": "ai-study-method.vi",
