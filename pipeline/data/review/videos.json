@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:36:33Z",
+ "updated": "2026-12-26T00:42:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28601,7 +28601,7 @@
     "voiced": [
      "2026-12-26T00:03:19Z"
     ],
-    "state": "voice_running",
+    "state": "qc_failed",
     "step": "voice",
     "run": 51868125177,
     "since": "2026-12-26T00:03:19Z",
@@ -28613,16 +28613,18 @@
      "visual": "553657214e619a78"
     },
     "script_sha": "fc9cc88bccdc7136",
-    "reason": "",
+    "reason": "POST 85.7: on-screen text differs from the script (OCR): ['stray glyph \"फ\\'फ\" at t=295.7']; pacing: picture static 7.1 s (> 5 s) at t=[6.8]; [sync] subtitle drift median 0.16 s / p90 0.67 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate; [visual] 7/61 scenes are mostly empty cards (t=[21.9, 26.9, 178.5, 194.9, 201.9, 248.3, 288.8] s): fill the card (bigger type, add a diagram/nu",
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.4
+     "draft": 91.4,
+     "post": 85.7
     },
-    "fails": 0,
-    "updated": "2026-12-25T01:31:59Z"
+    "fails": 1,
+    "updated": "2026-12-26T00:42:05Z",
+    "fail_kind": "visual"
    },
-   "updated": "2026-12-26T00:03:19Z",
+   "updated": "2026-12-26T00:42:05Z",
    "qc": {
     "draft": {
      "total": 63.1,
