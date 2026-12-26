@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:47:52Z",
+ "updated": "2026-12-26T01:47:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28963,13 +28963,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Étudier avec l'IA sans se tromper soi-même : 5 habitudes",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "83b7c29a208dda67",
    "pipe": {
     "voiced": [
      "2026-12-26T01:09:58Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51875518435,
     "since": "2026-12-26T01:09:58Z",
@@ -28985,12 +28985,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.0
+     "draft": 93.0,
+     "post": 92.2
     },
     "fails": 0,
-    "updated": "2026-12-26T01:09:34Z"
+    "updated": "2026-12-26T01:47:54Z",
+    "stored": true
    },
-   "updated": "2026-12-26T01:09:58Z",
+   "updated": "2026-12-26T01:47:54Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -28998,8 +29000,32 @@
      "pacing": 7.77,
      "run_id": "51872462768",
      "updated": "2026-12-26T01:07:00Z"
+    },
+    "post": {
+     "score": 92.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.748,
+      "pacing": 0.906
+     }
     }
-   }
+   },
+   "voiced_sha": "83b7c29a208dda67",
+   "voiced_at": "2026-12-26T01:47:54Z",
+   "run_id": "51875518435",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51875518435",
+   "artifact": "long-ai-study-method-fr"
   },
   {
    "id": "ai-study-method.es",
