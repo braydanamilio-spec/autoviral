@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:03:41Z",
+ "updated": "2026-12-26T00:03:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28660,6 +28660,33 @@
     "alert": false
    },
    "updated": "2026-12-26T00:03:41Z"
+  },
+  {
+   "id": "ai-study-method.en",
+   "slug": "ai-study-method",
+   "lang": "en",
+   "kind": "long",
+   "title": "Studying with AI without cheating yourself: 5 habits",
+   "stage": "draft_silent",
+   "script_sha": "d8f800e0cd630b5d",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51868185170,
+    "since": "2026-12-26T00:03:52Z",
+    "sig": "6f5077c48d94ac05",
+    "sig_parts": {
+     "script": "d8f800e0cd630b5d",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d8f800e0cd630b5d",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T00:03:52Z"
   }
  ]
 }
