@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:03:19Z",
+ "updated": "2026-12-26T00:03:30Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28606,6 +28606,33 @@
      "updated": "2026-12-25T01:27:50Z"
     }
    }
+  },
+  {
+   "id": "voice-clone-scams.ja",
+   "slug": "voice-clone-scams",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AI声まね詐欺：電話を止める3つの手順",
+   "stage": "draft_silent",
+   "script_sha": "9ee1956eb5d40cbd",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 51868145768,
+    "since": "2026-12-26T00:03:30Z",
+    "sig": "24faabccd3e7c186",
+    "sig_parts": {
+     "script": "9ee1956eb5d40cbd",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "9ee1956eb5d40cbd",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-26T00:03:30Z"
   }
  ]
 }
