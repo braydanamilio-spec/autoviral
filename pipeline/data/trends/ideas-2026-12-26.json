@@ -1,0 +1,1395 @@
+{
+ "date": "2026-12-26",
+ "ideas": [
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Open-Source argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Open-Source. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Open-Source. Đây là bài thử để phân xử."
+   },
+   "id": "t-7e589b0c",
+   "keyword": "open-source",
+   "keywords_secondary": [
+    "open-source ai",
+    "open-source ai models",
+    "open-source ai github",
+    "open-source ai leadership act",
+    "open-source ai video generator github",
+    "open-source ai assistant github"
+   ],
+   "newest": "2026-12-23T19:17:45Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 91,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.59,
+    "recent_24h": 0,
+    "score": 91,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1925,
+     "published": "2026-12-23T19:17:45Z",
+     "source": "hn-top",
+     "title": "Open-source AI backers are organizing for a Washington fight",
+     "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-23T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+     "url": "https://arxiv.org/abs/2612.35593"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-22T18:00:43Z",
+     "source": "wired-ai",
+     "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+     "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Open-Source explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Token, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": {
+    "action": "update",
+    "path": "/apps/ai-token-counter/",
+    "views": 160
+   },
+   "hook": {
+    "en": "Token just changed. One thing in it affects your bill.",
+    "vi": "Token vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-ee977806",
+   "keyword": "token",
+   "keywords_secondary": [
+    "token maker",
+    "token farms",
+    "token ramen",
+    "token fortnite",
+    "token meaning",
+    "token south park"
+   ],
+   "newest": "2026-12-25T05:00:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 90,
+   "scores": {
+    "breadth": 5,
+    "competition": 0.35,
+    "covered_by_us": true,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.69,
+    "recent_24h": 0,
+    "score": 90,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Look It Up: A Static Token Table Carries Most of a Routed FFN's Gain",
+     "url": "https://arxiv.org/abs/2612.39962"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+     "url": "https://arxiv.org/abs/2612.40094"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation",
+     "url": "https://arxiv.org/abs/2612.39972"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-24T19:00:00Z",
+     "source": "vercel",
+     "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
+     "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-23T16:29:25Z",
+     "source": "unite-ai",
+     "title": "Fortytwo Launches Laser Blue, Reporting Gains in GPU Optimization and Token Efficiency",
+     "url": "https://www.unite.ai/fortytwo-launches-laser-blue-gpu-optimization-token-efficiency/"
+    },
+    {
+     "kind": "news",
+     "lang": "de",
+     "points": 0,
+     "published": "2026-12-23T09:00:00Z",
+     "source": "heise-ki",
+     "title": "heise-Angebot: c’t-Sonderheft: Lokale KI statt Token aus der Cloud",
+     "url": "https://www.heise.de/news/c-t-Sonderheft-Lokale-KI-statt-Token-aus-der-Cloud-11569239.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+    }
+   ],
+   "sources_n": 5,
+   "status": "new",
+   "title": "Token: what changed and what to check before you switch",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Agentic, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Agentic just changed. One thing in it affects your bill.",
+    "vi": "Agentic vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-93c83c59",
+   "keyword": "agentic",
+   "keywords_secondary": [
+    "agentic ai",
+    "agentic ai definition",
+    "agentic ai vs generative ai",
+    "agentic meaning",
+    "agentic commerce",
+    "agentic workflows"
+   ],
+   "newest": "2026-12-26T08:19:03Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 87,
+   "scores": {
+    "breadth": 10,
+    "competition": 0.7,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 1.0,
+    "heat": 0.8,
+    "recent_24h": 2,
+    "score": 87,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-26T08:19:03Z",
+     "source": "unite-ai",
+     "title": "Ant Group Releases Ling-3.3-Flash for Multimodal Agentic Workflows",
+     "url": "https://www.unite.ai/ant-group-releases-ling-3-3-flash-for-multimodal-agentic-workflows/"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-26T02:34:14Z",
+     "source": "google-dev",
+     "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+     "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Agentic AI in Project Management",
+     "url": "https://arxiv.org/abs/2612.40131"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "GeoTENET: When Plans Meet Evidence in Geospatial Agentic Reasoning",
+     "url": "https://arxiv.org/abs/2612.39907"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-24T07:43:04Z",
+     "source": "unite-ai",
+     "title": "Microsoft Details Agentic Attack Costs and Operational Failures",
+     "url": "https://www.unite.ai/microsoft-details-agentic-attack-costs-and-operational-failures/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-24T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification",
+     "url": "https://arxiv.org/abs/2612.37895"
+    }
+   ],
+   "sources_n": 10,
+   "status": "new",
+   "title": "Agentic: what changed and what to check before you switch",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Deepseek in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-61e7a9a4",
+   "keyword": "deepseek",
+   "keywords_secondary": [
+    "deepseek ai",
+    "deepseek api",
+    "deepseek v4.1 flash",
+    "deepseek harness desktop",
+    "deepseek v4.1 flash 1214",
+    "deepseek chat"
+   ],
+   "newest": "2026-12-23T11:29:39Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 81,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.54,
+    "recent_24h": 0,
+    "score": 81,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 175,
+     "published": "2026-12-23T11:29:39Z",
+     "source": "hn-top",
+     "title": "Ask HN: What is your experience with DeepSeek harness?",
+     "url": "https://news.ycombinator.com/item?id=51021542"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1100,
+     "published": "2026-12-22T02:18:16Z",
+     "source": "hn-top",
+     "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+     "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+    },
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-08-13T11:56:32Z",
+     "source": "github",
+     "title": "deepseek harness agents models",
+     "url": "https://github.com/deepseek-ai/deepseek-harness"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Deepseek: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agent Control in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Agent Control in plain words. One idea, one example.",
+    "vi": "Agent Control nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-465a59d1",
+   "keyword": "agent control",
+   "keywords_secondary": [
+    "agent control plane",
+    "agent control protocol",
+    "agent control standard",
+    "agent control specification",
+    "agent control tower",
+    "agent control plane github"
+   ],
+   "newest": "2026-12-23T06:40:37Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 72,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.42,
+    "recent_24h": 0,
+    "score": 72,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 125,
+     "published": "2026-12-23T06:40:37Z",
+     "source": "hn-top",
+     "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Agent Control in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Mistral, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Mistral just changed. One thing in it affects your bill.",
+    "vi": "Mistral vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-1b03c368",
+   "keyword": "mistral",
+   "keywords_secondary": [
+    "mistral ai",
+    "mistral meaning",
+    "mistral 5 nano",
+    "mistral boston",
+    "mistral 5 flash",
+    "mistral vibe"
+   ],
+   "newest": "2026-12-25T15:36:31Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 71,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.7,
+    "recent_24h": 1,
+    "score": 71,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 10,
+     "published": "2026-12-25T15:36:31Z",
+     "source": "hn-top",
+     "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
+     "url": "https://twitter.com/MistralAI/status/2136113685974421903"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 325,
+     "published": "2026-12-22T22:02:33Z",
+     "source": "hn-top",
+     "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+     "url": "https://mistral.ai/pricing/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1525,
+     "published": "2026-12-22T15:58:09Z",
+     "source": "hn-top",
+     "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+     "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-21T16:03:01Z",
+     "source": "producthunt-ai",
+     "title": "Mistral 5",
+     "url": "https://www.producthunt.com/products/mistral-7b"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Mistral: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Openai Halts in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Openai Halts in plain words. One idea, one example.",
+    "vi": "Openai Halts nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-beccfebf",
+   "keyword": "openai halts",
+   "keywords_secondary": [
+    "openai halts frontier model training",
+    "openai halts training",
+    "openai halts model",
+    "openai halts release",
+    "openai halts new model",
+    "openai halts ai training"
+   ],
+   "newest": "2026-12-21T01:45:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 70,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.38,
+    "recent_24h": 0,
+    "score": 70,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 150,
+     "published": "2026-12-21T01:45:19Z",
+     "source": "hn-top",
+     "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+     "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Openai Halts in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agent Needs in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Agent Needs in plain words. One idea, one example.",
+    "vi": "Agent Needs nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-0fe74e9e",
+   "keyword": "agent needs",
+   "keywords_secondary": [
+    "an agent needs to summarize information from uploaded",
+    "which agent needs the least ult points",
+    "what is an agent required to do in an agency relationship"
+   ],
+   "newest": "2026-12-26T00:25:10Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 69,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 3,
+    "fit": 0.7,
+    "heat": 0.57,
+    "recent_24h": 1,
+    "score": 69,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 50,
+     "published": "2026-12-26T00:25:10Z",
+     "source": "hn-top",
+     "title": "Bash is the only tool a coding agent needs",
+     "url": "https://ytimesy.com/blog/bash-only"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Agent Needs in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Anthropic Employee argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Anthropic Employee. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Anthropic Employee. Đây là bài thử để phân xử."
+   },
+   "id": "t-271e9054",
+   "keyword": "anthropic employee",
+   "keywords_secondary": [
+    "anthropic employee count",
+    "anthropic employees",
+    "anthropic employee quits",
+    "anthropic employees millionaires",
+    "anthropic employee benefits",
+    "anthropic employee net worth"
+   ],
+   "newest": "2026-12-25T19:58:31Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 69,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.65,
+    "recent_24h": 1,
+    "score": 69,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 350,
+     "published": "2026-12-25T19:58:31Z",
+     "source": "hn-top",
+     "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+     "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Anthropic Employee explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Developer Backlash argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Developer Backlash. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Developer Backlash. Đây là bài thử để phân xử."
+   },
+   "id": "t-52ce2466",
+   "keyword": "developer backlash",
+   "keywords_secondary": [
+    "highguard developer backlash reaction",
+    "big walk developer backlash",
+    "how to set differential backlash",
+    "github record"
+   ],
+   "newest": "2026-12-21T00:50:08Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 68,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 3,
+    "fit": 0.8,
+    "heat": 0.45,
+    "recent_24h": 0,
+    "score": 68,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 425,
+     "published": "2026-12-21T00:50:08Z",
+     "source": "hn-top",
+     "title": "Anthropic's developer backlash has officially broken a GitHub record",
+     "url": "https://twitter.com/hanoverr56/status/2134663585133412667"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Developer Backlash explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Open Source in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Open Source in plain words. One idea, one example.",
+    "vi": "Open Source nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-53429897",
+   "keyword": "open source",
+   "keywords_secondary": [
+    "open source ai",
+    "open source ai models",
+    "open source ai models to run locally",
+    "open source ai video generator",
+    "open source ai agents",
+    "open source ai vs closed"
+   ],
+   "newest": "2026-12-22T17:56:45Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 68,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.7,
+    "heat": 0.32,
+    "recent_24h": 0,
+    "score": 68,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 20,
+     "published": "2026-12-22T17:56:45Z",
+     "source": "hn-top",
+     "title": "I Audited Rattle, Anthropic's New Language: 70% Open Source, 6% New Code",
+     "url": "https://www.garygitton.com/notes/rattle-lineage-audit"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-21T18:55:13Z",
+     "source": "aws-ml",
+     "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+     "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Open Source in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Anthropic Doesn argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Anthropic Doesn. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Anthropic Doesn. Đây là bài thử để phân xử."
+   },
+   "id": "t-c5f65e42",
+   "keyword": "anthropic doesn",
+   "keywords_secondary": [
+    "anthropic doesn't make money",
+    "anthropic doesn't know how ai works",
+    "anthropic doesn't use git anymore",
+    "anthropic doesn't use git",
+    "anthropic doesn't use nvidia",
+    "what is claude anthropic doesn't know"
+   ],
+   "newest": "2026-12-23T16:13:27Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.55,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 261,
+     "published": "2026-12-23T16:13:27Z",
+     "source": "hn-algolia",
+     "title": "Tell HN: Anthropic doesn't need you forever",
+     "url": "https://news.ycombinator.com/item?id=51025030"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 10,
+     "published": "2026-12-23T16:13:27Z",
+     "source": "hn-top",
+     "title": "Anthropic doesn't need you forever",
+     "url": "https://news.ycombinator.com/item?id=51025030"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Anthropic Doesn explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Omniroute in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-d2f877fc",
+   "keyword": "omniroute",
+   "keywords_secondary": [],
+   "newest": "2026-02-13T12:38:31Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.36,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-02-13T12:38:31Z",
+     "source": "github",
+     "title": "OmniRoute agents models coding local",
+     "url": "https://github.com/cheaper-inference/OmniRoute"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Omniroute: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Dsh Our Free Model in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-18a09be7",
+   "keyword": "dsh our free model",
+   "keywords_secondary": [],
+   "newest": "2026-09-24T16:17:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.9,
+    "heat": 0.37,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-09-24T16:17:19Z",
+     "source": "github",
+     "title": "dsh our free model agents models media local",
+     "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Dsh Our Free Model: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Caveman in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-31fc2df2",
+   "keyword": "caveman",
+   "keywords_secondary": [],
+   "newest": "2026-04-04T10:03:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.33,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-04T10:03:00Z",
+     "source": "github",
+     "title": "caveman agents models coding local",
+     "url": "https://github.com/JuliusBrussee/caveman"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Caveman: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Career Ops in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-6dadee88",
+   "keyword": "career ops",
+   "keywords_secondary": [],
+   "newest": "2026-04-04T18:21:18Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.34,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-04-04T18:21:18Z",
+     "source": "github",
+     "title": "career ops agents models coding local",
+     "url": "https://github.com/career-ops-hq/career-ops"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Career Ops: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Openai Voyager, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Openai Voyager just changed. One thing in it affects your bill.",
+    "vi": "Openai Voyager vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-c2ad4a1c",
+   "keyword": "openai voyager",
+   "keywords_secondary": [
+    "openai voyager program",
+    "openai examples",
+    "openai phone number",
+    "openai contact",
+    "openai location",
+    "what does openai do"
+   ],
+   "newest": "2026-12-21T14:00:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 6,
+    "fit": 0.45,
+    "heat": 0.51,
+    "recent_24h": 0,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-21T14:00:00Z",
+     "source": "openai-news",
+     "title": "Introducing OpenAI Voyager",
+     "url": "https://openai.com/index/voyager"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 550,
+     "published": "2026-12-21T13:58:01Z",
+     "source": "hn-top",
+     "title": "OpenAI Voyager announced",
+     "url": "https://openai.com/index/voyager/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Openai Voyager: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Brained Developer argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Brained Developer. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Brained Developer. Đây là bài thử để phân xử."
+   },
+   "id": "t-7e56e3cb",
+   "keyword": "brained developer",
+   "keywords_secondary": [
+    "developer 2022"
+   ],
+   "newest": "2026-12-25T13:35:44Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 58,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.35,
+    "heat": 0.65,
+    "recent_24h": 1,
+    "score": 58,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 672,
+     "published": "2026-12-25T13:35:44Z",
+     "source": "hn-algolia",
+     "title": "The Grug Brained Developer (2022)",
+     "url": "https://grugbrain.dev/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Brained Developer explained: the two sides and a test you can run",
+   "video": "short"
+  }
+ ]
+}
