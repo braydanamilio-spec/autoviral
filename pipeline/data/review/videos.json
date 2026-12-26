@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T01:47:21Z",
+ "updated": "2026-12-26T01:47:24Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -9488,7 +9488,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49791027552",
    "artifact": "videos-local-llm-intro",
    "drafted_at": "2026-12-12T00:58:41Z",
-   "updated": "2026-12-25T19:02:49Z",
+   "updated": "2026-12-26T01:47:24Z",
    "qc": {
     "pre": {
      "score": 95.3,
@@ -9516,7 +9516,14 @@
     }
    },
    "voiced_sha": "a437227eb820e1e9",
-   "voiced_at": "2026-12-16T12:38:40Z"
+   "voiced_at": "2026-12-16T12:38:40Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-26T01:47:24Z",
+    "publish_at": "2026-12-29T15:10:00Z",
+    "fb_publish_at": "2026-12-29T17:40:00+01:00"
+   }
   },
   {
    "id": "ai-image-prompts.en.v3",
