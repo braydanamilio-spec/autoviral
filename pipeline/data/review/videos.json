@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T00:33:50Z",
+ "updated": "2026-12-26T00:35:58Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -28525,13 +28525,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Penipuan suara tiruan AI: 3 langkah menghentikan teleponnya",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fbf3f1112bc67b75",
    "pipe": {
     "voiced": [
      "2026-12-26T00:03:08Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 51868102938,
     "since": "2026-12-26T00:03:08Z",
@@ -28547,12 +28547,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.8
+     "draft": 94.8,
+     "post": 94.9
     },
     "fails": 0,
-    "updated": "2026-12-25T01:31:57Z"
+    "updated": "2026-12-26T00:35:58Z",
+    "stored": true
    },
-   "updated": "2026-12-26T00:03:08Z",
+   "updated": "2026-12-26T00:35:58Z",
    "qc": {
     "draft": {
      "total": 65.2,
@@ -28560,8 +28562,32 @@
      "pacing": 7.45,
      "run_id": "51698804468",
      "updated": "2026-12-25T01:28:30Z"
+    },
+    "post": {
+     "score": 94.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.834,
+      "pacing": 0.944
+     }
     }
-   }
+   },
+   "voiced_sha": "fbf3f1112bc67b75",
+   "voiced_at": "2026-12-26T00:35:58Z",
+   "run_id": "51868102938",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/51868102938",
+   "artifact": "long-voice-clone-scams-id"
   },
   {
    "id": "voice-clone-scams.hi",
