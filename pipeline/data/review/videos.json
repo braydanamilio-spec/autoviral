@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:06:57Z",
+ "updated": "2026-12-27T01:09:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29567,13 +29567,13 @@
    "lang": "fr",
    "kind": "long",
    "title": "Donnez une mémoire de projet à votre IA",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9ae015a4ab9e95b0",
    "pipe": {
     "voiced": [
      "2026-12-27T00:30:54Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52031816614,
     "since": "2026-12-27T00:30:54Z",
@@ -29589,12 +29589,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.6
+     "draft": 94.6,
+     "post": 94.3
     },
     "fails": 0,
-    "updated": "2026-12-27T00:30:28Z"
+    "updated": "2026-12-27T01:09:18Z",
+    "stored": true
    },
-   "updated": "2026-12-27T00:30:54Z",
+   "updated": "2026-12-27T01:09:18Z",
    "qc": {
     "draft": {
      "total": 65.1,
@@ -29602,8 +29604,32 @@
      "pacing": 7.7,
      "run_id": "52028841966",
      "updated": "2026-12-27T00:29:23Z"
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.911,
+      "pacing": 0.881
+     }
     }
-   }
+   },
+   "voiced_sha": "9ae015a4ab9e95b0",
+   "voiced_at": "2026-12-27T01:09:18Z",
+   "run_id": "52031816614",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52031816614",
+   "artifact": "long-claude-md-memory-fr"
   },
   {
    "id": "claude-md-memory.es",
