@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T06:32:38Z",
+ "updated": "2026-12-27T07:19:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30125,7 +30125,7 @@
    "lang": "de",
    "kind": "long",
    "title": "Langes PDF mit KI zusammenfassen, ohne Fakten zu verlieren: Zitate, Abschnitte, 3 Prüfungen",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c99d7d300bbe67b0",
    "pipe": {
     "voiced": [],
@@ -30150,7 +30150,7 @@
     "fails": 0,
     "updated": "2026-12-27T01:36:30Z"
    },
-   "updated": "2026-12-27T01:36:30Z",
+   "updated": "2026-12-27T07:19:45Z",
    "qc": {
     "draft": {
      "total": 64.5,
@@ -30158,8 +30158,31 @@
      "pacing": 7.76,
      "run_id": "52036102707",
      "updated": "2026-12-27T01:32:03Z"
+    },
+    "post": {
+     "score": 93.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.992,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.855,
+      "pacing": 0.932
+     }
     }
-   }
+   },
+   "run_id": 52069925305,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52069925305",
+   "voiced_sha": "c99d7d300bbe67b0",
+   "voiced_at": "2026-12-27T07:19:45Z"
   },
   {
    "id": "ai-summarize-pdf.fr",
