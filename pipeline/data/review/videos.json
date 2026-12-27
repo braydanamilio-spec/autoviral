@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T07:19:45Z",
+ "updated": "2026-12-27T07:19:49Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30190,7 +30190,7 @@
    "lang": "fr",
    "kind": "long",
    "title": "Résumer un long PDF avec l'IA sans perdre les faits : citations, sections, 3 contrôles",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6a0765121a556860",
    "pipe": {
     "voiced": [],
@@ -30215,7 +30215,7 @@
     "fails": 0,
     "updated": "2026-12-27T01:36:32Z"
    },
-   "updated": "2026-12-27T01:36:32Z",
+   "updated": "2026-12-27T07:19:49Z",
    "qc": {
     "draft": {
      "total": 66.7,
@@ -30223,8 +30223,31 @@
      "pacing": 8.0,
      "run_id": "52036121565",
      "updated": "2026-12-27T01:35:44Z"
+    },
+    "post": {
+     "score": 93.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.808,
+      "pacing": 0.905
+     }
     }
-   }
+   },
+   "run_id": 52069938214,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52069938214",
+   "voiced_sha": "6a0765121a556860",
+   "voiced_at": "2026-12-27T07:19:49Z"
   },
   {
    "id": "ai-summarize-pdf.es",
