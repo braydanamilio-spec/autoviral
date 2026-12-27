@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:37:16Z",
+ "updated": "2026-12-27T00:58:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29741,13 +29741,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "AIに、プロジェクトの記憶を持たせる",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "3f29b9d839efb2ba",
    "pipe": {
     "voiced": [
      "2026-12-27T00:37:05Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52032504561,
     "since": "2026-12-27T00:37:05Z",
@@ -29763,12 +29763,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 92.7
+     "draft": 92.7,
+     "post": 94.9
     },
     "fails": 0,
-    "updated": "2026-12-27T00:36:21Z"
+    "updated": "2026-12-27T00:58:28Z",
+    "stored": true
    },
-   "updated": "2026-12-27T00:37:05Z",
+   "updated": "2026-12-27T00:58:28Z",
    "qc": {
     "draft": {
      "total": 64.0,
@@ -29776,8 +29778,32 @@
      "pacing": 8.0,
      "run_id": "52030653209",
      "updated": "2026-12-27T00:31:14Z"
+    },
+    "post": {
+     "score": 94.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.942,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 0.912,
+      "visual": 0.925,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "3f29b9d839efb2ba",
+   "voiced_at": "2026-12-27T00:58:28Z",
+   "run_id": "52032504561",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52032504561",
+   "artifact": "long-claude-md-memory-ja"
   },
   {
    "id": "ai-summarize-pdf.vi",
