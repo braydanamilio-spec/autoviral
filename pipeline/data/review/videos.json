@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:03:34Z",
+ "updated": "2026-12-27T00:03:45Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29544,6 +29544,33 @@
     "alert": false
    },
    "updated": "2026-12-27T00:03:34Z"
+  },
+  {
+   "id": "claude-md-memory.es",
+   "slug": "claude-md-memory",
+   "lang": "es",
+   "kind": "long",
+   "title": "Dale a tu IA una memoria de proyecto",
+   "stage": "draft_silent",
+   "script_sha": "2a1ce569120c3b32",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52028862545,
+    "since": "2026-12-27T00:03:45Z",
+    "sig": "22e107c66625672c",
+    "sig_parts": {
+     "script": "2a1ce569120c3b32",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2a1ce569120c3b32",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T00:03:45Z"
   }
  ]
 }
