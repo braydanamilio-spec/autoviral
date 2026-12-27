@@ -1,0 +1,90 @@
+{
+ "id": "ai-summarize-pdf.de",
+ "slug": "ai-summarize-pdf",
+ "lang": "de",
+ "site_lang": "de",
+ "created": "2026-12-27T07:20:30Z",
+ "social": {},
+ "url_slug": "langes-pdf-mit-ki-zusammenfassen-ohne-fakten-zu",
+ "article_id": "video-ai-summarize-pdf",
+ "post_url": "/de/guides/langes-pdf-mit-ki-zusammenfassen-ohne-fakten-zu/",
+ "run_id": 52069925305,
+ "qc": {
+  "post": {
+   "score": 93.0,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 1925,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2307.03172",
+   "title": "[2307.03172] Lost in the Middle: How Language Models Use Long Contexts",
+   "verified": "2026-12-27"
+  },
+  {
+   "url": "https://aclanthology.org/2024.tacl-1.9/",
+   "ok": true,
+   "status": 200,
+   "final": "https://aclanthology.org/2024.tacl-1.9/",
+   "title": "Lost in the Middle: How Language Models Use Long Contexts - ACL Anthology",
+   "verified": "2026-12-27"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "title": "Prompting best practices - Claude Platform Docs",
+   "verified": "2026-12-27"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-27"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows - Claude Platform Docs",
+   "verified": "2026-12-27"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+   "title": "PDF support - Claude Platform Docs",
+   "verified": "2026-12-27"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-27T07:20:30Z",
+   "state": "draft_post",
+   "note": "built from run 52069925305"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-27T07:20:30Z"
+}
