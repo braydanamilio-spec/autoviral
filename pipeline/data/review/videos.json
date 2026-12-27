@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:36:52Z",
+ "updated": "2026-12-27T01:37:02Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30177,6 +30177,33 @@
     "alert": false
    },
    "updated": "2026-12-27T01:15:32Z"
+  },
+  {
+   "id": "ai-summarize-pdf.id",
+   "slug": "ai-summarize-pdf",
+   "lang": "id",
+   "kind": "long",
+   "title": "Meringkas PDF panjang dengan AI tanpa kehilangan fakta: kutipan, bagian, 3 pengecekan",
+   "stage": "draft_silent",
+   "script_sha": "487c351923be53d4",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52039011634,
+    "since": "2026-12-27T01:37:02Z",
+    "sig": "da4b3b7bfaaa39e3",
+    "sig_parts": {
+     "script": "487c351923be53d4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "487c351923be53d4",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T01:37:02Z"
   }
  ]
 }
