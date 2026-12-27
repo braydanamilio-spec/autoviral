@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 137.5,
+   "age_hours": 140.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 143.5,
+   "age_hours": 146.8,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -110,7 +110,7 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 96.0,
+   "age_hours": 99.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -146,7 +146,7 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 129.6,
+   "age_hours": 132.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -180,38 +180,7 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 8.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.39,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-26T15:20:23Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 10,
-   "id": "s-b22f0f4dfc",
-   "items": [
-    "0c1746207af4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 39,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
-   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
-  },
-  {
-   "age_hours": 123.7,
+   "age_hours": 126.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -243,7 +212,38 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 32.0,
+   "age_hours": 11.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.39,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-26T15:20:23Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 10,
+   "id": "s-b22f0f4dfc",
+   "items": [
+    "0c1746207af4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
+  },
+  {
+   "age_hours": 35.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -274,7 +274,7 @@
    "url": "https://news.ycombinator.com/item?id=51050528"
   },
   {
-   "age_hours": 97.5,
+   "age_hours": 100.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -306,7 +306,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 107.5,
+   "age_hours": 110.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -338,95 +338,6 @@
    ],
    "title": "An update on OpenAI’s approach to safety cases",
    "url": "https://openai.com/index/openai-safety-cases-update"
-  },
-  {
-   "age_hours": 23.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.67,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-26T00:25:10Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 50,
-   "id": "s-16fc53a67e",
-   "items": [
-    "eec4e9dd129d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only"
-  },
-  {
-   "age_hours": 7.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-26T16:19:19Z",
-   "fit_hits": [],
-   "hn_points": 675,
-   "id": "s-a9af9ae659",
-   "items": [
-    "c6e59c203ae0"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
-  },
-  {
-   "age_hours": 6.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.75,
-    "hn": 0.85,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-26T17:23:59Z",
-   "fit_hits": [],
-   "hn_points": 150,
-   "id": "s-cba9a4f4f7",
-   "items": [
-    "bdf615035e41"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: How are you hoping build a business in the AI era?",
-   "url": "https://news.ycombinator.com/item?id=51063812"
   }
  ]
 }
