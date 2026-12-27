@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:50:10Z",
+ "updated": "2026-12-27T01:53:18Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29985,13 +29985,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Summarize a long PDF with AI without losing facts: quotes, sections, 3 checks",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "d023a568ee101b7c",
    "pipe": {
     "voiced": [
      "2026-12-27T01:26:10Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52037871598,
     "since": "2026-12-27T01:26:10Z",
@@ -30007,12 +30007,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.3
+     "draft": 98.3,
+     "post": 89.4
     },
     "fails": 0,
-    "updated": "2026-12-27T01:25:49Z"
+    "updated": "2026-12-27T01:53:18Z",
+    "stored": true
    },
-   "updated": "2026-12-27T01:26:10Z",
+   "updated": "2026-12-27T01:53:18Z",
    "qc": {
     "draft": {
      "total": 67.3,
@@ -30020,8 +30022,32 @@
      "pacing": 7.92,
      "run_id": "52034888131",
      "updated": "2026-12-27T01:25:31Z"
+    },
+    "post": {
+     "score": 89.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.897,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.767,
+      "pacing": 0.905
+     }
     }
-   }
+   },
+   "voiced_sha": "d023a568ee101b7c",
+   "voiced_at": "2026-12-27T01:53:18Z",
+   "run_id": "52037871598",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52037871598",
+   "artifact": "long-ai-summarize-pdf-en"
   },
   {
    "id": "ai-summarize-pdf.pt-BR",
