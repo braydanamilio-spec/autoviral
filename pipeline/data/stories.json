@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 154.9,
+   "age_hours": 159.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 160.9,
+   "age_hours": 165.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -110,20 +110,20 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 2.1,
+   "age_hours": 6.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.74,
+    "freshness": 0.75,
+    "hn": 0.85,
     "trust": 0.93
    },
    "first_published": "2026-12-27T14:50:31Z",
    "fit_hits": [
     "gemini"
    ],
-   "hn_points": 75,
+   "hn_points": 150,
    "id": "s-0f1ee0be94",
    "items": [
     "1987c63e617d",
@@ -135,7 +135,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 63,
+   "score": 60,
    "sources": [
     "deepmind",
     "hn-top"
@@ -144,41 +144,7 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 0.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-27T16:35:00Z",
-   "fit_hits": [
-    "claude",
-    "chatgpt",
-    "gpt",
-    "mistral"
-   ],
-   "hn_points": 0,
-   "id": "s-24ef436c9f",
-   "items": [
-    "84568148d718"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "normal",
-   "score": 50,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Son coût est l’un des indicateurs les plus scrutés par les géants de l’IA : c’est quoi, l’inférence ?",
-   "url": "https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html"
-  },
-  {
-   "age_hours": 113.4,
+   "age_hours": 117.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -214,7 +180,41 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 146.9,
+   "age_hours": 4.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-27T16:35:00Z",
+   "fit_hits": [
+    "claude",
+    "chatgpt",
+    "gpt",
+    "mistral"
+   ],
+   "hn_points": 0,
+   "id": "s-24ef436c9f",
+   "items": [
+    "84568148d718"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Son coût est l’un des indicateurs les plus scrutés par les géants de l’IA : c’est quoi, l’inférence ?",
+   "url": "https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html"
+  },
+  {
+   "age_hours": 151.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -248,7 +248,7 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 141.0,
+   "age_hours": 145.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -280,7 +280,36 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 114.9,
+   "age_hours": 1.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.92,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-27T19:28:49Z",
+   "fit_hits": [],
+   "hn_points": 50,
+   "id": "s-308ef73869",
+   "items": [
+    "94dd1c6037fe"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "AI debt insurance cost surges to record level",
+   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de"
+  },
+  {
+   "age_hours": 119.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -312,7 +341,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 124.9,
+   "age_hours": 129.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -346,47 +375,18 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 3.4,
+   "age_hours": 6.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.76,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-27T13:29:24Z",
-   "fit_hits": [],
-   "hn_points": 100,
-   "id": "s-2439b5d511",
-   "items": [
-    "f9b9a9818873"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
-  },
-  {
-   "age_hours": 1.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.6,
+    "freshness": 0.75,
+    "hn": 0.83,
     "trust": 0.6
    },
    "first_published": "2026-12-27T15:05:27Z",
    "fit_hits": [],
-   "hn_points": 40,
+   "hn_points": 150,
    "id": "s-9715a9f88b",
    "items": [
     "32abb0c2b154"
