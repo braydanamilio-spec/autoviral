@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:03:45Z",
+ "updated": "2026-12-27T00:03:57Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29571,6 +29571,33 @@
     "alert": false
    },
    "updated": "2026-12-27T00:03:45Z"
+  },
+  {
+   "id": "claude-md-memory.id",
+   "slug": "claude-md-memory",
+   "lang": "id",
+   "kind": "long",
+   "title": "Beri AI-mu memori proyek",
+   "stage": "draft_silent",
+   "script_sha": "939d9e26e27b0dca",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52028882974,
+    "since": "2026-12-27T00:03:57Z",
+    "sig": "921b677c8067073d",
+    "sig_parts": {
+     "script": "939d9e26e27b0dca",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "939d9e26e27b0dca",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T00:03:57Z"
   }
  ]
 }
