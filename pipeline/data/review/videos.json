@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:58:28Z",
+ "updated": "2026-12-27T00:58:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29831,6 +29831,33 @@
     "alert": false
    },
    "updated": "2026-12-27T00:37:16Z"
+  },
+  {
+   "id": "ai-summarize-pdf.en",
+   "slug": "ai-summarize-pdf",
+   "lang": "en",
+   "kind": "long",
+   "title": "Summarize a long PDF with AI without losing facts: quotes, sections, 3 checks",
+   "stage": "draft_silent",
+   "script_sha": "d023a568ee101b7c",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52034888131,
+    "since": "2026-12-27T00:58:48Z",
+    "sig": "956bf0b9f69e4df4",
+    "sig_parts": {
+     "script": "d023a568ee101b7c",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "d023a568ee101b7c",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T00:58:48Z"
   }
  ]
 }
