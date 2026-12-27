@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:37:12Z",
+ "updated": "2026-12-27T01:37:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30231,6 +30231,33 @@
     "alert": false
    },
    "updated": "2026-12-27T01:37:12Z"
+  },
+  {
+   "id": "ai-summarize-pdf.ja",
+   "slug": "ai-summarize-pdf",
+   "lang": "ja",
+   "kind": "long",
+   "title": "長いPDFをAIで要約しても事実を失わない方法：引用・節ごと・3つの確認",
+   "stage": "draft_silent",
+   "script_sha": "6249f97bcc12d8ea",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52039047790,
+    "since": "2026-12-27T01:37:23Z",
+    "sig": "85e54e0e733879e2",
+    "sig_parts": {
+     "script": "6249f97bcc12d8ea",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "6249f97bcc12d8ea",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T01:37:23Z"
   }
  ]
 }
