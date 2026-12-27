@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:10:05Z",
+ "updated": "2026-12-27T01:15:09Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29523,13 +29523,13 @@
    "lang": "de",
    "kind": "long",
    "title": "Gib deiner KI ein Projektgedächtnis",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fe95ebdaba4f49e1",
    "pipe": {
     "voiced": [
      "2026-12-27T00:36:43Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52032463504,
     "since": "2026-12-27T00:36:43Z",
@@ -29545,12 +29545,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.0
+     "draft": 93.0,
+     "post": 93.7
     },
     "fails": 0,
-    "updated": "2026-12-27T00:36:14Z"
+    "updated": "2026-12-27T01:15:09Z",
+    "stored": true
    },
-   "updated": "2026-12-27T00:36:43Z",
+   "updated": "2026-12-27T01:15:09Z",
    "qc": {
     "draft": {
      "total": 64.1,
@@ -29558,8 +29560,32 @@
      "pacing": 7.34,
      "run_id": "52028820387",
      "updated": "2026-12-27T00:32:10Z"
+    },
+    "post": {
+     "score": 93.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.89,
+      "pacing": 0.889
+     }
     }
-   }
+   },
+   "voiced_sha": "fe95ebdaba4f49e1",
+   "voiced_at": "2026-12-27T01:15:09Z",
+   "run_id": "52032463504",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52032463504",
+   "artifact": "long-claude-md-memory-de"
   },
   {
    "id": "claude-md-memory.fr",
