@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:32:10Z",
+ "updated": "2026-12-27T00:36:11Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29178,13 +29178,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "AI से पढ़ाई, पर ख़ुद को धोखा दिए बिना: 5 आदतें",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "c4f9987694fc5fcb",
    "pipe": {
     "voiced": [
      "2026-12-27T00:03:12Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52028797946,
     "since": "2026-12-27T00:03:12Z",
@@ -29200,12 +29200,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 91.9
+     "draft": 91.9,
+     "post": 90.9
     },
     "fails": 0,
-    "updated": "2026-12-26T01:26:06Z"
+    "updated": "2026-12-27T00:36:11Z",
+    "stored": true
    },
-   "updated": "2026-12-27T00:03:12Z",
+   "updated": "2026-12-27T00:36:11Z",
    "qc": {
     "draft": {
      "total": 63.5,
@@ -29213,8 +29215,32 @@
      "pacing": 8.0,
      "run_id": "51874890145",
      "updated": "2026-12-26T01:21:01Z"
+    },
+    "post": {
+     "score": 90.9,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.96,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.851,
+      "pacing": 0.709
+     }
     }
-   }
+   },
+   "voiced_sha": "c4f9987694fc5fcb",
+   "voiced_at": "2026-12-27T00:36:11Z",
+   "run_id": "52028797946",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52028797946",
+   "artifact": "long-ai-study-method-hi"
   },
   {
    "id": "ai-study-method.ja",
