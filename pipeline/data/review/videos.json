@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:15:09Z",
+ "updated": "2026-12-27T01:15:32Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30060,6 +30060,33 @@
     "alert": false
    },
    "updated": "2026-12-27T01:10:05Z"
+  },
+  {
+   "id": "ai-summarize-pdf.es",
+   "slug": "ai-summarize-pdf",
+   "lang": "es",
+   "kind": "long",
+   "title": "Resumir un PDF largo con IA sin perder datos: citas, secciones y 3 comprobaciones",
+   "stage": "draft_silent",
+   "script_sha": "b7d9a4b76dfa8847",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52036721586,
+    "since": "2026-12-27T01:15:32Z",
+    "sig": "0745c64ab889fc1c",
+    "sig_parts": {
+     "script": "b7d9a4b76dfa8847",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "b7d9a4b76dfa8847",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T01:15:32Z"
   }
  ]
 }
