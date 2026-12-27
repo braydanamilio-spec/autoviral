@@ -1,7 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 148.0,
+   "age_hours": 154.9,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -54,7 +54,7 @@
    "url": "https://openai.com/index/gpt-ada-physics"
   },
   {
-   "age_hours": 154.0,
+   "age_hours": 160.9,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -110,7 +110,75 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 106.5,
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.74,
+    "trust": 0.93
+   },
+   "first_published": "2026-12-27T14:50:31Z",
+   "fit_hits": [
+    "gemini"
+   ],
+   "hn_points": 75,
+   "id": "s-0f1ee0be94",
+   "items": [
+    "1987c63e617d",
+    "72ee19ea8f5d"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "google",
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 63,
+   "sources": [
+    "deepmind",
+    "hn-top"
+   ],
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  },
+  {
+   "age_hours": 0.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-27T16:35:00Z",
+   "fit_hits": [
+    "claude",
+    "chatgpt",
+    "gpt",
+    "mistral"
+   ],
+   "hn_points": 0,
+   "id": "s-24ef436c9f",
+   "items": [
+    "84568148d718"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Son coût est l’un des indicateurs les plus scrutés par les géants de l’IA : c’est quoi, l’inférence ?",
+   "url": "https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html"
+  },
+  {
+   "age_hours": 113.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -146,7 +214,7 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 140.1,
+   "age_hours": 146.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -180,72 +248,7 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 0.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-27T09:30:00Z",
-   "fit_hits": [
-    "agent",
-    "claude",
-    "mistral",
-    "crypto"
-   ],
-   "hn_points": 0,
-   "id": "s-cebf23977b",
-   "items": [
-    "3dfc6aecbd28"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 42,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Le patron de Mistral tacle Anthropic, Claude publie 222 notes de cryptographie d’un coup et des agents d’OpenAI se prennent pour des poètes : on vous raconte la semaine Cyberguerre",
-   "url": "https://www.numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html"
-  },
-  {
-   "age_hours": 0.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-27T09:48:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-0a5b5ce3bc",
-   "items": [
-    "cdd368efc5ee"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Tanium Converge 2026: Dem KI-Wildwuchs begegnen",
-   "url": "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 134.1,
+   "age_hours": 141.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -277,7 +280,7 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 108.0,
+   "age_hours": 114.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -309,7 +312,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 118.0,
+   "age_hours": 124.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -341,6 +344,64 @@
    ],
    "title": "An update on OpenAI’s approach to safety cases",
    "url": "https://openai.com/index/openai-safety-cases-update"
+  },
+  {
+   "age_hours": 3.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.76,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-27T13:29:24Z",
+   "fit_hits": [],
+   "hn_points": 100,
+   "id": "s-2439b5d511",
+   "items": [
+    "f9b9a9818873"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.92,
+    "hn": 0.6,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-27T15:05:27Z",
+   "fit_hits": [],
+   "hn_points": 40,
+   "id": "s-9715a9f88b",
+   "items": [
+    "32abb0c2b154"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Model_Citizens: 40th Chaos Communication Congress",
+   "url": "https://events.ccc.de/congress/2026/infos/startpage.html"
   }
  ]
 }
