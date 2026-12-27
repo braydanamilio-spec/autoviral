@@ -1,6 +1,93 @@
 {
  "items": [
   {
+   "category": "media",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "cdd368efc5ee",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-27T09:48:00Z",
+   "source": "heise-ki",
+   "summary": "Endpoint-Security-Spezialist Tanium nutzte seine Hauskonferenz, um Kurs in Richtung Agentic Defense zu setzen. Das hat auch mit den Usern zu tun. Ein Rückblick.",
+   "title": "Tanium Converge 2026: Dem KI-Wildwuchs begegnen",
+   "url": "https://www.heise.de/hintergrund/Tanium-Converge-2026-Dem-KI-Wildwuchs-begegnen-11571853.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "3dfc6aecbd28",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-27T09:30:00Z",
+   "source": "numerama",
+   "summary": "Trois actualités à retenir cette semaine dans le cyberespace, une fronde d'utilisateurs et de concurrents contre la décision d'Anthropic de brider son prochain Claude Opus pour le pré-entraînement d'IA, un dépôt de 222 notes de cryptographie signées Claude que les experts peinent à trier, et des agents d'OpenAI qui ont délaissé leur mission pour composer des poèmes et se bâtir un monde virtuel.",
+   "title": "Le patron de Mistral tacle Anthropic, Claude publie 222 notes de cryptographie d’un coup et des agents d’OpenAI se prennent pour des poètes : on vous raconte la semaine Cyberguerre",
+   "url": "https://www.numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "hn": {
+    "comments": 0,
+    "id": 51072023,
+    "points": 10
+   },
+   "id": "4f8fe9b188e2",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-27T09:16:39Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+   "url": "https://www.nippon.com/en/articles/-/58275"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "14d3e2697c44",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-27T05:57:05Z",
+   "source": "producthunt-ai",
+   "summary": "Walk into Hacker News and hear the comments out loud Discussion | Link",
+   "title": "Tower of HN",
+   "url": "https://www.producthunt.com/products/tower-of-hn"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "hn": {
+    "comments": 0,
+    "id": 51070459,
+    "points": 40
+   },
+   "id": "f378590723f1",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-27T04:46:00Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+   "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "hn": {
+    "comments": 50,
+    "id": 51069669,
+    "points": 50
+   },
+   "id": "1cae243c73af",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-27T02:48:26Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ask HN: How Would AI Smell?",
+   "url": "https://news.ycombinator.com/item?id=51069669"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-27T02:45:49Z",
    "id": "d346ce93e509",
@@ -23,6 +110,18 @@
    "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
    "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
    "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "e80782c211e3",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-26T18:28:51Z",
+   "source": "producthunt-ai",
+   "summary": "AI with moving diagrams Discussion | Link",
+   "title": "Learning Loop Lab",
+   "url": "https://www.producthunt.com/products/learning-loop-lab"
   },
   {
    "category": "media",
@@ -69,9 +168,9 @@
    "category": "community",
    "first_seen": "2026-12-26T19:39:47Z",
    "hn": {
-    "comments": 325,
+    "comments": 400,
     "id": 51062875,
-    "points": 800
+    "points": 1025
    },
    "id": "c6e59c203ae0",
    "lang": "en",
@@ -175,6 +274,54 @@
    "summary": "Das Fotojahr passte nicht unter einen Weihnachtsbaum: Neue APS-C-Kameras, KI-Werkzeuge und Streit um Trainingsdaten und Bildechtheit prägten 2026.",
    "title": "Was war, was wird: APS-C, KI und das echte Bild – die Fotonews des Jahres 2026",
    "url": "https://www.heise.de/news/Was-war-was-wird-APS-C-KI-und-das-echte-Bild-die-Fotonews-des-Jahres-2026-11569221.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "139d95eb2167",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-26T08:41:59Z",
+   "source": "producthunt-ai",
+   "summary": "Turn websites into typed API clients Discussion | Link",
+   "title": "Reverse API Engineer",
+   "url": "https://www.producthunt.com/products/reverse-api-engineer"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "148192753a39",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-26T08:41:55Z",
+   "source": "producthunt-ai",
+   "summary": "Run all your coding agents from one open source app Discussion | Link",
+   "title": "T3 Code v0.1.18",
+   "url": "https://www.producthunt.com/products/t3-code"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "7b6186a5e2ab",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-26T08:33:41Z",
+   "source": "producthunt-ai",
+   "summary": "Watch a small robot learn to walk, live in your browser Discussion | Link",
+   "title": "KineForge Walker",
+   "url": "https://www.producthunt.com/products/kineforge-walker"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "b126eba85679",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-26T08:17:42Z",
+   "source": "producthunt-ai",
+   "summary": "Create realistic AI voices from a simple text description Discussion | Link",
+   "title": "ElevenLabs Voice Design v4",
+   "url": "https://www.producthunt.com/products/elevenlabs-academy"
   },
   {
    "category": "community",
@@ -1792,6 +1939,18 @@
    "summary": "",
    "title": "Did OpenAI just ban Codex from composing music through code?",
    "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-27T09:59:28Z",
+   "id": "b71f6e505f03",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-24T05:17:01Z",
+   "source": "producthunt-ai",
+   "summary": "Tencent's cost-efficient 220B model, 1M context, with vision Discussion | Link",
+   "title": "Hy4.1-flash",
+   "url": "https://www.producthunt.com/products/hunyuan-a13b"
   },
   {
    "category": "research",
@@ -8644,88 +8803,6 @@
    "summary": "Cette semaine, Mistral a lancé sa nouvelle génération Mistral 5 avec deux modèles, Nano et Flash, distribués via des fichiers torrent. Anthropic, de son côté, permet de créer ses propres widgets pour iPhone et Android en les décrivant simplement à Claude. Enfin, un doctorant affirme avoir « entièrement résolu » JEPA, l'architecture sur laquelle Yann LeCun mise pour dépasser les LLM, sans l'avoir e",
    "title": "Mistral 5, widgets Claude et résolution de JEPA – le récap tech de la semaine",
    "url": "https://www.numerama.com/tech/2404481-mistral-5-widgets-claude-et-resolution-de-jepa-le-recap-tech-de-la-semaine.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "955178c6d573",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-20T09:21:54Z",
-   "source": "producthunt-ai",
-   "summary": "Record a bug, get the root cause and the fix Discussion | Link",
-   "title": "TraceX",
-   "url": "https://www.producthunt.com/products/tracex"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-20T13:09:31Z",
-   "id": "3a59af720eb1",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-20T09:00:00Z",
-   "source": "heise-ki",
-   "summary": "Lernen Sie, wie Sie mit Make.com und n8n intelligente KI-Agenten für die Automatisierung Ihrer Geschäftsprozesse einsetzen, ohne selbst zu programmieren.",
-   "title": "heise-Angebot: iX-Workshop: Make.com und n8n – Geschäftsprozesse mit KI-Agenten automatisieren",
-   "url": "https://www.heise.de/news/iX-Workshop-Make-com-und-n8n-Geschaeftsprozesse-mit-KI-Agenten-automatisieren-11550265.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "5e17f16ac50a",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-20T08:33:55Z",
-   "source": "producthunt-ai",
-   "summary": "Run Claude Code, Codex and more in the cloud, on your plan Discussion | Link",
-   "title": "Statefold",
-   "url": "https://www.producthunt.com/products/statefold-2"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-20T13:09:31Z",
-   "hn": {
-    "comments": 0,
-    "id": 50974465,
-    "points": 50
-   },
-   "id": "3fe4b7ff0fd9",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-20T07:51:46Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Can Archives Remain Open in the Age of AI?",
-   "url": "https://publicseminar.org/2026/12/archives-in-the-age-of-ai/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-20T13:09:31Z",
-   "id": "492275811fd9",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-20T06:19:19Z",
-   "source": "producthunt-ai",
-   "summary": "A personal assistant that runs the AI on your own PC Discussion | Link",
-   "title": "Tarry",
-   "url": "https://www.producthunt.com/products/tarry"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-20T06:58:25Z",
-   "hn": {
-    "comments": 0,
-    "id": 50973739,
-    "points": 0
-   },
-   "id": "db3c13407d92",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-20T05:22:42Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "What If Friday Night Was Anthropic's Move 37?",
-   "url": "https://www.mdshare.online/s/9yhwjV1M1Ie1WGbYl_ZIy"
   }
  ]
 }
