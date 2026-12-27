@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:35:44Z",
+ "updated": "2026-12-27T01:36:25Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29915,13 +29915,13 @@
    "lang": "vi",
    "kind": "long",
    "title": "Tóm tắt PDF dài bằng AI mà không mất sự thật: trích dẫn, từng phần, kiểm 3 ý",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "371078bd885e147a",
    "pipe": {
     "voiced": [
      "2026-12-27T01:09:44Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52036084231,
     "since": "2026-12-27T01:09:44Z",
@@ -29937,12 +29937,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.0
+     "draft": 98.0,
+     "post": 93.6
     },
     "fails": 0,
-    "updated": "2026-12-27T01:09:23Z"
+    "updated": "2026-12-27T01:36:25Z",
+    "stored": true
    },
-   "updated": "2026-12-27T01:09:44Z",
+   "updated": "2026-12-27T01:36:25Z",
    "qc": {
     "draft": {
      "total": 67.1,
@@ -29950,8 +29952,32 @@
      "pacing": 8.0,
      "run_id": "52032525943",
      "updated": "2026-12-27T01:06:57Z"
+    },
+    "post": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.948,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.904,
+      "pacing": 0.865
+     }
     }
-   }
+   },
+   "voiced_sha": "371078bd885e147a",
+   "voiced_at": "2026-12-27T01:36:25Z",
+   "run_id": "52036084231",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52036084231",
+   "artifact": "long-ai-summarize-pdf-vi"
   },
   {
    "id": "ai-summarize-pdf.en",
