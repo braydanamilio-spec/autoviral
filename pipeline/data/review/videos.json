@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:03:57Z",
+ "updated": "2026-12-27T00:04:08Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29598,6 +29598,33 @@
     "alert": false
    },
    "updated": "2026-12-27T00:03:57Z"
+  },
+  {
+   "id": "claude-md-memory.hi",
+   "slug": "claude-md-memory",
+   "lang": "hi",
+   "kind": "long",
+   "title": "अपने AI को प्रोजेक्ट की याददाश्त दें",
+   "stage": "draft_silent",
+   "script_sha": "70de04192d199c56",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52028902842,
+    "since": "2026-12-27T00:04:08Z",
+    "sig": "957a9ea572747640",
+    "sig_parts": {
+     "script": "70de04192d199c56",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "70de04192d199c56",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T00:04:08Z"
   }
  ]
 }
