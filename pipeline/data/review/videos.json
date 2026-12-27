@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:03:12Z",
+ "updated": "2026-12-27T00:03:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29490,6 +29490,33 @@
     "example": false,
     "updated": "2026-12-26T02:33:29Z"
    }
+  },
+  {
+   "id": "claude-md-memory.de",
+   "slug": "claude-md-memory",
+   "lang": "de",
+   "kind": "long",
+   "title": "Gib deiner KI ein Projektgedächtnis",
+   "stage": "draft_silent",
+   "script_sha": "fe95ebdaba4f49e1",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52028820387,
+    "since": "2026-12-27T00:03:23Z",
+    "sig": "d21a67be68bca9be",
+    "sig_parts": {
+     "script": "fe95ebdaba4f49e1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fe95ebdaba4f49e1",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T00:03:23Z"
   }
  ]
 }
