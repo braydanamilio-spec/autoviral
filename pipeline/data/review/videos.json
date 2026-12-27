@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:37:05Z",
+ "updated": "2026-12-27T00:37:16Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29778,6 +29778,33 @@
      "updated": "2026-12-27T00:31:14Z"
     }
    }
+  },
+  {
+   "id": "ai-summarize-pdf.vi",
+   "slug": "ai-summarize-pdf",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Tóm tắt PDF dài bằng AI mà không mất sự thật: trích dẫn, từng phần, kiểm 3 ý",
+   "stage": "draft_silent",
+   "script_sha": "371078bd885e147a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52032525943,
+    "since": "2026-12-27T00:37:16Z",
+    "sig": "bdcabadb8f94c689",
+    "sig_parts": {
+     "script": "371078bd885e147a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "371078bd885e147a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T00:37:16Z"
   }
  ]
 }
