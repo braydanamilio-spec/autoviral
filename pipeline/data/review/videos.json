@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:53:21Z",
+ "updated": "2026-12-27T01:53:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30271,7 +30271,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-27T01:37:12Z"
+   "updated": "2026-12-27T01:37:12Z",
+   "qc": {
+    "draft": {
+     "total": 64.2,
+     "visual": 23.86,
+     "pacing": 8.0,
+     "run_id": "52039029200",
+     "updated": "2026-12-27T01:53:54Z"
+    }
+   }
   },
   {
    "id": "ai-summarize-pdf.ja",
