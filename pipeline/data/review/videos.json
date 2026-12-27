@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:37:02Z",
+ "updated": "2026-12-27T01:37:12Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30204,6 +30204,33 @@
     "alert": false
    },
    "updated": "2026-12-27T01:37:02Z"
+  },
+  {
+   "id": "ai-summarize-pdf.hi",
+   "slug": "ai-summarize-pdf",
+   "lang": "hi",
+   "kind": "long",
+   "title": "लंबी PDF का AI सारांश, तथ्य खोए बिना: उद्धरण, खंड, 3 जाँच",
+   "stage": "draft_silent",
+   "script_sha": "f7194df0abbf32d5",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52039029200,
+    "since": "2026-12-27T01:37:12Z",
+    "sig": "4208a8e5e3ca600b",
+    "sig_parts": {
+     "script": "f7194df0abbf32d5",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f7194df0abbf32d5",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T01:37:12Z"
   }
  ]
 }
