@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T01:09:54Z",
+ "updated": "2026-12-27T01:10:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30007,6 +30007,33 @@
     "alert": false
    },
    "updated": "2026-12-27T01:09:54Z"
+  },
+  {
+   "id": "ai-summarize-pdf.fr",
+   "slug": "ai-summarize-pdf",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Résumer un long PDF avec l'IA sans perdre les faits : citations, sections, 3 contrôles",
+   "stage": "draft_silent",
+   "script_sha": "6a0765121a556860",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52036121565,
+    "since": "2026-12-27T01:10:05Z",
+    "sig": "673340485e715332",
+    "sig_parts": {
+     "script": "6a0765121a556860",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "6a0765121a556860",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-27T01:10:05Z"
   }
  ]
 }
