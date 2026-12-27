@@ -127,22 +127,12 @@
   },
   {
    "d": "2026-12-27",
-   "views": 590,
-   "visits": 590
+   "views": 630,
+   "visits": 630
   }
  ],
- "generated_at": "2026-12-27T11:20:29Z",
+ "generated_at": "2026-12-27T14:30:43Z",
  "hourly_48h": [
-  {
-   "t": "2026-12-25T13:00:00Z",
-   "views": 2,
-   "visits": 2
-  },
-  {
-   "t": "2026-12-25T14:00:00Z",
-   "views": 1,
-   "visits": 1
-  },
   {
    "t": "2026-12-25T15:00:00Z",
    "views": 1,
@@ -345,30 +335,45 @@
   },
   {
    "t": "2026-12-27T11:00:00Z",
-   "views": 12,
-   "visits": 12
+   "views": 22,
+   "visits": 22
+  },
+  {
+   "t": "2026-12-27T12:00:00Z",
+   "views": 24,
+   "visits": 24
+  },
+  {
+   "t": "2026-12-27T13:00:00Z",
+   "views": 10,
+   "visits": 10
+  },
+  {
+   "t": "2026-12-27T14:00:00Z",
+   "views": 3,
+   "visits": 3
   }
  ],
  "kind": "web",
- "last_ok_at": "2026-12-27T11:20:29Z",
+ "last_ok_at": "2026-12-27T14:30:43Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
  "web_vitals_p75_28d": {
-  "cls": 0.001,
-  "fcp_ms": 284,
-  "inp_ms": 48,
-  "lcp_ms": 320,
-  "samples": 102240,
-  "ttfb_ms": 121
+  "cls": 0,
+  "fcp_ms": 292,
+  "inp_ms": 152,
+  "lcp_ms": 316,
+  "samples": 107500,
+  "ttfb_ms": 128
  },
  "windows": {
   "14": {
    "browsers": [
     {
      "name": "Chrome",
-     "views": 13430,
-     "visits": 13410
+     "views": 13410,
+     "visits": 13390
     },
     {
      "name": "Safari",
@@ -382,8 +387,8 @@
     },
     {
      "name": "Unknown",
-     "views": 1110,
-     "visits": 1110
+     "views": 1050,
+     "visits": 1050
     },
     {
      "name": "ChromeDerivative",
@@ -409,8 +414,8 @@
     },
     {
      "name": "CN",
-     "views": 1330,
-     "visits": 1330
+     "views": 1250,
+     "visits": 1250
     },
     {
      "name": "CA",
@@ -461,8 +466,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 19800,
-     "visits": 19780
+     "views": 19720,
+     "visits": 19700
     },
     {
      "name": "mobile",
@@ -478,8 +483,8 @@
    "os": [
     {
      "name": "Windows",
-     "views": 11900,
-     "visits": 11900
+     "views": 11880,
+     "visits": 11880
     },
     {
      "name": "MacOSX",
@@ -493,8 +498,8 @@
     },
     {
      "name": "Unknown",
-     "views": 1110,
-     "visits": 1110
+     "views": 1050,
+     "visits": 1050
     },
     {
      "name": "Linux",
@@ -574,12 +579,12 @@
      "visits": 130
     },
     {
-     "path": "/vi/",
+     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
      "views": 130,
      "visits": 130
     },
     {
-     "path": "/de/guides/chatgpt-claude-gemini-vergleich/",
+     "path": "/vi/",
      "views": 130,
      "visits": 130
     },
@@ -629,7 +634,7 @@
      "visits": 90
     },
     {
-     "path": "/it/guides/bloccare-crawler-ia-robots-txt/",
+     "path": "/apps/prompt-library/",
      "views": 80,
      "visits": 80
     }
@@ -637,8 +642,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 20830,
-     "visits": 20830
+     "views": 20750,
+     "visits": 20750
     },
     {
      "name": "www.google.com",
@@ -661,8 +666,8 @@
      "visits": 10
     }
    ],
-   "views": 21660,
-   "visits": 21630
+   "views": 21700,
+   "visits": 21670
   },
   "28": {
    "browsers": [
@@ -688,8 +693,8 @@
     },
     {
      "name": "Unknown",
-     "views": 1140,
-     "visits": 1140
+     "views": 1180,
+     "visits": 1180
     },
     {
      "name": "MobileSafari",
@@ -715,8 +720,8 @@
     },
     {
      "name": "CN",
-     "views": 1330,
-     "visits": 1330
+     "views": 1370,
+     "visits": 1370
     },
     {
      "name": "CA",
@@ -787,8 +792,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 60710,
-     "visits": 57550
+     "views": 60750,
+     "visits": 57590
     },
     {
      "name": "mobile",
@@ -819,8 +824,8 @@
     },
     {
      "name": "Unknown",
-     "views": 1140,
-     "visits": 1140
+     "views": 1180,
+     "visits": 1180
     },
     {
      "name": "Linux",
@@ -890,14 +895,14 @@
      "visits": 780
     },
     {
-     "path": "/vi/apps/subtitle-studio/",
-     "views": 780,
-     "visits": 780
-    },
-    {
      "path": "/apps/ai-token-counter/",
      "views": 780,
      "visits": 770
+    },
+    {
+     "path": "/vi/apps/subtitle-studio/",
+     "views": 780,
+     "visits": 780
     },
     {
      "path": "/vi/guides/",
@@ -955,7 +960,7 @@
      "visits": 280
     },
     {
-     "path": "/apps/subtitle-studio/",
+     "path": "/hi/guides/ai-agents-kya-hain/",
      "views": 260,
      "visits": 230
     }
@@ -963,8 +968,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 67340,
-     "visits": 67340
+     "views": 67380,
+     "visits": 67380
     },
     {
      "name": "aistepguide.com",
@@ -987,8 +992,8 @@
      "visits": 10
     }
    ],
-   "views": 72890,
-   "visits": 68380
+   "views": 72930,
+   "visits": 68420
   },
   "90": {
    "browsers": [
@@ -1014,8 +1019,8 @@
     },
     {
      "name": "Unknown",
-     "views": 1140,
-     "visits": 1140
+     "views": 1180,
+     "visits": 1180
     },
     {
      "name": "MobileSafari",
@@ -1041,8 +1046,8 @@
     },
     {
      "name": "CN",
-     "views": 1330,
-     "visits": 1330
+     "views": 1370,
+     "visits": 1370
     },
     {
      "name": "CA",
@@ -1113,8 +1118,8 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 60710,
-     "visits": 57550
+     "views": 60750,
+     "visits": 57590
     },
     {
      "name": "mobile",
@@ -1145,8 +1150,8 @@
     },
     {
      "name": "Unknown",
-     "views": 1140,
-     "visits": 1140
+     "views": 1180,
+     "visits": 1180
     },
     {
      "name": "Linux",
@@ -1216,14 +1221,14 @@
      "visits": 780
     },
     {
-     "path": "/vi/apps/subtitle-studio/",
-     "views": 780,
-     "visits": 780
-    },
-    {
      "path": "/apps/ai-token-counter/",
      "views": 780,
      "visits": 770
+    },
+    {
+     "path": "/vi/apps/subtitle-studio/",
+     "views": 780,
+     "visits": 780
     },
     {
      "path": "/vi/guides/",
@@ -1281,7 +1286,7 @@
      "visits": 280
     },
     {
-     "path": "/apps/subtitle-studio/",
+     "path": "/hi/guides/ai-agents-kya-hain/",
      "views": 260,
      "visits": 230
     }
@@ -1289,8 +1294,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 67340,
-     "visits": 67340
+     "views": 67380,
+     "visits": 67380
     },
     {
      "name": "aistepguide.com",
@@ -1313,8 +1318,8 @@
      "visits": 10
     }
    ],
-   "views": 72890,
-   "visits": 68380
+   "views": 72930,
+   "visits": 68420
   }
  }
 }
