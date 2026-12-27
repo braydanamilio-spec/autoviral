@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T00:31:05Z",
+ "updated": "2026-12-27T00:31:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -29700,7 +29700,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-27T00:20:07Z"
+   "updated": "2026-12-27T00:20:07Z",
+   "qc": {
+    "draft": {
+     "total": 64.0,
+     "visual": 23.99,
+     "pacing": 8.0,
+     "run_id": "52030653209",
+     "updated": "2026-12-27T00:31:14Z"
+    }
+   }
   }
  ]
 }
