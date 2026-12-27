@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-27T07:20:30Z",
+ "updated": "2026-12-27T07:21:26Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30225,7 +30225,7 @@
     "fails": 0,
     "updated": "2026-12-27T01:36:32Z"
    },
-   "updated": "2026-12-27T07:19:49Z",
+   "updated": "2026-12-27T07:21:26Z",
    "qc": {
     "draft": {
      "total": 66.7,
@@ -30257,7 +30257,17 @@
    "run_id": 52069938214,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52069938214",
    "voiced_sha": "6a0765121a556860",
-   "voiced_at": "2026-12-27T07:19:49Z"
+   "voiced_at": "2026-12-27T07:19:49Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-summarize-pdf.fr",
+    "url": "/fr/guides/resumer-un-long-pdf-avec-l-ia-sans/",
+    "words": 2192,
+    "links_ok": 6,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-27T07:21:26Z"
+   }
   },
   {
    "id": "ai-summarize-pdf.es",
