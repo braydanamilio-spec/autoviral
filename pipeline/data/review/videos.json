@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:35:54Z",
+ "updated": "2026-12-28T00:36:05Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30609,6 +30609,33 @@
     "alert": false
    },
    "updated": "2026-12-28T00:35:54Z"
+  },
+  {
+   "id": "ai-meeting-notes.de",
+   "slug": "ai-meeting-notes",
+   "lang": "de",
+   "kind": "long",
+   "title": "KI-Meeting-Notizen: fragen, prompten, prüfen, teilen",
+   "stage": "draft_silent",
+   "script_sha": "2e233dfff8c2448b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52196052179,
+    "since": "2026-12-28T00:36:05Z",
+    "sig": "844d7be7d8d20b86",
+    "sig_parts": {
+     "script": "2e233dfff8c2448b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "2e233dfff8c2448b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T00:36:05Z"
   }
  ]
 }
