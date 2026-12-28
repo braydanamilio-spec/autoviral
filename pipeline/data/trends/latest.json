@@ -1,7 +1,7 @@
 {
  "clusters": 72,
  "feedback_status": "ok",
- "generated_at": "2026-12-27T11:28:57Z",
+ "generated_at": "2026-12-28T13:44:10Z",
  "ideas": [
   {
    "all_langs": [
@@ -31,36 +31,45 @@
    "keyword": "deepseek",
    "keywords_secondary": [
     "deepseek ai",
-    "deepseek v4.1 flash",
     "deepseek api",
+    "deepseek v4.1 flash",
     "deepseek v4.1 flash 1214",
     "deepseek harness desktop",
     "deepseek chat"
    ],
-   "newest": "2026-12-26T15:26:31Z",
+   "newest": "2026-12-27T22:55:25Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "repo",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 94,
+   "score": 95,
    "scores": {
     "breadth": 3,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 1.0,
-    "heat": 0.74,
+    "heat": 0.76,
     "recent_24h": 1,
-    "score": 94,
+    "score": 95,
     "trending_in": []
    },
    "signals": [
     {
      "kind": "community",
      "lang": "en",
-     "points": 29,
+     "points": 50,
+     "published": "2026-12-27T22:55:25Z",
+     "source": "hn-top",
+     "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+     "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 31,
      "published": "2026-12-26T15:26:31Z",
      "source": "hn-algolia",
      "title": "Attack yourself using DeepSeek API",
@@ -117,74 +126,199 @@
     "th",
     "ar"
    ],
-   "angle": "The Open-Source argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "angle": "Claude Desktop from zero: the shortest working path, the 3 mistakes beginners make, and a checklist to confirm it works",
    "feedback": null,
    "hook": {
-    "en": "Everyone is arguing about Open-Source. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Open-Source. Đây là bài thử để phân xử."
+    "en": "Set up Claude Desktop in under 5 minutes. Three mistakes first.",
+    "vi": "Cài Claude Desktop dưới 5 phút. Ba lỗi cần tránh trước."
    },
-   "id": "t-7e589b0c",
-   "keyword": "open-source",
+   "id": "t-3d7ff2a8",
+   "keyword": "claude desktop",
    "keywords_secondary": [
-    "open-source ai",
-    "open-source ai models",
-    "open-source ai github",
-    "open-source ai video generator github",
-    "open-source ai assistant github",
-    "open-source ai leadership act"
+    "claude desktop app",
+    "claude desktop download",
+    "claude desktop mac",
+    "claude desktop linux",
+    "claude desktop install",
+    "claude desktop app mac"
    ],
-   "newest": "2026-12-23T19:17:45Z",
+   "newest": "2026-12-28T13:40:02Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
+   "pattern": "howto",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 90,
+   "score": 85,
    "scores": {
-    "breadth": 3,
-    "competition": 0.12,
+    "breadth": 4,
+    "competition": 0.53,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.65,
+    "heat": 0.96,
+    "recent_24h": 4,
+    "score": 85,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-28T13:40:02Z",
+     "source": "devto-ai",
+     "title": "Claude Desktop Trojan: How to Check for umber-finch.bin (It Can Read Env Vars)",
+     "url": "https://dev.to/alanwest/claude-desktop-trojan-how-to-check-for-umber-finchbin-it-can-read-env-vars-41a7"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-28T13:36:04Z",
+     "source": "unite-ai",
+     "title": "LiteLoaderCC Verifies Umber Finch Removal From Claude Desktop",
+     "url": "https://www.unite.ai/liteloadercc-verifies-umber-finch-removal-from-claude-desktop/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 39,
+     "published": "2026-12-28T03:00:08Z",
+     "source": "hn-algolia",
+     "title": "Claude Desktop for Windows device checks: An analysis of Umber Finch",
+     "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1200,
+     "published": "2026-12-28T02:32:15Z",
+     "source": "hn-top",
+     "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+     "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+    }
+   ],
+   "sources_n": 4,
+   "status": "new",
+   "title": "Claude Desktop for beginners: the shortest working path",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Claude Opus, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Claude Opus just changed. One thing in it affects your bill.",
+    "vi": "Claude Opus vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-f779830d",
+   "keyword": "claude opus",
+   "keywords_secondary": [
+    "claude opus 5.6",
+    "claude opus 5.5",
+    "claude opus vs sonnet",
+    "claude opus 5.6 price",
+    "claude opus 5",
+    "claude opus 5.5 price"
+   ],
+   "newest": "2026-12-26T01:55:21Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "fr",
+    "de",
+    "en",
+    "vi"
+   ],
+   "score": 85,
+   "scores": {
+    "breadth": 8,
+    "competition": 0.58,
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 1.0,
-    "heat": 0.57,
+    "heat": 0.68,
     "recent_24h": 0,
-    "score": 90,
+    "score": 85,
     "trending_in": []
    },
    "signals": [
     {
      "kind": "community",
      "lang": "en",
-     "points": 1975,
-     "published": "2026-12-23T19:17:45Z",
+     "points": 0,
+     "published": "2026-12-26T01:55:21Z",
      "source": "hn-top",
-     "title": "Open-source AI backers are organizing for a Washington fight",
-     "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+     "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+     "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
     },
     {
-     "kind": "research",
+     "kind": "community",
      "lang": "en",
-     "points": 0,
-     "published": "2026-12-23T05:00:00Z",
-     "source": "arxiv-cs-cl",
-     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-     "url": "https://arxiv.org/abs/2612.35593"
+     "points": 27,
+     "published": "2026-12-25T16:13:28Z",
+     "source": "hn-algolia",
+     "title": "Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
+     "url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en/"
     },
     {
      "kind": "media",
      "lang": "en",
      "points": 0,
-     "published": "2026-12-22T18:00:43Z",
-     "source": "wired-ai",
-     "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
-     "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/"
+     "published": "2026-12-23T16:24:10Z",
+     "source": "anthropic-sitemap",
+     "title": "claude opus 5 6 and sonnet 5 6",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 600,
+     "published": "2026-12-22T17:21:32Z",
+     "source": "hn-top",
+     "title": "Claude Opus 5.6 requires data retention by default",
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-22T10:42:31Z",
+     "source": "numerama",
+     "title": "« N’appelez pas ça des garde-fous » : à peine sorti, Claude Opus 5.6 exaspère les utilisateurs qui testent ses limites",
+     "url": "https://www.numerama.com/tech/2406155-nappelez-pas-ca-des-garde-fous-a-peine-sorti-claude-opus-5-6-exaspere-les-utilisateurs-qui-testent-ses-limites.html"
+    },
+    {
+     "kind": "news",
+     "lang": "de",
+     "points": 0,
+     "published": "2026-12-22T08:17:00Z",
+     "source": "heise-ki",
+     "title": "Claude Opus 5.6 schlägt Fable 5.2 in Benchmarks zum halben Tokenpreis",
+     "url": "https://www.heise.de/news/Claude-Opus-5-6-schlaegt-Fable-5-2-in-Benchmarks-zum-halben-Tokenpreis-11569014.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
     }
    ],
-   "sources_n": 3,
+   "sources_n": 8,
    "status": "new",
-   "title": "Open-Source explained: the two sides and a test you can run",
-   "video": "short"
+   "title": "Claude Opus: what changed and what to check before you switch",
+   "video": "both"
   },
   {
    "all_langs": [
@@ -213,42 +347,43 @@
    "id": "t-1b03c368",
    "keyword": "mistral",
    "keywords_secondary": [
+    "mistral ai",
     "mistral 5 nano",
     "mistral meaning",
-    "mistral ai",
-    "mistral 5 flash",
-    "mistral cologne",
-    "mistral 5"
+    "mistral boston",
+    "mistral princeton",
+    "mistral nano"
    ],
-   "newest": "2026-12-27T10:30:03Z",
+   "newest": "2026-12-27T09:30:00Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "release",
    "priority_langs": [
     "fr",
+    "de",
     "en",
     "vi"
    ],
-   "score": 78,
+   "score": 82,
    "scores": {
     "breadth": 4,
-    "competition": 0.53,
+    "competition": 0.23,
     "covered_by_us": false,
     "demand_suggestions": 8,
-    "fit": 0.45,
-    "heat": 0.91,
-    "recent_24h": 2,
-    "score": 78,
+    "fit": 0.8,
+    "heat": 0.71,
+    "recent_24h": 0,
+    "score": 82,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "competitor",
-     "lang": "en",
+     "kind": "news",
+     "lang": "fr",
      "points": 0,
-     "published": "2026-12-27T10:30:03Z",
-     "source": "devto-llm",
-     "title": "Mistral 5 Nano (NemoChonk 95B-A7B) Quantization & VRAM Matrix: Q2/Q3 vs Q4 vs Q8 vs FP16 on 16GB, 24GB & 32GB GPUs",
-     "url": "https://dev.to/woojinlim530/mistral-5-nano-nemochonk-95b-a7b-quantization-vram-matrix-q2q3-vs-q4-vs-q8-vs-fp16-on-16gb-1mma"
+     "published": "2026-12-27T09:30:00Z",
+     "source": "numerama",
+     "title": "Le patron de Mistral tacle Anthropic, Claude publie 222 notes de cryptographie d’un coup et des agents d’OpenAI se prennent pour des poètes ",
+     "url": "https://www.numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html"
     },
     {
      "kind": "news",
@@ -278,6 +413,15 @@
      "url": "https://mistral.ai/pricing/"
     },
     {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-22T17:47:23Z",
+     "source": "numerama",
+     "title": "« La science de demain ne peut pas se construire à huis clos » : alors qu’Anthropic bride Claude, le français Mistral veut mettre ses IA les",
+     "url": "https://www.numerama.com/sciences/2406709-la-science-de-demain-ne-peut-pas-se-construire-a-huis-clos-alors-quanthropic-bride-claude-le-francais-mistral-veut-mettre-ses-ia-les-plus-avancees-entre-les-mains-de-tous-les.html"
+    },
+    {
      "kind": "community",
      "lang": "en",
      "points": 1525,
@@ -285,15 +429,6 @@
      "source": "hn-top",
      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
      "url": "https://mistral.ai/news/mistral-discovery/"
-    },
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-21T16:03:01Z",
-     "source": "producthunt-ai",
-     "title": "Mistral 5",
-     "url": "https://www.producthunt.com/products/mistral-7b"
     }
    ],
    "sources_n": 4,
@@ -319,56 +454,143 @@
     "th",
     "ar"
    ],
-   "angle": "Agent Control in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "angle": "The Open-Source argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
    "feedback": null,
    "hook": {
-    "en": "Agent Control in plain words. One idea, one example.",
-    "vi": "Agent Control nói đơn giản: một ý, một ví dụ."
+    "en": "Everyone is arguing about Open-Source. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Open-Source. Đây là bài thử để phân xử."
    },
-   "id": "t-465a59d1",
-   "keyword": "agent control",
+   "id": "t-7e589b0c",
+   "keyword": "open-source",
    "keywords_secondary": [
-    "agent control plane",
-    "agent control protocol",
-    "agent control specification",
-    "agent control standard",
-    "agent control tower",
-    "agent control plane github"
+    "open-source ai",
+    "open-source ai models",
+    "open-source ai github",
+    "open-source ai leadership act",
+    "open-source ai video generator github",
+    "open-source ai assistant github"
    ],
-   "newest": "2026-12-23T06:40:37Z",
+   "newest": "2026-12-23T19:17:45Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "default",
+   "pattern": "debate",
    "priority_langs": [
     "en",
     "vi"
    ],
-   "score": 71,
+   "score": 74,
    "scores": {
-    "breadth": 1,
+    "breadth": 2,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 8,
-    "fit": 0.8,
-    "heat": 0.4,
+    "fit": 0.6,
+    "heat": 0.51,
     "recent_24h": 0,
-    "score": 71,
+    "score": 74,
     "trending_in": []
    },
    "signals": [
     {
      "kind": "community",
      "lang": "en",
-     "points": 125,
-     "published": "2026-12-23T06:40:37Z",
+     "points": 1975,
+     "published": "2026-12-23T19:17:45Z",
      "source": "hn-top",
-     "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
-     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+     "title": "Open-source AI backers are organizing for a Washington fight",
+     "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-23T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+     "url": "https://arxiv.org/abs/2612.35593"
     }
    ],
-   "sources_n": 1,
+   "sources_n": 2,
    "status": "new",
-   "title": "Agent Control in plain words, with a worked example",
-   "video": "long"
+   "title": "Open-Source explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Anthropic Engineer argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Anthropic Engineer. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Anthropic Engineer. Đây là bài thử để phân xử."
+   },
+   "id": "t-c2789e9b",
+   "keyword": "anthropic engineer",
+   "keywords_secondary": [
+    "anthropic engineering blog",
+    "anthropic engineering",
+    "anthropic engineer michael graczyk",
+    "anthropic engineer salary",
+    "anthropic engineer quits",
+    "anthropic engineering jobs"
+   ],
+   "newest": "2026-12-28T00:07:54Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 73,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.76,
+    "recent_24h": 2,
+    "score": 73,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 152,
+     "published": "2026-12-28T00:07:54Z",
+     "source": "hn-algolia",
+     "title": "Anthropic engineer argues Claude should have conditional lethal authority",
+     "url": "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 325,
+     "published": "2026-12-27T23:05:55Z",
+     "source": "hn-top",
+     "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+     "url": "https://twitter.com/nicodalporto/status/2137242152950452287"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Anthropic Engineer explained: the two sides and a test you can run",
+   "video": "short"
   },
   {
    "all_langs": [
@@ -401,10 +623,10 @@
     "agentic definition",
     "agentic ai definition",
     "agentic ai vs generative ai",
-    "agenticks",
+    "agentic commerce",
     "agentic workflows"
    ],
-   "newest": "2026-12-26T08:19:03Z",
+   "newest": "2026-12-28T02:43:03Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "release",
    "priority_langs": [
@@ -412,19 +634,28 @@
     "en",
     "vi"
    ],
-   "score": 71,
+   "score": 72,
    "scores": {
     "breadth": 9,
     "competition": 0.7,
     "covered_by_us": false,
     "demand_suggestions": 8,
-    "fit": 1.0,
-    "heat": 0.35,
-    "recent_24h": 0,
-    "score": 71,
+    "fit": 0.9,
+    "heat": 0.45,
+    "recent_24h": 1,
+    "score": 72,
     "trending_in": []
    },
    "signals": [
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-28T02:43:03Z",
+     "source": "unite-ai",
+     "title": "South Korea’s PIPC Issues Privacy Guidance for Agentic AI",
+     "url": "https://www.unite.ai/south-koreas-pipc-issues-privacy-guidance-for-agentic-ai/"
+    },
     {
      "kind": "media",
      "lang": "en",
@@ -433,15 +664,6 @@
      "source": "unite-ai",
      "title": "Ant Group Releases Ling-3.3-flash for Multimodal Agentic Workflows",
      "url": "https://www.unite.ai/ant-group-releases-ling-3-3-flash-for-multimodal-agentic-workflows/"
-    },
-    {
-     "kind": "news",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-12-26T02:34:14Z",
-     "source": "google-dev",
-     "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
-     "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
     },
     {
      "kind": "research",
@@ -503,23 +725,23 @@
     "th",
     "ar"
    ],
-   "angle": "Openai Halts in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "angle": "Agent Control in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
    "feedback": null,
    "hook": {
-    "en": "Openai Halts in plain words. One idea, one example.",
-    "vi": "Openai Halts nói đơn giản: một ý, một ví dụ."
+    "en": "Agent Control in plain words. One idea, one example.",
+    "vi": "Agent Control nói đơn giản: một ý, một ví dụ."
    },
-   "id": "t-beccfebf",
-   "keyword": "openai halts",
+   "id": "t-465a59d1",
+   "keyword": "agent control",
    "keywords_secondary": [
-    "openai halts frontier model training",
-    "openai halts training",
-    "openai halts release",
-    "openai halts model",
-    "openai halts new model",
-    "openai halts ai training"
+    "agent control plane",
+    "agent control protocol",
+    "agent control standard",
+    "agent control specification",
+    "agent control tower",
+    "agent control plane github"
    ],
-   "newest": "2026-12-21T01:45:19Z",
+   "newest": "2026-12-23T06:40:37Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
    "pattern": "default",
    "priority_langs": [
@@ -542,146 +764,17 @@
     {
      "kind": "community",
      "lang": "en",
-     "points": 150,
-     "published": "2026-12-21T01:45:19Z",
+     "points": 125,
+     "published": "2026-12-23T06:40:37Z",
      "source": "hn-top",
-     "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-     "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+     "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
     }
    ],
    "sources_n": 1,
    "status": "new",
-   "title": "Openai Halts in plain words, with a worked example",
+   "title": "Agent Control in plain words, with a worked example",
    "video": "long"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "Run Caveman in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
-   "feedback": null,
-   "hook": {
-    "en": "This free tool does in 10 minutes what takes an hour.",
-    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
-   },
-   "id": "t-31fc2df2",
-   "keyword": "caveman",
-   "keywords_secondary": [],
-   "newest": "2026-04-04T10:03:00Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "repo",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 67,
-   "scores": {
-    "breadth": 1,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 0,
-    "fit": 0.95,
-    "heat": 0.4,
-    "recent_24h": 0,
-    "score": 67,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "repo",
-     "lang": "en",
-     "points": 0,
-     "published": "2026-04-04T10:03:00Z",
-     "source": "github",
-     "title": "caveman agents models coding local",
-     "url": "https://github.com/JuliusBrussee/caveman"
-    }
-   ],
-   "sources_n": 1,
-   "status": "new",
-   "title": "Caveman: a 10-minute hands-on, and when not to use it",
-   "video": "short"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "The Developer Backlash argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
-   "feedback": null,
-   "hook": {
-    "en": "Everyone is arguing about Developer Backlash. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Developer Backlash. Đây là bài thử để phân xử."
-   },
-   "id": "t-52ce2466",
-   "keyword": "developer backlash",
-   "keywords_secondary": [
-    "highguard developer backlash reaction",
-    "big walk developer backlash",
-    "how to set differential backlash",
-    "github record"
-   ],
-   "newest": "2026-12-21T00:50:08Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 67,
-   "scores": {
-    "breadth": 1,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 3,
-    "fit": 0.8,
-    "heat": 0.44,
-    "recent_24h": 0,
-    "score": 67,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 425,
-     "published": "2026-12-21T00:50:08Z",
-     "source": "hn-top",
-     "title": "Anthropic's developer backlash has officially broken a GitHub record",
-     "url": "https://twitter.com/hanoverr56/status/2134663585133412667"
-    }
-   ],
-   "sources_n": 1,
-   "status": "new",
-   "title": "Developer Backlash explained: the two sides and a test you can run",
-   "video": "short"
   },
   {
    "all_langs": [
@@ -731,7 +824,7 @@
     "covered_by_us": false,
     "demand_suggestions": 8,
     "fit": 0.7,
-    "heat": 0.3,
+    "heat": 0.29,
     "recent_24h": 0,
     "score": 67,
     "trending_in": []
@@ -864,7 +957,7 @@
     "covered_by_us": false,
     "demand_suggestions": 0,
     "fit": 0.95,
-    "heat": 0.34,
+    "heat": 0.36,
     "recent_24h": 0,
     "score": 66,
     "trending_in": []
@@ -965,25 +1058,18 @@
     "th",
     "ar"
    ],
-   "angle": "Creative Coding in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "angle": "Run Dsh Our Free Model in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
    "feedback": null,
    "hook": {
-    "en": "Creative Coding in plain words. One idea, one example.",
-    "vi": "Creative Coding nói đơn giản: một ý, một ví dụ."
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
    },
-   "id": "t-0616495a",
-   "keyword": "creative coding",
-   "keywords_secondary": [
-    "creative coding jobs",
-    "creative coding projects",
-    "creative coding club",
-    "creative coding websites",
-    "creative coding examples",
-    "creative coding artists"
-   ],
-   "newest": "2026-12-27T03:57:34Z",
+   "id": "t-18a09be7",
+   "keyword": "dsh our free model",
+   "keywords_secondary": [],
+   "newest": "2026-09-24T16:17:19Z",
    "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "default",
+   "pattern": "repo",
    "priority_langs": [
     "en",
     "vi"
@@ -993,96 +1079,27 @@
     "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.35,
-    "heat": 0.6,
-    "recent_24h": 1,
-    "score": 65,
-    "trending_in": []
-   },
-   "signals": [
-    {
-     "kind": "community",
-     "lang": "en",
-     "points": 100,
-     "published": "2026-12-27T03:57:34Z",
-     "source": "hn-algolia",
-     "title": "Dither is a programming language for creative coding",
-     "url": "https://dither-lang.netlify.app/"
-    }
-   ],
-   "sources_n": 1,
-   "status": "new",
-   "title": "Creative Coding in plain words, with a worked example",
-   "video": "long"
-  },
-  {
-   "all_langs": [
-    "en",
-    "vi",
-    "pt",
-    "de",
-    "fr",
-    "es",
-    "id",
-    "hi",
-    "ja",
-    "ko",
-    "it",
-    "ru",
-    "tr",
-    "th",
-    "ar"
-   ],
-   "angle": "The Anthropic Employee argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
-   "feedback": null,
-   "hook": {
-    "en": "Everyone is arguing about Anthropic Employee. Here is the test that settles it.",
-    "vi": "Ai cũng đang tranh luận về Anthropic Employee. Đây là bài thử để phân xử."
-   },
-   "id": "t-271e9054",
-   "keyword": "anthropic employee",
-   "keywords_secondary": [
-    "anthropic employee count",
-    "anthropic employees",
-    "anthropic employee quits",
-    "anthropic employees millionaires",
-    "anthropic employee salary",
-    "anthropic employee benefits"
-   ],
-   "newest": "2026-12-25T19:58:31Z",
-   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
-   "pattern": "debate",
-   "priority_langs": [
-    "en",
-    "vi"
-   ],
-   "score": 65,
-   "scores": {
-    "breadth": 1,
-    "competition": 0.0,
-    "covered_by_us": false,
-    "demand_suggestions": 8,
-    "fit": 0.45,
-    "heat": 0.53,
+    "demand_suggestions": 0,
+    "fit": 0.9,
+    "heat": 0.37,
     "recent_24h": 0,
     "score": 65,
     "trending_in": []
    },
    "signals": [
     {
-     "kind": "community",
+     "kind": "repo",
      "lang": "en",
-     "points": 350,
-     "published": "2026-12-25T19:58:31Z",
-     "source": "hn-top",
-     "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-     "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+     "points": 0,
+     "published": "2026-09-24T16:17:19Z",
+     "source": "github",
+     "title": "dsh our free model agents models media local",
+     "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
     }
    ],
    "sources_n": 1,
    "status": "new",
-   "title": "Anthropic Employee explained: the two sides and a test you can run",
+   "title": "Dsh Our Free Model: a 10-minute hands-on, and when not to use it",
    "video": "short"
   },
   {
@@ -1126,16 +1143,16 @@
     "en",
     "vi"
    ],
-   "score": 65,
+   "score": 64,
    "scores": {
     "breadth": 2,
     "competition": 0.12,
     "covered_by_us": false,
     "demand_suggestions": 6,
     "fit": 0.45,
-    "heat": 0.5,
+    "heat": 0.49,
     "recent_24h": 0,
-    "score": 65,
+    "score": 64,
     "trending_in": []
    },
    "signals": [
@@ -1201,16 +1218,16 @@
     "en",
     "vi"
    ],
-   "score": 64,
+   "score": 63,
    "scores": {
     "breadth": 1,
     "competition": 0.0,
     "covered_by_us": false,
     "demand_suggestions": 3,
     "fit": 0.7,
-    "heat": 0.44,
+    "heat": 0.39,
     "recent_24h": 0,
-    "score": 64,
+    "score": 63,
     "trending_in": []
    },
    "signals": [
@@ -1232,16 +1249,12 @@
  ],
  "limits": "Scores are heuristics from public titles/counts; competition and demand are proxies, not search volumes.",
  "schema": 1,
- "signals": 414,
+ "signals": 381,
  "sources": {
   "failed": [
    {
     "error": "robots.txt disallows or unreadable",
     "id": "towards-ds"
-   },
-   {
-    "error": "robots.txt disallows or unreadable",
-    "id": "marktechpost"
    },
    {
     "error": "HTTP 429",
@@ -1255,7 +1268,7 @@
   "health": [
    {
     "id": "news-crawl",
-    "items": 687,
+    "items": 606,
     "kind": "internal",
     "ok": true
    },
@@ -1267,7 +1280,7 @@
    },
    {
     "id": "zapier-blog",
-    "items": 16,
+    "items": 12,
     "kind": "rss",
     "ok": true
    },
@@ -1315,11 +1328,10 @@
     "ok": true
    },
    {
-    "error": "robots.txt disallows or unreadable",
     "id": "marktechpost",
-    "items": 0,
+    "items": 10,
     "kind": "rss",
-    "ok": false
+    "ok": true
    },
    {
     "error": "HTTP 429",
@@ -1336,7 +1348,7 @@
    },
    {
     "id": "zdnet-ai",
-    "items": 24,
+    "items": 17,
     "kind": "rss",
     "ok": true
    },
@@ -1355,7 +1367,7 @@
    },
    {
     "id": "anthropic-sitemap",
-    "items": 20,
+    "items": 19,
     "kind": "sitemap",
     "ok": true
    },
@@ -1367,14 +1379,14 @@
    },
    {
     "id": "hn-algolia",
-    "items": 52,
+    "items": 61,
     "kind": "api",
     "ok": true,
     "ok_queries": 8,
     "queries": 8
    }
   ],
-  "ok": 15,
+  "ok": 16,
   "total": 19
  }
 }
