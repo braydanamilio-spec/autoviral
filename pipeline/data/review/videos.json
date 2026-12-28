@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:57:48Z",
+ "updated": "2026-12-28T01:07:27Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30757,7 +30757,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-28T00:36:15Z"
+   "updated": "2026-12-28T00:36:15Z",
+   "qc": {
+    "draft": {
+     "total": 59.1,
+     "visual": 20.93,
+     "pacing": 5.89,
+     "run_id": "52196074327",
+     "updated": "2026-12-28T01:07:27Z"
+    }
+   }
   },
   {
    "id": "ai-meeting-notes.es",
