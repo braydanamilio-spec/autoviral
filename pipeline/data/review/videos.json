@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T02:17:41Z",
+ "updated": "2026-12-28T02:23:19Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30875,7 +30875,7 @@
     "fails": 1,
     "updated": "2026-12-28T01:08:02Z"
    },
-   "updated": "2026-12-28T01:08:02Z",
+   "updated": "2026-12-28T02:23:19Z",
    "qc": {
     "draft": {
      "total": 59.1,
@@ -30883,8 +30883,37 @@
      "pacing": 5.89,
      "run_id": "52196074327",
      "updated": "2026-12-28T01:07:27Z"
+    },
+    "post": {
+     "score": 94.3,
+     "pass": false,
+     "critical": 1,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.942,
+      "pacing": 0.489
+     }
     }
-   }
+   },
+   "run_id": 52204341955,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52204341955",
+   "voice_failed_at": "2026-12-28T02:23:19Z",
+   "fixes": [
+    "CRITICAL: pacing: picture static 6.0 s (> 5 s) at t=[179.1]",
+    "[visual] 3/36 scenes are mostly empty cards (t=[46.5, 168.4, 182.4] s): fill the card (bigger type, add a diagram/number/example) or merge scenes",
+    "[visual] text smaller than 20 px at t=[118.5] s",
+    "[pacing] still > 3.5 s at t=[(179.1, 6.0)] (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)",
+    "[visual] repeated scene (same picture) at [(145.25, 269.0)] s: change the visual or merge"
+   ]
   },
   {
    "id": "ai-meeting-notes.es",
