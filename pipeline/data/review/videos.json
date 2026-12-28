@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:46:44Z",
+ "updated": "2026-12-28T00:47:04Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30742,6 +30742,33 @@
     "alert": false
    },
    "updated": "2026-12-28T00:41:39Z"
+  },
+  {
+   "id": "ai-meeting-notes.id",
+   "slug": "ai-meeting-notes",
+   "lang": "id",
+   "kind": "long",
+   "title": "Catatan rapat AI: tanya, prompt, cek, bagikan",
+   "stage": "draft_silent",
+   "script_sha": "e6862c386c7b90b4",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52197397822,
+    "since": "2026-12-28T00:47:04Z",
+    "sig": "822e850fb2955661",
+    "sig_parts": {
+     "script": "e6862c386c7b90b4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "e6862c386c7b90b4",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T00:47:04Z"
   }
  ]
 }
