@@ -2,6 +2,86 @@
  "clusters": [
   {
    "domains": [
+    "kotaku.com"
+   ],
+   "first_published": "2026-12-28T01:04:18Z",
+   "id": "s-73b3b05399",
+   "items": [
+    "1b4bc9d0d35b"
+   ],
+   "last_seen": "2026-12-28T01:33:05Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+   "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+  },
+  {
+   "domains": [
+    "echo.ls"
+   ],
+   "first_published": "2026-12-28T00:21:13Z",
+   "id": "s-c32f2225fc",
+   "items": [
+    "a2bb1e4cdd93"
+   ],
+   "last_seen": "2026-12-28T01:33:05Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Running neural nets in Super Mario Bros. via arbitrary code execution",
+   "url": "https://echo.ls/smb1-ace/"
+  },
+  {
+   "domains": [
+    "royalsociety.org"
+   ],
+   "first_published": "2026-12-28T00:19:36Z",
+   "id": "s-3ad82c17e8",
+   "items": [
+    "f8cf88cab888"
+   ],
+   "last_seen": "2026-12-28T01:33:05Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "AI in 2050: Three obsessions and a utopia",
+   "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-27T22:15:00Z",
+   "id": "s-d8e8d9067c",
+   "items": [
+    "94950c217264"
+   ],
+   "last_seen": "2026-12-28T01:33:05Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+   "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+  },
+  {
+   "domains": [
     "techcrunch.com"
    ],
    "first_published": "2026-12-27T19:32:22Z",
@@ -10193,6 +10273,45 @@
   },
   {
    "domains": [
+    "amazon.com",
+    "github.com",
+    "numerama.com",
+    "producthunt.com",
+    "simonwillison.net"
+   ],
+   "first_published": "2026-12-21T19:39:42Z",
+   "id": "s-7f261ffd79",
+   "items": [
+    "ca4f708f5602",
+    "bc3c26364370",
+    "b447a4892383",
+    "592cdb48ef9c",
+    "2dd537aedd82",
+    "22adb95a2b3b"
+   ],
+   "last_seen": "2026-12-22T11:22:04Z",
+   "orgs": [
+    "aws",
+    "github",
+    "hackernews",
+    "numerama",
+    "producthunt",
+    "simonwillison"
+   ],
+   "size": 6,
+   "sources": [
+    "aws-ml",
+    "github-changelog",
+    "hn-top",
+    "numerama",
+    "producthunt-ai",
+    "simonw"
+   ],
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+  },
+  {
+   "domains": [
     "github.com"
    ],
    "first_published": "2026-12-21T19:35:06Z",
@@ -12701,429 +12820,6 @@
    ],
    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
-  },
-  {
-   "domains": [
-    "cnbc.com"
-   ],
-   "first_published": "2026-12-21T01:30:52Z",
-   "id": "s-5839646788",
-   "items": [
-    "a9a3429560cd"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-21T01:00:00Z",
-   "id": "s-b5bc40303c",
-   "items": [
-    "6d3508b38f68"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-   "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/"
-  },
-  {
-   "domains": [
-    "twitter.com"
-   ],
-   "first_published": "2026-12-21T00:50:08Z",
-   "id": "s-708d1046f0",
-   "items": [
-    "5c288760f231"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic's developer backlash has officially broken a GitHub record",
-   "url": "https://twitter.com/hanoverr56/status/2134663585133412667"
-  },
-  {
-   "domains": [
-    "danclark.org"
-   ],
-   "first_published": "2026-12-21T00:41:17Z",
-   "id": "s-eac6358bcb",
-   "items": [
-    "99e4a5e16749"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-   "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-f8c8fe5a51",
-   "items": [
-    "f32a0f8ca461"
-   ],
-   "last_seen": "2026-12-22T04:05:10Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "GPT-Live 1.2 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/gpt-live-1-2-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-996a2b0ffa",
-   "items": [
-    "86ae11b19cf7"
-   ],
-   "last_seen": "2026-12-21T23:29:58Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-   "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-8ec5d0a608",
-   "items": [
-    "252cc9575897"
-   ],
-   "last_seen": "2026-12-21T23:29:58Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Vercel Schedules SDK is now available in Python",
-   "url": "https://vercel.com/changelog/vercel-schedules-sdk-is-now-available-in-python"
-  },
-  {
-   "domains": [
-    "amazon.com",
-    "github.com",
-    "numerama.com",
-    "producthunt.com",
-    "simonwillison.net",
-    "vercel.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-7f261ffd79",
-   "items": [
-    "9ad6427fbde9",
-    "ca4f708f5602",
-    "bc3c26364370",
-    "b447a4892383",
-    "592cdb48ef9c",
-    "2dd537aedd82",
-    "22adb95a2b3b"
-   ],
-   "last_seen": "2026-12-22T11:22:04Z",
-   "orgs": [
-    "aws",
-    "github",
-    "hackernews",
-    "numerama",
-    "producthunt",
-    "simonwillison",
-    "vercel"
-   ],
-   "size": 7,
-   "sources": [
-    "aws-ml",
-    "github-changelog",
-    "hn-top",
-    "numerama",
-    "producthunt-ai",
-    "simonw",
-    "vercel"
-   ],
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-7465495a2f",
-   "items": [
-    "6d2de636e3e7"
-   ],
-   "last_seen": "2026-12-21T23:29:58Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Deepgram now available on AI Gateway",
-   "url": "https://vercel.com/changelog/deepgram-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-732d9a85c4",
-   "items": [
-    "f42c89c3942f"
-   ],
-   "last_seen": "2026-12-21T23:29:58Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "SubQ Savant 1.5 now available on AI Gateway",
-   "url": "https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-3ee6c37c52",
-   "items": [
-    "a2302b204b41"
-   ],
-   "last_seen": "2026-12-21T23:29:58Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Chat SDK now supports OpenTelemetry",
-   "url": "https://vercel.com/changelog/chat-sdk-opentelemetry"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-21T00:00:00Z",
-   "id": "s-1c9692f315",
-   "items": [
-    "fe1542c0eea3"
-   ],
-   "last_seen": "2026-12-22T04:05:10Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
-  },
-  {
-   "domains": [
-    "verne.sh"
-   ],
-   "first_published": "2026-12-20T23:50:36Z",
-   "id": "s-35e85e6448",
-   "items": [
-    "e8629e1da471"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Goodbye, Anthropic",
-   "url": "https://verne.sh/goodbye-anthropic/"
-  },
-  {
-   "domains": [
-    "peoplemakethings.com"
-   ],
-   "first_published": "2026-12-20T23:28:01Z",
-   "id": "s-35a737dd17",
-   "items": [
-    "5f0848992dd4"
-   ],
-   "last_seen": "2026-12-21T00:38:51Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "A $0.60 open Nvidia model beat every paid API at who spoke when",
-   "url": "https://peoplemakethings.com/diarize"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-20T23:08:44Z",
-   "id": "s-f0f4ec1f2f",
-   "items": [
-    "c02406c70f34"
-   ],
-   "last_seen": "2026-12-23T10:45:49Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Browser use Permission Layer for agents",
-   "url": "https://www.producthunt.com/products/browser-use-permission-layer-for-agents"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-20T23:00:07Z",
-   "id": "s-1cdcc8fd3a",
-   "items": [
-    "c37f589de27f"
-   ],
-   "last_seen": "2026-12-21T00:38:51Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Unexpected goal drift during use of an internal model",
-   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
-  },
-  {
-   "domains": [
-    "ampixa.com"
-   ],
-   "first_published": "2026-12-20T22:49:13Z",
-   "id": "s-092a389c71",
-   "items": [
-    "efc622f21f70"
-   ],
-   "last_seen": "2026-12-22T18:11:01Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "26,435 numbers: how small a neural TTS can get",
-   "url": "https://ampixa.com/blog/26-435-numbers-how-small-a-neural-voice-can-get/"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-20T22:37:03Z",
-   "id": "s-0701b63655",
-   "items": [
-    "93a723e0e3d4"
-   ],
-   "last_seen": "2026-12-21T00:38:51Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mixture-of-Loops Transformer",
-   "url": "https://arxiv.org/abs/2611.34923"
-  },
-  {
-   "domains": [
-    "theconversation.com"
-   ],
-   "first_published": "2026-12-20T22:35:00Z",
-   "id": "s-6f1e8c2eee",
-   "items": [
-    "c07fe5650443"
-   ],
-   "last_seen": "2026-12-21T00:38:51Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "'Strict liability': The legal standard states are using to try to rein in AI",
-   "url": "https://theconversation.com/strict-liability-the-legal-standard-several-states-are-using-to-try-to-rein-in-ai-299348"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-20T21:48:42Z",
-   "id": "s-bb3ff95e94",
-   "items": [
-    "d82b0a8d5635"
-   ],
-   "last_seen": "2026-12-21T00:38:51Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "‘Dune’ director says ‘there’s no AI in the film’",
-   "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
   }
  ]
 }
