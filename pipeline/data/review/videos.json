@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T02:09:52Z",
+ "updated": "2026-12-28T02:10:37Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30580,7 +30580,7 @@
     "fails": 1,
     "updated": "2026-12-28T00:35:36Z"
    },
-   "updated": "2026-12-28T02:09:52Z",
+   "updated": "2026-12-28T02:10:37Z",
    "qc": {
     "draft": {
      "total": 59.9,
@@ -30612,7 +30612,17 @@
    "run_id": 52204310027,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52204310027",
    "voiced_sha": "fb5e5ca01e897c3a",
-   "voiced_at": "2026-12-28T02:09:52Z"
+   "voiced_at": "2026-12-28T02:09:52Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-meeting-notes.vi",
+    "url": "/vi/guides/ghi-chu-hop-bang-ai-hoi-nhac-kiem/",
+    "words": 2411,
+    "links_ok": 2,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-28T02:10:37Z"
+   }
   },
   {
    "id": "ai-meeting-notes.en",

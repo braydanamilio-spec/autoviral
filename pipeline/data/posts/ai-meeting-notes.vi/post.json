@@ -1,0 +1,85 @@
+{
+ "id": "ai-meeting-notes.vi",
+ "slug": "ai-meeting-notes",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-28T02:10:37Z",
+ "social": {},
+ "url_slug": "ghi-chu-hop-bang-ai-hoi-nhac-kiem",
+ "article_id": "video-ai-meeting-notes",
+ "post_url": "/vi/guides/ghi-chu-hop-bang-ai-hoi-nhac-kiem/",
+ "run_id": 52204310027,
+ "qc": {
+  "post": {
+   "score": 95.4,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2411,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-28",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://www.rcfp.org/introduction-to-reporters-recording-guide/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-28",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://ai.georgia.gov/guidance/guidance-state-organizations",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-28",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "title": "Prompting best practices - Claude Platform Docs",
+   "verified": "2026-12-28"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-28"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-28T02:10:37Z",
+   "state": "draft_post",
+   "note": "built from run 52204310027"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-28T02:10:37Z"
+}
