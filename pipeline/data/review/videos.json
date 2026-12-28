@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T01:08:02Z",
+ "updated": "2026-12-28T01:08:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30854,6 +30854,33 @@
     "alert": false
    },
    "updated": "2026-12-28T00:57:48Z"
+  },
+  {
+   "id": "ai-meeting-notes.ja",
+   "slug": "ai-meeting-notes",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AI議事録：断る、頼む、確認する、共有する",
+   "stage": "draft_silent",
+   "script_sha": "56da36d343841a1a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52199968673,
+    "since": "2026-12-28T01:08:21Z",
+    "sig": "0e3d4cf8fb649ec5",
+    "sig_parts": {
+     "script": "56da36d343841a1a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "56da36d343841a1a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T01:08:21Z"
   }
  ]
 }
