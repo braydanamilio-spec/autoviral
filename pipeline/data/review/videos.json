@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T02:10:37Z",
+ "updated": "2026-12-28T02:17:41Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30729,7 +30729,7 @@
     "updated": "2026-12-28T01:56:03Z",
     "stored": true
    },
-   "updated": "2026-12-28T01:56:03Z",
+   "updated": "2026-12-28T02:17:41Z",
    "qc": {
     "draft": {
      "total": 64.4,
@@ -30762,7 +30762,17 @@
    "voiced_at": "2026-12-28T01:56:03Z",
    "run_id": "52200654448",
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52200654448",
-   "artifact": "long-ai-meeting-notes-pt-BR"
+   "artifact": "long-ai-meeting-notes-pt-BR",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/ai-meeting-notes.pt-BR",
+    "url": "/pt/guides/ata-com-ia-peca-licenca-escreva-confira-compartilhe/",
+    "words": 2003,
+    "links_ok": 2,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-28T02:17:41Z"
+   }
   },
   {
    "id": "ai-meeting-notes.de",
