@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:03:32Z",
+ "updated": "2026-12-28T00:03:42Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30444,6 +30444,33 @@
      "updated": "2026-12-27T01:50:10Z"
     }
    }
+  },
+  {
+   "id": "ai-meeting-notes.vi",
+   "slug": "ai-meeting-notes",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Ghi chú họp bằng AI: hỏi, nhắc, kiểm, chia sẻ",
+   "stage": "draft_silent",
+   "script_sha": "fb5e5ca01e897c3a",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52192105935,
+    "since": "2026-12-28T00:03:42Z",
+    "sig": "1ce2c93c5a8b4246",
+    "sig_parts": {
+     "script": "fb5e5ca01e897c3a",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "fb5e5ca01e897c3a",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T00:03:42Z"
   }
  ]
 }
