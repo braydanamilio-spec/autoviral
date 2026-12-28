@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T01:56:03Z",
+ "updated": "2026-12-28T02:09:52Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30555,7 +30555,7 @@
    "lang": "vi",
    "kind": "long",
    "title": "Ghi chú họp bằng AI: hỏi, nhắc, kiểm, chia sẻ",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "fb5e5ca01e897c3a",
    "pipe": {
     "voiced": [],
@@ -30580,7 +30580,7 @@
     "fails": 1,
     "updated": "2026-12-28T00:35:36Z"
    },
-   "updated": "2026-12-28T00:35:36Z",
+   "updated": "2026-12-28T02:09:52Z",
    "qc": {
     "draft": {
      "total": 59.9,
@@ -30588,8 +30588,31 @@
      "pacing": 4.68,
      "run_id": "52192105935",
      "updated": "2026-12-28T00:30:21Z"
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.947,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.899,
+      "pacing": 0.824
+     }
     }
-   }
+   },
+   "run_id": 52204310027,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52204310027",
+   "voiced_sha": "fb5e5ca01e897c3a",
+   "voiced_at": "2026-12-28T02:09:52Z"
   },
   {
    "id": "ai-meeting-notes.en",
