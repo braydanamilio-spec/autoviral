@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:35:36Z",
+ "updated": "2026-12-28T00:35:54Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30582,6 +30582,33 @@
      "updated": "2026-12-28T00:25:25Z"
     }
    }
+  },
+  {
+   "id": "ai-meeting-notes.pt-BR",
+   "slug": "ai-meeting-notes",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "Ata com IA: peça licença, escreva, confira, compartilhe",
+   "stage": "draft_silent",
+   "script_sha": "cb215867f13b4762",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52196029892,
+    "since": "2026-12-28T00:35:54Z",
+    "sig": "64bf996e80da71a7",
+    "sig_parts": {
+     "script": "cb215867f13b4762",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "cb215867f13b4762",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T00:35:54Z"
   }
  ]
 }
