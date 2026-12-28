@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:36:15Z",
+ "updated": "2026-12-28T00:41:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30345,13 +30345,13 @@
    "lang": "id",
    "kind": "long",
    "title": "Meringkas PDF panjang dengan AI tanpa kehilangan fakta: kutipan, bagian, 3 pengecekan",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "487c351923be53d4",
    "pipe": {
     "voiced": [
      "2026-12-28T00:03:10Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52192040697,
     "since": "2026-12-28T00:03:10Z",
@@ -30367,12 +30367,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.4
+     "draft": 93.4,
+     "post": 95.4
     },
     "fails": 0,
-    "updated": "2026-12-27T02:08:50Z"
+    "updated": "2026-12-28T00:41:20Z",
+    "stored": true
    },
-   "updated": "2026-12-28T00:03:10Z",
+   "updated": "2026-12-28T00:41:20Z",
    "qc": {
     "draft": {
      "total": 64.4,
@@ -30380,8 +30382,32 @@
      "pacing": 7.77,
      "run_id": "52039011634",
      "updated": "2026-12-27T02:04:32Z"
+    },
+    "post": {
+     "score": 95.4,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.967,
+      "pacing": 0.824
+     }
     }
-   }
+   },
+   "voiced_sha": "487c351923be53d4",
+   "voiced_at": "2026-12-28T00:41:20Z",
+   "run_id": "52192040697",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52192040697",
+   "artifact": "long-ai-summarize-pdf-id"
   },
   {
    "id": "ai-summarize-pdf.hi",
