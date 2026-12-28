@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:57:38Z",
+ "updated": "2026-12-28T00:57:48Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30812,6 +30812,33 @@
     "alert": false
    },
    "updated": "2026-12-28T00:47:04Z"
+  },
+  {
+   "id": "ai-meeting-notes.hi",
+   "slug": "ai-meeting-notes",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI मीटिंग नोट्स: पूछें, प्रॉम्प्ट दें, जाँचें, बाँटें",
+   "stage": "draft_silent",
+   "script_sha": "84cd025501da9ff1",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52198680995,
+    "since": "2026-12-28T00:57:48Z",
+    "sig": "526cbefdf735845e",
+    "sig_parts": {
+     "script": "84cd025501da9ff1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "84cd025501da9ff1",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T00:57:48Z"
   }
  ]
 }
