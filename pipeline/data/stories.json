@@ -1,60 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 163.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 1.0,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 0.95,
-    "trust": 0.95
-   },
-   "first_published": "2026-12-21T06:00:00Z",
-   "fit_hits": [
-    "release",
-    "gpt",
-    "copilot",
-    "rag"
-   ],
-   "hn_points": 325,
-   "id": "s-161319e6b5",
-   "items": [
-    "d6710ca00568",
-    "2aaddcd1e42e",
-    "b1790347ae22",
-    "b61a718c77ba",
-    "d8c7cbbc5501",
-    "a6e3be880eff",
-    "7abec3070b38",
-    "4320f89bc564"
-   ],
-   "n_sources": 7,
-   "orgs": [
-    "github",
-    "hackernews",
-    "heise",
-    "numerama",
-    "openai",
-    "producthunt",
-    "techcrunch"
-   ],
-   "priority": "normal",
-   "score": 73,
-   "sources": [
-    "github-changelog",
-    "heise-ki",
-    "hn-top",
-    "numerama",
-    "openai-news",
-    "producthunt-ai",
-    "techcrunch-ai"
-   ],
-   "title": "GPT-Ada helps physicists make progress on decades-old problems",
-   "url": "https://openai.com/index/gpt-ada-physics"
-  },
-  {
-   "age_hours": 149.9,
+   "age_hours": 157.1,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -107,12 +54,62 @@
    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
   },
   {
-   "age_hours": 10.7,
+   "age_hours": 162.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 1.0,
+    "fit": 1.0,
+    "freshness": 0.0,
+    "hn": 0.95,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-21T13:56:21Z",
+   "fit_hits": [
+    "release",
+    "gpt",
+    "copilot",
+    "rag"
+   ],
+   "hn_points": 325,
+   "id": "s-161319e6b5",
+   "items": [
+    "2aaddcd1e42e",
+    "b1790347ae22",
+    "b61a718c77ba",
+    "d8c7cbbc5501",
+    "a6e3be880eff",
+    "7abec3070b38",
+    "4320f89bc564"
+   ],
+   "n_sources": 6,
+   "orgs": [
+    "github",
+    "hackernews",
+    "heise",
+    "numerama",
+    "producthunt",
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 71,
+   "sources": [
+    "github-changelog",
+    "heise-ki",
+    "hn-top",
+    "numerama",
+    "producthunt-ai",
+    "techcrunch-ai"
+   ],
+   "title": "GPT-Ada is now in private preview for GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+  },
+  {
+   "age_hours": 17.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.58,
+    "freshness": 0.42,
     "hn": 0.85,
     "trust": 0.93
    },
@@ -132,7 +129,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 56,
+   "score": 52,
    "sources": [
     "deepmind",
     "hn-top"
@@ -141,38 +138,69 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 0.5,
+   "age_hours": 6.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.65,
+    "freshness": 0.75,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-28T01:04:18Z",
+   "first_published": "2026-12-28T02:32:15Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 50,
-   "id": "s-73b3b05399",
+   "hn_points": 1200,
+   "id": "s-5837efec41",
    "items": [
-    "1b4bc9d0d35b"
+    "f66c60f2d17a"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 52,
+   "score": 51,
    "sources": [
     "hn-top"
    ],
-   "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
-   "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657"
   },
   {
-   "age_hours": 122.1,
+   "age_hours": 9.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.96,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-27T23:05:55Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 325,
+   "id": "s-594b78570a",
+   "items": [
+    "f82a3d093c0f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+   "url": "https://twitter.com/nicodalporto/status/2137242152950452287"
+  },
+  {
+   "age_hours": 129.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -208,7 +236,7 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 155.6,
+   "age_hours": 162.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -242,41 +270,69 @@
    "url": "https://openai.com/index/voyager"
   },
   {
-   "age_hours": 9.0,
+   "age_hours": 7.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
+    "fit": 0.33,
     "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.5
+    "hn": 0.65,
+    "trust": 0.6
    },
-   "first_published": "2026-12-27T16:35:00Z",
+   "first_published": "2026-12-28T01:04:18Z",
    "fit_hits": [
-    "claude",
-    "chatgpt",
-    "gpt",
-    "mistral"
+    "claude"
    ],
-   "hn_points": 0,
-   "id": "s-24ef436c9f",
+   "hn_points": 50,
+   "id": "s-73b3b05399",
    "items": [
-    "84568148d718"
+    "1b4bc9d0d35b"
    ],
    "n_sources": 1,
    "orgs": [
-    "numerama"
+    "hackernews"
    ],
    "priority": "normal",
-   "score": 42,
+   "score": 43,
    "sources": [
-    "numerama"
+    "hn-top"
    ],
-   "title": "Son coût est l’un des indicateurs les plus scrutés par les géants de l’IA : c’est quoi, l’inférence ?",
-   "url": "https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html"
+   "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+   "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
   },
   {
-   "age_hours": 149.7,
+   "age_hours": 9.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.58,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-27T22:55:25Z",
+   "fit_hits": [
+    "deepseek"
+   ],
+   "hn_points": 50,
+   "id": "s-d8942b5190",
+   "items": [
+    "bf92edb86742"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+   "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
+  },
+  {
+   "age_hours": 156.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -308,7 +364,7 @@
    "url": "https://commontraces.org/"
   },
   {
-   "age_hours": 123.5,
+   "age_hours": 130.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -340,7 +396,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 133.6,
+   "age_hours": 140.8,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -374,33 +430,38 @@
    "url": "https://openai.com/index/openai-safety-cases-update"
   },
   {
-   "age_hours": 6.1,
+   "age_hours": 16.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.75,
-    "hn": 0.85,
-    "trust": 0.6
+    "fit": 1.0,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.5
    },
-   "first_published": "2026-12-27T19:28:49Z",
-   "fit_hits": [],
-   "hn_points": 175,
-   "id": "s-308ef73869",
+   "first_published": "2026-12-27T16:35:00Z",
+   "fit_hits": [
+    "claude",
+    "chatgpt",
+    "gpt",
+    "mistral"
+   ],
+   "hn_points": 0,
+   "id": "s-24ef436c9f",
    "items": [
-    "94dd1c6037fe"
+    "84568148d718"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "numerama"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "hn-top"
+    "numerama"
    ],
-   "title": "AI debt insurance cost surges to record level",
-   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de"
+   "title": "Son coût est l’un des indicateurs les plus scrutés par les géants de l’IA : c’est quoi, l’inférence ?",
+   "url": "https://www.numerama.com/tech/2407275-son-cout-obsede-les-geants-de-lia-cest-quoi-linference.html"
   }
  ]
 }

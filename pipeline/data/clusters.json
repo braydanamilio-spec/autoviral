@@ -2,6 +2,66 @@
  "clusters": [
   {
    "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-28T06:49:33Z",
+   "id": "s-92d7c4c539",
+   "items": [
+    "e0d9878409d4"
+   ],
+   "last_seen": "2026-12-28T08:45:34Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Willow Notetaker for iOS",
+   "url": "https://www.producthunt.com/products/willow-voice"
+  },
+  {
+   "domains": [
+    "burke.dev"
+   ],
+   "first_published": "2026-12-28T03:57:44Z",
+   "id": "s-daa9afdc49",
+   "items": [
+    "a7b5a14db3f4"
+   ],
+   "last_seen": "2026-12-28T08:45:34Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Time for Anthropic to Build the Tower",
+   "url": "https://kevin.burke.dev/kevin/anthropic-should-build-the-tower/"
+  },
+  {
+   "domains": [
+    "twitter.com"
+   ],
+   "first_published": "2026-12-28T02:32:15Z",
+   "id": "s-5837efec41",
+   "items": [
+    "f66c60f2d17a"
+   ],
+   "last_seen": "2026-12-28T08:45:34Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+  },
+  {
+   "domains": [
     "kotaku.com"
    ],
    "first_published": "2026-12-28T01:04:18Z",
@@ -59,6 +119,46 @@
    ],
    "title": "AI in 2050: Three obsessions and a utopia",
    "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/"
+  },
+  {
+   "domains": [
+    "twitter.com"
+   ],
+   "first_published": "2026-12-27T23:05:55Z",
+   "id": "s-594b78570a",
+   "items": [
+    "f82a3d093c0f"
+   ],
+   "last_seen": "2026-12-28T08:45:34Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+   "url": "https://twitter.com/nicodalporto/status/2137242152950452287"
+  },
+  {
+   "domains": [
+    "runtimenotes.com"
+   ],
+   "first_published": "2026-12-27T22:55:25Z",
+   "id": "s-d8942b5190",
+   "items": [
+    "bf92edb86742"
+   ],
+   "last_seen": "2026-12-28T08:45:34Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+   "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
   },
   {
    "domains": [
@@ -8525,6 +8625,26 @@
   },
   {
    "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-22T09:28:53Z",
+   "id": "s-4c165625f4",
+   "items": [
+    "edd7afe3decd"
+   ],
+   "last_seen": "2026-12-28T08:45:34Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Conjuro",
+   "url": "https://www.producthunt.com/products/conjuro"
+  },
+  {
+   "domains": [
     "ianbarber.blog"
    ],
    "first_published": "2026-12-22T09:04:40Z",
@@ -11319,6 +11439,47 @@
   },
   {
    "domains": [
+    "github.com",
+    "heise.de",
+    "numerama.com",
+    "openai.com",
+    "producthunt.com",
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-21T13:56:21Z",
+   "id": "s-161319e6b5",
+   "items": [
+    "2aaddcd1e42e",
+    "b1790347ae22",
+    "b61a718c77ba",
+    "d8c7cbbc5501",
+    "a6e3be880eff",
+    "7abec3070b38",
+    "4320f89bc564"
+   ],
+   "last_seen": "2026-12-22T18:11:01Z",
+   "orgs": [
+    "github",
+    "hackernews",
+    "heise",
+    "numerama",
+    "producthunt",
+    "techcrunch"
+   ],
+   "size": 7,
+   "sources": [
+    "github-changelog",
+    "heise-ki",
+    "hn-top",
+    "numerama",
+    "producthunt-ai",
+    "techcrunch-ai"
+   ],
+   "title": "GPT-Ada is now in private preview for GitHub Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+  },
+  {
+   "domains": [
     "tecnoblog.net"
    ],
    "first_published": "2026-12-21T13:23:09Z",
@@ -11516,1310 +11677,6 @@
    ],
    "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
    "url": "https://twitter.com/arthurmensch/status/2134902728568774739"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-21T07:15:09Z",
-   "id": "s-d3d6dc7777",
-   "items": [
-    "5d486f0c6723"
-   ],
-   "last_seen": "2026-12-22T11:22:04Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Pointy",
-   "url": "https://www.producthunt.com/products/pointy-3"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-21T07:00:00Z",
-   "id": "s-045b9ccb38",
-   "items": [
-    "c19cb059a68d"
-   ],
-   "last_seen": "2026-12-21T16:47:15Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise-Angebot: c’t-Webinar: Copilot kann mehr als chatten – Microsofts KI ausreizen",
-   "url": "https://www.heise.de/news/c-t-Webinar-Copilot-kann-mehr-als-chatten-Microsofts-KI-ausreizen-11560919.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "github.com",
-    "heise.de",
-    "numerama.com",
-    "openai.com",
-    "producthunt.com",
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-21T06:00:00Z",
-   "id": "s-161319e6b5",
-   "items": [
-    "d6710ca00568",
-    "2aaddcd1e42e",
-    "b1790347ae22",
-    "b61a718c77ba",
-    "d8c7cbbc5501",
-    "a6e3be880eff",
-    "7abec3070b38",
-    "4320f89bc564"
-   ],
-   "last_seen": "2026-12-22T18:11:01Z",
-   "orgs": [
-    "github",
-    "hackernews",
-    "heise",
-    "numerama",
-    "openai",
-    "producthunt",
-    "techcrunch"
-   ],
-   "size": 8,
-   "sources": [
-    "github-changelog",
-    "heise-ki",
-    "hn-top",
-    "numerama",
-    "openai-news",
-    "producthunt-ai",
-    "techcrunch-ai"
-   ],
-   "title": "GPT-Ada helps physicists make progress on decades-old problems",
-   "url": "https://openai.com/index/gpt-ada-physics"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-21T05:50:00Z",
-   "id": "s-c91d643c14",
-   "items": [
-    "a4abdeb0973d"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "OpenAI schaltet KI-Modell nach ungewöhnlichem Verhalten ab",
-   "url": "https://www.heise.de/news/OpenAI-schaltet-KI-Modell-nach-ungewoehnlichem-Verhalten-ab-11567460.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "openai.com"
-   ],
-   "first_published": "2026-12-21T05:44:00Z",
-   "id": "s-f63c4d8b71",
-   "items": [
-    "974d4b44225e"
-   ],
-   "last_seen": "2026-12-21T16:47:15Z",
-   "orgs": [
-    "openai"
-   ],
-   "size": 1,
-   "sources": [
-    "openai-news"
-   ],
-   "title": "The next generation of game development",
-   "url": "https://openai.com/index/next-generation-game-development"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-21T05:17:00Z",
-   "id": "s-a4d18960c3",
-   "items": [
-    "ab526ca4b4b9"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI-Expertin: Social Media ist wie eine Fliegenfalle",
-   "url": "https://www.heise.de/news/KI-Expertin-Social-Media-ist-wie-eine-Fliegenfalle-11567308.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-21T05:15:00Z",
-   "id": "s-18212dc8f5",
-   "items": [
-    "3a05aa737057"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Montag: Zahlungsdienst Wero auf Wachstumskurs, ChatGPT Voice mit Videomodus",
-   "url": "https://www.heise.de/news/Montag-Zahlungsdienst-Wero-auf-Wachstumskurs-ChatGPT-Voice-mit-Videomodus-11567440.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-f789244ec6",
-   "items": [
-    "cecc18ac04ed"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval",
-   "url": "https://arxiv.org/abs/2612.29693"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-f65fb69062",
-   "items": [
-    "565ea5923223"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "How Well Can LLMs Translate Emergency Warnings? An Evaluation of Translation Quality Using Human Error Annotations",
-   "url": "https://arxiv.org/abs/2612.30044"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-eb3134d544",
-   "items": [
-    "8fb383d1d8d8"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "VQ-LLMTS: Vector Quantization-based Large Language Models for Time Series Forecasting and Understanding",
-   "url": "https://arxiv.org/abs/2612.30433"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-df44aaeed6",
-   "items": [
-    "5b7ab4bfad11"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy",
-   "url": "https://arxiv.org/abs/2612.29724"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-da48763b7b",
-   "items": [
-    "246f6d260add"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "DARL: Efficient Document-to-Markup Generation via Look-Ahead Diffusion Trajectory Sampling",
-   "url": "https://arxiv.org/abs/2612.30164"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-d9cd44b95f",
-   "items": [
-    "5509094ea5a1"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Encoding Move Recommendations using Hanabi Hints",
-   "url": "https://arxiv.org/abs/2612.29698"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-d341003d96",
-   "items": [
-    "3aa8866d2b12"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "LLMs Judge You Harshly When You Speak Figuratively",
-   "url": "https://arxiv.org/abs/2612.29571"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-d2fceea450",
-   "items": [
-    "b121e7946ffe"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents",
-   "url": "https://arxiv.org/abs/2612.30413"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-d21853e8a7",
-   "items": [
-    "fdb7097b80b9"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "GEvol: Graph-Guided Benchmark Evolution for Terminal Agents",
-   "url": "https://arxiv.org/abs/2612.29820"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-d103b36986",
-   "items": [
-    "92c49cdc0317"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Shipped Cutoffs, Honest Writers: Auditing Released Text-Watermark Detectors on Student Essays and Code",
-   "url": "https://arxiv.org/abs/2612.29805"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-cfe4561709",
-   "items": [
-    "97b241586949"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Cross Encoders for Natural Logic: Data and Models",
-   "url": "https://arxiv.org/abs/2612.30435"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-c345b7ac82",
-   "items": [
-    "403be2f6b7af"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Branch where it Matters: Adaptive Beam Search for Efficient Agentic Search",
-   "url": "https://arxiv.org/abs/2612.30423"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-b8cbc89d03",
-   "items": [
-    "b6da8400eb3a"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
-   "url": "https://arxiv.org/abs/2612.29645"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-a9469c245d",
-   "items": [
-    "b8f41aafbd1b"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Scaling Relationships and Family Resemblance Effects in LLMs Across Self-Knowledge and Self-Regarding Disposition Metrics",
-   "url": "https://arxiv.org/abs/2612.29685"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-a06c095b9d",
-   "items": [
-    "bf181db78dad"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream",
-   "url": "https://arxiv.org/abs/2612.29956"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-9f81cad69d",
-   "items": [
-    "8cacc2b7e424"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Native Sparse DeltaNet: Scaling Recurrent State via Hardware-Aligned Paging",
-   "url": "https://arxiv.org/abs/2612.30355"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-9ca47eaabb",
-   "items": [
-    "82019cc978b2"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Physics-aligned finite maps: Recasting physics-constrained generation as next-state prediction",
-   "url": "https://arxiv.org/abs/2612.29840"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-99c1af3239",
-   "items": [
-    "aa5c4102890f"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training",
-   "url": "https://arxiv.org/abs/2612.30244"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-96902d6399",
-   "items": [
-    "95adb957d658"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Fast Reward Evaluation in Reinforcement Learning via Simulation Optimization",
-   "url": "https://arxiv.org/abs/2612.29901"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-91b99727eb",
-   "items": [
-    "3c57d5007302"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves",
-   "url": "https://arxiv.org/abs/2612.29654"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-9187a8f995",
-   "items": [
-    "bf7cb6d14c4e"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "When Does Reranking Resolve Conflicts in Conversational Memory?",
-   "url": "https://arxiv.org/abs/2612.30091"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-8e8b2e0352",
-   "items": [
-    "bc74ee36babf"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "History-Conditioned Apple Firmness Prediction from Smart-Apple Sensor Records: A Comparison of Recurrent and Tabular Models",
-   "url": "https://arxiv.org/abs/2612.29743"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-8d6a1c87d0",
-   "items": [
-    "9574b8b389a5"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates",
-   "url": "https://arxiv.org/abs/2612.29776"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-8cc0d0640d",
-   "items": [
-    "65a7b1cd3dc3"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation",
-   "url": "https://arxiv.org/abs/2612.30247"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-8c4a4ced7a",
-   "items": [
-    "8f8eed2cd419"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "DuoGate: Action and Context Control for Reliable Language Agents",
-   "url": "https://arxiv.org/abs/2612.29806"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-893eb9a437",
-   "items": [
-    "adc39a213bab"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Consilient persona induction from observed behaviour for user simulation by language models",
-   "url": "https://arxiv.org/abs/2612.29581"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-84f0793b48",
-   "items": [
-    "9ffbf43c2237"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay",
-   "url": "https://arxiv.org/abs/2612.30181"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-84da11aad7",
-   "items": [
-    "c038ed902ec5"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate",
-   "url": "https://arxiv.org/abs/2612.29853"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-812d3a98bd",
-   "items": [
-    "48c37df12fdf"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Probability-Guided Reasoning: A New Elastic Test-Time Reasoning Paradigm",
-   "url": "https://arxiv.org/abs/2612.29759"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-7b2f3a6b80",
-   "items": [
-    "9d6141ad90a6"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Cut Generation with Large Language Models and Formal Verification",
-   "url": "https://arxiv.org/abs/2612.29783"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-772461a7f0",
-   "items": [
-    "51347b805437"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "ASPIRE: A Weight-Space Programming System via Generalized Schur-Complement Absorption",
-   "url": "https://arxiv.org/abs/2612.29914"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-6affd76190",
-   "items": [
-    "302085144946"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "AICC Bench: Do Full-Duplex Assistants Search When Needed and Deliver Correct Answers in Time?",
-   "url": "https://arxiv.org/abs/2612.30293"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-6465c74aba",
-   "items": [
-    "2c7b1a51b197"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Delegated-Authority Underuse in Large Language Models",
-   "url": "https://arxiv.org/abs/2612.30125"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-6146344f2e",
-   "items": [
-    "55b3bc086157"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
-   "url": "https://arxiv.org/abs/2612.29781"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-5b032b2598",
-   "items": [
-    "2c2051e81b80"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "DiffAR: Intra-Block Autoregressive Decoding for Efficient Diffusion Language Models",
-   "url": "https://arxiv.org/abs/2612.30417"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-51b475906c",
-   "items": [
-    "a5fc7996ec6e"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Delta Steering: Can RLVR Math Reasoning Transfer Across Models?",
-   "url": "https://arxiv.org/abs/2612.29747"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-4fe2f5096a",
-   "items": [
-    "b62f578bff9b"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Multimodal Fusion on the Boolean Lattice: From Local Context Dependence to Global Higher-Order Interactions",
-   "url": "https://arxiv.org/abs/2612.29940"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-4aaa4a118c",
-   "items": [
-    "b57c41702f35"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "From Passive Observation to Natural Conversation with a Multimodal fMRI Foundation Model",
-   "url": "https://arxiv.org/abs/2612.29697"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-474d81a8d7",
-   "items": [
-    "f5844e86a9d6"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Rethinking Item Response Theory for LLM Evaluation with Item-Marginalized Maximum Likelihood",
-   "url": "https://arxiv.org/abs/2612.29610"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-390d592afc",
-   "items": [
-    "c390c60b7d22"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Learning from What Users Do Not Say: Self-Evolving Assistants by Internalizing Latent Thoughts",
-   "url": "https://arxiv.org/abs/2612.30186"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-212fcffe24",
-   "items": [
-    "5350cd009a09"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "KNIT: Recovering the Passage That Top-k Truncation Cuts",
-   "url": "https://arxiv.org/abs/2612.30020"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-2025ec4ab5",
-   "items": [
-    "6776c12d4c0f"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Confidence Coordination: Adaptive Decomposition and Execution of Long-Horizon Tasks",
-   "url": "https://arxiv.org/abs/2612.29807"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-1e03b985b9",
-   "items": [
-    "05f4950d1aac"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
-   "url": "https://arxiv.org/abs/2612.29567"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-1d44dfcdd1",
-   "items": [
-    "f48afd9f41f2"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "No Expert Left Behind: Calibrating MoE Quantization from the Router Itself",
-   "url": "https://arxiv.org/abs/2612.29854"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-178210e728",
-   "items": [
-    "fdfa092e27b4"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Why Does Rewriting Pretraining Data Improve Generalization?",
-   "url": "https://arxiv.org/abs/2612.30115"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-0e70cee2b3",
-   "items": [
-    "7e04659b147c"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
-   "url": "https://arxiv.org/abs/2612.29823"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-0ccd895e96",
-   "items": [
-    "7b8806dcf812"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Thinking Fast When You Have No Time: Training Reasoning LLMs Under Time Constraints",
-   "url": "https://arxiv.org/abs/2612.29871"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-0a46f6e870",
-   "items": [
-    "d7397e20d5fc"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Verify Before You Sign: Benchmark Sensitivity and Tool-Output Deference in LLM Portfolio Advice",
-   "url": "https://arxiv.org/abs/2612.29821"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-08acb69641",
-   "items": [
-    "39ca20b58616"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "Compiling Natural Language Governance into Executable Enforcement Systems for AI Agents",
-   "url": "https://arxiv.org/abs/2612.29911"
-  },
-  {
-   "domains": [
-    "arxiv.org"
-   ],
-   "first_published": "2026-12-21T05:00:00Z",
-   "id": "s-04d290c96b",
-   "items": [
-    "b6f552d14ccc"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "arxiv"
-   ],
-   "size": 1,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "Same Question, Different Fault: Testing Agent Failure Attribution on Matched Traces",
-   "url": "https://arxiv.org/abs/2612.30344"
-  },
-  {
-   "domains": [
-    "napster.com"
-   ],
-   "first_published": "2026-12-21T04:46:38Z",
-   "id": "s-607baa03ae",
-   "items": [
-    "1cee45bc382f"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Napster – Visible AI Agents with Voice, Video and Memory",
-   "url": "https://www.napster.com"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-21T04:06:00Z",
-   "id": "s-2b20bbd32e",
-   "items": [
-    "15c16d8570c9"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "GPT-Live-1.2: Vollduplex-KI kann neben zuhören und sprechen nun auch sehen",
-   "url": "https://www.heise.de/news/GPT-Live-1-2-Vollduplex-KI-kann-neben-zuhoeren-und-sprechen-nun-auch-sehen-11567424.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "twitter.com"
-   ],
-   "first_published": "2026-12-21T03:09:08Z",
-   "id": "s-56d175c499",
-   "items": [
-    "4b81533dc2a2"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic designed Rattle to prevent ML research",
-   "url": "https://twitter.com/macintogdev/status/2134722652149358923"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-21T02:03:04Z",
-   "id": "s-a7b4b6878a",
-   "items": [
-    "fe9d08f877c1"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
-  },
-  {
-   "domains": [
-    "filippo.io"
-   ],
-   "first_published": "2026-12-21T01:59:29Z",
-   "id": "s-6c93c0b996",
-   "items": [
-    "631b279437db"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
-   "url": "https://words.filippo.io/yubikey-agent-pqc/"
-  },
-  {
-   "domains": [
-    "ey.com"
-   ],
-   "first_published": "2026-12-21T01:58:31Z",
-   "id": "s-0bd5b6e3d3",
-   "items": [
-    "065228ea3517"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
-   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned"
-  },
-  {
-   "domains": [
-    "reuters.com"
-   ],
-   "first_published": "2026-12-21T01:45:19Z",
-   "id": "s-d80f0a2b81",
-   "items": [
-    "2db7467bc33b"
-   ],
-   "last_seen": "2026-12-21T07:03:10Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
   }
  ]
 }
