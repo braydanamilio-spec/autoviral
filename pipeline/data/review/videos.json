@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T01:42:10Z",
+ "updated": "2026-12-28T01:45:40Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30823,13 +30823,13 @@
    "lang": "es",
    "kind": "long",
    "title": "Notas de reunión con IA: pregunta, pide, revisa, comparte",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "de414d89e0a3e128",
    "pipe": {
     "voiced": [
      "2026-12-28T01:14:00Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52200677513,
     "since": "2026-12-28T01:14:00Z",
@@ -30845,12 +30845,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.2
+     "draft": 94.2,
+     "post": 93.5
     },
     "fails": 0,
-    "updated": "2026-12-28T01:13:29Z"
+    "updated": "2026-12-28T01:45:40Z",
+    "stored": true
    },
-   "updated": "2026-12-28T01:14:00Z",
+   "updated": "2026-12-28T01:45:40Z",
    "qc": {
     "draft": {
      "total": 64.8,
@@ -30858,8 +30860,32 @@
      "pacing": 7.65,
      "run_id": "52196734725",
      "updated": "2026-12-28T01:08:36Z"
+    },
+    "post": {
+     "score": 93.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.931,
+      "pacing": 0.714
+     }
     }
-   }
+   },
+   "voiced_sha": "de414d89e0a3e128",
+   "voiced_at": "2026-12-28T01:45:40Z",
+   "run_id": "52200677513",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52200677513",
+   "artifact": "long-ai-meeting-notes-es"
   },
   {
    "id": "ai-meeting-notes.id",
