@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:35:29Z",
+ "updated": "2026-12-28T00:35:33Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30389,13 +30389,13 @@
    "lang": "hi",
    "kind": "long",
    "title": "लंबी PDF का AI सारांश, तथ्य खोए बिना: उद्धरण, खंड, 3 जाँच",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "f7194df0abbf32d5",
    "pipe": {
     "voiced": [
      "2026-12-28T00:03:21Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52192062130,
     "since": "2026-12-28T00:03:21Z",
@@ -30411,12 +30411,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 93.1
+     "draft": 93.1,
+     "post": 92.3
     },
     "fails": 0,
-    "updated": "2026-12-27T01:58:32Z"
+    "updated": "2026-12-28T00:35:33Z",
+    "stored": true
    },
-   "updated": "2026-12-28T00:03:21Z",
+   "updated": "2026-12-28T00:35:33Z",
    "qc": {
     "draft": {
      "total": 64.2,
@@ -30424,8 +30426,32 @@
      "pacing": 8.0,
      "run_id": "52039029200",
      "updated": "2026-12-27T01:53:54Z"
+    },
+    "post": {
+     "score": 92.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 0.91,
+      "silence": 1.0,
+      "voice_asr": 0.851,
+      "sync": 0.938,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.86,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "f7194df0abbf32d5",
+   "voiced_at": "2026-12-28T00:35:33Z",
+   "run_id": "52192062130",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52192062130",
+   "artifact": "long-ai-summarize-pdf-hi"
   },
   {
    "id": "ai-summarize-pdf.ja",
