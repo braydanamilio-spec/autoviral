@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:41:39Z",
+ "updated": "2026-12-28T00:46:44Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30485,13 +30485,13 @@
    "lang": "ja",
    "kind": "long",
    "title": "長いPDFをAIで要約しても事実を失わない方法：引用・節ごと・3つの確認",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "6249f97bcc12d8ea",
    "pipe": {
     "voiced": [
      "2026-12-28T00:03:32Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52192085764,
     "since": "2026-12-28T00:03:32Z",
@@ -30507,12 +30507,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 97.9
+     "draft": 97.9,
+     "post": 94.2
     },
     "fails": 0,
-    "updated": "2026-12-27T01:53:21Z"
+    "updated": "2026-12-28T00:46:44Z",
+    "stored": true
    },
-   "updated": "2026-12-28T00:03:32Z",
+   "updated": "2026-12-28T00:46:44Z",
    "qc": {
     "draft": {
      "total": 69.4,
@@ -30520,8 +30522,32 @@
      "pacing": 8.0,
      "run_id": "52039047790",
      "updated": "2026-12-27T01:50:10Z"
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.938,
+      "loudness": 0.905,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 0.984,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.926,
+      "pacing": 1.0
+     }
     }
-   }
+   },
+   "voiced_sha": "6249f97bcc12d8ea",
+   "voiced_at": "2026-12-28T00:46:44Z",
+   "run_id": "52192085764",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52192085764",
+   "artifact": "long-ai-summarize-pdf-ja"
   },
   {
    "id": "ai-meeting-notes.vi",
