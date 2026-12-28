@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-28T00:03:42Z",
+ "updated": "2026-12-28T00:03:53Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -30471,6 +30471,33 @@
     "alert": false
    },
    "updated": "2026-12-28T00:03:42Z"
+  },
+  {
+   "id": "ai-meeting-notes.en",
+   "slug": "ai-meeting-notes",
+   "lang": "en",
+   "kind": "long",
+   "title": "AI meeting notes: ask, prompt, check, share",
+   "stage": "draft_silent",
+   "script_sha": "a51c5f3b6ed074fe",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52192125394,
+    "since": "2026-12-28T00:03:53Z",
+    "sig": "0bf1982df06733f7",
+    "sig_parts": {
+     "script": "a51c5f3b6ed074fe",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "a51c5f3b6ed074fe",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-28T00:03:53Z"
   }
  ]
 }
