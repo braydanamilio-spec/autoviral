@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T01:51:05Z",
+ "updated": "2026-12-29T02:01:15Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -98,8 +98,8 @@
    "slug": "tokens",
    "lang": "vi",
    "title": "Token từ chữ đến tiền: vì sao tiếng Việt tốn hơn và cách cắt hóa đơn AI",
-   "stage": "draft_silent",
-   "run_id": "47259719033",
+   "stage": "final_review",
+   "run_id": "52426272714",
    "qc": {
     "draft": {
      "total": 67.2,
@@ -112,6 +112,25 @@
      "score": 99.5,
      "pass": true,
      "critical": 0
+    },
+    "post": {
+     "score": 94.2,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 0.937,
+      "loudness": 0.95,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.952,
+      "pacing": 0.843
+     }
     }
    },
    "post": {
@@ -124,17 +143,17 @@
     "example": false,
     "updated": "2026-12-03T11:13:01Z"
    },
-   "updated": "2026-12-29T01:35:29Z",
+   "updated": "2026-12-29T02:01:15Z",
    "kind": "long",
-   "script_sha": "bf7df051fa399849",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259719033",
+   "script_sha": "6c14dc7642c9741d",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52426272714",
    "artifact": "long-tokens-vi",
    "drafted_at": "2026-12-04T04:03:48Z",
    "pipe": {
     "voiced": [
      "2026-12-29T01:35:29Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52426272714,
     "since": "2026-12-29T01:35:29Z",
@@ -150,11 +169,15 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 98.1
+     "draft": 98.1,
+     "post": 94.2
     },
     "fails": 0,
-    "updated": "2026-12-29T01:35:12Z"
-   }
+    "updated": "2026-12-29T02:01:15Z",
+    "stored": true
+   },
+   "voiced_sha": "6c14dc7642c9741d",
+   "voiced_at": "2026-12-29T02:01:15Z"
   },
   {
    "id": "rag.vi",
