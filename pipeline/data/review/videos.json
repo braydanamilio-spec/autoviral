@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T07:42:36Z",
+ "updated": "2026-12-29T08:23:20Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31494,7 +31494,7 @@
    "lang": "fr",
    "kind": "long",
    "title": "Choisir un modèle d'IA pour votre travail : un test de 5 cas, sans classement",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "876979a204c075f4",
    "pipe": {
     "voiced": [],
@@ -31519,7 +31519,7 @@
     "fails": 1,
     "updated": "2026-12-29T00:41:31Z"
    },
-   "updated": "2026-12-29T00:41:31Z",
+   "updated": "2026-12-29T08:23:20Z",
    "qc": {
     "draft": {
      "total": 62.7,
@@ -31527,8 +31527,31 @@
      "pacing": 5.99,
      "run_id": "52413629182",
      "updated": "2026-12-29T00:36:42Z"
+    },
+    "post": {
+     "score": 93.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.793,
+      "pacing": 0.909
+     }
     }
-   }
+   },
+   "run_id": 52475172806,
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52475172806",
+   "voiced_sha": "876979a204c075f4",
+   "voiced_at": "2026-12-29T08:23:20Z"
   },
   {
    "id": "choosing-a-model.es",
