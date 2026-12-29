@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T23:55:57Z",
+ "updated": "2026-12-29T23:56:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -8606,7 +8606,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/49678095955",
    "artifact": "videos-ai-image-prompts",
    "drafted_at": "2026-12-11T00:08:18Z",
-   "updated": "2026-12-29T17:32:29Z",
+   "updated": "2026-12-29T23:56:01Z",
    "qc": {
     "pre": {
      "score": 96.2,
@@ -8634,7 +8634,14 @@
     }
    },
    "voiced_sha": "20bf9de2b5e5305a",
-   "voiced_at": "2026-12-16T00:04:53Z"
+   "voiced_at": "2026-12-16T00:04:53Z",
+   "upload": {
+    "state": "uploading",
+    "via": "grabcast",
+    "at": "2026-12-29T23:56:01Z",
+    "publish_at": "2026-12-31T19:00:00Z",
+    "fb_publish_at": "2026-12-31T17:30:00-03:00"
+   }
   },
   {
    "id": "ai-glossary.de.v3",
