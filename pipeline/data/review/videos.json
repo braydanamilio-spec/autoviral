@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:03:07Z",
+ "updated": "2026-12-29T00:03:17Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31140,6 +31140,33 @@
      "updated": "2026-12-28T01:20:30Z"
     }
    }
+  },
+  {
+   "id": "choosing-a-model.vi",
+   "slug": "choosing-a-model",
+   "lang": "vi",
+   "kind": "long",
+   "title": "Chọn mô hình AI cho đúng việc: bài thử 5 đầu vào, không cần bảng xếp hạng",
+   "stage": "draft_silent",
+   "script_sha": "579a7fd03c942c2f",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52413527835,
+    "since": "2026-12-29T00:03:17Z",
+    "sig": "1d90cef7dd3871c2",
+    "sig_parts": {
+     "script": "579a7fd03c942c2f",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "579a7fd03c942c2f",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T00:03:17Z"
   }
  ]
 }
