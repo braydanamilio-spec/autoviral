@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:03:17Z",
+ "updated": "2026-12-29T00:03:28Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31167,6 +31167,33 @@
     "alert": false
    },
    "updated": "2026-12-29T00:03:17Z"
+  },
+  {
+   "id": "choosing-a-model.en",
+   "slug": "choosing-a-model",
+   "lang": "en",
+   "kind": "long",
+   "title": "Choosing an AI model for your job: a 5-input test, no leaderboard",
+   "stage": "draft_silent",
+   "script_sha": "9f5ac5d3d50991a1",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52413554607,
+    "since": "2026-12-29T00:03:28Z",
+    "sig": "fe4d8c365c2ea6b4",
+    "sig_parts": {
+     "script": "9f5ac5d3d50991a1",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "9f5ac5d3d50991a1",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T00:03:28Z"
   }
  ]
 }
