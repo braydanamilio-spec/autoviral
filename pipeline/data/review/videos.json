@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T01:02:59Z",
+ "updated": "2026-12-29T01:03:10Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31508,6 +31508,33 @@
     "alert": false
    },
    "updated": "2026-12-29T01:02:59Z"
+  },
+  {
+   "id": "choosing-a-model.ja",
+   "slug": "choosing-a-model",
+   "lang": "ja",
+   "kind": "long",
+   "title": "仕事に合うAIモデルの選び方：ランキングではなく5つの入力でテスト",
+   "stage": "draft_silent",
+   "script_sha": "1abb2faec7c3f99b",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52421878921,
+    "since": "2026-12-29T01:03:10Z",
+    "sig": "c45e4d6e5aa968f6",
+    "sig_parts": {
+     "script": "1abb2faec7c3f99b",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "1abb2faec7c3f99b",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T01:03:10Z"
   }
  ]
 }
