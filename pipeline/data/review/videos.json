@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T01:02:41Z",
+ "updated": "2026-12-29T01:02:59Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31481,6 +31481,33 @@
     "alert": false
    },
    "updated": "2026-12-29T00:42:00Z"
+  },
+  {
+   "id": "choosing-a-model.hi",
+   "slug": "choosing-a-model",
+   "lang": "hi",
+   "kind": "long",
+   "title": "अपने काम के लिए AI मॉडल चुनें: 5 इनपुट का टेस्ट, बिना लीडरबोर्ड",
+   "stage": "draft_silent",
+   "script_sha": "f2bfadb7cc3bce54",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52421854035,
+    "since": "2026-12-29T01:02:59Z",
+    "sig": "69dbba22d09486d8",
+    "sig_parts": {
+     "script": "f2bfadb7cc3bce54",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "f2bfadb7cc3bce54",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T01:02:59Z"
   }
  ]
 }
