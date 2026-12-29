@@ -1,88 +1,116 @@
 {
  "stories": [
   {
-   "age_hours": 1.9,
+   "age_hours": 1.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
     "freshness": 0.92,
-    "hn": 0.63,
+    "hn": 0.72,
     "trust": 0.6
    },
-   "first_published": "2026-12-28T18:06:20Z",
+   "first_published": "2026-12-29T01:18:53Z",
    "fit_hits": [
-    "mistral"
+    "claude"
    ],
-   "hn_points": 50,
-   "id": "s-94605790cd",
+   "hn_points": 75,
+   "id": "s-02098b1a61",
    "items": [
-    "3e6664f33153"
+    "3a291b5e5678"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 51,
    "sources": [
     "hn-top"
    ],
-   "title": "Mistral AI discloses breach, asks users to rotate credentials",
-   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+   "title": "Removing a fraud prevention test from Claude",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
   },
   {
-   "age_hours": 2.8,
+   "age_hours": 6.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.65
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 1.0,
+    "trust": 0.6
    },
-   "first_published": "2026-12-28T17:08:11Z",
+   "first_published": "2026-12-28T20:36:07Z",
    "fit_hits": [
-    "introduc",
-    "agent",
-    "codex"
+    "claude"
    ],
-   "hn_points": 0,
-   "id": "s-eb2ba05f71",
+   "hn_points": 1275,
+   "id": "s-4534ed39f7",
    "items": [
-    "fd8af0d211ce"
+    "58241d6ab944"
    ],
    "n_sources": 1,
    "orgs": [
-    "aws"
+    "hackernews"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 51,
    "sources": [
-    "aws-ml"
+    "hn-top"
    ],
-   "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+   "title": "Time to DeClaude",
+   "url": "https://de-claude.net/"
   },
   {
-   "age_hours": 7.2,
+   "age_hours": 6.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.67,
-    "hn": 0.79,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-28T12:43:26Z",
+   "first_published": "2026-12-28T20:36:56Z",
    "fit_hits": [
-    "mcp",
-    "api"
+    "claude"
    ],
-   "hn_points": 125,
-   "id": "s-014f703159",
+   "hn_points": 725,
+   "id": "s-6d30b833ec",
    "items": [
-    "29e1a76e178f"
+    "8782130a9bb8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 51,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Check if Claude Desktop's hidden device check ran on your computer",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check"
+  },
+  {
+   "age_hours": 7.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.94,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T19:51:59Z",
+   "fit_hits": [
+    "deepseek"
+   ],
+   "hn_points": 300,
+   "id": "s-eebd76522f",
+   "items": [
+    "669eac56d02e"
    ],
    "n_sources": 1,
    "orgs": [
@@ -93,16 +121,48 @@
    "sources": [
     "hn-top"
    ],
+   "title": "The Mind of a DeepSeek Engineer",
+   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+  },
+  {
+   "age_hours": 14.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.5,
+    "hn": 0.86,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T12:43:26Z",
+   "fit_hits": [
+    "mcp",
+    "api"
+   ],
+   "hn_points": 200,
+   "id": "s-014f703159",
+   "items": [
+    "29e1a76e178f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "hn-top"
+   ],
    "title": "FastAPI now supports MCP (powered by FastMCP)",
    "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
   },
   {
-   "age_hours": 29.1,
+   "age_hours": 36.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.25,
+    "freshness": 0.17,
     "hn": 0.85,
     "trust": 0.93
    },
@@ -122,7 +182,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 48,
+   "score": 45,
    "sources": [
     "deepmind",
     "hn-top"
@@ -131,139 +191,7 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 7.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.96,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T12:39:41Z",
-   "fit_hits": [
-    "gpt"
-   ],
-   "hn_points": 350,
-   "id": "s-fc4b1a397a",
-   "items": [
-    "fe4388dcc684"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "SomebodyGPT – Humans Replace AI",
-   "url": "https://somebodygpt.com/"
-  },
-  {
-   "age_hours": 3.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-28T17:00:17Z",
-   "fit_hits": [
-    "open-source",
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-c3783fcb93",
-   "items": [
-    "3d593b5fb806"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "meta"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "meta-eng"
-   ],
-   "title": "Astryx: Building a Design System With the Community",
-   "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
-  },
-  {
-   "age_hours": 1.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-28T18:05:17Z",
-   "fit_hits": [
-    "agent",
-    "mcp"
-   ],
-   "hn_points": 0,
-   "id": "s-27e5dd0797",
-   "items": [
-    "3e37127b3827"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "age_hours": 164.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 1.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-21T23:47:39Z",
-   "fit_hits": [
-    "release",
-    "new model",
-    "free",
-    "claude"
-   ],
-   "hn_points": 675,
-   "id": "s-7f261ffd79",
-   "items": [
-    "592cdb48ef9c",
-    "2dd537aedd82"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "simonwillison"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "hn-top",
-    "simonw"
-   ],
-   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
-  },
-  {
-   "age_hours": 140.5,
+   "age_hours": 147.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -299,12 +227,171 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 17.4,
+   "age_hours": 14.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.42,
+    "freshness": 0.5,
+    "hn": 0.96,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T12:39:41Z",
+   "fit_hits": [
+    "gpt"
+   ],
+   "hn_points": 350,
+   "id": "s-fc4b1a397a",
+   "items": [
+    "fe4388dcc684"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "SomebodyGPT – Humans Replace AI",
+   "url": "https://somebodygpt.com/"
+  },
+  {
+   "age_hours": 8.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T18:06:20Z",
+   "fit_hits": [
+    "mistral"
+   ],
+   "hn_points": 50,
+   "id": "s-94605790cd",
+   "items": [
+    "3e6664f33153"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mistral AI discloses breach, asks users to rotate credentials",
+   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+  },
+  {
+   "age_hours": 9.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-28T17:08:11Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "codex"
+   ],
+   "hn_points": 0,
+   "id": "s-eb2ba05f71",
+   "items": [
+    "fd8af0d211ce"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+  },
+  {
+   "age_hours": 9.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-28T17:00:17Z",
+   "fit_hits": [
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-c3783fcb93",
+   "items": [
+    "3d593b5fb806"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "meta"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "meta-eng"
+   ],
+   "title": "Astryx: Building a Design System With the Community",
+   "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
+  },
+  {
+   "age_hours": 8.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-28T18:05:17Z",
+   "fit_hits": [
+    "agent",
+    "mcp"
+   ],
+   "hn_points": 0,
+   "id": "s-27e5dd0797",
+   "items": [
+    "3e37127b3827"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "age_hours": 24.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -322,7 +409,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 42,
+   "score": 40,
    "sources": [
     "hn-top"
    ],
@@ -330,49 +417,12 @@
    "url": "https://twitter.com/addyosmani/status/2137276318526148657"
   },
   {
-   "age_hours": 168.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.4,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-21T19:58:28Z",
-   "fit_hits": [
-    "introduc",
-    "claude",
-    "copilot",
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-7f261ffd79",
-   "items": [
-    "bc3c26364370",
-    "b447a4892383"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "aws",
-    "github"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "aws-ml",
-    "github-changelog"
-   ],
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
-  },
-  {
-   "age_hours": 20.9,
+   "age_hours": 27.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 0.96,
     "trust": 0.6
    },
@@ -389,8 +439,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -398,163 +448,36 @@
    "url": "https://twitter.com/nicodalporto/status/2137242152950452287"
   },
   {
-   "age_hours": 8.2,
+   "age_hours": 6.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-28T11:46:00Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-c77087a272",
-   "items": [
-    "60ee32863edf"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "macOS: ChatGPT-App verliert Intel-Unterstützung",
-   "url": "https://www.heise.de/news/macOS-ChatGPT-App-verliert-Intel-Unterstuetzung-11572275.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 4.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-28T15:38:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-437c462417",
-   "items": [
-    "221e9cda4f8c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Verbraucherzentrale mahnt Meta wegen KI-Agent Muse und fehlendem Impressum ab",
-   "url": "https://www.heise.de/news/Verbraucherzentrale-mahnt-Meta-wegen-KI-Agent-Muse-und-fehlendem-Impressum-ab-11572642.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 3.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-28T16:49:00Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-60c6886fc6",
-   "items": [
-    "bed11109c1ab"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Google: Maßnahmen sollen Gemini-Modelle am Knacken von Verschlüsselung hindern",
-   "url": "https://www.heise.de/news/Google-Massnahmen-sollen-Gemini-Modelle-am-Knacken-von-Verschluesselung-hindern-11572674.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 18.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.42,
-    "hn": 0.65,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 0.97,
     "trust": 0.6
    },
-   "first_published": "2026-12-28T01:04:18Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 50,
-   "id": "s-73b3b05399",
+   "first_published": "2026-12-28T20:39:57Z",
+   "fit_hits": [],
+   "hn_points": 400,
+   "id": "s-0ee1ce9f93",
    "items": [
-    "1b4bc9d0d35b"
+    "222624cad586"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 36,
    "sources": [
     "hn-top"
    ],
-   "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
-   "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+   "title": "Fraude – Anthropic Wall of Shame",
+   "url": "https://edison-land.github.io/fraude/?lang=en"
   },
   {
-   "age_hours": 4.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-28T15:28:28Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-3d0675127e",
-   "items": [
-    "047005b20324"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "VibePhoto: Microsoft refez galeria do Windows com IA",
-   "url": "https://tecnoblog.net/noticias/vibephoto-microsoft-refez-galeria-do-windows-com-ia/"
-  },
-  {
-   "age_hours": 141.9,
+   "age_hours": 148.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -586,7 +509,7 @@
    "url": "https://mistral.ai/pricing/"
   },
   {
-   "age_hours": 152.0,
+   "age_hours": 158.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -618,97 +541,6 @@
    ],
    "title": "An update on OpenAI’s approach to safety cases",
    "url": "https://openai.com/index/openai-safety-cases-update"
-  },
-  {
-   "age_hours": 7.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-28T13:00:00Z",
-   "fit_hits": [
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-0bee7e8163",
-   "items": [
-    "a81683782742"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "heise-Angebot: iX-Workshop: Microsoft 365 Copilot für IT-Administratoren",
-   "url": "https://www.heise.de/news/iX-Workshop-Microsoft-365-Copilot-fuer-IT-Administratoren-11550479.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 7.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T12:36:17Z",
-   "fit_hits": [],
-   "hn_points": 1375,
-   "id": "s-b5ded3646b",
-   "items": [
-    "62c8f998b677"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic is stealing researchers' work and banning their accounts?",
-   "url": "https://twitter.com/centendwiz/status/2137249654743941211"
-  },
-  {
-   "age_hours": 21.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.63,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-27T22:55:25Z",
-   "fit_hits": [
-    "deepseek"
-   ],
-   "hn_points": 50,
-   "id": "s-d8942b5190",
-   "items": [
-    "bf92edb86742"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
-   "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
   }
  ]
 }
