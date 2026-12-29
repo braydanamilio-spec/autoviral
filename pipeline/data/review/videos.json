@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:03:39Z",
+ "updated": "2026-12-29T00:03:50Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31221,6 +31221,33 @@
     "alert": false
    },
    "updated": "2026-12-29T00:03:39Z"
+  },
+  {
+   "id": "choosing-a-model.de",
+   "slug": "choosing-a-model",
+   "lang": "de",
+   "kind": "long",
+   "title": "KI-Modell für deine Aufgabe wählen: 5-Eingaben-Test statt Rangliste",
+   "stage": "draft_silent",
+   "script_sha": "5a7f3acf6c306134",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52413604790,
+    "since": "2026-12-29T00:03:50Z",
+    "sig": "be1db452b626ab83",
+    "sig_parts": {
+     "script": "5a7f3acf6c306134",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5a7f3acf6c306134",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T00:03:50Z"
   }
  ]
 }
