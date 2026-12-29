@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T08:23:20Z",
+ "updated": "2026-12-29T08:24:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31519,7 +31519,7 @@
     "fails": 1,
     "updated": "2026-12-29T00:41:31Z"
    },
-   "updated": "2026-12-29T08:23:20Z",
+   "updated": "2026-12-29T08:24:01Z",
    "qc": {
     "draft": {
      "total": 62.7,
@@ -31551,7 +31551,17 @@
    "run_id": 52475172806,
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52475172806",
    "voiced_sha": "876979a204c075f4",
-   "voiced_at": "2026-12-29T08:23:20Z"
+   "voiced_at": "2026-12-29T08:23:20Z",
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/choosing-a-model.fr",
+    "url": "/fr/guides/choisir-un-modele-d-ia-pour-votre-travail/",
+    "words": 2038,
+    "links_ok": 6,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-29T08:24:01Z"
+   }
   },
   {
    "id": "choosing-a-model.es",

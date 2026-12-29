@@ -1,0 +1,90 @@
+{
+ "id": "choosing-a-model.fr",
+ "slug": "choosing-a-model",
+ "lang": "fr",
+ "site_lang": "fr",
+ "created": "2026-12-29T08:24:01Z",
+ "social": {},
+ "url_slug": "choisir-un-modele-d-ia-pour-votre-travail",
+ "article_id": "video-choosing-a-model",
+ "post_url": "/fr/guides/choisir-un-modele-d-ia-pour-votre-travail/",
+ "run_id": 52475172806,
+ "qc": {
+  "post": {
+   "score": 93.5,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2038,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "title": "Choosing the right model - Claude Platform Docs",
+   "verified": "2026-12-29"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-selection",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/model-selection",
+   "title": "Model selection | OpenAI API",
+   "verified": "2026-12-29"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "title": "Define success criteria and build evaluations - Claude Platform Docs",
+   "verified": "2026-12-29"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "title": "Model optimization | OpenAI API",
+   "verified": "2026-12-29"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/your-data",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/your-data",
+   "title": "Data controls in the OpenAI platform",
+   "verified": "2026-12-29"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows - Claude Platform Docs",
+   "verified": "2026-12-29"
+  }
+ ],
+ "stills": 5,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-29T08:24:01Z",
+   "state": "draft_post",
+   "note": "built from run 52475172806"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-29T08:24:01Z"
+}
