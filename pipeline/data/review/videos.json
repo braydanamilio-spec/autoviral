@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T02:01:15Z",
+ "updated": "2026-12-29T02:22:14Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -1789,13 +1789,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Tokens, from text to money: why some languages cost more and how to cut your AI bill",
-   "stage": "draft_silent",
-   "script_sha": "61a4c53ff1a51e09",
+   "stage": "final_review",
+   "script_sha": "072f6f2664d8a9cf",
    "pipe": {
     "voiced": [
      "2026-12-29T01:51:05Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52428369722,
     "since": "2026-12-29T01:51:05Z",
@@ -1811,12 +1811,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 96.7
+     "draft": 96.7,
+     "post": 94.3
     },
     "fails": 0,
-    "updated": "2026-12-29T01:50:49Z"
+    "updated": "2026-12-29T02:22:14Z",
+    "stored": true
    },
-   "updated": "2026-12-29T01:51:05Z",
+   "updated": "2026-12-29T02:22:14Z",
    "qc": {
     "draft": {
      "total": 66.3,
@@ -1824,8 +1826,32 @@
      "pacing": 7.62,
      "run_id": "52424120514",
      "updated": "2026-12-29T01:46:40Z"
+    },
+    "post": {
+     "score": 94.3,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 0.857,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.907,
+      "pacing": 0.902
+     }
     }
-   }
+   },
+   "voiced_sha": "072f6f2664d8a9cf",
+   "voiced_at": "2026-12-29T02:22:14Z",
+   "run_id": "52428369722",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52428369722",
+   "artifact": "long-tokens-en"
   },
   {
    "id": "tokens.pt-BR",
