@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T01:02:36Z",
+ "updated": "2026-12-29T01:02:38Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31219,13 +31219,13 @@
    "lang": "en",
    "kind": "long",
    "title": "Choosing an AI model for your job: a 5-input test, no leaderboard",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "9f5ac5d3d50991a1",
    "pipe": {
     "voiced": [
      "2026-12-29T00:36:12Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52418199098,
     "since": "2026-12-29T00:36:12Z",
@@ -31241,12 +31241,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 95.9
+     "draft": 95.9,
+     "post": 94.6
     },
     "fails": 0,
-    "updated": "2026-12-29T00:35:40Z"
+    "updated": "2026-12-29T01:02:38Z",
+    "stored": true
    },
-   "updated": "2026-12-29T00:36:12Z",
+   "updated": "2026-12-29T01:02:38Z",
    "qc": {
     "draft": {
      "total": 65.9,
@@ -31254,8 +31256,32 @@
      "pacing": 7.21,
      "run_id": "52413554607",
      "updated": "2026-12-29T00:30:42Z"
+    },
+    "post": {
+     "score": 94.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.845,
+      "pacing": 0.869
+     }
     }
-   }
+   },
+   "voiced_sha": "9f5ac5d3d50991a1",
+   "voiced_at": "2026-12-29T01:02:38Z",
+   "run_id": "52418199098",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52418199098",
+   "artifact": "long-choosing-a-model-en"
   },
   {
    "id": "choosing-a-model.pt-BR",
