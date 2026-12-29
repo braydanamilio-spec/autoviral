@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:36:42Z",
+ "updated": "2026-12-29T00:37:04Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31256,7 +31256,16 @@
     "reason": "",
     "alert": false
    },
-   "updated": "2026-12-29T00:03:39Z"
+   "updated": "2026-12-29T00:03:39Z",
+   "qc": {
+    "draft": {
+     "total": 65.0,
+     "visual": 24.83,
+     "pacing": 7.85,
+     "run_id": "52413579325",
+     "updated": "2026-12-29T00:37:04Z"
+    }
+   }
   },
   {
    "id": "choosing-a-model.de",
