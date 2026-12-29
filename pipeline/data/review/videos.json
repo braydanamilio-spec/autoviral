@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:03:50Z",
+ "updated": "2026-12-29T00:04:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31248,6 +31248,33 @@
     "alert": false
    },
    "updated": "2026-12-29T00:03:50Z"
+  },
+  {
+   "id": "choosing-a-model.fr",
+   "slug": "choosing-a-model",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Choisir un modèle d'IA pour votre travail : un test de 5 cas, sans classement",
+   "stage": "draft_silent",
+   "script_sha": "876979a204c075f4",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52413629182,
+    "since": "2026-12-29T00:04:00Z",
+    "sig": "f23d47ff3be4d3c4",
+    "sig_parts": {
+     "script": "876979a204c075f4",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "876979a204c075f4",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T00:04:00Z"
   }
  ]
 }
