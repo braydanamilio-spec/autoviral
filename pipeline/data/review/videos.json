@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T00:41:50Z",
+ "updated": "2026-12-29T00:42:00Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31387,6 +31387,33 @@
     "alert": false
    },
    "updated": "2026-12-29T00:30:04Z"
+  },
+  {
+   "id": "choosing-a-model.id",
+   "slug": "choosing-a-model",
+   "lang": "id",
+   "kind": "long",
+   "title": "Memilih model AI untuk pekerjaan Anda: tes 5 masukan, tanpa papan peringkat",
+   "stage": "draft_silent",
+   "script_sha": "5fd8734f3648d40e",
+   "pipe": {
+    "voiced": [],
+    "state": "draft_running",
+    "step": "draft",
+    "run": 52418993333,
+    "since": "2026-12-29T00:42:00Z",
+    "sig": "2d43a1f7ca10c043",
+    "sig_parts": {
+     "script": "5fd8734f3648d40e",
+     "render": "4c947af9b8ec426b",
+     "qc": "c4bcc47f83398035",
+     "visual": "553657214e619a78"
+    },
+    "script_sha": "5fd8734f3648d40e",
+    "reason": "",
+    "alert": false
+   },
+   "updated": "2026-12-29T00:42:00Z"
   }
  ]
 }
