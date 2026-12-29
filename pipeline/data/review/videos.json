@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T01:21:22Z",
+ "updated": "2026-12-29T01:24:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -31289,13 +31289,13 @@
    "lang": "pt-BR",
    "kind": "long",
    "title": "Como escolher um modelo de IA para o seu trabalho: teste de 5 entradas, sem ranking",
-   "stage": "draft_silent",
+   "stage": "final_review",
    "script_sha": "85766c46048e709f",
    "pipe": {
     "voiced": [
      "2026-12-29T00:41:50Z"
     ],
-    "state": "voice_running",
+    "state": "done",
     "step": "voice",
     "run": 52418969785,
     "since": "2026-12-29T00:41:50Z",
@@ -31311,12 +31311,14 @@
     "alert": false,
     "tries": 0,
     "scores": {
-     "draft": 94.5
+     "draft": 94.5,
+     "post": 97.5
     },
     "fails": 0,
-    "updated": "2026-12-29T00:41:28Z"
+    "updated": "2026-12-29T01:24:21Z",
+    "stored": true
    },
-   "updated": "2026-12-29T00:41:50Z",
+   "updated": "2026-12-29T01:24:21Z",
    "qc": {
     "draft": {
      "total": 65.0,
@@ -31324,8 +31326,32 @@
      "pacing": 7.85,
      "run_id": "52413579325",
      "updated": "2026-12-29T00:37:04Z"
+    },
+    "post": {
+     "score": 97.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false,
+     "criteria": {
+      "technical": 1.0,
+      "loudness": 1.0,
+      "silence": 1.0,
+      "voice_asr": 1.0,
+      "sync": 1.0,
+      "layout": 1.0,
+      "frames": 1.0,
+      "brand": 1.0,
+      "thumbnail": 1.0,
+      "visual": 0.928,
+      "pacing": 0.94
+     }
     }
-   }
+   },
+   "voiced_sha": "85766c46048e709f",
+   "voiced_at": "2026-12-29T01:24:21Z",
+   "run_id": "52418969785",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/52418969785",
+   "artifact": "long-choosing-a-model-pt-BR"
   },
   {
    "id": "choosing-a-model.de",
