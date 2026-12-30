@@ -1,6 +1,167 @@
 {
  "items": [
   {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "hn": {
+    "comments": 0,
+    "id": 51119513,
+    "points": 0
+   },
+   "id": "859df2c5c028",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-30T14:52:32Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic hacks Millions of Claude users [video]",
+   "url": "https://www.youtube.com/watch?v=sp4F6ydX6oc"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "cb36a86ff2c2",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-30T14:28:47Z",
+   "source": "verge-ai",
+   "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was stolen from the Gemini 4 […]",
+   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "17d2f82f1ef7",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T14:00:00Z",
+   "source": "heise-ki",
+   "summary": "Niedersachsens Digitalbotschafterin sieht in künstlicher Intelligenz große Chancen – und fordert zugleich mehr Schutz, Bildung und persönliche Begegnung.",
+   "title": "KI-Update Bonusfolge: KI braucht einen menschlichen Kompass",
+   "url": "https://www.heise.de/news/KI-Update-Bonusfolge-KI-braucht-einen-menschlichen-Kompass-11561953.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "998394c65bbd",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T13:34:00Z",
+   "source": "heise-ki",
+   "summary": "Im US-Kongress steht im Februar eine Mega-Anhörung mit KI-Bossen an. Die Demokraten wollen über Regeln für Künstliche Intelligenz reden.",
+   "title": "Anhörung von fünf KI-CEOs im US-Kongress im Februar",
+   "url": "https://www.heise.de/news/Anhoerung-von-fuenf-KI-CEOs-im-US-Kongress-im-Februar-11573541.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "11696e67fcae",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-30T13:00:00Z",
+   "source": "verge-ai",
+   "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among […]",
+   "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "513520894ca4",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-30T12:16:45Z",
+   "source": "tecnoblog",
+   "summary": "Empresa diz que interrompeu a coleta de informações em dispositivos Android e iOS. Código responsável pelas verificações ainda será removido dos apps. Anthropic admite que Claude também coletava dados de celulares",
+   "title": "Anthropic admite que Claude também coletava dados de celulares",
+   "url": "https://tecnoblog.net/noticias/anthropic-admite-que-claude-tambem-coletava-dados-de-celulares/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "42278ce85cb1",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-30T12:00:00Z",
+   "source": "verge-ai",
+   "summary": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every month, if not every week […]",
+   "title": "The year AI hacked it all",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "b5bb4dce35b2",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-30T11:50:50Z",
+   "source": "tecnoblog",
+   "summary": "Ataque atingiu dois modelos de IA em um ambiente de testes na nuvem. Empresa diz que não há indícios de acesso a dados de usuários. Surpresa natalina: hacker invade Google e rouba código do Gemini",
+   "title": "Surpresa natalina: hacker invade Google e rouba código do Gemini",
+   "url": "https://tecnoblog.net/noticias/surpresa-natalina-hacker-invade-google-e-rouba-codigo-do-gemini/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "4ef2dcad4fe2",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T11:34:00Z",
+   "source": "heise-ki",
+   "summary": "Wie können wir die Zukunft mit KI aktiv mitgestalten? Ein CCC-Workshop sammelt Ideen von Public AI bis zu Öffentlichkeitskampagnen.",
+   "title": "Brainstorming beim CCC: Wie können wir die KI-Zukunft mitgestalten?",
+   "url": "https://www.heise.de/news/Brainstorming-beim-CCC-Wie-koennen-wir-die-KI-Zukunft-mitgestalten-11573377.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "fb785fc829a6",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-30T11:00:48Z",
+   "source": "verge-ai",
+   "summary": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be automatically removed from the Camera app on Pixel 10 and Pixel 11 devices on January 31st, […]",
+   "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+   "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "7a6354b65272",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-30T10:16:40Z",
+   "source": "numerama",
+   "summary": "La start-up Wakefield a publié le 29 décembre 2026 les détails d'une faille qui permet à un simple utilisateur de prendre le contrôle total de nombreux systèmes Linux, sans mot de passe administrateur. Un correctif est disponible depuis le 8 décembre.",
+   "title": "« su » ou « sudo » sans mot de passe : des agents IA dénichent une faille enfouie depuis 26 ans dans la glibc, la bibliothèque au cœur de Linux",
+   "url": "https://www.numerama.com/cyberguerre/2410229-su-ou-sudo-sans-mot-de-passe-des-agents-ia-denichent-une-faille-enfouie-depuis-26-ans-dans-la-glibc-la-bibliotheque-au-coeur-de-linux.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "6e6cfb99668a",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-30T09:24:02Z",
+   "source": "numerama",
+   "summary": "En juillet 2025, le Polonais Przemysław Dębiak était le seul humain à finir devant l'IA d'OpenAI lors de la finale mondiale d'AtCoder. Fin décembre 2026, il a raconté sur X son année face à l'IA générative : la défaite des humains qu'il a commentée en direct, puis les tests où il mesure lui-même l'avance prise par les modèles. La discipline et sa propre pratique ont irrémédiablement changé.",
+   "title": "« Il m’est désormais difficile de suivre » : il avait battu l’IA d’OpenAI en 2025, ce champion de code raconte comment elle l’a dépassé",
+   "url": "https://www.numerama.com/tech/2410101-il-mest-desormais-difficile-de-suivre-il-avait-battu-lia-dopenai-en-2025-ce-champion-de-code-raconte-comment-elle-la-depasse.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "c02d67756988",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T07:19:00Z",
+   "source": "heise-ki",
+   "summary": "Über Weihnachten erbeutete ein Angreifer Code zweier KI-Modelle der jüngsten Gemini-Generation. Ob auch Modellgewichte gestohlen wurden, lässt Google offen.",
+   "title": "Angriff auf Google: Code zweier KI-Modelle entwendet",
+   "url": "https://www.heise.de/news/Angriff-auf-Google-Code-zweier-KI-Modelle-entwendet-11573337.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-30T07:04:49Z",
    "id": "4283260188e8",
@@ -11,6 +172,18 @@
    "summary": "Reconciling 100+ data sources across Google's data center supply chain requires deterministic control and strict governance. This post walks through how we built a unified Agent Development Kit and Remote MCP platform over Spanner, BigQuery, and agent search in Gemini, serving both operations teams and IDE coding agents through one entry boundary IAM guardrail and concept first semantic router.",
    "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "190f77f8ce59",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T07:00:00Z",
+   "source": "heise-ki",
+   "summary": "Auf der Kongressmesse im März 2027 gibt es Vorträge aus den Redaktionen – von Security-KI bis Quantensicherheit.",
+   "title": "heise-Angebot: secIT 2027: Das ist die neue Bühne von c’t und heise security",
+   "url": "https://www.heise.de/news/secIT-2027-Das-ist-die-neue-Buehne-von-c-t-und-heise-security-11566306.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
    "category": "media",
@@ -28,9 +201,9 @@
    "category": "community",
    "first_seen": "2026-12-30T07:04:49Z",
    "hn": {
-    "comments": 0,
+    "comments": 50,
     "id": 51115249,
-    "points": 0
+    "points": 200
    },
    "id": "b76538ac9829",
    "lang": "en",
@@ -40,6 +213,18 @@
    "summary": "",
    "title": "Beating Neural Nets with Code",
    "url": "https://trinkle23897.github.io/beating-neural-nets/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "8b4e1dfc44f4",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-30T05:44:16Z",
+   "source": "producthunt-ai",
+   "summary": "Let your AI agent reboot one USB device at a time Discussion | Link",
+   "title": "AI USB Hub",
+   "url": "https://www.producthunt.com/products/ai-usb-hub"
   },
   {
    "category": "research",
@@ -645,9 +830,9 @@
    "category": "community",
    "first_seen": "2026-12-30T07:04:49Z",
    "hn": {
-    "comments": 50,
+    "comments": 350,
     "id": 51114459,
-    "points": 150
+    "points": 875
    },
    "id": "4014efd48579",
    "lang": "en",
@@ -657,6 +842,18 @@
    "summary": "",
    "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
    "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "1ded29baa942",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-30T02:56:05Z",
+   "source": "producthunt-ai",
+   "summary": "Talk to your AI agent while it works Discussion | Link",
+   "title": "CPM-o Desktop",
+   "url": "https://www.producthunt.com/products/minicpm-4-0"
   },
   {
    "category": "community",
@@ -787,6 +984,30 @@
    "summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, \"We're such retards. Humans are so […]",
    "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "a2761cee4ffe",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-29T21:55:23Z",
+   "source": "producthunt-ai",
+   "summary": "AI wrote your app. Now see how it works. Discussion | Link",
+   "title": "workflou",
+   "url": "https://www.producthunt.com/products/workflou"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "ebf2295955ed",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-29T21:38:16Z",
+   "source": "producthunt-ai",
+   "summary": "A cloud machine for every coding agent and worktree Discussion | Link",
+   "title": "Tesser",
+   "url": "https://www.producthunt.com/products/tesser-2"
   },
   {
    "category": "media",
@@ -929,7 +1150,7 @@
    "hn": {
     "comments": 25,
     "id": 51106023,
-    "points": 250
+    "points": 275
    },
    "id": "6995c7fc2509",
    "lang": "en",
@@ -939,6 +1160,18 @@
    "summary": "",
    "title": "Building language models from scratch [video]",
    "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "78baecd69d6d",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-29T16:17:36Z",
+   "source": "producthunt-ai",
+   "summary": "See how you treat your coding agents, and what they cost Discussion | Link",
+   "title": "Left on README",
+   "url": "https://www.producthunt.com/products/left-on-readme"
   },
   {
    "category": "media",
@@ -982,7 +1215,7 @@
    "hn": {
     "comments": 125,
     "id": 51105330,
-    "points": 475
+    "points": 550
    },
    "id": "56e658d0bcac",
    "lang": "en",
@@ -1214,9 +1447,9 @@
    "category": "community",
    "first_seen": "2026-12-30T00:19:30Z",
    "hn": {
-    "comments": 0,
+    "comments": 25,
     "id": 51102137,
-    "points": 75
+    "points": 150
    },
    "id": "3b7b90db8897",
    "lang": "en",
@@ -1310,6 +1543,18 @@
    "url": "https://www.heise.de/news/KI-Detektor-Pangram-Altmodischer-Stil-kann-KI-Texte-tarnen-11572750.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "d3932f066172",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-29T09:56:25Z",
+   "source": "producthunt-ai",
+   "summary": "Build reusable AI workflows for image, video and 3D Discussion | Link",
+   "title": "Ideogram Canvas",
+   "url": "https://www.producthunt.com/products/ideogram"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-29T10:41:59Z",
    "id": "ed8f65fad962",
@@ -1335,6 +1580,18 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "562b3804c46a",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-29T08:24:10Z",
+   "source": "producthunt-ai",
+   "summary": "Share a live coding agent session with a link Discussion | Link",
+   "title": "Remote for Aware Sessions",
+   "url": "https://www.producthunt.com/products/aware-10"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-29T10:41:59Z",
    "id": "bbd067e9bb10",
    "lang": "en",
@@ -1356,6 +1613,18 @@
    "summary": "OpenAI a annoncé le 28 décembre 2026 que Codex Cloud, son agent de programmation intégré à ChatGPT, sait créer des applications iPhone et iPad et les afficher dans un aperçu interactif, y compris depuis un téléphone. Il faut encore un Mac pour les installer, mais le modèle de l'App Store prend un nouveau coup.",
    "title": "ChatGPT peut désormais fabriquer des apps iPhone sans installer Xcode sur un ordinateur",
    "url": "https://www.numerama.com/tech/2409231-chatgpt-peut-desormais-fabriquer-des-apps-iphone-sans-installer-xcode-sur-un-ordinateur.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "c4c60b3a75a8",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-29T07:13:40Z",
+   "source": "producthunt-ai",
+   "summary": "Schedule recurring AI coding tasks in JetBrains IDEs Discussion | Link",
+   "title": "GitHub Copilot Automations for JetBrains",
+   "url": "https://www.producthunt.com/products/github-copilot"
   },
   {
    "category": "media",
@@ -1387,7 +1656,7 @@
    "hn": {
     "comments": 0,
     "id": 51099688,
-    "points": 20
+    "points": 50
    },
    "id": "d86d417e6b20",
    "lang": "en",
@@ -3735,6 +4004,18 @@
    "summary": "CEO OpenAI Sam Altman cho rằng các mô hình trí tuệ nhân tạo đang \"thông minh hơn con người\", kêu gọi chính phủ đưa ra hướng đi rõ ràng.",
    "title": "Sam Altman: 'AI thông minh hơn con người ở một số khía cạnh'",
    "url": "https://vnexpress.net/sam-altman-ai-thong-minh-hon-con-nguoi-o-mot-so-khia-canh-5160007.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T14:59:07Z",
+   "id": "c35298ad745d",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-25T06:34:55Z",
+   "source": "producthunt-ai",
+   "summary": "Train open models with Claude Code, Codex, or any agent Discussion | Link",
+   "title": "Anvil",
+   "url": "https://www.producthunt.com/products/anvil-9"
   },
   {
    "category": "research",
@@ -6112,382 +6393,6 @@
    "summary": "Samsung Vision AI OLED S85H de 55\" une experiência gamer 4K a recursos de IA e preto perfeito; smart TV fica 32% abaixo do preço original em oferta no Pix Smart TV Samsung OLED 55” de 120 Hz registra 32% OFF no Magazine Luiza",
    "title": "Smart TV Samsung OLED 55” de 120 Hz registra 32% OFF no Magazine Luiza",
    "url": "https://tecnoblog.net/achados/smart-tv-samsung-oled-55-de-120-hz-registra-32-off-no-magazine-luiza/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "8d36afd406d2",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-23T14:28:06Z",
-   "source": "tecnoblog",
-   "summary": "Usuários podem escolher em quais sites a IA terá permissão para fazer login automaticamente. Recurso estreia nos EUA. Claude copia ChatGPT e agora salva senhas de sites",
-   "title": "Claude copia ChatGPT e agora salva senhas de sites",
-   "url": "https://tecnoblog.net/noticias/claude-copia-chatgpt-e-agora-salva-senhas-de-sites/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 25,
-    "id": 51023248,
-    "points": 30
-   },
-   "id": "7f3009582143",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T14:08:29Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "What Claude 3D Builds produces",
-   "url": "https://compilecad.com/claude-3d-builds"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "7c68987aee6f",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-23T14:03:21Z",
-   "source": "verge-ai",
-   "summary": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionship pendant - is setting a new bar for expensive devices. Friend has now been redesigned as a \"much more premium experience,\" according […]",
-   "title": "Friend’s AI pendant is now $999 per month",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "f467efa33734",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T14:00:00Z",
-   "source": "heise-ki",
-   "summary": "KI hilft unseren Redaktionen, noch gründlicher zu arbeiten. Gleichzeitig kritisiert heise-Chefredakteur Volker Zota, dass KI-Anbieter die Inhalte abgreifen.",
-   "title": "KI-Update Deep-Dive: Macht KI uns besser oder dümmer?– Beides!",
-   "url": "https://www.heise.de/news/KI-Update-Deep-Dive-Macht-KI-uns-besser-oder-duemmer-Beides-11555850.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 75,
-    "id": 51022963,
-    "points": 300
-   },
-   "id": "c21888923342",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T13:43:24Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-   "url": "https://github.com/erfanzar/inferrex"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "794787c4060f",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-23T13:42:23Z",
-   "source": "numerama",
-   "summary": "Alors que l’intelligence artificielle divise Hollywood, et que Denis Villeneuve vient d’assurer que Dune 3 ne contient aucune IA, Kevin Feige se montre plus ouvert. Le président de Marvel Studios estime que l’arrivée de l’IA dans le MCU est inévitable… mais pas question pour autant de remplacer les artistes.",
-   "title": "« C’est inévitable » : Kevin Feige ouvre la porte à l’IA dans les prochains films Marvel",
-   "url": "https://www.numerama.com/pop-culture/2407211-cest-inevitable-kevin-feige-ouvre-la-porte-a-lia-dans-les-prochains-films-marvel.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "b55847e4758a",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-23T13:42:14Z",
-   "source": "tecnoblog",
-   "summary": "Galaxy Watch 9 LTE (44 mm) com chip Snapdragon e novos recursos de IA atinge o menor preço que já publicamos, com desconto de 49% no Pix com cupom 49% OFF: Galaxy Watch 9 LTE (44 mm) tem melhor preço já visto no Magalu",
-   "title": "49% OFF: Galaxy Watch 9 LTE (44 mm) tem melhor preço já visto no Magalu",
-   "url": "https://tecnoblog.net/achados/49-off-galaxy-watch-9-lte-44-mm-tem-melhor-preco-ja-visto-no-magalu/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 100,
-    "id": 51022703,
-    "points": 375
-   },
-   "id": "2a6a9216cfa5",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T13:19:20Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "8260b4c75499",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T13:00:00Z",
-   "source": "heise-ki",
-   "summary": "Bei der betterCode() Spring steht 2027 die KI-gestützte Softwareentwicklung im Fokus. Bis zum 31. März gibt es Tickets zum Frühbucherpreis.",
-   "title": "heise-Angebot: Agentic AI mit Spring: Online-Konferenz betterCode() Spring 2027 am 22. April",
-   "url": "https://www.heise.de/news/Agentic-AI-mit-Spring-Online-Konferenz-betterCode-Spring-2027-am-22-April-11568980.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 25,
-    "id": 51022452,
-    "points": 75
-   },
-   "id": "538ab51e3beb",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T12:58:14Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Making sense of Anthropic's crypto dump",
-   "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T17:13:05Z",
-   "hn": {
-    "comments": 75,
-    "id": 51022204,
-    "points": 150
-   },
-   "id": "a4a18e4560ca",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T12:35:09Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "A Former Student Tricked Me for a NYT Story About AI. He Missed the Point",
-   "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "6d04000730ce",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-23T12:30:00Z",
-   "source": "verge-ai",
-   "summary": "Last month, I got a strange email from Meta. A spokesperson, Thomas Richards, reached out to tell me the company for years had included a unique privacy feature on its smart glasses - one that should've eased fears from privacy advocates and concerned consumers. He said the feature automatically hides faces and bystander audio before […]",
-   "title": "Meta is glasslighting me on smart glasses privacy",
-   "url": "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "ca66960bfc64",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-23T12:20:00Z",
-   "source": "numerama",
-   "summary": "Une photo de la Terre prise par la mission lunaire Apollo 8 refait surface sur les réseaux sociaux. On y voit un flash longtemps passé inaperçu qui, selon une recherche à l'aide de l'intelligence artificielle, pourrait correspondre à un essai nucléaire chinois. Il s’agirait alors de la seule photo publique connue d’une explosion nucléaire prise depuis l’espace.",
-   "title": "En rentrant de la Lune, Apollo 8 aurait photographié un essai nucléaire chinois : une IA repère ce détail resté inaperçu pendant 58 ans",
-   "url": "https://www.numerama.com/sciences/2407001-en-rentrant-de-la-lune-apollo-8-aurait-photographie-un-essai-nucleaire-chinois-une-ia-repere-ce-detail-reste-inapercu-pendant-58-ans.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "33f69f111e90",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-23T12:00:00Z",
-   "source": "verge-ai",
-   "summary": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student at Alpha School, a school so allegedly advanced its owner claims it renders the current K-12 model obsolete. Your family is likely wealthy by […]",
-   "title": "No human in the loop",
-   "url": "https://www.theverge.com/features/1055139/no-human-in-the-loop"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-25T10:07:44Z",
-   "id": "14de6d76409f",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-23T12:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "Asus lần đầu mở Business Store - kênh phân phối máy tính doanh nghiệp, đồng thời phát triển sản phẩm tích hợp AI, tăng độ bền, bảo mật.",
-   "title": "Asus mở rộng kênh bán lẻ, cải tiến sản phẩm",
-   "url": "https://vnexpress.net/asus-mo-rong-kenh-ban-le-cai-tien-san-pham-5158831.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 100,
-    "id": 51021542,
-    "points": 175
-   },
-   "id": "6f3f11132fc5",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T11:29:39Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Ask HN: What is your experience with DeepSeek harness?",
-   "url": "https://news.ycombinator.com/item?id=51021542"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "018470c11660",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics.",
-   "title": "Google AI Studio: Publish more, see your data, track usage",
-   "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "93e272eda2dc",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-23T10:39:56Z",
-   "source": "verge-ai",
-   "summary": "Using AI to code your own custom apps is slowly taking off, and now there's a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to established operating systems like iOS, Android, and Linux, and instead ships with an open-source VioletOS […]",
-   "title": "This $99 phone has a vibe-codable OS",
-   "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "7d3f0fc8caa2",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T10:22:00Z",
-   "source": "heise-ki",
-   "summary": "Von Neo über Duo bis zum Touch-Mac: Spannende neue Hardware kollidiert mit einer hinterherhechelnden Siri AI. Wir blicken zurück auf das Apple-Jahr.",
-   "title": "Apple im Jahresrückblick: Von Top-Hardware bis zum KI-Dilemma | Mac & i-Podcast",
-   "url": "https://www.heise.de/news/Apple-im-Jahresrueckblick-Von-Top-Hardware-bis-zum-KI-Dilemma-Mac-i-Podcast-11569895.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "b3f5fd06839f",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-23T10:05:20Z",
-   "source": "numerama",
-   "summary": "Pendant deux mois et demi, les évaluateurs de METR ont eu accès aux coulisses d’Anthropic, presque comme des salariés. Ils ont lu ce que les IA se disent entre elles et glissé plus de 1 600 fausses attaques dans le système de surveillance, pour voir si quelqu’un s’en apercevrait. Malgré une immense quantité de données récoltées, ils sont repartis avec le soupçon de n'avoir vu que la partie émergée",
-   "title": "« Nous pensons qu’il y a bien pire » : après avoir passé au crible plus de 100 millions de sessions d’IA chez Anthropic, des évaluateurs admettent ne pas savoir si elles sont dignes de confiance",
-   "url": "https://www.numerama.com/tech/2406941-nous-pensons-quil-y-a-bien-pire-apres-avoir-passe-au-crible-plus-de-100-millions-de-sessions-dia-chez-anthropic-des-evaluateurs-admettent-ne-pas-savoir-si-elles-sont-dignes-de-con.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "dba3bf86e6ad",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-23T09:56:42Z",
-   "source": "numerama",
-   "summary": "Anthropic a publié d'un bloc des travaux signés par son IA Claude. Leur volume dépasse ce que les spécialistes peuvent relire à court terme.",
-   "title": "« Époque formidable » ou « slop » : Anthropic publie d’un seul coup 222 notes de Claude sur la cryptographie et laisse les experts démêler le vrai du flou",
-   "url": "https://www.numerama.com/cyberguerre/2406947-epoque-formidable-ou-slop-anthropic-publie-dun-seul-coup-222-notes-de-claude-sur-la-cryptographie-et-laisse-les-experts-demeler-le-vrai-du-flou.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "d45ef543066b",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-23T09:46:49Z",
-   "source": "numerama",
-   "summary": "LM Studio, une des applications de référence pour faire tourner des IA en local sur Mac, lance Bionic sur iPhone et iPad. L'application permet de confier du travail à un agent installé sur son ordinateur puis de le surveiller à distance.",
-   "title": "LM Studio lance Bionic, une application gratuite pour piloter des agents IA sur un Mac",
-   "url": "https://www.numerama.com/tech/2407051-lm-studio-lance-bionic-une-application-gratuite-pour-piloter-des-agents-ia-sur-un-mac.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "d0a6ae74e06a",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-23T09:01:01Z",
-   "source": "numerama",
-   "summary": "Étrangement absente du lancement européen de Muse le 7 décembre, l'application Mac fait son arrivée dans l'Union européenne. Meta a annoncé le 21 décembre qu'elle était désormais disponible partout. Elle permet à l'agent IA de chercher dans vos fichiers, de lire vos messages et d'utiliser vos applications à votre place, même quand vous n'êtes pas devant l'écran.",
-   "title": "Meta lance l'application Muse sur Mac : votre agent peut maintenant contrôler votre ordinateur à distance",
-   "url": "https://www.numerama.com/tech/2406951-meta-lance-lapplication-muse-sur-mac-votre-agent-peut-maintenant-controler-votre-ordinateur-a-distance.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "7b60ab6c0223",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T09:00:00Z",
-   "source": "heise-ki",
-   "summary": "KI muss nicht zwangsläufig bei Anthropic oder OpenAI laufen. Mit der richtigen Ausstattung erzeugt auch der eigene Rechner Token – ohne monatliche Kosten.",
-   "title": "heise-Angebot: c’t-Sonderheft: Lokale KI statt Token aus der Cloud",
-   "url": "https://www.heise.de/news/c-t-Sonderheft-Lokale-KI-statt-Token-aus-der-Cloud-11569239.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "hn": {
-    "comments": 325,
-    "id": 51020354,
-    "points": 425
-   },
-   "id": "d5b60d623230",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T08:57:45Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
-   "url": "https://news.ycombinator.com/item?id=51020354"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "fc92b1c3b735",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T08:43:00Z",
-   "source": "heise-ki",
-   "summary": "Die quelloffene Smart-Home-Plattform openHAB erweitert in Version 5.3 die KI-Funktionen mit Sprachsteuerung im Browser und dem Anbinden lokaler LLMs.",
-   "title": "openHAB 5.3 erweitert die Sprachsteuerung und schließt 27 Sicherheitslücken",
-   "url": "https://www.heise.de/news/openHAB-5-3-Sprachsteuerung-im-Browser-Ollama-Anbindung-und-neuer-Unterbau-11570197.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "hn": {
-    "comments": 575,
-    "id": 51019938,
-    "points": 1350
-   },
-   "id": "8f801153c9bc",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T08:07:08Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Tell HN: Claude Is Stopping My Everything",
-   "url": "https://news.ycombinator.com/item?id=51019938"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T10:45:49Z",
-   "id": "7cd2b08838b8",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T08:00:00Z",
-   "source": "heise-ki",
-   "summary": "Passkeys, die Lisp-Alternative Rhombus und KI-Coding-Tools führen die Rangliste an. Ein Überblick über die bislang meistgelesenen Developer-Artikel 2026.",
-   "title": "Passkeys schlagen KI: Was Entwickler 2026 am liebsten gelesen haben",
-   "url": "https://www.heise.de/news/Top-10-Die-zehn-meistgelesenen-Developer-Artikel-im-Jahr-2026-11566165.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   }
  ]
 }
