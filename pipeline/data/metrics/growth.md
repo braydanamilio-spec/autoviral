@@ -1,7 +1,7 @@
-# Growth report 2026-12-29
+# Growth report 2026-12-30
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 76490 views, 71960 visits
+- Traffic (28d): 78140 views, 73590 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -18,9 +18,9 @@
 | mcp là gì trong kinh doanh | new_article | vi/token-la-gi |
 | prompt chatgpt dành cho giáo viên sinh viên | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | ai miễn phí mạnh nhất hiện nay | new_article | vi/quy-trinh-cong-cu-ai-mien-phi |
-| ai viết thiệp hồng sai tên em karaoke | new_article | - |
 | chatgpt cho giáo viên | new_article | vi/token-moi-giay-cua-llm |
-| n8n tự động đăng bài facebook | new_article | vi/tu-dong-hoa-email-voi-n8n-va-ai |
+| n8n đăng bài facebook | new_article | vi/quy-trinh-viet-content-bang-ai |
+| prompt chatgpt dạy học | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | prompt chatgpt edit video | new_article | vi/markdown-co-ban-viet-prompt-doc-cau-tra-loi |
 | token ai giá rẻ | new_article | vi/token-la-gi |
 
@@ -30,19 +30,19 @@
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
+| n8n login | new_article | en/self-host-n8n-docker |
+| ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
-| ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
-| ai agent accountability act | new_article | en/what-are-agent-skills |
+| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | claude code for beginners | new_article | en/what-is-an-api |
 | llm api cost optimization | new_article | en/run-ai-model-offline-ollama |
-| mcp server in vscode | new_article | en/mcp-server-tutorial |
-| n8n login | new_article | en/self-host-n8n-docker |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
-| chatgpt vs copilot chess | new_article | en/claude-code-vs-codex-vs-copilot |
+| llm langchain | new_article | en/run-ai-model-offline-ollama |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
-| mcp server in telugu | new_article | en/mcp-server-tutorial |
-| n8n academy | new_article | en/self-host-n8n-docker |
+| llm tokens context window temperature | new_article | - |
+| mcp server in vscode | new_article | en/mcp-server-tutorial |
+| n8n node | new_article | en/self-host-n8n-docker |
+| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
 
 ## Lowest scoring articles
 
