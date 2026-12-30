@@ -34,19 +34,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 225,
+   "hn_points": 425,
    "id": "s-ba1488b8e8",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.83,
-    "heat": 0.88,
+    "fresh": 0.67,
+    "heat": 0.98,
     "trust": 0.6
    },
    "published": "2026-12-29T15:45:09Z",
-   "score": 79,
+   "score": 78,
    "sources": [
     "https://github.com/simeronAI/marlin"
    ],
@@ -78,12 +78,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.58,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T14:26:54Z",
-   "score": 78,
+   "score": 71,
    "sources": [
     "https://twitter.com/dennisivy11/status/2137618379943084101"
    ],
@@ -115,12 +115,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.58,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T14:16:35Z",
-   "score": 78,
+   "score": 71,
    "sources": [
     "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
    ],
@@ -154,12 +154,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T11:11:29Z",
-   "score": 74,
+   "score": 69,
    "sources": [
     "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
    ],
@@ -184,44 +184,6 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 125,
-   "id": "s-f343a8a2fb",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.79,
-    "trust": 0.6
-   },
-   "published": "2026-12-29T14:34:56Z",
-   "score": 71,
-   "sources": [
-    "https://kantiai.com/"
-   ],
-   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
-   "topics": [
-    "models",
-    "media"
-   ],
-   "type": "community",
-   "url": "https://kantiai.com/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
    "hn_points": 100,
    "id": "s-b32dc927a7",
    "orgs": [
@@ -229,12 +191,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.74,
     "trust": 0.6
    },
    "published": "2026-12-29T15:18:47Z",
-   "score": 70,
+   "score": 66,
    "sources": [
     "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
    ],
@@ -266,12 +228,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.42,
+    "fresh": 0.33,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T01:18:53Z",
-   "score": 67,
+   "score": 65,
    "sources": [
     "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
    ],
@@ -296,28 +258,31 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 1725,
-   "id": "s-4534ed39f7",
+   "hn_points": 0,
+   "id": "s-86cb063b9e",
    "orgs": [
-    "hackernews"
+    "google"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
+    "fit": 0.92,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.8
    },
-   "published": "2026-12-28T20:36:07Z",
+   "published": "2026-12-30T00:19:30Z",
    "score": 65,
    "sources": [
-    "https://de-claude.net/"
+    "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
    ],
-   "title": "Time to DeClaude",
+   "title": "Tuning evaluation metrics to your agent's domain",
    "topics": [
-    "models"
+    "agents",
+    "models",
+    "research",
+    "learn"
    ],
-   "type": "community",
-   "url": "https://de-claude.net/"
+   "type": "news",
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
   },
   {
    "channels": [
@@ -333,65 +298,29 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 1100,
-   "id": "s-6d30b833ec",
+   "hn_points": 125,
+   "id": "s-f343a8a2fb",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
+    "fresh": 0.58,
+    "heat": 0.79,
     "trust": 0.6
    },
-   "published": "2026-12-28T20:36:56Z",
+   "published": "2026-12-29T14:34:56Z",
    "score": 65,
    "sources": [
-    "https://github.com/LayoutXML/Umber-Finch-check"
+    "https://kantiai.com/"
    ],
-   "title": "Check if Claude Desktop's hidden device check ran on your computer",
+   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
    "topics": [
-    "models"
+    "models",
+    "media"
    ],
    "type": "community",
-   "url": "https://github.com/LayoutXML/Umber-Finch-check"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 825,
-   "id": "s-eebd76522f",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-28T19:51:59Z",
-   "score": 65,
-   "sources": [
-    "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
-   ],
-   "title": "The Mind of a DeepSeek Engineer",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+   "url": "https://kantiai.com/"
   },
   {
    "channels": [
@@ -432,6 +361,44 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-ed65c23e13",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-30T00:19:30Z",
+   "score": 59,
+   "sources": [
+    "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+   ],
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "topics": [
+    "agents",
+    "learn"
+   ],
+   "type": "news",
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+  },
+  {
    "channels": [],
    "draftable": false,
    "hn_points": 550,
@@ -441,12 +408,12 @@
    ],
    "parts": {
     "fit": 0.17,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T11:37:46Z",
-   "score": 61,
+   "score": 57,
    "sources": [
     "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
    ],
@@ -469,45 +436,6 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 50,
-   "id": "s-9148e31342",
-   "orgs": [
-    "google",
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.0,
-    "heat": 0.63,
-    "trust": 0.8
-   },
-   "published": "2026-12-22T23:28:45Z",
-   "score": 60,
-   "sources": [
-    "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-   ],
-   "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
    "hn_points": 0,
    "id": "s-0a64d9598d",
    "orgs": [
@@ -515,12 +443,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.92
    },
    "published": "2026-12-29T15:00:00Z",
-   "score": 54,
+   "score": 50,
    "sources": [
     "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
    ],
@@ -544,57 +472,18 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-1c94f3bb5a",
-   "orgs": [
-    "aws"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-29T16:50:05Z",
-   "score": 54,
-   "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
-   ],
-   "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
-   "topics": [
-    "agents",
-    "models",
-    "learn"
-   ],
-   "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
    "id": "s-5b47fd9501",
    "orgs": [
     "google"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.92
    },
    "published": "2026-12-29T15:00:00Z",
-   "score": 54,
+   "score": 50,
    "sources": [
     "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
    ],
@@ -604,43 +493,6 @@
    ],
    "type": "news",
    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-b24021b6f9",
-   "orgs": [
-    "aws"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.65
-   },
-   "published": "2026-12-29T16:52:04Z",
-   "score": 51,
-   "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
-   ],
-   "title": "Reuse Layer: What compounds when AI engineers leave the room",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
   },
   {
    "channels": [
@@ -654,12 +506,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.83,
+    "fresh": 0.67,
     "heat": 0.0,
     "trust": 0.5
    },
    "published": "2026-12-29T15:19:32Z",
-   "score": 47,
+   "score": 43,
    "sources": [
     "https://tecnoblog.net/noticias/chatgpt-permite-testar-apps-para-iphone-sem-precisar-de-um-mac/"
    ],
@@ -670,64 +522,6 @@
    ],
    "type": "news",
    "url": "https://tecnoblog.net/noticias/chatgpt-permite-testar-apps-para-iphone-sem-precisar-de-um-mac/"
-  },
-  {
-   "channels": [
-    "de"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-9a0a752e77",
-   "orgs": [
-    "heise"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.55
-   },
-   "published": "2026-12-29T17:04:00Z",
-   "score": 43,
-   "sources": [
-    "https://www.heise.de/news/Claude-Anthropic-zieht-Ueberwachungsfunktion-nach-Spyware-Vorwuerfen-zurueck-11573129.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-   ],
-   "title": "Claude: Anthropic zieht Überwachungsfunktion nach Spyware-Vorwürfen zurück",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://www.heise.de/news/Claude-Anthropic-zieht-Ueberwachungsfunktion-nach-Spyware-Vorwuerfen-zurueck-11573129.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "channels": [
-    "fr"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-5b7ffb28cd",
-   "orgs": [
-    "numerama"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.58,
-    "heat": 0.0,
-    "trust": 0.5
-   },
-   "published": "2026-12-29T07:20:36Z",
-   "score": 40,
-   "sources": [
-    "https://www.numerama.com/tech/2409231-chatgpt-peut-desormais-fabriquer-des-apps-iphone-sans-installer-xcode-sur-un-ordinateur.html"
-   ],
-   "title": "ChatGPT peut désormais fabriquer des apps iPhone sans installer Xcode sur un ordinateur",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://www.numerama.com/tech/2409231-chatgpt-peut-desormais-fabriquer-des-apps-iphone-sans-installer-xcode-sur-un-ordinateur.html"
   },
   {
    "channels": [
