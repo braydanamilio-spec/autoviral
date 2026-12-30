@@ -1,12 +1,107 @@
 {
  "stories": [
   {
-   "age_hours": 0.0,
+   "age_hours": 6.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.75,
+    "hn": 0.85,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T01:09:28Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 150,
+   "id": "s-8b2c1a0b24",
+   "items": [
+    "f3a980e99629"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 53,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "ChatGPT is not your friend",
+   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+  },
+  {
+   "age_hours": 2.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.82,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T04:39:27Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 150,
+   "id": "s-5d15ba3af1",
+   "items": [
+    "4014efd48579"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 52,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+  },
+  {
+   "age_hours": 15.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.5,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T15:45:09Z",
+   "fit_hits": [
+    "mistral",
+    "gemma"
+   ],
+   "hn_points": 475,
+   "id": "s-ba1488b8e8",
+   "items": [
+    "56e658d0bcac"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "url": "https://github.com/simeronAI/marlin"
+  },
+  {
+   "age_hours": 6.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.92,
-    "freshness": 1.0,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -28,7 +123,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 55,
+   "score": 48,
    "sources": [
     "google-dev"
    ],
@@ -36,44 +131,45 @@
    "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
   },
   {
-   "age_hours": 8.6,
+   "age_hours": 2.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.98,
-    "trust": 0.6
+    "fit": 1.0,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
    },
-   "first_published": "2026-12-29T15:45:09Z",
+   "first_published": "2026-12-30T05:00:00Z",
    "fit_hits": [
-    "mistral",
-    "gemma"
+    "release",
+    "agent",
+    "update"
    ],
-   "hn_points": 425,
-   "id": "s-ba1488b8e8",
+   "hn_points": 0,
+   "id": "s-44c809c8a5",
    "items": [
-    "56e658d0bcac"
+    "3a95b8b7c039"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "arxiv"
    ],
    "priority": "normal",
-   "score": 53,
+   "score": 45,
    "sources": [
-    "hn-top"
+    "arxiv-cs-ai"
    ],
-   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
-   "url": "https://github.com/simeronAI/marlin"
+   "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+   "url": "https://arxiv.org/abs/2612.45506"
   },
   {
-   "age_hours": 13.2,
+   "age_hours": 19.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.5,
+    "freshness": 0.33,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -93,7 +189,7 @@
     "theverge"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 45,
    "sources": [
     "hn-top",
     "verge-ai"
@@ -102,12 +198,209 @@
    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
   },
   {
-   "age_hours": 0.0,
+   "age_hours": 109.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 1.0,
+    "freshness": 0.0,
+    "hn": 0.63,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-25T17:35:19Z",
+   "fit_hits": [
+    "agent",
+    "mcp",
+    "gemini"
+   ],
+   "hn_points": 50,
+   "id": "s-9148e31342",
+   "items": [
+    "af8d55c780f6",
+    "4283260188e8"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "google",
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "google-dev",
+    "hn-top"
+   ],
+   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-b7a065252d",
+   "items": [
+    "945feb233d07"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents",
+   "url": "https://arxiv.org/abs/2612.46034"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "open-source",
+    "agent",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-d3c10e6e4c",
+   "items": [
+    "dda5f2bb8cd8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation",
+   "url": "https://arxiv.org/abs/2612.45556"
+  },
+  {
+   "age_hours": 16.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T14:26:54Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 550,
+   "id": "s-267d9a2daf",
+   "items": [
+    "22bbce4c378d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+   "url": "https://twitter.com/dennisivy11/status/2137618379943084101"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-68cebca1b3",
+   "items": [
+    "481e90ec85be"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "TeamworkBench: A Paradigm-Agnostic Benchmark for Multi-Agent Collaboration in Minecraft",
+   "url": "https://arxiv.org/abs/2612.45869"
+  },
+  {
+   "age_hours": 16.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T14:16:35Z",
+   "fit_hits": [
+    "gemini"
+   ],
+   "hn_points": 950,
+   "id": "s-d67f36dfc8",
+   "items": [
+    "85ef19e2076e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+  },
+  {
+   "age_hours": 6.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.5,
-    "freshness": 1.0,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -126,7 +419,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 42,
    "sources": [
     "google-dev"
    ],
@@ -134,105 +427,12 @@
    "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
   },
   {
-   "age_hours": 9.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T14:26:54Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 550,
-   "id": "s-267d9a2daf",
-   "items": [
-    "22bbce4c378d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
-   "url": "https://twitter.com/dennisivy11/status/2137618379943084101"
-  },
-  {
-   "age_hours": 10.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T14:16:35Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 950,
-   "id": "s-d67f36dfc8",
-   "items": [
-    "85ef19e2076e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
-   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
-  },
-  {
-   "age_hours": 9.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.74,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T15:18:47Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 100,
-   "id": "s-b32dc927a7",
-   "items": [
-    "a7599c38c469"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
-   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
-  },
-  {
-   "age_hours": 57.5,
+   "age_hours": 64.3,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.33,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 0.85,
     "trust": 0.93
    },
@@ -252,7 +452,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 41,
    "sources": [
     "deepmind",
     "hn-top"
@@ -261,12 +461,43 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 8.4,
+   "age_hours": 19.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T11:37:46Z",
+   "fit_hits": [
+    "update"
+   ],
+   "hn_points": 550,
+   "id": "s-275a1740d5",
+   "items": [
+    "150789781c04"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+  },
+  {
+   "age_hours": 15.1,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
     "fit": 0.0,
-    "freshness": 0.67,
+    "freshness": 0.5,
     "hn": 0.39,
     "trust": 0.8
    },
@@ -287,7 +518,7 @@
     "hackernews"
    ],
    "priority": "skip",
-   "score": 43,
+   "score": 39,
    "sources": [
     "github-ai-blog",
     "hn-top"
@@ -296,12 +527,43 @@
    "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
   },
   {
-   "age_hours": 9.8,
+   "age_hours": 15.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.58,
+    "freshness": 0.42,
+    "hn": 0.74,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T15:18:47Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 100,
+   "id": "s-b32dc927a7",
+   "items": [
+    "a7599c38c469"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
+   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
+  },
+  {
+   "age_hours": 16.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
     "hn": 0.79,
     "trust": 0.6
    },
@@ -318,8 +580,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 43,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "hn-top"
    ],
@@ -327,43 +589,356 @@
    "url": "https://kantiai.com/"
   },
   {
-   "age_hours": 12.7,
+   "age_hours": 29.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.5,
+    "fit": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-29T11:37:46Z",
+   "first_published": "2026-12-29T01:18:53Z",
    "fit_hits": [
-    "update"
+    "claude"
    ],
-   "hn_points": 550,
-   "id": "s-275a1740d5",
+   "hn_points": 1025,
+   "id": "s-02098b1a61",
    "items": [
-    "150789781c04"
+    "3a291b5e5678"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 42,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
-   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+   "title": "Removing a fraud prevention test from Claude",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
   },
   {
-   "age_hours": 9.0,
+   "age_hours": 19.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.7,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T11:30:35Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 75,
+   "id": "s-29fab4f810",
+   "items": [
+    "3b7b90db8897"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+   "url": "https://github.com/colombo-77/trapman"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-10fa30ede3",
+   "items": [
+    "ec18036d5456"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Privasis Enterprise: Learning Need-to-Know Text Sanitization from the Sharing Context",
+   "url": "https://arxiv.org/abs/2612.45799"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-6a3fab2c66",
+   "items": [
+    "f165f1b6a04a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+   "url": "https://arxiv.org/abs/2612.45484"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-709d498993",
+   "items": [
+    "aff58852697d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "PREVENT: Preventing Premature Handoff in Service Agents",
+   "url": "https://arxiv.org/abs/2612.45922"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-97d5e319b9",
+   "items": [
+    "4e04c14d2f44"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong",
+   "url": "https://arxiv.org/abs/2612.45641"
+  },
+  {
+   "age_hours": 2.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-30T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-9eb6278f11",
+   "items": [
+    "76ad181f3ccc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "CoEMA: A Self-Evolving Online Data Agent for Continuous Model Adaptation",
+   "url": "https://arxiv.org/abs/2612.45872"
+  },
+  {
+   "age_hours": 34.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T20:36:07Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 1725,
+   "id": "s-4534ed39f7",
+   "items": [
+    "58241d6ab944"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Time to DeClaude",
+   "url": "https://de-claude.net/"
+  },
+  {
+   "age_hours": 34.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T20:36:56Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 1100,
+   "id": "s-6d30b833ec",
+   "items": [
+    "8782130a9bb8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Check if Claude Desktop's hidden device check ran on your computer",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check"
+  },
+  {
+   "age_hours": 35.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-28T19:51:59Z",
+   "fit_hits": [
+    "deepseek"
+   ],
+   "hn_points": 825,
+   "id": "s-eebd76522f",
+   "items": [
+    "669eac56d02e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "The Mind of a DeepSeek Engineer",
+   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+  },
+  {
+   "age_hours": 4.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.73,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T02:47:06Z",
+   "fit_hits": [],
+   "hn_points": 75,
+   "id": "s-677072b70f",
+   "items": [
+    "8c65c64dcb53"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+   "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026"
+  },
+  {
+   "age_hours": 15.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.67,
+    "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.5
    },
@@ -382,513 +957,13 @@
    "orgs": [
     "tecnoblog"
    ],
-   "priority": "normal",
-   "score": 42,
+   "priority": "skip",
+   "score": 35,
    "sources": [
     "tecnoblog"
    ],
    "title": "ChatGPT permite testar apps para iPhone sem precisar de um Mac",
    "url": "https://tecnoblog.net/noticias/chatgpt-permite-testar-apps-para-iphone-sem-precisar-de-um-mac/"
-  },
-  {
-   "age_hours": 23.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T01:18:53Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 1025,
-   "id": "s-02098b1a61",
-   "items": [
-    "3a291b5e5678"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Removing a fraud prevention test from Claude",
-   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-  },
-  {
-   "age_hours": 9.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-29T15:00:00Z",
-   "fit_hits": [
-    "launch"
-   ],
-   "hn_points": 0,
-   "id": "s-0a64d9598d",
-   "items": [
-    "14fb74086693"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "60 of our biggest announcements in 2026",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
-  },
-  {
-   "age_hours": 9.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-29T15:00:00Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-5b47fd9501",
-   "items": [
-    "bee614468977"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "The latest AI news we announced in December 2026",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
-  },
-  {
-   "age_hours": 12.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.6,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T11:30:35Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 40,
-   "id": "s-29fab4f810",
-   "items": [
-    "3b7b90db8897"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-   "url": "https://github.com/colombo-77/trapman"
-  },
-  {
-   "age_hours": 27.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T20:36:07Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 1725,
-   "id": "s-4534ed39f7",
-   "items": [
-    "58241d6ab944"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Time to DeClaude",
-   "url": "https://de-claude.net/"
-  },
-  {
-   "age_hours": 27.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T20:36:56Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 1100,
-   "id": "s-6d30b833ec",
-   "items": [
-    "8782130a9bb8"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Check if Claude Desktop's hidden device check ran on your computer",
-   "url": "https://github.com/LayoutXML/Umber-Finch-check"
-  },
-  {
-   "age_hours": 28.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T19:51:59Z",
-   "fit_hits": [
-    "deepseek"
-   ],
-   "hn_points": 825,
-   "id": "s-eebd76522f",
-   "items": [
-    "669eac56d02e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "The Mind of a DeepSeek Engineer",
-   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
-  },
-  {
-   "age_hours": 1.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-29T23:07:46Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-fdbfe961f6",
-   "items": [
-    "3e2ab9e36e3b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Laboratórios da China adotam “No Claude” e se posicionam contra Anthropic",
-   "url": "https://tecnoblog.net/noticias/laboratorios-da-china-adotam-no-claude-e-se-posicionam-contra-anthropic/"
-  },
-  {
-   "age_hours": 35.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.17,
-    "hn": 0.86,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T12:43:26Z",
-   "fit_hits": [
-    "mcp",
-    "api"
-   ],
-   "hn_points": 200,
-   "id": "s-014f703159",
-   "items": [
-    "29e1a76e178f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "FastAPI now supports MCP (powered by FastMCP)",
-   "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
-  },
-  {
-   "age_hours": 7.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-29T16:50:05Z",
-   "fit_hits": [
-    "agent",
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-1c94f3bb5a",
-   "items": [
-    "70c3630ef17e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
-  },
-  {
-   "age_hours": 5.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.75,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T18:35:08Z",
-   "fit_hits": [],
-   "hn_points": 600,
-   "id": "s-316265e313",
-   "items": [
-    "1fb7a29c55a1"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Why Anthropic is a bad company",
-   "url": "https://osano.ai/words/anthropic-is-evil"
-  },
-  {
-   "age_hours": 1.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-29T23:23:56Z",
-   "fit_hits": [
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-9344b62c8f",
-   "items": [
-    "b06c6b7ed1a7"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "techcrunch"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "We dug, we pestered, we published: our favorite scoops of 2026",
-   "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/"
-  },
-  {
-   "age_hours": 35.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 0.96,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-28T12:39:41Z",
-   "fit_hits": [
-    "gpt"
-   ],
-   "hn_points": 350,
-   "id": "s-fc4b1a397a",
-   "items": [
-    "fe4388dcc684"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "SomebodyGPT – Humans Replace AI",
-   "url": "https://somebodygpt.com/"
-  },
-  {
-   "age_hours": 17.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-29T07:20:36Z",
-   "fit_hits": [
-    "agent",
-    "chatgpt",
-    "gpt",
-    "codex"
-   ],
-   "hn_points": 0,
-   "id": "s-5b7ffb28cd",
-   "items": [
-    "e100ea376bbb"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "numerama"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "numerama"
-   ],
-   "title": "ChatGPT peut désormais fabriquer des apps iPhone sans installer Xcode sur un ordinateur",
-   "url": "https://www.numerama.com/tech/2409231-chatgpt-peut-desormais-fabriquer-des-apps-iphone-sans-installer-xcode-sur-un-ordinateur.html"
-  },
-  {
-   "age_hours": 7.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-29T17:04:00Z",
-   "fit_hits": [
-    "claude",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-9a0a752e77",
-   "items": [
-    "758156e2e18e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Claude: Anthropic zieht Überwachungsfunktion nach Spyware-Vorwürfen zurück",
-   "url": "https://www.heise.de/news/Claude-Anthropic-zieht-Ueberwachungsfunktion-nach-Spyware-Vorwuerfen-zurueck-11573129.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 7.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-29T16:52:04Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-b24021b6f9",
-   "items": [
-    "dc6dbd71597a"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Reuse Layer: What compounds when AI engineers leave the room",
-   "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
   }
  ]
 }

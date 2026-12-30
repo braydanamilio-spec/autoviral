@@ -34,19 +34,91 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 425,
+   "hn_points": 150,
+   "id": "s-8b2c1a0b24",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.67,
+    "fresh": 0.75,
+    "heat": 0.85,
+    "trust": 0.6
+   },
+   "published": "2026-12-30T01:09:28Z",
+   "score": 76,
+   "sources": [],
+   "title": "ChatGPT is not your friend",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 150,
+   "id": "s-5d15ba3af1",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.92,
+    "heat": 0.82,
+    "trust": 0.6
+   },
+   "published": "2026-12-30T04:39:27Z",
+   "score": 75,
+   "sources": [
+    "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+   ],
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 475,
    "id": "s-ba1488b8e8",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.67,
-    "heat": 0.98,
+    "fresh": 0.5,
+    "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T15:45:09Z",
-   "score": 78,
+   "score": 75,
    "sources": [
     "https://github.com/simeronAI/marlin"
    ],
@@ -78,12 +150,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.58,
+    "fresh": 0.42,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T14:26:54Z",
-   "score": 71,
+   "score": 67,
    "sources": [
     "https://twitter.com/dennisivy11/status/2137618379943084101"
    ],
@@ -115,12 +187,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.58,
+    "fresh": 0.42,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T14:16:35Z",
-   "score": 71,
+   "score": 67,
    "sources": [
     "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
    ],
@@ -154,12 +226,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.5,
+    "fresh": 0.33,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T11:11:29Z",
-   "score": 69,
+   "score": 65,
    "sources": [
     "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
    ],
@@ -184,143 +256,30 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 100,
-   "id": "s-b32dc927a7",
+   "hn_points": 50,
+   "id": "s-9148e31342",
    "orgs": [
+    "google",
     "hackernews"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.67,
-    "heat": 0.74,
-    "trust": 0.6
-   },
-   "published": "2026-12-29T15:18:47Z",
-   "score": 66,
-   "sources": [
-    "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
-   ],
-   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 1025,
-   "id": "s-02098b1a61",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 1.0,
-    "trust": 0.6
-   },
-   "published": "2026-12-29T01:18:53Z",
-   "score": 65,
-   "sources": [
-    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-   ],
-   "title": "Removing a fraud prevention test from Claude",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-86cb063b9e",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.92,
-    "fresh": 1.0,
-    "heat": 0.0,
+    "fit": 1.0,
+    "fresh": 0.0,
+    "heat": 0.63,
     "trust": 0.8
    },
-   "published": "2026-12-30T00:19:30Z",
-   "score": 65,
+   "published": "2026-12-25T17:35:19Z",
+   "score": 60,
    "sources": [
-    "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+    "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
    ],
-   "title": "Tuning evaluation metrics to your agent's domain",
+   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
    "topics": [
     "agents",
-    "models",
-    "research",
-    "learn"
+    "models"
    ],
    "type": "news",
-   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 125,
-   "id": "s-f343a8a2fb",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.58,
-    "heat": 0.79,
-    "trust": 0.6
-   },
-   "published": "2026-12-29T14:34:56Z",
-   "score": 65,
-   "sources": [
-    "https://kantiai.com/"
-   ],
-   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
-   "topics": [
-    "models",
-    "media"
-   ],
-   "type": "community",
-   "url": "https://kantiai.com/"
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
    "channels": [
@@ -344,12 +303,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.08,
+    "fresh": 0.0,
     "heat": 0.85,
     "trust": 0.93
    },
    "published": "2026-12-27T14:50:31Z",
-   "score": 61,
+   "score": 59,
    "sources": [
     "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
    ],
@@ -375,28 +334,30 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-ed65c23e13",
+   "id": "s-86cb063b9e",
    "orgs": [
     "google"
    ],
    "parts": {
-    "fit": 0.5,
-    "fresh": 1.0,
+    "fit": 0.92,
+    "fresh": 0.75,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2026-12-30T00:19:30Z",
    "score": 59,
    "sources": [
-    "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+    "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
    ],
-   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+   "title": "Tuning evaluation metrics to your agent's domain",
    "topics": [
     "agents",
+    "models",
+    "research",
     "learn"
    ],
    "type": "news",
-   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
   },
   {
    "channels": [],
@@ -408,12 +369,12 @@
    ],
    "parts": {
     "fit": 0.17,
-    "fresh": 0.5,
+    "fresh": 0.42,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-29T11:37:46Z",
-   "score": 57,
+   "score": 55,
    "sources": [
     "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
    ],
@@ -437,25 +398,29 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-0a64d9598d",
+   "id": "s-44c809c8a5",
    "orgs": [
-    "google"
+    "arxiv"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.67,
+    "fit": 1.0,
+    "fresh": 0.92,
     "heat": 0.0,
-    "trust": 0.92
+    "trust": 0.35
    },
-   "published": "2026-12-29T15:00:00Z",
-   "score": 50,
+   "published": "2026-12-30T05:00:00Z",
+   "score": 55,
    "sources": [
-    "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+    "https://arxiv.org/abs/2612.45506"
    ],
-   "title": "60 of our biggest announcements in 2026",
-   "topics": [],
-   "type": "news",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+   "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+   "topics": [
+    "agents",
+    "models",
+    "research"
+   ],
+   "type": "research",
+   "url": "https://arxiv.org/abs/2612.45506"
   },
   {
    "channels": [
@@ -472,56 +437,144 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-5b47fd9501",
+   "id": "s-b7a065252d",
+   "orgs": [
+    "arxiv"
+   ],
+   "parts": {
+    "fit": 0.92,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.35
+   },
+   "published": "2026-12-30T05:00:00Z",
+   "score": 54,
+   "sources": [
+    "https://arxiv.org/abs/2612.46034"
+   ],
+   "title": "How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents",
+   "topics": [
+    "agents",
+    "rag"
+   ],
+   "type": "research",
+   "url": "https://arxiv.org/abs/2612.46034"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-d3c10e6e4c",
+   "orgs": [
+    "arxiv"
+   ],
+   "parts": {
+    "fit": 0.92,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.35
+   },
+   "published": "2026-12-30T05:00:00Z",
+   "score": 54,
+   "sources": [
+    "https://arxiv.org/abs/2612.45556"
+   ],
+   "title": "ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation",
+   "topics": [
+    "agents",
+    "models",
+    "rag",
+    "research"
+   ],
+   "type": "research",
+   "url": "https://arxiv.org/abs/2612.45556"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-68cebca1b3",
+   "orgs": [
+    "arxiv"
+   ],
+   "parts": {
+    "fit": 0.83,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.35
+   },
+   "published": "2026-12-30T05:00:00Z",
+   "score": 52,
+   "sources": [
+    "https://arxiv.org/abs/2612.45869"
+   ],
+   "title": "TeamworkBench: A Paradigm-Agnostic Benchmark for Multi-Agent Collaboration in Minecraft",
+   "topics": [
+    "agents",
+    "research"
+   ],
+   "type": "research",
+   "url": "https://arxiv.org/abs/2612.45869"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-ed65c23e13",
    "orgs": [
     "google"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.67,
+    "fit": 0.5,
+    "fresh": 0.75,
     "heat": 0.0,
-    "trust": 0.92
+    "trust": 0.8
    },
-   "published": "2026-12-29T15:00:00Z",
-   "score": 50,
+   "published": "2026-12-30T00:19:30Z",
+   "score": 52,
    "sources": [
-    "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+    "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
    ],
-   "title": "The latest AI news we announced in December 2026",
+   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
    "topics": [
-    "models"
+    "agents",
+    "learn"
    ],
    "type": "news",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
-  },
-  {
-   "channels": [
-    "pt-BR"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-7ed6893572",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.67,
-    "heat": 0.0,
-    "trust": 0.5
-   },
-   "published": "2026-12-29T15:19:32Z",
-   "score": 43,
-   "sources": [
-    "https://tecnoblog.net/noticias/chatgpt-permite-testar-apps-para-iphone-sem-precisar-de-um-mac/"
-   ],
-   "title": "ChatGPT permite testar apps para iPhone sem precisar de um Mac",
-   "topics": [
-    "models",
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://tecnoblog.net/noticias/chatgpt-permite-testar-apps-para-iphone-sem-precisar-de-um-mac/"
+   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
   },
   {
    "channels": [
@@ -553,15 +606,15 @@
    "rate_basis": "measured",
    "score": 100,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    511715
+    "2026-12-30T07:06:35Z",
+    516119
    ],
    "sources": [
     "https://github.com/morluto/rea",
     "https://github.com/morluto/rea#readme"
    ],
-   "stars": 515387,
-   "stars_day": 1311.7,
+   "stars": 516119,
+   "stars_day": 1328.1,
    "title": "morluto/rea",
    "topics": [
     "agents",
@@ -601,15 +654,15 @@
    "rate_basis": "measured",
    "score": 100,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    215215
+    "2026-12-30T07:06:35Z",
+    224050
    ],
    "sources": [
     "https://github.com/stablyai/orca",
     "https://github.com/stablyai/orca#readme"
    ],
-   "stars": 222682,
-   "stars_day": 2667.4,
+   "stars": 224050,
+   "stars_day": 2664.4,
    "title": "stablyai/orca",
    "topics": [
     "agents",
@@ -641,7 +694,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.93,
+    "fresh": 0.91,
     "heat": 1.0,
     "trust": 1.0
    },
@@ -656,8 +709,8 @@
     "https://github.com/Panniantong/Agent-Reach",
     "https://github.com/Panniantong/Agent-Reach#readme"
    ],
-   "stars": 130008,
-   "stars_day": 1868.4,
+   "stars": 130704,
+   "stars_day": 1747.7,
    "title": "Panniantong/Agent-Reach",
    "topics": [
     "agents",
@@ -697,15 +750,15 @@
    "rate_basis": "measured",
    "score": 98,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    114423
+    "2026-12-30T07:06:35Z",
+    116542
    ],
    "sources": [
     "https://github.com/heygen-com/hyperframes",
     "https://github.com/heygen-com/hyperframes#readme"
    ],
-   "stars": 116256,
-   "stars_day": 654.8,
+   "stars": 116542,
+   "stars_day": 639.0,
    "title": "heygen-com/hyperframes",
    "topics": [
     "agents",
@@ -738,7 +791,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.96,
+    "fresh": 0.94,
     "heat": 0.94,
     "trust": 1.0
    },
@@ -746,15 +799,15 @@
    "rate_basis": "measured",
    "score": 97,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    329731
+    "2026-12-30T07:06:35Z",
+    331862
    ],
    "sources": [
     "https://github.com/affaan-m/ECC",
     "https://github.com/affaan-m/ECC#readme"
    ],
-   "stars": 331618,
-   "stars_day": 674.1,
+   "stars": 331862,
+   "stars_day": 642.7,
    "title": "affaan-m/ECC",
    "topics": [
     "agents",
@@ -787,7 +840,7 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.96,
+    "heat": 0.95,
     "trust": 0.93
    },
    "published": "2026-12-15T00:03:35Z",
@@ -801,8 +854,8 @@
     "https://github.com/walidboulanouar/freefall",
     "https://github.com/walidboulanouar/freefall#readme"
    ],
-   "stars": 46913,
-   "stars_day": 772.0,
+   "stars": 47244,
+   "stars_day": 725.7,
    "title": "walidboulanouar/freefall",
    "topics": [
     "agents",
@@ -827,54 +880,6 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-wrong-nebula-sculta",
-   "language": "Rust",
-   "license": "MIT",
-   "orgs": [
-    "wrong-nebula"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.98,
-    "heat": 0.97,
-    "trust": 0.92
-   },
-   "published": "2026-12-02T18:09:07Z",
-   "rate_basis": "measured",
-   "score": 97,
-   "snap": [
-    "2026-12-26T23:31:42Z",
-    39512
-   ],
-   "sources": [
-    "https://github.com/wrong-nebula/sculta",
-    "https://github.com/wrong-nebula/sculta#readme"
-   ],
-   "stars": 41788,
-   "stars_day": 813.0,
-   "title": "wrong-nebula/sculta",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/wrong-nebula/sculta"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
    "id": "g-graphify-labs-graphify",
    "language": "Python",
    "license": "Apache-2.0",
@@ -883,23 +888,23 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.95,
-    "heat": 0.87,
+    "fresh": 0.99,
+    "heat": 0.88,
     "trust": 1.0
    },
    "published": "2026-04-03T15:49:07Z",
    "rate_basis": "measured",
-   "score": 95,
+   "score": 96,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    165264
+    "2026-12-30T07:06:35Z",
+    166702
    ],
    "sources": [
     "https://github.com/Graphify-Labs/graphify",
     "https://github.com/Graphify-Labs/graphify#readme"
    ],
-   "stars": 166384,
-   "stars_day": 400.1,
+   "stars": 166702,
+   "stars_day": 433.7,
    "title": "Graphify-Labs/graphify",
    "topics": [
     "agents",
@@ -924,55 +929,6 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-leonxlnx-taste-skill",
-   "language": "JavaScript",
-   "license": "MIT",
-   "orgs": [
-    "Leonxlnx"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.95,
-    "heat": 0.86,
-    "trust": 1.0
-   },
-   "published": "2026-02-19T21:44:05Z",
-   "rate_basis": "measured",
-   "score": 95,
-   "snap": [
-    "2026-12-26T23:31:42Z",
-    133885
-   ],
-   "sources": [
-    "https://github.com/Leonxlnx/taste-skill",
-    "https://github.com/Leonxlnx/taste-skill#readme"
-   ],
-   "stars": 134962,
-   "stars_day": 384.7,
-   "title": "Leonxlnx/taste-skill",
-   "topics": [
-    "agents",
-    "models",
-    "coding",
-    "media"
-   ],
-   "type": "repo",
-   "url": "https://github.com/Leonxlnx/taste-skill"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
    "id": "g-nousresearch-hermes-agent",
    "language": "Python",
    "license": "NOASSERTION",
@@ -982,22 +938,22 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.84,
+    "heat": 0.86,
     "trust": 1.0
    },
    "published": "2025-07-22T22:22:28Z",
    "rate_basis": "measured",
-   "score": 95,
+   "score": 96,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    276453
+    "2026-12-30T07:06:35Z",
+    277720
    ],
    "sources": [
     "https://github.com/NousResearch/hermes-agent",
     "https://github.com/NousResearch/hermes-agent#readme"
    ],
-   "stars": 277356,
-   "stars_day": 322.6,
+   "stars": 277720,
+   "stars_day": 382.1,
    "title": "NousResearch/hermes-agent",
    "topics": [
     "agents",
@@ -1021,89 +977,39 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-popostai-popost",
-   "language": "TypeScript",
-   "license": "NOASSERTION",
+   "id": "g-infiniflow-ragflow",
+   "language": "Go",
+   "license": "Apache-2.0",
    "orgs": [
-    "PopostAI"
+    "infiniflow"
    ],
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.96,
-    "trust": 0.82
-   },
-   "published": "2026-11-19T07:20:33Z",
-   "rate_basis": "measured",
-   "score": 95,
-   "snap": [
-    "2026-12-28T19:57:23Z",
-    12402
-   ],
-   "sources": [
-    "https://github.com/PopostAI/popost",
-    "https://github.com/PopostAI/popost#readme"
-   ],
-   "stars": 13135,
-   "stars_day": 773.0,
-   "title": "PopostAI/popost",
-   "topics": [
-    "agents",
-    "models",
-    "coding",
-    "media"
-   ],
-   "type": "repo",
-   "url": "https://github.com/PopostAI/popost"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-cheaper-inference-omniroute",
-   "language": "TypeScript",
-   "license": "MIT",
-   "orgs": [
-    "cheaper-inference"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.84,
+    "heat": 0.85,
     "trust": 1.0
    },
-   "published": "2026-02-13T12:38:31Z",
+   "published": "2023-12-12T06:13:13Z",
    "rate_basis": "measured",
-   "score": 95,
+   "score": 96,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    96737
+    "2026-12-27T16:54:22Z",
+    95959
    ],
    "sources": [
-    "https://github.com/cheaper-inference/OmniRoute",
-    "https://github.com/cheaper-inference/OmniRoute#readme"
+    "https://github.com/infiniflow/ragflow",
+    "https://github.com/infiniflow/ragflow#readme"
    ],
-   "stars": 97672,
-   "stars_day": 334.0,
-   "title": "cheaper-inference/OmniRoute",
+   "stars": 96855,
+   "stars_day": 345.7,
+   "title": "infiniflow/ragflow",
    "topics": [
     "agents",
-    "models",
-    "coding",
-    "local"
+    "rag",
+    "research"
    ],
    "type": "repo",
-   "url": "https://github.com/cheaper-inference/OmniRoute"
+   "url": "https://github.com/infiniflow/ragflow"
   },
   {
    "channels": [
@@ -1128,22 +1034,22 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.84,
+    "heat": 0.85,
     "trust": 1.0
    },
    "published": "2026-04-15T05:27:37Z",
    "rate_basis": "measured",
-   "score": 95,
+   "score": 96,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    114403
+    "2026-12-30T07:06:35Z",
+    115575
    ],
    "sources": [
     "https://github.com/tt-a1i/archify",
     "https://github.com/tt-a1i/archify#readme"
    ],
-   "stars": 115338,
-   "stars_day": 334.0,
+   "stars": 115575,
+   "stars_day": 353.4,
    "title": "tt-a1i/archify",
    "topics": [
     "agents",
@@ -1168,6 +1074,54 @@
     "ja"
    ],
    "draftable": true,
+   "id": "g-wrong-nebula-sculta",
+   "language": "Rust",
+   "license": "MIT",
+   "orgs": [
+    "wrong-nebula"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.96,
+    "heat": 0.96,
+    "trust": 0.92
+   },
+   "published": "2026-12-02T18:09:07Z",
+   "rate_basis": "measured",
+   "score": 96,
+   "snap": [
+    "2026-12-30T07:06:35Z",
+    42092
+   ],
+   "sources": [
+    "https://github.com/wrong-nebula/sculta",
+    "https://github.com/wrong-nebula/sculta#readme"
+   ],
+   "stars": 42092,
+   "stars_day": 778.1,
+   "title": "wrong-nebula/sculta",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "repo",
+   "url": "https://github.com/wrong-nebula/sculta"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
    "id": "g-ebony-vinyl-dsh-our-free-model",
    "language": "JavaScript",
    "license": "NOASSERTION",
@@ -1177,22 +1131,22 @@
    "parts": {
     "fit": 1.0,
     "fresh": 0.99,
-    "heat": 0.82,
+    "heat": 0.83,
     "trust": 1.0
    },
    "published": "2026-09-24T16:17:19Z",
    "rate_basis": "measured",
-   "score": 94,
+   "score": 95,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    102153
+    "2026-12-30T07:06:35Z",
+    103166
    ],
    "sources": [
     "https://github.com/Ebony-Vinyl/dsh-our-free-model",
     "https://github.com/Ebony-Vinyl/dsh-our-free-model#readme"
    ],
-   "stars": 102977,
-   "stars_day": 294.4,
+   "stars": 103166,
+   "stars_day": 305.5,
    "title": "Ebony-Vinyl/dsh-our-free-model",
    "topics": [
     "agents",
@@ -1202,6 +1156,153 @@
    ],
    "type": "repo",
    "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-cheaper-inference-omniroute",
+   "language": "TypeScript",
+   "license": "MIT",
+   "orgs": [
+    "cheaper-inference"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.99,
+    "heat": 0.84,
+    "trust": 1.0
+   },
+   "published": "2026-02-13T12:38:31Z",
+   "rate_basis": "measured",
+   "score": 95,
+   "snap": [
+    "2026-12-30T07:06:35Z",
+    97806
+   ],
+   "sources": [
+    "https://github.com/cheaper-inference/OmniRoute",
+    "https://github.com/cheaper-inference/OmniRoute#readme"
+   ],
+   "stars": 97806,
+   "stars_day": 322.4,
+   "title": "cheaper-inference/OmniRoute",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "local"
+   ],
+   "type": "repo",
+   "url": "https://github.com/cheaper-inference/OmniRoute"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-leonxlnx-taste-skill",
+   "language": "JavaScript",
+   "license": "MIT",
+   "orgs": [
+    "Leonxlnx"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.92,
+    "heat": 0.86,
+    "trust": 1.0
+   },
+   "published": "2026-02-19T21:44:05Z",
+   "rate_basis": "measured",
+   "score": 94,
+   "snap": [
+    "2026-12-30T07:06:35Z",
+    135138
+   ],
+   "sources": [
+    "https://github.com/Leonxlnx/taste-skill",
+    "https://github.com/Leonxlnx/taste-skill#readme"
+   ],
+   "stars": 135138,
+   "stars_day": 377.9,
+   "title": "Leonxlnx/taste-skill",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "media"
+   ],
+   "type": "repo",
+   "url": "https://github.com/Leonxlnx/taste-skill"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-popostai-popost",
+   "language": "TypeScript",
+   "license": "NOASSERTION",
+   "orgs": [
+    "PopostAI"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.97,
+    "heat": 0.95,
+    "trust": 0.83
+   },
+   "published": "2026-11-19T07:20:33Z",
+   "rate_basis": "measured",
+   "score": 94,
+   "snap": [
+    "2026-12-28T19:57:23Z",
+    12402
+   ],
+   "sources": [
+    "https://github.com/PopostAI/popost",
+    "https://github.com/PopostAI/popost#readme"
+   ],
+   "stars": 13416,
+   "stars_day": 692.3,
+   "title": "PopostAI/popost",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "media"
+   ],
+   "type": "repo",
+   "url": "https://github.com/PopostAI/popost"
   },
   {
    "channels": [
@@ -1240,7 +1341,7 @@
     "https://github.com/career-ops-hq/career-ops",
     "https://github.com/career-ops-hq/career-ops#readme"
    ],
-   "stars": 91554,
+   "stars": 91632,
    "stars_day": 246.4,
    "title": "career-ops-hq/career-ops",
    "topics": [
@@ -1274,7 +1375,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
+    "fresh": 1.0,
     "heat": 0.81,
     "trust": 1.0
    },
@@ -1282,15 +1383,15 @@
    "rate_basis": "measured",
    "score": 94,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    164253
+    "2026-12-30T07:06:35Z",
+    165128
    ],
    "sources": [
     "https://github.com/farion1231/cc-switch",
     "https://github.com/farion1231/cc-switch#readme"
    ],
-   "stars": 164994,
-   "stars_day": 264.7,
+   "stars": 165128,
+   "stars_day": 263.9,
    "title": "farion1231/cc-switch",
    "topics": [
     "agents",
@@ -1299,101 +1400,6 @@
    ],
    "type": "repo",
    "url": "https://github.com/farion1231/cc-switch"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-infiniflow-ragflow",
-   "language": "Go",
-   "license": "Apache-2.0",
-   "orgs": [
-    "infiniflow"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.82,
-    "trust": 1.0
-   },
-   "published": "2023-12-12T06:13:13Z",
-   "rate_basis": "measured",
-   "score": 94,
-   "snap": [
-    "2026-12-27T16:54:22Z",
-    95959
-   ],
-   "sources": [
-    "https://github.com/infiniflow/ragflow",
-    "https://github.com/infiniflow/ragflow#readme"
-   ],
-   "stars": 96550,
-   "stars_day": 284.8,
-   "title": "infiniflow/ragflow",
-   "topics": [
-    "agents",
-    "rag",
-    "research"
-   ],
-   "type": "repo",
-   "url": "https://github.com/infiniflow/ragflow"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-deepseek-ai-deepseek-harness",
-   "language": "TypeScript",
-   "license": "MIT",
-   "orgs": [
-    "deepseek-ai"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 0.99,
-    "heat": 0.9,
-    "trust": 1.0
-   },
-   "published": "2026-08-13T11:56:32Z",
-   "rate_basis": "measured",
-   "score": 93,
-   "snap": [
-    "2026-12-29T10:43:41Z",
-    302025
-   ],
-   "sources": [
-    "https://github.com/deepseek-ai/deepseek-harness",
-    "https://github.com/deepseek-ai/deepseek-harness#readme"
-   ],
-   "stars": 302242,
-   "stars_day": 495.8,
-   "title": "deepseek-ai/deepseek-harness",
-   "topics": [
-    "agents",
-    "models"
-   ],
-   "type": "repo",
-   "url": "https://github.com/deepseek-ai/deepseek-harness"
   },
   {
    "channels": [
@@ -1418,22 +1424,22 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.78,
+    "heat": 0.8,
     "trust": 1.0
    },
    "published": "2026-03-02T15:01:51Z",
    "rate_basis": "measured",
-   "score": 93,
+   "score": 94,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    124581
+    "2026-12-30T07:06:35Z",
+    125413
    ],
    "sources": [
     "https://github.com/paperclipai/paperclip",
     "https://github.com/paperclipai/paperclip#readme"
    ],
-   "stars": 125198,
-   "stars_day": 220.4,
+   "stars": 125413,
+   "stars_day": 250.9,
    "title": "paperclipai/paperclip",
    "topics": [
     "agents",
@@ -1466,13 +1472,13 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.95,
-    "heat": 0.79,
+    "fresh": 0.98,
+    "heat": 0.77,
     "trust": 1.0
    },
    "published": "2026-04-04T10:03:00Z",
    "rate_basis": "measured",
-   "score": 92,
+   "score": 93,
    "snap": [
     "2026-12-28T19:57:23Z",
     129208
@@ -1481,8 +1487,8 @@
     "https://github.com/JuliusBrussee/caveman",
     "https://github.com/JuliusBrussee/caveman#readme"
    ],
-   "stars": 129423,
-   "stars_day": 226.7,
+   "stars": 129502,
+   "stars_day": 200.7,
    "title": "JuliusBrussee/caveman",
    "topics": [
     "agents",
@@ -1507,40 +1513,38 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-codewithnitish01-openultron",
-   "language": "Python",
-   "license": "Apache-2.0",
+   "id": "g-deepseek-ai-deepseek-harness",
+   "language": "TypeScript",
+   "license": "MIT",
    "orgs": [
-    "codeWithNitish01"
+    "deepseek-ai"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.88,
-    "trust": 0.76
+    "fit": 0.75,
+    "fresh": 0.96,
+    "heat": 0.9,
+    "trust": 1.0
    },
-   "published": "2026-11-28T06:10:41Z",
+   "published": "2026-08-13T11:56:32Z",
    "rate_basis": "measured",
    "score": 92,
    "snap": [
-    "2026-12-27T10:01:12Z",
-    5075
+    "2026-12-29T10:43:41Z",
+    302025
    ],
    "sources": [
-    "https://github.com/codeWithNitish01/OpenUltron",
-    "https://github.com/codeWithNitish01/OpenUltron#readme"
+    "https://github.com/deepseek-ai/deepseek-harness",
+    "https://github.com/deepseek-ai/deepseek-harness#readme"
    ],
-   "stars": 6118,
-   "stars_day": 441.5,
-   "title": "codeWithNitish01/OpenUltron",
+   "stars": 302588,
+   "stars_day": 495.8,
+   "title": "deepseek-ai/deepseek-harness",
    "topics": [
     "agents",
-    "models",
-    "coding",
-    "media"
+    "models"
    ],
    "type": "repo",
-   "url": "https://github.com/codeWithNitish01/OpenUltron"
+   "url": "https://github.com/deepseek-ai/deepseek-harness"
   },
   {
    "channels": [
@@ -1572,15 +1576,15 @@
    "rate_basis": "measured",
    "score": 92,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    224317
+    "2026-12-30T07:06:35Z",
+    225644
    ],
    "sources": [
     "https://github.com/firecrawl/firecrawl",
     "https://github.com/firecrawl/firecrawl#readme"
    ],
-   "stars": 225434,
-   "stars_day": 399.0,
+   "stars": 225644,
+   "stars_day": 400.2,
    "title": "firecrawl/firecrawl",
    "topics": [
     "agents",
@@ -1611,7 +1615,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
+    "fresh": 1.0,
     "heat": 0.73,
     "trust": 1.0
    },
@@ -1619,15 +1623,15 @@
    "rate_basis": "measured",
    "score": 92,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    145938
+    "2026-12-30T07:06:35Z",
+    146451
    ],
    "sources": [
     "https://github.com/garrytan/gstack",
     "https://github.com/garrytan/gstack#readme"
    ],
-   "stars": 146380,
-   "stars_day": 157.9,
+   "stars": 146451,
+   "stars_day": 154.7,
    "title": "garrytan/gstack",
    "topics": [
     "agents",
@@ -1636,6 +1640,54 @@
    ],
    "type": "repo",
    "url": "https://github.com/garrytan/gstack"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-google-gemini-gemini-cli",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "orgs": [
+    "google-gemini"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.99,
+    "heat": 0.75,
+    "trust": 1.0
+   },
+   "published": "2025-04-17T17:04:31Z",
+   "rate_basis": "average",
+   "score": 92,
+   "snap": [
+    "2026-12-29T10:43:41Z",
+    110381
+   ],
+   "sources": [
+    "https://github.com/google-gemini/gemini-cli",
+    "https://github.com/google-gemini/gemini-cli#readme"
+   ],
+   "stars": 110411,
+   "stars_day": 177.6,
+   "title": "google-gemini/gemini-cli",
+   "topics": [
+    "agents",
+    "models",
+    "coding"
+   ],
+   "type": "repo",
+   "url": "https://github.com/google-gemini/gemini-cli"
   },
   {
    "channels": [
@@ -1674,8 +1726,8 @@
     "https://github.com/microsoft/FreeHand",
     "https://github.com/microsoft/FreeHand#readme"
    ],
-   "stars": 15118,
-   "stars_day": 356.6,
+   "stars": 15256,
+   "stars_day": 355.5,
    "title": "microsoft/FreeHand",
    "topics": [
     "agents",
@@ -1700,184 +1752,40 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-significant-gravitas-autogpt",
+   "id": "g-codewithnitish01-openultron",
    "language": "Python",
-   "license": "NOASSERTION",
+   "license": "Apache-2.0",
    "orgs": [
-    "Significant-Gravitas"
+    "codeWithNitish01"
    ],
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.71,
-    "trust": 1.0
+    "heat": 0.87,
+    "trust": 0.76
    },
-   "published": "2023-03-16T09:21:07Z",
-   "rate_basis": "average",
-   "score": 91,
-   "snap": [
-    "2026-12-29T02:54:02Z",
-    188804
-   ],
-   "sources": [
-    "https://github.com/Significant-Gravitas/AutoGPT",
-    "https://github.com/Significant-Gravitas/AutoGPT#readme"
-   ],
-   "stars": 188822,
-   "stars_day": 136.4,
-   "title": "Significant-Gravitas/AutoGPT",
-   "topics": [
-    "agents",
-    "models",
-    "coding"
-   ],
-   "type": "repo",
-   "url": "https://github.com/Significant-Gravitas/AutoGPT"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-langgenius-dify",
-   "language": "Python",
-   "license": "Apache-2.0",
-   "orgs": [
-    "langgenius"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.7,
-    "trust": 1.0
-   },
-   "published": "2023-04-12T07:40:24Z",
-   "rate_basis": "average",
-   "score": 91,
-   "snap": [
-    "2026-12-29T02:54:02Z",
-    163885
-   ],
-   "sources": [
-    "https://github.com/langgenius/dify",
-    "https://github.com/langgenius/dify#readme"
-   ],
-   "stars": 163942,
-   "stars_day": 120.8,
-   "title": "langgenius/dify",
-   "topics": [
-    "agents",
-    "models",
-    "coding",
-    "rag"
-   ],
-   "type": "repo",
-   "url": "https://github.com/langgenius/dify"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-51bodila-all-uncensored-ai",
-   "language": "Python",
-   "license": "MIT",
-   "orgs": [
-    "51bodila"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.93,
-    "heat": 0.85,
-    "trust": 0.8
-   },
-   "published": "2026-12-10T16:25:28Z",
+   "published": "2026-11-28T06:10:41Z",
    "rate_basis": "measured",
-   "score": 90,
+   "score": 91,
    "snap": [
-    "2026-12-27T16:54:22Z",
-    8845
+    "2026-12-27T10:01:12Z",
+    5075
    ],
    "sources": [
-    "https://github.com/51bodila/all-uncensored-ai",
-    "https://github.com/51bodila/all-uncensored-ai#readme"
+    "https://github.com/codeWithNitish01/OpenUltron",
+    "https://github.com/codeWithNitish01/OpenUltron#readme"
    ],
-   "stars": 9575,
-   "stars_day": 351.8,
-   "title": "51bodila/all-uncensored-ai",
-   "topics": [
-    "models",
-    "coding",
-    "local"
-   ],
-   "type": "repo",
-   "url": "https://github.com/51bodila/all-uncensored-ai"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-google-gemini-gemini-cli",
-   "language": "TypeScript",
-   "license": "Apache-2.0",
-   "orgs": [
-    "google-gemini"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.92,
-    "heat": 0.75,
-    "trust": 1.0
-   },
-   "published": "2025-04-17T17:04:31Z",
-   "rate_basis": "average",
-   "score": 90,
-   "snap": [
-    "2026-12-29T10:43:41Z",
-    110381
-   ],
-   "sources": [
-    "https://github.com/google-gemini/gemini-cli",
-    "https://github.com/google-gemini/gemini-cli#readme"
-   ],
-   "stars": 110386,
-   "stars_day": 177.7,
-   "title": "google-gemini/gemini-cli",
+   "stars": 6222,
+   "stars_day": 398.4,
+   "title": "codeWithNitish01/OpenUltron",
    "topics": [
     "agents",
     "models",
-    "coding"
+    "coding",
+    "media"
    ],
    "type": "repo",
-   "url": "https://github.com/google-gemini/gemini-cli"
+   "url": "https://github.com/codeWithNitish01/OpenUltron"
   },
   {
    "channels": [
@@ -1916,8 +1824,8 @@
     "https://github.com/koala73/worldmonitor",
     "https://github.com/koala73/worldmonitor#readme"
    ],
-   "stars": 96447,
-   "stars_day": 96.2,
+   "stars": 96493,
+   "stars_day": 94.3,
    "title": "koala73/worldmonitor",
    "topics": [
     "agents",
@@ -1926,54 +1834,6 @@
    ],
    "type": "repo",
    "url": "https://github.com/koala73/worldmonitor"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": true,
-   "id": "g-langchain-ai-langchain",
-   "language": "Python",
-   "license": "MIT",
-   "orgs": [
-    "langchain-ai"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.98,
-    "heat": 0.67,
-    "trust": 1.0
-   },
-   "published": "2022-10-17T02:58:36Z",
-   "rate_basis": "average",
-   "score": 90,
-   "snap": [
-    "2026-12-29T02:54:02Z",
-    151309
-   ],
-   "sources": [
-    "https://github.com/langchain-ai/langchain",
-    "https://github.com/langchain-ai/langchain#readme"
-   ],
-   "stars": 151322,
-   "stars_day": 98.6,
-   "title": "langchain-ai/langchain",
-   "topics": [
-    "agents",
-    "models",
-    "rag"
-   ],
-   "type": "repo",
-   "url": "https://github.com/langchain-ai/langchain"
   },
   {
    "channels": [
@@ -1998,7 +1858,7 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.66,
+    "heat": 0.67,
     "trust": 1.0
    },
    "published": "2023-10-06T22:08:27Z",
@@ -2012,8 +1872,8 @@
     "https://github.com/open-webui/open-webui",
     "https://github.com/open-webui/open-webui#readme"
    ],
-   "stars": 162439,
-   "stars_day": 96.4,
+   "stars": 162494,
+   "stars_day": 98.4,
    "title": "open-webui/open-webui",
    "topics": [
     "agents",
@@ -2054,15 +1914,15 @@
    "rate_basis": "measured",
    "score": 90,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    110512
+    "2026-12-30T07:06:35Z",
+    110837
    ],
    "sources": [
     "https://github.com/ruvnet/RuView",
     "https://github.com/ruvnet/RuView#readme"
    ],
-   "stars": 110795,
-   "stars_day": 101.1,
+   "stars": 110837,
+   "stars_day": 98.0,
    "title": "ruvnet/RuView",
    "topics": [
     "agents",
@@ -2096,22 +1956,22 @@
    "parts": {
     "fit": 1.0,
     "fresh": 1.0,
-    "heat": 0.67,
+    "heat": 0.68,
     "trust": 1.0
    },
    "published": "2025-08-31T20:50:03Z",
    "rate_basis": "measured",
    "score": 90,
    "snap": [
-    "2026-12-26T23:31:42Z",
-    124248
+    "2026-12-30T07:06:35Z",
+    124600
    ],
    "sources": [
     "https://github.com/thedotmack/claude-mem",
     "https://github.com/thedotmack/claude-mem#readme"
    ],
-   "stars": 124535,
-   "stars_day": 102.5,
+   "stars": 124600,
+   "stars_day": 106.2,
    "title": "thedotmack/claude-mem",
    "topics": [
     "agents",
@@ -2136,6 +1996,103 @@
     "ja"
    ],
    "draftable": true,
+   "id": "g-51bodila-all-uncensored-ai",
+   "language": "Python",
+   "license": "MIT",
+   "orgs": [
+    "51bodila"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.91,
+    "heat": 0.84,
+    "trust": 0.8
+   },
+   "published": "2026-12-10T16:25:28Z",
+   "rate_basis": "measured",
+   "score": 89,
+   "snap": [
+    "2026-12-27T16:54:22Z",
+    8845
+   ],
+   "sources": [
+    "https://github.com/51bodila/all-uncensored-ai",
+    "https://github.com/51bodila/all-uncensored-ai#readme"
+   ],
+   "stars": 9708,
+   "stars_day": 333.0,
+   "title": "51bodila/all-uncensored-ai",
+   "topics": [
+    "models",
+    "coding",
+    "local"
+   ],
+   "type": "repo",
+   "url": "https://github.com/51bodila/all-uncensored-ai"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-langgenius-dify",
+   "language": "Python",
+   "license": "Apache-2.0",
+   "orgs": [
+    "langgenius"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.62,
+    "trust": 1.0
+   },
+   "published": "2023-04-12T07:40:24Z",
+   "rate_basis": "measured",
+   "score": 89,
+   "snap": [
+    "2026-12-29T02:54:02Z",
+    163885
+   ],
+   "sources": [
+    "https://github.com/langgenius/dify",
+    "https://github.com/langgenius/dify#readme"
+   ],
+   "stars": 163969,
+   "stars_day": 71.5,
+   "title": "langgenius/dify",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "rag"
+   ],
+   "type": "repo",
+   "url": "https://github.com/langgenius/dify"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
    "id": "g-nexu-io-opengame",
    "language": "TypeScript",
    "license": "Apache-2.0",
@@ -2144,7 +2101,7 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
+    "fresh": 1.0,
     "heat": 0.79,
     "trust": 0.78
    },
@@ -2159,8 +2116,8 @@
     "https://github.com/nexu-io/opengame",
     "https://github.com/nexu-io/opengame#readme"
    ],
-   "stars": 8025,
-   "stars_day": 233.7,
+   "stars": 8107,
+   "stars_day": 232.6,
    "title": "nexu-io/opengame",
    "topics": [
     "agents",
@@ -2185,38 +2142,38 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-hkuds-game-anything",
-   "language": "JavaScript",
-   "license": "MIT",
+   "id": "g-tauricresearch-tradingagents",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
    "orgs": [
-    "HKUDS"
+    "TauricResearch"
    ],
    "parts": {
     "fit": 0.75,
-    "fresh": 0.97,
-    "heat": 0.88,
-    "trust": 0.8
+    "fresh": 0.98,
+    "heat": 0.75,
+    "trust": 1.0
    },
-   "published": "2026-12-06T05:12:35Z",
+   "published": "2024-12-28T03:31:08Z",
    "rate_basis": "average",
    "score": 88,
    "snap": [
-    "2026-12-29T02:54:02Z",
-    9894
+    "2026-12-30T07:06:35Z",
+    127911
    ],
    "sources": [
-    "https://github.com/HKUDS/Game-Anything",
-    "https://github.com/HKUDS/Game-Anything#readme"
+    "https://github.com/TauricResearch/TradingAgents",
+    "https://github.com/TauricResearch/TradingAgents#readme"
    ],
-   "stars": 9988,
-   "stars_day": 423.9,
-   "title": "HKUDS/Game-Anything",
+   "stars": 127911,
+   "stars_day": 174.7,
+   "title": "TauricResearch/TradingAgents",
    "topics": [
     "agents",
     "models"
    ],
    "type": "repo",
-   "url": "https://github.com/HKUDS/Game-Anything"
+   "url": "https://github.com/TauricResearch/TradingAgents"
   },
   {
    "channels": [
@@ -2232,40 +2189,38 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-clipy-recorder-clipy",
-   "language": "Rust",
-   "license": "Apache-2.0",
+   "id": "g-harry0703-moneyprinterturbo",
+   "language": "Python",
+   "license": "MIT",
    "orgs": [
-    "clipy-recorder"
+    "harry0703"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.92,
-    "heat": 0.82,
-    "trust": 0.76
+    "fit": 0.75,
+    "fresh": 0.99,
+    "heat": 0.72,
+    "trust": 1.0
    },
-   "published": "2026-11-22T16:08:49Z",
-   "rate_basis": "measured",
+   "published": "2024-03-11T02:57:34Z",
+   "rate_basis": "average",
    "score": 88,
    "snap": [
-    "2026-12-28T01:34:56Z",
-    6014
+    "2026-12-30T07:06:35Z",
+    151369
    ],
    "sources": [
-    "https://github.com/clipy-recorder/clipy",
-    "https://github.com/clipy-recorder/clipy#readme"
+    "https://github.com/harry0703/MoneyPrinterTurbo",
+    "https://github.com/harry0703/MoneyPrinterTurbo#readme"
    ],
-   "stars": 6522,
-   "stars_day": 296.4,
-   "title": "clipy-recorder/clipy",
+   "stars": 151369,
+   "stars_day": 147.8,
+   "title": "harry0703/MoneyPrinterTurbo",
    "topics": [
-    "agents",
     "models",
-    "coding",
     "media"
    ],
    "type": "repo",
-   "url": "https://github.com/clipy-recorder/clipy"
+   "url": "https://github.com/harry0703/MoneyPrinterTurbo"
   },
   {
    "channels": [
@@ -2289,7 +2244,7 @@
    ],
    "parts": {
     "fit": 0.75,
-    "fresh": 0.98,
+    "fresh": 1.0,
     "heat": 0.73,
     "trust": 1.0
    },
@@ -2304,8 +2259,8 @@
     "https://github.com/ollama/ollama",
     "https://github.com/ollama/ollama#readme"
    ],
-   "stars": 191850,
-   "stars_day": 149.7,
+   "stars": 191901,
+   "stars_day": 149.6,
    "title": "ollama/ollama",
    "topics": [
     "models",
@@ -2328,40 +2283,38 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-dietrichgebert-ponytail",
-   "language": "JavaScript",
+   "id": "g-bndrwe-bob",
+   "language": "Python",
    "license": "MIT",
    "orgs": [
-    "DietrichGebert"
+    "Bndrwe"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.47,
-    "heat": 1.0,
-    "trust": 1.0
+    "fit": 0.75,
+    "fresh": 0.99,
+    "heat": 0.88,
+    "trust": 0.74
    },
-   "published": "2026-06-12T00:52:37Z",
+   "published": "2026-12-18T20:56:48Z",
    "rate_basis": "average",
    "score": 87,
    "snap": [
-    "2026-12-29T18:42:48Z",
-    221746
+    "2026-12-30T07:06:35Z",
+    5042
    ],
    "sources": [
-    "https://github.com/DietrichGebert/ponytail",
-    "https://github.com/DietrichGebert/ponytail#readme"
+    "https://github.com/Bndrwe/bob",
+    "https://github.com/Bndrwe/bob#readme"
    ],
-   "stars": 221746,
-   "stars_day": 1104.6,
-   "title": "DietrichGebert/ponytail",
+   "stars": 5042,
+   "stars_day": 441.4,
+   "title": "Bndrwe/bob",
    "topics": [
     "agents",
-    "models",
-    "coding",
-    "learn"
+    "models"
    ],
    "type": "repo",
-   "url": "https://github.com/DietrichGebert/ponytail"
+   "url": "https://github.com/Bndrwe/bob"
   },
   {
    "channels": [
@@ -2385,8 +2338,8 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 1.0,
-    "heat": 0.76,
+    "fresh": 0.99,
+    "heat": 0.74,
     "trust": 0.73
    },
    "published": "2026-12-04T16:03:58Z",
@@ -2400,8 +2353,8 @@
     "https://github.com/NVlabs/nanolize",
     "https://github.com/NVlabs/nanolize#readme"
    ],
-   "stars": 4476,
-   "stars_day": 193.1,
+   "stars": 4520,
+   "stars_day": 164.2,
    "title": "NVlabs/nanolize",
    "topics": [
     "agents",
@@ -2426,32 +2379,129 @@
     "ja"
    ],
    "draftable": true,
-   "id": "g-snailclimb-javaguide",
-   "language": "JavaScript",
+   "id": "g-huggingface-transformers",
+   "language": "Python",
    "license": "Apache-2.0",
    "orgs": [
-    "Snailclimb"
+    "huggingface"
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.99,
-    "heat": 0.57,
+    "fresh": 0.98,
+    "heat": 0.59,
     "trust": 1.0
    },
-   "published": "2018-05-07T13:27:00Z",
+   "published": "2018-10-29T13:56:00Z",
    "rate_basis": "average",
    "score": 87,
    "snap": [
-    "2026-12-29T18:42:48Z",
-    160041
+    "2026-12-30T07:06:35Z",
+    170511
    ],
    "sources": [
-    "https://github.com/Snailclimb/JavaGuide",
-    "https://github.com/Snailclimb/JavaGuide#readme"
+    "https://github.com/huggingface/transformers",
+    "https://github.com/huggingface/transformers#readme"
    ],
-   "stars": 160041,
-   "stars_day": 50.7,
-   "title": "Snailclimb/JavaGuide",
+   "stars": 170511,
+   "stars_day": 57.1,
+   "title": "huggingface/transformers",
+   "topics": [
+    "models",
+    "media",
+    "local"
+   ],
+   "type": "repo",
+   "url": "https://github.com/huggingface/transformers"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-nexu-io-opentv",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "orgs": [
+    "nexu-io"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.76,
+    "trust": 0.69
+   },
+   "published": "2026-12-14T16:35:31Z",
+   "rate_basis": "average",
+   "score": 87,
+   "snap": [
+    "2026-12-30T07:06:35Z",
+    2890
+   ],
+   "sources": [
+    "https://github.com/nexu-io/opentv",
+    "https://github.com/nexu-io/opentv#readme"
+   ],
+   "stars": 2890,
+   "stars_day": 185.2,
+   "title": "nexu-io/opentv",
+   "topics": [
+    "agents",
+    "models",
+    "coding",
+    "media"
+   ],
+   "type": "repo",
+   "url": "https://github.com/nexu-io/opentv"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": true,
+   "id": "g-dietrichgebert-ponytail",
+   "language": "JavaScript",
+   "license": "MIT",
+   "orgs": [
+    "DietrichGebert"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.46,
+    "heat": 1.0,
+    "trust": 1.0
+   },
+   "published": "2026-06-12T00:52:37Z",
+   "rate_basis": "average",
+   "score": 86,
+   "snap": [
+    "2026-12-29T18:42:48Z",
+    221746
+   ],
+   "sources": [
+    "https://github.com/DietrichGebert/ponytail",
+    "https://github.com/DietrichGebert/ponytail#readme"
+   ],
+   "stars": 222116,
+   "stars_day": 1103.6,
+   "title": "DietrichGebert/ponytail",
    "topics": [
     "agents",
     "models",
@@ -2459,9 +2509,9 @@
     "learn"
    ],
    "type": "repo",
-   "url": "https://github.com/Snailclimb/JavaGuide"
+   "url": "https://github.com/DietrichGebert/ponytail"
   }
  ],
- "repos_at": "2026-12-29T18:42:48Z",
+ "repos_at": "2026-12-30T07:06:35Z",
  "schema": 1
 }
