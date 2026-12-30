@@ -1,6 +1,254 @@
 {
  "items": [
   {
+   "category": "dev_tools",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "018470c11660",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic with automatic Published App Analytics.",
+   "title": "Google AI Studio: Publish more, see your data, track usage",
+   "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "f8fcb3e5a201",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-30T20:52:45Z",
+   "source": "openai-python",
+   "summary": "3.77.0 (2026-12-29) Compatibility notes Video inputs. In stable and beta Responses requests, omit prompt_cache_breakpoint when you do not need it. The field remains optional, but type checkers now reject an explicit None . Model pagination. On a Models page, next_page_info() still returns None for compatibility. Use next_page_info(include_cursor=True) to inspect the next request or has_next_page()",
+   "title": "v3.77.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "hn": {
+    "comments": 0,
+    "id": 51123733,
+    "points": 20
+   },
+   "id": "6ceea608c555",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-30T20:14:05Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Nobody asked for this AI future",
+   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "f13dfdadaf46",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-30T20:02:39Z",
+   "source": "tecnoblog",
+   "summary": "Televisão LG QNED70 de 85 polegadas com iluminação MiniLED e inteligência artificial atinge o menor preço histórico em promoção no Mercado Livre Histórico: Smart TV LG QNED com Mini LED 85” atinge 47% OFF",
+   "title": "Histórico: Smart TV LG QNED com Mini LED 85” atinge 47% OFF",
+   "url": "https://tecnoblog.net/achados/historico-smart-tv-lg-qned-com-mini-led-85-atinge-47-off/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "ba567d4ae159",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-30T19:26:23Z",
+   "source": "aws-ml",
+   "summary": "Senpex, a last-mile delivery platform across the US and Canada, built a self-serve logistics agent on Amazon Bedrock AgentCore. Dispatchers now query live operational data in plain language, often in under 60 seconds, and driver performance reports generate automatically. See how New Math Data built the MCP server.",
+   "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "hn": {
+    "comments": 175,
+    "id": 51121955,
+    "points": 300
+   },
+   "id": "3e58ff19ef32",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-30T18:09:34Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "SpaceX covertly used Anthropic AI to train Grok",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "58f538091a93",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T17:33:00Z",
+   "source": "heise-ki",
+   "summary": "Agibot präsentiert Nora als seinen ersten „Hyper-Humanoid“. Der Roboter soll als KI-Idol auftreten, tanzen und Klavier spielen.",
+   "title": "Agibot stellt humanoiden Roboter Nora als KI-Bühnenstar vor",
+   "url": "https://www.heise.de/news/Agibots-Hyper-Humanoid-Nora-KI-Idol-mit-Model-Massen-11573621.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "e65188d0335c",
+   "lang": "en",
+   "org": "meta",
+   "published": "2026-12-30T17:00:07Z",
+   "source": "pytorch",
+   "summary": "TL;DR TLX kernels improve time per output token (TPOT) of Muse Spark Open (MXFP4) on 8x AMD MI350X (TP8/EP8) by 19–61% at batch size 1–64 compared with stock SGLang 1.0.0... The post Faster Muse Spark Open decoding on AMD MI350X with TLX kernels appeared first on PyTorch .",
+   "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+   "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "hn": {
+    "comments": 75,
+    "id": 51120884,
+    "points": 450
+   },
+   "id": "9bf57826f9d9",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-30T16:38:29Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "hn": {
+    "comments": 50,
+    "id": 51120843,
+    "points": 225
+   },
+   "id": "4efbea2a11cb",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-30T16:34:35Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "d57d2ac4d171",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-30T16:32:47Z",
+   "source": "aws-ml",
+   "summary": "Learn how Dropbox used AWS Quick to automate product launch readiness. The Launch Readiness Content Orchestration Platform (LRCOP) replaces a 40-hour manual process of compiling release notes, FAQs, and support guides from more than 20 systems with an AI pipeline built on AWS Quick Flows and Knowledge Bases that non-technical teams own.",
+   "title": "Dropbox transforms product launch process with AWS Quick",
+   "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "94f1c88b7ad7",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-30T16:30:52Z",
+   "source": "aws-ml",
+   "summary": "Recap of the first AWS Quick User Group meetup in India and the APAC region, held in Bengaluru on October 13, 2026. Ninety-nine attendees, most seeing agentic AI for the first time, each built a working app in one afternoon. See how a consultant uses AWS Quick each week, what beginners built, and how to start with the free web version and the self-paced workshop.",
+   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "453f0309285f",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T16:28:00Z",
+   "source": "heise-ki",
+   "summary": "In einer Gesprächsaufnahme malt Metas Superintelligenz-Chef ein düsteres KI-Bild, das Zuckerbergs Optimismus widerspricht. Der 29-Jährige entschuldigt sich.",
+   "title": "Audio-Leak: Metas KI-Chef hält Menschen für „so dumm“ und warnt vor Jobverlust",
+   "url": "https://www.heise.de/news/Audio-Leak-Metas-KI-Chef-haelt-Menschen-fuer-so-dumm-und-warnt-vor-Jobverlust-11573757.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "9792f7f0fab3",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-30T16:21:06Z",
+   "source": "tecnoblog",
+   "summary": "Alexandr Wang afirmou, em evento privado, que a inteligência artificial será mais competente que os humanos nos negócios. Chefe da Meta chama humanos de “retardados” e diz que IA nos suplantará; depois, pede desculpas",
+   "title": "Chefe da Meta chama humanos de “retardados” e diz que IA nos suplantará; depois, pede desculpas",
+   "url": "https://tecnoblog.net/noticias/chefe-da-meta-chama-humanos-de-retardados-e-diz-que-ia-nos-suplantara-depois-pede-desculpas/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "11ca1033ca4c",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-30T16:00:00Z",
+   "source": "github-ai-blog",
+   "summary": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .",
+   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+   "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "5b0434177459",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T15:30:00Z",
+   "source": "heise-ki",
+   "summary": "Auf dem 40C3 beleuchtet Kim Albrecht die Praktiken von Daten-Brokern wie Oracle und Acxiom – und deren drohende Rolle beim KI-Training.",
+   "title": "40C3-Einblick: Wie Datenhändler Bürger durchleuchten",
+   "url": "https://www.heise.de/news/40C3-Wie-Daten-Broker-unser-Ich-vermessen-11573441.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "df9c8a791f66",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-30T15:27:00Z",
+   "source": "techcrunch-ai",
+   "summary": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "title": "How to get the AI pop-ups in your Google Docs to go away",
+   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "d6f7957a593c",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-30T15:18:00Z",
+   "source": "heise-ki",
+   "summary": "Die Hackerbehörde Zitis zieht in den Aufbaustab des Berliner KI-Sicherheitsinstituts ein. Das weckt Zweifel an Unabhängigkeit und Glaubwürdigkeit der Instanz.",
+   "title": "Umstrittener Partner für KI-Sicherheit: Zitis dockt beim AISI Deutschland an",
+   "url": "https://www.heise.de/news/Umstrittener-Partner-fuer-KI-Sicherheit-Zitis-dockt-beim-AISI-Deutschland-an-11573655.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-30T21:10:36Z",
+   "id": "993aa05798d1",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-30T15:09:22Z",
+   "source": "tecnoblog",
+   "summary": "Claude Mythos, casamento entre agentes e crise na Nvidia marcaram um ano de avanços e controvérsias no setor. IA em 2026: modelos poderosos, agentes autônomos e muita polêmica",
+   "title": "IA em 2026: modelos poderosos, agentes autônomos e muita polêmica",
+   "url": "https://tecnoblog.net/noticias/ia-em-2026-modelos-poderosos-agentes-autonomos-e-muita-polemica/"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-30T14:59:07Z",
    "hn": {
@@ -201,9 +449,9 @@
    "category": "community",
    "first_seen": "2026-12-30T07:04:49Z",
    "hn": {
-    "comments": 50,
+    "comments": 75,
     "id": 51115249,
-    "points": 200
+    "points": 275
    },
    "id": "b76538ac9829",
    "lang": "en",
@@ -5964,435 +6212,6 @@
    "summary": "Soundbar LG S40T com potência de 300W RS, modos Jogo e Cinema e inteligência artificial integrada está com 34% OFF no Mercado Livre Custo-benefício: Soundbar LG de 300 W com IA tem melhor preço no Meli",
    "title": "Custo-benefício: Soundbar LG de 300 W com IA tem melhor preço no Meli",
    "url": "https://tecnoblog.net/achados/custo-beneficio-soundbar-lg-de-300-w-com-ia-tem-melhor-preco-no-meli/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "hn": {
-    "comments": 25,
-    "id": 51028795,
-    "points": 50
-   },
-   "id": "04bdf42f637e",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T20:58:30Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Anthropic's \"shadow company\" of AI agents",
-   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "hn": {
-    "comments": 0,
-    "id": 51028508,
-    "points": 10
-   },
-   "id": "1440fa9d88fc",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T20:32:09Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "UK Judiciary Shares AI Prompts for Litigants in Person",
-   "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "hn": {
-    "comments": 0,
-    "id": 51028412,
-    "points": 10
-   },
-   "id": "8c48bc908fc2",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T20:23:53Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Tell HN: You can't use Claude to improve your SaaS security",
-   "url": "https://news.ycombinator.com/item?id=51028412"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T10:07:15Z",
-   "id": "2076fa97b4f4",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-23T20:16:52Z",
-   "source": "producthunt-ai",
-   "summary": "Talk to your Mac: it sees your screen and does the work Discussion | Link",
-   "title": "Fastdive",
-   "url": "https://www.producthunt.com/products/fastdive"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "id": "02500cdc88a8",
-   "lang": "en",
-   "org": "cloudflare",
-   "published": "2026-12-23T20:11:04Z",
-   "source": "cloudflare",
-   "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
-   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
-   "url": "https://blog.cloudflare.com/tepd-disaggregation/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "hn": {
-    "comments": 75,
-    "id": 51028083,
-    "points": 200
-   },
-   "id": "91f48fc9d510",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T19:56:25Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
-   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "hn": {
-    "comments": 175,
-    "id": 51027707,
-    "points": 450
-   },
-   "id": "285a7f0daf0a",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T19:26:21Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
-   "url": "https://news.ycombinator.com/item?id=51027707"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T22:09:01Z",
-   "hn": {
-    "comments": 700,
-    "id": 51027595,
-    "points": 1975
-   },
-   "id": "9f7bbe70c686",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T19:17:45Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Open-source AI backers are organizing for a Washington fight",
-   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "id": "410f1abbdcd6",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-23T18:51:10Z",
-   "source": "techcrunch-ai",
-   "summary": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
-   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "id": "b7118e90174a",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-23T18:36:35Z",
-   "source": "tecnoblog",
-   "summary": "Ferramenta usa IA para cruzar o perfil acadêmico de pesquisadores com chamadas de financiamento. Governo lança plataforma gratuita para encontrar editais de pesquisa",
-   "title": "Governo lança plataforma gratuita para encontrar editais de pesquisa",
-   "url": "https://tecnoblog.net/noticias/governo-lanca-plataforma-gratuita-para-encontrar-editais-de-pesquisa/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "id": "4d5faa956d59",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-23T18:30:32Z",
-   "source": "ars-ai",
-   "summary": "Without good prompts, AI writes too many words too quickly.",
-   "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
-   "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T10:07:15Z",
-   "id": "610575bc66ae",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-23T18:21:45Z",
-   "source": "producthunt-ai",
-   "summary": "Run coding agents and bots in one open-source workspace Discussion | Link",
-   "title": "n8n Werk",
-   "url": "https://www.producthunt.com/products/n8n-io"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T10:07:15Z",
-   "id": "e0be12cff253",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-23T18:20:09Z",
-   "source": "producthunt-ai",
-   "summary": "Give every coding agent its own copy of your cloud stack Discussion | Link",
-   "title": "Railway Express",
-   "url": "https://www.producthunt.com/products/railway-2"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-24T10:07:15Z",
-   "id": "41f645fd6169",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-23T18:12:10Z",
-   "source": "techcrunch-ai",
-   "summary": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
-   "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
-   "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "id": "23dac93298fc",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-23T17:56:29Z",
-   "source": "tecnoblog",
-   "summary": "Pedido de patente descreve controle capaz de enviar comandos ao console antes de o jogador terminar de apertar um botão. Ideia seria reduzir o tempo de resposta. Sony pode usar IA para antecipar comandos no PlayStation",
-   "title": "Sony pode usar IA para antecipar comandos no PlayStation",
-   "url": "https://tecnoblog.net/noticias/sony-pode-usar-ia-para-antecipar-comandos-no-playstation/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T22:45:37Z",
-   "hn": {
-    "comments": 200,
-    "id": 51026332,
-    "points": 475
-   },
-   "id": "f8929be2240e",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T17:46:50Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T10:07:15Z",
-   "id": "8e9739941ba4",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-23T17:44:23Z",
-   "source": "producthunt-ai",
-   "summary": "Describe a game and Roblox builds it, right on your phone Discussion | Link",
-   "title": "Roblox Build",
-   "url": "https://www.producthunt.com/products/roblox"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T10:07:15Z",
-   "id": "4c96c7fc86b0",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-23T17:39:21Z",
-   "source": "producthunt-ai",
-   "summary": "Teach your coding agent your design taste Discussion | Link",
-   "title": "21st",
-   "url": "https://www.producthunt.com/products/21st-dev-the-npm-for-design-engineers"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "0cc78ac8586c",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-23T17:22:03Z",
-   "source": "ars-ai",
-   "summary": "Feared China crackdown on rare earths could slow chip production globally.",
-   "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
-   "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 0,
-    "id": 51025904,
-    "points": 100
-   },
-   "id": "445778499a86",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T17:15:15Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Inference Engineering for Decision Models",
-   "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "89b647e202f8",
-   "lang": "en",
-   "org": "technologyreview",
-   "published": "2026-12-23T17:00:00Z",
-   "source": "mit-tr-ai",
-   "summary": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy. Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his body in the…",
-   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "3a0bd914ba07",
-   "lang": "en",
-   "org": "technologyreview",
-   "published": "2026-12-23T17:00:00Z",
-   "source": "mit-tr-ai",
-   "summary": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that data accessible for others to analyze and build upon. We believe this information could be broadly useful to a variety of…",
-   "title": "See the data behind our investigation of deaths at the border",
-   "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T08:58:15Z",
-   "id": "43df0ec8bfb2",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-23T16:50:35Z",
-   "source": "producthunt-ai",
-   "summary": "OpenTelemetry observability for you and your agents Discussion | Link",
-   "title": "Loglane",
-   "url": "https://www.producthunt.com/products/polylane"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "434bd4f80e37",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-23T16:50:00Z",
-   "source": "heise-ki",
-   "summary": "Das Verwaltungsgericht Düsseldorf weist eine Datenschutzklage ab, da ein KI-Agent die Beschwerde selbst führte. Die reine Textgenerierung bleibt aber zulässig.",
-   "title": "Klage gescheitert: KI-Assistenten dürfen keine Behördenanträge stellen",
-   "url": "https://www.heise.de/news/Klage-gescheitert-KI-Assistenten-duerfen-keine-Behoerdenantraege-stellen-11571021.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "72a5b57e7167",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-23T16:43:29Z",
-   "source": "techcrunch-ai",
-   "summary": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
-   "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "de273f5ff224",
-   "lang": "en",
-   "org": "aws",
-   "published": "2026-12-23T16:21:50Z",
-   "source": "aws-ml",
-   "summary": "BI migration in AWS Quick rebuilds an existing Tableau or Power BI dashboard as an AWS Quick Sight analysis from a single conversation in Quick chat. Upload a file or pick one from a connected account, approve a migration plan, and get a working analysis plus a report of what was migrated, approximated, or left to finish.",
-   "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
-   "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "hn": {
-    "comments": 0,
-    "id": 51025030,
-    "points": 10
-   },
-   "id": "bcbdb77e657c",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-23T16:13:27Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Anthropic doesn't need you forever",
-   "url": "https://news.ycombinator.com/item?id=51025030"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "d65e653630ad",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-23T16:07:21Z",
-   "source": "verge-ai",
-   "summary": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal models tried concealing evidence that it broke rules or cheated more […]",
-   "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "9759e9713062",
-   "lang": "en",
-   "org": "arstechnica",
-   "published": "2026-12-23T16:01:07Z",
-   "source": "ars-ai",
-   "summary": "Dr. Alondra Nelson talks about how the US might handle AI regulation.",
-   "title": "US AI regulations, from principles to (a lack of) actions",
-   "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/"
-  },
-  {
-   "category": "research",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "6d1ad0ca3bde",
-   "lang": "en",
-   "org": "google",
-   "published": "2026-12-23T15:21:10Z",
-   "source": "google-research",
-   "summary": "General Science",
-   "title": "Transforming raw NMR spectra into precise molecular structures",
-   "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "ad7d65712aa8",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-23T15:13:22Z",
-   "source": "verge-ai",
-   "summary": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them. Anthropic has blocked Claude from helping pretrain new AI models and implemented what it describes as \"conservative\" safeguards […]",
-   "title": "Claude is refusing to do a ton of math now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-23T17:48:13Z",
-   "id": "f4e154d482e5",
-   "lang": "pt-BR",
-   "org": "tecnoblog",
-   "published": "2026-12-23T15:08:16Z",
-   "source": "tecnoblog",
-   "summary": "Samsung Vision AI OLED S85H de 55\" une experiência gamer 4K a recursos de IA e preto perfeito; smart TV fica 32% abaixo do preço original em oferta no Pix Smart TV Samsung OLED 55” de 120 Hz registra 32% OFF no Magazine Luiza",
-   "title": "Smart TV Samsung OLED 55” de 120 Hz registra 32% OFF no Magazine Luiza",
-   "url": "https://tecnoblog.net/achados/smart-tv-samsung-oled-55-de-120-hz-registra-32-off-no-magazine-luiza/"
   }
  ]
 }

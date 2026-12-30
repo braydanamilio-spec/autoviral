@@ -2,6 +2,386 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-30T21:10:36Z",
+   "id": "s-6ca1d01471",
+   "items": [
+    "018470c11660"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Google AI Studio: Publish more, see your data, track usage",
+   "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-30T20:52:45Z",
+   "id": "s-35c2b33afc",
+   "items": [
+    "f8fcb3e5a201"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "openai"
+   ],
+   "size": 1,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.77.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0"
+  },
+  {
+   "domains": [
+    "natesilver.net"
+   ],
+   "first_published": "2026-12-30T20:14:05Z",
+   "id": "s-0a0f13b140",
+   "items": [
+    "6ceea608c555"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Nobody asked for this AI future",
+   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-30T20:02:39Z",
+   "id": "s-164de968bc",
+   "items": [
+    "f13dfdadaf46"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Histórico: Smart TV LG QNED com Mini LED 85” atinge 47% OFF",
+   "url": "https://tecnoblog.net/achados/historico-smart-tv-lg-qned-com-mini-led-85-atinge-47-off/"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-30T19:26:23Z",
+   "id": "s-58bff79232",
+   "items": [
+    "ba567d4ae159"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  {
+   "domains": [
+    "nytimes.com"
+   ],
+   "first_published": "2026-12-30T18:09:34Z",
+   "id": "s-49c312667c",
+   "items": [
+    "3e58ff19ef32"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "SpaceX covertly used Anthropic AI to train Grok",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-30T17:33:00Z",
+   "id": "s-9c447f1b0d",
+   "items": [
+    "58f538091a93"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Agibot stellt humanoiden Roboter Nora als KI-Bühnenstar vor",
+   "url": "https://www.heise.de/news/Agibots-Hyper-Humanoid-Nora-KI-Idol-mit-Model-Massen-11573621.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "pytorch.org"
+   ],
+   "first_published": "2026-12-30T17:00:07Z",
+   "id": "s-a18f0ed11a",
+   "items": [
+    "e65188d0335c"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "meta"
+   ],
+   "size": 1,
+   "sources": [
+    "pytorch"
+   ],
+   "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+   "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/"
+  },
+  {
+   "domains": [
+    "jonathanlhuang.com"
+   ],
+   "first_published": "2026-12-30T16:38:29Z",
+   "id": "s-2621724d6d",
+   "items": [
+    "9bf57826f9d9"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-30T16:34:35Z",
+   "id": "s-6396aec831",
+   "items": [
+    "4efbea2a11cb"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-30T16:32:47Z",
+   "id": "s-eaefe5acd5",
+   "items": [
+    "d57d2ac4d171"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Dropbox transforms product launch process with AWS Quick",
+   "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-30T16:30:52Z",
+   "id": "s-c950269d3a",
+   "items": [
+    "94f1c88b7ad7"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-30T16:28:00Z",
+   "id": "s-2b656bb7d6",
+   "items": [
+    "453f0309285f"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Audio-Leak: Metas KI-Chef hält Menschen für „so dumm“ und warnt vor Jobverlust",
+   "url": "https://www.heise.de/news/Audio-Leak-Metas-KI-Chef-haelt-Menschen-fuer-so-dumm-und-warnt-vor-Jobverlust-11573757.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-30T16:21:06Z",
+   "id": "s-4dbf5fb6d7",
+   "items": [
+    "9792f7f0fab3"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "Chefe da Meta chama humanos de “retardados” e diz que IA nos suplantará; depois, pede desculpas",
+   "url": "https://tecnoblog.net/noticias/chefe-da-meta-chama-humanos-de-retardados-e-diz-que-ia-nos-suplantara-depois-pede-desculpas/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-30T16:00:00Z",
+   "id": "s-edee93f30c",
+   "items": [
+    "11ca1033ca4c"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "github"
+   ],
+   "size": 1,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+   "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-30T15:30:00Z",
+   "id": "s-b5c5b4ff80",
+   "items": [
+    "5b0434177459"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "40C3-Einblick: Wie Datenhändler Bürger durchleuchten",
+   "url": "https://www.heise.de/news/40C3-Wie-Daten-Broker-unser-Ich-vermessen-11573441.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "techcrunch.com"
+   ],
+   "first_published": "2026-12-30T15:27:00Z",
+   "id": "s-d415fc49f8",
+   "items": [
+    "df9c8a791f66"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "techcrunch"
+   ],
+   "size": 1,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "How to get the AI pop-ups in your Google Docs to go away",
+   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-30T15:18:00Z",
+   "id": "s-10e8e58fff",
+   "items": [
+    "d6f7957a593c"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Umstrittener Partner für KI-Sicherheit: Zitis dockt beim AISI Deutschland an",
+   "url": "https://www.heise.de/news/Umstrittener-Partner-fuer-KI-Sicherheit-Zitis-dockt-beim-AISI-Deutschland-an-11573655.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "tecnoblog.net"
+   ],
+   "first_published": "2026-12-30T15:09:22Z",
+   "id": "s-13b6a2461d",
+   "items": [
+    "993aa05798d1"
+   ],
+   "last_seen": "2026-12-30T21:10:36Z",
+   "orgs": [
+    "tecnoblog"
+   ],
+   "size": 1,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "IA em 2026: modelos poderosos, agentes autônomos e muita polêmica",
+   "url": "https://tecnoblog.net/noticias/ia-em-2026-modelos-poderosos-agentes-autonomos-e-muita-polemica/"
+  },
+  {
+   "domains": [
     "youtube.com"
    ],
    "first_published": "2026-12-30T14:52:32Z",
@@ -9155,646 +9535,6 @@
    ],
    "title": "Custo-benefício: Soundbar LG de 300 W com IA tem melhor preço no Meli",
    "url": "https://tecnoblog.net/achados/custo-beneficio-soundbar-lg-de-300-w-com-ia-tem-melhor-preco-no-meli/"
-  },
-  {
-   "domains": [
-    "the-decoder.com"
-   ],
-   "first_published": "2026-12-23T20:58:30Z",
-   "id": "s-ed787b9694",
-   "items": [
-    "04bdf42f637e"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic's \"shadow company\" of AI agents",
-   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/"
-  },
-  {
-   "domains": [
-    "judiciary.uk"
-   ],
-   "first_published": "2026-12-23T20:32:09Z",
-   "id": "s-05de8e1071",
-   "items": [
-    "1440fa9d88fc"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "UK Judiciary Shares AI Prompts for Litigants in Person",
-   "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
-  },
-  {
-   "domains": [
-    "ycombinator.com"
-   ],
-   "first_published": "2026-12-23T20:23:53Z",
-   "id": "s-cba8da7caf",
-   "items": [
-    "8c48bc908fc2"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Tell HN: You can't use Claude to improve your SaaS security",
-   "url": "https://news.ycombinator.com/item?id=51028412"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-23T20:16:52Z",
-   "id": "s-540ee21cef",
-   "items": [
-    "2076fa97b4f4"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Fastdive",
-   "url": "https://www.producthunt.com/products/fastdive"
-  },
-  {
-   "domains": [
-    "cloudflare.com"
-   ],
-   "first_published": "2026-12-23T20:11:04Z",
-   "id": "s-004b0485ea",
-   "items": [
-    "02500cdc88a8"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "cloudflare"
-   ],
-   "size": 1,
-   "sources": [
-    "cloudflare"
-   ],
-   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
-   "url": "https://blog.cloudflare.com/tepd-disaggregation/"
-  },
-  {
-   "domains": [
-    "e2b.dev"
-   ],
-   "first_published": "2026-12-23T19:56:25Z",
-   "id": "s-3ac06279d1",
-   "items": [
-    "91f48fc9d510"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
-   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
-  },
-  {
-   "domains": [
-    "ycombinator.com"
-   ],
-   "first_published": "2026-12-23T19:26:21Z",
-   "id": "s-a2b4d40c2b",
-   "items": [
-    "285a7f0daf0a"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
-   "url": "https://news.ycombinator.com/item?id=51027707"
-  },
-  {
-   "domains": [
-    "semafor.com"
-   ],
-   "first_published": "2026-12-23T19:17:45Z",
-   "id": "s-debce99268",
-   "items": [
-    "9f7bbe70c686"
-   ],
-   "last_seen": "2026-12-24T22:09:01Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Open-source AI backers are organizing for a Washington fight",
-   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-23T18:51:10Z",
-   "id": "s-7961b417b7",
-   "items": [
-    "410f1abbdcd6"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-23T18:36:35Z",
-   "id": "s-4172438f9b",
-   "items": [
-    "b7118e90174a"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Governo lança plataforma gratuita para encontrar editais de pesquisa",
-   "url": "https://tecnoblog.net/noticias/governo-lanca-plataforma-gratuita-para-encontrar-editais-de-pesquisa/"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-23T18:30:32Z",
-   "id": "s-15e02a7a91",
-   "items": [
-    "4d5faa956d59"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
-   "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-23T18:21:45Z",
-   "id": "s-15276cfb9b",
-   "items": [
-    "610575bc66ae"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "n8n Werk",
-   "url": "https://www.producthunt.com/products/n8n-io"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-23T18:20:09Z",
-   "id": "s-4e3d100483",
-   "items": [
-    "e0be12cff253"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Railway Express",
-   "url": "https://www.producthunt.com/products/railway-2"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-23T18:12:10Z",
-   "id": "s-c5422d67a9",
-   "items": [
-    "41f645fd6169"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
-   "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-23T17:56:29Z",
-   "id": "s-f5c420ec58",
-   "items": [
-    "23dac93298fc"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Sony pode usar IA para antecipar comandos no PlayStation",
-   "url": "https://tecnoblog.net/noticias/sony-pode-usar-ia-para-antecipar-comandos-no-playstation/"
-  },
-  {
-   "domains": [
-    "adriankrebs.ch"
-   ],
-   "first_published": "2026-12-23T17:46:50Z",
-   "id": "s-2e81f23ff3",
-   "items": [
-    "f8929be2240e"
-   ],
-   "last_seen": "2026-12-23T22:45:37Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-23T17:44:23Z",
-   "id": "s-fa72fb5abf",
-   "items": [
-    "8e9739941ba4"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Roblox Build",
-   "url": "https://www.producthunt.com/products/roblox"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-23T17:39:21Z",
-   "id": "s-4ba27ae308",
-   "items": [
-    "4c96c7fc86b0"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "21st",
-   "url": "https://www.producthunt.com/products/21st-dev-the-npm-for-design-engineers"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-23T17:22:03Z",
-   "id": "s-c5d3ce6850",
-   "items": [
-    "0cc78ac8586c"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
-   "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
-  },
-  {
-   "domains": [
-    "baseten.co"
-   ],
-   "first_published": "2026-12-23T17:15:15Z",
-   "id": "s-519b2e2b6d",
-   "items": [
-    "445778499a86"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Inference Engineering for Decision Models",
-   "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/"
-  },
-  {
-   "domains": [
-    "technologyreview.com"
-   ],
-   "first_published": "2026-12-23T17:00:00Z",
-   "id": "s-b175221c2e",
-   "items": [
-    "89b647e202f8"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "technologyreview"
-   ],
-   "size": 1,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
-  },
-  {
-   "domains": [
-    "technologyreview.com"
-   ],
-   "first_published": "2026-12-23T17:00:00Z",
-   "id": "s-a723f5ee37",
-   "items": [
-    "3a0bd914ba07"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "technologyreview"
-   ],
-   "size": 1,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "See the data behind our investigation of deaths at the border",
-   "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-23T16:50:35Z",
-   "id": "s-ecfa65be2e",
-   "items": [
-    "43df0ec8bfb2"
-   ],
-   "last_seen": "2026-12-26T08:58:15Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Loglane",
-   "url": "https://www.producthunt.com/products/polylane"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-23T16:50:00Z",
-   "id": "s-e28bc31bff",
-   "items": [
-    "434bd4f80e37"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Klage gescheitert: KI-Assistenten dürfen keine Behördenanträge stellen",
-   "url": "https://www.heise.de/news/Klage-gescheitert-KI-Assistenten-duerfen-keine-Behoerdenantraege-stellen-11571021.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-23T16:43:29Z",
-   "id": "s-a7524814d2",
-   "items": [
-    "72a5b57e7167"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
-  },
-  {
-   "domains": [
-    "amazon.com"
-   ],
-   "first_published": "2026-12-23T16:21:50Z",
-   "id": "s-9160d05c2d",
-   "items": [
-    "de273f5ff224"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "aws"
-   ],
-   "size": 1,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
-   "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
-  },
-  {
-   "domains": [
-    "ycombinator.com"
-   ],
-   "first_published": "2026-12-23T16:13:27Z",
-   "id": "s-d4896ba89d",
-   "items": [
-    "bcbdb77e657c"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic doesn't need you forever",
-   "url": "https://news.ycombinator.com/item?id=51025030"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-23T16:07:21Z",
-   "id": "s-b9c54f3e45",
-   "items": [
-    "d65e653630ad"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
-  },
-  {
-   "domains": [
-    "arstechnica.com"
-   ],
-   "first_published": "2026-12-23T16:01:07Z",
-   "id": "s-00c6b5b8fe",
-   "items": [
-    "9759e9713062"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "arstechnica"
-   ],
-   "size": 1,
-   "sources": [
-    "ars-ai"
-   ],
-   "title": "US AI regulations, from principles to (a lack of) actions",
-   "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/"
-  },
-  {
-   "domains": [
-    "research.google"
-   ],
-   "first_published": "2026-12-23T15:21:10Z",
-   "id": "s-bf066db5df",
-   "items": [
-    "6d1ad0ca3bde"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-research"
-   ],
-   "title": "Transforming raw NMR spectra into precise molecular structures",
-   "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-23T15:13:22Z",
-   "id": "s-634cdff1e0",
-   "items": [
-    "ad7d65712aa8"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Claude is refusing to do a ton of math now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-23T15:08:16Z",
-   "id": "s-00c8567fbe",
-   "items": [
-    "f4e154d482e5"
-   ],
-   "last_seen": "2026-12-23T17:48:13Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Smart TV Samsung OLED 55” de 120 Hz registra 32% OFF no Magazine Luiza",
-   "url": "https://tecnoblog.net/achados/smart-tv-samsung-oled-55-de-120-hz-registra-32-off-no-magazine-luiza/"
   }
  ]
 }

@@ -1,102 +1,165 @@
 {
  "stories": [
   {
-   "age_hours": 0.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-30T14:28:47Z",
-   "fit_hits": [
-    "release",
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-c4e853704f",
-   "items": [
-    "cb36a86ff2c2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 50,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
-  },
-  {
-   "age_hours": 10.4,
+   "age_hours": 4.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 1.0,
+    "freshness": 0.83,
+    "hn": 0.88,
     "trust": 0.6
    },
-   "first_published": "2026-12-30T04:39:27Z",
+   "first_published": "2026-12-30T16:34:35Z",
    "fit_hits": [
-    "claude"
+    "agent"
    ],
-   "hn_points": 875,
-   "id": "s-5d15ba3af1",
+   "hn_points": 225,
+   "id": "s-6396aec831",
    "items": [
-    "4014efd48579"
+    "4efbea2a11cb"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 51,
    "sources": [
     "hn-top"
    ],
-   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md"
   },
   {
-   "age_hours": 13.9,
+   "age_hours": 4.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.83,
+    "hn": 0.99,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T16:38:29Z",
+   "fit_hits": [
+    "guide"
+   ],
+   "hn_points": 450,
+   "id": "s-2621724d6d",
+   "items": [
+    "9bf57826f9d9"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/"
+  },
+  {
+   "age_hours": 4.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-30T16:32:47Z",
+   "fit_hits": [
+    "release",
+    "launch",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-eaefe5acd5",
+   "items": [
+    "d57d2ac4d171"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Dropbox transforms product launch process with AWS Quick",
+   "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+  },
+  {
+   "age_hours": 1.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.5,
-    "hn": 0.85,
-    "trust": 0.6
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.65
    },
-   "first_published": "2026-12-30T01:09:28Z",
+   "first_published": "2026-12-30T19:26:23Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt"
+    "agent",
+    "mcp"
    ],
-   "hn_points": 150,
-   "id": "s-8b2c1a0b24",
+   "hn_points": 0,
+   "id": "s-58bff79232",
    "items": [
-    "f3a980e99629"
+    "ba567d4ae159"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "aws"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 46,
    "sources": [
-    "hn-top"
+    "aws-ml"
    ],
-   "title": "ChatGPT is not your friend",
-   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+   "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
   },
   {
-   "age_hours": 117.4,
+   "age_hours": 0.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-30T20:52:45Z",
+   "fit_hits": [
+    "cursor"
+   ],
+   "hn_points": 0,
+   "id": "s-35c2b33afc",
+   "items": [
+    "f8fcb3e5a201"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.77.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0"
+  },
+  {
+   "age_hours": 123.6,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -132,12 +195,77 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 23.3,
+   "age_hours": 4.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-30T16:30:52Z",
+   "fit_hits": [
+    "free",
+    "agent",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-c950269d3a",
+   "items": [
+    "94f1c88b7ad7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+  },
+  {
+   "age_hours": 20.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
     "freshness": 0.33,
+    "hn": 0.85,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T01:09:28Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 150,
+   "id": "s-8b2c1a0b24",
+   "items": [
+    "f3a980e99629"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "ChatGPT is not your friend",
+   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+  },
+  {
+   "age_hours": 29.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -156,7 +284,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 45,
+   "score": 43,
    "sources": [
     "hn-top"
    ],
@@ -164,92 +292,55 @@
    "url": "https://github.com/simeronAI/marlin"
   },
   {
-   "age_hours": 27.8,
+   "age_hours": 6.7,
    "breaking": false,
    "components": {
-    "corroboration": 0.2,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.75,
+    "hn": 0.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-29T11:11:29Z",
+   "first_published": "2026-12-30T14:28:47Z",
    "fit_hits": [
-    "claude"
+    "release",
+    "gemini"
    ],
-   "hn_points": 475,
-   "id": "s-6f243d75f7",
+   "hn_points": 0,
+   "id": "s-c4e853704f",
    "items": [
-    "08e763220b4d",
-    "c3cdd68c7681"
+    "cb36a86ff2c2"
    ],
-   "n_sources": 2,
+   "n_sources": 1,
    "orgs": [
-    "hackernews",
     "theverge"
    ],
    "priority": "normal",
    "score": 43,
    "sources": [
-    "hn-top",
     "verge-ai"
    ],
-   "title": "Anthropic removes Claude feature that silently scanned your devices",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
   },
   {
-   "age_hours": 14.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-30T00:19:30Z",
-   "fit_hits": [
-    "open-source",
-    "agent",
-    "gemini",
-    "how to",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-86cb063b9e",
-   "items": [
-    "157750a87e29"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Tuning evaluation metrics to your agent's domain",
-   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
-  },
-  {
-   "age_hours": 0.1,
+   "age_hours": 16.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 1.0,
-    "hn": 0.0,
+    "freshness": 0.42,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-30T14:52:32Z",
+   "first_published": "2026-12-30T04:39:27Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 0,
-   "id": "s-cc34bbbc6d",
+   "hn_points": 875,
+   "id": "s-5d15ba3af1",
    "items": [
-    "859df2c5c028"
+    "4014efd48579"
    ],
    "n_sources": 1,
    "orgs": [
@@ -260,11 +351,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Anthropic hacks Millions of Claude users [video]",
-   "url": "https://www.youtube.com/watch?v=sp4F6ydX6oc"
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
   },
   {
-   "age_hours": 72.2,
+   "age_hours": 78.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -298,12 +389,109 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 24.6,
+   "age_hours": 34.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T11:11:29Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 475,
+   "id": "s-6f243d75f7",
+   "items": [
+    "08e763220b4d",
+    "c3cdd68c7681"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "theverge"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "hn-top",
+    "verge-ai"
+   ],
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+  },
+  {
+   "age_hours": 5.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-30T16:00:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-edee93f30c",
+   "items": [
+    "11ca1033ca4c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "github-ai-blog"
+   ],
+   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+   "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
+  },
+  {
+   "age_hours": 6.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-30T15:09:22Z",
+   "fit_hits": [
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-13b6a2461d",
+   "items": [
+    "993aa05798d1"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "tecnoblog"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "tecnoblog"
+   ],
+   "title": "IA em 2026: modelos poderosos, agentes autônomos e muita polêmica",
+   "url": "https://tecnoblog.net/noticias/ia-em-2026-modelos-poderosos-agentes-autonomos-e-muita-polemica/"
+  },
+  {
+   "age_hours": 30.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -320,8 +508,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -329,12 +517,76 @@
    "url": "https://twitter.com/dennisivy11/status/2137618379943084101"
   },
   {
-   "age_hours": 24.7,
+   "age_hours": 3.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.94,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T18:09:34Z",
+   "fit_hits": [],
+   "hn_points": 300,
+   "id": "s-49c312667c",
+   "items": [
+    "3e58ff19ef32"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "SpaceX covertly used Anthropic AI to train Grok",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+  },
+  {
+   "age_hours": 20.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-30T00:19:30Z",
+   "fit_hits": [
+    "open-source",
+    "agent",
+    "gemini",
+    "how to",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-86cb063b9e",
+   "items": [
+    "157750a87e29"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Tuning evaluation metrics to your agent's domain",
+   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
+  },
+  {
+   "age_hours": 30.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -351,8 +603,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -360,76 +612,75 @@
    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
   },
   {
-   "age_hours": 4.0,
+   "age_hours": 5.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
+    "fit": 0.5,
+    "freshness": 0.75,
     "hn": 0.0,
-    "trust": 0.6
+    "trust": 0.55
    },
-   "first_published": "2026-12-30T11:00:48Z",
+   "first_published": "2026-12-30T15:27:00Z",
    "fit_hits": [
-    "launch"
+    "gemini",
+    "how to"
    ],
    "hn_points": 0,
-   "id": "s-7c9b052586",
+   "id": "s-d415fc49f8",
    "items": [
-    "fb785fc829a6"
+    "df9c8a791f66"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
-   "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
-  },
-  {
-   "age_hours": 10.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-30T05:00:00Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-44c809c8a5",
-   "items": [
-    "3a95b8b7c039"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
+    "techcrunch"
    ],
    "priority": "skip",
    "score": 37,
    "sources": [
-    "arxiv-cs-ai"
+    "techcrunch-ai"
    ],
-   "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
-   "url": "https://arxiv.org/abs/2612.45506"
+   "title": "How to get the AI pop-ups in your Google Docs to go away",
+   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
   },
   {
-   "age_hours": 24.4,
+   "age_hours": 6.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T14:52:32Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-cc34bbbc6d",
+   "items": [
+    "859df2c5c028"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic hacks Millions of Claude users [video]",
+   "url": "https://www.youtube.com/watch?v=sp4F6ydX6oc"
+  },
+  {
+   "age_hours": 30.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.25,
     "hn": 0.79,
     "trust": 0.6
    },
@@ -447,362 +698,12 @@
     "hackernews"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 35,
    "sources": [
     "hn-top"
    ],
    "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
    "url": "https://kantiai.com/"
-  },
-  {
-   "age_hours": 37.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T01:18:53Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 1025,
-   "id": "s-02098b1a61",
-   "items": [
-    "3a291b5e5678"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Removing a fraud prevention test from Claude",
-   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-  },
-  {
-   "age_hours": 3.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-30T11:50:50Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 0,
-   "id": "s-20429043dc",
-   "items": [
-    "b5bb4dce35b2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Surpresa natalina: hacker invade Google e rouba código do Gemini",
-   "url": "https://tecnoblog.net/noticias/surpresa-natalina-hacker-invade-google-e-rouba-codigo-do-gemini/"
-  },
-  {
-   "age_hours": 27.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T11:37:46Z",
-   "fit_hits": [
-    "update"
-   ],
-   "hn_points": 550,
-   "id": "s-275a1740d5",
-   "items": [
-    "150789781c04"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
-  },
-  {
-   "age_hours": 1.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.55
-   },
-   "first_published": "2026-12-30T14:00:00Z",
-   "fit_hits": [
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-6870a2e728",
-   "items": [
-    "17d2f82f1ef7"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "heise"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "KI-Update Bonusfolge: KI braucht einen menschlichen Kompass",
-   "url": "https://www.heise.de/news/KI-Update-Bonusfolge-KI-braucht-einen-menschlichen-Kompass-11561953.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "age_hours": 23.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.33,
-    "hn": 0.74,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T15:18:47Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 100,
-   "id": "s-b32dc927a7",
-   "items": [
-    "a7599c38c469"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
-   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
-  },
-  {
-   "age_hours": 14.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-30T00:19:30Z",
-   "fit_hits": [
-    "agent",
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-ed65c23e13",
-   "items": [
-    "ddb8413b0bb2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
-   "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
-  },
-  {
-   "age_hours": 2.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-30T12:16:45Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f9b53bb0ba",
-   "items": [
-    "513520894ca4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Anthropic admite que Claude também coletava dados de celulares",
-   "url": "https://tecnoblog.net/noticias/anthropic-admite-que-claude-tambem-coletava-dados-de-celulares/"
-  },
-  {
-   "age_hours": 27.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.81,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T11:30:35Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 150,
-   "id": "s-29fab4f810",
-   "items": [
-    "3b7b90db8897"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-   "url": "https://github.com/colombo-77/trapman"
-  },
-  {
-   "age_hours": 23.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 0.0,
-    "freshness": 0.33,
-    "hn": 0.39,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-29T16:00:00Z",
-   "fit_hits": [
-    "agent",
-    "crypto"
-   ],
-   "hn_points": 10,
-   "id": "s-50f336f457",
-   "items": [
-    "8b3d6ca0d99a",
-    "ff747524b93a"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "github",
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "github-ai-blog",
-    "hn-top"
-   ],
-   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
-   "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
-  },
-  {
-   "age_hours": 10.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-30T05:00:00Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-b7a065252d",
-   "items": [
-    "945feb233d07"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "arxiv-cs-cl"
-   ],
-   "title": "How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents",
-   "url": "https://arxiv.org/abs/2612.46034"
-  },
-  {
-   "age_hours": 10.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.35
-   },
-   "first_published": "2026-12-30T05:00:00Z",
-   "fit_hits": [
-    "open-source",
-    "agent",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-d3c10e6e4c",
-   "items": [
-    "dda5f2bb8cd8"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "arxiv"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "arxiv-cs-ai"
-   ],
-   "title": "ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation",
-   "url": "https://arxiv.org/abs/2612.45556"
   }
  ]
 }
