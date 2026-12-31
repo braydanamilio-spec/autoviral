@@ -1,12 +1,74 @@
 {
  "stories": [
   {
-   "age_hours": 1.6,
+   "age_hours": 4.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.89,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-31T04:22:03Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 250,
+   "id": "s-390e8a7e69",
+   "items": [
+    "476f87c7822f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Request Your Claude Data",
+   "url": "https://declauding.org/"
+  },
+  {
+   "age_hours": 1.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 0.92,
+    "hn": 0.6,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-31T08:00:01Z",
+   "fit_hits": [
+    "free"
+   ],
+   "hn_points": 40,
+   "id": "s-5217b11db7",
+   "items": [
+    "b66875385784"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 48,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "California outlaws free AI tools that won't tag your pictures",
+   "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+  },
+  {
+   "age_hours": 8.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 0.92,
+    "freshness": 0.67,
     "hn": 0.0,
     "trust": 0.75
    },
@@ -26,7 +88,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 53,
+   "score": 47,
    "sources": [
     "gemini-cli"
    ],
@@ -34,69 +96,7 @@
    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb"
   },
   {
-   "age_hours": 9.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.97,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-30T16:34:35Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 375,
-   "id": "s-6396aec831",
-   "items": [
-    "4efbea2a11cb"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Shrooms.md – recreational drugs for your agent",
-   "url": "https://github.com/xraymemory/shrooms.md"
-  },
-  {
-   "age_hours": 9.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.67,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-30T16:38:29Z",
-   "fit_hits": [
-    "guide"
-   ],
-   "hn_points": 725,
-   "id": "s-2621724d6d",
-   "items": [
-    "9bf57826f9d9"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 46,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "How LLMs work, an intuitive and visual guide",
-   "url": "https://www.jonathanlhuang.com/llms/"
-  },
-  {
-   "age_hours": 128.3,
+   "age_hours": 135.6,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -132,104 +132,38 @@
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
   },
   {
-   "age_hours": 9.4,
+   "age_hours": 16.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-30T16:32:47Z",
-   "fit_hits": [
-    "release",
-    "launch",
-    "guide"
-   ],
-   "hn_points": 0,
-   "id": "s-eaefe5acd5",
-   "items": [
-    "d57d2ac4d171"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Dropbox transforms product launch process with AWS Quick",
-   "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
-  },
-  {
-   "age_hours": 24.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.33,
-    "hn": 0.85,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-30T01:09:28Z",
+   "first_published": "2026-12-30T16:34:35Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt"
+    "agent"
    ],
-   "hn_points": 150,
-   "id": "s-8b2c1a0b24",
+   "hn_points": 550,
+   "id": "s-6396aec831",
    "items": [
-    "f3a980e99629"
+    "4efbea2a11cb"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 42,
    "sources": [
     "hn-top"
    ],
-   "title": "ChatGPT is not your friend",
-   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md"
   },
   {
-   "age_hours": 6.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-30T19:26:23Z",
-   "fit_hits": [
-    "agent",
-    "mcp"
-   ],
-   "hn_points": 0,
-   "id": "s-58bff79232",
-   "items": [
-    "ba567d4ae159"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
-  },
-  {
-   "age_hours": 83.1,
+   "age_hours": 90.4,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -263,41 +197,7 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 38.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T11:11:29Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 475,
-   "id": "s-6f243d75f7",
-   "items": [
-    "08e763220b4d",
-    "c3cdd68c7681"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "theverge"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top",
-    "verge-ai"
-   ],
-   "title": "Anthropic removes Claude feature that silently scanned your devices",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
-  },
-  {
-   "age_hours": 34.1,
+   "age_hours": 41.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -329,45 +229,109 @@
    "url": "https://github.com/simeronAI/marlin"
   },
   {
-   "age_hours": 9.4,
+   "age_hours": 16.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.75,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.65
+    "fit": 0.17,
+    "freshness": 0.42,
+    "hn": 1.0,
+    "trust": 0.6
    },
-   "first_published": "2026-12-30T16:30:52Z",
+   "first_published": "2026-12-30T16:38:29Z",
    "fit_hits": [
-    "free",
-    "agent",
-    "how to"
+    "guide"
    ],
-   "hn_points": 0,
-   "id": "s-c950269d3a",
+   "hn_points": 1000,
+   "id": "s-2621724d6d",
    "items": [
-    "94f1c88b7ad7"
+    "9bf57826f9d9"
    ],
    "n_sources": 1,
    "orgs": [
-    "aws"
+    "hackernews"
    ],
    "priority": "normal",
-   "score": 41,
+   "score": 40,
    "sources": [
-    "aws-ml"
+    "hn-top"
    ],
-   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
-   "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/"
   },
   {
-   "age_hours": 21.2,
+   "age_hours": 46.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.33,
+    "freshness": 0.08,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-29T11:11:29Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 475,
+   "id": "s-6f243d75f7",
+   "items": [
+    "08e763220b4d",
+    "c3cdd68c7681"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top",
+    "verge-ai"
+   ],
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+  },
+  {
+   "age_hours": 32.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.17,
+    "hn": 0.85,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T01:09:28Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 150,
+   "id": "s-8b2c1a0b24",
+   "items": [
+    "f3a980e99629"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "ChatGPT is not your friend",
+   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+  },
+  {
+   "age_hours": 28.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -384,8 +348,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -393,12 +357,429 @@
    "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
   },
   {
-   "age_hours": 11.4,
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-8d56481381",
+   "items": [
+    "2f591a7ba88f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
+   "url": "https://arxiv.org/abs/2612.47277"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-c9b900ac4d",
+   "items": [
+    "4a3a3bad562a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Preserving Action Supervision in Long Agent Trajectories with Summary--Witness Compression",
+   "url": "https://arxiv.org/abs/2612.47560"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "guide",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-e3ab70b8c9",
+   "items": [
+    "558f34c2bbca"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "QuRepair: Diagnosis-Guided LLM Repair for Multi-Framework Quantum Software",
+   "url": "https://arxiv.org/abs/2612.47351"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-e5719ee20c",
+   "items": [
+    "b2c784937198"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Machine Studying",
+   "url": "https://arxiv.org/abs/2612.47254"
+  },
+  {
+   "age_hours": 16.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-30T16:32:47Z",
+   "fit_hits": [
+    "release",
+    "launch",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-eaefe5acd5",
+   "items": [
+    "d57d2ac4d171"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Dropbox transforms product launch process with AWS Quick",
+   "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-fe367ffbde",
+   "items": [
+    "102751b2ed34"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "SignoffBench: What Do LLM Agents Say When They Ask for Approval?",
+   "url": "https://arxiv.org/abs/2612.47438"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-af3db90554",
+   "items": [
+    "37aba976c523"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "BrowSA: Semantic Aware Sparse Attention for Web Agents with KV cache packing",
+   "url": "https://arxiv.org/abs/2612.47797"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-bfc94a9b11",
+   "items": [
+    "99d74df53e0c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts",
+   "url": "https://arxiv.org/abs/2612.47265"
+  },
+  {
+   "age_hours": 13.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-30T19:26:23Z",
+   "fit_hits": [
+    "agent",
+    "mcp"
+   ],
+   "hn_points": 0,
+   "id": "s-58bff79232",
+   "items": [
+    "ba567d4ae159"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  {
+   "age_hours": 0.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-31T08:46:56Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 0,
+   "id": "s-329a176a65",
+   "items": [
+    "271bf9dd6803"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Abandonner ces courbes dès maintenant » : pris de vitesse par l’IA et le quantique, Washington enterre avec huit ans d’avance des clés de chiffrement utilisées partout",
+   "url": "https://www.numerama.com/cyberguerre/2410843-abandonner-ces-courbes-des-maintenant-pris-de-vitesse-par-lia-et-le-quantique-washington-enterre-avec-huit-ans-davance-des-cles-de-chiffrement-utilisees-partout.html"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-95aab2841d",
+   "items": [
+    "1b1afee05693"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-cl"
+   ],
+   "title": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+   "url": "https://arxiv.org/abs/2612.47551"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-99986661ad",
+   "items": [
+    "b2920755e39b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "When Agents Don't Take \"No\": Curbing Guardrail Evasion while Keeping Utility",
+   "url": "https://arxiv.org/abs/2612.47713"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-a800c9458c",
+   "items": [
+    "3e32cdc0fecc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+   "url": "https://arxiv.org/abs/2612.47202"
+  },
+  {
+   "age_hours": 18.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.58,
+    "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.6
    },
@@ -417,7 +798,7 @@
     "theverge"
    ],
    "priority": "skip",
-   "score": 39,
+   "score": 35,
    "sources": [
     "verge-ai"
    ],
@@ -425,258 +806,7 @@
    "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
   },
   {
-   "age_hours": 5.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-30T20:52:45Z",
-   "fit_hits": [
-    "cursor"
-   ],
-   "hn_points": 0,
-   "id": "s-35c2b33afc",
-   "items": [
-    "f8fcb3e5a201"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "openai"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "openai-python"
-   ],
-   "title": "v3.77.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0"
-  },
-  {
-   "age_hours": 2.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-30T23:30:18Z",
-   "fit_hits": [
-    "benchmark"
-   ],
-   "hn_points": 0,
-   "id": "s-d775942587",
-   "items": [
-    "9525fbae4869"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
-   "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
-  },
-  {
-   "age_hours": 35.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T14:26:54Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 550,
-   "id": "s-267d9a2daf",
-   "items": [
-    "22bbce4c378d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
-   "url": "https://twitter.com/dennisivy11/status/2137618379943084101"
-  },
-  {
-   "age_hours": 25.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-30T00:19:30Z",
-   "fit_hits": [
-    "open-source",
-    "agent",
-    "gemini",
-    "how to",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-86cb063b9e",
-   "items": [
-    "157750a87e29"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Tuning evaluation metrics to your agent's domain",
-   "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/"
-  },
-  {
-   "age_hours": 35.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-29T14:16:35Z",
-   "fit_hits": [
-    "gemini"
-   ],
-   "hn_points": 950,
-   "id": "s-d67f36dfc8",
-   "items": [
-    "85ef19e2076e"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
-   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
-  },
-  {
-   "age_hours": 9.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-30T16:00:00Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-edee93f30c",
-   "items": [
-    "11ca1033ca4c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "github-ai-blog"
-   ],
-   "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
-   "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
-  },
-  {
-   "age_hours": 10.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.5
-   },
-   "first_published": "2026-12-30T15:09:22Z",
-   "fit_hits": [
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-13b6a2461d",
-   "items": [
-    "993aa05798d1"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "tecnoblog"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "IA em 2026: modelos poderosos, agentes autônomos e muita polêmica",
-   "url": "https://tecnoblog.net/noticias/ia-em-2026-modelos-poderosos-agentes-autonomos-e-muita-polemica/"
-  },
-  {
-   "age_hours": 2.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.62,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-30T23:16:43Z",
-   "fit_hits": [],
-   "hn_points": 40,
-   "id": "s-3faa9ba944",
-   "items": [
-    "4449e8bee028"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "The Most Important Question of the Post-AI Era",
-   "url": "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote"
-  },
-  {
-   "age_hours": 7.7,
+   "age_hours": 8.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -685,12 +815,12 @@
     "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-30T18:09:34Z",
+   "first_published": "2026-12-31T01:14:32Z",
    "fit_hits": [],
-   "hn_points": 450,
-   "id": "s-49c312667c",
+   "hn_points": 500,
+   "id": "s-c6b54fbaf2",
    "items": [
-    "3e58ff19ef32"
+    "006c8d93a6b9"
    ],
    "n_sources": 1,
    "orgs": [
@@ -701,8 +831,73 @@
    "sources": [
     "hn-top"
    ],
-   "title": "SpaceX covertly used Anthropic AI to train Grok",
-   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+   "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+   "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/"
+  },
+  {
+   "age_hours": 16.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-30T16:30:52Z",
+   "fit_hits": [
+    "free",
+    "agent",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-c950269d3a",
+   "items": [
+    "94f1c88b7ad7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "aws"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+   "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+  },
+  {
+   "age_hours": 4.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-31T05:00:00Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-f37c2935d1",
+   "items": [
+    "8b1fdaf1944b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "Bypass, Dampen, or Amplify: The Turn-Start Reset for Mechanistic Control of Interrupted Generation",
+   "url": "https://arxiv.org/abs/2612.47611"
   }
  ]
 }
