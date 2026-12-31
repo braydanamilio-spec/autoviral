@@ -1,7 +1,7 @@
-# Growth report 2026-12-30
+# Growth report 2026-12-31
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 78140 views, 73590 visits
+- Traffic (28d): 79550 views, 75010 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -32,17 +32,17 @@
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
 | n8n login | new_article | en/self-host-n8n-docker |
 | ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
+| claude code for beginners | new_article | en/what-is-an-api |
 | n8n workflows | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
-| claude code for beginners | new_article | en/what-is-an-api |
+| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
 | llm api cost optimization | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm tokens context window temperature | new_article | - |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
+| n8n nod | new_article | en/self-host-n8n-docker |
 | n8n node | new_article | en/self-host-n8n-docker |
-| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
 
 ## Lowest scoring articles
 
