@@ -2,6 +2,366 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-31T17:27:35Z",
+   "id": "s-c25210c46c",
+   "items": [
+    "d660137b659e"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2026-12-31T17:27:35Z",
+   "id": "s-7a7688b6aa",
+   "items": [
+    "e6094ba521d5"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+  },
+  {
+   "domains": [
+    "x.com"
+   ],
+   "first_published": "2026-12-31T16:34:00Z",
+   "id": "s-48df318a4e",
+   "items": [
+    "a9d34875d33a"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Microsoft's AI Chief: 15 predictions for 2027",
+   "url": "https://x.com/mustafasuleyman/status/2137942334503370810"
+  },
+  {
+   "domains": [
+    "tomshardware.com"
+   ],
+   "first_published": "2026-12-31T16:22:24Z",
+   "id": "s-bef2c5567b",
+   "items": [
+    "31faa5cb3afd"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
+   "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-31T15:38:20Z",
+   "id": "s-5d38687d9c",
+   "items": [
+    "3333c8896158"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "domains": [
+    "amazon.com"
+   ],
+   "first_published": "2026-12-31T15:38:00Z",
+   "id": "s-4e230cbb3f",
+   "items": [
+    "617c2b69a219"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "aws"
+   ],
+   "size": 1,
+   "sources": [
+    "aws-ml"
+   ],
+   "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/"
+  },
+  {
+   "domains": [
+    "247wallst.com"
+   ],
+   "first_published": "2026-12-31T15:09:24Z",
+   "id": "s-c0031e9907",
+   "items": [
+    "c1b7890952bb"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
+   "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/"
+  },
+  {
+   "domains": [
+    "mooth.ai"
+   ],
+   "first_published": "2026-12-31T15:01:25Z",
+   "id": "s-4ec1379169",
+   "items": [
+    "e2fa453c9294"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "ChatGPT Desktop uploads local code with training and analytics off",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-31T14:26:27Z",
+   "id": "s-4805a3abe5",
+   "items": [
+    "8ed488727ec1"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Encore trop grosse pour tenir dans la marge » : des matheux s’affrontent à coups d’IA pour dompter la preuve monstre du théorème de Fermat",
+   "url": "https://www.numerama.com/tech/2411253-encore-trop-grosse-pour-tenir-dans-la-marge-des-matheux-saffrontent-a-coups-dia-pour-dompter-la-preuve-monstre-du-theoreme-de-fermat.html"
+  },
+  {
+   "domains": [
+    "workers.dev"
+   ],
+   "first_published": "2026-12-31T13:49:01Z",
+   "id": "s-19fe9ed6aa",
+   "items": [
+    "26ae3c8b4737"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Unrequested \"safety\" changes by Claude",
+   "url": "https://claude-safety-audit.hambonethewise.workers.dev"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-31T12:27:00Z",
+   "id": "s-3e8ae8668e",
+   "items": [
+    "dc2c93fa56d5"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "„Grief-Tech“ auf dem 40C3: Geschäft mit der Trauer und seine Risiken",
+   "url": "https://www.heise.de/news/Grief-Tech-auf-dem-40C3-Geschaeft-mit-der-Trauer-und-seine-Risiken-11511344.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "theverge.com"
+   ],
+   "first_published": "2026-12-31T12:00:00Z",
+   "id": "s-79be26ee7c",
+   "items": [
+    "61b89e63aa7f"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "theverge"
+   ],
+   "size": 1,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "2026’s biggest power play",
+   "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-31T11:50:00Z",
+   "id": "s-642c895296",
+   "items": [
+    "8177623f19d7"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Bahn-Chefin Evelyn Palla will Durchsage-Chaos mit KI eindämmen",
+   "url": "https://www.heise.de/news/Bahn-Chefin-Evelyn-Palla-will-Durchsage-Chaos-mit-KI-eindaemmen-11574005.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-31T11:29:00Z",
+   "id": "s-995e846fc8",
+   "items": [
+    "427ae5467e93"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Nous sommes désolés » : OpenAI parodie les excuses d’Anthropic et profite du scandale Umber Finch pour draguer les déçus de Claude",
+   "url": "https://www.numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2026-12-31T10:07:00Z",
+   "id": "s-27da25c6ed",
+   "items": [
+    "1e05b21f94dc"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Tag 4 des 40C3: KI-Überwachung, KI-Rechenzentren und Sicherheitsalbträume",
+   "url": "https://www.heise.de/news/Tag-4-des-40C3-KI-Ueberwachung-KI-Rechenzentren-und-Sicherheitsalbtraeume-11573575.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2026-12-31T10:00:00Z",
+   "id": "s-4bd7c453e3",
+   "items": [
+    "ae86443c4e43"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Des demi-vérités et de purs mensonges » : Elon Musk s’en prend au New York Times qui accuse SpaceX d’avoir copié Claude",
+   "url": "https://www.numerama.com/tech/2410987-des-demi-verites-et-de-purs-mensonges-elon-musk-sen-prend-au-new-york-times-qui-accuse-spacex-davoir-copie-claude.html"
+  },
+  {
+   "domains": [
+    "tamilguardian.com"
+   ],
+   "first_published": "2026-12-31T09:16:33Z",
+   "id": "s-59a42502f5",
+   "items": [
+    "9b97c5a2c230"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+   "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-31T08:50:46Z",
+   "id": "s-30ad3e9051",
+   "items": [
+    "4bce3ef6eae3"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude Sift Beacon Evidence",
+   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+  },
+  {
+   "domains": [
     "numerama.com"
    ],
    "first_published": "2026-12-31T08:46:56Z",
@@ -3785,6 +4145,26 @@
   },
   {
    "domains": [
+    "petapixel.com"
+   ],
+   "first_published": "2026-12-29T13:33:18Z",
+   "id": "s-c68b4577a5",
+   "items": [
+    "348e677277d9"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
+   "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/"
+  },
+  {
+   "domains": [
     "heise.de"
    ],
    "first_published": "2026-12-29T13:00:00Z",
@@ -5825,6 +6205,26 @@
    ],
    "title": "« Je ne vous pensais pas si occupés » : OpenAI remet encore les compteurs de Codex à zéro, et ses serveurs commencent à le sentir",
    "url": "https://www.numerama.com/tech/2408881-je-ne-vous-pensais-pas-si-occupes-openai-remet-encore-les-compteurs-de-codex-a-zero-et-ses-serveurs-commencent-a-le-sentir.html"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-28T13:25:05Z",
+   "id": "s-1af30a1d76",
+   "items": [
+    "b71f6e505f03"
+   ],
+   "last_seen": "2026-12-31T17:27:35Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Tencent Hy Hypa",
+   "url": "https://www.producthunt.com/products/hunyuan-a13b"
   },
   {
    "domains": [
@@ -8996,427 +9396,6 @@
    ],
    "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-24T17:13:05Z",
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-24T16:22:47Z",
-   "id": "s-95a871577b",
-   "items": [
-    "9fc1bcf8997b"
-   ],
-   "last_seen": "2026-12-25T10:07:44Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Vercel Drives",
-   "url": "https://www.producthunt.com/products/vercel"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-24T16:01:28Z",
-   "id": "s-e1e483354d",
-   "items": [
-    "14fa24c6a875"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Why tech made us feel insane this year",
-   "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/"
-  },
-  {
-   "domains": [
-    "ycombinator.com"
-   ],
-   "first_published": "2026-12-24T15:58:39Z",
-   "id": "s-d2d3b7129b",
-   "items": [
-    "a5819bc8ce9d"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-   "url": "https://news.ycombinator.com/item?id=51039208"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-24T15:50:35Z",
-   "id": "s-0647a2fd88",
-   "items": [
-    "15387d8a26ba"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Ar-condicionado Midea de 9.000 BTUs entra em oferta para o verão",
-   "url": "https://tecnoblog.net/achados/ar-condicionado-midea-de-9-000-btus-entra-em-oferta-para-o-verao/"
-  },
-  {
-   "domains": [
-    "techcrunch.com"
-   ],
-   "first_published": "2026-12-24T15:00:00Z",
-   "id": "s-030bc2c4c8",
-   "items": [
-    "8601c956e2b7"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "techcrunch"
-   ],
-   "size": 1,
-   "sources": [
-    "techcrunch-ai"
-   ],
-   "title": "Popular to-do app Things now works with ChatGPT and Claude",
-   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
-  },
-  {
-   "domains": [
-    "tecnoblog.net"
-   ],
-   "first_published": "2026-12-24T14:50:31Z",
-   "id": "s-8bb57860df",
-   "items": [
-    "97febfb96529"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "tecnoblog"
-   ],
-   "size": 1,
-   "sources": [
-    "tecnoblog"
-   ],
-   "title": "Ar-condicionado com IA já é mais buscado que modelo com Alexa",
-   "url": "https://tecnoblog.net/noticias/ar-condicionado-com-ia-ja-e-mais-buscado-que-modelo-com-alexa/"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-24T14:36:00Z",
-   "id": "s-299b4c2310",
-   "items": [
-    "ec9f4ab2f5ab"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Kommentar zur KI-Kryptoanalyse: Nichts Genaues weiß man immer noch nicht",
-   "url": "https://www.heise.de/meinung/Kommentar-zur-KI-Kryptoanalyse-Nichts-Genaues-weiss-man-immer-noch-nicht-11570649.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-24T13:52:45Z",
-   "id": "s-516de625a9",
-   "items": [
-    "7e9b76c7fe3e"
-   ],
-   "last_seen": "2026-12-25T10:07:44Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Apps in ElevenCreative",
-   "url": "https://www.producthunt.com/products/elevencreative-by-elevenlabs"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-24T13:08:03Z",
-   "id": "s-bf20d7d609",
-   "items": [
-    "435fb3076e6e"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
-  },
-  {
-   "domains": [
-    "reddit.com"
-   ],
-   "first_published": "2026-12-24T12:47:51Z",
-   "id": "s-22c048dda3",
-   "items": [
-    "a194f3f26cad"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI has banned composing music in Codex",
-   "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-24T12:35:00Z",
-   "id": "s-e06d95bf8d",
-   "items": [
-    "a4813c0806a2"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "OpenAI-Chef will US-Behörde zur KI-Regulierung",
-   "url": "https://www.heise.de/news/OpenAI-Chef-will-US-Behoerde-zur-KI-Regulierung-11571543.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-24T12:00:00Z",
-   "id": "s-1d5c685be1",
-   "items": [
-    "bf0285e1d7c3"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "The night sky is not your server farm",
-   "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky"
-  },
-  {
-   "domains": [
-    "vectorwire.ai"
-   ],
-   "first_published": "2026-12-24T11:33:09Z",
-   "id": "s-d259095bd8",
-   "items": [
-    "28933bd86def"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-   "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-24T11:03:37Z",
-   "id": "s-4fd3b84cd6",
-   "items": [
-    "743ccc1b217c"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "« J’ai besoin de toi » : OpenAI publie les poèmes, chansons et photos de mariage de ses agents indisciplinés (et l’un de ses chercheurs craint une dérive plus grave)",
-   "url": "https://www.numerama.com/tech/2407945-jai-besoin-de-toi-openai-publie-les-poemes-chansons-et-photos-de-mariage-de-ses-agents-indisciplines-et-lun-de-ses-chercheurs-craint-une-derive-plus-grave.html"
-  },
-  {
-   "domains": [
-    "theverge.com"
-   ],
-   "first_published": "2026-12-24T10:50:37Z",
-   "id": "s-6cf65b4ea4",
-   "items": [
-    "22a693a8244d"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "theverge"
-   ],
-   "size": 1,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-24T10:33:00Z",
-   "id": "s-8b72d87a89",
-   "items": [
-    "96a130d87d08"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "« Plus intelligents que les humains à certains égards » : le patron d’OpenAI veut qu’on limite les capacités des modèles d’IA et appelle l’État à intervenir",
-   "url": "https://www.numerama.com/tech/2407823-plus-intelligents-que-les-humains-a-certains-egards-le-patron-dopenai-veut-quon-limite-les-capacites-des-modeles-dia-et-appelle-letat-a-intervenir.html"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-24T10:32:34Z",
-   "id": "s-78e7ee887b",
-   "items": [
-    "369c3b1c6b76",
-    "88bfb6c2b03f"
-   ],
-   "last_seen": "2026-12-25T17:20:56Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 2,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Sound Generation in ChatGPT and Codex",
-   "url": "https://www.producthunt.com/products/openai-o3-mini"
-  },
-  {
-   "domains": [
-    "technologyreview.com"
-   ],
-   "first_published": "2026-12-24T10:00:00Z",
-   "id": "s-1b4114ac26",
-   "items": [
-    "c831626c29e8"
-   ],
-   "last_seen": "2026-12-24T17:13:05Z",
-   "orgs": [
-    "technologyreview"
-   ],
-   "size": 1,
-   "sources": [
-    "mit-tr-ai"
-   ],
-   "title": "AI is giving people an extreme case of future shock",
-   "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-24T09:43:00Z",
-   "id": "s-db000e2d72",
-   "items": [
-    "7ac89f414b0f"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Vous n'arrivez pas à emballer vos cadeaux ? Ce site vous fait des tutos sur mesure",
-   "url": "https://www.numerama.com/tech/2407877-vous-narrivez-pas-a-emballer-vos-cadeaux-ce-site-vous-fait-des-tutos-sur-mesure.html"
-  },
-  {
-   "domains": [
-    "numerama.com"
-   ],
-   "first_published": "2026-12-24T09:18:59Z",
-   "id": "s-b0dffa440b",
-   "items": [
-    "a895f72ae382"
-   ],
-   "last_seen": "2026-12-24T10:07:15Z",
-   "orgs": [
-    "numerama"
-   ],
-   "size": 1,
-   "sources": [
-    "numerama"
-   ],
-   "title": "Une « bibliothèque d’or » des maths : après la polémique sur l’hypothèse de Riemann, un chercheur épaulé par Anthropic veut rendre vérifiable tout le savoir connu d’ici un an",
-   "url": "https://www.numerama.com/tech/2407803-une-bibliotheque-dor-des-maths-apres-la-polemique-sur-lhypothese-de-riemann-un-chercheur-epaule-par-anthropic-veut-rendre-verifiable-tout-le-savoir-connu-dici-un-an.html"
   }
  ]
 }
