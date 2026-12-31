@@ -2,6 +2,156 @@
  "items": [
   {
    "category": "dev_tools",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "id": "2bea34403959",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Agent Development Kit (ADK) for Kotlin 2.0 brings graph-based workflow orchestration to the JVM with an idiomatic Kotlin DSL, typed function nodes, ClassifierNode routing, declarative retries, and human-in-the-loop checkpoints. Alongside workflow graphs, the release includes bidirectional live streaming (Runner.runLive), first-party Claude, OpenAI, and Spring AI adapters, EnvironmentToolset, OpenT",
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "hn": {
+    "comments": 0,
+    "id": 51139415,
+    "points": 20
+   },
+   "id": "a7416c3c491f",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-31T22:05:10Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+   "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "hn": {
+    "comments": 0,
+    "id": 51139410,
+    "points": 0
+   },
+   "id": "f91b5641f80b",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-31T22:05:00Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
+   "url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "hn": {
+    "comments": 0,
+    "id": 51139409,
+    "points": 0
+   },
+   "id": "dfef3aab9441",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-31T22:05:00Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ask HN: Good Alternatives to Claude?",
+   "url": "https://news.ycombinator.com/item?id=51139409"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "hn": {
+    "comments": 0,
+    "id": 51139256,
+    "points": 10
+   },
+   "id": "c632bdb1bf9c",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-31T21:48:56Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Opus refusing to store any jokes about Dario or Anthropic",
+   "url": "https://www.reddit.com/r/ClaudeAI/comments/1yyc8s6/opus_refusing_to_store_any_jokes_about_dario_or/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "hn": {
+    "comments": 75,
+    "id": 51138850,
+    "points": 150
+   },
+   "id": "aedfee382115",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-31T21:12:35Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+   "url": "https://twitter.com/thdxr/status/2138493207973376212"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "id": "9edc768c3f97",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-31T19:27:58Z",
+   "source": "techcrunch-ai",
+   "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+   "title": "AI is coming up with math that even experts find strange",
+   "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "hn": {
+    "comments": 75,
+    "id": 51136885,
+    "points": 375
+   },
+   "id": "c70b259a6550",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-31T18:35:42Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "River-1-Base: 2.66T-parameter open-weight model",
+   "url": "https://river.ai/river-1-base"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "id": "8b35c069590e",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-31T18:30:00Z",
+   "source": "techcrunch-ai",
+   "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "id": "8b8206ea91e8",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-31T17:56:15Z",
+   "source": "aws-ml",
+   "summary": "Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the capacity you provision, so migrated volumes can keep their on-premises sizes without paying for empty space. AWS Transform recommends the right EBS volume type for each workload during a migration assessment and migrates it onto adaptive volumes.",
+   "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
+  },
+  {
+   "category": "dev_tools",
    "first_seen": "2026-12-31T17:27:35Z",
    "id": "e6094ba521d5",
    "lang": "en",
@@ -103,9 +253,9 @@
    "category": "community",
    "first_seen": "2026-12-31T17:27:35Z",
    "hn": {
-    "comments": 250,
+    "comments": 425,
     "id": 51133672,
-    "points": 600
+    "points": 1200
    },
    "id": "e2fa453c9294",
    "lang": "en",
@@ -238,9 +388,9 @@
    "category": "community",
    "first_seen": "2026-12-31T17:27:35Z",
    "hn": {
-    "comments": 400,
-    "id": 51130170,
-    "points": 1100
+    "comments": 500,
+    "id": 51134890,
+    "points": 500
    },
    "id": "4bce3ef6eae3",
    "lang": "en",
@@ -2206,6 +2356,18 @@
    "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
   },
   {
+   "category": "official_blog",
+   "first_seen": "2026-12-31T22:47:47Z",
+   "id": "5f3289771e3a",
+   "lang": "en",
+   "org": "huggingface",
+   "published": "2026-12-30T00:00:00Z",
+   "source": "hf-blog",
+   "summary": "",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery"
+  },
+  {
    "category": "release_notes",
    "first_seen": "2026-12-30T07:04:49Z",
    "id": "8f0bde7cb5b3",
@@ -2674,9 +2836,9 @@
    "category": "community",
    "first_seen": "2026-12-31T17:27:35Z",
    "hn": {
-    "comments": 0,
+    "comments": 75,
     "id": 51103500,
-    "points": 50
+    "points": 100
    },
    "id": "348e677277d9",
    "lang": "en",
@@ -6057,95 +6219,6 @@
    "summary": "Ramen VR sammelte für ein VR-MMO Millionen ein und versprach eine Super-App. Während für die Spieler eine Welt zusammenbricht, setzt das Studio längst auf KI.",
    "title": "Nach knapp fünf Jahren geht eine millionenschwere VR-Welt offline",
    "url": "https://www.heise.de/hintergrund/Zenith-VR-Was-aus-der-45-Millionen-Dollar-Wette-auf-das-Metaverse-wurde-11565062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-25T02:43:49Z",
-   "id": "1763b7757018",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-24T22:32:42Z",
-   "source": "techcrunch-ai",
-   "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
-   "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-25T10:07:44Z",
-   "id": "b67763843e43",
-   "lang": "vi",
-   "org": "vnexpress",
-   "published": "2026-12-24T22:00:00Z",
-   "source": "vnexpress-sohoa",
-   "summary": "Từ đọc khẩu hình trong video không tiếng đến \"nhìn\" xuyên vật cản, AI đang dần đạt được những khả năng trước đây chỉ có trong phim viễn tưởng.",
-   "title": "Những khả năng 'như trong phim' của AI",
-   "url": "https://vnexpress.net/nhung-kha-nang-nhu-trong-phim-cua-ai-5158938.html"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-25T10:07:44Z",
-   "id": "b1097dc2837d",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-24T21:16:34Z",
-   "source": "producthunt-ai",
-   "summary": "Open-source voice assistant that lives in your Mac's notch Discussion | Link",
-   "title": "Hey Mint",
-   "url": "https://www.producthunt.com/products/hey-mint"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-24T22:09:01Z",
-   "hn": {
-    "comments": 175,
-    "id": 51042083,
-    "points": 450
-   },
-   "id": "2f1bf5f2fea6",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-24T20:02:13Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
-   "url": "https://github.com/openai/codex/issues/70477"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-24T22:09:01Z",
-   "id": "24951b41ee3b",
-   "lang": "en",
-   "org": "github",
-   "published": "2026-12-24T19:35:18Z",
-   "source": "github-changelog",
-   "summary": "This update brings inline chat handoff, more scheduling options for automations, and new ways to start remote sessions in GitHub Copilot for JetBrains. It also adds MCP elicitation support and lets y… The post Automations cron trigger and more in Copilot for JetBrains appeared first on The GitHub Blog .",
-   "title": "Automations cron trigger and more in Copilot for JetBrains",
-   "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-24T22:09:01Z",
-   "id": "22195c6106cf",
-   "lang": "en",
-   "org": "vercel",
-   "published": "2026-12-24T19:00:00Z",
-   "source": "vercel",
-   "summary": "",
-   "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
-   "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-24T22:09:01Z",
-   "id": "99fbb3ce4660",
-   "lang": "en",
-   "org": "theverge",
-   "published": "2026-12-24T18:00:00Z",
-   "source": "verge-ai",
-   "summary": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\" - arrives on the R1 having previously launched on macOS, Windows, and Linux in September. When the […]",
-   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
   }
  ]
 }

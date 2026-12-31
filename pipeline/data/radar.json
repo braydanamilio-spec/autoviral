@@ -34,19 +34,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 600,
+   "hn_points": 1200,
    "id": "s-4ec1379169",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.92,
+    "fresh": 0.67,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-31T15:01:25Z",
-   "score": 85,
+   "score": 79,
    "sources": [
     "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
    ],
@@ -73,19 +73,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 1100,
+   "hn_points": 500,
    "id": "s-30ad3e9051",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-31T08:50:46Z",
-   "score": 74,
+   "score": 69,
    "sources": [
     "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
    ],
@@ -110,28 +110,29 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 40,
-   "id": "s-19fe9ed6aa",
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
    "orgs": [
-    "hackernews"
+    "google"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.6,
-    "trust": 0.6
+    "fit": 1.0,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.8
    },
-   "published": "2026-12-31T13:49:01Z",
+   "published": "2026-12-31T22:47:47Z",
    "score": 66,
    "sources": [
-    "https://claude-safety-audit.hambonethewise.workers.dev"
+    "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
    ],
-   "title": "Unrequested \"safety\" changes by Claude",
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
    "topics": [
+    "agents",
     "models"
    ],
-   "type": "community",
-   "url": "https://claude-safety-audit.hambonethewise.workers.dev"
+   "type": "news",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
   },
   {
    "channels": [
@@ -154,12 +155,12 @@
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.5,
+    "fresh": 0.42,
     "heat": 0.89,
     "trust": 0.6
    },
    "published": "2026-12-31T04:22:03Z",
-   "score": 66,
+   "score": 64,
    "sources": [
     "https://declauding.org/"
    ],
@@ -184,104 +185,28 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 20,
-   "id": "s-bef2c5567b",
+   "hn_points": 40,
+   "id": "s-19fe9ed6aa",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.92,
-    "heat": 0.49,
+    "fresh": 0.67,
+    "heat": 0.6,
     "trust": 0.6
    },
-   "published": "2026-12-31T16:22:24Z",
-   "score": 65,
+   "published": "2026-12-31T13:49:01Z",
+   "score": 62,
    "sources": [
-    "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+    "https://claude-safety-audit.hambonethewise.workers.dev"
    ],
-   "title": "Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
+   "title": "Unrequested \"safety\" changes by Claude",
    "topics": [
     "models"
    ],
    "type": "community",
-   "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-7a7688b6aa",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.83,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-31T17:27:35Z",
-   "score": 63,
-   "sources": [
-    "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-   ],
-   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
-   "topics": [
-    "agents"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-c25210c46c",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.75,
-    "fresh": 1.0,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-31T17:27:35Z",
-   "score": 62,
-   "sources": [
-    "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
-   ],
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "topics": [
-    "agents",
-    "models",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+   "url": "https://claude-safety-audit.hambonethewise.workers.dev"
   },
   {
    "channels": [
@@ -336,6 +261,43 @@
     "ja"
    ],
    "draftable": false,
+   "hn_points": 20,
+   "id": "s-bef2c5567b",
+   "orgs": [
+    "hackernews"
+   ],
+   "parts": {
+    "fit": 0.33,
+    "fresh": 0.75,
+    "heat": 0.49,
+    "trust": 0.6
+   },
+   "published": "2026-12-31T16:22:24Z",
+   "score": 60,
+   "sources": [
+    "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+   ],
+   "title": "Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
+   "topics": [
+    "models"
+   ],
+   "type": "community",
+   "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
    "hn_points": 150,
    "id": "s-0f1ee0be94",
    "orgs": [
@@ -375,27 +337,27 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-5d38687d9c",
+   "id": "s-7a7688b6aa",
    "orgs": [
-    "aws"
+    "google"
    ],
    "parts": {
-    "fit": 0.33,
-    "fresh": 0.92,
+    "fit": 0.83,
+    "fresh": 0.75,
     "heat": 0.0,
-    "trust": 0.65
+    "trust": 0.8
    },
-   "published": "2026-12-31T15:38:20Z",
-   "score": 51,
+   "published": "2026-12-31T17:27:35Z",
+   "score": 57,
    "sources": [
-    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+    "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
    ],
-   "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
    "topics": [
     "agents"
    ],
    "type": "news",
-   "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
   },
   {
    "channels": [
@@ -412,81 +374,103 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-289b23f7d6",
+   "id": "s-c25210c46c",
    "orgs": [
     "google"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.42,
+    "fit": 0.75,
+    "fresh": 0.75,
     "heat": 0.0,
-    "trust": 0.75
+    "trust": 0.8
    },
-   "published": "2026-12-31T00:15:33Z",
-   "score": 50,
+   "published": "2026-12-31T17:27:35Z",
+   "score": 56,
    "sources": [
-    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb"
+    "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
    ],
-   "title": "Release v0.76.0-nightly.20261230.g4b0312ccb",
+   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
    "topics": [
-    "agents"
+    "agents",
+    "models",
+    "research"
    ],
    "type": "news",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb"
+   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
   },
   {
-   "channels": [],
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": false,
-   "hn_points": 40,
-   "id": "s-5217b11db7",
+   "hn_points": 0,
+   "id": "s-a9aeabbf6a",
    "orgs": [
     "hackernews"
    ],
    "parts": {
-    "fit": 0.25,
-    "fresh": 0.67,
-    "heat": 0.6,
+    "fit": 0.33,
+    "fresh": 1.0,
+    "heat": 0.0,
     "trust": 0.6
    },
-   "published": "2026-12-31T08:00:01Z",
-   "score": 50,
+   "published": "2026-12-31T22:05:00Z",
+   "score": 52,
    "sources": [
-    "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+    "https://news.ycombinator.com/item?id=51139409"
    ],
-   "title": "California outlaws free AI tools that won't tag your pictures",
-   "topics": [],
+   "title": "Ask HN: Good Alternatives to Claude?",
+   "topics": [
+    "models"
+   ],
    "type": "community",
-   "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+   "url": "https://news.ycombinator.com/item?id=51139409"
   },
   {
    "channels": [
-    "fr"
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-995e846fc8",
+   "id": "s-c51bb73807",
    "orgs": [
-    "numerama"
+    "hackernews"
    ],
    "parts": {
-    "fit": 0.92,
-    "fresh": 0.75,
+    "fit": 0.33,
+    "fresh": 1.0,
     "heat": 0.0,
-    "trust": 0.5
+    "trust": 0.6
    },
-   "published": "2026-12-31T11:29:00Z",
-   "score": 44,
+   "published": "2026-12-31T22:05:00Z",
+   "score": 52,
    "sources": [
-    "https://www.numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html"
+    "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf"
    ],
-   "title": "« Nous sommes désolés » : OpenAI parodie les excuses d’Anthropic et profite du scandale Umber Finch pour draguer les déçus de Claude",
+   "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
    "topics": [
-    "models",
-    "coding",
-    "rag"
+    "models"
    ],
-   "type": "news",
-   "url": "https://www.numerama.com/tech/2411009-nous-sommes-desoles-openai-parodie-les-excuses-danthropic-et-profite-du-scandale-umber-finch-pour-draguer-les-decus-de-claude.html"
+   "type": "community",
+   "url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf"
   },
   {
    "channels": [
