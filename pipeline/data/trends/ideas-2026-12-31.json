@@ -1,0 +1,1528 @@
+{
+ "date": "2026-12-31",
+ "ideas": [
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Deepseek in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-61e7a9a4",
+   "keyword": "deepseek",
+   "keywords_secondary": [
+    "deepseek ai",
+    "deepseek api",
+    "deepseek v4.1 flash",
+    "deepseek v4.1 flash 1214",
+    "deepseek harness desktop",
+    "deepseek chat"
+   ],
+   "newest": "2026-12-28T19:51:59Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 81,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.55,
+    "recent_24h": 0,
+    "score": 81,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 825,
+     "published": "2026-12-28T19:51:59Z",
+     "source": "hn-top",
+     "title": "The Mind of a DeepSeek Engineer",
+     "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 50,
+     "published": "2026-12-27T22:55:25Z",
+     "source": "hn-top",
+     "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+     "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
+    },
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-08-13T11:56:32Z",
+     "source": "github",
+     "title": "deepseek harness agents models",
+     "url": "https://github.com/deepseek-ai/deepseek-harness"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Deepseek: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "What actually changed in Mistral, who it affects, and the 3 checks a beginner should run before switching (limits, price, data use)",
+   "feedback": null,
+   "hook": {
+    "en": "Mistral just changed. One thing in it affects your bill.",
+    "vi": "Mistral vừa thay đổi. Có một điểm ảnh hưởng đến chi phí của bạn."
+   },
+   "id": "t-1b03c368",
+   "keyword": "mistral",
+   "keywords_secondary": [
+    "mistral 5 nano",
+    "mistral meaning",
+    "mistral ai",
+    "mistral 5",
+    "mistral 5 flash",
+    "mistral vibe"
+   ],
+   "newest": "2026-12-29T15:45:09Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "release",
+   "priority_langs": [
+    "fr",
+    "en",
+    "vi"
+   ],
+   "score": 80,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.8,
+    "heat": 0.59,
+    "recent_24h": 0,
+    "score": 80,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 550,
+     "published": "2026-12-29T15:45:09Z",
+     "source": "hn-top",
+     "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+     "url": "https://github.com/simeronAI/marlin"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 50,
+     "published": "2026-12-28T18:06:20Z",
+     "source": "hn-top",
+     "title": "Mistral AI discloses breach, asks users to rotate credentials",
+     "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-28T10:22:15Z",
+     "source": "numerama",
+     "title": "Cinquante jours plus tard : Mistral AI prévient des utilisateurs de son assistant IA Vibe qu’un intrus a pu accéder à leurs fichiers, sans s",
+     "url": "https://www.numerama.com/cyberguerre/2408713-cinquante-jours-plus-tard-mistral-ai-previent-des-utilisateurs-de-son-assistant-ia-vibe-quun-intrus-a-pu-acceder-a-leurs-fichiers-sans-savoir-dire-lesquels-ont-ete-copies.html"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-27T09:30:00Z",
+     "source": "numerama",
+     "title": "Le patron de Mistral tacle Anthropic, Claude publie 222 notes de cryptographie d’un coup et des agents d’OpenAI se prennent pour des poètes ",
+     "url": "https://www.numerama.com/cyberguerre/2408475-le-patron-de-mistral-tacle-anthropic-claude-publie-222-notes-de-cryptographie-dun-coup-et-des-agents-dopenai-se-prennent-pour-des-poetes-on-vous-raconte-la-semaine-cyberguerre.html"
+    },
+    {
+     "kind": "news",
+     "lang": "fr",
+     "points": 0,
+     "published": "2026-12-26T17:05:00Z",
+     "source": "numerama",
+     "title": "Une énigme mathématique vacille, SpaceX récupère le booster du Starship, Mistral met ses IA au service des chercheurs – le récap’ sciences d",
+     "url": "https://www.numerama.com/sciences/2407587-une-enigme-mathematique-vacille-spacex-recupere-le-booster-du-starship-mistral-met-ses-ia-au-service-des-chercheurs-le-recap-sciences-de-la-semaine.html"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 10,
+     "published": "2026-12-25T15:36:31Z",
+     "source": "hn-top",
+     "title": "Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores",
+     "url": "https://twitter.com/MistralAI/status/2136113685974421903"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Mistral: what changed and what to check before you switch",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Grok argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Grok. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Grok. Đây là bài thử để phân xử."
+   },
+   "id": "t-739bd029",
+   "keyword": "grok",
+   "keywords_secondary": [
+    "grok bot",
+    "grok ai",
+    "grok 4.8",
+    "grok 5",
+    "grok build",
+    "grok imagine"
+   ],
+   "newest": "2026-12-31T05:58:59Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "pt-BR",
+    "en",
+    "vi"
+   ],
+   "score": 77,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.8,
+    "recent_24h": 2,
+    "score": 77,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "news",
+     "lang": "pt-BR",
+     "points": 0,
+     "published": "2026-12-31T05:58:59Z",
+     "source": "tecnoblog",
+     "title": "Grok teria sido treinado indevidamente com IA da Anthropic",
+     "url": "https://tecnoblog.net/noticias/grok-teria-sido-treinado-indevidamente-com-ia-da-anthropic/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 500,
+     "published": "2026-12-30T18:09:34Z",
+     "source": "hn-top",
+     "title": "SpaceX covertly used Anthropic AI to train Grok",
+     "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Grok explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Open-Source in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Open-Source in plain words. One idea, one example.",
+    "vi": "Open-Source nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-7e589b0c",
+   "keyword": "open-source",
+   "keywords_secondary": [
+    "open-source ai",
+    "open-source ai models",
+    "open-source ai github",
+    "open-source ai video generator github",
+    "open-source ai assistant github",
+    "open-source ai examples"
+   ],
+   "newest": "2026-12-31T07:49:12Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 77,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.7,
+    "heat": 0.67,
+    "recent_24h": 1,
+    "score": 77,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 94,
+     "published": "2026-12-31T07:49:12Z",
+     "source": "hn-algolia",
+     "title": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
+     "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 125,
+     "published": "2026-12-29T14:34:56Z",
+     "source": "hn-top",
+     "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+     "url": "https://kantiai.com/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 23,
+     "published": "2026-12-28T20:35:45Z",
+     "source": "hn-algolia",
+     "title": "Show HN: Kalino – A 10 MB open-source alternative to OpenAI Skydive",
+     "url": "https://github.com/anycua/kalino"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Open-Source in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Claude Desktop argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Claude Desktop. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Claude Desktop. Đây là bài thử để phân xử."
+   },
+   "id": "t-3d7ff2a8",
+   "keyword": "claude desktop",
+   "keywords_secondary": [
+    "claude desktop download",
+    "claude desktop app",
+    "claude desktop controversy",
+    "claude desktop app mac",
+    "claude desktop mac",
+    "claude desktop news"
+   ],
+   "newest": "2026-12-31T06:05:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 74,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.8,
+    "recent_24h": 2,
+    "score": 74,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 45,
+     "published": "2026-12-31T06:05:19Z",
+     "source": "hn-algolia",
+     "title": "Anthropic Claude Desktop Privacy Class Action",
+     "url": "https://www.hallattorneys.com/anthropic"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 189,
+     "published": "2026-12-31T05:56:02Z",
+     "source": "hn-algolia",
+     "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+     "url": "https://www.hallattorneys.com/dockets/anthropic"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 34,
+     "published": "2026-12-30T05:23:10Z",
+     "source": "hn-algolia",
+     "title": "Anthropic removes hidden Claude Desktop system scanner after backlash",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 22,
+     "published": "2026-12-29T23:32:27Z",
+     "source": "hn-algolia",
+     "title": "Anthropic Admits 'Spyware' in Claude Desktop Was on Your Smartphone Too",
+     "url": "https://decrypt.co/385755/anthropic-spyware-claude-desktop-smartphone-too"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 1100,
+     "published": "2026-12-28T20:36:56Z",
+     "source": "hn-top",
+     "title": "Check if Claude Desktop's hidden device check ran on your computer",
+     "url": "https://github.com/LayoutXML/Umber-Finch-check"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 83,
+     "published": "2026-12-28T18:51:26Z",
+     "source": "hn-algolia",
+     "title": "Claude Desktop ran hidden system checks on users' PCs",
+     "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Claude Desktop explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Claude Opus argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Claude Opus. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Claude Opus. Đây là bài thử để phân xử."
+   },
+   "id": "t-f779830d",
+   "keyword": "claude opus",
+   "keywords_secondary": [
+    "claude opus 5.6",
+    "claude opus 5.5",
+    "claude opus vs sonnet",
+    "claude opus 5.6 price",
+    "claude opus 5.6 vs astra 6.3",
+    "claude opus 5.5 price"
+   ],
+   "newest": "2026-12-30T04:39:27Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 71,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.61,
+    "recent_24h": 0,
+    "score": 71,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 875,
+     "published": "2026-12-30T04:39:27Z",
+     "source": "hn-top",
+     "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+     "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-26T01:55:21Z",
+     "source": "hn-top",
+     "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+     "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-23T16:24:10Z",
+     "source": "anthropic-sitemap",
+     "title": "claude opus 5 6 and sonnet 5 6",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Claude Opus explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Anthropic Replaced argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Anthropic Replaced. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Anthropic Replaced. Đây là bài thử để phân xử."
+   },
+   "id": "t-f9cca064",
+   "keyword": "anthropic replaced",
+   "keywords_secondary": [
+    "anthropic replaced git",
+    "anthropic replaced github",
+    "anthropic replace it with scion",
+    "anthropic replace it with what",
+    "anthropic replaceable jobs",
+    "anthropic replacement chart"
+   ],
+   "newest": "2026-12-31T01:14:32Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 71,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.69,
+    "recent_24h": 1,
+    "score": 71,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 500,
+     "published": "2026-12-31T01:14:32Z",
+     "source": "hn-top",
+     "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+     "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Anthropic Replaced explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agentic in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Agentic in plain words. One idea, one example.",
+    "vi": "Agentic nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-93c83c59",
+   "keyword": "agentic",
+   "keywords_secondary": [
+    "agentic ai",
+    "agentic ai definition",
+    "agentic definition",
+    "agentic workflows",
+    "agentic ai vs generative ai",
+    "agentic ai courses"
+   ],
+   "newest": "2026-12-31T05:00:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 70,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.65,
+    "heat": 0.44,
+    "recent_24h": 2,
+    "score": 70,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-31T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+     "url": "https://arxiv.org/abs/2612.47202"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-31T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+     "url": "https://arxiv.org/abs/2612.47551"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "ClaimPilot: An Agentic System for Auditable Healthcare Claims Anomaly Investigation",
+     "url": "https://arxiv.org/abs/2612.45895"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Deleted Rare Successes: Importance-Ratio Masking and Knowledge Collapse in Agentic RL",
+     "url": "https://arxiv.org/abs/2612.45716"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T00:19:30Z",
+     "source": "google-dev",
+     "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+     "url": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Agentic AI in Project Management",
+     "url": "https://arxiv.org/abs/2612.40131"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Agentic in plain words, with a worked example",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Decoding in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Decoding in plain words. One idea, one example.",
+    "vi": "Decoding nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-a5408772",
+   "keyword": "decoding",
+   "keywords_secondary": [
+    "decoding you bl",
+    "decoding meaning",
+    "decoding in reading",
+    "decoding your dog",
+    "decoding vs encoding",
+    "decoding cody"
+   ],
+   "newest": "2026-12-31T05:00:00Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 70,
+   "scores": {
+    "breadth": 3,
+    "competition": 0.12,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.65,
+    "heat": 0.44,
+    "recent_24h": 2,
+    "score": 70,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-31T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
+     "url": "https://arxiv.org/abs/2612.47734"
+    },
+    {
+     "kind": "news",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T17:00:07Z",
+     "source": "pytorch",
+     "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+     "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-29T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Towards Optimal Quality-Speed Trade-off: The Spectral Geometry of Parallel Decoding in Masked Diffusion Language Models",
+     "url": "https://arxiv.org/abs/2612.41789"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-29T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models",
+     "url": "https://arxiv.org/abs/2612.41959"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-29T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "TAMD: Training-free Token-level Adaptive Max-min Decoding for Multiple Objectives",
+     "url": "https://arxiv.org/abs/2612.41622"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-29T05:00:00Z",
+     "source": "arxiv-cs-ai",
+     "title": "Numerical Marginal Decoding for Video Temporal Grounding",
+     "url": "https://arxiv.org/abs/2612.41914"
+    }
+   ],
+   "sources_n": 3,
+   "status": "new",
+   "title": "Decoding in plain words, with a worked example",
+   "video": "both"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Wet Pixels in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-8d115ee4",
+   "keyword": "wet pixels",
+   "keywords_secondary": [],
+   "newest": "2026-12-30T17:21:59Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 69,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.7,
+    "heat": 0.66,
+    "recent_24h": 1,
+    "score": 69,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T17:21:59Z",
+     "source": "github",
+     "title": "wet pixels agents models coding",
+     "url": "https://github.com/DeadInternetStudios/wet-pixels"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Wet Pixels: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Claude Users in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Claude Users in plain words. One idea, one example.",
+    "vi": "Claude Users nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-5f53a62e",
+   "keyword": "claude users",
+   "keywords_secondary": [
+    "claude users vs chatgpt",
+    "claude users guide",
+    "claude users by country",
+    "claude users worldwide",
+    "claude users count",
+    "claude users in india"
+   ],
+   "newest": "2026-12-30T14:52:32Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 67,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.58,
+    "recent_24h": 1,
+    "score": 67,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T14:52:32Z",
+     "source": "hn-top",
+     "title": "Anthropic hacks Millions of Claude users [video]",
+     "url": "https://www.youtube.com/watch?v=sp4F6ydX6oc"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 81,
+     "published": "2026-12-29T05:03:20Z",
+     "source": "hn-algolia",
+     "title": "Anthropic under fire for hoovering up metadata on Claude users",
+     "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Claude Users in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Omniroute in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-d2f877fc",
+   "keyword": "omniroute",
+   "keywords_secondary": [],
+   "newest": "2026-02-13T12:38:31Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 67,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.38,
+    "recent_24h": 0,
+    "score": 67,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-02-13T12:38:31Z",
+     "source": "github",
+     "title": "OmniRoute agents models coding local",
+     "url": "https://github.com/cheaper-inference/OmniRoute"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Omniroute: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Opengame in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-0b58e270",
+   "keyword": "opengame",
+   "keywords_secondary": [],
+   "newest": "2026-11-25T10:35:45Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.95,
+    "heat": 0.35,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-11-25T10:35:45Z",
+     "source": "github",
+     "title": "opengame agents models coding local",
+     "url": "https://github.com/nexu-io/opengame"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Opengame: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Run Dsh Our Free Model in 10 minutes: what it does, the one task where it beats the usual way, when NOT to use it, and its licence",
+   "feedback": null,
+   "hook": {
+    "en": "This free tool does in 10 minutes what takes an hour.",
+    "vi": "Công cụ miễn phí này làm trong 10 phút việc thường mất một giờ."
+   },
+   "id": "t-18a09be7",
+   "keyword": "dsh our free model",
+   "keywords_secondary": [],
+   "newest": "2026-09-24T16:17:19Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "repo",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 0,
+    "fit": 0.9,
+    "heat": 0.39,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "repo",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-09-24T16:17:19Z",
+     "source": "github",
+     "title": "dsh our free model agents models media local",
+     "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Dsh Our Free Model: a 10-minute hands-on, and when not to use it",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Inside Claude argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Inside Claude. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Inside Claude. Đây là bài thử để phân xử."
+   },
+   "id": "t-5a7ac08f",
+   "keyword": "inside claude",
+   "keywords_secondary": [
+    "inside claude code",
+    "inside claude for financial advisors",
+    "in claude which model is best",
+    "in claude code",
+    "in claude code how to change model",
+    "in claude ai"
+   ],
+   "newest": "2026-12-29T15:18:47Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 2,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.54,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 265,
+     "published": "2026-12-29T15:18:47Z",
+     "source": "hn-algolia",
+     "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
+    },
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 100,
+     "published": "2026-12-29T15:18:47Z",
+     "source": "hn-top",
+     "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
+    }
+   ],
+   "sources_n": 2,
+   "status": "new",
+   "title": "Inside Claude explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "The Why Anthropic argument explained: the two positions side by side, then one small test the reader can run to decide for themselves",
+   "feedback": null,
+   "hook": {
+    "en": "Everyone is arguing about Why Anthropic. Here is the test that settles it.",
+    "vi": "Ai cũng đang tranh luận về Why Anthropic. Đây là bài thử để phân xử."
+   },
+   "id": "t-a0b83ae3",
+   "keyword": "why anthropic",
+   "keywords_secondary": [
+    "why anthropic application question",
+    "why anthropic question reddit",
+    "why anthropic stock is up today",
+    "why anthropic reddit",
+    "why anthropic up today",
+    "why anthropic stock is down today"
+   ],
+   "newest": "2026-12-29T18:35:08Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "debate",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 66,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 8,
+    "fit": 0.45,
+    "heat": 0.55,
+    "recent_24h": 0,
+    "score": 66,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 600,
+     "published": "2026-12-29T18:35:08Z",
+     "source": "hn-top",
+     "title": "Why Anthropic is a bad company",
+     "url": "https://osano.ai/words/anthropic-is-evil"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Why Anthropic explained: the two sides and a test you can run",
+   "video": "short"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Token in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": {
+    "action": "update",
+    "path": "/apps/ai-token-counter/",
+    "views": 160
+   },
+   "hook": {
+    "en": "Token in plain words. One idea, one example.",
+    "vi": "Token nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-ee977806",
+   "keyword": "token",
+   "keywords_secondary": [
+    "token maker",
+    "token meaning",
+    "token fortnite",
+    "token south park",
+    "tokenomics",
+    "token stamp"
+   ],
+   "newest": "2026-12-31T11:56:02Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 65,
+   "scores": {
+    "breadth": 4,
+    "competition": 0.65,
+    "covered_by_us": true,
+    "demand_suggestions": 8,
+    "fit": 0.65,
+    "heat": 0.46,
+    "recent_24h": 1,
+    "score": 65,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "competitor",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-31T11:56:02Z",
+     "source": "devto-llm",
+     "title": "Why One More Input Token Lowered LiteLLM's Cost Estimate",
+     "url": "https://dev.to/linqiangmax/why-one-more-input-token-lowered-litellms-cost-estimate-3ga5"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites",
+     "url": "https://arxiv.org/abs/2612.45730"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Re-injecting the Normalized Token Embedding Stabilizes Transformer Training at High Learning Rates",
+     "url": "https://arxiv.org/abs/2612.45945"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-30T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Steering with a Single Token Can Change a Language Model's Choice of Strategy",
+     "url": "https://arxiv.org/abs/2612.45557"
+    },
+    {
+     "kind": "media",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-28T21:47:17Z",
+     "source": "marktechpost",
+     "title": "What Is a Token Factory? How It Works, Costs and Limits",
+     "url": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/"
+    },
+    {
+     "kind": "research",
+     "lang": "en",
+     "points": 0,
+     "published": "2026-12-25T05:00:00Z",
+     "source": "arxiv-cs-cl",
+     "title": "Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation",
+     "url": "https://arxiv.org/abs/2612.39972"
+    }
+   ],
+   "sources_n": 4,
+   "status": "new",
+   "title": "Token in plain words, with a worked example",
+   "video": "long"
+  },
+  {
+   "all_langs": [
+    "en",
+    "vi",
+    "pt",
+    "de",
+    "fr",
+    "es",
+    "id",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "tr",
+    "th",
+    "ar"
+   ],
+   "angle": "Agent Needs in plain words: the one idea behind it, a worked example with real numbers we measured, and when it is not worth it",
+   "feedback": null,
+   "hook": {
+    "en": "Agent Needs in plain words. One idea, one example.",
+    "vi": "Agent Needs nói đơn giản: một ý, một ví dụ."
+   },
+   "id": "t-0fe74e9e",
+   "keyword": "agent needs",
+   "keywords_secondary": [
+    "an agent needs to summarize information from uploaded",
+    "which agent needs the least ult points",
+    "what is an agent required to do in an agency relationship"
+   ],
+   "newest": "2026-12-26T00:25:10Z",
+   "note": "Hypothesis for the author: verify every claim against primary sources; signals show topic only, never copy their text.",
+   "pattern": "default",
+   "priority_langs": [
+    "en",
+    "vi"
+   ],
+   "score": 61,
+   "scores": {
+    "breadth": 1,
+    "competition": 0.0,
+    "covered_by_us": false,
+    "demand_suggestions": 3,
+    "fit": 0.7,
+    "heat": 0.33,
+    "recent_24h": 0,
+    "score": 61,
+    "trending_in": []
+   },
+   "signals": [
+    {
+     "kind": "community",
+     "lang": "en",
+     "points": 50,
+     "published": "2026-12-26T00:25:10Z",
+     "source": "hn-top",
+     "title": "Bash is the only tool a coding agent needs",
+     "url": "https://ytimesy.com/blog/bash-only"
+    }
+   ],
+   "sources_n": 1,
+   "status": "new",
+   "title": "Agent Needs in plain words, with a worked example",
+   "video": "long"
+  }
+ ]
+}
