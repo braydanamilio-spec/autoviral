@@ -2,6 +2,166 @@
  "clusters": [
   {
    "domains": [
+    "pathguided.com"
+   ],
+   "first_published": "2027-01-01T02:27:19Z",
+   "id": "s-7096ae37df",
+   "items": [
+    "b8d6ed11c151"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
+   "url": "https://pathguided.com/reports/workhorses"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2027-01-01T01:59:53Z",
+   "id": "s-a7826f7fc8",
+   "items": [
+    "f7a76c291a03"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.76.0-nightly.20270101.g4b0312ccb",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb"
+  },
+  {
+   "domains": [
+    "vllm.ai"
+   ],
+   "first_published": "2027-01-01T01:24:45Z",
+   "id": "s-148a50ec16",
+   "items": [
+    "372632c60f96"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+   "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling"
+  },
+  {
+   "domains": [
+    "opengamemaster.com"
+   ],
+   "first_published": "2027-01-01T01:22:38Z",
+   "id": "s-89d21443e7",
+   "items": [
+    "abed634aef1c"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Open Game Master – Self Hosted D&D Server with AI DM",
+   "url": "https://opengamemaster.com/"
+  },
+  {
+   "domains": [
+    "substack.com"
+   ],
+   "first_published": "2027-01-01T01:20:18Z",
+   "id": "s-fa35ced1d3",
+   "items": [
+    "1a6025c9d401"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "AI isn't out of control. Its CEOs are",
+   "url": "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are"
+  },
+  {
+   "domains": [
+    "ycombinator.com"
+   ],
+   "first_published": "2026-12-31T23:58:38Z",
+   "id": "s-289ee55cfa",
+   "items": [
+    "77e2c049f4e6"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "hackernews"
+   ],
+   "size": 1,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
+   "url": "https://news.ycombinator.com/item?id=51140488"
+  },
+  {
+   "domains": [
+    "simonwillison.net"
+   ],
+   "first_published": "2026-12-31T23:33:36Z",
+   "id": "s-8b75178096",
+   "items": [
+    "3394a5ca7fcc"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "simonwillison"
+   ],
+   "size": 1,
+   "sources": [
+    "simonw"
+   ],
+   "title": "Grok 5 and River-1-Base",
+   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2026-12-31T23:15:50Z",
+   "id": "s-e3762698a0",
+   "items": [
+    "6e4cdc992b62"
+   ],
+   "last_seen": "2027-01-01T03:41:10Z",
+   "orgs": [
+    "ollama"
+   ],
+   "size": 1,
+   "sources": [
+    "ollama"
+   ],
+   "title": "v0.41.0-rc2: cmd/tui: delete whole characters from the selector filter (#21162)",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc2"
+  },
+  {
+   "domains": [
     "googleblog.com"
    ],
    "first_published": "2026-12-31T22:47:47Z",
@@ -9316,166 +9476,6 @@
    ],
    "title": "Robot lắp ráp robot trong nhà máy Trung Quốc",
    "url": "https://vnexpress.net/robot-lap-rap-robot-trong-nha-may-trung-quoc-5159869.html"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-25T03:25:06Z",
-   "id": "s-de410de9cf",
-   "items": [
-    "953a44ec6457"
-   ],
-   "last_seen": "2026-12-25T10:07:44Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 1,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "Neutrino-2",
-   "url": "https://www.producthunt.com/products/neutrino-2"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-25T02:43:49Z",
-   "id": "s-e8fe24fe37",
-   "items": [
-    "0b1ad93ac756"
-   ],
-   "last_seen": "2026-12-25T02:43:49Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
-   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-25T02:43:49Z",
-   "id": "s-2955448204",
-   "items": [
-    "6c95ee5bb025"
-   ],
-   "last_seen": "2026-12-25T02:43:49Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-25T02:00:00Z",
-   "id": "s-3888711f28",
-   "items": [
-    "79cc40c2ee62"
-   ],
-   "last_seen": "2026-12-25T10:07:44Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "Vụ AI tổ chức đám cưới 'có tác động của con người'",
-   "url": "https://vnexpress.net/vu-ai-to-chuc-dam-cuoi-co-tac-dong-cua-con-nguoi-5159902.html"
-  },
-  {
-   "domains": [
-    "github.com"
-   ],
-   "first_published": "2026-12-25T00:38:52Z",
-   "id": "s-3ecf475c1c",
-   "items": [
-    "53557c48fa9b"
-   ],
-   "last_seen": "2026-12-25T02:43:49Z",
-   "orgs": [
-    "ollama"
-   ],
-   "size": 1,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.26",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
-  },
-  {
-   "domains": [
-    "vercel.com"
-   ],
-   "first_published": "2026-12-25T00:00:00Z",
-   "id": "s-2118b36fd2",
-   "items": [
-    "02eb579111b4"
-   ],
-   "last_seen": "2026-12-25T22:07:17Z",
-   "orgs": [
-    "vercel"
-   ],
-   "size": 1,
-   "sources": [
-    "vercel"
-   ],
-   "title": "Kimi K3.2 Flash now available on AI Gateway",
-   "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway"
-  },
-  {
-   "domains": [
-    "vnexpress.net"
-   ],
-   "first_published": "2026-12-25T00:00:00Z",
-   "id": "s-09c04ea24e",
-   "items": [
-    "38878b958a71"
-   ],
-   "last_seen": "2026-12-25T10:07:44Z",
-   "orgs": [
-    "vnexpress"
-   ],
-   "size": 1,
-   "sources": [
-    "vnexpress-sohoa"
-   ],
-   "title": "AI Laptop do kỹ sư Việt phát triển",
-   "url": "https://vnexpress.net/ai-laptop-do-ky-su-viet-phat-trien-5159899.html"
-  },
-  {
-   "domains": [
-    "heise.de"
-   ],
-   "first_published": "2026-12-24T23:00:00Z",
-   "id": "s-20af5604ac",
-   "items": [
-    "fc4ab5cd6d2b"
-   ],
-   "last_seen": "2026-12-25T02:43:49Z",
-   "orgs": [
-    "heise"
-   ],
-   "size": 1,
-   "sources": [
-    "heise-ki"
-   ],
-   "title": "Nach knapp fünf Jahren geht eine millionenschwere VR-Welt offline",
-   "url": "https://www.heise.de/hintergrund/Zenith-VR-Was-aus-der-45-Millionen-Dollar-Wette-auf-das-Metaverse-wurde-11565062.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   }
  ]
 }
