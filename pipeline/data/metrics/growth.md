@@ -1,7 +1,7 @@
-# Growth report 2026-12-31
+# Growth report 2027-01-01
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 79550 views, 75010 visits
+- Traffic (28d): 70630 views, 67600 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -31,13 +31,13 @@
 | context window full chatgpt | new_article | en/context-window-explained |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
 | n8n login | new_article | en/self-host-n8n-docker |
+| prompt engineering full course | new_article | en/prompt-engineering-guide |
 | ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
 | claude code for beginners | new_article | en/what-is-an-api |
-| n8n workflows | new_article | en/self-host-n8n-docker |
-| prompt engineering full course | new_article | en/prompt-engineering-guide |
-| claude code full course | new_article | en/claude-code-vs-codex-vs-copilot |
+| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
 | llm api cost optimization | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
+| n8n workflows | new_article | en/self-host-n8n-docker |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm tokens context window temperature | new_article | - |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
