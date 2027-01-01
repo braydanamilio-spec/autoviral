@@ -1,12 +1,43 @@
 {
  "stories": [
   {
-   "age_hours": 0.0,
+   "age_hours": 3.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.81,
+    "trust": 0.6
+   },
+   "first_published": "2027-01-01T16:38:30Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 150,
+   "id": "s-776a445a09",
+   "items": [
+    "77519a19587e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Newer Claude seems more willing to implement user tracking",
+   "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
+  },
+  {
+   "age_hours": 7.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 1.0,
-    "freshness": 1.0,
+    "freshness": 0.67,
     "hn": 0.0,
     "trust": 0.8
    },
@@ -27,7 +58,7 @@
     "google"
    ],
    "priority": "normal",
-   "score": 56,
+   "score": 48,
    "sources": [
     "google-dev"
    ],
@@ -35,44 +66,12 @@
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
   },
   {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2027-01-01T12:28:09Z",
-   "fit_hits": [
-    "benchmark",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-2955448204",
-   "items": [
-    "6c95ee5bb025"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-  },
-  {
-   "age_hours": 21.5,
+   "age_hours": 29.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -91,7 +90,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 45,
+   "score": 43,
    "sources": [
     "hn-top"
    ],
@@ -99,107 +98,7 @@
    "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
   },
   {
-   "age_hours": 162.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.2,
-    "fit": 1.0,
-    "freshness": 0.0,
-    "hn": 0.63,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-25T17:35:19Z",
-   "fit_hits": [
-    "agent",
-    "mcp",
-    "gemini"
-   ],
-   "hn_points": 50,
-   "id": "s-9148e31342",
-   "items": [
-    "af8d55c780f6",
-    "4283260188e8"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "google",
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "google-dev",
-    "hn-top"
-   ],
-   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
-   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
-  },
-  {
-   "age_hours": 14.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.99,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-31T22:05:00Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 400,
-   "id": "s-a9aeabbf6a",
-   "items": [
-    "dfef3aab9441"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Good Alternatives to Claude?",
-   "url": "https://news.ycombinator.com/item?id=51139409"
-  },
-  {
-   "age_hours": 13.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-31T22:47:47Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 117.7,
+   "age_hours": 125.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -233,213 +132,149 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 10.0,
+   "age_hours": 7.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.55,
-    "trust": 0.6
-   },
-   "first_published": "2027-01-01T02:27:19Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 30,
-   "id": "s-7096ae37df",
-   "items": [
-    "b8d6ed11c151"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
-   "url": "https://pathguided.com/reports/workhorses"
-  },
-  {
-   "age_hours": 1.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2027-01-01T10:59:28Z",
-   "fit_hits": [
-    "launch"
-   ],
-   "hn_points": 0,
-   "id": "s-9658990ff1",
-   "items": [
-    "734a9463c7c2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "ollama"
-   ],
-   "priority": "normal",
-   "score": 40,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.41.0-rc3: app: fix upgrades with Move to Applications on macOS (#21183)",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3"
-  },
-  {
-   "age_hours": 19.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.42,
+    "fit": 0.5,
+    "freshness": 0.67,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-31T17:27:35Z",
+   "first_published": "2027-01-01T12:28:09Z",
    "fit_hits": [
-    "release",
-    "agent"
+    "benchmark",
+    "gemma"
    ],
    "hn_points": 0,
-   "id": "s-7a7688b6aa",
+   "id": "s-2955448204",
    "items": [
-    "e6094ba521d5"
+    "6c95ee5bb025"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
    ],
-   "priority": "skip",
-   "score": 39,
+   "priority": "normal",
+   "score": 40,
    "sources": [
     "google-dev"
    ],
-   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
-   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
   },
   {
-   "age_hours": 14.4,
+   "age_hours": 3.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2027-01-01T16:56:47Z",
+   "fit_hits": [
+    "claude",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-774bc38cec",
+   "items": [
+    "4486e6ca7ed4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+  },
+  {
+   "age_hours": 22.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.63,
+    "freshness": 0.33,
+    "hn": 0.99,
     "trust": 0.6
    },
    "first_published": "2026-12-31T22:05:00Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 50,
-   "id": "s-c51bb73807",
+   "hn_points": 400,
+   "id": "s-a9aeabbf6a",
    "items": [
-    "f91b5641f80b"
+    "dfef3aab9441"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
-   "priority": "skip",
-   "score": 39,
+   "priority": "normal",
+   "score": 40,
    "sources": [
     "hn-top"
    ],
-   "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
-   "url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf"
+   "title": "Ask HN: Good Alternatives to Claude?",
+   "url": "https://news.ycombinator.com/item?id=51139409"
   },
   {
-   "age_hours": 27.7,
+   "age_hours": 21.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-31T08:50:46Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 900,
-   "id": "s-30ad3e9051",
-   "items": [
-    "4bce3ef6eae3"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude Sift Beacon Evidence",
-   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
-  },
-  {
-   "age_hours": 19.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.75,
-    "freshness": 0.42,
+    "fit": 1.0,
+    "freshness": 0.33,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2026-12-31T17:27:35Z",
+   "first_published": "2026-12-31T22:47:47Z",
    "fit_hits": [
-    "open-source",
+    "release",
     "agent",
-    "gemini",
-    "valuation"
+    "claude"
    ],
    "hn_points": 0,
-   "id": "s-c25210c46c",
+   "id": "s-f79dc7a5da",
    "items": [
-    "d660137b659e"
+    "2bea34403959"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 39,
    "sources": [
     "google-dev"
    ],
-   "title": "Evaluating sandbox agents with Harbor on Gemini platform",
-   "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/"
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
   },
   {
-   "age_hours": 11.1,
+   "age_hours": 4.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.39,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.86,
     "trust": 0.6
    },
-   "first_published": "2027-01-01T01:24:45Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 10,
-   "id": "s-148a50ec16",
+   "first_published": "2027-01-01T15:42:20Z",
+   "fit_hits": [],
+   "hn_points": 175,
+   "id": "s-0d418c92aa",
    "items": [
-    "372632c60f96"
+    "26979ba48338"
    ],
    "n_sources": 1,
    "orgs": [
@@ -450,11 +285,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
-   "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling"
+   "title": "The frustrations of Show HN in the AI age",
+   "url": "https://timjansen.id/p/feed/post/21"
   },
   {
-   "age_hours": 73.3,
+   "age_hours": 81.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -488,70 +323,7 @@
    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
   },
   {
-   "age_hours": 59.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.08,
-    "hn": 0.85,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-30T01:09:28Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 150,
-   "id": "s-8b2c1a0b24",
-   "items": [
-    "f3a980e99629"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "ChatGPT is not your friend",
-   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
-  },
-  {
-   "age_hours": 10.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2027-01-01T01:59:53Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 0,
-   "id": "s-a7826f7fc8",
-   "items": [
-    "f7a76c291a03"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20270101.g4b0312ccb",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb"
-  },
-  {
-   "age_hours": 68.7,
+   "age_hours": 76.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -583,72 +355,158 @@
    "url": "https://github.com/simeronAI/marlin"
   },
   {
-   "age_hours": 7.5,
+   "age_hours": 35.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.35
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
    },
-   "first_published": "2027-01-01T05:00:00Z",
+   "first_published": "2026-12-31T08:50:46Z",
    "fit_hits": [
-    "release",
-    "agent"
+    "claude"
    ],
-   "hn_points": 0,
-   "id": "s-7a19a7d45a",
+   "hn_points": 900,
+   "id": "s-30ad3e9051",
    "items": [
-    "4dc6ad28d86e"
+    "4bce3ef6eae3"
    ],
    "n_sources": 1,
    "orgs": [
-    "arxiv"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "arxiv-cs-ai"
+    "hn-top"
    ],
-   "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
-   "url": "https://arxiv.org/abs/2612.49335"
+   "title": "Claude Sift Beacon Evidence",
+   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
   },
   {
-   "age_hours": 7.5,
+   "age_hours": 17.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.35
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.55,
+    "trust": 0.6
    },
-   "first_published": "2027-01-01T05:00:00Z",
+   "first_published": "2027-01-01T02:27:19Z",
    "fit_hits": [
-    "introduc",
-    "agent",
-    "benchmark"
+    "claude"
    ],
-   "hn_points": 0,
-   "id": "s-7db7be0264",
+   "hn_points": 30,
+   "id": "s-7096ae37df",
    "items": [
-    "ac29bf9b9d61"
+    "b8d6ed11c151"
    ],
    "n_sources": 1,
    "orgs": [
-    "arxiv"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "arxiv-cs-ai"
+    "hn-top"
    ],
-   "title": "Newtonometry: Benchmarking AI Agents on Applied Science",
-   "url": "https://arxiv.org/abs/2612.49532"
+   "title": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
+   "url": "https://pathguided.com/reports/workhorses"
   },
   {
-   "age_hours": 32.1,
+   "age_hours": 2.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2027-01-01T18:00:00Z",
+   "fit_hits": [
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-ade22c93c6",
+   "items": [
+    "cd43ead387be"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "How to regain control of your feed if you’re sticking with social media",
+   "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
+  },
+  {
+   "age_hours": 5.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 0.98,
+    "trust": 0.6
+   },
+   "first_published": "2027-01-01T15:04:49Z",
+   "fit_hits": [],
+   "hn_points": 375,
+   "id": "s-c988cf4f6a",
+   "items": [
+    "39a9b161969e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+   "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/"
+  },
+  {
+   "age_hours": 8.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.67,
+    "hn": 0.98,
+    "trust": 0.6
+   },
+   "first_published": "2027-01-01T12:02:37Z",
+   "fit_hits": [],
+   "hn_points": 375,
+   "id": "s-21f74f94fe",
+   "items": [
+    "c1d01f3f0c76"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Tell HN: You can't ever change your Anthropic email",
+   "url": "https://news.ycombinator.com/item?id=51145835"
+  },
+  {
+   "age_hours": 40.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -677,6 +535,132 @@
    ],
    "title": "Request Your Claude Data",
    "url": "https://declauding.org/"
+  },
+  {
+   "age_hours": 26.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.25,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-31T17:27:35Z",
+   "fit_hits": [
+    "release",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-7a7688b6aa",
+   "items": [
+    "e6094ba521d5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+   "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+  },
+  {
+   "age_hours": 67.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.0,
+    "hn": 0.85,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-30T01:09:28Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 150,
+   "id": "s-8b2c1a0b24",
+   "items": [
+    "f3a980e99629"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "ChatGPT is not your friend",
+   "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+  },
+  {
+   "age_hours": 22.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.33,
+    "hn": 0.63,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-31T22:05:00Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 50,
+   "id": "s-c51bb73807",
+   "items": [
+    "f91b5641f80b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
+   "url": "https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf"
+  },
+  {
+   "age_hours": 7.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2027-01-01T13:25:00Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-f7cb233c4c",
+   "items": [
+    "dd8e0ac38bfd"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "Claude: Anthropic schickte Chattitel jahrelang an Betrugsschutzdienst Sift",
+   "url": "https://www.heise.de/news/Claude-Anthropic-schickte-Chattitel-jahrelang-an-Betrugsschutzdienst-Sift-11574149.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   }
  ]
 }
