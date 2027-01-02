@@ -1367,7 +1367,7 @@
    "score": 97,
    "title": "هل تحتاج وكيل ذكاء اصطناعي؟ شجرة قرار",
    "url": "/ar/guides/wukala-al-dhaka-al-istinai/",
-   "views_28d": 310
+   "views_28d": 240
   },
   {
    "fixes": [
@@ -3775,7 +3775,7 @@
    "score": 100,
    "title": "ChatGPT, Claude, Gemini: Vergleich nach Kriterien",
    "url": "/de/guides/chatgpt-claude-gemini-vergleich/",
-   "views_28d": 190
+   "views_28d": 0
   },
   {
    "fixes": [],
@@ -4405,7 +4405,7 @@
    "score": 100,
    "title": "Do You Need an AI Agent? A Decision Tree",
    "url": "/guides/ai-agents-explained/",
-   "views_28d": 340
+   "views_28d": 280
   },
   {
    "fixes": [],
@@ -11605,7 +11605,7 @@
    "score": 100,
    "title": "Bạn có cần AI agent không? Cây quyết định",
    "url": "/vi/guides/ai-agent-la-gi/",
-   "views_28d": 1380
+   "views_28d": 1030
   },
   {
    "fixes": [],
@@ -12199,7 +12199,7 @@
    "score": 100,
    "title": "n8n là gì? Dựng workflow báo cáo tuần đầu tiên",
    "url": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/",
-   "views_28d": 270
+   "views_28d": 210
   },
   {
    "fixes": [],
@@ -12463,7 +12463,7 @@
    "views_28d": 0
   }
  ],
- "generated_at": "2027-01-01T14:13:34Z",
+ "generated_at": "2027-01-02T12:41:43Z",
  "keywords": {
   "en": [
    {
@@ -12473,7 +12473,16 @@
     "hits": 2,
     "query": "context window full chatgpt",
     "seed": "context window",
-    "weight": 15
+    "weight": 14
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-coding",
+    "coverage": 0.4,
+    "hits": 1,
+    "query": "ai agents haggling car prices",
+    "seed": "ai agent",
+    "weight": 9
    },
    {
     "action": "new_article",
@@ -12504,15 +12513,6 @@
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "ai agents getting married",
-    "seed": "ai agent",
-    "weight": 8
-   },
-   {
-    "action": "new_article",
     "closest": "en/what-is-an-api",
     "coverage": 0.5,
     "hits": 1,
@@ -12522,12 +12522,12 @@
    },
    {
     "action": "new_article",
-    "closest": "en/chatgpt-vs-claude-coding",
+    "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "ai agents full course",
-    "seed": "ai agent",
-    "weight": 7
+    "query": "n8n workflows",
+    "seed": "n8n",
+    "weight": 8
    },
    {
     "action": "new_article",
@@ -12549,12 +12549,30 @@
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
+    "closest": "en/chatgpt-vs-claude-coding",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n workflows",
-    "seed": "n8n",
-    "weight": 7
+    "query": "ai agents full course",
+    "seed": "ai agent",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-coding",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agents getting married",
+    "seed": "ai agent",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt vs copilot chess",
+    "seed": "chatgpt vs",
+    "weight": 6
    },
    {
     "action": "new_article",
@@ -12588,18 +12606,18 @@
     "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n nod",
+    "query": "n8n node",
     "seed": "n8n",
     "weight": 6
    },
    {
     "action": "new_article",
-    "closest": "en/self-host-n8n-docker",
+    "closest": "en/claude-code-vs-codex-vs-copilot",
     "coverage": 0.5,
     "hits": 1,
-    "query": "n8n node",
-    "seed": "n8n",
-    "weight": 6
+    "query": "claude code full course",
+    "seed": "claude code",
+    "weight": 5
    },
    {
     "action": "new_article",
@@ -12648,21 +12666,12 @@
    },
    {
     "action": "new_article",
-    "closest": "en/rag-hands-on-tutorial",
+    "closest": "en/self-host-n8n-docker",
     "coverage": 0.5,
     "hits": 1,
-    "query": "rag quilt",
-    "seed": "rag",
+    "query": "n8n nod",
+    "seed": "n8n",
     "weight": 5
-   },
-   {
-    "action": "new_article",
-    "closest": "en/claude-code-vs-codex-vs-copilot",
-    "coverage": 0.5,
-    "hits": 1,
-    "query": "claude code full course",
-    "seed": "claude code",
-    "weight": 4
    },
    {
     "action": "new_article",
@@ -12708,15 +12717,6 @@
     "query": "mcp server in telugu",
     "seed": "mcp server",
     "weight": 3
-   },
-   {
-    "action": "new_article",
-    "closest": "en/what-are-tokens",
-    "coverage": 0.4,
-    "hits": 1,
-    "query": "ai agents that got married",
-    "seed": "ai agent",
-    "weight": 2
    },
    {
     "action": "new_article",
@@ -13011,7 +13011,7 @@
   ]
  },
  "kind": "growth",
- "last_ok_at": "2027-01-01T14:13:34Z",
+ "last_ok_at": "2027-01-02T12:41:43Z",
  "pass_mark": 85,
  "schema": 1,
  "status": "ok",
@@ -13072,7 +13072,7 @@
     "articles": 85,
     "avg_score": 99.8,
     "below_pass": 0,
-    "scheduled": 53
+    "scheduled": 52
    },
    "ko": {
     "articles": 85,
@@ -13113,63 +13113,63 @@
   }
  },
  "traffic": {
-  "last_ok_at": "2027-01-01T13:02:50Z",
+  "last_ok_at": "2027-01-02T11:40:28Z",
   "reason": null,
   "status": "ok",
   "top_pages": [
    {
     "path": "/",
-    "views": 1670,
-    "visits": 1630
-   },
-   {
-    "path": "/apps/image-compressor/",
-    "views": 1560,
-    "visits": 1550
+    "views": 1270,
+    "visits": 1230
    },
    {
     "path": "/apps/speech-to-text/",
-    "views": 1530,
-    "visits": 1420
+    "views": 1190,
+    "visits": 1110
    },
    {
-    "path": "/apps/",
-    "views": 1480,
-    "visits": 1440
+    "path": "/apps/image-compressor/",
+    "views": 1180,
+    "visits": 1180
    },
    {
     "path": "/ar/apps/",
-    "views": 1460,
-    "visits": 1460
+    "views": 1100,
+    "visits": 1100
    },
    {
-    "path": "/vi/guides/ai-agent-la-gi/",
-    "views": 1380,
-    "visits": 1380
+    "path": "/apps/",
+    "views": 1060,
+    "visits": 1040
    },
    {
     "path": "/ar/",
-    "views": 1370,
-    "visits": 1370
+    "views": 1050,
+    "visits": 1050
+   },
+   {
+    "path": "/vi/guides/ai-agent-la-gi/",
+    "views": 1030,
+    "visits": 1030
    },
    {
     "path": "/vi/resources/cheat-sheet-claude-code/",
-    "views": 1220,
-    "visits": 1220
-   },
-   {
-    "path": "/vi/",
-    "views": 420,
-    "visits": 410
+    "views": 880,
+    "visits": 880
    },
    {
     "path": "/vi/apps/subtitle-studio/",
-    "views": 410,
-    "visits": 410
+    "views": 350,
+    "visits": 350
+   },
+   {
+    "path": "/apps/ai-token-counter/",
+    "views": 300,
+    "visits": 300
    }
   ],
-  "views_28d": 70630,
-  "visits_28d": 67600
+  "views_28d": 49990,
+  "visits_28d": 48730
  },
  "translation_gaps": [
   {

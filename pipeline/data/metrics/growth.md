@@ -1,7 +1,7 @@
-# Growth report 2027-01-01
+# Growth report 2027-01-02
 
 - Articles: 1308 · average SEO score 99.0 · below 85: 0
-- Traffic (28d): 70630 views, 67600 visits
+- Traffic (28d): 49990 views, 48730 visits
 - Keyword signals: ok
 
 ## Keyword ideas (vi)
@@ -29,20 +29,20 @@
 | Query | Action | Closest article |
 |---|---|---|
 | context window full chatgpt | new_article | en/context-window-explained |
+| ai agents haggling car prices | new_article | - |
 | llm api cost comparison | new_article | en/run-ai-model-offline-ollama |
 | n8n login | new_article | en/self-host-n8n-docker |
 | prompt engineering full course | new_article | en/prompt-engineering-guide |
-| ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
 | claude code for beginners | new_article | en/what-is-an-api |
-| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
+| n8n workflows | new_article | en/self-host-n8n-docker |
 | llm api cost optimization | new_article | en/run-ai-model-offline-ollama |
 | llm langchain | new_article | en/run-ai-model-offline-ollama |
-| n8n workflows | new_article | en/self-host-n8n-docker |
+| ai agents full course | new_article | en/chatgpt-vs-claude-coding |
+| ai agents getting married | new_article | en/chatgpt-vs-claude-coding |
+| chatgpt vs copilot chess | new_article | en/claude-code-vs-codex-vs-copilot |
 | llm api cost compare | new_article | en/run-ai-model-offline-ollama |
 | llm tokens context window temperature | new_article | - |
 | mcp server in vscode | new_article | en/mcp-server-tutorial |
-| n8n nod | new_article | en/self-host-n8n-docker |
-| n8n node | new_article | en/self-host-n8n-docker |
 
 ## Lowest scoring articles
 
