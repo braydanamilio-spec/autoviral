@@ -2,11 +2,52 @@
  "items": [
   {
    "category": "community",
+   "first_seen": "2027-01-02T01:29:24Z",
+   "id": "856de053b934",
+   "lang": "en",
+   "org": "simonwillison",
+   "published": "2027-01-01T23:58:18Z",
+   "source": "simonw",
+   "summary": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're ",
+   "title": "2026 in LLMs: The year of tools in a loop",
+   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T01:29:24Z",
+   "id": "b819fa7e56bc",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2027-01-01T21:08:31Z",
+   "source": "verge-ai",
+   "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone […]",
+   "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+   "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T01:29:24Z",
+   "hn": {
+    "comments": 25,
+    "id": 51152038,
+    "points": 125
+   },
+   "id": "ba36779f2159",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2027-01-01T20:54:03Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Detecting speech without AI in just 18 KiB of C",
+   "url": "https://arxiv.org/abs/2612.49265"
+  },
+  {
+   "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
     "comments": 0,
     "id": 51151467,
-    "points": 0
+    "points": 50
    },
    "id": "7d0a128aeeed",
    "lang": "en",
@@ -57,9 +98,9 @@
    "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 25,
+    "comments": 75,
     "id": 51148557,
-    "points": 150
+    "points": 250
    },
    "id": "77519a19587e",
    "lang": "en",
@@ -91,9 +132,9 @@
    "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 125,
+    "comments": 175,
     "id": 51147905,
-    "points": 175
+    "points": 275
    },
    "id": "26979ba48338",
    "lang": "en",
@@ -139,6 +180,23 @@
    "url": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/"
   },
   {
+   "category": "community",
+   "first_seen": "2027-01-02T01:29:24Z",
+   "hn": {
+    "comments": 225,
+    "id": 51147014,
+    "points": 225
+   },
+   "id": "57dc69216df9",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2027-01-01T14:12:19Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Ask HN: What tools are you using to avoid AI lock in?",
+   "url": "https://news.ycombinator.com/item?id=51147014"
+  },
+  {
    "category": "media",
    "first_seen": "2027-01-01T20:20:17Z",
    "id": "dd8e0ac38bfd",
@@ -154,9 +212,9 @@
    "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 450,
+    "comments": 850,
     "id": 51146328,
-    "points": 200
+    "points": 400
    },
    "id": "6c2d8403daee",
    "lang": "en",
@@ -961,6 +1019,18 @@
    "url": "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are"
   },
   {
+   "category": "dev_tools",
+   "first_seen": "2027-01-02T01:29:24Z",
+   "id": "6b1013ab5bad",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2027-01-01T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "River-1-Base now available on AI Gateway",
+   "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway"
+  },
+  {
    "category": "community",
    "first_seen": "2027-01-01T03:41:10Z",
    "hn": {
@@ -1176,7 +1246,7 @@
    "hn": {
     "comments": 250,
     "id": 51136885,
-    "points": 1025
+    "points": 1075
    },
    "id": "c70b259a6550",
    "lang": "en",
@@ -6308,93 +6378,6 @@
    "summary": "",
    "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
    "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "hn": {
-    "comments": 50,
-    "id": 51055600,
-    "points": 50
-   },
-   "id": "eec4e9dd129d",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-26T00:25:10Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "hn": {
-    "comments": 0,
-    "id": 51055548,
-    "points": 20
-   },
-   "id": "3479a196ee6e",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-26T00:19:57Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Hardening Neural Networks for Space",
-   "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "id": "f77ccfc07c9f",
-   "lang": "en",
-   "org": "techcrunch",
-   "published": "2026-12-25T23:25:29Z",
-   "source": "techcrunch-ai",
-   "summary": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.",
-   "title": "2026 was the year AI pace-quitting became a thing",
-   "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "hn": {
-    "comments": 100,
-    "id": 51054983,
-    "points": 175
-   },
-   "id": "8be878c310cb",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-25T23:17:07Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Evil Attractor States in LLMs",
-   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-25T22:07:17Z",
-   "id": "faab8ad8c9c8",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "This post examines recursive self-improving AI (RSI) architectural patterns across six enterprise domains, including agent harness evolution, system optimization, cybersecurity defenses, and content workflows. It details closed-loop evaluation architectures, safety gates, and engineering trade-offs for deploying governed, self-evolving agents on the Gemini Agent Platform. Developers learn how to b",
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-25T22:07:17Z",
-   "id": "9350f380d576",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, ",
-   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
-   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
   }
  ]
 }

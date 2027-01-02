@@ -34,19 +34,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 150,
+   "hn_points": 250,
    "id": "s-776a445a09",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.81,
+    "fresh": 0.67,
+    "heat": 0.9,
     "trust": 0.6
    },
    "published": "2027-01-01T16:38:30Z",
-   "score": 72,
+   "score": 71,
    "sources": [
     "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
    ],
@@ -78,12 +78,12 @@
    ],
    "parts": {
     "fit": 0.67,
-    "fresh": 0.25,
+    "fresh": 0.17,
     "heat": 1.0,
     "trust": 0.6
    },
    "published": "2026-12-31T15:01:25Z",
-   "score": 68,
+   "score": 66,
    "sources": [
     "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
    ],
@@ -95,43 +95,6 @@
    ],
    "type": "community",
    "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 400,
-   "id": "s-a9aeabbf6a",
-   "orgs": [
-    "hackernews"
-   ],
-   "parts": {
-    "fit": 0.33,
-    "fresh": 0.33,
-    "heat": 0.99,
-    "trust": 0.6
-   },
-   "published": "2026-12-31T22:05:00Z",
-   "score": 65,
-   "sources": [
-    "https://news.ycombinator.com/item?id=51139409"
-   ],
-   "title": "Ask HN: Good Alternatives to Claude?",
-   "topics": [
-    "models"
-   ],
-   "type": "community",
-   "url": "https://news.ycombinator.com/item?id=51139409"
   },
   {
    "channels": [
@@ -192,12 +155,12 @@
    ],
    "parts": {
     "fit": 1.0,
-    "fresh": 0.67,
+    "fresh": 0.5,
     "heat": 0.0,
     "trust": 0.8
    },
    "published": "2027-01-01T12:28:09Z",
-   "score": 58,
+   "score": 54,
    "sources": [
     "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
    ],
@@ -209,81 +172,6 @@
    ],
    "type": "news",
    "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-2955448204",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.67,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2027-01-01T12:28:09Z",
-   "score": 50,
-   "sources": [
-    "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-   ],
-   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-   "topics": [
-    "models",
-    "research"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-774bc38cec",
-   "orgs": [
-    "theverge"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.6
-   },
-   "published": "2027-01-01T16:56:47Z",
-   "score": 50,
-   "sources": [
-    "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
-   ],
-   "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
   },
   {
    "channels": [
