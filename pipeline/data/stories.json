@@ -1,20 +1,121 @@
 {
  "stories": [
   {
-   "age_hours": 8.9,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2027-01-02T08:18:45Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 50,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "age_hours": 0.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2027-01-02T08:18:45Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-8429f668af",
+   "items": [
+    "9350f380d576"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "age_hours": 8.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
     "freshness": 0.67,
-    "hn": 0.9,
+    "hn": 0.87,
+    "trust": 0.75
+   },
+   "first_published": "2027-01-01T23:58:18Z",
+   "fit_hits": [
+    "agent",
+    "ipo",
+    "crypto"
+   ],
+   "hn_points": 200,
+   "id": "s-ca07ed9e35",
+   "items": [
+    "856de053b934",
+    "5f268eb5fe21"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "simonwillison"
+   ],
+   "priority": "skip",
+   "score": 45,
+   "sources": [
+    "hn-top",
+    "simonw"
+   ],
+   "title": "2026 in LLMs: The year of tools in a loop",
+   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+  },
+  {
+   "age_hours": 15.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.5,
+    "hn": 0.92,
     "trust": 0.6
    },
    "first_published": "2027-01-01T16:38:30Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 250,
+   "hn_points": 275,
    "id": "s-776a445a09",
    "items": [
     "77519a19587e"
@@ -24,7 +125,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 43,
    "sources": [
     "hn-top"
    ],
@@ -32,41 +133,7 @@
    "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
   },
   {
-   "age_hours": 13.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2027-01-01T12:28:09Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "how to",
-    "guide"
-   ],
-   "hn_points": 0,
-   "id": "s-e8fe24fe37",
-   "items": [
-    "0b1ad93ac756"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
-   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
-  },
-  {
-   "age_hours": 130.7,
+   "age_hours": 137.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -100,7 +167,7 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 34.5,
+   "age_hours": 41.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -132,71 +199,104 @@
    "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
   },
   {
-   "age_hours": 27.4,
+   "age_hours": 6.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.99,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-31T22:05:00Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 400,
-   "id": "s-a9aeabbf6a",
-   "items": [
-    "dfef3aab9441"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Ask HN: Good Alternatives to Claude?",
-   "url": "https://news.ycombinator.com/item?id=51139409"
-  },
-  {
-   "age_hours": 1.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
+    "fit": 0.5,
+    "freshness": 0.75,
     "hn": 0.0,
     "trust": 0.75
    },
-   "first_published": "2027-01-01T23:58:18Z",
+   "first_published": "2027-01-02T01:34:34Z",
    "fit_hits": [
-    "agent",
-    "ipo",
-    "crypto"
+    "release"
    ],
    "hn_points": 0,
-   "id": "s-ca07ed9e35",
+   "id": "s-8be959fb91",
    "items": [
-    "856de053b934"
+    "7ee73bcb97b8"
    ],
    "n_sources": 1,
    "orgs": [
-    "simonwillison"
+    "google"
    ],
-   "priority": "skip",
-   "score": 38,
+   "priority": "normal",
+   "score": 41,
    "sources": [
-    "simonw"
+    "gemini-cli"
    ],
-   "title": "2026 in LLMs: The year of tools in a loop",
-   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+   "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb"
   },
   {
-   "age_hours": 86.3,
+   "age_hours": 19.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2027-01-01T12:28:09Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-e8fe24fe37",
+   "items": [
+    "0b1ad93ac756"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+  },
+  {
+   "age_hours": 5.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.4
+   },
+   "first_published": "2027-01-02T03:11:47Z",
+   "fit_hits": [
+    "open-source",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-2ae55b7f20",
+   "items": [
+    "813886c121ff"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "producthunt"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "iClare Mail",
+   "url": "https://www.producthunt.com/products/iclare-mail"
+  },
+  {
+   "age_hours": 93.2,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -230,7 +330,7 @@
    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
   },
   {
-   "age_hours": 81.8,
+   "age_hours": 88.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -262,117 +362,23 @@
    "url": "https://github.com/simeronAI/marlin"
   },
   {
-   "age_hours": 26.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-31T22:47:47Z",
-   "fit_hits": [
-    "release",
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-f79dc7a5da",
-   "items": [
-    "2bea34403959"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
-  },
-  {
-   "age_hours": 4.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.79,
-    "trust": 0.6
-   },
-   "first_published": "2027-01-01T20:54:03Z",
-   "fit_hits": [],
-   "hn_points": 125,
-   "id": "s-16424d3f7c",
-   "items": [
-    "ba36779f2159"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Detecting speech without AI in just 18 KiB of C",
-   "url": "https://arxiv.org/abs/2612.49265"
-  },
-  {
-   "age_hours": 13.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2027-01-01T12:28:09Z",
-   "fit_hits": [
-    "benchmark",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-2955448204",
-   "items": [
-    "6c95ee5bb025"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-   "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-  },
-  {
-   "age_hours": 40.7,
+   "age_hours": 34.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
     "freshness": 0.17,
-    "hn": 1.0,
+    "hn": 0.99,
     "trust": 0.6
    },
-   "first_published": "2026-12-31T08:50:46Z",
+   "first_published": "2026-12-31T22:05:00Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 900,
-   "id": "s-30ad3e9051",
+   "hn_points": 400,
+   "id": "s-a9aeabbf6a",
    "items": [
-    "4bce3ef6eae3"
+    "dfef3aab9441"
    ],
    "n_sources": 1,
    "orgs": [
@@ -383,74 +389,11 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Claude Sift Beacon Evidence",
-   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+   "title": "Ask HN: Good Alternatives to Claude?",
+   "url": "https://news.ycombinator.com/item?id=51139409"
   },
   {
-   "age_hours": 8.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2027-01-01T16:56:47Z",
-   "fit_hits": [
-    "claude",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-774bc38cec",
-   "items": [
-    "4486e6ca7ed4"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
-  },
-  {
-   "age_hours": 4.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2027-01-01T21:08:31Z",
-   "fit_hits": [
-    "voice"
-   ],
-   "hn_points": 0,
-   "id": "s-8091b7a6b4",
-   "items": [
-    "b819fa7e56bc"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "theverge"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "verge-ai"
-   ],
-   "title": "Plaud says a hacker may have accessed your private recordings and conversations",
-   "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
-  },
-  {
-   "age_hours": 72.4,
+   "age_hours": 79.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -480,6 +423,39 @@
    ],
    "title": "ChatGPT is not your friend",
    "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
+  },
+  {
+   "age_hours": 33.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-31T22:47:47Z",
+   "fit_hits": [
+    "release",
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-f79dc7a5da",
+   "items": [
+    "2bea34403959"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+   "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
   }
  ]
 }

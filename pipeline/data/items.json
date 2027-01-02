@@ -1,6 +1,95 @@
 {
  "items": [
   {
+   "category": "dev_tools",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "faab8ad8c9c8",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "This post examines recursive self-improving AI (RSI) architectural patterns across six enterprise domains, including agent harness evolution, system optimization, cybersecurity defenses, and content workflows. It details closed-loop evaluation architectures, safety gates, and engineering trade-offs for deploying governed, self-evolving agents on the Gemini Agent Platform. Developers learn how to b",
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "9350f380d576",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "An AI agent that runs on your laptop usually needs a second setup on a Kubernetes cluster, because the sandbox, files, network rules, keys, and machine sizes change. This post declares a coding agent as three AX manifests (a Workspace, a Gateway, and a Task), runs it on a local Kubernetes cluster, checks what its sandbox can see, and copies the same manifests to GKE. It follows the previous post, ",
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "e000b11969c8",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2027-01-02T06:45:00Z",
+   "source": "numerama",
+   "summary": "Un fan a réalisé un film Demon Slayer de 103 minutes entièrement à l'aide de l'IA générative, et ça n'a pas du tout plu à Sony, qui possède les droits de la licence. Le niveau 60 de World of Warcraft: Forever ne plaît pas non plus aux joueuses et aux joueurs, qui se lassent déjà du jeu de Blizzard. Du côté de Rockstar, les amateurs de GTA 6 pestent encore contre l'effet de vignettage au bord de l'",
+   "title": "Un film d’animation Demon Slayer fait entièrement par IA, la fatigue qui s’installe dans WoW forever, et une mise à jour (très) attendue sur GTA 6, c’est le récap pop culture de la semaine",
+   "url": "https://www.numerama.com/pop-culture/2411225-un-film-danimation-demon-slayer-fait-entierement-par-ia-la-fatigue-qui-sinstalle-dans-wow-forever-et-une-mise-a-jour-tres-attendue-sur-gta-6-cest-le-recap-pop-culture-de-la-semaine.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "73bcb84ba15b",
+   "lang": "de",
+   "org": "heise",
+   "published": "2027-01-02T05:02:00Z",
+   "source": "heise-ki",
+   "summary": "Digital gedrehte Filme aus den 2000er-Jahren sind nur schwer zu restaurieren. Wie gut schlägt sich die KI SamurAI bei diesem trashigen Manga-Spektakel?",
+   "title": "heise+ | Speed Racer im 4K-Heimkinotest: Wie eine neue KI den Farbenrausch aufbrezelte",
+   "url": "https://www.heise.de/tests/Speed-Racer-im-4K-Heimkinotest-Wie-eine-neue-KI-den-Farbenrausch-aufbrezelte-11551437.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "813886c121ff",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2027-01-02T03:11:47Z",
+   "source": "producthunt-ai",
+   "summary": "Open-source email client with an AI agent you control Discussion | Link",
+   "title": "iClare Mail",
+   "url": "https://www.producthunt.com/products/iclare-mail"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "7ee73bcb97b8",
+   "lang": "en",
+   "org": "google",
+   "published": "2027-01-02T01:34:34Z",
+   "source": "gemini-cli",
+   "summary": "Full Changelog : v0.76.0-nightly.20270101.g4b0312ccb...v0.76.0-nightly.20270102.g4b0312ccb",
+   "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "hn": {
+    "comments": 100,
+    "id": 51154827,
+    "points": 200
+   },
+   "id": "5f268eb5fe21",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2027-01-02T01:14:47Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "2026 in LLMs: The year of tools in a loop",
+   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+  },
+  {
    "category": "community",
    "first_seen": "2027-01-02T01:29:24Z",
    "id": "856de053b934",
@@ -11,6 +100,30 @@
    "summary": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're ",
    "title": "2026 in LLMs: The year of tools in a loop",
    "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "d37d0fa8c6b6",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2027-01-01T22:31:46Z",
+   "source": "producthunt-ai",
+   "summary": "GPU machines for AI agents that you can pause and fork Discussion | Link",
+   "title": "Fluid",
+   "url": "https://www.producthunt.com/products/fluid-8"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "a21598b9fc80",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2027-01-01T22:18:37Z",
+   "source": "producthunt-ai",
+   "summary": "Let your AI agent use real apps on iPhone and Android Discussion | Link",
+   "title": "Lusor",
+   "url": "https://www.producthunt.com/products/lusor"
   },
   {
    "category": "media",
@@ -30,7 +143,7 @@
    "hn": {
     "comments": 25,
     "id": 51152038,
-    "points": 125
+    "points": 200
    },
    "id": "ba36779f2159",
    "lang": "en",
@@ -98,9 +211,9 @@
    "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 51148557,
-    "points": 250
+    "points": 275
    },
    "id": "77519a19587e",
    "lang": "en",
@@ -130,11 +243,35 @@
   },
   {
    "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "1e7e12d72dea",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2027-01-01T16:11:46Z",
+   "source": "producthunt-ai",
+   "summary": "Split any song into stems and play your part Discussion | Link",
+   "title": "Timbrel",
+   "url": "https://www.producthunt.com/products/timbrel"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "33d76a20823f",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2027-01-01T16:04:45Z",
+   "source": "producthunt-ai",
+   "summary": "The AI keyboard that asks before it changes your text Discussion | Link",
+   "title": "TypeKite",
+   "url": "https://www.producthunt.com/products/typekite"
+  },
+  {
+   "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 175,
+    "comments": 200,
     "id": 51147905,
-    "points": 275
+    "points": 350
    },
    "id": "26979ba48338",
    "lang": "en",
@@ -183,9 +320,9 @@
    "category": "community",
    "first_seen": "2027-01-02T01:29:24Z",
    "hn": {
-    "comments": 225,
+    "comments": 450,
     "id": 51147014,
-    "points": 225
+    "points": 500
    },
    "id": "57dc69216df9",
    "lang": "en",
@@ -212,9 +349,9 @@
    "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 850,
+    "comments": 1050,
     "id": 51146328,
-    "points": 400
+    "points": 525
    },
    "id": "6c2d8403daee",
    "lang": "en",
@@ -1085,6 +1222,18 @@
   },
   {
    "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "1781a4f7154f",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-31T23:13:07Z",
+   "source": "producthunt-ai",
+   "summary": "One memory for every agent you use Discussion | Link",
+   "title": "Memo",
+   "url": "https://www.producthunt.com/products/memo-20"
+  },
+  {
+   "category": "community",
    "first_seen": "2027-01-01T12:28:09Z",
    "id": "72802187f4a3",
    "lang": "en",
@@ -1246,7 +1395,7 @@
    "hn": {
     "comments": 250,
     "id": 51136885,
-    "points": 1075
+    "points": 1100
    },
    "id": "c70b259a6550",
    "lang": "en",
@@ -1644,6 +1793,18 @@
    "summary": "",
    "title": "California outlaws free AI tools that won't tag your pictures",
    "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "7e768c3de46f",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-31T07:16:57Z",
+   "source": "producthunt-ai",
+   "summary": "A Mac design app you share with Claude, Codex and Cursor Discussion | Link",
+   "title": "Pastry",
+   "url": "https://www.producthunt.com/products/pastry-2"
   },
   {
    "category": "community",
@@ -2449,6 +2610,18 @@
    "summary": "Senpex, a last-mile delivery platform across the US and Canada, built a self-serve logistics agent on Amazon Bedrock AgentCore. Dispatchers now query live operational data in plain language, often in under 60 seconds, and driver performance reports generate automatically. See how New Math Data built the MCP server.",
    "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
    "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T08:18:45Z",
+   "id": "64ba3297d177",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-30T19:12:23Z",
+   "source": "producthunt-ai",
+   "summary": "Find and reuse your Claude Code, Codex and Cursor prompts Discussion | Link",
+   "title": "Repertoire",
+   "url": "https://www.producthunt.com/products/repertoire-2"
   },
   {
    "category": "community",
@@ -6284,100 +6457,6 @@
    "summary": "Watch a small robot learn to walk, live in your browser Discussion | Link",
    "title": "KineForge Walker",
    "url": "https://www.producthunt.com/products/kineforge-walker"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-27T09:59:28Z",
-   "id": "b126eba85679",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-26T08:17:42Z",
-   "source": "producthunt-ai",
-   "summary": "Create realistic AI voices from a simple text description Discussion | Link",
-   "title": "ElevenLabs Voice Design v4",
-   "url": "https://www.producthunt.com/products/elevenlabs-academy"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-27T21:20:33Z",
-   "id": "418795476180",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-26T08:17:42Z",
-   "source": "producthunt-ai",
-   "summary": "Create realistic AI voices from a simple text description Discussion | Link",
-   "title": "ElevenLabs Voice Design v4",
-   "url": "https://www.producthunt.com/products/elevenlabs"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T08:58:15Z",
-   "hn": {
-    "comments": 200,
-    "id": 51058031,
-    "points": 175
-   },
-   "id": "585b5e82168f",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-26T06:21:09Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Abandonment of safe medical advice by LLMs under patient resistance",
-   "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "id": "610a6e6ddc1c",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "We expand Google Antigravity's robotics support across domains, from planning and control, simulation, hardware design and human-robot interaction to help developers build faster with Gemini Helium.",
-   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
-   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "id": "59c6913d76a0",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "Learn how upgrading from TensorFlow Lite to LiteRT unlocks faster GPU inference via ML Drift, dedicated NPU acceleration, and seamless cross-platform deployment for mobile and edge devices. This migration guide covers keeping your existing Interpreter code while adopting modern APIs like CompiledModel and LiteRT-LM for high-performance generative AI models. Explore sample implementations and Andro",
-   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
-   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-  },
-  {
-   "category": "dev_tools",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "id": "501b392a9295",
-   "lang": "en",
-   "org": "google",
-   "published": null,
-   "source": "google-dev",
-   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T02:34:14Z",
-   "hn": {
-    "comments": 0,
-    "id": 51056347,
-    "points": 0
-   },
-   "id": "6b432429fd22",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-26T01:55:21Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
   }
  ]
 }

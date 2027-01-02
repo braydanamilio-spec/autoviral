@@ -2,23 +2,186 @@
  "clusters": [
   {
    "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2027-01-02T08:18:45Z",
+   "id": "s-8429f668af",
+   "items": [
+    "9350f380d576"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+  },
+  {
+   "domains": [
+    "googleblog.com"
+   ],
+   "first_published": "2027-01-02T08:18:45Z",
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "domains": [
+    "numerama.com"
+   ],
+   "first_published": "2027-01-02T06:45:00Z",
+   "id": "s-0ac8a5d27e",
+   "items": [
+    "e000b11969c8"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "numerama"
+   ],
+   "size": 1,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Un film d’animation Demon Slayer fait entièrement par IA, la fatigue qui s’installe dans WoW forever, et une mise à jour (très) attendue sur GTA 6, c’est le récap pop culture de la semaine",
+   "url": "https://www.numerama.com/pop-culture/2411225-un-film-danimation-demon-slayer-fait-entierement-par-ia-la-fatigue-qui-sinstalle-dans-wow-forever-et-une-mise-a-jour-tres-attendue-sur-gta-6-cest-le-recap-pop-culture-de-la-semaine.html"
+  },
+  {
+   "domains": [
+    "heise.de"
+   ],
+   "first_published": "2027-01-02T05:02:00Z",
+   "id": "s-fe3e6c1fe3",
+   "items": [
+    "73bcb84ba15b"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "heise"
+   ],
+   "size": 1,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "heise+ | Speed Racer im 4K-Heimkinotest: Wie eine neue KI den Farbenrausch aufbrezelte",
+   "url": "https://www.heise.de/tests/Speed-Racer-im-4K-Heimkinotest-Wie-eine-neue-KI-den-Farbenrausch-aufbrezelte-11551437.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2027-01-02T03:11:47Z",
+   "id": "s-2ae55b7f20",
+   "items": [
+    "813886c121ff"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "iClare Mail",
+   "url": "https://www.producthunt.com/products/iclare-mail"
+  },
+  {
+   "domains": [
+    "github.com"
+   ],
+   "first_published": "2027-01-02T01:34:34Z",
+   "id": "s-8be959fb91",
+   "items": [
+    "7ee73bcb97b8"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "google"
+   ],
+   "size": 1,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb"
+  },
+  {
+   "domains": [
     "simonwillison.net"
    ],
    "first_published": "2027-01-01T23:58:18Z",
    "id": "s-ca07ed9e35",
    "items": [
-    "856de053b934"
+    "856de053b934",
+    "5f268eb5fe21"
    ],
-   "last_seen": "2027-01-02T01:29:24Z",
+   "last_seen": "2027-01-02T08:18:45Z",
    "orgs": [
+    "hackernews",
     "simonwillison"
    ],
-   "size": 1,
+   "size": 2,
    "sources": [
+    "hn-top",
     "simonw"
    ],
    "title": "2026 in LLMs: The year of tools in a loop",
    "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2027-01-01T22:31:46Z",
+   "id": "s-98bf597363",
+   "items": [
+    "d37d0fa8c6b6"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Fluid",
+   "url": "https://www.producthunt.com/products/fluid-8"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2027-01-01T22:18:37Z",
+   "id": "s-44c424a714",
+   "items": [
+    "a21598b9fc80"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Lusor",
+   "url": "https://www.producthunt.com/products/lusor"
   },
   {
    "domains": [
@@ -179,6 +342,46 @@
    ],
    "title": "Crusader Kings III and AI Use",
    "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2027-01-01T16:11:46Z",
+   "id": "s-378c71bbfc",
+   "items": [
+    "1e7e12d72dea"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Timbrel",
+   "url": "https://www.producthunt.com/products/timbrel"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2027-01-01T16:04:45Z",
+   "id": "s-5666990320",
+   "items": [
+    "33d76a20823f"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "TypeKite",
+   "url": "https://www.producthunt.com/products/typekite"
   },
   {
    "domains": [
@@ -1684,6 +1887,26 @@
    "domains": [
     "producthunt.com"
    ],
+   "first_published": "2026-12-31T23:13:07Z",
+   "id": "s-1b844e298b",
+   "items": [
+    "1781a4f7154f"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Memo",
+   "url": "https://www.producthunt.com/products/memo-20"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
    "first_published": "2026-12-31T22:59:05Z",
    "id": "s-c28f1d90c2",
    "items": [
@@ -2499,6 +2722,26 @@
    ],
    "title": "California outlaws free AI tools that won't tag your pictures",
    "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-31T07:16:57Z",
+   "id": "s-dc515301db",
+   "items": [
+    "7e768c3de46f"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Pastry",
+   "url": "https://www.producthunt.com/products/pastry-2"
   },
   {
    "domains": [
@@ -3799,6 +4042,26 @@
    ],
    "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
    "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  {
+   "domains": [
+    "producthunt.com"
+   ],
+   "first_published": "2026-12-30T19:12:23Z",
+   "id": "s-fd6f0fb641",
+   "items": [
+    "64ba3297d177"
+   ],
+   "last_seen": "2027-01-02T08:18:45Z",
+   "orgs": [
+    "producthunt"
+   ],
+   "size": 1,
+   "sources": [
+    "producthunt-ai"
+   ],
+   "title": "Repertoire",
+   "url": "https://www.producthunt.com/products/repertoire-2"
   },
   {
    "domains": [
@@ -9648,127 +9911,6 @@
    ],
    "title": "KineForge Walker",
    "url": "https://www.producthunt.com/products/kineforge-walker"
-  },
-  {
-   "domains": [
-    "producthunt.com"
-   ],
-   "first_published": "2026-12-26T08:17:42Z",
-   "id": "s-5041ae18fb",
-   "items": [
-    "418795476180",
-    "b126eba85679"
-   ],
-   "last_seen": "2026-12-27T21:20:33Z",
-   "orgs": [
-    "producthunt"
-   ],
-   "size": 2,
-   "sources": [
-    "producthunt-ai"
-   ],
-   "title": "ElevenLabs Voice Design v4",
-   "url": "https://www.producthunt.com/products/elevenlabs"
-  },
-  {
-   "domains": [
-    "science.org"
-   ],
-   "first_published": "2026-12-26T06:21:09Z",
-   "id": "s-d7a12fe7d6",
-   "items": [
-    "585b5e82168f"
-   ],
-   "last_seen": "2026-12-26T08:58:15Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Abandonment of safe medical advice by LLMs under patient resistance",
-   "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-26T02:34:14Z",
-   "id": "s-f36ac60bb0",
-   "items": [
-    "501b392a9295"
-   ],
-   "last_seen": "2026-12-26T02:34:14Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
-   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-26T02:34:14Z",
-   "id": "s-f33a122529",
-   "items": [
-    "610a6e6ddc1c"
-   ],
-   "last_seen": "2026-12-26T02:34:14Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
-   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
-  },
-  {
-   "domains": [
-    "googleblog.com"
-   ],
-   "first_published": "2026-12-26T02:34:14Z",
-   "id": "s-3d7ea05cc5",
-   "items": [
-    "59c6913d76a0"
-   ],
-   "last_seen": "2026-12-26T02:34:14Z",
-   "orgs": [
-    "google"
-   ],
-   "size": 1,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
-   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
-  },
-  {
-   "domains": [
-    "artificialanalysis.ai"
-   ],
-   "first_published": "2026-12-26T01:55:21Z",
-   "id": "s-fd1532bd72",
-   "items": [
-    "6b432429fd22"
-   ],
-   "last_seen": "2026-12-26T02:34:14Z",
-   "orgs": [
-    "hackernews"
-   ],
-   "size": 1,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
   }
  ]
 }
