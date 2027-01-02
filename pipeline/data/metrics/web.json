@@ -161,12 +161,12 @@
    "visits": 490
   }
  ],
- "generated_at": "2027-01-02T11:25:40Z",
+ "generated_at": "2027-01-02T11:40:28Z",
  "hourly_48h": [
   {
    "t": "2026-12-31T11:00:00Z",
-   "views": 4,
-   "visits": 4
+   "views": 3,
+   "visits": 3
   },
   {
    "t": "2026-12-31T12:00:00Z",
@@ -380,7 +380,7 @@
   }
  ],
  "kind": "web",
- "last_ok_at": "2027-01-02T11:25:40Z",
+ "last_ok_at": "2027-01-02T11:40:28Z",
  "schema": 1,
  "source": "Cloudflare Web Analytics (cookieless)",
  "status": "ok",
@@ -389,7 +389,7 @@
   "fcp_ms": 272,
   "inp_ms": 64,
   "lcp_ms": 312,
-  "samples": 49190,
+  "samples": 48900,
   "ttfb_ms": 103
  },
  "windows": {
@@ -604,11 +604,6 @@
      "visits": 170
     },
     {
-     "path": "/apps/ai-token-counter/",
-     "views": 140,
-     "visits": 140
-    },
-    {
      "path": "/vi/",
      "views": 140,
      "visits": 140
@@ -620,6 +615,11 @@
     },
     {
      "path": "/guides/ai-agents-explained/",
+     "views": 140,
+     "visits": 140
+    },
+    {
+     "path": "/apps/ai-token-counter/",
      "views": 140,
      "visits": 140
     },
@@ -674,7 +674,7 @@
      "visits": 80
     },
     {
-     "path": "/guides/ai-agent-running-cost/",
+     "path": "/apps/subtitle-studio/",
      "views": 80,
      "visits": 80
     },
@@ -708,8 +708,8 @@
    "browsers": [
     {
      "name": "Chrome",
-     "views": 27600,
-     "visits": 27480
+     "views": 27540,
+     "visits": 27420
     },
     {
      "name": "Safari",
@@ -718,8 +718,8 @@
     },
     {
      "name": "ChromeMobile",
-     "views": 5850,
-     "visits": 5850
+     "views": 5840,
+     "visits": 5840
     },
     {
      "name": "Unknown",
@@ -750,8 +750,8 @@
    "countries": [
     {
      "name": "US",
-     "views": 42690,
-     "visits": 42680
+     "views": 42620,
+     "visits": 42610
     },
     {
      "name": "CN",
@@ -837,13 +837,13 @@
    "devices": [
     {
      "name": "desktop",
-     "views": 39850,
-     "visits": 39310
+     "views": 39790,
+     "visits": 39250
     },
     {
      "name": "mobile",
-     "views": 5920,
-     "visits": 5910
+     "views": 5910,
+     "visits": 5900
     },
     {
      "name": "tablet",
@@ -859,13 +859,13 @@
     },
     {
      "name": "MacOSX",
-     "views": 15580,
-     "visits": 15130
+     "views": 15530,
+     "visits": 15080
     },
     {
      "name": "Android",
-     "views": 5850,
-     "visits": 5850
+     "views": 5840,
+     "visits": 5840
     },
     {
      "name": "Unknown",
@@ -874,8 +874,8 @@
     },
     {
      "name": "Linux",
-     "views": 220,
-     "visits": 150
+     "views": 210,
+     "visits": 140
     },
     {
      "name": "iOS",
@@ -886,18 +886,18 @@
    "pages": [
     {
      "path": "/",
-     "views": 1290,
-     "visits": 1250
-    },
-    {
-     "path": "/apps/image-compressor/",
-     "views": 1210,
-     "visits": 1210
+     "views": 1270,
+     "visits": 1230
     },
     {
      "path": "/apps/speech-to-text/",
      "views": 1190,
      "visits": 1110
+    },
+    {
+     "path": "/apps/image-compressor/",
+     "views": 1180,
+     "visits": 1180
     },
     {
      "path": "/ar/apps/",
@@ -916,13 +916,13 @@
     },
     {
      "path": "/vi/guides/ai-agent-la-gi/",
-     "views": 1040,
-     "visits": 1040
+     "views": 1030,
+     "visits": 1030
     },
     {
      "path": "/vi/resources/cheat-sheet-claude-code/",
-     "views": 890,
-     "visits": 890
+     "views": 880,
+     "visits": 880
     },
     {
      "path": "/vi/apps/subtitle-studio/",
@@ -1013,8 +1013,8 @@
    "referrers": [
     {
      "name": "(direct/unknown)",
-     "views": 44190,
-     "visits": 44190
+     "views": 44120,
+     "visits": 44120
     },
     {
      "name": "www.google.com",
@@ -1351,14 +1351,14 @@
      "visits": 270
     },
     {
-     "path": "/id/guides/agen-ai-adalah/",
-     "views": 300,
-     "visits": 240
-    },
-    {
      "path": "/it/",
      "views": 300,
      "visits": 230
+    },
+    {
+     "path": "/id/guides/agen-ai-adalah/",
+     "views": 300,
+     "visits": 240
     }
    ],
    "referrers": [
