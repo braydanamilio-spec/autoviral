@@ -5,22 +5,52 @@
    "breaking": false,
    "components": {
     "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2027-01-02T15:42:28Z",
+   "fit_hits": [
+    "agent",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-f33a122529",
+   "items": [
+    "610a6e6ddc1c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 51,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
     "fit": 0.58,
     "freshness": 1.0,
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2027-01-02T08:18:45Z",
+   "first_published": "2027-01-02T15:42:28Z",
    "fit_hits": [
-    "agent",
-    "gemini",
-    "how to",
-    "valuation"
+    "rag",
+    "gemma"
    ],
    "hn_points": 0,
-   "id": "s-3d084c0d77",
+   "id": "s-f36ac60bb0",
    "items": [
-    "faab8ad8c9c8"
+    "501b392a9295"
    ],
    "n_sources": 1,
    "orgs": [
@@ -31,8 +61,8 @@
    "sources": [
     "google-dev"
    ],
-   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
-   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
   },
   {
    "age_hours": 0.0,
@@ -44,14 +74,15 @@
     "hn": 0.0,
     "trust": 0.8
    },
-   "first_published": "2027-01-02T08:18:45Z",
+   "first_published": "2027-01-02T15:42:28Z",
    "fit_hits": [
-    "agent"
+    "guide",
+    "api"
    ],
    "hn_points": 0,
-   "id": "s-8429f668af",
+   "id": "s-3d7ea05cc5",
    "items": [
-    "9350f380d576"
+    "59c6913d76a0"
    ],
    "n_sources": 1,
    "orgs": [
@@ -62,78 +93,42 @@
    "sources": [
     "google-dev"
    ],
-   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
-   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
   },
   {
-   "age_hours": 8.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.67,
-    "hn": 0.87,
-    "trust": 0.75
-   },
-   "first_published": "2027-01-01T23:58:18Z",
-   "fit_hits": [
-    "agent",
-    "ipo",
-    "crypto"
-   ],
-   "hn_points": 200,
-   "id": "s-ca07ed9e35",
-   "items": [
-    "856de053b934",
-    "5f268eb5fe21"
-   ],
-   "n_sources": 2,
-   "orgs": [
-    "hackernews",
-    "simonwillison"
-   ],
-   "priority": "skip",
-   "score": 45,
-   "sources": [
-    "hn-top",
-    "simonw"
-   ],
-   "title": "2026 in LLMs: The year of tools in a loop",
-   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
-  },
-  {
-   "age_hours": 15.7,
+   "age_hours": 0.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.92,
+    "freshness": 1.0,
+    "hn": 0.0,
     "trust": 0.6
    },
-   "first_published": "2027-01-01T16:38:30Z",
+   "first_published": "2027-01-02T15:07:19Z",
    "fit_hits": [
     "claude"
    ],
-   "hn_points": 275,
-   "id": "s-776a445a09",
+   "hn_points": 0,
+   "id": "s-6b613a10a0",
    "items": [
-    "77519a19587e"
+    "085ba6461ac7"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "normal",
-   "score": 43,
+   "score": 42,
    "sources": [
     "hn-top"
    ],
-   "title": "Newer Claude seems more willing to implement user tracking",
-   "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
+   "title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/anthropic-apologizes-for-sharing-claude-chat-and-location-data"
   },
   {
-   "age_hours": 137.5,
+   "age_hours": 144.9,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -167,12 +162,82 @@
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "age_hours": 41.3,
+   "age_hours": 7.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2027-01-02T08:18:45Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-3d084c0d77",
+   "items": [
+    "faab8ad8c9c8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+   "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/"
+  },
+  {
+   "age_hours": 15.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.42,
+    "hn": 0.96,
+    "trust": 0.75
+   },
+   "first_published": "2027-01-01T23:58:18Z",
+   "fit_hits": [
+    "agent",
+    "ipo",
+    "crypto"
+   ],
+   "hn_points": 350,
+   "id": "s-ca07ed9e35",
+   "items": [
+    "856de053b934",
+    "5f268eb5fe21"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "simonwillison"
+   ],
+   "priority": "skip",
+   "score": 40,
+   "sources": [
+    "hn-top",
+    "simonw"
+   ],
+   "title": "2026 in LLMs: The year of tools in a loop",
+   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+  },
+  {
+   "age_hours": 48.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.17,
+    "freshness": 0.08,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -190,8 +255,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 41,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "hn-top"
    ],
@@ -199,104 +264,69 @@
    "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
   },
   {
-   "age_hours": 6.8,
+   "age_hours": 23.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2027-01-02T01:34:34Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 0,
-   "id": "s-8be959fb91",
-   "items": [
-    "7ee73bcb97b8"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb"
-  },
-  {
-   "age_hours": 19.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
+    "fit": 0.33,
     "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.8
+    "hn": 0.94,
+    "trust": 0.6
    },
-   "first_published": "2027-01-01T12:28:09Z",
+   "first_published": "2027-01-01T16:38:30Z",
    "fit_hits": [
-    "agent",
-    "gemini",
-    "how to",
-    "guide"
+    "claude"
    ],
-   "hn_points": 0,
-   "id": "s-e8fe24fe37",
+   "hn_points": 325,
+   "id": "s-776a445a09",
    "items": [
-    "0b1ad93ac756"
+    "77519a19587e"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 39,
    "sources": [
-    "google-dev"
+    "hn-top"
    ],
-   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
-   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+   "title": "Newer Claude seems more willing to implement user tracking",
+   "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
   },
   {
-   "age_hours": 5.1,
+   "age_hours": 7.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.75,
+    "fit": 0.33,
+    "freshness": 0.67,
     "hn": 0.0,
-    "trust": 0.4
+    "trust": 0.8
    },
-   "first_published": "2027-01-02T03:11:47Z",
+   "first_published": "2027-01-02T08:18:45Z",
    "fit_hits": [
-    "open-source",
     "agent"
    ],
    "hn_points": 0,
-   "id": "s-2ae55b7f20",
+   "id": "s-8429f668af",
    "items": [
-    "813886c121ff"
+    "9350f380d576"
    ],
    "n_sources": 1,
    "orgs": [
-    "producthunt"
+    "google"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 38,
    "sources": [
-    "producthunt-ai"
+    "google-dev"
    ],
-   "title": "iClare Mail",
-   "url": "https://www.producthunt.com/products/iclare-mail"
+   "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+   "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
   },
   {
-   "age_hours": 93.2,
+   "age_hours": 100.5,
    "breaking": false,
    "components": {
     "corroboration": 0.2,
@@ -330,7 +360,7 @@
    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
   },
   {
-   "age_hours": 88.6,
+   "age_hours": 96.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -362,7 +392,41 @@
    "url": "https://github.com/simeronAI/marlin"
   },
   {
-   "age_hours": 34.3,
+   "age_hours": 27.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.25,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2027-01-01T12:28:09Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-e8fe24fe37",
+   "items": [
+    "0b1ad93ac756"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+   "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+  },
+  {
+   "age_hours": 41.7,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -393,7 +457,69 @@
    "url": "https://news.ycombinator.com/item?id=51139409"
   },
   {
-   "age_hours": 79.2,
+   "age_hours": 3.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2027-01-02T12:31:00Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-ace6a56b95",
+   "items": [
+    "45a20c2f411e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "numerama"
+   ],
+   "title": "« Nous savons désormais qu’elle est vraie » : l’IA a aidé à prouver l’hypothèse de Riemann, le graal des maths, mais il faut encore réussir à l’expliquer",
+   "url": "https://www.numerama.com/sciences/2409625-nous-savons-desormais-quelle-est-vraie-lia-a-aide-a-prouver-lhypothese-de-riemann-le-graal-des-maths-mais-il-faut-encore-reussir-a-lexpliquer.html"
+  },
+  {
+   "age_hours": 0.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2027-01-02T15:31:00Z",
+   "fit_hits": [
+    "election"
+   ],
+   "hn_points": 0,
+   "id": "s-4b683d6d37",
+   "items": [
+    "266a044cd2db"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Siri AI, Jensen Huang et réseaux sociaux… Voici les 7 plus gros flops tech de 2026",
+   "url": "https://www.numerama.com/tech/2409097-siri-ai-jensen-huang-et-reseaux-sociaux-voici-les-7-plus-gros-flops-tech-de-2026.html"
+  },
+  {
+   "age_hours": 86.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -425,7 +551,38 @@
    "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html"
   },
   {
-   "age_hours": 33.5,
+   "age_hours": 14.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2027-01-02T01:34:34Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 0,
+   "id": "s-8be959fb91",
+   "items": [
+    "7ee73bcb97b8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.76.0-nightly.20270102.g4b0312ccb",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb"
+  },
+  {
+   "age_hours": 40.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,

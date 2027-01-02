@@ -2,6 +2,124 @@
  "items": [
   {
    "category": "dev_tools",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "610a6e6ddc1c",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "We expand Google Antigravity's robotics support across domains, from planning and control, simulation, hardware design and human-robot interaction to help developers build faster with Gemini Helium.",
+   "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+   "url": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "59c6913d76a0",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "Learn how upgrading from TensorFlow Lite to LiteRT unlocks faster GPU inference via ML Drift, dedicated NPU acceleration, and seamless cross-platform deployment for mobile and edge devices. This migration guide covers keeping your existing Interpreter code while adopting modern APIs like CompiledModel and LiteRT-LM for high-performance generative AI models. Explore sample implementations and Andro",
+   "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+   "url": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "501b392a9295",
+   "lang": "en",
+   "org": "google",
+   "published": null,
+   "source": "google-dev",
+   "summary": "This post details how Google used end-to-end reinforcement learning (RL) with Group Relative Policy Optimization (GRPO) to fine-tune Gemma 4 31B for BigQuery Conversational Analytics. Using Google Tunix on Cloud TPU v6e (Trillium), the team achieved a 44.4% reduction in mean thinking tokens and a 26.4% drop in multi-turn latency while improving overall execution accuracy. Developers can leverage t",
+   "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+   "url": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "266a044cd2db",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2027-01-02T15:31:00Z",
+   "source": "numerama",
+   "summary": "2026 n'a pas été qu'une année d'avancées spectaculaires en intelligence artificielle : plusieurs ratés ont aussi rythmé l'année. Numerama vous propose une sélection de 7 actualités qui ont marqué l'année des nouvelles technologies pour de mauvaises raisons.",
+   "title": "Siri AI, Jensen Huang et réseaux sociaux… Voici les 7 plus gros flops tech de 2026",
+   "url": "https://www.numerama.com/tech/2409097-siri-ai-jensen-huang-et-reseaux-sociaux-voici-les-7-plus-gros-flops-tech-de-2026.html"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "hn": {
+    "comments": 0,
+    "id": 51160922,
+    "points": 10
+   },
+   "id": "c8a34b801184",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2027-01-02T15:19:13Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Old Dell Optiplex running 27B model at 15 tps",
+   "url": "https://blog.georgovassilis.com/2026/12/31/dell-optiplex-9010-as-an-ai-server/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "hn": {
+    "comments": 0,
+    "id": 51160796,
+    "points": 0
+   },
+   "id": "085ba6461ac7",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2027-01-02T15:07:19Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+   "url": "https://www.bloomberg.com/news/articles/2027-01-01/anthropic-apologizes-for-sharing-claude-chat-and-location-data"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "489528985787",
+   "lang": "de",
+   "org": "heise",
+   "published": "2027-01-02T13:10:00Z",
+   "source": "heise-ki",
+   "summary": "Linux-Kernel 7.4 kommt mit HDMI 2.1 auf AMD-Grafikkarten, stellt sich für KI auf und schraubt an Scheduler und eBPF.",
+   "title": "Linux 7.4: Neues für KI, GPUs und eBPF",
+   "url": "https://www.heise.de/hintergrund/Linux-7-4-Neues-fuer-KI-GPUs-und-eBPF-11574364.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "45a20c2f411e",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2027-01-02T12:31:00Z",
+   "source": "numerama",
+   "summary": "Le 20 novembre 2026, le mathématicien Levent Alpöge a annoncé avoir prouvé une généralisation de l’hypothèse de Riemann grâce au chatbot Claude. La vérification d’une preuve passe par la relecture des pairs, mais aussi par des assistants informatiques comme Lean. Alpöge reconnaît ne pas encore comprendre sa propre preuve, ce qui met à l’épreuve le contrat social des mathématiques.",
+   "title": "« Nous savons désormais qu’elle est vraie » : l’IA a aidé à prouver l’hypothèse de Riemann, le graal des maths, mais il faut encore réussir à l’expliquer",
+   "url": "https://www.numerama.com/sciences/2409625-nous-savons-desormais-quelle-est-vraie-lia-a-aide-a-prouver-lhypothese-de-riemann-le-graal-des-maths-mais-il-faut-encore-reussir-a-lexpliquer.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2027-01-02T15:42:28Z",
+   "id": "e70bac94eb09",
+   "lang": "de",
+   "org": "heise",
+   "published": "2027-01-02T12:27:00Z",
+   "source": "heise-ki",
+   "summary": "Die neuen Exportregeln der USA für KI-Chips können nach Worten von US-Präsident Trump das Verhältnis zu Peking zerrütten. Dennoch gelten sie jetzt.",
+   "title": "US-Chipgesetz gegen China tritt in Kraft",
+   "url": "https://www.heise.de/news/US-Chipgesetz-gegen-China-tritt-in-Kraft-11574390.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "dev_tools",
    "first_seen": "2027-01-02T08:18:45Z",
    "id": "faab8ad8c9c8",
    "lang": "en",
@@ -76,9 +194,9 @@
    "category": "community",
    "first_seen": "2027-01-02T08:18:45Z",
    "hn": {
-    "comments": 100,
+    "comments": 175,
     "id": 51154827,
-    "points": 200
+    "points": 350
    },
    "id": "5f268eb5fe21",
    "lang": "en",
@@ -141,9 +259,9 @@
    "category": "community",
    "first_seen": "2027-01-02T01:29:24Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 51152038,
-    "points": 200
+    "points": 275
    },
    "id": "ba36779f2159",
    "lang": "en",
@@ -213,7 +331,7 @@
    "hn": {
     "comments": 100,
     "id": 51148557,
-    "points": 275
+    "points": 325
    },
    "id": "77519a19587e",
    "lang": "en",
@@ -269,9 +387,9 @@
    "category": "community",
    "first_seen": "2027-01-01T20:20:17Z",
    "hn": {
-    "comments": 200,
+    "comments": 250,
     "id": 51147905,
-    "points": 350
+    "points": 425
    },
    "id": "26979ba48338",
    "lang": "en",
@@ -320,9 +438,9 @@
    "category": "community",
    "first_seen": "2027-01-02T01:29:24Z",
    "hn": {
-    "comments": 450,
+    "comments": 575,
     "id": 51147014,
-    "points": 500
+    "points": 650
    },
    "id": "57dc69216df9",
    "lang": "en",
@@ -1395,7 +1513,7 @@
    "hn": {
     "comments": 250,
     "id": 51136885,
-    "points": 1100
+    "points": 1125
    },
    "id": "c70b259a6550",
    "lang": "en",
@@ -6327,136 +6445,6 @@
    "summary": "Build your own tools inside Notion by describing them Discussion | Link",
    "title": "Notion Custom Blocks",
    "url": "https://www.producthunt.com/products/notion"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "hn": {
-    "comments": 100,
-    "id": 51062125,
-    "points": 150
-   },
-   "id": "9b68f7e21985",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-26T15:29:30Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
-   "url": "https://github.com/CyberTofue/Superintelligence-1"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "hn": {
-    "comments": 0,
-    "id": 51062008,
-    "points": 10
-   },
-   "id": "0c1746207af4",
-   "lang": "en",
-   "org": "hackernews",
-   "published": "2026-12-26T15:20:23Z",
-   "source": "hn-top",
-   "summary": "",
-   "title": "Turns Out OpenAI's Agents Going Rogue and Creating a Daughter Was Bologna",
-   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "id": "252a88fe2965",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-26T15:07:00Z",
-   "source": "heise-ki",
-   "summary": "Zum fünften Mal in Folge sinkt die Produktion in der deutschen Industrie. Betriebe machen dicht. Wie geht es weiter?",
-   "title": "Industrie: Produktion geht zurück, Chancen durch KI",
-   "url": "https://www.heise.de/news/Industrie-Produktion-geht-zurueck-Chancen-durch-KI-11571931.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "id": "b4fd8c1fdd25",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-26T10:36:21Z",
-   "source": "numerama",
-   "summary": "Google a réuni 70 astuces pour mieux utiliser ses outils, de Gemini à Maps. Neuf d'entre elles concernent la sécurité, et certaines ne prennent que quelques minutes à appliquer.",
-   "title": "« Si vous perdez votre téléphone » : Google publie une copieuse liste de conseils de fin d’année, et certains peuvent sauver votre compte",
-   "url": "https://www.numerama.com/cyberguerre/2408433-si-vous-perdez-votre-telephone-google-publie-une-copieuse-liste-de-conseils-de-fin-dannee-et-certains-peuvent-sauver-votre-compte.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "id": "45ce7465eba6",
-   "lang": "fr",
-   "org": "numerama",
-   "published": "2026-12-26T09:11:24Z",
-   "source": "numerama",
-   "summary": "Dans une série de messages publiée sur X, Boris Cherny détaille en douze points son usage quotidien de Claude Code. Il y explique notamment pourquoi il a presque abandonné le terminal au profit des Projects et du cloud.",
-   "title": "« J’espère que ce sera utile » : le créateur de Claude Code affirme avoir transformé sa façon d’utiliser son propre outil et partage ses conseils pour lui déléguer (presque) tout",
-   "url": "https://www.numerama.com/tech/2408415-jespere-que-ce-sera-utile-le-createur-de-claude-code-affirme-avoir-transforme-sa-facon-dutiliser-son-propre-outil-et-partage-ses-conseils-pour-lui-deleguer-presque-tout.html"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "id": "fe2cb04e4e06",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-26T09:00:00Z",
-   "source": "heise-ki",
-   "summary": "Üben Sie direkt am Code, wie Sie aus spezialisierten KI-Agenten ein eigenes Multiagentensystem aufbauen, das komplexe Aufgaben automatisiert erledigen kann.",
-   "title": "heise-Angebot: iX-Workshop: Multiagentensysteme entwickeln und in eigene Software integrieren",
-   "url": "https://www.heise.de/news/iX-Workshop-Multiagentensysteme-entwickeln-und-in-eigene-Software-integrieren-11544060.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "media",
-   "first_seen": "2026-12-26T15:37:14Z",
-   "id": "4fd814eb7b5d",
-   "lang": "de",
-   "org": "heise",
-   "published": "2026-12-26T09:00:00Z",
-   "source": "heise-ki",
-   "summary": "Das Fotojahr passte nicht unter einen Weihnachtsbaum: Neue APS-C-Kameras, KI-Werkzeuge und Streit um Trainingsdaten und Bildechtheit prägten 2026.",
-   "title": "Was war, was wird: APS-C, KI und das echte Bild – die Fotonews des Jahres 2026",
-   "url": "https://www.heise.de/news/Was-war-was-wird-APS-C-KI-und-das-echte-Bild-die-Fotonews-des-Jahres-2026-11569221.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-27T09:59:28Z",
-   "id": "139d95eb2167",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-26T08:41:59Z",
-   "source": "producthunt-ai",
-   "summary": "Turn websites into typed API clients Discussion | Link",
-   "title": "Reverse API Engineer",
-   "url": "https://www.producthunt.com/products/reverse-api-engineer"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-27T09:59:28Z",
-   "id": "148192753a39",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-26T08:41:55Z",
-   "source": "producthunt-ai",
-   "summary": "Run all your coding agents from one open source app Discussion | Link",
-   "title": "T3 Code v0.1.18",
-   "url": "https://www.producthunt.com/products/t3-code"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-27T09:59:28Z",
-   "id": "7b6186a5e2ab",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-12-26T08:33:41Z",
-   "source": "producthunt-ai",
-   "summary": "Watch a small robot learn to walk, live in your browser Discussion | Link",
-   "title": "KineForge Walker",
-   "url": "https://www.producthunt.com/products/kineforge-walker"
   }
  ]
 }
